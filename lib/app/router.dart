@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-final GoRouter atlasRouter = GoRouter(
+
+final router = GoRouter(
   initialLocation: '/',
 
   routes: [
@@ -9,26 +10,16 @@ final GoRouter atlasRouter = GoRouter(
     GoRoute(
       path: '/',
       builder: (context, state) {
-        return const AtlasHomePlaceholder();
+        return const Scaffold(
+          body: Center(
+            child: Text(
+              'AtlasLantern',
+              style: TextStyle(fontSize: 32),
+            ),
+          ),
+        );
       },
     ),
 
   ],
 );
-
-
-class AtlasHomePlaceholder extends StatelessWidget {
-  const AtlasHomePlaceholder({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text(
-          'AtlasLantern',
-          style: Theme.of(context).textTheme.headlineMedium,
-        ),
-      ),
-    );
-  }
-}
