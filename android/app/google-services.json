@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "960894262813",
+    "project_id": "atlaslantern-533e8",
+    "storage_bucket": "atlaslantern-533e8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:960894262813:android:699928efbb7cc7e101b0f4",
+        "android_client_info": {
+          "package_name": "com.example.atlaslantern_flutter"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "960894262813-mqm7r51pqau6ka3s92ti8ouig9fg935t.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8gHvyd1mO5yMKpZ8BWAO2ZS82LgvjKcs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "960894262813-mqm7r51pqau6ka3s92ti8ouig9fg935t.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
