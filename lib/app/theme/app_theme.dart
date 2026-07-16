@@ -1,23 +1,11 @@
 import 'package:flutter/material.dart';
 
+final ThemeData appTheme = ThemeData(
+  useMaterial3: true,
 
-class AtlasLanternTheme {
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: Colors.deepPurple,
+  ),
 
-  static ThemeData get light {
-
-    return ThemeData(
-
-      useMaterial3: true,
-
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: Colors.blueGrey,
-      ),
-
-      scaffoldBackgroundColor:
-          const Color(0xFFF8F7F4),
-
-    );
-
-  }
-
-}
+  scaffoldBackgroundColor: Colors.white,
+);
