@@ -7,32 +7,16 @@ class AtlasHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-    return Column(
-
+    return const Column(
       children: [
+        SizedBox(height: 32),
 
-        const SizedBox(height: 32),
-
-        Image.asset(
-          "assets/logo/atlas_logo.png",
-          width: 180,
-          fit: BoxFit.contain,
+        SizedBox(
+          height: 180,
         ),
 
-        const SizedBox(height: 28),
-
-        Image.asset(
-          "assets/hero/lantern.png",
-          height: 220,
-          fit: BoxFit.contain,
-        ),
-
-        const SizedBox(height: 20),
-
+        SizedBox(height: 20),
       ],
-
     );
-
   }
 }

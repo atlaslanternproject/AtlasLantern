@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/widgets/buttons/atlas_discord_button.dart';
 import '../../../../core/widgets/buttons/atlas_google_button.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
 import '../../../../core/widgets/cards/atlas_card.dart';
@@ -19,7 +20,7 @@ class LoginCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const Text(
-            "Bentornato",
+            'Bentornato',
             style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.bold,
@@ -30,7 +31,7 @@ class LoginCard extends StatelessWidget {
           const SizedBox(height: 24),
 
           const AtlasTextField(
-            hintText: "Email o Username",
+            hintText: 'Email o Username',
             prefixIcon: Icons.person_outline,
           ),
 
@@ -45,7 +46,7 @@ class LoginCard extends StatelessWidget {
             child: TextButton(
               onPressed: () {},
               child: const Text(
-                "Password dimenticata?",
+                'Password dimenticata?',
               ),
             ),
           ),
@@ -53,7 +54,7 @@ class LoginCard extends StatelessWidget {
           const SizedBox(height: 12),
 
           AtlasPrimaryButton(
-            text: "Accedi",
+            text: 'Accedi',
             onPressed: () {},
           ),
 
@@ -65,6 +66,29 @@ class LoginCard extends StatelessWidget {
 
           AtlasGoogleButton(
             onPressed: () {},
+          ),
+
+          const SizedBox(height: 12),
+
+const Text(
+  "VERSIONE NUOVA",
+  style: TextStyle(
+    color: Colors.yellow,
+    fontSize: 30,
+  ),
+),
+
+          AtlasDiscordButton(
+            onPressed: () {},
+          ),
+
+          const SizedBox(height: 20),
+
+          TextButton(
+            onPressed: () {},
+            child: const Text(
+              'Non hai un account? Registrati',
+            ),
           ),
         ],
       ),

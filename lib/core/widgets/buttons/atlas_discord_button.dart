@@ -14,6 +14,11 @@ class AtlasDiscordButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return AtlasPrimaryButton(
       text: "Accedi con Discord",
+      icon: Image.asset(
+        'assets/icons/discord.png',
+        width: 22,
+        height: 22,
+      ),
       onPressed: onPressed,
     );
   }

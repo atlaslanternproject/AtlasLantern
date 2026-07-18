@@ -14,6 +14,11 @@ class AtlasGoogleButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return AtlasPrimaryButton(
       text: "Accedi con Google",
+      icon: Image.asset(
+        'assets/icons/google.png',
+        width: 22,
+        height: 22,
+      ),
       onPressed: onPressed,
     );
   }
