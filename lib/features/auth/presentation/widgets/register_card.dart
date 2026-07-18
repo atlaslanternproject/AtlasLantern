@@ -180,13 +180,6 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
 
                 context.go('/verify-email');
 
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text(
-                      "Account creato! Controlla la tua email per confermarlo.",
-                    ),
-                  ),
-                );
               } on FirebaseAuthException catch (e) {
                 debugPrint("ERRORE REGISTER: ${e.code}");
 

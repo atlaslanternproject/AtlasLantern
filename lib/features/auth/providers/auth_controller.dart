@@ -30,6 +30,11 @@ class AuthController {
   }
 
 
+  Future<UserCredential?> loginWithGoogle() async {
+    return await _repository.signInWithGoogle();
+  }
+
+
   Future<UserCredential> register({
     required String email,
     required String password,
