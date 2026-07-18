@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
-
 import 'package:atlaslantern_flutter/features/auth/providers/auth_controller.dart';
-
 import '../../../../core/widgets/buttons/atlas_discord_button.dart';
 import '../../../../core/widgets/buttons/atlas_google_button.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
@@ -12,24 +10,19 @@ import '../../../../core/widgets/cards/atlas_card.dart';
 import '../../../../core/widgets/common/atlas_divider.dart';
 import '../../../../core/widgets/inputs/atlas_password_field.dart';
 import '../../../../core/widgets/inputs/atlas_text_field.dart';
-
 class RegisterCard extends ConsumerStatefulWidget {
   const RegisterCard({
     super.key,
   });
-
   @override
   ConsumerState<RegisterCard> createState() => _RegisterCardState();
 }
-
 class _RegisterCardState extends ConsumerState<RegisterCard> {
   final usernameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
-
   String? registerError;
-
   @override
   void dispose() {
     usernameController.dispose();
@@ -38,7 +31,6 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
     confirmPasswordController.dispose();
     super.dispose();
   }
-
   @override
   Widget build(BuildContext context) {
     return AtlasCard(
@@ -53,9 +45,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               color: Colors.white,
             ),
           ),
-
           const SizedBox(height: 24),
-
           AtlasTextField(
             hintText: "Username",
             controller: usernameController,
@@ -66,9 +56,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               });
             },
           ),
-
           const SizedBox(height: 16),
-
           AtlasTextField(
             hintText: "Email",
             controller: emailController,
@@ -80,23 +68,17 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               });
             },
           ),
-
           const SizedBox(height: 16),
-
           AtlasPasswordField(
             hintText: "Password",
             controller: passwordController,
           ),
-
           const SizedBox(height: 16),
-
           AtlasPasswordField(
-            hintText: "Conferma password",
+           hintText: "Conferma password",
             controller: confirmPasswordController,
           ),
-
           const SizedBox(height: 8),
-
           if (registerError != null) ...[
             Container(
               padding: const EdgeInsets.all(12),
@@ -126,17 +108,14 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                 ],
               ),
             ),
-
             const SizedBox(height: 16),
           ],
-
           AtlasPrimaryButton(
             text: "Registrati",
             onPressed: () async {
               setState(() {
                 registerError = null;
               });
-
               if (usernameController.text.trim().isEmpty ||
                   emailController.text.trim().isEmpty ||
                   passwordController.text.isEmpty ||
@@ -147,7 +126,6 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                 });
                 return;
               }
-
               if (passwordController.text !=
                   confirmPasswordController.text) {
                 setState(() {
@@ -156,7 +134,6 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                 });
                 return;
               }
-
               try {
                 await ref
                     .read(authControllerProvider)
@@ -164,71 +141,68 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                       email: emailController.text.trim(),
                       password: passwordController.text,
                     );
-
                 debugPrint("REGISTER OK");
-
                 if (!context.mounted) return;
-
-                emailController.clear();
-                usernameController.clear();
-                passwordController.clear();
-                confirmPasswordController.clear();
-
-                setState(() {
-                  registerError = null;
-                });
-
                 context.go('/verify-email');
-
               } on FirebaseAuthException catch (e) {
-                debugPrint("ERRORE REGISTER: ${e.code}");
-
+                debugPrint(
+                  "ERRORE REGISTER: ${e.code}",
+                );
                 if (!context.mounted) return;
-
                 setState(() {
-                  switch (e.code) {
-                    case 'email-already-in-use':
-                      registerError =
-                          "⚠️ Un avventuriero è già registrato con questa pergamena.";
-                      break;
-
-                    case 'weak-password':
-                      registerError =
-                          "⚠️ La parola segreta è troppo debole.";
-                      break;
-
-                    case 'invalid-email':
-                      registerError =
-                          "⚠️ Il corvo non riesce a raggiungere questo indirizzo.";
-                      break;
-
-                    default:
-                      registerError =
-                          "⚠️ Impossibile completare la registrazione.";
-                  }
+                  registerError = switch (e.code) {
+                    'email-already-in-use' =>
+                      "⚠️ Un avventuriero è già registrato con questa pergamena.",
+                    'weak-password' =>
+                      "⚠️ La parola segreta è troppo debole.",
+                    'invalid-email' =>
+                      "⚠️ Il corvo non riesce a raggiungere questo indirizzo.",
+                    _ =>
+                      "⚠️ Impossibile completare la registrazione.",
+                  };
                 });
               }
             },
           ),
-
           const SizedBox(height: 20),
-
           const AtlasDivider(),
-
           const SizedBox(height: 20),
-
           AtlasGoogleButton(
-            onPressed: () {},
+            onPressed: () async {
+              try {
+                final credential = await ref
+                    .read(authControllerProvider)
+                    .loginWithGoogle();
+                final user = credential?.user;
+                debugPrint("GOOGLE REGISTER OK");
+                debugPrint(
+                  "User: ${user?.displayName}, ${user?.email}, ${user?.uid}",
+                );
+                if (!context.mounted) return;
+                context.go('/create-username');
+              } on FirebaseAuthException catch (e) {
+                debugPrint(
+                  "ERRORE GOOGLE REGISTER: ${e.code}",
+                );
+                if (!context.mounted) return;
+                setState(() {
+                  registerError = switch (e.code) {
+                    'account-exists-with-different-credential' =>
+                      '⚠️ Questo account esiste già con un altro metodo di accesso.',
+                    'invalid-credential' =>
+                      '⚠️ Credenziali Google non valide.',
+                    _ =>
+                      '⚠️ Impossibile completare accesso Google.',
+                  };
+                });
+              }
+            },
           ),
-
           const SizedBox(height: 12),
-
           AtlasDiscordButton(
             onPressed: () {},
           ),
-
           const SizedBox(height: 16),
-
           TextButton(
             onPressed: () {
               context.go('/');

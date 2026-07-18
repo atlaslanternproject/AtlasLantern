@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
-
 import '../../theme/atlas_colors.dart';
-
 class AtlasDivider extends StatelessWidget {
   final String text;
-
   const AtlasDivider({
     super.key,
     this.text = "oppure",
   });
-
   @override
   Widget build(BuildContext context) {
     return Row(

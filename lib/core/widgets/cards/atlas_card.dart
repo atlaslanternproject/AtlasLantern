@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
-
 import '../../theme/atlas_colors.dart';
 import '../../theme/atlas_radius.dart';
 import '../../theme/atlas_spacing.dart';
-
 class AtlasCard extends StatelessWidget {
   final Widget child;
-
   const AtlasCard({
     super.key,
     required this.child,
   });
-
   @override
   Widget build(BuildContext context) {
     return Container(

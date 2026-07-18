@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
-
 import '../../theme/atlas_colors.dart';
 import '../../theme/atlas_radius.dart';
-
 class AtlasPrimaryButton extends StatelessWidget {
   final String text;
   final Widget? icon;
   final VoidCallback? onPressed;
   final bool loading;
-
   const AtlasPrimaryButton({
   super.key,
   required this.text,
@@ -16,7 +13,6 @@ class AtlasPrimaryButton extends StatelessWidget {
   this.loading = false,
   this.icon,
   });
-
   @override
   Widget build(BuildContext context) {
     return SizedBox(

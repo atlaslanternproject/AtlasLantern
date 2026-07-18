@@ -3,7 +3,6 @@
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
-
 /// Default [FirebaseOptions] for use with your Firebase apps.
 ///
 /// Example:
@@ -39,7 +38,6 @@ class DefaultFirebaseOptions {
         );
     }
   }
-
   static const FirebaseOptions web = FirebaseOptions(
     apiKey: 'AIzaSyCBSFLNvN9mkpahvSDBYFw8n82DxCiGyLs',
     appId: '1:960894262813:web:ac0c847365e399f401b0f4',
@@ -49,7 +47,6 @@ class DefaultFirebaseOptions {
     storageBucket: 'atlaslantern-533e8.firebasestorage.app',
     measurementId: 'G-3YDKK3SJRG',
   );
-
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyD8gHvyd1mO5yMKpZ8BWAO2ZS82LgvjKcs',
     appId: '1:960894262813:android:699928efbb7cc7e101b0f4',
@@ -57,7 +54,6 @@ class DefaultFirebaseOptions {
     projectId: 'atlaslantern-533e8',
     storageBucket: 'atlaslantern-533e8.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyB2bW7_18ORGXWbH0SDMbwbqTsjgfTlXSU',
     appId: '1:960894262813:ios:dbe4c9e776813d5901b0f4',
@@ -67,7 +63,6 @@ class DefaultFirebaseOptions {
     iosClientId: '960894262813-v9l6f93nn95c7rpsksl0f9p0o3kb0ibo.apps.googleusercontent.com',
     iosBundleId: 'com.example.atlaslanternFlutter',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyB2bW7_18ORGXWbH0SDMbwbqTsjgfTlXSU',
     appId: '1:960894262813:ios:dbe4c9e776813d5901b0f4',
@@ -77,7 +72,6 @@ class DefaultFirebaseOptions {
     iosClientId: '960894262813-v9l6f93nn95c7rpsksl0f9p0o3kb0ibo.apps.googleusercontent.com',
     iosBundleId: 'com.example.atlaslanternFlutter',
   );
-
   static const FirebaseOptions windows = FirebaseOptions(
     apiKey: 'AIzaSyCBSFLNvN9mkpahvSDBYFw8n82DxCiGyLs',
     appId: '1:960894262813:web:a74ada689913905801b0f4',
