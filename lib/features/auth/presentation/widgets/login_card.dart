@@ -70,14 +70,6 @@ class LoginCard extends StatelessWidget {
 
           const SizedBox(height: 12),
 
-const Text(
-  "VERSIONE NUOVA",
-  style: TextStyle(
-    color: Colors.yellow,
-    fontSize: 30,
-  ),
-),
-
           AtlasDiscordButton(
             onPressed: () {},
           ),
