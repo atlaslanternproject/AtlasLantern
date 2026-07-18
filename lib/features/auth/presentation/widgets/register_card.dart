@@ -86,7 +86,7 @@ class RegisterCard extends StatelessWidget {
             child: const Text(
               "Hai già un account? Accedi",
             ),
-          ),
+        ),
         ],
       ),
     );
