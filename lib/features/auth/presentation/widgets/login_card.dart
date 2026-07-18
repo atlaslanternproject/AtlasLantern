@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:go_router/go_router.dart';
 import '../../../../core/widgets/buttons/atlas_discord_button.dart';
 import '../../../../core/widgets/buttons/atlas_google_button.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
@@ -77,9 +77,11 @@ class LoginCard extends StatelessWidget {
           const SizedBox(height: 20),
 
           TextButton(
-            onPressed: () {},
+            onPressed: () {
+              context.go('/register');
+            },
             child: const Text(
-              'Non hai un account? Registrati',
+              "Non hai un account? Registrati",
             ),
           ),
         ],

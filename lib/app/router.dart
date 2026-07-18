@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../features/auth/presentation/pages/auth_page.dart';
+import '../features/auth/presentation/pages/register_page.dart';
 
 final atlasRouter = GoRouter(
   routes: [
@@ -8,6 +9,13 @@ final atlasRouter = GoRouter(
       path: '/',
       builder: (context, state) {
         return const AuthPage();
+      },
+    ),
+
+    GoRoute(
+      path: '/register',
+      builder: (context, state) {
+        return const RegisterPage();
       },
     ),
   ],
