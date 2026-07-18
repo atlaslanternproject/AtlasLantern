@@ -334,43 +334,76 @@ class _LoginCardState extends ConsumerState<LoginCard> {
 
 
 
-          AtlasGoogleButton(
+                    AtlasGoogleButton(
 
             onPressed: () async {
+
               try {
-                await ref.read(authControllerProvider).loginWithGoogle();
+
+                await ref
+                    .read(authControllerProvider)
+                    .loginWithGoogle();
+
+
+                final user = FirebaseAuth.instance.currentUser;
+
 
                 debugPrint("LOGIN GOOGLE OK");
 
-              } on FirebaseAuthException catch (e) {
+                debugPrint(
+                  "User: ${user?.displayName}, Email: ${user?.email}, UID: ${user?.uid}",
+                );
 
-                debugPrint("ERRORE LOGIN GOOGLE: ${e.code}");
 
                 if (!context.mounted) return;
 
+
+                context.go('/home');
+
+
+              } on FirebaseAuthException catch (e) {
+
+
+                debugPrint(
+                  "ERRORE LOGIN GOOGLE: ${e.code}",
+                );
+
+
+                if (!context.mounted) return;
+
+
                 setState(() {
 
+
                   loginError = switch (e.code) {
+
 
                     'account-exists-with-different-credential' =>
 
                       '⚠️ Questo account è già associato a un altro metodo di accesso.',
 
+
                     'invalid-credential' =>
 
                       '⚠️ Credenziali non valide. Riprova.',
+
 
                     _ =>
 
                       '⚠️ Accesso negato. Riprova.',
 
+
                   };
+
 
                 });
 
+
               }
 
-            },),
+            },
+
+          ),
 
 
 

@@ -37,29 +37,43 @@ class AuthRepository {
 
   Future<UserCredential?> signInWithGoogle() async {
 
-    final GoogleSignInAccount? googleUser =
-        await GoogleSignIn().signIn();
+  print("GOOGLE LOGIN START");
 
-    if (googleUser == null) {
-      return null;
-    }
+  final GoogleSignInAccount? googleUser =
+      await GoogleSignIn().signIn();
 
+  print("ACCOUNT: $googleUser");
 
-    final GoogleSignInAuthentication googleAuth =
-        await googleUser.authentication;
-
-
-    final credential =
-        GoogleAuthProvider.credential(
-      accessToken: googleAuth.accessToken,
-      idToken: googleAuth.idToken,
-    );
-
-
-    return await _firebaseAuth.signInWithCredential(
-      credential,
-    );
+  if (googleUser == null) {
+    print("ACCOUNT NULL");
+    return null;
   }
+
+
+  final GoogleSignInAuthentication googleAuth =
+      await googleUser.authentication;
+
+  print("TOKEN: ${googleAuth.idToken}");
+
+
+  final credential =
+      GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+
+  print("CREDENTIAL CREATED");
+
+
+  final result =
+      await _firebaseAuth.signInWithCredential(
+        credential,
+      );
+
+  print("FIREBASE USER: ${result.user}");
+
+  return result;
+}
 
 
   Future<void> signOut() async {
