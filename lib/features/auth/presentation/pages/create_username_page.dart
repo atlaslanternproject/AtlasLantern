@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
-class CreateUsernamePage extends StatefulWidget {
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:atlaslantern_flutter/features/profile/providers/user_provider.dart';
+class CreateUsernamePage extends ConsumerStatefulWidget {
   const CreateUsernamePage({
     super.key,
   });
   @override
-  State<CreateUsernamePage> createState() =>
+  ConsumerState<CreateUsernamePage> createState() =>
       _CreateUsernamePageState();
 }
 class _CreateUsernamePageState
-    extends State<CreateUsernamePage> {
+    extends ConsumerState<CreateUsernamePage> {
   final usernameController =
       TextEditingController();
   String? error;
@@ -57,7 +59,7 @@ class _CreateUsernamePageState
                   const Text(
                     'Continua',
                   ),
-              onPressed: () {
+              onPressed: () async {
                 final username =
                     usernameController.text.trim();
                 if (username.isEmpty) {
@@ -78,7 +80,27 @@ class _CreateUsernamePageState
                 if (!context.mounted) {
                   return;
                 }
+              try {
+                await ref
+                    .read(userRepositoryProvider)
+                    .createUsername(
+                      username: username,
+                    );
+                if (!context.mounted) return;
                 context.go('/home');
+              } catch (e) {
+                setState(() {
+                  if (e.toString().contains(
+                    'Username già in uso',
+                  )) {
+                    error =
+                      'Questo username è già in uso. Scegline un altro.';
+                  } else {
+                      error =
+                        'Errore durante la creazione dello username.';
+                  }
+                });
+              }
               },
             ),
           ],
