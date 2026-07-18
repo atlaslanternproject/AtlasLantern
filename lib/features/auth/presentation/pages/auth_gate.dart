@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../providers/auth_provider.dart';
-import 'login_page.dart';
+import 'auth_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 
@@ -16,7 +16,7 @@ class AuthGate extends ConsumerWidget {
       data: (user) {
 
         if (user == null) {
-          return const LoginPage();
+          return const AuthPage();
         }
 
         return const Scaffold(
