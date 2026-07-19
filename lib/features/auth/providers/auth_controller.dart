@@ -50,6 +50,7 @@ class AuthController {
     return await _repository.signInWithGoogle();
   }
   Future<UserCredential> register({
+    required String username,
     required String email,
     required String password,
   }) async {
@@ -58,6 +59,7 @@ class AuthController {
           email: email,
           password: password,
         );
+    await _userRepository.createUsername(username: username);
     await credential.user?.sendEmailVerification();
     return credential;
   }

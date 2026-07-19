@@ -139,6 +139,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                 await ref
                     .read(authControllerProvider)
                     .register(
+                      username: usernameController.text.trim(),
                       email: emailController.text.trim(),
                       password: passwordController.text,
                     );

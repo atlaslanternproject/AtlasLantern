@@ -121,9 +121,9 @@ class _LoginCardState extends ConsumerState<LoginCard> {
                   if (!context.mounted) return;
                   if (refreshedUser != null &&
                       !refreshedUser.emailVerified) {
-                    context.go('/home');
-                  } else {
                     context.go('/verify-email');
+                  } else {
+                    context.go('/home');
                   }
               } on FirebaseAuthException catch (e) {
                 debugPrint(
