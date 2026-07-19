@@ -10,10 +10,9 @@ import '../../../../core/widgets/cards/atlas_card.dart';
 import '../../../../core/widgets/common/atlas_divider.dart';
 import '../../../../core/widgets/inputs/atlas_password_field.dart';
 import '../../../../core/widgets/inputs/atlas_text_field.dart';
+import '../../../../core/storage/remember_me_storage.dart';
 class LoginCard extends ConsumerStatefulWidget {
-  const LoginCard({
-    super.key,
-  });
+  const LoginCard({super.key});
   @override
   ConsumerState<LoginCard> createState() => _LoginCardState();
 }
@@ -21,11 +20,91 @@ class _LoginCardState extends ConsumerState<LoginCard> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   String? loginError;
+  bool rememberMe = false;
+  bool loading = false;
   @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
+  }
+  Future<void> login() async {
+    if (loading) return;
+    setState(() {
+      loading = true;
+      loginError = null;
+    });
+    try {
+      await RememberMeStorage.save(rememberMe);
+      debugPrint(
+        "REMEMBER SALVATO: $rememberMe"
+      );
+      final credential = await ref
+          .read(authControllerProvider)
+          .loginWithEmailorUsername(
+            identifier: emailController.text.trim(),
+            password: passwordController.text,
+          );
+      final user = credential.user;
+      await user?.reload();
+      final refreshedUser = FirebaseAuth.instance.currentUser;
+      debugPrint(
+        "LOGIN OK: ${refreshedUser?.email}",
+      );
+      if (!mounted) return;
+      if (refreshedUser == null) {
+        return;
+      }
+      if (!refreshedUser.emailVerified) {
+        context.go('/verify-email');
+      } else {
+        context.go('/home');
+      }
+    } on FirebaseAuthException catch (e) {
+      debugPrint(
+        "ERRORE LOGIN: ${e.code}",
+      );
+      if (!mounted) return;
+      setState(() {
+        loginError = switch (e.code) {
+          'user-not-found' =>
+            '⚠️ Nessun avventuriero trovato con queste credenziali.',
+          'wrong-password' =>
+            '⚠️ La parola segreta non apre la porta della taverna.',
+          'invalid-email' =>
+            '⚠️ Questa email non sembra valida.',
+          _ =>
+            '⚠️ Accesso negato. Riprova.',
+        };
+      });
+    } finally {
+      if (mounted) {
+        setState(() {
+          loading = false;
+        });
+      }
+    }
+  }
+  Future<void> loginGoogle() async {
+    try {
+      await ref
+          .read(authControllerProvider)
+          .loginWithGoogle();
+      final user = FirebaseAuth.instance.currentUser;
+      debugPrint(
+        "LOGIN GOOGLE OK: ${user?.email}",
+      );
+      if (!mounted) return;
+      context.go('/home');
+    } on FirebaseAuthException catch (e) {
+      debugPrint(
+        "ERRORE LOGIN GOOGLE: ${e.code}",
+      );
+      if (!mounted) return;
+      setState(() {
+        loginError = '⚠️ Accesso Google fallito.';
+      });
+    }
   }
   @override
   Widget build(BuildContext context) {
@@ -41,154 +120,78 @@ class _LoginCardState extends ConsumerState<LoginCard> {
               color: Colors.white,
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height:24),
           AtlasTextField(
-            hintText: 'Immettere Email o Username',
-            controller: emailController,
-            prefixIcon: Icons.person_outline,
-            onChanged: (_) {
+            hintText:'Immettere Email o Username',
+            controller:emailController,
+            prefixIcon:Icons.person_outline,
+            onChanged:(_){
               setState(() {
-                loginError = null;
+                loginError=null;
               });
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height:16),
           AtlasPasswordField(
-            hintText: 'Password',
-            controller: passwordController,
+            hintText:'Password',
+            controller:passwordController,
           ),
-          const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton(
-              onPressed: () {},
-              child: const Text(
-                'Password dimenticata?',
+          Row(
+            children:[
+              Checkbox(
+                value:rememberMe,
+                onChanged:(value){
+                  setState(() {
+                    rememberMe=value ?? false;
+                  });
+                },
               ),
-            ),
-          ),
-          if (loginError != null) ...[
-            const SizedBox(height: 4),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: Colors.red.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: Colors.redAccent.withValues(alpha: 0.4),
+              const Text(
+                'Rimani connesso',
+                style:TextStyle(
+                  color:Colors.white70,
                 ),
               ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Icon(
-                    Icons.warning_amber_rounded,
-                    color: Colors.redAccent,
-                    size: 22,
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      loginError!,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                      ),
-                    ),
-                  ),
-                ],
+            ],
+          ),
+          if(loginError!=null)
+            Container(
+              margin:const EdgeInsets.only(top:8),
+              padding:const EdgeInsets.all(12),
+              decoration:BoxDecoration(
+                color:Colors.red.withValues(alpha:0.12),
+                borderRadius:BorderRadius.circular(12),
+              ),
+              child:Text(
+                loginError!,
+                style:const TextStyle(
+                  color:Colors.white,
+                ),
               ),
             ),
-          ],
-          const SizedBox(height: 12),
+          const SizedBox(height:16),
           AtlasPrimaryButton(
-            text: 'Accedi',
-            onPressed: () async {
-              setState(() {
-                loginError = null;
-              });
-              try {
-                 final credential = await ref
-                    .read(authControllerProvider)
-                    .loginWithEmailorUsername(
-                      identifier: emailController.text.trim(),
-                      password: passwordController.text,
-                    );
-                  final user = credential.user;
-                  await user?.reload();
-                  final refreshedUser =
-                      FirebaseAuth.instance.currentUser;
-                  if (!context.mounted) return;
-                  if (refreshedUser != null &&
-                      !refreshedUser.emailVerified) {
-                    context.go('/verify-email');
-                  } else {
-                    context.go('/home');
-                  }
-              } on FirebaseAuthException catch (e) {
-                debugPrint(
-                  "ERRORE LOGIN: ${e.code}",
-                );
-                if (!context.mounted) return;
-                setState(() {
-                  loginError = switch (e.code) {
-                    'user-not-found' =>
-                      '⚠️ Nessun avventuriero trovato con queste credenziali.',
-                    'wrong-password' =>
-                      '⚠️ La parola segreta non apre la porta della taverna.',
-                    'invalid-email' =>
-                      '⚠️ Questa email non sembra una pergamena valida.',
-                    _ =>
-                      '⚠️ Accesso negato. Riprova.',
-                  };
-                });
-              }
-            },
+            text:loading
+                ? 'Accesso...'
+                : 'Accedi',
+            onPressed:loading
+                ? null
+                : login,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height:20),
           const AtlasDivider(),
-          const SizedBox(height: 20),
-                    AtlasGoogleButton(
-            onPressed: () async {
-              try {
-                await ref
-                    .read(authControllerProvider)
-                    .loginWithGoogle();
-                final user = FirebaseAuth.instance.currentUser;
-                debugPrint("LOGIN GOOGLE OK");
-                debugPrint(
-                  "User: ${user?.displayName}, Email: ${user?.email}, UID: ${user?.uid}",
-                );
-                if (!context.mounted) return;
-                context.go('/home');
-              } on FirebaseAuthException catch (e) {
-                debugPrint(
-                  "ERRORE LOGIN GOOGLE: ${e.code}",
-                );
-                if (!context.mounted) return;
-                setState(() {
-                  loginError = switch (e.code) {
-                    'account-exists-with-different-credential' =>
-                      '⚠️ Questo account è già associato a un altro metodo di accesso.',
-                    'invalid-credential' =>
-                      '⚠️ Credenziali non valide. Riprova.',
-                    _ =>
-                      '⚠️ Accesso negato. Riprova.',
-                  };
-                });
-              }
-            },
+          const SizedBox(height:20),
+          AtlasGoogleButton(
+            onPressed:loginGoogle,
           ),
-          const SizedBox(height: 12),
-          AtlasDiscordButton(
-            onPressed: () {},
-          ),
-          const SizedBox(height: 20),
+          const SizedBox(height:12),
+          const AtlasDiscordButton(),
+          const SizedBox(height:20),
           TextButton(
-            onPressed: () {
+            onPressed:(){
               context.go('/register');
             },
-            child: const Text(
+            child:const Text(
               "Non hai un account? Registrati",
             ),
           ),
