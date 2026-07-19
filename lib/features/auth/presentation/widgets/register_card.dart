@@ -10,6 +10,7 @@ import '../../../../core/widgets/cards/atlas_card.dart';
 import '../../../../core/widgets/common/atlas_divider.dart';
 import '../../../../core/widgets/inputs/atlas_password_field.dart';
 import '../../../../core/widgets/inputs/atlas_text_field.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 class RegisterCard extends ConsumerStatefulWidget {
   const RegisterCard({
     super.key,
@@ -179,7 +180,16 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                   "User: ${user?.displayName}, ${user?.email}, ${user?.uid}",
                 );
                 if (!context.mounted) return;
+                final doc = await FirebaseFirestore.instance
+                    .collection('players')
+                    .doc(user!.uid)
+                    .get();
+                if (!context.mounted) return;
+                if (doc.exists) {
+                  context.go('/home');
+                } else {
                 context.go('/create-username');
+                }
               } on FirebaseAuthException catch (e) {
                 debugPrint(
                   "ERRORE GOOGLE REGISTER: ${e.code}",

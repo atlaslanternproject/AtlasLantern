@@ -43,11 +43,25 @@ class UserRepository {
         .doc(user.uid)
         .set({
       'username': username.trim(),
-      'usernameLower':
-          normalizedUsername,
+      'usernameLower': normalizedUsername,
       'email': user.email,
-      'createdAt':
-          FieldValue.serverTimestamp(),
+      'createdAt': FieldValue.serverTimestamp(),
     });
+  }
+  Future<String?> getEmailFromUsername({
+    required String username,
+  }) async {
+    final normalizedUsername =
+        username.trim().toLowerCase();
+    final snapshot = await _firestore
+        .collection('players')
+        .where('usernameLower',
+            isEqualTo: normalizedUsername)
+        .limit(1)
+        .get();
+    if (snapshot.docs.isEmpty) {
+      return null;
+    } 
+    return snapshot.docs.first.data()['email'] as String?;
   }
 }

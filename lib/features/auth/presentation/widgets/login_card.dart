@@ -43,7 +43,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           ),
           const SizedBox(height: 24),
           AtlasTextField(
-            hintText: 'Email o Username',
+            hintText: 'Immettere Email o Username',
             controller: emailController,
             prefixIcon: Icons.person_outline,
             onChanged: (_) {
@@ -108,15 +108,23 @@ class _LoginCardState extends ConsumerState<LoginCard> {
                 loginError = null;
               });
               try {
-                await ref
+                 final credential = await ref
                     .read(authControllerProvider)
-                    .login(
-                      email: emailController.text.trim(),
+                    .loginWithEmailorUsername(
+                      identifier: emailController.text.trim(),
                       password: passwordController.text,
                     );
-                debugPrint(
-                  "LOGIN OK",
-                );
+                  final user = credential.user;
+                  await user?.reload();
+                  final refreshedUser =
+                      FirebaseAuth.instance.currentUser;
+                  if (!context.mounted) return;
+                  if (refreshedUser != null &&
+                      !refreshedUser.emailVerified) {
+                    context.go('/home');
+                  } else {
+                    context.go('/verify-email');
+                  }
               } on FirebaseAuthException catch (e) {
                 debugPrint(
                   "ERRORE LOGIN: ${e.code}",
