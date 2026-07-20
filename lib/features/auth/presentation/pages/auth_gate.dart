@@ -3,14 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../providers/auth_provider.dart';
 import 'auth_page.dart';
-class AuthGate extends ConsumerWidget {
+import 'package:atlaslantern_flutter/features/home/presentation/pages/home_page.dart';
+class AuthGate extends ConsumerStatefulWidget {
   const AuthGate({
     super.key,
   });
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AuthGate> createState() => _AuthGateState();
+  }
+  class _AuthGateState extends ConsumerState<AuthGate> {
+    @override
+    Widget build(BuildContext context) {
     final authState = ref.watch(authStateProvider);
-
     return authState.when(
       loading: () {
         return const Scaffold(
@@ -59,13 +63,13 @@ class AuthGate extends ConsumerWidget {
               Remember me serve solo
               per il prossimo avvio.
             */
-            return const Scaffold(
-              body: Center(
-                child: Text(
-                  'AtlasLantern Home',
-                ),
-              ),
-            );
+            if (!rememberMe) {
+              WidgetsBinding.instance.addPostFrameCallback((_) async {
+                await ref.read(authRepositoryProvider).signOut();
+              });
+              return const AuthPage();
+            }
+            return const HomePage();
           },
         );
       },
