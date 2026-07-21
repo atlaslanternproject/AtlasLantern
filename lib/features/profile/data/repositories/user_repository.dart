@@ -64,4 +64,18 @@ class UserRepository {
     } 
     return snapshot.docs.first.data()['email'] as String?;
   }
+  Future<String?> getUsernameFromUid({
+    required String uid,
+  }) async {
+    final snapshot =
+      await _firestore
+        .collection('players')
+        .doc(uid)
+        .get();
+    if (!snapshot.exists) {
+      return null;
+    }
+    final data =snapshot.data();
+    return data?['username'] as String?;
+    }
 }

@@ -87,27 +87,6 @@ class _LoginCardState extends ConsumerState<LoginCard> {
       }
     }
   }
-  Future<void> loginGoogle() async {
-    try {
-      await ref
-          .read(authControllerProvider)
-          .loginWithGoogle();
-      final user = FirebaseAuth.instance.currentUser;
-      debugPrint(
-        "LOGIN GOOGLE OK: ${user?.email}",
-      );
-      if (!mounted) return;
-      context.go('/home');
-    } on FirebaseAuthException catch (e) {
-      debugPrint(
-        "ERRORE LOGIN GOOGLE: ${e.code}",
-      );
-      if (!mounted) return;
-      setState(() {
-        loginError = '⚠️ Accesso Google fallito.';
-      });
-    }
-  }
   @override
   Widget build(BuildContext context) {
     return AtlasCard(
@@ -240,7 +219,9 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           const AtlasDivider(),
           const SizedBox(height: 20),
           AtlasGoogleButton(
-            onPressed: loginGoogle,
+            onPressed: () {
+              context.go('/google-auth');
+            },             
           ),
           const SizedBox(height: 12),
           const AtlasDiscordButton(),

@@ -16,6 +16,7 @@ class _CreateUsernamePageState
   final usernameController =
       TextEditingController();
   String? error;
+  bool loading = false;
   @override
   void dispose() {
     usernameController.dispose();
@@ -46,6 +47,11 @@ class _CreateUsernamePageState
             TextField(
               controller:
                   usernameController,
+                  onChanged: (_) {
+                    setState(() {
+                      error = null;
+                    });
+                  },
               decoration: InputDecoration(
                 hintText:
                     'Username',
@@ -60,22 +66,36 @@ class _CreateUsernamePageState
                     'Continua',
                   ),
               onPressed: () async {
+                setState(() {
+                 loading = true;
+                 error = null; 
+                });
                 final username =
                     usernameController.text.trim();
                 if (username.isEmpty) {
                   setState(() {
                     error =
                         'Inserisci un username';
+                        loading = false;
                   });
                   return;
                 }
-                final user =
-                    FirebaseAuth.instance.currentUser;
+                final user = FirebaseAuth.instance.currentUser;
+                debugPrint(
+                  "CREATE USERNAME CURRENT USER:${user?.uid}",
+                );
+                if (user == null) {
+                  setState(() {
+                    error = 'Utente Google non trovato. Riprova';
+                    loading = false;
+                  });
+                  return;
+                }
                 debugPrint(
                   'USERNAME CREATO: $username',
                 );
                 debugPrint(
-                  'USER FIREBASE: ${user?.uid}',
+                  'USER FIREBASE: ${user.uid}',
                 );
                 if (!context.mounted) {
                   return;
@@ -86,6 +106,9 @@ class _CreateUsernamePageState
                     .createUsername(
                       username: username,
                     );
+                setState(() {
+                  loading = false;
+                });
                 if (!context.mounted) return;
                 context.go('/home');
               } catch (e) {
@@ -96,8 +119,7 @@ class _CreateUsernamePageState
                     error =
                       'Questo username è già in uso. Scegline un altro.';
                   } else {
-                      error =
-                        'Errore durante la creazione dello username.';
+                      error = e.toString();
                   }
                 });
               }
