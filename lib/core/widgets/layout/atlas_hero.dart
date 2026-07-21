@@ -5,13 +5,15 @@ class AtlasHero extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       children: [
-        SizedBox(height: 32),
-        SizedBox(
-          height: 180,
+        const SizedBox(height: 2),
+        Image.asset(
+          'assets/branding/banner_login.png',
+          width: MediaQuery.of(context).size.width * 1.5,
+          fit: BoxFit.contain,
         ),
-        SizedBox(height: 20),
+        const SizedBox(height: 20),
       ],
     );
   }

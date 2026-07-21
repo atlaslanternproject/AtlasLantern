@@ -8,18 +8,30 @@ class AuthPage extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: AtlasBackground(
         child: SafeArea(
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                AtlasHero(),
-                SizedBox(height: 12),
-                LoginCard(),
-                SizedBox(height: 40),
-              ],
-            ),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: constraints.maxHeight,
+                  ),
+                  child: IntrinsicHeight(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const AtlasHero(),
+                        const SizedBox(height: 12),
+                        const LoginCard(),
+                        const SizedBox(height: 40),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
         ),
       ),
