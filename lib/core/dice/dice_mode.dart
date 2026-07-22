@@ -1,0 +1,4 @@
+enum DiceMode {
+  automatic,
+  manual,
+}

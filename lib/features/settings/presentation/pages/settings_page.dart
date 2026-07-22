@@ -1,15 +1,34 @@
+import 'package:atlaslantern_flutter/features/settings/presentation/widgets/gameplay/dice_mode_selector.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../widgets/about/about_module.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/widgets/layout/atlas_background.dart';
 import '../widgets/settings_section.dart';
 import '../widgets/settings_tile.dart';
 import '../widgets/account/logout_button.dart';
-class SettingsPage extends StatelessWidget {
+import '../../../../core/dice/dice_mode.dart';
+import '../../provider/settings_provider.dart';
+String diceModeLabel(DiceMode mode) {
+  switch (mode) {
+    case DiceMode.automatic:
+      return 'Automatico';
+
+    case DiceMode.manual:
+      return 'Manuale';
+  }
+}
+class SettingsPage extends ConsumerWidget {
   const SettingsPage({
     super.key,
   });
   @override
-  Widget build(BuildContext context) {
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+    ) {
+    ref.watch(
+      settingsLoaderProvider,
+    );
     return Scaffold(
       body: AtlasBackground(
         child: SafeArea(
@@ -43,17 +62,8 @@ class SettingsPage extends StatelessWidget {
                 title: 'Gameplay',
                 icon: Icons.casino_outlined,
                 child: Column(
-                  children: [
-                    SettingsTitle(
-                      icon: Icons.casino,
-                      title: 'Lancio dadi',
-                      subtitle: 'Automatico',
-                    ),
-                    SettingsTitle(
-                      icon: Icons.straighten,
-                      title: 'Sistema misura',
-                      subtitle: 'Metri',
-                    ),
+                  children:[
+                    const DiceModeSelector(),
                   ],
                 ),
               ),

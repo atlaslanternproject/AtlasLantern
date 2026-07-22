@@ -1,0 +1,26 @@
+import '../../../core/dice/dice_mode.dart';
+import 'local_settings_storage.dart';
+class UserSettingsRepository {
+  final LocalSettingsStorage storage;
+  UserSettingsRepository(
+    this.storage,
+  );
+  static const String _diceModeKey = 'dice_mode';
+  Future<void> saveDiceMode(
+    DiceMode mode,
+  ) async {
+    await storage.writeString(
+      _diceModeKey,
+      mode.name,
+    );
+  }
+  Future<DiceMode> getDiceMode() async {
+    final value = await storage.readString(
+      _diceModeKey,
+    );
+    if(value == DiceMode.manual.name) {
+      return DiceMode.manual;
+    }
+    return DiceMode.manual;
+  }
+}
