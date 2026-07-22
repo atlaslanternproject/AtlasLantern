@@ -1,45 +1,31 @@
-// Home page temporanea
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-class HomePage extends StatelessWidget {
+import '../../../../core/widgets/navigation/atlas_bottom_bar.dart';
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
   @override
+  State<HomePage> createState() => _HomePageState();
+}
+class _HomePageState extends State<HomePage> {
+  int currentIndex = 0;
+  final pages = const [
+    Center(child: Text('HOME')),
+    Center(child: Text('PERSONAGGI')),
+    Center(child: Text('CAMPAGNE')),
+    Center(child: Text('COMPENDIO')),
+    Center(child: Text('IMPOSTAZIONI')),
+  ];
+  @override
   Widget build(BuildContext context) {
-    final user = FirebaseAuth.instance.currentUser;
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('AtlasLantern'),
-        centerTitle: true,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(
-              Icons.auto_awesome,
-              size: 80,
-            ),
-            const SizedBox(height: 24),
-            const Text(
-              'Login completato!',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              user?.displayName ?? 'Utente Google',
-            ),
-            Text(
-              user?.email ?? '',
-            ),
-            const SizedBox(height: 20),
-            SelectableText(
-              user?.uid ?? 'No UID',
-            ),
-          ],
-        ),
+      body: pages[currentIndex],
+
+      bottomNavigationBar: AtlasBottomBar(
+        currentIndex: currentIndex,
+        onTap: (index) {
+          setState(() {
+            currentIndex = index;
+          });
+        },
       ),
     );
   }
