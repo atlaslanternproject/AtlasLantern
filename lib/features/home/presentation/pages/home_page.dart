@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/widgets/navigation/atlas_bottom_bar.dart';
+import '../../../settings/presentation/pages/settings_page.dart';
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
   @override
@@ -12,7 +13,7 @@ class _HomePageState extends State<HomePage> {
     Center(child: Text('PERSONAGGI')),
     Center(child: Text('CAMPAGNE')),
     Center(child: Text('COMPENDIO')),
-    Center(child: Text('IMPOSTAZIONI')),
+    SettingsPage(),
   ];
   @override
   Widget build(BuildContext context) {
