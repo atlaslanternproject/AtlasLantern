@@ -18,8 +18,8 @@ class UserSettingsRepository {
     final value = await storage.readString(
       _diceModeKey,
     );
-    if(value == DiceMode.manual.name) {
-      return DiceMode.manual;
+    if(value == DiceMode.automatic.name) {
+      return DiceMode.automatic;
     }
     return DiceMode.manual;
   }

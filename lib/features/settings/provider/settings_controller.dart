@@ -1,26 +1,27 @@
-import '../../../../core/dice/dice_mode.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/dice/dice_mode.dart';
 import '../data/user_settings_repository.dart';
-class SettingsController {
-  final UserSettingsRepository repository;
-  SettingsController(
-    this.repository,
-  );
-  DiceMode diceMode = DiceMode.manual;
+import 'settings_provider.dart';
+class SettingsController
+    extends Notifier<DiceMode> {
+  UserSettingsRepository get repository =>
+      ref.read(
+        userSettingsRepositoryProvider,
+      );
+  @override
+  DiceMode build() {
+    return DiceMode.manual;
+  }
   Future<void> loadSettings() async {
-    diceMode = await repository.getDiceMode();
+    state =
+        await repository.getDiceMode();
   }
   Future<void> setDiceMode(
     DiceMode mode,
   ) async {
-    diceMode = mode;
-
+    state = mode;
     await repository.saveDiceMode(
       mode,
-    );
-  }
-  Future<void> saveSettings() async {
-    await repository.saveDiceMode(
-      diceMode,
     );
   }
 }

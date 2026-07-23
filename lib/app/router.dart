@@ -7,6 +7,7 @@ import '../features/auth/presentation/pages/verify_email_page.dart';
 import '../features/auth/presentation/pages/create_username_page.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../features/auth/presentation/pages/google_auth.dart';
+import '../features/settings/presentation/pages/gameplay_settings_page.dart';
 final atlasRouter = GoRouter(
   initialLocation: '/',
   redirect:(context, state) async {
@@ -67,6 +68,18 @@ final atlasRouter = GoRouter(
       path: '/home',
       builder: (context, state) {
         return const HomePage();
+      },
+    ),
+    GoRoute(
+      path: '/settings/gameplay',
+      builder: (context, state) {
+        return const GameplaySettingsPage();
+      },
+    ),
+    GoRoute(
+      path: '/settings/gameplay',
+      builder: (context, state) {
+        return const GameplaySettingsPage();
       },
     ),
   ],

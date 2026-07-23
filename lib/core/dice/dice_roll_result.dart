@@ -10,4 +10,12 @@ class DiceRollResult {
     required this.modifier,
     required this.total,
   });
+  bool get isCritical {
+    return diceType == DiceType.d20 &&
+        naturalRoll == 20;
+  }
+  bool get isCriticalFailure {
+    return diceType == DiceType.d20 &&
+        naturalRoll == 1;
+  }
 }

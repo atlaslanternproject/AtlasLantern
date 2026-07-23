@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/dice/dice_mode.dart';
 import '../data/local_settings_storage.dart';
 import '../data/user_settings_repository.dart';
 import 'settings_controller.dart';
@@ -16,20 +17,14 @@ final userSettingsRepositoryProvider =
   );
 });
 final settingsControllerProvider =
-    Provider<SettingsController>((ref) {
-  final repository = ref.watch(
-    userSettingsRepositoryProvider,
-  );
-  return SettingsController(
-    repository,
-  );
-});
+    NotifierProvider<SettingsController, DiceMode>(
+  SettingsController.new,
+);
 final settingsLoaderProvider =
     FutureProvider<void>((ref) async {
   final controller =
       ref.read(
-        settingsControllerProvider,
+        settingsControllerProvider.notifier,
       );
-
   await controller.loadSettings();
 });
