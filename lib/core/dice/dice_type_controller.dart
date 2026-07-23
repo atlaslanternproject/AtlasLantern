@@ -5,13 +5,13 @@ class DiceTypeController extends Notifier<DiceType> {
   DiceType build() {
     return DiceType.d20;
   }
-  void setDiceType(
+  void select(
     DiceType type,
   ) {
     state = type;
   }
 }
-final diceTypeProvider =
+final selectedDiceProvider =
     NotifierProvider<DiceTypeController, DiceType>(
   DiceTypeController.new,
 );

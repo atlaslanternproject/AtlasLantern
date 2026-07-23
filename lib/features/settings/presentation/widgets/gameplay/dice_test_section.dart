@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/dice/dice_provider.dart';
 import '../../../../../core/dice/dice_type.dart';
-import '../../../../../core/dice/dice_type_controller.dart';
 import '../../../../../core/theme/atlas_colors.dart';
 import '../../../provider/settings_provider.dart';
 import '../../../../../core/dice/dice_mode.dart';
+import '../../../../../core/dice/dice_type_provider.dart';
 class DiceTestSection extends ConsumerStatefulWidget {
   const DiceTestSection({
     super.key,

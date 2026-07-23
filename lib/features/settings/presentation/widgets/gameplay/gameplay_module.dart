@@ -1,20 +1,68 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../../core/dice/dice_type.dart';
+import '../../../../../core/dice/dice_type_provider.dart';
+import '../../../../../core/dice/selector/dice_selector_page.dart';
 import 'dice_mode_selector.dart';
 import 'dice_test_section.dart';
-class GameplayModule extends StatelessWidget {
+class GameplayModule extends ConsumerWidget {
   const GameplayModule({
     super.key,
   });
   @override
-  Widget build(BuildContext context) {
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final selected =
+        ref.watch(
+          diceTypeProvider,
+        );
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: const [
-        DiceModeSelector(),
-        SizedBox(
+      crossAxisAlignment:
+          CrossAxisAlignment.stretch,
+      children: [
+        const DiceModeSelector(),
+        const SizedBox(
           height: 20,
         ),
-        DiceTestSection(),
+        ElevatedButton.icon(
+          icon:
+              const Icon(
+                Icons.casino,
+              ),
+          label:
+              Text(
+                "Scegli dado (${selected.name})",
+              ),
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) {
+                  return DiceSelectorPage(
+                    initialDice:
+                        selected,
+                    onSelected:
+                        (DiceType die) {
+                      ref
+                          .read(
+                            diceTypeProvider.notifier,
+                          )
+                          .select(
+                            die,
+                          );
+                    },
+                  );
+                },
+              ),
+            );
+          },
+        ),
+        const SizedBox(
+          height: 20,
+        ),
+        const DiceTestSection(),
       ],
     );
   }
