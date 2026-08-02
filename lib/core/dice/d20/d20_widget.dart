@@ -1,23 +1,24 @@
 import 'package:flutter/material.dart';
-import 'd20_painter.dart';
+import '../3d/dice_3d_viewer.dart';
 class D20Widget extends StatelessWidget {
   const D20Widget({
     super.key,
     required this.value,
     this.size = 180,
+    this.rotation = 0,
+    this.selected = false,
   });
   final int value;
   final double size;
+  final double rotation;
+  final bool selected;
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        painter: D20Painter(
-          value: value,
-        ),
-      ),
+    return Dice3DViewer(
+      assetPath: "assets/models/dice/d20.glb",
+      size: size,
+      autoRotate: selected,
+      cameraControls: selected,
     );
   }
 }

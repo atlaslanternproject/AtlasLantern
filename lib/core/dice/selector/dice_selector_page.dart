@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../dice_type.dart';
 import '../widgets/dice_visual.dart';
+import '../dice_picker.dart';
 class DiceSelectorPage extends StatefulWidget {
   const DiceSelectorPage({
     super.key,
@@ -16,15 +17,6 @@ class DiceSelectorPage extends StatefulWidget {
 class _DiceSelectorPageState
     extends State<DiceSelectorPage> {
   late PageController controller;
-  final dice = [
-    DiceType.d4,
-    DiceType.d6,
-    DiceType.d8,
-    DiceType.d10,
-    DiceType.d12,
-    DiceType.d20,
-    DiceType.d100,
-  ];
   bool isDiceAvailable(
     DiceType type,
   ) {
@@ -39,10 +31,7 @@ class _DiceSelectorPageState
   @override
   void initState() {
     super.initState();
-    index =
-        dice.indexOf(
-          widget.initialDice,
-        );
+    index = DicePicker.all.indexOf(widget.initialDice);
     controller =
         PageController(
           initialPage: index,
@@ -81,7 +70,7 @@ class _DiceSelectorPageState
             Expanded(
               child: PageView.builder(
                 controller: controller,
-                itemCount: dice.length,
+                itemCount: DicePicker.all.length,
                 onPageChanged: (value) {
                   setState(() {
                     index = value;
@@ -109,11 +98,10 @@ class _DiceSelectorPageState
                             Alignment.center,
                         children: [
                           DiceVisual(
-                            type:
-                                dice[i],
+                            type: DicePicker.all[i],
                           ),
                           if(!isDiceAvailable(
-                            dice[i],
+                            DicePicker.all[i],
                           ))
                             Container(
                               width: 150,
@@ -144,7 +132,7 @@ class _DiceSelectorPageState
               ),
             ),
             Text(
-              dice[index]
+              DicePicker.all[index]
                   .name
                   .toUpperCase(),
               style:
@@ -163,12 +151,12 @@ class _DiceSelectorPageState
             ElevatedButton(
               onPressed: () {
                 if(!isDiceAvailable(
-                  dice[index],
+                  DicePicker.all[index],
                 )) {
                   return;
                 }
                 widget.onSelected(
-                  dice[index],
+                  DicePicker.all[index],
                 );
                 Navigator.pop(
                   context,

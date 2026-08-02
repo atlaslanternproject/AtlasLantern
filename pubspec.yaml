@@ -29,6 +29,8 @@ environment:
 # versions available, run `flutter pub outdated`.
 dependencies:
   google_sign_in: ^6.2.1
+  flutter_3d_controller: ^2.0.2
+  model_viewer_plus: ^1.9.3
   flutter:
     sdk: flutter
 
@@ -68,6 +70,7 @@ flutter:
     - assets/branding/
     - assets/icons/
     - assets/artwork/
+    - assets/models/dice/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

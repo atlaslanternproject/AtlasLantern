@@ -1,53 +1,42 @@
 import 'package:flutter/material.dart';
+import '../d20/d20_widget.dart';
 import '../dice_type.dart';
 class DiceVisual extends StatelessWidget {
   const DiceVisual({
     super.key,
     required this.type,
+    this.value = 20,
+    this.size = 150,
+    this.rotation = 0,
+    this.selected = false,
   });
   final DiceType type;
+  final int value;
+  final double size;
+  final double rotation;
+  final bool selected;
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 150,
-      height: 150,
-      decoration: BoxDecoration(
-        color:
-            const Color(0xff162235),
-        borderRadius:
-            BorderRadius.circular(28),
-        border:
-            Border.all(
-              color:
-                  const Color(0xffD4AF37),
-              width:
-                  3,
+    switch (type) {
+      case DiceType.d20:
+        return D20Widget(
+          value: value,
+          size: size,
+          rotation: rotation,
+          selected: selected,
+        );
+      default:
+        return SizedBox(
+          width: size,
+          height: size,
+          child: const Center(
+            child: Icon(
+              Icons.lock_outline,
+              color: Color(0xffD4AF37),
+              size: 40,
             ),
-        boxShadow: const [
-          BoxShadow(
-            color:
-                Colors.black54,
-            blurRadius:
-                20,
-            spreadRadius:
-                5,
           ),
-        ],
-      ),
-      child: Center(
-        child: Text(
-          type.name.toUpperCase(),
-          style:
-              const TextStyle(
-            color:
-                Colors.white,
-            fontSize:
-                30,
-            fontWeight:
-                FontWeight.bold,
-          ),
-        ),
-      ),
-    );
+        );
+    }
   }
 }
