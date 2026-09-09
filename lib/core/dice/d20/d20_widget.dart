@@ -17,8 +17,8 @@ class D20Widget extends StatelessWidget {
     return Dice3DViewer(
       assetPath: "assets/models/dice/d20.glb",
       size: size,
-      autoRotate: selected,
-      cameraControls: selected,
+      autoRotate: false,
+      cameraControls: true,
     );
   }
 }

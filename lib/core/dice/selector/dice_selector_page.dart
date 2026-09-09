@@ -11,32 +11,33 @@ class DiceSelectorPage extends StatefulWidget {
   final DiceType initialDice;
   final Function(DiceType) onSelected;
   @override
-  State<DiceSelectorPage> createState() =>
-      _DiceSelectorPageState();
+  State<DiceSelectorPage> createState() => _DiceSelectorPageState();
 }
-class _DiceSelectorPageState
-    extends State<DiceSelectorPage> {
+class _DiceSelectorPageState extends State<DiceSelectorPage> {
   late PageController controller;
-  bool isDiceAvailable(
-    DiceType type,
-  ) {
-    switch(type) {
+  static const int _loopCount = 10000;
+  late int index;
+  bool isDiceAvailable(DiceType type) {
+    switch (type) {
       case DiceType.d20:
         return true;
       default:
         return false;
     }
   }
-  late int index;
+  DiceType getDiceAt(int page) {
+    return DicePicker.all[page % DicePicker.all.length];
+  }
   @override
   void initState() {
     super.initState();
-    index = DicePicker.all.indexOf(widget.initialDice);
-    controller =
-        PageController(
-          initialPage: index,
-          viewportFraction: .55,
-        );
+    final initialDiceIndex =
+        DicePicker.all.indexOf(widget.initialDice);
+    index = _loopCount ~/ 2 + initialDiceIndex;
+    controller = PageController(
+      initialPage: index,
+      viewportFraction: .55,
+    );
   }
   @override
   void dispose() {
@@ -44,12 +45,10 @@ class _DiceSelectorPageState
     super.dispose();
   }
   @override
-  Widget build(
-    BuildContext context,
-  ) {
+  Widget build(BuildContext context) {
+    final currentDice = getDiceAt(index);
     return Scaffold(
-      backgroundColor:
-          const Color(0xff08111F),
+      backgroundColor: const Color(0xff08111F),
       body: SafeArea(
         child: Column(
           children: [
@@ -70,58 +69,42 @@ class _DiceSelectorPageState
             Expanded(
               child: PageView.builder(
                 controller: controller,
-                itemCount: DicePicker.all.length,
+                itemCount: _loopCount,
                 onPageChanged: (value) {
                   setState(() {
                     index = value;
                   });
                 },
                 itemBuilder: (context, i) {
-                  final selected =
-                      i == index;
+                  final dice = getDiceAt(i);
+                  final selected = i == index;
                   return AnimatedScale(
-                    scale:
-                        selected
-                            ? 1.25
-                            : .75,
-                    duration:
-                        const Duration(
-                          milliseconds: 250,
-                        ),
+                    scale: selected ? 1.25 : .75,
+                    duration: const Duration(
+                      milliseconds: 250,
+                    ),
                     child: Opacity(
-                      opacity:
-                          selected
-                              ? 1
-                              : .45,
+                      opacity: selected ? 1 : .45,
                       child: Stack(
-                        alignment:
-                            Alignment.center,
+                        alignment: Alignment.center,
                         children: [
                           DiceVisual(
-                            type: DicePicker.all[i],
+                            type: dice,
+                            selected: selected,
                           ),
-                          if(!isDiceAvailable(
-                            DicePicker.all[i],
-                          ))
+                          if (!isDiceAvailable(dice))
                             Container(
                               width: 150,
                               height: 150,
-                              decoration:
-                                  BoxDecoration(
-                                color:
-                                    Colors.black45,
+                              decoration: BoxDecoration(
+                                color: Colors.black45,
                                 borderRadius:
-                                    BorderRadius.circular(
-                                      28,
-                                    ),
+                                    BorderRadius.circular(28),
                               ),
-                              child:
-                                  const Icon(
+                              child: const Icon(
                                 Icons.lock_outline,
-                                color:
-                                    Color(0xffD4AF37),
-                                size:
-                                    40,
+                                color: Color(0xffD4AF37),
+                                size: 40,
                               ),
                             ),
                         ],
@@ -132,17 +115,11 @@ class _DiceSelectorPageState
               ),
             ),
             Text(
-              DicePicker.all[index]
-                  .name
-                  .toUpperCase(),
-              style:
-                  const TextStyle(
-                color:
-                    Color(0xffD4AF37),
-                fontSize:
-                    26,
-                fontWeight:
-                    FontWeight.bold,
+              currentDice.name.toUpperCase(),
+              style: const TextStyle(
+                color: Color(0xffD4AF37),
+                fontSize: 26,
+                fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(
@@ -150,22 +127,15 @@ class _DiceSelectorPageState
             ),
             ElevatedButton(
               onPressed: () {
-                if(!isDiceAvailable(
-                  DicePicker.all[index],
-                )) {
+                if (!isDiceAvailable(currentDice)) {
                   return;
                 }
-                widget.onSelected(
-                  DicePicker.all[index],
-                );
-                Navigator.pop(
-                  context,
-                );
+                widget.onSelected(currentDice);
+                Navigator.pop(context);
               },
-              child:
-                  const Text(
-                    "Conferma",
-                  ),
+              child: const Text(
+                "Conferma",
+              ),
             ),
             const SizedBox(
               height: 40,
