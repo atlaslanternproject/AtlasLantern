@@ -19,9 +19,15 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
   late int index;
   bool isDiceAvailable(DiceType type) {
     switch (type) {
+      case DiceType.d4:
+      case DiceType.d6:
+      case DiceType.d8:
+      case DiceType.d10:
+      case DiceType.d12:
       case DiceType.d20:
         return true;
-      default:
+      case DiceType.d3:
+      case DiceType.d100:
         return false;
     }
   }

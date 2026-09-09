@@ -1,0 +1,24 @@
+import 'package:flutter/material.dart';
+import '../3d/dice_3d_viewer.dart';
+class D10Widget extends StatelessWidget {
+  const D10Widget({
+    super.key,
+    required this.value,
+    this.size = 180,
+    this.rotation = 0,
+    this.selected = false,
+  });
+  final int value;
+  final double size;
+  final double rotation;
+  final bool selected;
+  @override
+  Widget build(BuildContext context) {
+    return Dice3DViewer(
+      assetPath: "assets/models/dice/d10.glb",
+      size: size,
+      autoRotate: false,
+      cameraControls: true,
+    );
+  }
+}
