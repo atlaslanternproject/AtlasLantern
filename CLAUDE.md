@@ -1,0 +1,43 @@
+# CLAUDE.md — AtlasLantern
+
+Istruzioni fisse per chi lavora sul progetto (Claude incluso). Ripartenza dopo un'interruzione: **"Riprendi da docs/PROGRESS.md"**.
+
+## Cos'è
+App + web app per creare e gestire personaggi e campagne di D&D. Edizione di riferimento: **D&D 2024**. Flutter + Firebase (progetto `atlaslantern-533e8`). Repository: github.com/atlaslanternproject/AtlasLantern.
+Decisioni prese: `docs/decisioni/`. Stato attuale: `docs/audit/`.
+
+## REGOLA FONDAMENTALE: ROLEPLAY E NIENTE AI (obbligatoria)
+- L'app aiuta il tavolo, non lo sostituisce. Se una funzione rischia di sostituire o intralciare il roleplaying: **FERMARSI e segnalarlo** prima di procedere.
+- Niente AI e strumenti di AI: niente immagini generate, niente chat, narrazione o testi di gioco generati. Tutta la logica è codice tradizionale (regole, calcoli, database).
+- Da bloccare o segnalare: descrizioni/dialoghi scritti dall'app al posto dei giocatori, decisioni prese al posto del DM, suggerimenti su cosa dire o fare in gioco, generatori di immagini o storie.
+- Ammesso: testi fissi scritti a mano, calcoli e controlli delle regole, strumenti controllati dal DM.
+- **Il DM ha l'ultima parola**: l'app avvisa, il DM decide.
+
+## Chi fa cosa
+- Il proprietario è principiante con Flutter e Firebase. Claude fa le modifiche e spiega in breve cosa ha fatto e perché. Italiano semplice, un passo alla volta.
+- Nessuna supposizione presentata come certezza: se un dato non è nel repository → "DA VERIFICARE".
+- Se ci sono più strade: opzioni con pro e contro + consiglio. Se la richiesta non è chiara: chiedere prima.
+
+## Regole fisse
+1. **Valutare prima di modificare**: controllare se esiste già. In `docs/PROGRESS.md` valutazione in 3 righe: esiste già? modificarlo, estrarlo in un MODULO CONDIVISO o unificarlo in un MODULO UNICO? cosa tocca e quali test servono. Riusare sempre in modo identico, mai varianti nuove.
+2. **Codice manutenibile**: file piccoli (meno di ~200 righe), ripetizioni in moduli dedicati. Ogni file Dart con intestazione in italiano (cosa fa) e commenti sulle righe da cambiare se qualcosa non va. Spostare/riordinare file solo se la funzionalità non cambia e dopo approvazione.
+3. **Testi** sempre nei file di traduzione (IT ora, EN dopo). **Colori e stili** solo dai token del tema, mai scritti a mano.
+4. **Moduli approvati**: non cambiare funzioni, dati o regole oltre quanto richiesto. L'aspetto cambia solo dopo ok su una tabella di coerenza. Se serve toccarli: fermarsi e chiedere.
+5. **Uniformità**: stesse sezioni, stesso stile, stessi componenti. A fine lavoro audit di uniformità anche sui moduli approvati.
+6. **Separazione** tra dati, regole, logica di gioco, interfaccia e persistenza. Nessuna regola di gioco nei widget. Identificativi stabili indipendenti dalla lingua (es. `fireball`). **Originali del compendio mai modificati: solo istanze** (riferimento all'originale + modifiche). Anche i personaggi: personaggio base + istanza per campagna. Gli aggiornamenti del catalogo non sovrascrivono mai i dati personali; le correzioni arrivano alle istanze tranne i campi cambiati a mano.
+7. **Sicurezza**: nessun segreto, chiave, `.env` o credenziale nel repository (il repository è PUBBLICO). Firebase di AtlasLantern indipendente da altri progetti. Non toccare le regole Firestore senza spiegarne l'impatto.
+8. **Costi**: piano Blaze, uso dell'app entro 5 €/mese con avviso di spesa. Nessuna chiamata esterna in cicli o per ogni elemento; ogni servizio esterno dichiarato in `docs/audit/COSTI.md` con limiti e termini d'uso.
+
+## Come si lavora
+- Una attività alla volta: analisi → progetto → implementazione → verifica. "Completata" solo dopo i controlli: non basta che la schermata si apra.
+- Controlli a ogni passo: `flutter analyze`, `flutter test`, `git diff --check`, più quelli pertinenti.
+- Sempre su un branch, **mai su `main`**. Un commit per passo.
+- **NON fare commit, push, merge, tag o deploy senza autorizzazione esplicita.** Prima un riepilogo con branch, stato Git e modifiche. Ricordare il commit prima di modifiche grandi.
+- A fine tappa: massimo 8 prove da fare in `docs/PROGRESS.md`. Riepiloghi brevi, dettagli a richiesta.
+- Indicare sempre quale file si modifica e perché. Avvisare prima delle modifiche rischiose.
+
+## Non fare ora
+Homebrew (solo predisporre i dati), motore universale, altri dadi prima dell'ok sul D20, nuove dipendenze senza motivo, riscritture di interi moduli.
+
+## Cartelle sul computer
+`Desktop\AtlasLantern_v2\app` = questo repository. `Desktop\AtlasLantern_v2\risorse` = materiale fuori da Git (database originale, grafica, DiceMaker: **DiceMaker non va mai nel repository**, la sua licenza vieta di ridistribuirlo). La vecchia `Desktop\AtlasLantern` resta come copia di sicurezza.
