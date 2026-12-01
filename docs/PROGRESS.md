@@ -97,6 +97,14 @@ Limiti noti / da verificare:
 - DA VERIFICARE sul telefono: dopo "Ho verificato" il passaggio automatico alla Home.
 - I file `generated_plugin…` cambiano (solo fine riga) a ogni `flutter pub get`: si ripristinano a mano; proposta futura un `.gitattributes`.
 
+Procedura: pubblicare le regole e provare l'app (tutto dal branch `fix/sicurezza-base`)
+- A. Controllo: `cd test/firestore_rules` → `npm test` → deve finire con `31/31 come atteso`.
+- B. Pubblicazione (solo con ok): dalla cartella `app`: `firebase deploy --only firestore:rules --project atlaslantern-533e8` (tocca SOLO le regole, non Hosting né dati).
+- C. Verifica: console → Firestore Database → Regole: data di pubblicazione di oggi e testo uguale a `firestore.rules`.
+- D. Telefono: attivare "Debug USB", collegarlo, `flutter devices` (deve comparire), poi `flutter run` dalla cartella `app`.
+- E. Prove 2–8 qui sotto. Gli account di prova restano nel progetto vero: cancellarli dopo dalla console (Authentication + Firestore `players`/`usernames`).
+- Ritorno indietro se qualcosa non va: console → Regole → incollare `risorse\firestore-rules-prima.txt` e pubblicare (oppure cronologia delle versioni a sinistra). Attenzione: con le regole di prima la nuova app non crea l'username.
+
 Prove per il proprietario (max 8):
 1. Console regole: console.firebase.google.com → progetto `atlaslantern-533e8` → menu a sinistra "Firestore Database" → scheda "Regole". Il testo pubblicato è uguale a quello del commit `5d77784` (`git show 5d77784:firestore.rules`)? Annota la data dell'ultima pubblicazione (in alto o nella cronologia a sinistra).
 2. Dopo l'ok e la pubblicazione delle nuove regole: registra un account nuovo con username `prova_01` → arriva l'email, dopo la verifica si entra in Home.
