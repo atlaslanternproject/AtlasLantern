@@ -8,7 +8,8 @@ Ripartenza: leggere prima `CLAUDE.md`, poi l'ultima tappa qui sotto.
 - **PROGETTO IN PAUSA dal 24/11/2026**: il proprietario chiude prima Amaterasu Trip. Si riparte dal Passo 1 (meglio dall'estensione Claude di VS Code).
 - Ancora da verificare: dadi 3D e carosello sul web dopo la correzione di `web/index.html` (canale "prova" lasciato scadere il 01/12/2026; si verifica alla prossima pubblicazione).
 - Tappa completata: **Passo 0 — Preparazione** (solo documenti, nessun codice).
-- **Prossima tappa: Audit completo** (solo lettura + rapporto in `docs/audit/`). Poi Passo 1 sicurezza, localizzazione, uniformità (vedi "Ripresa del 01/12/2026").
+- Tappa completata: **Audit completo 01/12** → `docs/audit/AUDIT-2026-12-01.md` (da approvare).
+- **Prossima tappa: Passo 1 — Sicurezza** (elenco S1–S13 nel §7 dell'audit). Poi localizzazione, uniformità.
 
 ## Ripresa del 01/12/2026
 Fatto:
@@ -19,7 +20,26 @@ Fatto:
 - Icone: 348 PNG (non 376), nessun SVG residuo.
 - Sito di prova: lasciato scadere (decisione del proprietario).
 
-**Ordine deciso dal proprietario (01/12):** 1) audit completo → 2) Passo 1 sicurezza → 3) localizzazione → 4) uniformità → poi impostazioni e compendio come da passaggio.
+**Ordine deciso dal proprietario (01/12):** 1) audit completo → 2) Passo 1 sicurezza → 3) localizzazione → 4) uniformità → poi impostazioni → **Riordino dadi** → compendio, come da passaggio.
+
+**Riordino dadi (prima del compendio, da approvare quando ci si arriva):** regole dei dadi in una sola copia che usa lo stampo `DiceRules` (oggi 3 copie, una dentro un widget: audit 01/12 §6.3), **senza cambiare funzionamento né aspetto**. Serve da modello per il motore delle regole del compendio.
+
+## Tappa — Audit completo (01/12/2026)
+Valutazione: esiste già? sì, `AUDIT.md` del 24/11 → resta come storico, il nuovo rapporto è un file separato. Tocca solo `docs/`. Test: nessun codice cambiato; `flutter analyze` ok, `flutter test` 1 fallito (come prima).
+
+Risultati principali:
+- Il login con username è **rotto** con le regole attuali (la ricerca dell'email viene rifiutata) e l'errore non si vede a schermo. Va tolto (Decisione A).
+- Username: il doppio nome è già bloccato dalle regole; restano scritture non atomiche, nessun controllo del formato, infiniti nomi per utente.
+- Router: legge ancora Firestore a ogni pagina; logica doppia con `AuthGate`.
+- Email e UID finiscono nei log.
+- Le regole dei dadi esistono in 3 copie; lo "stampo" `DiceRules`, indicato come modello del motore delle regole, non è usato.
+- ~111 testi nel codice, 80 colori fuori tema, 87 file senza intestazione, 3 file sopra le 200 righe, 21 file vuoti, 16 mai usati.
+
+Prove per il proprietario (max 8):
+1. In console Firebase → Firestore → Regole: il testo è uguale a `firestore.rules`?
+2. Leggi il §7 di `docs/audit/AUDIT-2026-12-01.md`: le priorità ti tornano?
+3. Decidi il tono dei messaggi: stile "taverna" (pergamena, corvo) ovunque o testi semplici?
+4. (Facoltativa) Sul telefono prova ad accedere scrivendo l'username invece dell'email: atteso nessun accesso e nessun messaggio.
 
 ## Roadmap (da docs/audit/AUDIT.md, approvata solo il passo 0)
 0. Preparazione: cartella nuova, branch, CLAUDE.md, docs, controlli di partenza.
