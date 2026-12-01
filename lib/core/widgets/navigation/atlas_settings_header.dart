@@ -1,4 +1,6 @@
+// Intestazione delle sottopagine delle impostazioni: freccia indietro, titolo, sottotitolo.
 import 'package:flutter/material.dart';
+import '../../l10n/l10n_extension.dart';
 import '../../theme/atlas_spacing.dart';
 class AtlasSettingsHeader extends StatelessWidget {
   final String title;
@@ -26,7 +28,7 @@ class AtlasSettingsHeader extends StatelessWidget {
               Icons.arrow_back_ios_new,
             ),
             color: Colors.white,
-            tooltip: 'Indietro',
+            tooltip: context.l10n.commonBack,
           ),
           const SizedBox(
             width: 8,

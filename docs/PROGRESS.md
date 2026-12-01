@@ -12,7 +12,7 @@ Ripartenza: leggere prima `CLAUDE.md`, poi l'ultima tappa qui sotto.
 - **Passo 1 — Sicurezza: chiuso e unito in `main`** (push del 01/12, `276836a`); regole Firestore pubblicate; sito https://atlaslantern.web.app. Restano a bassa priorità S10, S12, S13 e la prova con l'APK.
 - **Cambio di piano (01/12):** la Localizzazione si fa **insieme alle Impostazioni**. Branch `feat/impostazioni-localizzazione`. Report `docs/audit/IMPOSTAZIONI-L10N-2026-12-01.md`; **decisioni del proprietario in `docs/decisioni/QUESTIONARIO-4.md`** (prevalgono: struttura come Amaterasu, 9 sotto-passi).
 - **Nuova regola (CLAUDE.md, 01/12):** a fine sotto-passo con i controlli ok → versione + Novità IT/EN + commit automatico; push, unione in `main` e pubblicazioni solo con ok.
-- **Sotto-passo in corso: 1 completato** (v0.3.0+2), in attesa delle prove. Prossimo: 2 — scheletro delle impostazioni come Amaterasu + componente "in arrivo".
+- **Sotto-passo in corso: 2 completato** (v0.4.0+3), in attesa delle prove. Prove del sotto-passo 1: tono dell'inglese approvato; esito delle 5 prove DA CONFERMARE (risposta rimasta come modello "[ok / cosa non va]"). Prossimo: 3 — Informazioni.
 
 ## Tappa Impostazioni + Localizzazione — Sotto-passo 1: struttura l10n + pagina Lingua (01/12/2026, v0.3.0+2)
 Valutazione:
@@ -25,15 +25,40 @@ Fatto:
 - Pagina **Impostazioni > Lingua** (`language_settings_page.dart`, come Amaterasu: elenco + Conferma), solo Italiano ed English; lingua salvata sul dispositivo (`app_language`) e **letta prima di aprire l'app** (`main.dart`).
 - Versione: unica fonte `pubspec.yaml` (`0.3.0+2`); tolta la versione `0.0.0` da `AppConstants`. Novità in `assets/changelog/changelog.json` (IT/EN; la pagina che le mostra arriva nel sotto-passo 3).
 - Controlli automatici dentro `flutter test`: `l10n_keys_test.dart` (IT/EN uguali), `changelog_test.dart` (versione ↔ Novità), `language_test.dart`.
-- Controlli: `flutter analyze` ok, `flutter test` **26/26**, `flutter build web` ok, `git diff --check` ok. Sito NON ripubblicato.
+- Controlli: `flutter analyze` ok, `flutter test` **26/26**, `flutter build web` ok, `git diff --check` ok.
+- Nuova regola applicata (01/12): commit `eb97abf` + `cb9a557` (regola in CLAUDE.md), **push del branch** `feat/impostazioni-localizzazione` su GitHub, **sito pubblicato** (solo Hosting) con la v0.3.0+2 (verificato `version.json`). Nota: Firebase tiene in cache alcuni file fino a 1 ora → per le prove ricaricare con Ctrl+F5 o usare l'incognito. Proposta futura: intestazioni "no-cache" per `index.html`/`version.json` in `firebase.json`.
 - Nota: per ora solo i testi nuovi sono tradotti; gli altri ~111 restano in italiano fino al sotto-passo 9 (cambiando lingua, il resto dell'app resta in italiano: è atteso).
 
-Prove per il proprietario (sotto-passo 1) — dal computer con `flutter run -d chrome` oppure dopo una pubblicazione autorizzata:
+Prove per il proprietario (sotto-passo 1) — sul sito https://atlaslantern.web.app (Ctrl+F5 o incognito):
 1. Impostazioni → riga **Lingua** → si apre la pagina con Italiano ed English.
 2. Scegli English → Confirm: titolo e pulsante diventano in inglese, compare "Language changed: the scrolls have been rewritten.".
 3. Chiudi e riapri l'app: si apre già in inglese (pagina Lingua in inglese, senza scatto).
 4. Torna a Italiano: tutto torna in italiano.
 5. Rileggi i testi inglesi (tono fantasy) in `lib/l10n/app_en.arb`.
+
+## Sotto-passo 2: scheletro delle impostazioni come Amaterasu + "in arrivo" + cache del sito (01/12/2026, v0.4.0+3)
+Valutazione:
+- Esiste già? Sì: pagina Impostazioni a sezioni, sottopagina Gameplay (+ doppione), `SettingsSection`/`SettingsTitle`, `AtlasSettingsHeader`, `LogoutButton`, `AboutModule` → **modificati/riusati**; doppione e file vuoti **tolti** (decisione Questionario 4).
+- Moduli condivisi nuovi: `AtlasSettingsCard` (card come `AmaterasuSettingsCard`: apre, "in arrivo" o si espande), `showComingSoon` (unico "Funzionalità in arrivo"), `SettingsSubpage` (base di tutte le sottopagine), `settings_routes.dart`.
+- Tocca: menu Impostazioni, 7 sottopagine, router, pulsante Discord, `firebase.json` (cache). Test: menu, "in arrivo", apertura sottopagina, regola della cache.
+
+Fatto:
+- **Menu a card come Amaterasu**: Account, Profilo, Lingua, Aspetto, Gameplay, Notifiche, Dati e privacy, Informazioni; logout in fondo. Ogni card apre la sua sottopagina (`/settings/...`); Notifiche: "Le notifiche arriveranno con le campagne." (nessuna pagina).
+- **Sottopagine**: Account (Email, Password, Account collegati, Sessione, Elimina), Profilo (Username, Ritratto), Lingua (ora sulla base comune), Aspetto (Tema, Dimensione del testo, Lexend, Riduci animazioni), Gameplay (modalità di lancio, scelta e test dei dadi **invariati** + Unità, Suoni, Vibrazione, Principiante), Dati e privacy (Informativa, Backup, Importa), Informazioni (righe attuali, rifatte nel sotto-passo 3).
+- **"Funzionalità in arrivo"**: un solo componente (`lib/core/widgets/feedback/coming_soon.dart`); usato dalle voci non pronte (icona a clessidra) e dal pulsante Discord. Le voci dei prossimi sotto-passi (3–8) per ora sono "in arrivo"; restano "in arrivo" in modo stabile: Riduci animazioni, Unità, Suoni, Vibrazione, Principiante, Notifiche, Backup, Importa, Discord.
+- **Tolti**: `gameplay_page.dart` (doppione mai usato) e 8 file vuoti delle impostazioni (`models/app_settings.dart`, `account_module`, `appearance_module`, `theme_selector`, `gameplay/dice/*` ×3, `measurement_selector`). La rotta doppia era già stata tolta nel Passo 1. I file vuoti dei **dadi** e `atlas_typography.dart` restano (Riordino dadi / sotto-passo 5).
+- **Cache del sito** (`firebase.json`, `headers`): pagina principale e codice (`html, js, mjs, json, wasm`) `no-cache` = ricontrollati a ogni apertura (se non cambiano, il controllo è velocissimo); immagini, font, modelli 3D in cache 7 giorni (se si sostituisce un'immagine **con lo stesso nome**, alcuni la vedranno vecchia fino a 7 giorni).
+- Testi nuovi tutti in IT/EN (anche "Indietro" dell'intestazione).
+- Controlli: `flutter analyze` ok, `flutter test` **31/31**, foto del menu e delle sottopagine (pagina di prova temporanea, poi cancellata).
+
+Prove per il proprietario (sotto-passo 2) — sul sito https://atlaslantern.web.app (**una volta** Ctrl+F5: da questa versione la cache non dovrebbe più servire):
+1. Impostazioni: 8 card (Account … Informazioni) con freccia, Notifiche con la clessidra; Logout in fondo.
+2. Tocca Notifiche → "Le notifiche arriveranno con le campagne."
+3. Apri ogni card: si apre la sua pagina con la freccia indietro; le voci con la clessidra mostrano "Funzionalità in arrivo…".
+4. Gameplay: modalità di lancio, "Scegli dado" (carosello a tutto schermo) e test dei dadi funzionano come prima.
+5. Lingua → English: menu e sottopagine in inglese (titoli, sottotitoli, "in arrivo").
+6. Login: il pulsante Discord mostra "Funzionalità in arrivo" (anche in Registrazione).
+7. Dopo la prossima pubblicazione: riaprendo il sito senza Ctrl+F5 si vede subito la versione nuova.
 
 ## Ripresa del 01/12/2026
 Fatto:

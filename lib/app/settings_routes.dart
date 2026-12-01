@@ -1,0 +1,43 @@
+// Rotte delle sottopagine delle impostazioni (menu a card come AmaterasuTrip).
+// Le usa router.dart; il controllo di accesso resta quello unico di access_rules.dart.
+// Per aggiungere una sottopagina: percorso in app_routes.dart + una riga qui.
+import 'package:go_router/go_router.dart';
+import '../features/settings/presentation/pages/account_settings_page.dart';
+import '../features/settings/presentation/pages/appearance_settings_page.dart';
+import '../features/settings/presentation/pages/data_privacy_settings_page.dart';
+import '../features/settings/presentation/pages/gameplay_settings_page.dart';
+import '../features/settings/presentation/pages/information_settings_page.dart';
+import '../features/settings/presentation/pages/language_settings_page.dart';
+import '../features/settings/presentation/pages/profile_settings_page.dart';
+import 'app_routes.dart';
+
+final List<GoRoute> settingsRoutes = [
+  GoRoute(
+    path: AppRoutes.accountSettings,
+    builder: (context, state) => const AccountSettingsPage(),
+  ),
+  GoRoute(
+    path: AppRoutes.profileSettings,
+    builder: (context, state) => const ProfileSettingsPage(),
+  ),
+  GoRoute(
+    path: AppRoutes.languageSettings,
+    builder: (context, state) => const LanguageSettingsPage(),
+  ),
+  GoRoute(
+    path: AppRoutes.appearanceSettings,
+    builder: (context, state) => const AppearanceSettingsPage(),
+  ),
+  GoRoute(
+    path: AppRoutes.gameplaySettings,
+    builder: (context, state) => const GameplaySettingsPage(),
+  ),
+  GoRoute(
+    path: AppRoutes.dataPrivacySettings,
+    builder: (context, state) => const DataPrivacySettingsPage(),
+  ),
+  GoRoute(
+    path: AppRoutes.informationSettings,
+    builder: (context, state) => const InformationSettingsPage(),
+  ),
+];

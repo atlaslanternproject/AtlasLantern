@@ -208,9 +208,8 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
             },
           ),
           const SizedBox(height: 12),
-          AtlasDiscordButton(
-            onPressed: () {},
-          ),
+          // Senza onPressed mostra "Funzionalità in arrivo".
+          const AtlasDiscordButton(),
           const SizedBox(height: 16),
           TextButton(
             onPressed: () {

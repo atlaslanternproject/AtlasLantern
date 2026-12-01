@@ -13,9 +13,8 @@ import '../features/auth/presentation/pages/register_page.dart';
 import '../features/auth/presentation/pages/verify_email_page.dart';
 import '../features/auth/providers/access_provider.dart';
 import '../features/home/presentation/pages/home_page.dart';
-import '../features/settings/presentation/pages/gameplay_settings_page.dart';
-import '../features/settings/presentation/pages/language_settings_page.dart';
 import 'app_routes.dart';
+import 'settings_routes.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   // Quando lo stato di accesso cambia, il router ricontrolla la pagina attuale.
@@ -56,14 +55,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.home,
         builder: (context, state) => const HomePage(),
       ),
-      GoRoute(
-        path: AppRoutes.gameplaySettings,
-        builder: (context, state) => const GameplaySettingsPage(),
-      ),
-      GoRoute(
-        path: AppRoutes.languageSettings,
-        builder: (context, state) => const LanguageSettingsPage(),
-      ),
+      // Sottopagine delle impostazioni: settings_routes.dart.
+      ...settingsRoutes,
     ],
   );
 

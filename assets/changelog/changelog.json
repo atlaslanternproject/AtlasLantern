@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.4.0",
+      "date": "2026-12-01",
+      "it": [
+        "Impostazioni rinnovate: un menu a schede (Account, Profilo, Lingua, Aspetto, Gameplay, Notifiche, Dati e privacy, Informazioni), ognuna con la sua pagina.",
+        "Le voci non ancora pronte si vedono già: toccandole compare \"Funzionalità in arrivo\". Anche il pulsante Discord."
+      ],
+      "en": [
+        "Settings renewed: a menu of cards (Account, Profile, Language, Appearance, Gameplay, Notifications, Data and privacy, Information), each with its own page.",
+        "Features not ready yet are already listed: tap them to see \"Coming in a future version\". The Discord button too."
+      ]
+    },
+    {
       "version": "0.3.0",
       "date": "2026-12-01",
       "it": ["Nuova pagina Impostazioni > Lingua: scegli tra Italiano ed English. L'app si apre già nella lingua scelta."],

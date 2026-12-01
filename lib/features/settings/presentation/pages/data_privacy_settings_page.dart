@@ -1,0 +1,41 @@
+// Sottopagina Impostazioni > Dati e privacy: Informativa privacy, Backup ed
+// esportazione, Importa.
+// Informativa: "in arrivo" finché il proprietario non approva la bozza del testo.
+// Backup ed Importa restano "in arrivo" (arriveranno con i personaggi).
+import 'package:flutter/material.dart';
+import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../core/widgets/settings/atlas_settings_card.dart';
+import '../widgets/settings_subpage.dart';
+
+class DataPrivacySettingsPage extends StatelessWidget {
+  const DataPrivacySettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return SettingsSubpage(
+      title: l10n.settingsDataPrivacy,
+      subtitle: l10n.settingsDataPrivacySubtitle,
+      children: [
+        AtlasSettingsCard(
+          icon: Icons.policy_outlined,
+          title: l10n.dataPrivacyPolicy,
+          subtitle: l10n.dataPrivacyPolicySubtitle,
+          comingSoon: true,
+        ),
+        AtlasSettingsCard(
+          icon: Icons.backup_outlined,
+          title: l10n.dataBackup,
+          subtitle: l10n.dataBackupSubtitle,
+          comingSoon: true,
+        ),
+        AtlasSettingsCard(
+          icon: Icons.download_outlined,
+          title: l10n.dataImport,
+          subtitle: l10n.dataImportSubtitle,
+          comingSoon: true,
+        ),
+      ],
+    );
+  }
+}

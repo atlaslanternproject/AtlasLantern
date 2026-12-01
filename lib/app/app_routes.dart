@@ -11,6 +11,12 @@ class AppRoutes {
   static const String verifyEmail = '/verify-email';
   static const String createUsername = '/create-username';
   static const String home = '/home';
-  static const String gameplaySettings = '/settings/gameplay';
+  // Sottopagine delle impostazioni (menu a card come AmaterasuTrip).
+  static const String accountSettings = '/settings/account';
+  static const String profileSettings = '/settings/profile';
   static const String languageSettings = '/settings/language';
+  static const String appearanceSettings = '/settings/appearance';
+  static const String gameplaySettings = '/settings/gameplay';
+  static const String dataPrivacySettings = '/settings/data-privacy';
+  static const String informationSettings = '/settings/information';
 }

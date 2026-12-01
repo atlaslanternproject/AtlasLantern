@@ -101,17 +101,341 @@ abstract class AppLocalizations {
   /// **'Confirm'**
   String get commonConfirm;
 
-  /// Settings row and Language page title.
+  /// Tooltip of the back arrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get commonBack;
+
+  /// Message shown when tapping a feature that is not ready yet (fantasy tone).
+  ///
+  /// In en, this message translates to:
+  /// **'Coming in a future version: the scribes are still at work.'**
+  String get commonComingSoon;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsAccount;
+
+  /// No description provided for @settingsAccountSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Email, password and access'**
+  String get settingsAccountSubtitle;
+
+  /// No description provided for @settingsProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get settingsProfile;
+
+  /// No description provided for @settingsProfileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your adventurer name and portrait'**
+  String get settingsProfileSubtitle;
+
+  /// Settings card and Language page title.
   ///
   /// In en, this message translates to:
   /// **'Language'**
   String get settingsLanguage;
 
-  /// Settings row subtitle for Language (fantasy tone).
+  /// Settings card subtitle for Language (fantasy tone).
   ///
   /// In en, this message translates to:
   /// **'Choose the tongue of your scrolls'**
   String get settingsLanguageSubtitle;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsAppearanceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme, text size and font'**
+  String get settingsAppearanceSubtitle;
+
+  /// No description provided for @settingsGameplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Gameplay'**
+  String get settingsGameplay;
+
+  /// No description provided for @settingsGameplaySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice and table preferences'**
+  String get settingsGameplaySubtitle;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsNotificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages from your campaigns'**
+  String get settingsNotificationsSubtitle;
+
+  /// No description provided for @settingsNotificationsComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications will arrive with the campaigns.'**
+  String get settingsNotificationsComingSoon;
+
+  /// No description provided for @settingsDataPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Data and privacy'**
+  String get settingsDataPrivacy;
+
+  /// No description provided for @settingsDataPrivacySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups and privacy notice'**
+  String get settingsDataPrivacySubtitle;
+
+  /// No description provided for @settingsInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Information'**
+  String get settingsInformation;
+
+  /// No description provided for @settingsInformationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Version, news, credits and licences'**
+  String get settingsInformationSubtitle;
+
+  /// No description provided for @accountEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get accountEmail;
+
+  /// No description provided for @accountEmailSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current email'**
+  String get accountEmailSubtitle;
+
+  /// No description provided for @accountPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get accountPassword;
+
+  /// No description provided for @accountPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your secret word'**
+  String get accountPasswordSubtitle;
+
+  /// No description provided for @accountLinkedAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked accounts'**
+  String get accountLinkedAccounts;
+
+  /// No description provided for @accountLinkedAccountsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Email and Google access'**
+  String get accountLinkedAccountsSubtitle;
+
+  /// No description provided for @accountSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Session'**
+  String get accountSession;
+
+  /// No description provided for @accountSessionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you are signed in'**
+  String get accountSessionSubtitle;
+
+  /// No description provided for @accountDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get accountDelete;
+
+  /// No description provided for @accountDeleteSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the realm for good'**
+  String get accountDeleteSubtitle;
+
+  /// No description provided for @profileUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get profileUsername;
+
+  /// No description provided for @profileUsernameSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your public adventurer name'**
+  String get profileUsernameSubtitle;
+
+  /// No description provided for @profilePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait'**
+  String get profilePhoto;
+
+  /// No description provided for @profilePhotoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile picture'**
+  String get profilePhotoSubtitle;
+
+  /// No description provided for @appearanceTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get appearanceTheme;
+
+  /// No description provided for @appearanceThemeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Light or dark'**
+  String get appearanceThemeSubtitle;
+
+  /// No description provided for @appearanceTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get appearanceTextSize;
+
+  /// No description provided for @appearanceTextSizeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the scrolls easier to read'**
+  String get appearanceTextSizeSubtitle;
+
+  /// No description provided for @appearanceDyslexiaFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Dyslexia-friendly font'**
+  String get appearanceDyslexiaFont;
+
+  /// No description provided for @appearanceDyslexiaFontSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Lexend throughout the app'**
+  String get appearanceDyslexiaFontSubtitle;
+
+  /// No description provided for @appearanceReduceMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce animations'**
+  String get appearanceReduceMotion;
+
+  /// No description provided for @appearanceReduceMotionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer moving effects'**
+  String get appearanceReduceMotionSubtitle;
+
+  /// No description provided for @gameplayUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Units of measure'**
+  String get gameplayUnits;
+
+  /// No description provided for @gameplayUnitsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Metres or feet'**
+  String get gameplayUnitsSubtitle;
+
+  /// No description provided for @gameplaySounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds'**
+  String get gameplaySounds;
+
+  /// No description provided for @gameplaySoundsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice and table sounds'**
+  String get gameplaySoundsSubtitle;
+
+  /// No description provided for @gameplayVibration.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get gameplayVibration;
+
+  /// No description provided for @gameplayVibrationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Feel the dice roll'**
+  String get gameplayVibrationSubtitle;
+
+  /// No description provided for @gameplayBeginnerMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner mode'**
+  String get gameplayBeginnerMode;
+
+  /// No description provided for @gameplayBeginnerModeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra guidance for new adventurers'**
+  String get gameplayBeginnerModeSubtitle;
+
+  /// No description provided for @dataPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy notice'**
+  String get dataPrivacyPolicy;
+
+  /// No description provided for @dataPrivacyPolicySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How we keep your data'**
+  String get dataPrivacyPolicySubtitle;
+
+  /// No description provided for @dataBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup and export'**
+  String get dataBackup;
+
+  /// No description provided for @dataBackupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a copy of your characters'**
+  String get dataBackupSubtitle;
+
+  /// No description provided for @dataImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get dataImport;
+
+  /// No description provided for @dataImportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back a saved copy'**
+  String get dataImportSubtitle;
 
   /// Intro text on the Language page.
   ///
