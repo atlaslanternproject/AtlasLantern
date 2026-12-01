@@ -1,69 +1,63 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+// Azioni di accesso usate dalle pagine: login con email, Google, registrazione, uscita.
+// L'accesso è SOLO con email (Decisione A, 24/11/2026): l'username è solo il nome visibile.
+// Dopo ogni azione la pagina giusta la sceglie il router, non questo file.
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../profile/data/repositories/user_repository.dart';
+import '../../profile/domain/username_rules.dart';
+import '../../profile/providers/user_provider.dart';
 import '../data/repositories/auth_repository.dart';
 import 'auth_provider.dart';
-import 'package:atlaslantern_flutter/features/profile/data/repositories/user_repository.dart';
-import 'package:atlaslantern_flutter/features/profile/providers/user_provider.dart';
-final authControllerProvider =
-      Provider<AuthController>((ref) {
-  final repository = ref.watch(authRepositoryProvider);
-  final userRepository = ref.watch(userRepositoryProvider);
-  return AuthController(repository, userRepository);
+
+final authControllerProvider = Provider<AuthController>((ref) {
+  return AuthController(
+    ref.watch(authRepositoryProvider),
+    ref.watch(userRepositoryProvider),
+  );
 });
+
 class AuthController {
+  AuthController(this._repository, this._userRepository);
+
   final AuthRepository _repository;
   final UserRepository _userRepository;
-  AuthController(this._repository, this._userRepository);
+
   Future<UserCredential> login({
     required String email,
     required String password,
-  }) async {
-    return await _repository.signInWithEmail(
-      email: email,
+  }) {
+    return _repository.signInWithEmail(
+      email: email.trim(),
       password: password,
     );
   }
-  Future<UserCredential> loginWithEmailorUsername({
-    required String identifier,
-    required String password,
-  }) async {
-    String email = identifier.trim();
-    if (!email.contains('@')) {
-      final foundEmail =
-          await _userRepository.getEmailFromUsername(
-            username: email,
-          );
-      if (foundEmail == null) {
-        throw FirebaseAuthException(
-          code: 'user_not_found',
-          message: 'Nessun utente trovato con questo username',
-        );
-      }
-      email = foundEmail;
-    }
-    return await _repository.signInWithEmail(
-      email: email,
-      password: password,
-    );
+
+  Future<UserCredential?> loginWithGoogle() {
+    return _repository.signInWithGoogle();
   }
-  Future<UserCredential?> loginWithGoogle() async {
-    return await _repository.signInWithGoogle();
-  }
+
+  /// Controllare l'username con UsernameRules PRIMA di chiamarlo.
+  /// Se il nome viene preso da altri nel frattempo, l'account resta valido:
+  /// dopo la verifica dell'email il router porta alla pagina "Crea username".
   Future<UserCredential> register({
     required String username,
     required String email,
     required String password,
   }) async {
-    final credential =
-        await _repository.registerWithEmail(
-          email: email,
-          password: password,
-        );
-    await _userRepository.createUsername(username: username);
+    final credential = await _repository.registerWithEmail(
+      email: email.trim(),
+      password: password,
+    );
     await credential.user?.sendEmailVerification();
+    try {
+      await _userRepository.createUsername(username: username);
+    } on UsernameException catch (e) {
+      // Nessun dato personale nel log: solo il codice del problema.
+      debugPrint('Username da scegliere dopo la verifica: ${e.error.name}');
+    }
     return credential;
   }
-  Future<void> logout() async {
-    await _repository.signOut();
-  }
+
+  Future<void> logout() => _repository.signOut();
 }

@@ -1,8 +1,13 @@
+// Riquadro di registrazione: username, email, password e conferma.
+// L'username si controlla con UsernameRules prima di creare l'account.
+// Dopo la registrazione naviga il router (verso la verifica dell'email).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:atlaslantern_flutter/features/auth/providers/auth_controller.dart';
+import 'package:atlaslantern_flutter/features/profile/domain/username_rules.dart';
+import 'package:atlaslantern_flutter/features/profile/presentation/username_error_text.dart';
 import '../../../../core/widgets/buttons/atlas_discord_button.dart';
 import '../../../../core/widgets/buttons/atlas_google_button.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
@@ -134,17 +139,25 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                 });
                 return;
               }
+              // Username controllato PRIMA di creare l'account.
+              final usernameProblem =
+                  UsernameRules.check(usernameController.text);
+              if (usernameProblem != null) {
+                setState(() {
+                  registerError =
+                      "⚠️ ${usernameErrorText(usernameProblem)}";
+                });
+                return;
+              }
               try {
+                // Dopo la registrazione il router porta alla verifica dell'email.
                 await ref
                     .read(authControllerProvider)
                     .register(
-                      username: usernameController.text.trim(),
-                      email: emailController.text.trim(),
+                      username: usernameController.text,
+                      email: emailController.text,
                       password: passwordController.text,
                     );
-                debugPrint("REGISTER OK");
-                if (!context.mounted) return;
-                context.go('/verify-email');
               } on FirebaseAuthException catch (e) {
                 debugPrint(
                   "ERRORE REGISTER: ${e.code}",
@@ -161,6 +174,14 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                     _ =>
                       "⚠️ Impossibile completare la registrazione.",
                   };
+                });
+              } catch (e) {
+                // Errori non di Firebase Auth (es. rete): solo il tipo nel log.
+                debugPrint("ERRORE REGISTER: ${e.runtimeType}");
+                if (!context.mounted) return;
+                setState(() {
+                  registerError =
+                      "⚠️ Impossibile completare la registrazione.";
                 });
               }
             },

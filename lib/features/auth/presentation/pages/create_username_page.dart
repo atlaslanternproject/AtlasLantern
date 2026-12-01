@@ -1,40 +1,68 @@
+// Pagina "Crea username": per chi entra con Google o non ha ancora il nome.
+// Regole del nome in features/profile/domain/username_rules.dart.
+// Dopo il salvataggio il router porta da solo alla Home (nessuna navigazione qui).
+// Aspetto da allineare ai componenti Atlas nella tappa Uniformità (U9).
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:atlaslantern_flutter/features/profile/domain/username_rules.dart';
+import 'package:atlaslantern_flutter/features/profile/presentation/username_error_text.dart';
 import 'package:atlaslantern_flutter/features/profile/providers/user_provider.dart';
+
 class CreateUsernamePage extends ConsumerStatefulWidget {
-  const CreateUsernamePage({
-    super.key,
-  });
+  const CreateUsernamePage({super.key});
+
   @override
   ConsumerState<CreateUsernamePage> createState() =>
       _CreateUsernamePageState();
 }
-class _CreateUsernamePageState
-    extends ConsumerState<CreateUsernamePage> {
-  final usernameController =
-      TextEditingController();
+
+class _CreateUsernamePageState extends ConsumerState<CreateUsernamePage> {
+  final usernameController = TextEditingController();
   String? error;
   bool loading = false;
+
   @override
   void dispose() {
     usernameController.dispose();
     super.dispose();
   }
+
+  Future<void> _save() async {
+    final username = usernameController.text;
+    final problem = UsernameRules.check(username);
+    if (problem != null) {
+      setState(() => error = usernameErrorText(problem));
+      return;
+    }
+    setState(() {
+      loading = true;
+      error = null;
+    });
+    try {
+      await ref.read(userRepositoryProvider).createUsername(username: username);
+    } on UsernameException catch (e) {
+      if (!mounted) return;
+      setState(() => error = usernameErrorText(e.error));
+    } catch (e) {
+      // Solo il tipo d'errore nel log, niente dati personali.
+      debugPrint('ERRORE CREA USERNAME: ${e.runtimeType}');
+      if (!mounted) return;
+      setState(() => error = 'Impossibile salvare l\'username. Riprova.');
+    } finally {
+      if (mounted) setState(() => loading = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Crea Username',
-        ),
+        title: const Text('Crea Username'),
       ),
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
-          mainAxisAlignment:
-              MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Text(
               'Scegli il tuo nome avventuriero',
@@ -45,85 +73,19 @@ class _CreateUsernamePageState
             ),
             const SizedBox(height: 24),
             TextField(
-              controller:
-                  usernameController,
-                  onChanged: (_) {
-                    setState(() {
-                      error = null;
-                    });
-                  },
+              controller: usernameController,
+              maxLength: UsernameRules.maxLength,
+              onChanged: (_) => setState(() => error = null),
               decoration: InputDecoration(
-                hintText:
-                    'Username',
-                errorText:
-                    error,
+                hintText: 'Username',
+                errorText: error,
               ),
             ),
             const SizedBox(height: 24),
             ElevatedButton(
-              child:
-                  const Text(
-                    'Continua',
-                  ),
-              onPressed: () async {
-                setState(() {
-                 loading = true;
-                 error = null; 
-                });
-                final username =
-                    usernameController.text.trim();
-                if (username.isEmpty) {
-                  setState(() {
-                    error =
-                        'Inserisci un username';
-                        loading = false;
-                  });
-                  return;
-                }
-                final user = FirebaseAuth.instance.currentUser;
-                debugPrint(
-                  "CREATE USERNAME CURRENT USER:${user?.uid}",
-                );
-                if (user == null) {
-                  setState(() {
-                    error = 'Utente Google non trovato. Riprova';
-                    loading = false;
-                  });
-                  return;
-                }
-                debugPrint(
-                  'USERNAME CREATO: $username',
-                );
-                debugPrint(
-                  'USER FIREBASE: ${user.uid}',
-                );
-                if (!context.mounted) {
-                  return;
-                }
-              try {
-                await ref
-                    .read(userRepositoryProvider)
-                    .createUsername(
-                      username: username,
-                    );
-                setState(() {
-                  loading = false;
-                });
-                if (!context.mounted) return;
-                context.go('/home');
-              } catch (e) {
-                setState(() {
-                  if (e.toString().contains(
-                    'Username già in uso',
-                  )) {
-                    error =
-                      'Questo username è già in uso. Scegline un altro.';
-                  } else {
-                      error = e.toString();
-                  }
-                });
-              }
-              },
+              // Disattivato mentre salva: evita doppi invii.
+              onPressed: loading ? null : _save,
+              child: const Text('Continua'),
             ),
           ],
         ),

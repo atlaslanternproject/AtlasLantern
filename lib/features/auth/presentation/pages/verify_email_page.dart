@@ -1,19 +1,22 @@
+// Pagina "Verifica la tua email": "Ho verificato" ricontrolla, "Reinvia email" rimanda il link.
+// Quando l'email risulta verificata il router porta avanti da solo (nessuna navigazione qui).
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/widgets/layout/atlas_background.dart';
 import '../../../../core/widgets/layout/atlas_hero.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
-class VerifyEmailPage extends StatefulWidget {
+import '../../providers/access_provider.dart';
+class VerifyEmailPage extends ConsumerStatefulWidget {
   const VerifyEmailPage({
     super.key,
   });
   @override
-  State<VerifyEmailPage> createState() =>
+  ConsumerState<VerifyEmailPage> createState() =>
       _VerifyEmailPageState();
 }
 class _VerifyEmailPageState
-    extends State<VerifyEmailPage> {
+    extends ConsumerState<VerifyEmailPage> {
   String? verifyError;
   Future<void> checkVerification() async {
     final user = FirebaseAuth.instance.currentUser;
@@ -24,11 +27,8 @@ class _VerifyEmailPageState
     final updatedUser =
         FirebaseAuth.instance.currentUser;
     if (updatedUser?.emailVerified ?? false) {
-      debugPrint(
-        "EMAIL VERIFICATA",
-      );
-      if (!mounted) return;
-      context.go('/');
+      // Riascolta l'utente: il router vede l'email verificata e porta avanti.
+      ref.invalidate(userChangesProvider);
     } else {
       setState(() {
         verifyError =

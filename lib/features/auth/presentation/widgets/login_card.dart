@@ -1,3 +1,7 @@
+// Riquadro di accesso: email + password, "Rimani connesso", recupero password,
+// pulsanti Google/Discord e collegamento alla registrazione.
+// L'accesso è solo con email (Decisione A). Dopo il login naviga il router.
+// Nota: file sopra le 200 righe, da dividere nella tappa Uniformità (U5).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -38,38 +42,19 @@ class _LoginCardState extends ConsumerState<LoginCard> {
     });
     try {
       await RememberMeStorage.save(rememberMe);
-      debugPrint(
-        "REMEMBER SALVATO: $rememberMe",
-      );
-      final credential = await ref
-          .read(authControllerProvider)
-          .loginWithEmailorUsername(
-            identifier: emailController.text.trim(),
+      // Dopo il login la pagina giusta (Home o verifica email) la sceglie il router.
+      await ref.read(authControllerProvider).login(
+            email: emailController.text,
             password: passwordController.text,
           );
-      final user = credential.user;
-      await user?.reload();
-      final refreshedUser = FirebaseAuth.instance.currentUser;
-      debugPrint(
-        "LOGIN OK: ${refreshedUser?.email}",
-      );
-      if (!mounted) return;
-      if (refreshedUser == null) {
-        return;
-      }
-      if (!refreshedUser.emailVerified) {
-        context.go('/verify-email');
-      } else {
-        context.go('/home');
-      }
     } on FirebaseAuthException catch (e) {
-      debugPrint(
-        "ERRORE LOGIN: ${e.code}",
-      );
+      // Solo il codice d'errore nel log, mai l'email.
+      debugPrint("ERRORE LOGIN: ${e.code}");
       if (!mounted) return;
       setState(() {
         loginError = switch (e.code) {
-          'user-not-found' =>
+          // Firebase oggi usa soprattutto 'invalid-credential' per email o password sbagliate.
+          'invalid-credential' || 'user-not-found' =>
             'Nessun avventuriero trovato con queste credenziali.',
           'wrong-password' =>
             'La parola segreta non apre la porta della taverna.',
@@ -78,6 +63,13 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           _ =>
             'Accesso negato. Riprova.',
         };
+      });
+    } catch (e) {
+      // Errori non di Firebase Auth (es. rete): prima non venivano mostrati.
+      debugPrint("ERRORE LOGIN: ${e.runtimeType}");
+      if (!mounted) return;
+      setState(() {
+        loginError = 'Accesso negato. Riprova.';
       });
     } finally {
       if (mounted) {
@@ -103,9 +95,10 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           ),
           const SizedBox(height: 24),
           AtlasTextField(
-            hintText: 'Immettere Email o Username',
+            hintText: 'Email',
             controller: emailController,
-            prefixIcon: Icons.person_outline,
+            keyboardType: TextInputType.emailAddress,
+            prefixIcon: Icons.email_outlined,
             onChanged: (_) {
               setState(() {
                 loginError = null;

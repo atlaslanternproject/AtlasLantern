@@ -9,7 +9,7 @@ Ripartenza: leggere prima `CLAUDE.md`, poi l'ultima tappa qui sotto.
 - Ancora da verificare: dadi 3D e carosello sul web dopo la correzione di `web/index.html` (canale "prova" lasciato scadere il 01/12/2026; si verifica alla prossima pubblicazione).
 - Tappa completata: **Passo 0 — Preparazione** (solo documenti, nessun codice).
 - Tappa completata: **Audit completo 01/12** → `docs/audit/AUDIT-2026-12-01.md` (da approvare).
-- **Prossima tappa: Passo 1 — Sicurezza** (elenco S1–S13 nel §7 dell'audit). Poi localizzazione, uniformità.
+- **In corso: Passo 1 — Sicurezza**, branch `fix/sicurezza-base`. S1–S5 fatti nel codice, **non committati**; regole Firestore preparate, **NON pubblicate**. Poi localizzazione, uniformità.
 
 ## Ripresa del 01/12/2026
 Fatto:
@@ -40,6 +40,42 @@ Prove per il proprietario (max 8):
 2. Leggi il §7 di `docs/audit/AUDIT-2026-12-01.md`: le priorità ti tornano?
 3. Decidi il tono dei messaggi: stile "taverna" (pergamena, corvo) ovunque o testi semplici?
 4. (Facoltativa) Sul telefono prova ad accedere scrivendo l'username invece dell'email: atteso nessun accesso e nessun messaggio.
+
+## Passo 1 — Sicurezza (01/12/2026, branch `fix/sicurezza-base`)
+Valutazione:
+- Esiste già? Sì: login, username, router e regole esistono; si **modificano** (niente moduli nuovi paralleli). Nuovi solo i moduli condivisi: regole username e punto unico di accesso.
+- Scelte: regole username in `features/profile/domain/username_rules.dart` (unica copia, ripetuta lato server); decisione di accesso in `features/auth/access/access_rules.dart` (funzione pura); `AuthGate` eliminato.
+- Tocca: accesso, registrazione, crea username, Google, verifica email, router, avvio, regole Firestore. Test: regole username, accesso alle pagine, avvio senza Firebase.
+
+Fatto (S1–S5):
+- S1 Login solo con email; eliminata la ricerca dell'email partendo dall'username. Gestiti `invalid-credential` ed errori non-Auth (prima non si vedevano).
+- S2 Username creato con **un'unica operazione** (batch), errori con codice (`UsernameException`), non più confronto sul testo.
+- S3 Regole username: 3–20 caratteri, `A-Z a-z 0-9 _`, maiuscole = minuscole, uno per utente. Controllate nell'app (anche **prima** di creare l'account) e nelle regole Firestore preparate.
+- S4 Un solo punto decide l'accesso: `accessRedirect` usato dal router. Firestore non viene più letto a ogni pagina: c'è **un solo ascolto** sul profilo. Niente logout nascosto. Rotta doppia tolta. "Rimani connesso" controllato una volta all'avvio (`remember_me_startup.dart`).
+- S5 Email, codici utente e username tolti dai log (restano solo codici d'errore).
+- In più: pulsante "Riprova" della pagina Google ora funziona; test di avvio sistemato.
+- Controlli: `flutter analyze` nessun problema; `flutter test` **11/11 superati**; `git diff --check` ok.
+
+Regole Firestore preparate (`firestore.rules`, NON pubblicate) — impatto:
+- Nuovi username devono rispettare il formato; un utente con profilo non può prenotare altri nomi; nome e profilo devono arrivare insieme e coerenti (minuscolo, email dell'account, data del server).
+- **La nuova app e le nuove regole vanno insieme**: con le regole attuali in console la nuova app NON riesce a creare l'username (il batch viene rifiutato); con le nuove regole la vecchia app non ci riesce più. Pubblicare le regole quando si prova la nuova app.
+- Dati esistenti: non vengono toccati. Username già creati con caratteri ora non ammessi restano validi (le regole valgono solo per le nuove scritture).
+- Letture: nessun cambiamento su chi legge cosa. Costi: più bassi (un ascolto invece di una lettura a ogni pagina).
+
+Limiti noti / da verificare:
+- Se il profilo non è leggibile (es. errore di rete), l'app resta sulla pagina di attesa: da migliorare (S6).
+- "Rimani connesso" non si salva con il login Google (S9, invariato).
+- DA VERIFICARE sul telefono: dopo "Ho verificato" il passaggio automatico alla Home.
+- Prova delle regole con l'emulatore locale: possibile (Firebase CLI 15.24 e Java ci sono), serve scaricare l'emulatore (S8, con ok).
+
+Prove per il proprietario (max 8):
+1. Console regole: console.firebase.google.com → progetto `atlaslantern-533e8` → menu a sinistra "Firestore Database" → scheda "Regole". Il testo pubblicato è uguale a quello del commit `5d77784` (`git show 5d77784:firestore.rules`)? Annota la data dell'ultima pubblicazione (in alto o nella cronologia a sinistra).
+2. Dopo l'ok e la pubblicazione delle nuove regole: registra un account nuovo con username `prova_01` → arriva l'email, dopo la verifica si entra in Home.
+3. Registrazione con username `ab` o `mario rossi` → messaggio d'errore, account NON creato.
+4. Login scrivendo l'username invece dell'email → messaggio "Nessun avventuriero trovato…".
+5. Login Google con account nuovo → pagina "Crea username"; con username già preso → messaggio "già in uso".
+6. Login senza "Rimani connesso", chiudi e riapri l'app → si riparte dal login.
+7. In Impostazioni → Logout → si torna al login.
 
 ## Roadmap (da docs/audit/AUDIT.md, approvata solo il passo 0)
 0. Preparazione: cartella nuova, branch, CLAUDE.md, docs, controlli di partenza.

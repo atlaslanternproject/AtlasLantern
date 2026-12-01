@@ -1,26 +1,51 @@
 // Regole di sicurezza Firestore di AtlasLantern.
 // Si pubblicano con: firebase deploy --only firestore:rules (solo con l'ok del proprietario).
 // Se qualcosa non va: controllare qui chi puo' leggere/scrivere ogni collezione.
+// Le regole dell'username devono restare uguali a lib/features/profile/domain/username_rules.dart
+// (3-20 caratteri, solo lettere senza accenti, numeri e _; maiuscole = minuscole; uno per utente).
+// Nome e profilo si creano INSIEME in un'unica operazione (batch): per questo si usa getAfter().
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Profilo giocatore: lo legge e lo crea solo il proprietario
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function docPath(collection, id) {
+      return /databases/$(database)/documents/$(collection)/$(id);
+    }
+
+    // Profilo giocatore: lo legge e lo crea solo il proprietario, una volta sola.
     match /players/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
-      allow create: if request.auth != null && request.auth.uid == uid
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['username', 'usernameLower', 'email', 'createdAt'])
-        && get(/databases/$(database)/documents/usernames/$(request.resource.data.usernameLower)).data.uid == uid;
+        && request.resource.data.keys().hasAll(['username', 'usernameLower', 'email', 'createdAt'])
+        && request.resource.data.username is string
+        && request.resource.data.username.matches('^[A-Za-z0-9_]{3,20}$')
+        && request.resource.data.usernameLower == request.resource.data.username.lower()
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time
+        // il nome deve essere prenotato da questo utente nella stessa operazione
+        && getAfter(docPath('usernames', request.resource.data.usernameLower)).data.uid == uid;
       allow update, delete: if false;
     }
 
-    // Indice username: chi ha fatto l'accesso puo' controllare se un nome e' libero,
-    // e prenderlo solo se nessuno l'ha gia' preso
+    // Indice username: chi ha fatto l'accesso puo' controllare se un nome e' libero.
+    // Si prenota un nome solo se e' libero, valido, e se l'utente non ha gia' un profilo.
     match /usernames/{name} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && name.matches('^[a-z0-9_]{3,20}$')
+        && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'createdAt'])
         && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid', 'createdAt']);
+        && request.resource.data.createdAt == request.time
+        // uno per utente: prima dell'operazione il profilo non esiste...
+        && !exists(docPath('players', request.auth.uid))
+        // ...e dopo esiste e punta proprio a questo nome
+        && getAfter(docPath('players', request.auth.uid)).data.usernameLower == name;
       allow update, delete: if false;
     }
 
