@@ -1,5 +1,6 @@
 // Visualizzatore 3D di un dado (.glb) con model_viewer_plus.
-// Modifica del 01/12/2026 (eccezione approvata sul modulo dadi): solo il percorso per il web.
+// Modifiche del 01/12/2026 (eccezioni approvate sul modulo dadi), solo per il web:
+// percorso dei file e niente "manina" di suggerimento.
 // Il resto del modulo dadi si sistema nel passo "Riordino dadi".
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
@@ -36,6 +37,9 @@ class Dice3DViewer extends StatelessWidget {
         fieldOfView: "30deg",
         exposure: 1.4,
         shadowIntensity: 1.0,
+        // Solo web: niente "manina" che invita a ruotare (nel carosello web il dado
+        // non riceve tocchi, vedi dice_selector_page.dart). Telefono: null = come prima.
+        interactionPrompt: kIsWeb ? InteractionPrompt.none : null,
         disableZoom: true,
       ),
     );

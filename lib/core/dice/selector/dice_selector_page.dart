@@ -1,3 +1,9 @@
+// Pagina "Scegli il dado": carosello dei dadi 3D.
+// Modifica del 01/12/2026 (eccezione approvata sul modulo dadi): solo il web
+// (scorrimento col mouse e trascinamento non catturato dal 3D). Telefono invariato.
+// Il resto si sistema nel passo "Riordino dadi".
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import '../dice_type.dart';
 import '../widgets/dice_visual.dart';
@@ -50,6 +56,17 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
     controller.dispose();
     super.dispose();
   }
+  /// Solo web: Flutter di base non fa scorrere col mouse; qui sì.
+  /// Sul telefono restituisce il carosello così com'è (nessun cambiamento).
+  Widget _webScroll(BuildContext context, Widget child) {
+    if (!kIsWeb) return child;
+    return ScrollConfiguration(
+      behavior: ScrollConfiguration.of(context).copyWith(
+        dragDevices: PointerDeviceKind.values.toSet(),
+      ),
+      child: child,
+    );
+  }
   @override
   Widget build(BuildContext context) {
     final currentDice = getDiceAt(index);
@@ -73,7 +90,7 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
               height: 50,
             ),
             Expanded(
-              child: PageView.builder(
+              child: _webScroll(context, PageView.builder(
                 controller: controller,
                 itemCount: _loopCount,
                 onPageChanged: (value) {
@@ -94,9 +111,14 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
                       child: Stack(
                         alignment: Alignment.center,
                         children: [
-                          DiceVisual(
-                            type: dice,
-                            selected: selected,
+                          // Sul web il visualizzatore 3D "prende" il trascinamento
+                          // e il carosello non scorre: qui il dado non riceve tocchi.
+                          IgnorePointer(
+                            ignoring: kIsWeb,
+                            child: DiceVisual(
+                              type: dice,
+                              selected: selected,
+                            ),
                           ),
                           if (!isDiceAvailable(dice))
                             Container(
@@ -118,7 +140,7 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
                     ),
                   );
                 },
-              ),
+              )),
             ),
             Text(
               currentDice.name.toUpperCase(),
