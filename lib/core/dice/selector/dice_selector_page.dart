@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import '../dice_type.dart';
+import 'dice_carousel_layout.dart';
 import '../widgets/dice_visual.dart';
 import '../dice_picker.dart';
 class DiceSelectorPage extends StatefulWidget {
@@ -43,9 +44,12 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
   @override
   void initState() {
     super.initState();
-    final initialDiceIndex =
-        DicePicker.all.indexOf(widget.initialDice);
-    index = _loopCount ~/ 2 + initialDiceIndex;
+    // Pagina che mostra proprio il dado richiesto (prima si apriva su un dado sbagliato).
+    index = diceCarouselStartPage(
+      dice: widget.initialDice,
+      all: DicePicker.all,
+      loopCount: _loopCount,
+    );
     controller = PageController(
       initialPage: index,
       viewportFraction: .55,
