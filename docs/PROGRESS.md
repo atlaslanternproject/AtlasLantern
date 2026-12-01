@@ -98,22 +98,35 @@ Limiti noti / da verificare:
 - I file `generated_plugin…` cambiano (solo fine riga) a ogni `flutter pub get`: si ripristinano a mano; proposta futura un `.gitattributes`.
 
 Procedura: pubblicare le regole e provare l'app (tutto dal branch `fix/sicurezza-base`)
-- A. Controllo: `cd test/firestore_rules` → `npm test` → deve finire con `31/31 come atteso`.
-- B. Pubblicazione (solo con ok): dalla cartella `app`: `firebase deploy --only firestore:rules --project atlaslantern-533e8` (tocca SOLO le regole, non Hosting né dati).
+- A. Controllo: `cd test/firestore_rules` → `npm test` → deve finire con `31/31 come atteso`. **Fatto 01/12: 31/31.**
+- B. Pubblicazione (solo con ok): dalla cartella `app`: `firebase deploy --only firestore:rules --project atlaslantern-533e8` (tocca SOLO le regole, non Hosting né dati). **Fatto 01/12 con ok del proprietario: "rules compiled successfully", "released rules", "Deploy complete!". Il `firestore.rules` del branch (ultima modifica nel commit `659b4c2`) è ATTIVO in console.**
 - C. Verifica: console → Firestore Database → Regole: data di pubblicazione di oggi e testo uguale a `firestore.rules`.
-- D. Telefono: attivare "Debug USB", collegarlo, `flutter devices` (deve comparire), poi `flutter run` dalla cartella `app`.
-- E. Prove 2–8 qui sotto. Gli account di prova restano nel progetto vero: cancellarli dopo dalla console (Authentication + Firestore `players`/`usernames`).
+- D. Sito: https://atlaslantern.web.app (vedi "Sito pubblicato"). Facoltativo, per Google: telefono con "Debug USB", `flutter devices`, poi `flutter run` dalla cartella `app`.
+- E. Prove 1–8 qui sotto. Gli account di prova restano nel progetto vero: cancellarli dopo dalla console (Authentication + Firestore `players`/`usernames`).
 - Ritorno indietro se qualcosa non va: console → Regole → incollare `risorse\firestore-rules-prima.txt` e pubblicare (oppure cronologia delle versioni a sinistra). Attenzione: con le regole di prima la nuova app non crea l'username.
 
-Prove per il proprietario (max 8):
-1. Console regole: console.firebase.google.com → progetto `atlaslantern-533e8` → menu a sinistra "Firestore Database" → scheda "Regole". Il testo pubblicato è uguale a quello del commit `5d77784` (`git show 5d77784:firestore.rules`)? Annota la data dell'ultima pubblicazione (in alto o nella cronologia a sinistra).
-2. Dopo l'ok e la pubblicazione delle nuove regole: registra un account nuovo con username `prova_01` → arriva l'email, dopo la verifica si entra in Home.
-3. Registrazione con username `ab` o `mario rossi` → messaggio d'errore, account NON creato.
+### Sito pubblicato (01/12/2026, con ok del proprietario)
+- `firebase.json`: aggiunto `"site": "atlaslantern"` nella sezione `hosting` → `firebase deploy --only hosting` pubblica sul sito `atlaslantern` invece che sul sito predefinito `atlaslantern-533e8` (quello del vecchio canale di prova). Modifica NON committata.
+- `flutter build web` ok (dal branch `fix/sicurezza-base`, commit `42c46ae` + `firebase.json`). Pubblicato: 56 file, "release complete".
+- **Indirizzo: https://atlaslantern.web.app** — controllato: pagina, `main.dart.js`, script `model-viewer` e modelli `.glb` dei dadi rispondono (200).
+- Il sito contiene il codice di un branch NON ancora unito in `main`.
+- Da sapere: il sito è raggiungibile da chiunque abbia l'indirizzo e la registrazione è aperta (niente inviti). Restano da fare prima di diffonderlo: S11 (limitare chiave API e domini, App Check) e U11 (titolo della scheda e manifest dicono ancora `atlaslantern_flutter`).
+
+Sul web, cosa non può ancora funzionare o va verificato:
+- **Google: NON funziona.** Manca la configurazione web (ID client OAuth web nell'app e dominio `atlaslantern.web.app` tra i "Domini autorizzati" di Authentication). Tappa dedicata.
+- **Dadi 3D: DA VERIFICARE.** Ora lo script e i modelli ci sono sul sito (prima mancavano), ma non so se si vedono finché non si prova nel browser.
+- **"Rimani connesso": DA VERIFICARE.** Il codice usa la memoria del browser e dovrebbe funzionare, ma sul web non è mai stato provato. Nota: in navigazione anonima la memoria si cancella a ogni chiusura.
+
+Prove per il proprietario (max 8) — sul sito https://atlaslantern.web.app (meglio da computer, Chrome; poi anche dal telefono):
+1. Account già esistente (creato prima del 01/12, es. `yato` o `atlas`): entra con **email e password** e arriva in Home. (Se l'email non era mai stata verificata, prima arriva "Verifica email": è voluto.)
+2. Registra un account nuovo con username `prova_01` (casella "Rimani connesso" a scelta) → arriva l'email (controllare anche lo spam), clic sul link, poi "Ho verificato" → Home.
+3. Registrazione con username `ab` o `mario rossi` → messaggio d'errore, account NON creato (controllo in console → Authentication).
 4. Login scrivendo l'username invece dell'email → messaggio "Nessun avventuriero trovato…".
-5. Login Google con account nuovo → pagina "Crea username"; con username già preso → messaggio "già in uso".
-6. Login senza "Rimani connesso", chiudi e riapri l'app → si riparte dal login.
-7. In Impostazioni → Logout → si torna al login.
-8. Senza rete: "Password dimenticata?" → messaggio d'errore; in "Verifica email" e "Crea username" il pulsante "Esci" riporta al login.
+5. Google (login o registrazione) → atteso un **errore** sul web: annota cosa compare. La prova vera di Google si fa sul telefono Android con `flutter run`.
+6. "Rimani connesso": login SENZA casella, chiudi la scheda e riapri il sito → si riparte dal login. Login CON casella, chiudi e riapri → si resta dentro.
+7. Impostazioni → Logout → si torna al login. Poi Impostazioni → Lancio dei dadi: i dadi 3D si vedono? (annota sì/no)
+8. Senza rete (in Chrome: F12 → scheda Rete → "Offline", o Wi-Fi spento): "Password dimenticata?" → messaggio d'errore; in "Verifica email" e "Crea username" il pulsante "Esci" riporta al login.
+Dopo le prove: cancellare gli account di prova dalla console (Authentication + Firestore `players`/`usernames`).
 
 ## Roadmap (da docs/audit/AUDIT.md, approvata solo il passo 0)
 0. Preparazione: cartella nuova, branch, CLAUDE.md, docs, controlli di partenza.

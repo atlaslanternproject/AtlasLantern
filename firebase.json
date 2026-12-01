@@ -26,6 +26,7 @@
     "rules": "firestore.rules"
   },
   "hosting": {
+    "site": "atlaslantern",
     "public": "build/web",
     "ignore": [
       "firebase.json",
