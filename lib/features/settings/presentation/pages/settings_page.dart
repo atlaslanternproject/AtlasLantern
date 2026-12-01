@@ -2,6 +2,8 @@ import 'package:atlaslantern_flutter/features/settings/presentation/widgets/abou
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../app/app_routes.dart';
+import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/widgets/layout/atlas_background.dart';
 import '../../provider/settings_provider.dart';
 import '../widgets/settings_section.dart';
@@ -47,6 +49,20 @@ class SettingsPage extends ConsumerWidget {
                       subtitle: 'Tema scuro',
                     ),
                   ],
+                ),
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              // Lingua (sotto-passo 1). Il menu a card arriva nel sotto-passo 2.
+              SettingsSection(
+                title: context.l10n.settingsLanguage,
+                icon: Icons.language,
+                child: SettingsTitle(
+                  icon: Icons.translate,
+                  title: context.l10n.settingsLanguage,
+                  subtitle: context.l10n.settingsLanguageSubtitle,
+                  onTap: () => context.push(AppRoutes.languageSettings),
                 ),
               ),
               const SizedBox(

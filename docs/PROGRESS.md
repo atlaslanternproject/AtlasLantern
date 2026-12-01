@@ -9,7 +9,31 @@ Ripartenza: leggere prima `CLAUDE.md`, poi l'ultima tappa qui sotto.
 - Ancora da verificare: dadi 3D e carosello sul web dopo la correzione di `web/index.html` (canale "prova" lasciato scadere il 01/12/2026; si verifica alla prossima pubblicazione).
 - Tappa completata: **Passo 0 — Preparazione** (solo documenti, nessun codice).
 - Tappa completata: **Audit completo 01/12** → `docs/audit/AUDIT-2026-12-01.md` (da approvare).
-- **In corso: Passo 1 — Sicurezza**, branch `fix/sicurezza-base`. S1–S6 committati (`659b4c2`, `13255b6`), S8 e S9 fatti e non committati; regole Firestore provate sull'emulatore (31/31 nello script del repository), **NON pubblicate** (si decide alla fine con la prova dell'app). Restano a bassa priorità S10–S13 (audit §7). Poi localizzazione, uniformità.
+- **Passo 1 — Sicurezza: chiuso e unito in `main`** (push del 01/12, `276836a`); regole Firestore pubblicate; sito https://atlaslantern.web.app. Restano a bassa priorità S10, S12, S13 e la prova con l'APK.
+- **Cambio di piano (01/12):** la Localizzazione si fa **insieme alle Impostazioni**. Branch `feat/impostazioni-localizzazione`. Report `docs/audit/IMPOSTAZIONI-L10N-2026-12-01.md`; **decisioni del proprietario in `docs/decisioni/QUESTIONARIO-4.md`** (prevalgono: struttura come Amaterasu, 9 sotto-passi).
+- **Nuova regola (CLAUDE.md, 01/12):** a fine sotto-passo con i controlli ok → versione + Novità IT/EN + commit automatico; push, unione in `main` e pubblicazioni solo con ok.
+- **Sotto-passo in corso: 1 completato** (v0.3.0+2), in attesa delle prove. Prossimo: 2 — scheletro delle impostazioni come Amaterasu + componente "in arrivo".
+
+## Tappa Impostazioni + Localizzazione — Sotto-passo 1: struttura l10n + pagina Lingua (01/12/2026, v0.3.0+2)
+Valutazione:
+- Esiste già? No l10n; esiste il salvataggio sul dispositivo (`LocalSettingsStorage`) → **riusato** per la lingua; esistono `AtlasSettingsHeader` e lo schema della sottopagina Gameplay → **riusati** uguali.
+- Moduli condivisi nuovi: `context.l10n` (`lib/core/l10n/`), `SettingsOptionTile` (riga di scelta, la useranno anche testo/tema/unità).
+- Tocca: avvio (`main.dart`), `app.dart`, router, pagina Impostazioni (una riga). Test: chiavi IT/EN, Novità, lingua (valori, salvataggio, pagina).
+
+Fatto:
+- Librerie approvate: `flutter_localizations`, `intl`. `l10n.yaml` (riferimento **inglese**, `nullable-getter: false`), testi in `lib/l10n/app_en.arb` / `app_it.arb` con prefisso di zona (`common…`, `settings…`, `language…`), tono fantasy.
+- Pagina **Impostazioni > Lingua** (`language_settings_page.dart`, come Amaterasu: elenco + Conferma), solo Italiano ed English; lingua salvata sul dispositivo (`app_language`) e **letta prima di aprire l'app** (`main.dart`).
+- Versione: unica fonte `pubspec.yaml` (`0.3.0+2`); tolta la versione `0.0.0` da `AppConstants`. Novità in `assets/changelog/changelog.json` (IT/EN; la pagina che le mostra arriva nel sotto-passo 3).
+- Controlli automatici dentro `flutter test`: `l10n_keys_test.dart` (IT/EN uguali), `changelog_test.dart` (versione ↔ Novità), `language_test.dart`.
+- Controlli: `flutter analyze` ok, `flutter test` **26/26**, `flutter build web` ok, `git diff --check` ok. Sito NON ripubblicato.
+- Nota: per ora solo i testi nuovi sono tradotti; gli altri ~111 restano in italiano fino al sotto-passo 9 (cambiando lingua, il resto dell'app resta in italiano: è atteso).
+
+Prove per il proprietario (sotto-passo 1) — dal computer con `flutter run -d chrome` oppure dopo una pubblicazione autorizzata:
+1. Impostazioni → riga **Lingua** → si apre la pagina con Italiano ed English.
+2. Scegli English → Confirm: titolo e pulsante diventano in inglese, compare "Language changed: the scrolls have been rewritten.".
+3. Chiudi e riapri l'app: si apre già in inglese (pagina Lingua in inglese, senza scatto).
+4. Torna a Italiano: tutto torna in italiano.
+5. Rileggi i testi inglesi (tono fantasy) in `lib/l10n/app_en.arb`.
 
 ## Ripresa del 01/12/2026
 Fatto:

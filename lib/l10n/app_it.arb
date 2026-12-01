@@ -1,0 +1,12 @@
+{
+  "@@locale": "it",
+
+  "commonConfirm": "Conferma",
+
+  "settingsLanguage": "Lingua",
+  "settingsLanguageSubtitle": "Scegli la lingua delle tue pergamene",
+
+  "languageIntro": "Scegli la lingua di AtlasLantern. La scelta resta su questo dispositivo.",
+  "languageName": "{languageCode, select, it {Italiano} en {English} other {Lingua}}",
+  "languageSaved": "Lingua cambiata: le pergamene sono state riscritte."
+}

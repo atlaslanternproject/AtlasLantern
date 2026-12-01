@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+
+  "commonConfirm": "Confirm",
+  "@commonConfirm": { "description": "Generic confirm button." },
+
+  "settingsLanguage": "Language",
+  "@settingsLanguage": { "description": "Settings row and Language page title." },
+  "settingsLanguageSubtitle": "Choose the tongue of your scrolls",
+  "@settingsLanguageSubtitle": { "description": "Settings row subtitle for Language (fantasy tone)." },
+
+  "languageIntro": "Choose the language of AtlasLantern. Your choice is kept on this device.",
+  "@languageIntro": { "description": "Intro text on the Language page." },
+  "languageName": "{languageCode, select, it {Italiano} en {English} other {Language}}",
+  "@languageName": {
+    "description": "Name of a language, always written in that language.",
+    "placeholders": { "languageCode": { "type": "String" } }
+  },
+  "languageSaved": "Language changed: the scrolls have been rewritten.",
+  "@languageSaved": { "description": "Message after saving a new language (fantasy tone)." }
+}

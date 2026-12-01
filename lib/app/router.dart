@@ -14,6 +14,7 @@ import '../features/auth/presentation/pages/verify_email_page.dart';
 import '../features/auth/providers/access_provider.dart';
 import '../features/home/presentation/pages/home_page.dart';
 import '../features/settings/presentation/pages/gameplay_settings_page.dart';
+import '../features/settings/presentation/pages/language_settings_page.dart';
 import 'app_routes.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -58,6 +59,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.gameplaySettings,
         builder: (context, state) => const GameplaySettingsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.languageSettings,
+        builder: (context, state) => const LanguageSettingsPage(),
       ),
     ],
   );

@@ -48,7 +48,7 @@ DA DECIDERE con il proprietario: CLAUDE.md chiede "identificativi stabili indipe
 - **Account**: profilo e username; cambio password; logout (esiste); cancellazione account via email.
 - **Dati e privacy**: backup/export, import; informativa privacy.
 - **Informazioni**: versione, crediti, licenze (esistono); novità dell'app; "Segnala un problema" / "Suggerisci un'idea".
-Il proprietario preferisce le impostazioni a lista inline, senza sottopagine (oggi "Lancio dei dadi" apre una sottopagina).
+~~Il proprietario preferisce le impostazioni a lista inline, senza sottopagine (oggi "Lancio dei dadi" apre una sottopagina).~~ **Superato il 01/12/2026**: struttura come Amaterasu, menu a card con sottopagine (vedi `QUESTIONARIO-4.md`).
 
 ## 4. Icone create (PNG 256×256, sfondo trasparente, stile line-art Atlas)
 Cartella: `assets/models/items/`. Nome file = ID. Bianco `#F5F8FB` + azzurro `#8FCBFF`.

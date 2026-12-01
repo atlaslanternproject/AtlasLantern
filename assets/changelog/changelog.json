@@ -1,0 +1,11 @@
+{
+  "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
+  "versions": [
+    {
+      "version": "0.3.0",
+      "date": "2026-12-01",
+      "it": ["Nuova pagina Impostazioni > Lingua: scegli tra Italiano ed English. L'app si apre già nella lingua scelta."],
+      "en": ["New Settings > Language page: choose between Italiano and English. The app opens straight in the chosen language."]
+    }
+  ]
+}

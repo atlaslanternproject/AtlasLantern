@@ -1,0 +1,11 @@
+# Generazione dei testi tradotti (flutter gen-l10n), come in AmaterasuTrip.
+# Lingua di riferimento dei file: inglese (app_en.arb), decisione del 01/12/2026.
+# Il controllo IT/EN è test/l10n_keys_test.dart (gira con flutter test).
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-dir: lib/l10n
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+# false: si scrive context.l10n.nome senza il "!" dappertutto.
+nullable-getter: false
+format: false

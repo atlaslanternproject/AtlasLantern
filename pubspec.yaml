@@ -16,7 +16,8 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 0.2.0
+# Regola delle versioni in CLAUDE.md (MAGGIORE.MINORE.CORREZIONE+BUILD). Unica fonte della versione.
+version: 0.3.0+2
 
 environment:
   sdk: ^3.12.2
@@ -44,6 +45,9 @@ dependencies:
   cloud_firestore: ^6.7.1
   shared_preferences: ^2.5.5
   package_info_plus: ^10.2.1
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
 
 dev_dependencies:
   flutter_launcher_icons: ^0.13.1
@@ -62,11 +66,14 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
-
+  # Genera i testi tradotti da lib/l10n/*.arb (configurazione in l10n.yaml).
+  generate: true
 
   uses-material-design: true
 
   assets:
+    # Novità per versione (IT/EN): si aggiunge una voce a ogni sotto-passo completato.
+    - assets/changelog/
     - assets/branding/
     - assets/icons/
     - assets/artwork/

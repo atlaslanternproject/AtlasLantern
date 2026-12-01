@@ -12,4 +12,5 @@ class AppRoutes {
   static const String createUsername = '/create-username';
   static const String home = '/home';
   static const String gameplaySettings = '/settings/gameplay';
+  static const String languageSettings = '/settings/language';
 }
