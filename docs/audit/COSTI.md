@@ -1,30 +1,32 @@
-# Costi e servizi esterni — 24/11/2026
+# Costi e servizi esterni — 24/11/2026 (aggiornato 01/12/2026)
 
-Limite deciso: piano Blaze, uso dell'app entro **5 €/mese**, con avviso di spesa da impostare nella console Google Cloud (DA FARE quando si attiva Blaze).
+Limite deciso: piano Blaze, uso dell'app entro **5 €/mese**.
+Avviso di spesa: **FATTO il 01/12/2026** — budget "AtlasLantern - Sicurezza costi" nella console Google Cloud, solo per il progetto `atlaslantern-533e8`, solo avvisi (nessun blocco automatico), soglie 50/90/100%. Il budget di AmaterasuTrip (che copre entrambi i progetti) è separato e non è stato toccato.
 
 ## Servizi esterni usati oggi
 | Servizio | Uso | Costo previsto |
 |---|---|---|
 | Firebase Authentication (email, Google) | accesso | gratuito ai volumi previsti (DA VERIFICARE se si aggiunge l'SMS: a pagamento) |
 | Cloud Firestore | profilo giocatore, username | quota gratuita giornaliera ampia per un gruppo di amici |
-| Google Sign-In | accesso con Google | gratuito |
+| Google Sign-In | accesso con Google (telefono: google_sign_in; web: finestra di Firebase) | gratuito |
+| Firebase Hosting | sito https://atlaslantern.web.app (dal 01/12/2026) | quota gratuita (valori attuali DA VERIFICARE); sito di pochi MB |
+| Emulatore Firestore (Firebase CLI) | prove delle regole sul computer (`test/firestore_rules/`) | gratuito, tutto in locale, nessuna chiamata a Firebase |
 | Nessun altro servizio (niente AI, niente API a pagamento) | | |
 
-## Letture/scritture Firestore per utente
+## Letture/scritture Firestore per utente (dal Passo 1, 01/12/2026)
 | Momento | Operazioni |
 |---|---|
-| Avvio app / ogni cambio pagina | **1 lettura** di `players/{uid}` (router) ← da ridurre |
-| Login con username | 1 lettura (ricerca email) |
-| Login Google | 1 lettura (profilo esiste?) |
-| Creazione username | 1 lettura + 2 scritture |
-| Ascoltatori in tempo reale su Firestore | nessuno (solo lo stato di accesso di Firebase Auth, gratuito) |
+| Avvio app / dopo il login | **1 ascolto** su `players/{uid}`: 1 lettura all'inizio + 1 a ogni cambiamento del profilo (non più una lettura a ogni cambio pagina) |
+| Cambio pagina | 0 letture |
+| Login (email o Google) | 0 letture in più (il login con username è stato tolto) |
+| Creazione username | 2 letture (controlli in anticipo) + 1 scrittura in batch con 2 documenti |
 
-Stima oggi: poche decine di letture per utente al giorno → **≈ 0 €**.
+Stima oggi: poche letture per utente al giorno → **≈ 0 €**.
 
 ## Servizi previsti (da dichiarare qui prima di usarli)
 | Servizio | Per cosa | Note costi |
 |---|---|---|
-| Firebase Hosting | sito web | quota gratuita: 10 GB spazio, 360 MB/giorno di traffico (DA VERIFICARE i valori attuali) |
+| Firebase App Check | protezione delle chiavi (tappa prima di dare il link fuori dal gruppo) | DA VERIFICARE i limiti gratuiti di reCAPTCHA e Play Integrity |
 | Cloud Storage | ritratti, immagini profilo, mappe | richiede Blaze; da limitare dimensione e formato delle immagini |
 | Cloud Functions | login Discord, inviti | richiede Blaze; poche chiamate, quota gratuita |
 | Firestore (personaggi, campagne) | dati personali | attenzione agli ascoltatori in tempo reale nelle campagne (v2) |

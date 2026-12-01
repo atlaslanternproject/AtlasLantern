@@ -188,7 +188,15 @@ Prove per il proprietario (max 8) — secondo giro, sul sito https://atlaslanter
 8. Dal **browser del telefono** (sito): "Scegli il dado" come prima (dado centrale + un pezzo dei vicini), si vede e scorre col dito.
    **DA RIPROVARE con l'app installata quando ci sarà l'APK** (decisione 01/12: oggi non si usa più `flutter run`): dadi, carosello, login Google e "Rimani connesso" sull'app Android, dove il codice segue la strada "non web" (non ancora provata dopo le modifiche del 01/12).
 Dopo le prove: cancellare gli account di prova dalla console (Authentication + Firestore `players`/`usernames`).
-Dopo le prove: cancellare gli account di prova dalla console (Authentication + Firestore `players`/`usernames`).
+
+**Risultato secondo giro (proprietario, 01/12, dopo S11 e cache svuotata): prove 1–8 tutte ok** (login con email, Google, "Password dimenticata?", carosello su computer e browser del telefono). Resta da fare con l'APK la parte "app installata" della prova 8.
+
+**S11 fatto in console dal proprietario (01/12):**
+- Chiave del browser limitata ai referrer `https://atlaslantern.web.app/*` e `https://atlaslantern-533e8.firebaseapp.com/*`; "Restrizioni API" non toccate.
+- Domini autorizzati sistemati.
+- Protezione dall'enumerazione delle email attiva.
+- Budget "AtlasLantern - Sicurezza costi": solo progetto `atlaslantern-533e8`, solo avvisi, soglie 50/90/100%. Il budget di AmaterasuTrip (che copre entrambi i progetti) non è stato toccato.
+- Restano per dopo: chiave Android con S12, App Check e Inviti (tappe prima di dare il link fuori dal gruppo).
 
 ## Roadmap (da docs/audit/AUDIT.md, approvata solo il passo 0)
 0. Preparazione: cartella nuova, branch, CLAUDE.md, docs, controlli di partenza.
