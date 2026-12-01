@@ -1,6 +1,7 @@
 // Pagina "Scegli il dado": carosello dei dadi 3D.
 // Modifica del 01/12/2026 (eccezione approvata sul modulo dadi): solo il web
 // (scorrimento col mouse e trascinamento non catturato dal 3D). Telefono invariato.
+// Misure adattive (tablet/computer) e dado di partenza: dice_carousel_layout.dart.
 // Il resto si sistema nel passo "Riordino dadi".
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
@@ -9,6 +10,7 @@ import '../dice_type.dart';
 import 'dice_carousel_layout.dart';
 import '../widgets/dice_visual.dart';
 import '../dice_picker.dart';
+
 class DiceSelectorPage extends StatefulWidget {
   const DiceSelectorPage({
     super.key,
@@ -20,6 +22,7 @@ class DiceSelectorPage extends StatefulWidget {
   @override
   State<DiceSelectorPage> createState() => _DiceSelectorPageState();
 }
+
 class _DiceSelectorPageState extends State<DiceSelectorPage> {
   late PageController controller;
   static const int _loopCount = 10000;
@@ -38,9 +41,11 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
         return false;
     }
   }
+
   DiceType getDiceAt(int page) {
     return DicePicker.all[page % DicePicker.all.length];
   }
+
   @override
   void initState() {
     super.initState();
@@ -52,25 +57,39 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
     );
     controller = PageController(
       initialPage: index,
-      viewportFraction: .55,
+      viewportFraction: DiceCarouselLayout.phoneFraction,
     );
   }
+
+  /// Il PageController non può cambiare la parte di larghezza per dado:
+  /// se cambia (finestra allargata/stretta) se ne crea uno nuovo sullo stesso dado.
+  PageController _controllerFor(double fraction) {
+    if (controller.viewportFraction == fraction) return controller;
+    final old = controller;
+    controller = PageController(initialPage: index, viewportFraction: fraction);
+    // Il vecchio si chiude dopo che il nuovo è al suo posto.
+    WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+    return controller;
+  }
+
   @override
   void dispose() {
     controller.dispose();
     super.dispose();
   }
+
   /// Solo web: Flutter di base non fa scorrere col mouse; qui sì.
   /// Sul telefono restituisce il carosello così com'è (nessun cambiamento).
   Widget _webScroll(BuildContext context, Widget child) {
     if (!kIsWeb) return child;
     return ScrollConfiguration(
-      behavior: ScrollConfiguration.of(context).copyWith(
-        dragDevices: PointerDeviceKind.values.toSet(),
-      ),
+      behavior: ScrollConfiguration.of(
+        context,
+      ).copyWith(dragDevices: PointerDeviceKind.values.toSet()),
       child: child,
     );
   }
+
   @override
   Widget build(BuildContext context) {
     final currentDice = getDiceAt(index);
@@ -79,9 +98,7 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
       body: SafeArea(
         child: Column(
           children: [
-            const SizedBox(
-              height: 30,
-            ),
+            const SizedBox(height: 30),
             const Text(
               "Scegli il dado",
               style: TextStyle(
@@ -90,61 +107,71 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(
-              height: 50,
-            ),
+            const SizedBox(height: 50),
             Expanded(
-              child: _webScroll(context, PageView.builder(
-                controller: controller,
-                itemCount: _loopCount,
-                onPageChanged: (value) {
-                  setState(() {
-                    index = value;
-                  });
-                },
-                itemBuilder: (context, i) {
-                  final dice = getDiceAt(i);
-                  final selected = i == index;
-                  return AnimatedScale(
-                    scale: selected ? 1.25 : .75,
-                    duration: const Duration(
-                      milliseconds: 250,
-                    ),
-                    child: Opacity(
-                      opacity: selected ? 1 : .45,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          // Sul web il visualizzatore 3D "prende" il trascinamento
-                          // e il carosello non scorre: qui il dado non riceve tocchi.
-                          IgnorePointer(
-                            ignoring: kIsWeb,
-                            child: DiceVisual(
-                              type: dice,
-                              selected: selected,
+              // Misure in base allo spazio disponibile (telefono: come prima).
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final layout = DiceCarouselLayout.forSize(
+                    constraints.maxWidth,
+                    constraints.maxHeight,
+                  );
+                  return _webScroll(
+                    context,
+                    PageView.builder(
+                      controller: _controllerFor(layout.viewportFraction),
+                      itemCount: _loopCount,
+                      onPageChanged: (value) {
+                        setState(() {
+                          index = value;
+                        });
+                      },
+                      itemBuilder: (context, i) {
+                        final dice = getDiceAt(i);
+                        final selected = i == index;
+                        return AnimatedScale(
+                          scale: selected
+                              ? DiceCarouselLayout.selectedScale
+                              : .75,
+                          duration: const Duration(milliseconds: 250),
+                          child: Opacity(
+                            opacity: selected ? 1 : .45,
+                            child: Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                // Sul web il visualizzatore 3D "prende" il trascinamento
+                                // e il carosello non scorre: qui il dado non riceve tocchi.
+                                IgnorePointer(
+                                  ignoring: kIsWeb,
+                                  child: DiceVisual(
+                                    type: dice,
+                                    size: layout.diceSize,
+                                    selected: selected,
+                                  ),
+                                ),
+                                if (!isDiceAvailable(dice))
+                                  Container(
+                                    width: layout.diceSize,
+                                    height: layout.diceSize,
+                                    decoration: BoxDecoration(
+                                      color: Colors.black45,
+                                      borderRadius: BorderRadius.circular(28),
+                                    ),
+                                    child: const Icon(
+                                      Icons.lock_outline,
+                                      color: Color(0xffD4AF37),
+                                      size: 40,
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
-                          if (!isDiceAvailable(dice))
-                            Container(
-                              width: 150,
-                              height: 150,
-                              decoration: BoxDecoration(
-                                color: Colors.black45,
-                                borderRadius:
-                                    BorderRadius.circular(28),
-                              ),
-                              child: const Icon(
-                                Icons.lock_outline,
-                                color: Color(0xffD4AF37),
-                                size: 40,
-                              ),
-                            ),
-                        ],
-                      ),
+                        );
+                      },
                     ),
                   );
                 },
-              )),
+              ),
             ),
             Text(
               currentDice.name.toUpperCase(),
@@ -154,9 +181,7 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(
-              height: 30,
-            ),
+            const SizedBox(height: 30),
             ElevatedButton(
               onPressed: () {
                 if (!isDiceAvailable(currentDice)) {
@@ -165,13 +190,9 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
                 widget.onSelected(currentDice);
                 Navigator.pop(context);
               },
-              child: const Text(
-                "Conferma",
-              ),
+              child: const Text("Conferma"),
             ),
-            const SizedBox(
-              height: 40,
-            ),
+            const SizedBox(height: 40),
           ],
         ),
       ),
