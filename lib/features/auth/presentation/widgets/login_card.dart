@@ -61,6 +61,8 @@ class _LoginCardState extends ConsumerState<LoginCard> {
             'La parola segreta non apre la porta della taverna.',
           'invalid-email' =>
             'Questa email non sembra valida.',
+          'too-many-requests' =>
+            'Troppi tentativi. Riprova tra qualche minuto.',
           _ =>
             'Accesso negato. Riprova.',
         };

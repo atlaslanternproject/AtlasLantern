@@ -125,6 +125,23 @@ Correzione dadi sul web (eccezione approvata sul modulo dadi, solo questo):
 - DA VERIFICARE: se il carosello ora scorre. Sul web i visualizzatori 3D possono "catturare" il trascinamento del dito/mouse: se il carosello resta fermo, va nel "Riordino dadi".
 - **Il resto del modulo dadi resta per il passo "Riordino dadi".**
 
+Carosello "Scegli il dado" sul web (seconda eccezione mirata sul modulo dadi, 01/12):
+- Segnalato: pagina vuota al centro (solo titolo, "D4", "Conferma"), carosello fermo. Ipotesi del proprietario: `AnimatedScale`/`Opacity` impediscono di disegnare il 3D sul web.
+- Verifica con una pagina di prova temporanea (compilata per il web, aperta in Chrome sul computer, fotografata; poi cancellata): **ipotesi smentita**, il 3D si vede anche dentro `Opacity` 0,45 e `AnimatedScale`, e il carosello si vede (anche aperto con `Navigator.push` come nell'app). La pagina vuota **non si riproduce**: causa più probabile una versione vecchia rimasta nella memoria del browser (DA VERIFICARE: aprire il sito in una finestra in incognito).
+- Causa vera dello **scorrimento bloccato** (riprodotta trascinando con il mouse simulato): (1) Flutter di base non fa scorrere le liste col **mouse** (solo dita/touchpad); (2) sopra il dado il trascinamento lo prende il visualizzatore 3D (ruota il dado).
+- Soluzione, **solo web** (telefono identico: `kIsWeb`): in `dice_selector_page.dart` scorrimento anche col mouse e dado del carosello che non riceve tocchi (`IgnorePointer`); in `dice_3d_viewer.dart` niente "manina" di suggerimento a ruotare (non si può più ruotare nel carosello web). Aspetto invariato.
+- Verificato sulla pagina di prova: col mouse D4 → D6 → D8; col dito in finestra da telefono scorre; dadi visibili, vicini sbiaditi come prima. Sito ricompilato e ripubblicato. `flutter analyze` ok, `flutter test` 11/11.
+- Dado di partenza sbagliato (chiesto d20 → D4): **corretto** su richiesta del proprietario (commit `943ec8f`, con test).
+- Commit dello scorrimento sul web: `db3993e`.
+
+Carosello adattivo alla larghezza (01/12, richiesta del proprietario; commit `3ebc1ab`):
+- Problema: a finestra intera (~1.670 px) si vedeva solo il dado centrale (ogni dado occupava il 55% della larghezza).
+- Regole in `lib/core/dice/selector/dice_carousel_layout.dart` (solo calcoli, con test): **telefono < 600 px identico a prima** (55%, dado 150); **tablet 600–1.099 px: 3 dadi**; **computer ≥ 1.100 px: 5 dadi**; grandezza del dado da 140 a 210 (il selezionato ×1,25), più piccola se la finestra è bassa.
+- Allargando o stringendo la finestra con la pagina aperta il carosello si ricalcola e resta sullo stesso dado.
+- Provato sulla pagina di prova temporanea (poi cancellata) a 390, 820 e 1.670 px, più stringi/riallarga e trascinamento: tutto ok, nessun errore. Foto in `risorse\screenshot-carosello-2026-12-01\`.
+- Sito ricompilato e ripubblicato (ok del proprietario). `flutter analyze` ok, `flutter test` 17/17.
+- Sul web nel carosello il dado non si può più ruotare a mano (sul telefono sì, come prima).
+
 U11 — Nome e logo sul web (fatto):
 - Icone web (scheda del browser e installazione) generate da `assets/icons/atlas_logo.jpeg` con `flutter_launcher_icons` (già nel progetto), configurazione temporanea **solo web**: icone Android/iOS non toccate.
 - `web/manifest.json`: nome "AtlasLantern", descrizione in italiano, colori `#071321` (= `AtlasColors.background`, scritto a mano perché il manifest non può leggere i token: se cambia il token, cambiarlo anche qui).
@@ -147,6 +164,12 @@ S11 — Prima di dare il link a qualcuno (azioni in console del proprietario, ne
 7. **Registrazione** — DECISO: per ora aperta (solo amici con il link); tappa "Inviti" prima di diffondere il link (vedi in alto).
 Approvato dal proprietario (01/12): punto 1 con i soli indirizzi del sito; i passi in console li fa lui seguendo questa guida.
 
+Messaggi con la protezione dall'enumerazione attiva (controllo 01/12, NON committato, ma già sul sito):
+- Login sbagliato → Firebase dà solo `invalid-credential` → "Nessun avventuriero trovato con queste credenziali." (già chiaro, invariato).
+- Recupero password: con email non registrata Firebase non dà errore → messaggio cambiato in "Se l'email è registrata, ti abbiamo inviato una pergamena… Controlla anche lo spam." (prima diceva "Abbiamo inviato", non sempre vero).
+- Troppi tentativi di login (`too-many-requests`) → nuovo messaggio "Troppi tentativi. Riprova tra qualche minuto." (prima "Accesso negato").
+- Registrazione con email già usata: la protezione non la cambia (`email-already-in-use`, messaggio invariato).
+
 Sul web, cosa non può ancora funzionare o va verificato:
 - **Google:** sul sito pubblicato NON funziona ancora; la correzione è pronta nel codice (vedi "Login Google sul web"), da pubblicare con ok.
 - **Dadi 3D: DA RIPROVARE** dopo la correzione del percorso (vedi sopra).
@@ -156,13 +179,14 @@ Prove del primo giro sul sito (1–8: account esistente, registrazione, username
 
 Prove per il proprietario (max 8) — secondo giro, sul sito https://atlaslantern.web.app ricaricato (Ctrl+F5):
 1. Scheda del browser: titolo "AtlasLantern" e icona del logo Atlas.
-2. Impostazioni → Lancio dei dadi: i dadi 3D si vedono?
-3. Il carosello dei dadi scorre (trascinando e con le frecce, se ci sono)?
+2. "Scegli il dado" (meglio in incognito la prima volta): a finestra intera si vedono 5 dadi, sul telefono il centrale e un pezzo dei vicini come prima; si apre sul dado scelto prima (es. D20).
+3. Il carosello scorre col mouse e col dito, anche partendo sopra il dado; allargando/stringendo la finestra si adatta e resta sullo stesso dado.
 4. Login Google con un account già registrato → si apre la finestra di Google → Home.
 5. Google con un account nuovo → "Crea username" → Home. Se compare "Il browser ha bloccato la finestra", premere Riprova.
 6. Chiudere la finestra di Google senza scegliere → si torna al login, senza errori.
 7. Dopo i passi S11 in console (attendere qualche minuto): login con email, login Google e link "Password dimenticata?" funzionano ancora.
-8. Sul telefono (app installata, non il sito): i dadi si vedono come prima.
+8. Dal **browser del telefono** (sito): "Scegli il dado" come prima (dado centrale + un pezzo dei vicini), si vede e scorre col dito.
+   **DA RIPROVARE con l'app installata quando ci sarà l'APK** (decisione 01/12: oggi non si usa più `flutter run`): dadi, carosello, login Google e "Rimani connesso" sull'app Android, dove il codice segue la strada "non web" (non ancora provata dopo le modifiche del 01/12).
 Dopo le prove: cancellare gli account di prova dalla console (Authentication + Firestore `players`/`usernames`).
 Dopo le prove: cancellare gli account di prova dalla console (Authentication + Firestore `players`/`usernames`).
 

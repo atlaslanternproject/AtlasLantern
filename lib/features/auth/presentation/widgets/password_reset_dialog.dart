@@ -47,8 +47,10 @@ class _PasswordResetDialogState extends ConsumerState<_PasswordResetDialog> {
       navigator.pop();
       messenger.showSnackBar(
         const SnackBar(
+          // Con la protezione dall'enumerazione delle email Firebase non dice se
+          // l'email esiste: il messaggio deve valere in entrambi i casi.
           content: Text(
-            "📜 Abbiamo inviato una pergamena per recuperare la password.",
+            "📜 Se l'email è registrata, ti abbiamo inviato una pergamena per recuperare la password. Controlla anche lo spam.",
           ),
         ),
       );
