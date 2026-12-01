@@ -22,6 +22,10 @@ Fatto:
 
 **Ordine deciso dal proprietario (01/12):** 1) audit completo → 2) Passo 1 sicurezza → 3) localizzazione → 4) uniformità → poi impostazioni → **Riordino dadi** → compendio, come da passaggio.
 
+**Prima di dare il link fuori dal gruppo di amici (decisione 01/12):** due tappe dedicate, obbligatorie:
+- **App Check** (nuova dipendenza `firebase_app_check`, da approvare in quel momento; si parte in sola osservazione).
+- **Inviti**: registrazione solo con invito (decisione dei questionari). Fino ad allora la registrazione resta aperta, il link lo hanno solo il proprietario e gli amici a cui lo dà.
+
 **Riordino dadi (prima del compendio, da approvare quando ci si arriva):** regole dei dadi in una sola copia che usa lo stampo `DiceRules` (oggi 3 copie, una dentro un widget: audit 01/12 §6.3), **senza cambiare funzionamento né aspetto**. Serve da modello per il motore delle regole del compendio.
 
 ## Tappa — Audit completo (01/12/2026)
@@ -112,20 +116,54 @@ Procedura: pubblicare le regole e provare l'app (tutto dal branch `fix/sicurezza
 - Il sito contiene il codice di un branch NON ancora unito in `main`.
 - Da sapere: il sito è raggiungibile da chiunque abbia l'indirizzo e la registrazione è aperta (niente inviti). Restano da fare prima di diffonderlo: S11 (limitare chiave API e domini, App Check) e U11 (titolo della scheda e manifest dicono ancora `atlaslantern_flutter`).
 
-Sul web, cosa non può ancora funzionare o va verificato:
-- **Google: NON funziona.** Manca la configurazione web (ID client OAuth web nell'app e dominio `atlaslantern.web.app` tra i "Domini autorizzati" di Authentication). Tappa dedicata.
-- **Dadi 3D: DA VERIFICARE.** Ora lo script e i modelli ci sono sul sito (prima mancavano), ma non so se si vedono finché non si prova nel browser.
-- **"Rimani connesso": DA VERIFICARE.** Il codice usa la memoria del browser e dovrebbe funzionare, ma sul web non è mai stato provato. Nota: in navigazione anonima la memoria si cancella a ogni chiusura.
+Risultati prove sul sito (proprietario, 01/12): **tutto ok tranne i dadi 3D** (carosello fermo, dadi invisibili). Google non provato (atteso). Il proprietario ha aggiunto `atlaslantern.web.app` ai domini autorizzati di Authentication.
 
-Prove per il proprietario (max 8) — sul sito https://atlaslantern.web.app (meglio da computer, Chrome; poi anche dal telefono):
-1. Account già esistente (creato prima del 01/12, es. `yato` o `atlas`): entra con **email e password** e arriva in Home. (Se l'email non era mai stata verificata, prima arriva "Verifica email": è voluto.)
-2. Registra un account nuovo con username `prova_01` (casella "Rimani connesso" a scelta) → arriva l'email (controllare anche lo spam), clic sul link, poi "Ho verificato" → Home.
-3. Registrazione con username `ab` o `mario rossi` → messaggio d'errore, account NON creato (controllo in console → Authentication).
-4. Login scrivendo l'username invece dell'email → messaggio "Nessun avventuriero trovato…".
-5. Google (login o registrazione) → atteso un **errore** sul web: annota cosa compare. La prova vera di Google si fa sul telefono Android con `flutter run`.
-6. "Rimani connesso": login SENZA casella, chiudi la scheda e riapri il sito → si riparte dal login. Login CON casella, chiudi e riapri → si resta dentro.
-7. Impostazioni → Logout → si torna al login. Poi Impostazioni → Lancio dei dadi: i dadi 3D si vedono? (annota sì/no)
-8. Senza rete (in Chrome: F12 → scheda Rete → "Offline", o Wi-Fi spento): "Password dimenticata?" → messaggio d'errore; in "Verifica email" e "Crea username" il pulsante "Esci" riporta al login.
+Correzione dadi sul web (eccezione approvata sul modulo dadi, solo questo):
+- Causa: sul web `model_viewer_plus` passa il percorso al browser così com'è; `assets/models/dice/d4.glb` non esiste sul sito → Firebase risponde con `index.html` → errore `"<!DOCTYPE"… is not valid JSON`. Il file vero è in `assets/assets/models/dice/…` (verificato: risponde `model/gltf-binary`).
+- `lib/core/dice/3d/dice_3d_viewer.dart`: sul web si aggiunge `assets/` davanti al percorso; **sul telefono la stringa è identica a prima** (nessun telefono collegato al computer: da confermare nella prova sul telefono).
+- Refuso `shadow-intensity="1}"`: **non è nel nostro codice**, è nella libreria `model_viewer_plus` 1.10.0 (`html_builder.dart`, riga 311). Noi passiamo `1.0` corretto. Non si corregge da qui: opzioni nel passo "Riordino dadi" (aggiornare la libreria quando sarà corretta, o segnalarlo agli autori). Non toccato.
+- DA VERIFICARE: se il carosello ora scorre. Sul web i visualizzatori 3D possono "catturare" il trascinamento del dito/mouse: se il carosello resta fermo, va nel "Riordino dadi".
+- **Il resto del modulo dadi resta per il passo "Riordino dadi".**
+
+U11 — Nome e logo sul web (fatto):
+- Icone web (scheda del browser e installazione) generate da `assets/icons/atlas_logo.jpeg` con `flutter_launcher_icons` (già nel progetto), configurazione temporanea **solo web**: icone Android/iOS non toccate.
+- `web/manifest.json`: nome "AtlasLantern", descrizione in italiano, colori `#071321` (= `AtlasColors.background`, scritto a mano perché il manifest non può leggere i token: se cambia il token, cambiarlo anche qui).
+- `web/index.html`: titolo "AtlasLantern", descrizione, nome per iPhone.
+- Ricompilato e ripubblicato su https://atlaslantern.web.app (ok del proprietario). Verificato: titolo, manifest, icone, percorso dei dadi.
+
+Login Google sul web (fatto nel codice, NON pubblicato, NON committato):
+- `auth_repository.dart`: sul web si usa la finestra popup di Firebase (`signInWithPopup`, con scelta dell'account); sul telefono resta `google_sign_in` (invariato). Al logout sul web non si chiama più `google_sign_in`.
+- Non serve un ID client nel codice: bastano il provider Google attivo in Authentication (lo è, funziona su Android) e il dominio autorizzato (aggiunto dal proprietario).
+- Se il browser blocca la finestra: messaggio "Il browser ha bloccato la finestra di Google. Premi Riprova." ("Riprova" è un clic, quindi il browser la lascia aprire). Finestra chiusa dall'utente → si torna al login.
+- Si prova solo pubblicando (o con `flutter run -d chrome`, che usa `localhost`, già autorizzato di base).
+
+S11 — Prima di dare il link a qualcuno (azioni in console del proprietario, nessuna modifica al codice):
+1. **Chiave API del web** (finisce con `…GyLs`, in `lib/firebase_options.dart` sezione `web`): Google Cloud console → progetto `atlaslantern-533e8` → "API e servizi" → "Credenziali" → la chiave con quel finale (di solito "Browser key (auto created by Firebase)") → "Restrizioni dell'applicazione" = **Referrer HTTP (siti web)**, aggiungere **esattamente questi due**: `https://atlaslantern.web.app/*` e `https://atlaslantern-533e8.firebaseapp.com/*`. Il secondo è **indispensabile**: da lì partono la finestra del login Google e le pagine dei link nelle email (verifica e recupero password); senza, quelle funzioni si rompono. Niente localhost né altri siti (decisione del proprietario: non usa più `flutter run` sul web né l'app Windows). **Non** cambiare "Restrizioni API" (rischio di bloccare l'accesso). Impatto accettato: l'app **Windows** usa la stessa chiave e smette di collegarsi. Se dopo il salvataggio il sito non fa entrare: attendere qualche minuto (le modifiche alla chiave non sono immediate), poi riprovare; se ancora no, togliere la restrizione e avvisare.
+2. **Domini autorizzati** (Authentication → Impostazioni → Domini autorizzati): tenere `atlaslantern.web.app` e `atlaslantern-533e8.firebaseapp.com` (quest'ultimo serve a Firebase). `localhost` e `atlaslantern-533e8.web.app` si possono togliere. Togliere eventuali altri.
+3. **Protezione dall'enumerazione delle email** (Authentication → Impostazioni → "Azioni utente"/"Protezione enumerazione email"): verificare che sia **attiva** (impedisce di scoprire se un'email è registrata).
+4. **Avviso di spesa** (COSTI.md: "DA FARE"): Google Cloud console → Fatturazione → Budget e avvisi → budget 5 €/mese con avvisi al 50/90/100%.
+5. **Chiave Android** (finisce con `…jKcs`): limitarla a pacchetto + impronta SHA-1 va fatto insieme a S12 (`applicationId` definitivo, oggi `com.example…`), altrimenti va rifatta.
+6. **App Check** — DECISO: tappa dedicata prima di dare il link fuori dal gruppo (vedi in alto).
+7. **Registrazione** — DECISO: per ora aperta (solo amici con il link); tappa "Inviti" prima di diffondere il link (vedi in alto).
+Approvato dal proprietario (01/12): punto 1 con i soli indirizzi del sito; i passi in console li fa lui seguendo questa guida.
+
+Sul web, cosa non può ancora funzionare o va verificato:
+- **Google:** sul sito pubblicato NON funziona ancora; la correzione è pronta nel codice (vedi "Login Google sul web"), da pubblicare con ok.
+- **Dadi 3D: DA RIPROVARE** dopo la correzione del percorso (vedi sopra).
+- "Rimani connesso": provato dal proprietario, funziona.
+
+Prove del primo giro sul sito (1–8: account esistente, registrazione, username non valido, login con username, Google, "Rimani connesso", logout, senza rete): **superate** tranne i dadi 3D (01/12).
+
+Prove per il proprietario (max 8) — secondo giro, sul sito https://atlaslantern.web.app ricaricato (Ctrl+F5):
+1. Scheda del browser: titolo "AtlasLantern" e icona del logo Atlas.
+2. Impostazioni → Lancio dei dadi: i dadi 3D si vedono?
+3. Il carosello dei dadi scorre (trascinando e con le frecce, se ci sono)?
+4. Login Google con un account già registrato → si apre la finestra di Google → Home.
+5. Google con un account nuovo → "Crea username" → Home. Se compare "Il browser ha bloccato la finestra", premere Riprova.
+6. Chiudere la finestra di Google senza scegliere → si torna al login, senza errori.
+7. Dopo i passi S11 in console (attendere qualche minuto): login con email, login Google e link "Password dimenticata?" funzionano ancora.
+8. Sul telefono (app installata, non il sito): i dadi si vedono come prima.
+Dopo le prove: cancellare gli account di prova dalla console (Authentication + Firestore `players`/`usernames`).
 Dopo le prove: cancellare gli account di prova dalla console (Authentication + Firestore `players`/`usernames`).
 
 ## Roadmap (da docs/audit/AUDIT.md, approvata solo il passo 0)
