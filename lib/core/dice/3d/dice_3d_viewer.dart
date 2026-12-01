@@ -1,3 +1,7 @@
+// Visualizzatore 3D di un dado (.glb) con model_viewer_plus.
+// Modifica del 01/12/2026 (eccezione approvata sul modulo dadi): solo il percorso per il web.
+// Il resto del modulo dadi si sistema nel passo "Riordino dadi".
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
 class Dice3DViewer extends StatelessWidget {
@@ -18,7 +22,10 @@ class Dice3DViewer extends StatelessWidget {
       width: size,
       height: size,
       child: ModelViewer(
-        src: assetPath,
+        // Sul web gli asset sono pubblicati sotto "assets/" (es. assets/assets/models/dice/d4.glb).
+        // Su telefono il percorso resta quello del pacchetto (invariato).
+        // Se i dadi non si vedono sul web: aprire l'indirizzo del .glb e controllare che risponda.
+        src: kIsWeb ? 'assets/$assetPath' : assetPath,
         alt: "Atlas Dice",
         backgroundColor: Colors.transparent,
         ar: false,
