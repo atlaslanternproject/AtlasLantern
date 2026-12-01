@@ -1,5 +1,7 @@
 // Riquadro di registrazione: username, email, password e conferma.
 // L'username si controlla con UsernameRules prima di creare l'account.
+// "Rimani connesso" (stesso componente del login) si salva prima di email e Google.
+// Nota: file sopra le 200 righe, da dividere nella tappa Uniformità (U5).
 // Dopo la registrazione naviga il router (verso la verifica dell'email).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +10,9 @@ import 'package:go_router/go_router.dart';
 import 'package:atlaslantern_flutter/features/auth/providers/auth_controller.dart';
 import 'package:atlaslantern_flutter/features/profile/domain/username_rules.dart';
 import 'package:atlaslantern_flutter/features/profile/presentation/username_error_text.dart';
+import 'package:atlaslantern_flutter/app/app_routes.dart';
+import '../../../../core/storage/remember_me_storage.dart';
+import 'remember_me_checkbox.dart';
 import '../../../../core/widgets/buttons/atlas_discord_button.dart';
 import '../../../../core/widgets/buttons/atlas_google_button.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
@@ -28,6 +33,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
   String? registerError;
+  bool rememberMe = false;
   @override
   void dispose() {
     usernameController.dispose();
@@ -82,6 +88,10 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
           AtlasPasswordField(
            hintText: "Conferma password",
             controller: confirmPasswordController,
+          ),
+          RememberMeCheckbox(
+            value: rememberMe,
+            onChanged: (value) => setState(() => rememberMe = value),
           ),
           const SizedBox(height: 8),
           if (registerError != null) ...[
@@ -150,6 +160,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                 return;
               }
               try {
+                await RememberMeStorage.save(rememberMe);
                 // Dopo la registrazione il router porta alla verifica dell'email.
                 await ref
                     .read(authControllerProvider)
@@ -190,8 +201,10 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
           const AtlasDivider(),
           const SizedBox(height: 20),
           AtlasGoogleButton(
-            onPressed: () {
-              context.go('/google-auth');
+            onPressed: () async {
+              await RememberMeStorage.save(rememberMe);
+              if (!context.mounted) return;
+              context.go(AppRoutes.googleAuth);
             },
           ),
           const SizedBox(height: 12),

@@ -17,6 +17,7 @@ import '../../../../core/widgets/inputs/atlas_text_field.dart';
 import '../../../../core/storage/remember_me_storage.dart';
 import '../../../../app/app_routes.dart';
 import 'password_reset_dialog.dart';
+import 'remember_me_checkbox.dart';
 class LoginCard extends ConsumerStatefulWidget {
   const LoginCard({super.key});
   @override
@@ -119,23 +120,9 @@ class _LoginCardState extends ConsumerState<LoginCard> {
               ),
             ),
           ),
-          Row(
-            children: [
-              Checkbox(
-                value: rememberMe,
-                onChanged: (value) {
-                  setState(() {
-                    rememberMe = value ?? false;
-                  });
-                },
-              ),
-              const Text(
-                'Rimani connesso',
-                style: TextStyle(
-                  color: Colors.white70,
-                ),
-              ),
-            ],
+          RememberMeCheckbox(
+            value: rememberMe,
+            onChanged: (value) => setState(() => rememberMe = value),
           ),
           if (loginError != null)
             Container(

@@ -89,7 +89,9 @@ S8 — Test (fatto, non committato):
 S9 — "Rimani connesso" con Google (fatto, non committato):
 - Il pulsante Google della pagina di login salva la scelta della casella prima di aprire Google (prima restava il valore vecchio).
 - Lettura unica all'avvio tramite `RememberMeStorage` (già fatto in S4).
-- Aperto: dalla pagina di **registrazione** (email o Google) non c'è la casella, quindi resta l'ultimo valore salvato sul dispositivo. Da decidere: casella anche lì, oppure "no" di base.
+- Decisione del proprietario: casella "Rimani connesso" anche nella **registrazione** (email e Google). Fatto con un componente unico `remember_me_checkbox.dart`, usato da login e registrazione (aspetto identico a prima).
+- `register_card.dart` sale a 225 righe: da dividere in Uniformità (U5).
+- Commit: S8 `9b0c0cc`, S9 `51b8138`, casella registrazione (commit seguente).
 
 Limiti noti / da verificare:
 - DA VERIFICARE sul telefono: dopo "Ho verificato" il passaggio automatico alla Home.
