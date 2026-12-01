@@ -233,6 +233,132 @@ abstract class AppLocalizations {
   /// **'Your current email'**
   String get accountEmailSubtitle;
 
+  /// No description provided for @accountEmailVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'verified'**
+  String get accountEmailVerified;
+
+  /// No description provided for @accountEmailNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'not verified yet'**
+  String get accountEmailNotVerified;
+
+  /// No description provided for @accountPasswordCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get accountPasswordCurrent;
+
+  /// No description provided for @accountPasswordNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get accountPasswordNew;
+
+  /// No description provided for @accountPasswordConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get accountPasswordConfirm;
+
+  /// No description provided for @accountPasswordSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get accountPasswordSave;
+
+  /// No description provided for @accountPasswordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Done: your new secret word guards the gate.'**
+  String get accountPasswordChanged;
+
+  /// No description provided for @accountPasswordWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'The current password does not open the gate.'**
+  String get accountPasswordWrong;
+
+  /// No description provided for @accountPasswordWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'The new password is too weak: use at least 6 characters.'**
+  String get accountPasswordWeak;
+
+  /// No description provided for @accountPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The two new passwords do not match.'**
+  String get accountPasswordMismatch;
+
+  /// No description provided for @accountPasswordTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in a few minutes.'**
+  String get accountPasswordTooMany;
+
+  /// No description provided for @accountPasswordGenericError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not change the password. Try again.'**
+  String get accountPasswordGenericError;
+
+  /// No description provided for @accountPasswordGoogleOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'You sign in with Google: your password is managed by your Google account.'**
+  String get accountPasswordGoogleOnly;
+
+  /// No description provided for @accountPasswordResetLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot it? Send me a recovery scroll'**
+  String get accountPasswordResetLink;
+
+  /// No description provided for @accountPasswordResetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If the email is registered, a recovery scroll is on its way. Check the spam folder too.'**
+  String get accountPasswordResetSent;
+
+  /// No description provided for @accountLinkedEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email and password'**
+  String get accountLinkedEmail;
+
+  /// No description provided for @accountLinkedGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get accountLinkedGoogle;
+
+  /// No description provided for @accountLinkedActive.
+  ///
+  /// In en, this message translates to:
+  /// **'linked'**
+  String get accountLinkedActive;
+
+  /// No description provided for @accountLinkedNotActive.
+  ///
+  /// In en, this message translates to:
+  /// **'not linked'**
+  String get accountLinkedNotActive;
+
+  /// No description provided for @accountSessionLastSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sign-in on this device'**
+  String get accountSessionLastSignIn;
+
+  /// No description provided for @accountSessionCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created'**
+  String get accountSessionCreated;
+
   /// No description provided for @accountPassword.
   ///
   /// In en, this message translates to:
@@ -292,6 +418,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your public adventurer name'**
   String get profileUsernameSubtitle;
+
+  /// No description provided for @profileUsernameValue.
+  ///
+  /// In en, this message translates to:
+  /// **'@{username}'**
+  String profileUsernameValue(String username);
 
   /// No description provided for @profilePhoto.
   ///

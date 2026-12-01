@@ -78,6 +78,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountEmailSubtitle => 'Your current email';
 
   @override
+  String get accountEmailVerified => 'verified';
+
+  @override
+  String get accountEmailNotVerified => 'not verified yet';
+
+  @override
+  String get accountPasswordCurrent => 'Current password';
+
+  @override
+  String get accountPasswordNew => 'New password';
+
+  @override
+  String get accountPasswordConfirm => 'Confirm new password';
+
+  @override
+  String get accountPasswordSave => 'Change password';
+
+  @override
+  String get accountPasswordChanged => 'Done: your new secret word guards the gate.';
+
+  @override
+  String get accountPasswordWrong => 'The current password does not open the gate.';
+
+  @override
+  String get accountPasswordWeak => 'The new password is too weak: use at least 6 characters.';
+
+  @override
+  String get accountPasswordMismatch => 'The two new passwords do not match.';
+
+  @override
+  String get accountPasswordTooMany => 'Too many attempts. Try again in a few minutes.';
+
+  @override
+  String get accountPasswordGenericError => 'Could not change the password. Try again.';
+
+  @override
+  String get accountPasswordGoogleOnly => 'You sign in with Google: your password is managed by your Google account.';
+
+  @override
+  String get accountPasswordResetLink => 'Forgot it? Send me a recovery scroll';
+
+  @override
+  String get accountPasswordResetSent => 'If the email is registered, a recovery scroll is on its way. Check the spam folder too.';
+
+  @override
+  String get accountLinkedEmail => 'Email and password';
+
+  @override
+  String get accountLinkedGoogle => 'Google';
+
+  @override
+  String get accountLinkedActive => 'linked';
+
+  @override
+  String get accountLinkedNotActive => 'not linked';
+
+  @override
+  String get accountSessionLastSignIn => 'Last sign-in on this device';
+
+  @override
+  String get accountSessionCreated => 'Account created';
+
+  @override
   String get accountPassword => 'Password';
 
   @override
@@ -106,6 +169,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileUsernameSubtitle => 'Your public adventurer name';
+
+  @override
+  String profileUsernameValue(String username) {
+    return '@$username';
+  }
 
   @override
   String get profilePhoto => 'Portrait';

@@ -70,6 +70,24 @@ class AuthRepository {
     }
   }
 
+  /// Cambio password come AmaterasuTrip: prima un nuovo accesso con la password
+  /// attuale (Firebase lo chiede per le operazioni delicate), poi la nuova.
+  /// Lancia FirebaseAuthException (es. 'invalid-credential' se l'attuale è sbagliata).
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    final user = _firebaseAuth.currentUser;
+    final email = user?.email;
+    if (user == null || email == null) {
+      throw FirebaseAuthException(code: 'no-current-user');
+    }
+    await user.reauthenticateWithCredential(
+      EmailAuthProvider.credential(email: email, password: currentPassword),
+    );
+    await user.updatePassword(newPassword);
+  }
+
   Future<void> sendPasswordReset({required String email}) {
     return _firebaseAuth.sendPasswordResetEmail(email: email);
   }

@@ -1,16 +1,19 @@
+// Pulsante "Logout" con dialogo di conferma (in fondo al menu delle impostazioni).
+// Esce tramite il controller (come AmaterasuTrip): chiude anche Google sul telefono.
+// Dopo l'uscita il router riporta da solo al login. Testi da tradurre: sotto-passo 9.
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_radius.dart';
+import '../../../../auth/providers/auth_controller.dart';
 class LogoutButton extends StatelessWidget {
   const LogoutButton({
     super.key,
   });
   Future<void> _logout(BuildContext context) async {
-    await FirebaseAuth.instance.signOut();
-    if (!context.mounted) return;
-    context.go('/');
+    await ProviderScope.containerOf(context, listen: false)
+        .read(authControllerProvider)
+        .logout();
   }
   void _showLogoutDialog(BuildContext context) {
     showDialog(
@@ -112,8 +115,10 @@ class LogoutButton extends StatelessWidget {
                           ),
                         ),
                         onPressed: () {
+                          // Controller preso PRIMA di chiudere il dialogo.
+                          final logout = _logout(context);
                           Navigator.pop(context);
-                          _logout(context);
+                          logout.ignore();
                         },
                         child: Text(
                           'Esci',

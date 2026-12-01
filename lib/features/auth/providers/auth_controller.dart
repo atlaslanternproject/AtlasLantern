@@ -59,6 +59,16 @@ class AuthController {
     return credential;
   }
 
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) {
+    return _repository.changePassword(
+      currentPassword: currentPassword,
+      newPassword: newPassword,
+    );
+  }
+
   Future<void> sendPasswordReset({required String email}) {
     return _repository.sendPasswordReset(email: email.trim());
   }

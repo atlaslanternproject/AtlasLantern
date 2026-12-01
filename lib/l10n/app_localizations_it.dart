@@ -78,6 +78,69 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accountEmailSubtitle => 'La tua email attuale';
 
   @override
+  String get accountEmailVerified => 'verificata';
+
+  @override
+  String get accountEmailNotVerified => 'non ancora verificata';
+
+  @override
+  String get accountPasswordCurrent => 'Password attuale';
+
+  @override
+  String get accountPasswordNew => 'Nuova password';
+
+  @override
+  String get accountPasswordConfirm => 'Conferma la nuova password';
+
+  @override
+  String get accountPasswordSave => 'Cambia password';
+
+  @override
+  String get accountPasswordChanged => 'Fatto: la nuova parola segreta custodisce la porta.';
+
+  @override
+  String get accountPasswordWrong => 'La password attuale non apre la porta.';
+
+  @override
+  String get accountPasswordWeak => 'La nuova password è troppo debole: usa almeno 6 caratteri.';
+
+  @override
+  String get accountPasswordMismatch => 'Le due nuove password non coincidono.';
+
+  @override
+  String get accountPasswordTooMany => 'Troppi tentativi. Riprova tra qualche minuto.';
+
+  @override
+  String get accountPasswordGenericError => 'Impossibile cambiare la password. Riprova.';
+
+  @override
+  String get accountPasswordGoogleOnly => 'Accedi con Google: la tua password la gestisce il tuo account Google.';
+
+  @override
+  String get accountPasswordResetLink => 'Dimenticata? Mandami una pergamena di recupero';
+
+  @override
+  String get accountPasswordResetSent => 'Se l\'email è registrata, la pergamena di recupero è in viaggio. Controlla anche lo spam.';
+
+  @override
+  String get accountLinkedEmail => 'Email e password';
+
+  @override
+  String get accountLinkedGoogle => 'Google';
+
+  @override
+  String get accountLinkedActive => 'collegato';
+
+  @override
+  String get accountLinkedNotActive => 'non collegato';
+
+  @override
+  String get accountSessionLastSignIn => 'Ultimo accesso su questo dispositivo';
+
+  @override
+  String get accountSessionCreated => 'Account creato il';
+
+  @override
   String get accountPassword => 'Password';
 
   @override
@@ -106,6 +169,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get profileUsernameSubtitle => 'Il tuo nome pubblico d\'avventuriero';
+
+  @override
+  String profileUsernameValue(String username) {
+    return '@$username';
+  }
 
   @override
   String get profilePhoto => 'Ritratto';
