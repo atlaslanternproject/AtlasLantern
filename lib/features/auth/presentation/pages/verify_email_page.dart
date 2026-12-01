@@ -7,6 +7,7 @@ import '../../../../core/widgets/layout/atlas_background.dart';
 import '../../../../core/widgets/layout/atlas_hero.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
 import '../../providers/access_provider.dart';
+import '../../providers/auth_controller.dart';
 class VerifyEmailPage extends ConsumerStatefulWidget {
   const VerifyEmailPage({
     super.key,
@@ -23,13 +24,20 @@ class _VerifyEmailPageState
     if (user == null) {
       return;
     }
-    await user.reload();
+    try {
+      await user.reload();
+    } catch (e) {
+      // Es. senza rete: prima l'errore non si vedeva.
+      _showError(e);
+      return;
+    }
     final updatedUser =
         FirebaseAuth.instance.currentUser;
     if (updatedUser?.emailVerified ?? false) {
       // Riascolta l'utente: il router vede l'email verificata e porta avanti.
       ref.invalidate(userChangesProvider);
     } else {
+      if (!mounted) return;
       setState(() {
         verifyError =
             "⚠️ La pergamena non risulta ancora firmata. Controlla la tua email.";
@@ -42,10 +50,27 @@ class _VerifyEmailPageState
     if (user == null) {
       return;
     }
-    await user.sendEmailVerification();
+    try {
+      await user.sendEmailVerification();
+    } catch (e) {
+      _showError(e);
+      return;
+    }
+    if (!mounted) return;
     setState(() {
       verifyError =
           "📜 Nuova pergamena inviata. Controlla la tua casella email.";
+    });
+  }
+  /// Messaggio a schermo per gli errori; nel log solo il codice.
+  void _showError(Object e) {
+    final code = e is FirebaseAuthException ? e.code : e.runtimeType.toString();
+    debugPrint("ERRORE VERIFICA EMAIL: $code");
+    if (!mounted) return;
+    setState(() {
+      verifyError = code == 'too-many-requests'
+          ? "⚠️ Troppi tentativi. Riprova tra qualche minuto."
+          : "⚠️ Operazione non riuscita. Controlla la connessione e riprova.";
     });
   }
   @override
@@ -141,6 +166,15 @@ class _VerifyEmailPageState
                               resendEmail,
                           child: const Text(
                             "Reinvia email",
+                          ),
+                        ),
+                        // Via d'uscita (es. email sbagliata): il router
+                        // tiene qui chi non ha verificato l'email.
+                        TextButton(
+                          onPressed: () =>
+                              ref.read(authControllerProvider).logout(),
+                          child: const Text(
+                            "Esci",
                           ),
                         ),
                       ],

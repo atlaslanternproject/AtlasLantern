@@ -4,6 +4,7 @@
 // Aspetto da allineare ai componenti Atlas nella tappa Uniformità (U9).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:atlaslantern_flutter/features/auth/providers/auth_controller.dart';
 import 'package:atlaslantern_flutter/features/profile/domain/username_rules.dart';
 import 'package:atlaslantern_flutter/features/profile/presentation/username_error_text.dart';
 import 'package:atlaslantern_flutter/features/profile/providers/user_provider.dart';
@@ -86,6 +87,11 @@ class _CreateUsernamePageState extends ConsumerState<CreateUsernamePage> {
               // Disattivato mentre salva: evita doppi invii.
               onPressed: loading ? null : _save,
               child: const Text('Continua'),
+            ),
+            // Via d'uscita: il router tiene qui chi non ha ancora l'username.
+            TextButton(
+              onPressed: () => ref.read(authControllerProvider).logout(),
+              child: const Text('Esci'),
             ),
           ],
         ),

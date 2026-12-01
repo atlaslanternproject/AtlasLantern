@@ -1,7 +1,7 @@
 // Riquadro di accesso: email + password, "Rimani connesso", recupero password,
 // pulsanti Google/Discord e collegamento alla registrazione.
 // L'accesso è solo con email (Decisione A). Dopo il login naviga il router.
-// Nota: file sopra le 200 righe, da dividere nella tappa Uniformità (U5).
+// Il dialogo "Recupera password" è in password_reset_dialog.dart.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -15,6 +15,7 @@ import '../../../../core/widgets/common/atlas_divider.dart';
 import '../../../../core/widgets/inputs/atlas_password_field.dart';
 import '../../../../core/widgets/inputs/atlas_text_field.dart';
 import '../../../../core/storage/remember_me_storage.dart';
+import 'password_reset_dialog.dart';
 class LoginCard extends ConsumerStatefulWidget {
   const LoginCard({super.key});
   @override
@@ -23,7 +24,6 @@ class LoginCard extends ConsumerStatefulWidget {
 class _LoginCardState extends ConsumerState<LoginCard> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
-  final resetEmailController = TextEditingController();
   String? loginError;
   bool rememberMe = false;
   bool loading = false;
@@ -31,7 +31,6 @@ class _LoginCardState extends ConsumerState<LoginCard> {
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
-    resetEmailController.dispose();
     super.dispose();
   }
   Future<void> login() async {
@@ -113,54 +112,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           Align(
             alignment: Alignment.centerRight,
             child: TextButton(
-              onPressed: () {
-                showDialog(
-                  context: context,
-                  builder: (context) {
-                    return AlertDialog(
-                      title: const Text(
-                        "Recupera password",
-                      ),
-                      content: TextField(
-                        controller: resetEmailController,
-                        keyboardType: TextInputType.emailAddress,
-                        decoration: const InputDecoration(hintText: "Inserisci Email "),
-                      ),
-                      actions: [
-                        TextButton(
-                          onPressed: () {
-                            Navigator.pop(context);
-                          },
-                          child: const Text("Annulla"),
-                        ),
-                        TextButton(
-                          onPressed: () async {
-                            try {
-                              await FirebaseAuth.instance.sendPasswordResetEmail(
-                                email: resetEmailController.text.trim(),
-                              );
-                              if (!context.mounted) return;
-                              Navigator.pop(context);
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text("📜 Abbiamo inviato una pergamena per recuperare la password.",
-                                  ),
-                                ),
-                              );  
-                            } on FirebaseAuthException catch (e) {
-                              debugPrint("RESET PASSWORD ERRORE: ${e.code}",
-                              );
-                            }
-                          },
-                          child: const Text(
-                            "Continua",
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                );
-              },
+              onPressed: () => showPasswordResetDialog(context),
               child: const Text(
                 "Password dimenticata?",
               ),

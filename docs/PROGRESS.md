@@ -9,7 +9,7 @@ Ripartenza: leggere prima `CLAUDE.md`, poi l'ultima tappa qui sotto.
 - Ancora da verificare: dadi 3D e carosello sul web dopo la correzione di `web/index.html` (canale "prova" lasciato scadere il 01/12/2026; si verifica alla prossima pubblicazione).
 - Tappa completata: **Passo 0 — Preparazione** (solo documenti, nessun codice).
 - Tappa completata: **Audit completo 01/12** → `docs/audit/AUDIT-2026-12-01.md` (da approvare).
-- **In corso: Passo 1 — Sicurezza**, branch `fix/sicurezza-base`. S1–S5 fatti nel codice, **non committati**; regole Firestore preparate, **NON pubblicate**. Poi localizzazione, uniformità.
+- **In corso: Passo 1 — Sicurezza**, branch `fix/sicurezza-base`. S1–S5 committati (`659b4c2`), S6 fatto e non committato; regole Firestore provate sull'emulatore (33/33), **NON pubblicate** (si decide alla fine con la prova dell'app). Poi localizzazione, uniformità.
 
 ## Ripresa del 01/12/2026
 Fatto:
@@ -62,11 +62,27 @@ Regole Firestore preparate (`firestore.rules`, NON pubblicate) — impatto:
 - Dati esistenti: non vengono toccati. Username già creati con caratteri ora non ammessi restano validi (le regole valgono solo per le nuove scritture).
 - Letture: nessun cambiamento su chi legge cosa. Costi: più bassi (un ascolto invece di una lettura a ogni pagina).
 
+**Prova n. 1 superata (01/12, proprietario):** le regole in console sono identiche a `risorse\firestore-rules-prima.txt` (cambiano solo i commenti). Username esistenti: DA COMPLETARE (il proprietario indica se ci sono nomi con caratteri ora non ammessi; in ogni caso restano validi).
+
+Commit S1–S5: `659b4c2`. Regole di prima salvate in `risorse\firestore-rules-prima.txt` (per il confronto con la console).
+
+Prova delle regole sull'emulatore locale (01/12, progetto finto `demo-atlas`, nessun dato reale): **33/33 come atteso**.
+- Consentito: creare nome + profilo insieme; nomi di 3 e di 20 caratteri; leggere il proprio profilo; controllare se un nome è libero (con accesso); creare un nome rimasto libero dopo tentativi rifiutati.
+- Rifiutato: secondo nome per lo stesso utente; nome già preso (anche con maiuscole diverse); formati non validi (`ab`, 21 caratteri, spazio, accenti, `-`, `.`); minuscolo incoerente; email diversa; data dal telefono; campi in più; nome intestato a un altro; nome senza profilo e profilo senza nome; scritture senza accesso; leggere il profilo altrui; ricerca email per username (vecchio login); modifiche e cancellazioni; altre collezioni.
+- Confermato l'impatto: con le **regole di prima** la nuova app viene rifiutata, e un utente può prenotare più nomi.
+- Lo script di prova è nella cartella temporanea della sessione (non nel repository): tenerlo nel repository richiede Node/npm come strumento di test (S8, da decidere).
+
+S6 — Errori visibili (fatto, non committato):
+- Recupero password: errori sotto il campo (email non valida, troppi tentativi, altro); dialogo spostato in `password_reset_dialog.dart` (`login_card` scende a 185 righe); corretto lo SnackBar che usava il contesto del dialogo già chiuso.
+- Pagina di attesa: se il profilo non si legge (es. senza rete) mostra messaggio + "Riprova" + "Esci" invece di restare bloccata.
+- Verifica email: errori di rete e "troppi tentativi" visibili.
+- **Correzione di un effetto di S4**: il router ora tiene su "Verifica email" e "Crea username" chi non ha finito; aggiunto "Esci" in entrambe le pagine (es. email sbagliata).
+- Già fatti in S1–S5: `invalid-credential`, errori non-Auth al login, "Riprova" Google.
+
 Limiti noti / da verificare:
-- Se il profilo non è leggibile (es. errore di rete), l'app resta sulla pagina di attesa: da migliorare (S6).
 - "Rimani connesso" non si salva con il login Google (S9, invariato).
 - DA VERIFICARE sul telefono: dopo "Ho verificato" il passaggio automatico alla Home.
-- Prova delle regole con l'emulatore locale: possibile (Firebase CLI 15.24 e Java ci sono), serve scaricare l'emulatore (S8, con ok).
+- I file `generated_plugin…` cambiano (solo fine riga) a ogni `flutter pub get`: si ripristinano a mano; proposta futura un `.gitattributes`.
 
 Prove per il proprietario (max 8):
 1. Console regole: console.firebase.google.com → progetto `atlaslantern-533e8` → menu a sinistra "Firestore Database" → scheda "Regole". Il testo pubblicato è uguale a quello del commit `5d77784` (`git show 5d77784:firestore.rules`)? Annota la data dell'ultima pubblicazione (in alto o nella cronologia a sinistra).
@@ -76,6 +92,7 @@ Prove per il proprietario (max 8):
 5. Login Google con account nuovo → pagina "Crea username"; con username già preso → messaggio "già in uso".
 6. Login senza "Rimani connesso", chiudi e riapri l'app → si riparte dal login.
 7. In Impostazioni → Logout → si torna al login.
+8. Senza rete: "Password dimenticata?" → messaggio d'errore; in "Verifica email" e "Crea username" il pulsante "Esci" riporta al login.
 
 ## Roadmap (da docs/audit/AUDIT.md, approvata solo il passo 0)
 0. Preparazione: cartella nuova, branch, CLAUDE.md, docs, controlli di partenza.

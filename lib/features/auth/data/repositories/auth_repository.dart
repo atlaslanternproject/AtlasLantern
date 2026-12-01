@@ -50,6 +50,10 @@ class AuthRepository {
     return _firebaseAuth.signInWithCredential(credential);
   }
 
+  Future<void> sendPasswordReset({required String email}) {
+    return _firebaseAuth.sendPasswordResetEmail(email: email);
+  }
+
   Future<void> signOut() async {
     await GoogleSignIn().signOut();
     await _firebaseAuth.signOut();

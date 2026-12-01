@@ -59,5 +59,9 @@ class AuthController {
     return credential;
   }
 
+  Future<void> sendPasswordReset({required String email}) {
+    return _repository.sendPasswordReset(email: email.trim());
+  }
+
   Future<void> logout() => _repository.signOut();
 }
