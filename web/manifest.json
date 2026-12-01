@@ -1,11 +1,11 @@
 {
-    "name": "atlaslantern_flutter",
-    "short_name": "atlaslantern_flutter",
+    "name": "AtlasLantern",
+    "short_name": "AtlasLantern",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#071321",
+    "theme_color": "#071321",
+    "description": "Crea e gestisci personaggi e campagne di D&D.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
