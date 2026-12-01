@@ -1,18 +1,37 @@
-// Sottopagina Impostazioni > Aspetto: Tema, Dimensione del testo, Carattere per
-// la dislessia (Lexend), Riduci animazioni.
-// Oggi "in arrivo": Dimensione del testo e Lexend nel sotto-passo 4, Tema nel 5.
-// Riduci animazioni resta "in arrivo" (decisione del 01/12/2026).
+// Sottopagina Impostazioni > Aspetto: Tema, Dimensione del testo (100–130 %,
+// si apre sul posto), Carattere per la dislessia (Lexend, interruttore),
+// Riduci animazioni ("in arrivo" stabile, decisione del 01/12/2026).
+// Le scelte si salvano subito sul dispositivo (appearance_provider.dart).
+// Tema: "in arrivo" fino al sotto-passo 5.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../core/theme/atlas_colors.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
+import '../../domain/appearance_settings.dart';
+import '../../provider/appearance_provider.dart';
+import '../widgets/settings_option_tile.dart';
 import '../widgets/settings_subpage.dart';
 
-class AppearanceSettingsPage extends StatelessWidget {
+class AppearanceSettingsPage extends ConsumerStatefulWidget {
   const AppearanceSettingsPage({super.key});
+
+  @override
+  ConsumerState<AppearanceSettingsPage> createState() =>
+      _AppearanceSettingsPageState();
+}
+
+class _AppearanceSettingsPageState
+    extends ConsumerState<AppearanceSettingsPage> {
+  bool _textSizeOpen = false;
+
+  void _save(AppearanceSettings value) =>
+      ref.read(appearanceProvider.notifier).update(value);
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final a = ref.watch(appearanceProvider);
     return SettingsSubpage(
       title: l10n.settingsAppearance,
       subtitle: l10n.settingsAppearanceSubtitle,
@@ -26,14 +45,32 @@ class AppearanceSettingsPage extends StatelessWidget {
         AtlasSettingsCard(
           icon: Icons.format_size,
           title: l10n.appearanceTextSize,
-          subtitle: l10n.appearanceTextSizeSubtitle,
-          comingSoon: true,
+          // Scelta attuale come descrizione, come in AmaterasuTrip.
+          subtitle: l10n.appearanceTextSizeValue(a.textScale),
+          expanded: _textSizeOpen,
+          onTap: () => setState(() => _textSizeOpen = !_textSizeOpen),
+          children: [
+            for (final scale in AppearanceSettings.textScales)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: SettingsOptionTile(
+                  title: l10n.appearanceTextSizeValue(scale),
+                  selected: scale == a.textScale,
+                  onTap: () => _save(a.copyWith(textScale: scale)),
+                ),
+              ),
+          ],
         ),
         AtlasSettingsCard(
           icon: Icons.font_download_outlined,
           title: l10n.appearanceDyslexiaFont,
           subtitle: l10n.appearanceDyslexiaFontSubtitle,
-          comingSoon: true,
+          onTap: () => _save(a.copyWith(dyslexiaFont: !a.dyslexiaFont)),
+          trailing: Switch(
+            value: a.dyslexiaFont,
+            activeThumbColor: AtlasColors.primary,
+            onChanged: (on) => _save(a.copyWith(dyslexiaFont: on)),
+          ),
         ),
         AtlasSettingsCard(
           icon: Icons.motion_photos_off_outlined,

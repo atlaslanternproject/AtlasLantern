@@ -329,6 +329,12 @@ abstract class AppLocalizations {
   /// **'Make the scrolls easier to read'**
   String get appearanceTextSizeSubtitle;
 
+  /// No description provided for @appearanceTextSizeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} %'**
+  String appearanceTextSizeValue(int percent);
+
   /// No description provided for @appearanceDyslexiaFont.
   ///
   /// In en, this message translates to:

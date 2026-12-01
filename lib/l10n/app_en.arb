@@ -49,6 +49,8 @@
   "appearanceThemeSubtitle": "Light or dark",
   "appearanceTextSize": "Text size",
   "appearanceTextSizeSubtitle": "Make the scrolls easier to read",
+  "appearanceTextSizeValue": "{percent} %",
+  "@appearanceTextSizeValue": { "placeholders": { "percent": { "type": "int" } } },
   "appearanceDyslexiaFont": "Dyslexia-friendly font",
   "appearanceDyslexiaFontSubtitle": "Use Lexend throughout the app",
   "appearanceReduceMotion": "Reduce animations",

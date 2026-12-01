@@ -1,10 +1,17 @@
+// Tema dell'app. [fontFamily]: 'Lexend' se in Aspetto è attivo il carattere per
+// la dislessia (vale per tutti i testi che non scelgono un carattere proprio).
 import 'package:flutter/material.dart';
 import 'atlas_colors.dart';
-final ThemeData appTheme = ThemeData(
-  useMaterial3: true,
-  scaffoldBackgroundColor: AtlasColors.background,
-  colorScheme: ColorScheme.fromSeed(
-    seedColor: AtlasColors.primary,
-    brightness: Brightness.dark,
-  ),
-);
+
+ThemeData buildAppTheme({String? fontFamily}) => ThemeData(
+      useMaterial3: true,
+      fontFamily: fontFamily,
+      scaffoldBackgroundColor: AtlasColors.background,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AtlasColors.primary,
+        brightness: Brightness.dark,
+      ),
+    );
+
+/// Tema predefinito (senza Lexend).
+final ThemeData appTheme = buildAppTheme();

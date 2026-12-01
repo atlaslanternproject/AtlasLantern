@@ -21,7 +21,11 @@ class AtlasSettingsCard extends StatelessWidget {
     this.comingSoonMessage,
     this.expanded = false,
     this.children = const [],
+    this.trailing,
   });
+
+  /// Al posto della freccia (es. un interruttore). Ignorato per le voci in arrivo.
+  final Widget? trailing;
 
   final IconData icon;
   final String title;
@@ -82,6 +86,9 @@ class AtlasSettingsCard extends StatelessWidget {
                           ],
                         ),
                       ),
+                      if (trailing != null && !comingSoon)
+                        trailing!
+                      else
                       Icon(
                         // Clessidra = in arrivo; freccia = apre/espande.
                         comingSoon

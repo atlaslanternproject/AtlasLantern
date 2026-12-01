@@ -44,6 +44,7 @@
   "appearanceThemeSubtitle": "Chiaro o scuro",
   "appearanceTextSize": "Dimensione del testo",
   "appearanceTextSizeSubtitle": "Rendi le pergamene più facili da leggere",
+  "appearanceTextSizeValue": "{percent} %",
   "appearanceDyslexiaFont": "Carattere per la dislessia",
   "appearanceDyslexiaFontSubtitle": "Usa Lexend in tutta l'app",
   "appearanceReduceMotion": "Riduci animazioni",

@@ -1,7 +1,9 @@
-// Widget principale: tema, lingua (testi tradotti) e router (con il controllo di accesso).
+// Widget principale: tema, carattere e dimensione del testo (Aspetto), lingua
+// (testi tradotti) e router (con il controllo di accesso).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/theme/app_theme.dart';
+import '../features/settings/provider/appearance_provider.dart';
 import '../features/settings/provider/language_provider.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
@@ -11,14 +13,25 @@ class AtlasLanternApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final appearance = ref.watch(appearanceProvider);
     return MaterialApp.router(
       title: 'AtlasLantern',
-      theme: appTheme,
+      // Carattere per la dislessia (Impostazioni > Aspetto).
+      theme: buildAppTheme(
+        fontFamily: appearance.dyslexiaFont ? 'Lexend' : null,
+      ),
       // Lingua scelta in Impostazioni > Lingua (salvata sul dispositivo).
       locale: ref.watch(languageProvider),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(routerProvider),
+      // Dimensione del testo (100–130 %) per tutta l'app, come AmaterasuTrip.
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          textScaler: TextScaler.linear(appearance.textScale / 100),
+        ),
+        child: child!,
+      ),
     );
   }
 }

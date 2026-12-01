@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.6.0",
+      "date": "2026-12-01",
+      "it": [
+        "Impostazioni > Aspetto: nuovo carattere per la dislessia (Lexend) e dimensione del testo a scelta tra 100, 110, 120 e 130 %."
+      ],
+      "en": [
+        "Settings > Appearance: new dyslexia-friendly font (Lexend) and text size of 100, 110, 120 or 130 %."
+      ]
+    },
+    {
       "version": "0.5.0",
       "date": "2026-12-01",
       "it": [
@@ -30,8 +40,12 @@
     {
       "version": "0.3.0",
       "date": "2026-12-01",
-      "it": ["Nuova pagina Impostazioni > Lingua: scegli tra Italiano ed English. L'app si apre già nella lingua scelta."],
-      "en": ["New Settings > Language page: choose between Italiano and English. The app opens straight in the chosen language."]
+      "it": [
+        "Nuova pagina Impostazioni > Lingua: scegli tra Italiano ed English. L'app si apre già nella lingua scelta."
+      ],
+      "en": [
+        "New Settings > Language page: choose between Italiano and English. The app opens straight in the chosen language."
+      ]
     }
   ]
 }

@@ -126,6 +126,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appearanceTextSizeSubtitle => 'Rendi le pergamene più facili da leggere';
 
   @override
+  String appearanceTextSizeValue(int percent) {
+    return '$percent %';
+  }
+
+  @override
   String get appearanceDyslexiaFont => 'Carattere per la dislessia';
 
   @override

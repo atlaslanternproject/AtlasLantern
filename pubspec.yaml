@@ -17,7 +17,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
 # Regola delle versioni in CLAUDE.md (MAGGIORE.MINORE.CORREZIONE+BUILD). Unica fonte della versione.
-version: 0.5.0+4
+version: 0.6.0+5
 
 environment:
   sdk: ^3.12.2
@@ -79,6 +79,16 @@ flutter:
     - assets/icons/
     - assets/artwork/
     - assets/models/dice/
+    # Licenza del carattere Lexend (mostrata in Informazioni > Licenze).
+    - assets/fonts/lexend/OFL.txt
+
+  # Carattere per la dislessia (Impostazioni > Aspetto), licenza SIL OFL 1.1.
+  fonts:
+    - family: Lexend
+      fonts:
+        - asset: assets/fonts/lexend/Lexend-400.ttf
+        - asset: assets/fonts/lexend/Lexend-700.ttf
+          weight: 700
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
