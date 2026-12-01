@@ -9,7 +9,7 @@ Ripartenza: leggere prima `CLAUDE.md`, poi l'ultima tappa qui sotto.
 - Ancora da verificare: dadi 3D e carosello sul web dopo la correzione di `web/index.html` (canale "prova" lasciato scadere il 01/12/2026; si verifica alla prossima pubblicazione).
 - Tappa completata: **Passo 0 — Preparazione** (solo documenti, nessun codice).
 - Tappa completata: **Audit completo 01/12** → `docs/audit/AUDIT-2026-12-01.md` (da approvare).
-- **In corso: Passo 1 — Sicurezza**, branch `fix/sicurezza-base`. S1–S5 committati (`659b4c2`), S6 fatto e non committato; regole Firestore provate sull'emulatore (33/33), **NON pubblicate** (si decide alla fine con la prova dell'app). Poi localizzazione, uniformità.
+- **In corso: Passo 1 — Sicurezza**, branch `fix/sicurezza-base`. S1–S6 committati (`659b4c2`, `13255b6`), S8 e S9 fatti e non committati; regole Firestore provate sull'emulatore (31/31 nello script del repository), **NON pubblicate** (si decide alla fine con la prova dell'app). Restano a bassa priorità S10–S13 (audit §7). Poi localizzazione, uniformità.
 
 ## Ripresa del 01/12/2026
 Fatto:
@@ -62,7 +62,7 @@ Regole Firestore preparate (`firestore.rules`, NON pubblicate) — impatto:
 - Dati esistenti: non vengono toccati. Username già creati con caratteri ora non ammessi restano validi (le regole valgono solo per le nuove scritture).
 - Letture: nessun cambiamento su chi legge cosa. Costi: più bassi (un ascolto invece di una lettura a ogni pagina).
 
-**Prova n. 1 superata (01/12, proprietario):** le regole in console sono identiche a `risorse\firestore-rules-prima.txt` (cambiano solo i commenti). Username esistenti: DA COMPLETARE (il proprietario indica se ci sono nomi con caratteri ora non ammessi; in ogni caso restano validi).
+**Prova n. 1 superata (01/12, proprietario):** le regole in console sono identiche a `risorse\firestore-rules-prima.txt` (cambiano solo i commenti). Username esistenti (indicati dal proprietario): `yato`, `atlas` → entrambi rispettano le nuove regole.
 
 Commit S1–S5: `659b4c2`. Regole di prima salvate in `risorse\firestore-rules-prima.txt` (per il confronto con la console).
 
@@ -79,8 +79,19 @@ S6 — Errori visibili (fatto, non committato):
 - **Correzione di un effetto di S4**: il router ora tiene su "Verifica email" e "Crea username" chi non ha finito; aggiunto "Esci" in entrambe le pagine (es. email sbagliata).
 - Già fatti in S1–S5: `invalid-credential`, errori non-Auth al login, "Riprova" Google.
 
+Commit S6: `13255b6`.
+
+S8 — Test (fatto, non committato):
+- Test Flutter (già in S1–S5): regole username, accesso alle pagine, avvio senza Firebase → `flutter test` 11/11.
+- Prove delle regole in `test/firestore_rules/` (fuori dall'app, con `README.md` per lanciarle: `npm install` poi `npm test`). Usano Node/npm + emulatore, progetto finto `demo-atlas`, nessun costo né dato reale. Risultato: **31/31 come atteso**. `node_modules/` escluso da Git.
+- Le 2 prove "regole di prima" non sono nello script del repository (servivano una volta sola per l'impatto).
+
+S9 — "Rimani connesso" con Google (fatto, non committato):
+- Il pulsante Google della pagina di login salva la scelta della casella prima di aprire Google (prima restava il valore vecchio).
+- Lettura unica all'avvio tramite `RememberMeStorage` (già fatto in S4).
+- Aperto: dalla pagina di **registrazione** (email o Google) non c'è la casella, quindi resta l'ultimo valore salvato sul dispositivo. Da decidere: casella anche lì, oppure "no" di base.
+
 Limiti noti / da verificare:
-- "Rimani connesso" non si salva con il login Google (S9, invariato).
 - DA VERIFICARE sul telefono: dopo "Ho verificato" il passaggio automatico alla Home.
 - I file `generated_plugin…` cambiano (solo fine riga) a ogni `flutter pub get`: si ripristinano a mano; proposta futura un `.gitattributes`.
 

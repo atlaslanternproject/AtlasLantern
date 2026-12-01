@@ -15,6 +15,7 @@ import '../../../../core/widgets/common/atlas_divider.dart';
 import '../../../../core/widgets/inputs/atlas_password_field.dart';
 import '../../../../core/widgets/inputs/atlas_text_field.dart';
 import '../../../../core/storage/remember_me_storage.dart';
+import '../../../../app/app_routes.dart';
 import 'password_reset_dialog.dart';
 class LoginCard extends ConsumerStatefulWidget {
   const LoginCard({super.key});
@@ -164,9 +165,12 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           const AtlasDivider(),
           const SizedBox(height: 20),
           AtlasGoogleButton(
-            onPressed: () {
-              context.go('/google-auth');
-            },             
+            onPressed: () async {
+              // "Rimani connesso" vale anche per Google (prima non veniva salvato).
+              await RememberMeStorage.save(rememberMe);
+              if (!context.mounted) return;
+              context.go(AppRoutes.googleAuth);
+            },
           ),
           const SizedBox(height: 12),
           const AtlasDiscordButton(),
