@@ -47,6 +47,8 @@
 
   "appearanceTheme": "Theme",
   "appearanceThemeSubtitle": "Light or dark",
+  "appearanceThemeDark": "Dark",
+  "appearanceThemeLight": "Light (preview)",
   "appearanceTextSize": "Text size",
   "appearanceTextSizeSubtitle": "Make the scrolls easier to read",
   "appearanceTextSizeValue": "{percent} %",

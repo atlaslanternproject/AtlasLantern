@@ -1,17 +1,24 @@
-// Tema dell'app. [fontFamily]: 'Lexend' se in Aspetto è attivo il carattere per
-// la dislessia (vale per tutti i testi che non scelgono un carattere proprio).
+// Tema dell'app: scuro (predefinito) o chiaro (proposta da approvare), scelto in
+// Impostazioni > Aspetto. I colori dei widget vengono da AtlasPalette
+// (context.atlas...). [fontFamily]: 'Lexend' se è attivo il carattere per la dislessia.
 import 'package:flutter/material.dart';
-import 'atlas_colors.dart';
+import 'atlas_palette.dart';
 
-ThemeData buildAppTheme({String? fontFamily}) => ThemeData(
-      useMaterial3: true,
-      fontFamily: fontFamily,
-      scaffoldBackgroundColor: AtlasColors.background,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: AtlasColors.primary,
-        brightness: Brightness.dark,
-      ),
-    );
+ThemeData buildAppTheme({String? fontFamily, bool light = false}) {
+  final palette = light ? AtlasPalette.light : AtlasPalette.dark;
+  final brightness = light ? Brightness.light : Brightness.dark;
+  return ThemeData(
+    useMaterial3: true,
+    brightness: brightness,
+    fontFamily: fontFamily,
+    scaffoldBackgroundColor: palette.background,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: palette.primary,
+      brightness: brightness,
+    ),
+    extensions: [palette],
+  );
+}
 
-/// Tema predefinito (senza Lexend).
+/// Tema predefinito (scuro, senza Lexend).
 final ThemeData appTheme = buildAppTheme();

@@ -3,6 +3,7 @@
 // qui niente letture da Firestore e niente dati personali nei log.
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../../../../core/theme/atlas_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:atlaslantern_flutter/app/app_routes.dart';
@@ -69,10 +70,10 @@ class _GoogleAuthState extends ConsumerState<GoogleAuth> {
             : Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.error_outline,
                     size: 48,
-                    color: Colors.red,
+                    color: context.atlas.errorBase,
                   ),
                   const SizedBox(height: 16),
                   Text(error!),

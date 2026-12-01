@@ -3,6 +3,7 @@
 // L'accesso è solo con email (Decisione A). Dopo il login naviga il router.
 // Il dialogo "Recupera password" è in password_reset_dialog.dart.
 import 'package:flutter/material.dart';
+import '../../../../core/theme/atlas_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
@@ -88,12 +89,12 @@ class _LoginCardState extends ConsumerState<LoginCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
+          Text(
             'Bentornato',
             style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: context.atlas.textPrimary,
             ),
           ),
           const SizedBox(height: 24),
@@ -131,13 +132,13 @@ class _LoginCardState extends ConsumerState<LoginCard> {
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.red.withValues(alpha: 0.12),
+                color: context.atlas.errorBase.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
                 loginError!,
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: context.atlas.textPrimary,
                 ),
               ),
             ),

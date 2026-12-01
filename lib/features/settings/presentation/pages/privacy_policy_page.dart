@@ -4,7 +4,7 @@
 // Bozza da approvare: docs/decisioni/INFORMATIVA-PRIVACY-BOZZA.md.
 import 'package:flutter/material.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/theme/atlas_colors.dart';
+import '../../../../core/theme/atlas_palette.dart';
 import '../widgets/settings_subpage.dart';
 
 class PrivacyPolicyPage extends StatelessWidget {
@@ -22,7 +22,7 @@ class PrivacyPolicyPage extends StatelessWidget {
           style: Theme.of(context)
               .textTheme
               .bodyMedium
-              ?.copyWith(color: AtlasColors.white),
+              ?.copyWith(color: context.atlas.textPrimary),
         ),
       ],
     );

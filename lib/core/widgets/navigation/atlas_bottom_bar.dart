@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/atlas_palette.dart';
 import 'atlas_nav_item.dart';
 class AtlasBottomBar extends StatelessWidget {
   final int currentIndex;
@@ -13,10 +14,10 @@ class AtlasBottomBar extends StatelessWidget {
     return Container(
       height: 78,
       decoration: BoxDecoration(
-        color: const Color(0xFF1B1F2A),
+        color: context.atlas.navBar,
         border: Border(
           top: BorderSide(
-            color: Colors.white.withValues(alpha: 0.08),
+            color: context.atlas.textPrimary.withValues(alpha: 0.08),
           ),
         ),
       ),

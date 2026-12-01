@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../theme/atlas_colors.dart';
+import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
 import '../../theme/atlas_spacing.dart';
 class AtlasCard extends StatelessWidget {
@@ -16,12 +16,12 @@ class AtlasCard extends StatelessWidget {
         AtlasSpacing.lg,
       ),
       decoration: BoxDecoration(
-        color: AtlasColors.card,
+        color: context.atlas.surface,
         borderRadius: BorderRadius.circular(
           AtlasRadius.lg,
         ),
         border: Border.all(
-          color: AtlasColors.border,
+          color: context.atlas.border,
         ),
       ),
       child: child,

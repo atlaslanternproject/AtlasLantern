@@ -6,6 +6,7 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
+import '../../theme/atlas_palette.dart';
 import '../dice_type.dart';
 import 'dice_carousel_layout.dart';
 import '../widgets/dice_visual.dart';
@@ -94,15 +95,15 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
   Widget build(BuildContext context) {
     final currentDice = getDiceAt(index);
     return Scaffold(
-      backgroundColor: const Color(0xff08111F),
+      backgroundColor: context.atlas.diceStage,
       body: SafeArea(
         child: Column(
           children: [
             const SizedBox(height: 30),
-            const Text(
+            Text(
               "Scegli il dado",
               style: TextStyle(
-                color: Colors.white,
+                color: context.atlas.textPrimary,
                 fontSize: 30,
                 fontWeight: FontWeight.bold,
               ),
@@ -154,12 +155,12 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
                                     width: layout.diceSize,
                                     height: layout.diceSize,
                                     decoration: BoxDecoration(
-                                      color: Colors.black45,
+                                      color: context.atlas.scrim,
                                       borderRadius: BorderRadius.circular(28),
                                     ),
-                                    child: const Icon(
+                                    child: Icon(
                                       Icons.lock_outline,
-                                      color: Color(0xffD4AF37),
+                                      color: context.atlas.gold,
                                       size: 40,
                                     ),
                                   ),
@@ -175,8 +176,8 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
             ),
             Text(
               currentDice.name.toUpperCase(),
-              style: const TextStyle(
-                color: Color(0xffD4AF37),
+              style: TextStyle(
+                color: context.atlas.gold,
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
               ),

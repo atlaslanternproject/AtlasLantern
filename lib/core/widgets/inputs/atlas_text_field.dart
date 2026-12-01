@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../theme/atlas_colors.dart';
+import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
 class AtlasTextField extends StatelessWidget {
   final TextEditingController? controller;
@@ -24,22 +24,22 @@ class AtlasTextField extends StatelessWidget {
       keyboardType: keyboardType,
       enabled: enabled,
       onChanged: onChanged,
-      style: const TextStyle(
-        color: AtlasColors.white,
+      style: TextStyle(
+        color: context.atlas.textPrimary,
       ),
       decoration: InputDecoration(
         hintText: hintText,
-        hintStyle: const TextStyle(
-          color: AtlasColors.white54,
+        hintStyle: TextStyle(
+          color: context.atlas.textMuted,
         ),
         prefixIcon: prefixIcon == null
             ? null
             : Icon(
                 prefixIcon,
-                color: AtlasColors.white54,
+                color: context.atlas.textMuted,
               ),
         filled: true,
-        fillColor: AtlasColors.card,
+        fillColor: context.atlas.surface,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(
             AtlasRadius.md,
@@ -56,8 +56,8 @@ class AtlasTextField extends StatelessWidget {
           borderRadius: BorderRadius.circular(
             AtlasRadius.md,
           ),
-          borderSide: const BorderSide(
-            color: AtlasColors.primary,
+          borderSide: BorderSide(
+            color: context.atlas.primary,
             width: 1.5,
           ),
         ),

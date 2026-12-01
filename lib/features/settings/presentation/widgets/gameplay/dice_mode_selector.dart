@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/dice/dice_mode.dart';
-import '../../../../../core/theme/atlas_colors.dart';
+import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_radius.dart';
 import '../../../provider/settings_provider.dart';
 class DiceModeSelector extends ConsumerStatefulWidget {
@@ -74,11 +74,11 @@ class _DiceModeSelectorState
                 BoxDecoration(
               color:
                   selected
-                  ? AtlasColors.primary
+                  ? context.atlas.primary
                       .withValues(
                         alpha: 0.25,
                       )
-                  : AtlasColors.card,
+                  : context.atlas.surface,
               borderRadius:
                   BorderRadius.circular(
                     AtlasRadius.md,
@@ -87,8 +87,8 @@ class _DiceModeSelectorState
                   Border.all(
                     color:
                         selected
-                        ? AtlasColors.primary
-                        : AtlasColors.border,
+                        ? context.atlas.primary
+                        : context.atlas.border,
                     width:
                         selected
                         ? 2
@@ -99,7 +99,7 @@ class _DiceModeSelectorState
                   ? [
                       BoxShadow(
                         color:
-                            AtlasColors.primary
+                            context.atlas.primary
                             .withValues(
                               alpha: glow,
                             ),
@@ -116,7 +116,7 @@ class _DiceModeSelectorState
                 Icon(
                   icon,
                   color:
-                      Colors.white,
+                      context.atlas.textPrimary,
                   size:
                       30,
                 ),
@@ -132,9 +132,9 @@ class _DiceModeSelectorState
                       Text(
                         title,
                         style:
-                            const TextStyle(
+                            TextStyle(
                           color:
-                              Colors.white,
+                              context.atlas.textPrimary,
                           fontSize:
                               18,
                           fontWeight:
@@ -148,19 +148,19 @@ class _DiceModeSelectorState
                       Text(
                         description,
                         style:
-                            const TextStyle(
+                            TextStyle(
                           color:
-                              Colors.white70,
+                              context.atlas.textSecondary,
                         ),
                       ),
                     ],
                   ),
                 ),
                 if(selected)
-                  const Icon(
+                  Icon(
                     Icons.check_circle,
                     color:
-                        Colors.white,
+                        context.atlas.textPrimary,
                   ),
               ],
             ),
@@ -175,12 +175,12 @@ class _DiceModeSelectorState
       crossAxisAlignment:
           CrossAxisAlignment.stretch,
       children: [
-        const Text(
+        Text(
           "Modalità lancio dei dadi",
           style:
               TextStyle(
             color:
-                Colors.white,
+                context.atlas.textPrimary,
             fontSize:
                 20,
             fontWeight:

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/atlas_palette.dart';
 import '../d4/d4_widget.dart';
 import '../d6/d6_widget.dart';
 import '../d8/d8_widget.dart';
@@ -70,10 +71,10 @@ class DiceVisual extends StatelessWidget {
         return SizedBox(
           width: size,
           height: size,
-          child: const Center(
+          child: Center(
             child: Icon(
               Icons.lock_outline,
-              color: Color(0xffD4AF37),
+              color: context.atlas.gold,
               size: 40,
             ),
           ),

@@ -4,6 +4,7 @@
 // Nota: file sopra le 200 righe, da dividere nella tappa Uniformità (U5).
 // Dopo la registrazione naviga il router (verso la verifica dell'email).
 import 'package:flutter/material.dart';
+import '../../../../core/theme/atlas_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
@@ -48,12 +49,12 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
+          Text(
             "Crea il tuo account",
             style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: context.atlas.textPrimary,
             ),
           ),
           const SizedBox(height: 24),
@@ -98,25 +99,25 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.red.withValues(alpha: 0.12),
+                color: context.atlas.errorBase.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: Colors.redAccent.withValues(alpha: 0.40),
+                  color: context.atlas.error.withValues(alpha: 0.40),
                 ),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.warning_amber_rounded,
-                    color: Colors.redAccent,
+                    color: context.atlas.error,
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       registerError!,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: context.atlas.textPrimary,
                       ),
                     ),
                   ),

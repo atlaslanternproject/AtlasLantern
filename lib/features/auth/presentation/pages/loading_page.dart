@@ -5,7 +5,7 @@
 // Testi da spostare nei file .arb (tappa Localizzazione).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/theme/atlas_colors.dart';
+import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
 import '../../../../core/widgets/layout/atlas_background.dart';
@@ -40,8 +40,8 @@ class _ProfileErrorView extends ConsumerWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.cloud_off_outlined,
-              size: AtlasSpacing.xxl, color: AtlasColors.error),
+          Icon(Icons.cloud_off_outlined,
+              size: AtlasSpacing.xxl, color: context.atlas.error),
           const SizedBox(height: AtlasSpacing.md),
           const Text(
             'Impossibile caricare il tuo profilo. Controlla la connessione.',

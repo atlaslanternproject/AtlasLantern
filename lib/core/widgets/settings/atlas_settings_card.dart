@@ -5,7 +5,7 @@
 // - children + expanded → si apre sul posto (es. cambio password).
 // Solo token del tema. Se cambia l'aspetto delle card: cambiarlo qui.
 import 'package:flutter/material.dart';
-import '../../theme/atlas_colors.dart';
+import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
 import '../../theme/atlas_spacing.dart';
 import '../feedback/coming_soon.dart';
@@ -51,9 +51,9 @@ class AtlasSettingsCard extends StatelessWidget {
             : onTap,
         child: Ink(
           decoration: BoxDecoration(
-            color: AtlasColors.card,
+            color: context.atlas.surface,
             borderRadius: BorderRadius.circular(AtlasRadius.md),
-            border: Border.all(color: AtlasColors.border),
+            border: Border.all(color: context.atlas.border),
           ),
           child: AnimatedSize(
             duration: const Duration(milliseconds: 220),
@@ -64,7 +64,7 @@ class AtlasSettingsCard extends StatelessWidget {
                   padding: const EdgeInsets.all(AtlasSpacing.md),
                   child: Row(
                     children: [
-                      Icon(icon, color: AtlasColors.primary),
+                      Icon(icon, color: context.atlas.primary),
                       const SizedBox(width: AtlasSpacing.md),
                       Expanded(
                         child: Column(
@@ -73,7 +73,7 @@ class AtlasSettingsCard extends StatelessWidget {
                             Text(
                               title,
                               style: text.titleMedium?.copyWith(
-                                color: AtlasColors.white,
+                                color: context.atlas.textPrimary,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -81,7 +81,7 @@ class AtlasSettingsCard extends StatelessWidget {
                             Text(
                               subtitle,
                               style: text.bodySmall
-                                  ?.copyWith(color: AtlasColors.white54),
+                                  ?.copyWith(color: context.atlas.textMuted),
                             ),
                           ],
                         ),
@@ -98,7 +98,7 @@ class AtlasSettingsCard extends StatelessWidget {
                                     ? Icons.expand_less
                                     : Icons.expand_more)
                                 : Icons.chevron_right),
-                        color: AtlasColors.white54,
+                        color: context.atlas.textMuted,
                       ),
                     ],
                   ),

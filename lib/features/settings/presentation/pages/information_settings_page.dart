@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/app_routes.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/theme/atlas_colors.dart';
+import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/utils/app_info.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../../support/support_email.dart';
@@ -77,7 +77,7 @@ class _InformationSettingsPageState
               style: Theme.of(context)
                   .textTheme
                   .bodyMedium
-                  ?.copyWith(color: AtlasColors.white54),
+                  ?.copyWith(color: context.atlas.textMuted),
             ),
           ],
         ),

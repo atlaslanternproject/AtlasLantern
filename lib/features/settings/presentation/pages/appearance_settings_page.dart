@@ -2,11 +2,11 @@
 // si apre sul posto), Carattere per la dislessia (Lexend, interruttore),
 // Riduci animazioni ("in arrivo" stabile, decisione del 01/12/2026).
 // Le scelte si salvano subito sul dispositivo (appearance_provider.dart).
-// Tema: "in arrivo" fino al sotto-passo 5.
+// Tema: scuro o chiaro (il chiaro è in anteprima, palette da approvare).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/theme/atlas_colors.dart';
+import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../domain/appearance_settings.dart';
 import '../../provider/appearance_provider.dart';
@@ -24,6 +24,7 @@ class AppearanceSettingsPage extends ConsumerStatefulWidget {
 class _AppearanceSettingsPageState
     extends ConsumerState<AppearanceSettingsPage> {
   bool _textSizeOpen = false;
+  bool _themeOpen = false;
 
   void _save(AppearanceSettings value) =>
       ref.read(appearanceProvider.notifier).update(value);
@@ -39,8 +40,25 @@ class _AppearanceSettingsPageState
         AtlasSettingsCard(
           icon: Icons.dark_mode_outlined,
           title: l10n.appearanceTheme,
-          subtitle: l10n.appearanceThemeSubtitle,
-          comingSoon: true,
+          subtitle: a.themeMode == 'light'
+              ? l10n.appearanceThemeLight
+              : l10n.appearanceThemeDark,
+          expanded: _themeOpen,
+          onTap: () => setState(() => _themeOpen = !_themeOpen),
+          children: [
+            // Il chiaro è una proposta da approvare: etichetta "anteprima".
+            for (final mode in AppearanceSettings.themeModes)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: SettingsOptionTile(
+                  title: mode == 'light'
+                      ? l10n.appearanceThemeLight
+                      : l10n.appearanceThemeDark,
+                  selected: mode == a.themeMode,
+                  onTap: () => _save(a.copyWith(themeMode: mode)),
+                ),
+              ),
+          ],
         ),
         AtlasSettingsCard(
           icon: Icons.format_size,
@@ -68,7 +86,7 @@ class _AppearanceSettingsPageState
           onTap: () => _save(a.copyWith(dyslexiaFont: !a.dyslexiaFont)),
           trailing: Switch(
             value: a.dyslexiaFont,
-            activeThumbColor: AtlasColors.primary,
+            activeThumbColor: context.atlas.primary,
             onChanged: (on) => _save(a.copyWith(dyslexiaFont: on)),
           ),
         ),

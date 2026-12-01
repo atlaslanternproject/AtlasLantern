@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/changelog/changelog.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/theme/atlas_colors.dart';
+import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_radius.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../widgets/settings_subpage.dart';
@@ -26,9 +26,9 @@ class NewsSettingsPage extends ConsumerWidget {
           Container(
             padding: const EdgeInsets.all(AtlasSpacing.md),
             decoration: BoxDecoration(
-              color: AtlasColors.card,
+              color: context.atlas.surface,
               borderRadius: BorderRadius.circular(AtlasRadius.md),
-              border: Border.all(color: AtlasColors.border),
+              border: Border.all(color: context.atlas.border),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,7 +36,7 @@ class NewsSettingsPage extends ConsumerWidget {
                 Text(
                   l10n.infoNewsEntryTitle(entry.version, entry.date),
                   style: text.titleMedium?.copyWith(
-                    color: AtlasColors.white,
+                    color: context.atlas.textPrimary,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -47,7 +47,7 @@ class NewsSettingsPage extends ConsumerWidget {
                     child: Text(
                       '• $line',
                       style: text.bodyMedium
-                          ?.copyWith(color: AtlasColors.white54),
+                          ?.copyWith(color: context.atlas.textMuted),
                     ),
                   ),
               ],

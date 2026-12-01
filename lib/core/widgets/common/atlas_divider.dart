@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../theme/atlas_colors.dart';
+import '../../theme/atlas_palette.dart';
 class AtlasDivider extends StatelessWidget {
   final String text;
   const AtlasDivider({
@@ -10,9 +10,9 @@ class AtlasDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Expanded(
+        Expanded(
           child: Divider(
-            color: AtlasColors.border,
+            color: context.atlas.border,
           ),
         ),
         Padding(
@@ -21,14 +21,14 @@ class AtlasDivider extends StatelessWidget {
           ),
           child: Text(
             text,
-            style: const TextStyle(
-              color: AtlasColors.white54,
+            style: TextStyle(
+              color: context.atlas.textMuted,
             ),
           ),
         ),
-        const Expanded(
+        Expanded(
           child: Divider(
-            color: AtlasColors.border,
+            color: context.atlas.border,
           ),
         ),
       ],

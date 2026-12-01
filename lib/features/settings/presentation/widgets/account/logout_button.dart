@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../../core/theme/atlas_colors.dart';
+import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_radius.dart';
 class LogoutButton extends StatelessWidget {
   const LogoutButton({
@@ -21,18 +21,18 @@ class LogoutButton extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: const Color(0xFF1B1A28),
+              color: context.atlas.dialogSurface,
               borderRadius: BorderRadius.circular(
                 AtlasRadius.lg,
               ),
               border: Border.all(
-                color: AtlasColors.primary.withValues(
+                color: context.atlas.primary.withValues(
                   alpha: 0.25,
                 ),
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(
+                  color: context.atlas.shadow.withValues(
                     alpha: 0.45,
                   ),
                   blurRadius: 25,
@@ -46,33 +46,33 @@ class LogoutButton extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: Colors.redAccent.withValues(
+                    color: context.atlas.error.withValues(
                       alpha: 0.15,
                     ),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.logout,
                     size: 36,
-                    color: Colors.redAccent,
+                    color: context.atlas.error,
                   ),
                 ),
                 const SizedBox(height: 20),
-                const Text(
+                Text(
                   'Uscire da AtlasLantern?',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: context.atlas.textPrimary,
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
+                Text(
                   'La sessione verrà chiusa su questo dispositivo.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: Colors.white70,
+                    color: context.atlas.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -81,8 +81,8 @@ class LogoutButton extends StatelessWidget {
                     Expanded(
                       child: OutlinedButton(
                         style: OutlinedButton.styleFrom(
-                          side: const BorderSide(
-                            color: Colors.white24,
+                          side: BorderSide(
+                            color: context.atlas.textFaint,
                           ),
                           padding: const EdgeInsets.symmetric(
                             vertical: 14,
@@ -103,7 +103,7 @@ class LogoutButton extends StatelessWidget {
                     Expanded(
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.red.shade700,
+                          backgroundColor: context.atlas.errorStrong,
                           padding: const EdgeInsets.symmetric(
                             vertical: 14,
                           ),
@@ -115,10 +115,11 @@ class LogoutButton extends StatelessWidget {
                           Navigator.pop(context);
                           _logout(context);
                         },
-                        child: const Text(
+                        child: Text(
                           'Esci',
                           style: TextStyle(
-                            color: Colors.white,
+                            // Testo sopra un pulsante colorato: sempre chiaro.
+                            color: context.atlas.onPrimary,
                           ),
                         ),
                       ),
@@ -135,14 +136,14 @@ class LogoutButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: const Icon(
+      leading: Icon(
         Icons.logout,
-        color: Colors.redAccent,
+        color: context.atlas.error,
       ),
-      title: const Text(
+      title: Text(
         'Logout',
         style: TextStyle(
-          color: Colors.redAccent,
+          color: context.atlas.error,
           fontWeight: FontWeight.w600,
         ),
       ),

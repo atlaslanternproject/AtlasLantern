@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/app_routes.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/theme/atlas_colors.dart';
+import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/layout/atlas_background.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
@@ -85,7 +85,7 @@ class SettingsPage extends ConsumerWidget {
               Text(
                 l10n.settingsTitle,
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      color: AtlasColors.white,
+                      color: context.atlas.textPrimary,
                       fontWeight: FontWeight.bold,
                     ),
               ),

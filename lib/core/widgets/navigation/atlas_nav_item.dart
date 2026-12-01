@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/atlas_palette.dart';
 class AtlasNavItem extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -25,8 +26,8 @@ class AtlasNavItem extends StatelessWidget {
               Icon(
                 icon,
                 color: selected
-                    ? Colors.lightBlueAccent
-                    : Colors.white54,
+                    ? context.atlas.navActive
+                    : context.atlas.textMuted,
               ),
               const SizedBox(height: 4),
               Text(
@@ -34,8 +35,8 @@ class AtlasNavItem extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 11,
                   color: selected
-                      ? Colors.lightBlueAccent
-                      : Colors.white54,
+                      ? context.atlas.navActive
+                      : context.atlas.textMuted,
                 ),
               ),
             ],

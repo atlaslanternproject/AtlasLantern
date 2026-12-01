@@ -5,7 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/theme/atlas_colors.dart';
+import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
 import '../../provider/language_provider.dart';
@@ -45,7 +45,7 @@ class _LanguageSettingsPageState extends ConsumerState<LanguageSettingsPage> {
           style: Theme.of(context)
               .textTheme
               .bodyMedium
-              ?.copyWith(color: AtlasColors.white54),
+              ?.copyWith(color: context.atlas.textMuted),
         ),
         for (final code in supportedLanguageCodes)
           SettingsOptionTile(

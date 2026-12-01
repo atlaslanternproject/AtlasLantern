@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../theme/atlas_colors.dart';
+import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
 class AtlasPrimaryButton extends StatelessWidget {
   final String text;
@@ -21,8 +21,8 @@ class AtlasPrimaryButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: loading ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: AtlasColors.primary,
-          foregroundColor: Colors.white,
+          backgroundColor: context.atlas.primary,
+          foregroundColor: context.atlas.onPrimary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
               AtlasRadius.md,
@@ -30,12 +30,12 @@ class AtlasPrimaryButton extends StatelessWidget {
           ),
         ),
         child: loading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 22,
                 height: 22,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: Colors.white,
+                  color: context.atlas.onPrimary,
                 ),
               )
             : Row(

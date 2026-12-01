@@ -17,8 +17,10 @@ class AtlasLanternApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'AtlasLantern',
       // Carattere per la dislessia (Impostazioni > Aspetto).
+      // Tema scuro/chiaro (il chiaro è una proposta da approvare).
       theme: buildAppTheme(
         fontFamily: appearance.dyslexiaFont ? 'Lexend' : null,
+        light: appearance.themeMode == 'light',
       ),
       // Lingua scelta in Impostazioni > Lingua (salvata sul dispositivo).
       locale: ref.watch(languageProvider),

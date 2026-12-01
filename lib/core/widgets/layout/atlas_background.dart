@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../theme/atlas_colors.dart';
+import '../../theme/atlas_palette.dart';
 class AtlasBackground extends StatelessWidget {
   final Widget child;
   const AtlasBackground({
@@ -11,14 +11,14 @@ class AtlasBackground extends StatelessWidget {
     return Container(
       width: double.infinity,
       height: double.infinity,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            AtlasColors.background,
-            AtlasColors.backgroundSecondary,
-            AtlasColors.background,
+            context.atlas.background,
+            context.atlas.backgroundSecondary,
+            context.atlas.background,
           ],
         ),
       ),

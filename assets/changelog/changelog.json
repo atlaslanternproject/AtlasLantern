@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.7.0",
+      "date": "2026-12-01",
+      "it": [
+        "Impostazioni > Aspetto > Tema: ora puoi scegliere tra scuro e chiaro (il chiaro è in anteprima).",
+        "Tutti i colori dell'app vengono ora dal tema: lo scuro resta identico a prima."
+      ],
+      "en": [
+        "Settings > Appearance > Theme: you can now choose dark or light (light is a preview).",
+        "Every colour in the app now comes from the theme: dark stays exactly as before."
+      ]
+    },
+    {
       "version": "0.6.0",
       "date": "2026-12-01",
       "it": [

@@ -120,6 +120,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appearanceThemeSubtitle => 'Chiaro o scuro';
 
   @override
+  String get appearanceThemeDark => 'Scuro';
+
+  @override
+  String get appearanceThemeLight => 'Chiaro (anteprima)';
+
+  @override
   String get appearanceTextSize => 'Dimensione del testo';
 
   @override

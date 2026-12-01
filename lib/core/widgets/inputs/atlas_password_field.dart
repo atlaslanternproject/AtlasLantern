@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../theme/atlas_colors.dart';
+import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
 class AtlasPasswordField extends StatefulWidget {
   final TextEditingController? controller;
@@ -21,17 +21,17 @@ class _AtlasPasswordFieldState
     return TextField(
       controller: widget.controller,
       obscureText: _obscure,
-      style: const TextStyle(
-        color: AtlasColors.white,
+      style: TextStyle(
+        color: context.atlas.textPrimary,
       ),
       decoration: InputDecoration(
         hintText: widget.hintText,
-        hintStyle: const TextStyle(
-          color: AtlasColors.white54,
+        hintStyle: TextStyle(
+          color: context.atlas.textMuted,
         ),
-        prefixIcon: const Icon(
+        prefixIcon: Icon(
           Icons.lock_outline,
-          color: AtlasColors.white54,
+          color: context.atlas.textMuted,
         ),
         suffixIcon: IconButton(
           onPressed: () {
@@ -44,11 +44,11 @@ class _AtlasPasswordFieldState
                 ? Icons.visibility_off
                 : Icons.visibility,
 
-            color: AtlasColors.white54,
+            color: context.atlas.textMuted,
           ),
         ),
         filled: true,
-        fillColor: AtlasColors.card,
+        fillColor: context.atlas.surface,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(
             AtlasRadius.md,
@@ -65,8 +65,8 @@ class _AtlasPasswordFieldState
           borderRadius: BorderRadius.circular(
             AtlasRadius.md,
           ),
-          borderSide: const BorderSide(
-            color: AtlasColors.primary,
+          borderSide: BorderSide(
+            color: context.atlas.primary,
             width: 1.5,
           ),
         ),

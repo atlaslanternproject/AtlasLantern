@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/dice/dice_provider.dart';
 import '../../../../../core/dice/dice_type.dart';
-import '../../../../../core/theme/atlas_colors.dart';
+import '../../../../../core/theme/atlas_palette.dart';
 import '../../../provider/settings_provider.dart';
 import '../../../../../core/dice/dice_mode.dart';
 import '../../../../../core/dice/dice_type_provider.dart';
@@ -61,7 +61,7 @@ class _DiceTestSectionState
                 };
             return AlertDialog(
               backgroundColor:
-                  const Color(0xFF111827),
+                  context.atlas.diceDialog,
               shape:
                   RoundedRectangleBorder(
                     borderRadius:
@@ -71,9 +71,9 @@ class _DiceTestSectionState
                   Text(
                     "Inserisci tiro ${selectedDice.name}",
                     style:
-                        const TextStyle(
+                        TextStyle(
                       color:
-                          Colors.white,
+                          context.atlas.textPrimary,
                       fontWeight:
                           FontWeight.bold,
                     ),
@@ -85,9 +85,9 @@ class _DiceTestSectionState
                     keyboardType:
                         TextInputType.number,
                     style:
-                        const TextStyle(
+                        TextStyle(
                       color:
-                          Colors.white,
+                          context.atlas.textPrimary,
                     ),
                     decoration:
                         InputDecoration(
@@ -176,7 +176,7 @@ class _DiceTestSectionState
             decoration:
                 BoxDecoration(
               color:
-                  AtlasColors.primary
+                  context.atlas.primary
                       .withValues(
                         alpha:
                             .2,
@@ -188,18 +188,18 @@ class _DiceTestSectionState
               border:
                   Border.all(
                     color:
-                        AtlasColors.primary,
+                        context.atlas.primary,
                   ),
             ),
             child:
                 Column(
                   children: [
-                    const Text(
+                    Text(
                       "Risultato naturale",
                       style:
                           TextStyle(
                         color:
-                            Colors.white70,
+                            context.atlas.textSecondary,
                       ),
                     ),
                     const SizedBox(
@@ -209,9 +209,9 @@ class _DiceTestSectionState
                     Text(
                       "$result",
                       style:
-                          const TextStyle(
+                          TextStyle(
                         color:
-                            Colors.white,
+                            context.atlas.textPrimary,
                         fontSize:
                             42,
                         fontWeight:

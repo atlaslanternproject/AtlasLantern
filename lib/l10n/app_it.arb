@@ -42,6 +42,8 @@
 
   "appearanceTheme": "Tema",
   "appearanceThemeSubtitle": "Chiaro o scuro",
+  "appearanceThemeDark": "Scuro",
+  "appearanceThemeLight": "Chiaro (anteprima)",
   "appearanceTextSize": "Dimensione del testo",
   "appearanceTextSizeSubtitle": "Rendi le pergamene più facili da leggere",
   "appearanceTextSizeValue": "{percent} %",

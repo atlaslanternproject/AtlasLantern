@@ -3,7 +3,7 @@
 // (bordo azzurro e spunta quando è scelta), solo token del tema.
 // Se cambia l'aspetto delle scelte: cambiarlo qui, vale per tutte le pagine.
 import 'package:flutter/material.dart';
-import '../../../../core/theme/atlas_colors.dart';
+import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_radius.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 
@@ -33,11 +33,11 @@ class SettingsOptionTile extends StatelessWidget {
           padding: const EdgeInsets.all(AtlasSpacing.md),
           decoration: BoxDecoration(
             color: selected
-                ? AtlasColors.primary.withValues(alpha: 0.25)
-                : AtlasColors.card,
+                ? context.atlas.primary.withValues(alpha: 0.25)
+                : context.atlas.surface,
             borderRadius: BorderRadius.circular(AtlasRadius.md),
             border: Border.all(
-              color: selected ? AtlasColors.primary : AtlasColors.border,
+              color: selected ? context.atlas.primary : context.atlas.border,
               width: selected ? 2 : 1,
             ),
           ),
@@ -50,7 +50,7 @@ class SettingsOptionTile extends StatelessWidget {
                     Text(
                       title,
                       style: text.titleMedium?.copyWith(
-                        color: AtlasColors.white,
+                        color: context.atlas.textPrimary,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -59,14 +59,14 @@ class SettingsOptionTile extends StatelessWidget {
                       Text(
                         subtitle!,
                         style: text.bodyMedium
-                            ?.copyWith(color: AtlasColors.white54),
+                            ?.copyWith(color: context.atlas.textMuted),
                       ),
                     ],
                   ],
                 ),
               ),
               if (selected)
-                const Icon(Icons.check_circle, color: AtlasColors.white),
+                Icon(Icons.check_circle, color: context.atlas.textPrimary),
             ],
           ),
         ),

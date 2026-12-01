@@ -1,6 +1,7 @@
 // Pagina "Verifica la tua email": "Ho verificato" ricontrolla, "Reinvia email" rimanda il link.
 // Quando l'email risulta verificata il router porta avanti da solo (nessuna navigazione qui).
 import 'package:flutter/material.dart';
+import '../../../../core/theme/atlas_palette.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/widgets/layout/atlas_background.dart';
@@ -90,7 +91,7 @@ class _VerifyEmailPageState
                   child: Container(
                     padding: const EdgeInsets.all(24),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF1C1E26),
+                      color: context.atlas.panelSurface,
                       borderRadius:
                           BorderRadius.circular(20),
                     ),
@@ -98,30 +99,30 @@ class _VerifyEmailPageState
                       crossAxisAlignment:
                           CrossAxisAlignment.stretch,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.mark_email_read_outlined,
-                          color: Colors.amber,
+                          color: context.atlas.warning,
                           size: 72,
                         ),
                         const SizedBox(height: 24),
-                        const Text(
+                        Text(
                           "Verifica il tuo indirizzo email",
                           textAlign:
                               TextAlign.center,
                           style: TextStyle(
-                            color: Colors.white,
+                            color: context.atlas.textPrimary,
                             fontSize: 26,
                             fontWeight:
                                 FontWeight.bold,
                           ),
                         ),
                         const SizedBox(height: 18),
-                        const Text(
+                        Text(
                           "Abbiamo inviato una email di verifica al tuo indirizzo.\n\nAprila e conferma il tuo account prima di entrare nella Taverna.",
                           textAlign:
                               TextAlign.center,
                           style: TextStyle(
-                            color: Colors.white70,
+                            color: context.atlas.textSecondary,
                             fontSize: 16,
                             height: 1.5,
                           ),
@@ -132,14 +133,14 @@ class _VerifyEmailPageState
                             padding:
                                 const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: Colors.red.withValues(
+                              color: context.atlas.errorBase.withValues(
                                 alpha: 0.12,
                               ),
                               borderRadius:
                                   BorderRadius.circular(12),
                               border: Border.all(
                                 color:
-                                    Colors.redAccent.withValues(
+                                    context.atlas.error.withValues(
                                       alpha: 0.40,
                                     ),
                               ),
@@ -147,8 +148,8 @@ class _VerifyEmailPageState
                             child: Text(
                               verifyError!,
                               style:
-                                  const TextStyle(
-                                    color: Colors.white,
+                                  TextStyle(
+                                    color: context.atlas.textPrimary,
                                   ),
                             ),
                           ),

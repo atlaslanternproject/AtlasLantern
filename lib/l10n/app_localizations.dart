@@ -317,6 +317,18 @@ abstract class AppLocalizations {
   /// **'Light or dark'**
   String get appearanceThemeSubtitle;
 
+  /// No description provided for @appearanceThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get appearanceThemeDark;
+
+  /// No description provided for @appearanceThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light (preview)'**
+  String get appearanceThemeLight;
+
   /// No description provided for @appearanceTextSize.
   ///
   /// In en, this message translates to:
