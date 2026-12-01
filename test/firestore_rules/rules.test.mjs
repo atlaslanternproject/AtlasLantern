@@ -1,0 +1,111 @@
+// Prove delle regole Firestore di AtlasLantern sull'emulatore locale.
+// Nessun dato reale: progetto finto "demo-atlas", tutto resta sul computer.
+// Come si lancia: vedi README.md in questa cartella (npm test).
+// Le scritture imitano UserRepository.createUsername dell'app (nome + profilo in un batch).
+// Se una prova fallisce: controllare ../../firestore.rules e
+// lib/features/profile/domain/username_rules.dart (devono avere gli stessi limiti).
+import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
+import {
+  doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, writeBatch,
+  collection, query, where, serverTimestamp,
+} from 'firebase/firestore';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const rulesPath = fileURLToPath(new URL('../../firestore.rules', import.meta.url));
+const emulator = { host: '127.0.0.1', port: 8085 };
+
+const results = [];
+async function check(name, expectOk, fn) {
+  try {
+    await (expectOk ? assertSucceeds(fn()) : assertFails(fn()));
+    results.push(['OK ', name]);
+  } catch (e) {
+    results.push(['KO!', `${name}  -> ${String(e.message ?? e).split('\n')[0]}`]);
+  }
+}
+
+// Stessa scrittura che fa l'app. "over" serve a falsare un pezzo alla volta.
+function appBatch(db, uid, username, email, over = {}) {
+  const lower = over.docId ?? username.toLowerCase();
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'usernames', lower),
+    over.nameData ?? { uid, createdAt: serverTimestamp() });
+  batch.set(doc(db, 'players', uid), over.playerData ?? {
+    username, usernameLower: over.usernameLower ?? lower, email, createdAt: serverTimestamp(),
+  });
+  return batch.commit();
+}
+
+const env = await initializeTestEnvironment({
+  projectId: 'demo-atlas',
+  firestore: { ...emulator, rules: readFileSync(rulesPath, 'utf8') },
+});
+const user = (uid) => env.authenticatedContext(uid, { email: `${uid}@test.it` }).firestore();
+const anon = env.unauthenticatedContext().firestore();
+
+// --- Creazione username ---
+await check('1. utente nuovo crea "Mario_99" (nome + profilo insieme)', true,
+  () => appBatch(user('u1'), 'u1', 'Mario_99', 'u1@test.it'));
+await check('2. stesso utente prova un secondo nome', false,
+  () => appBatch(user('u1'), 'u1', 'Luigi', 'u1@test.it'));
+await check('3. altro utente prende "mario_99" gia\' preso', false,
+  () => appBatch(user('u2'), 'u2', 'mario_99', 'u2@test.it'));
+await check('4. altro utente prende "MARIO_99" (maiuscole = minuscole)', false,
+  () => appBatch(user('u2'), 'u2', 'MARIO_99', 'u2@test.it'));
+for (const bad of ['ab', 'a'.repeat(21), 'mario rossi', 'niccolò', 'mario-99', 'ma.rio']) {
+  await check(`5. formato non valido "${bad}"`, false,
+    () => appBatch(user('u3'), 'u3', bad, 'u3@test.it'));
+}
+await check('6. minimo 3 caratteri "abc" valido', true,
+  () => appBatch(user('u4'), 'u4', 'abc', 'u4@test.it'));
+await check('7. massimo 20 caratteri valido', true,
+  () => appBatch(user('u5'), 'u5', 'A'.repeat(20), 'u5@test.it'));
+await check('8. usernameLower diverso dal nome', false,
+  () => appBatch(user('u6'), 'u6', 'Luigi', 'u6@test.it', { docId: 'luigi2', usernameLower: 'luigi2' }));
+await check('9. email diversa da quella dell\'account', false,
+  () => appBatch(user('u6'), 'u6', 'Luigi', 'altro@test.it'));
+await check('10. data scritta dal telefono invece che dal server', false,
+  () => appBatch(user('u6'), 'u6', 'Luigi', 'u6@test.it', {
+    playerData: { username: 'Luigi', usernameLower: 'luigi', email: 'u6@test.it', createdAt: new Date() } }));
+await check('11. campo in piu\' nel profilo', false,
+  () => appBatch(user('u6'), 'u6', 'Luigi', 'u6@test.it', {
+    playerData: { username: 'Luigi', usernameLower: 'luigi', email: 'u6@test.it', createdAt: serverTimestamp(), admin: true } }));
+await check('12. nome prenotato a nome di un altro uid', false,
+  () => appBatch(user('u6'), 'u6', 'Luigi', 'u6@test.it', { nameData: { uid: 'u1', createdAt: serverTimestamp() } }));
+await check('13. solo il nome, senza profilo', false,
+  () => setDoc(doc(user('u7'), 'usernames', 'peach'), { uid: 'u7', createdAt: serverTimestamp() }));
+await check('14. solo il profilo, senza nome', false,
+  () => setDoc(doc(user('u7'), 'players', 'u7'), { username: 'Peach', usernameLower: 'peach', email: 'u7@test.it', createdAt: serverTimestamp() }));
+await check('15. senza accesso non si crea nulla', false,
+  () => appBatch(anon, 'u8', 'Toad', 'u8@test.it'));
+await check('16. dopo i rifiuti, "Luigi" e\' ancora libero per u6', true,
+  () => appBatch(user('u6'), 'u6', 'Luigi', 'u6@test.it'));
+
+// --- Letture ---
+await check('17. leggo il mio profilo', true, () => getDoc(doc(user('u1'), 'players', 'u1')));
+await check('18. leggo il profilo di un altro (email)', false, () => getDoc(doc(user('u2'), 'players', 'u1')));
+await check('19. senza accesso leggo un profilo', false, () => getDoc(doc(anon, 'players', 'u1')));
+await check('20. ricerca email per username senza accesso (vecchio login)', false,
+  () => getDocs(query(collection(anon, 'players'), where('usernameLower', '==', 'mario_99'))));
+await check('21. ricerca email per username con accesso (vecchio login)', false,
+  () => getDocs(query(collection(user('u2'), 'players'), where('usernameLower', '==', 'mario_99'))));
+await check('22. con accesso controllo se un nome e\' libero', true,
+  () => getDoc(doc(user('u2'), 'usernames', 'mario_99')));
+await check('23. senza accesso controllo un nome', false,
+  () => getDoc(doc(anon, 'usernames', 'mario_99')));
+
+// --- Modifiche e cancellazioni ---
+await check('24. modifico il mio profilo', false,
+  () => updateDoc(doc(user('u1'), 'players', 'u1'), { username: 'Altro' }));
+await check('25. cancello il mio nome', false,
+  () => deleteDoc(doc(user('u1'), 'usernames', 'mario_99')));
+await check('26. scrivo in un\'altra collezione', false,
+  () => setDoc(doc(user('u1'), 'campagne', 'x'), { a: 1 }));
+await env.cleanup();
+
+// --- Risultato ---
+for (const [state, name] of results) console.log(state, name);
+const failed = results.filter(([state]) => state === 'KO!').length;
+console.log(`\n${results.length - failed}/${results.length} come atteso`);
+process.exit(failed ? 1 : 0);

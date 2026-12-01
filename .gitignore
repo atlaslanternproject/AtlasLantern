@@ -46,3 +46,6 @@ app.*.map.json
 
 # Cache di Firebase Hosting (generata da sola al deploy)
 .firebase/
+
+# Prove delle regole Firestore: librerie scaricate da npm
+test/firestore_rules/node_modules/
