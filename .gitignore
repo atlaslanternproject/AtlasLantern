@@ -43,3 +43,6 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Cache di Firebase Hosting (generata da sola al deploy)
+.firebase/

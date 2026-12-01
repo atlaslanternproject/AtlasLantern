@@ -1,0 +1,32 @@
+// Regole di sicurezza Firestore di AtlasLantern.
+// Si pubblicano con: firebase deploy --only firestore:rules (solo con l'ok del proprietario).
+// Se qualcosa non va: controllare qui chi puo' leggere/scrivere ogni collezione.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Profilo giocatore: lo legge e lo crea solo il proprietario
+    match /players/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['username', 'usernameLower', 'email', 'createdAt'])
+        && get(/databases/$(database)/documents/usernames/$(request.resource.data.usernameLower)).data.uid == uid;
+      allow update, delete: if false;
+    }
+
+    // Indice username: chi ha fatto l'accesso puo' controllare se un nome e' libero,
+    // e prenderlo solo se nessuno l'ha gia' preso
+    match /usernames/{name} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'createdAt']);
+      allow update, delete: if false;
+    }
+
+    // Tutto il resto: chiuso
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

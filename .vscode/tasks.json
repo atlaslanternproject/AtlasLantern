@@ -1,0 +1,44 @@
+{
+  // Attività fisse di AtlasLantern, da avviare con: Terminale > Esegui attività...
+  // Contengono SOLO comandi di controllo. Nessun commit, push o deploy qui dentro:
+  // quelli si fanno solo con l'autorizzazione del proprietario (vedi CLAUDE.md).
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Atlas: 1 - git status",
+      "type": "shell",
+      "command": "git status; git branch --show-current; git log --oneline -5",
+      "problemMatcher": []
+    },
+    {
+      "label": "Atlas: 2 - flutter analyze",
+      "type": "shell",
+      "command": "flutter analyze",
+      "problemMatcher": []
+    },
+    {
+      "label": "Atlas: 3 - flutter test",
+      "type": "shell",
+      "command": "flutter test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Atlas: 4 - git diff --check",
+      "type": "shell",
+      "command": "git diff --check; git diff --stat",
+      "problemMatcher": []
+    },
+    {
+      "label": "Atlas: 5 - flutter pub get",
+      "type": "shell",
+      "command": "flutter pub get",
+      "problemMatcher": []
+    },
+    {
+      "label": "Atlas: 6 - crea branch impostazioni",
+      "type": "shell",
+      "command": "git switch -c feat/impostazioni-complete",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -3,9 +3,23 @@
 Ripartenza: leggere prima `CLAUDE.md`, poi l'ultima tappa qui sotto.
 
 ## Stato attuale
+- **01/12/2026 — NUOVO ORDINE DI LAVORO e passaggio dalla chat: leggere `docs/decisioni/PASSAGGIO-2026-12-01.md`** (impostazioni → compendio con motore delle regole → resto; icone create in `assets/models/items/`; percorso Flutter di VS Code da correggere). Prevale su "Prossima tappa proposta" qui sotto.
 - Branch di lavoro: `setup/base-lavoro` (da `main`, commit `d3cd794`).
-- Tappa in corso: **Passo 0 — Preparazione** (solo documenti, nessun codice).
-- Prossima tappa proposta: **Passo 1 — Sicurezza e basi** (in attesa di ok).
+- **PROGETTO IN PAUSA dal 24/11/2026**: il proprietario chiude prima Amaterasu Trip. Si riparte dal Passo 1 (meglio dall'estensione Claude di VS Code).
+- Ancora da verificare: dadi 3D e carosello sul web dopo la correzione di `web/index.html` (canale "prova" lasciato scadere il 01/12/2026; si verifica alla prossima pubblicazione).
+- Tappa completata: **Passo 0 — Preparazione** (solo documenti, nessun codice).
+- **Prossima tappa: Audit completo** (solo lettura + rapporto in `docs/audit/`). Poi Passo 1 sicurezza, localizzazione, uniformità (vedi "Ripresa del 01/12/2026").
+
+## Ripresa del 01/12/2026
+Fatto:
+- Percorso di Flutter in VS Code corretto (impostazioni utente, fuori dal repository): ora `C:\Users\UTENTE\flutter`.
+- Controlli: `flutter analyze` nessun problema; `flutter test` 1 test fallito (lo stesso del 24/11); `git diff --check` ok.
+- Anteprime delle icone spostate da `assets/models/items/Claude outputs/` a `risorse\anteprime_icone\` (fuori dal repository).
+- `.firebase/` (cache del deploy) aggiunto a `.gitignore`. Ripristinati i 7 file `generated_plugin...` (cambiavano solo i fine riga).
+- Icone: 348 PNG (non 376), nessun SVG residuo.
+- Sito di prova: lasciato scadere (decisione del proprietario).
+
+**Ordine deciso dal proprietario (01/12):** 1) audit completo → 2) Passo 1 sicurezza → 3) localizzazione → 4) uniformità → poi impostazioni e compendio come da passaggio.
 
 ## Roadmap (da docs/audit/AUDIT.md, approvata solo il passo 0)
 0. Preparazione: cartella nuova, branch, CLAUDE.md, docs, controlli di partenza.
@@ -16,6 +30,13 @@ Ripartenza: leggere prima `CLAUDE.md`, poi l'ultima tappa qui sotto.
 5. Compendio v1 (Manuale del Giocatore 2024) → Personaggi (base + istanze) → dadi completi → campagne (v2).
 
 ---
+
+## Fuori tappa — Primo sito di prova (24/11/2026)
+- Regole Firestore aperte (`allow read, write: if true`) sostituite dal proprietario in console con quelle di `firestore.rules`. Decisione A: si entra con email o Google; l'username è solo il nome visibile (il login con username va tolto dal codice nel Passo 1).
+- Aggiunti `.firebaserc`, `firebase.json` (Hosting + regole), `firestore.rules`.
+- `flutter build web` ok. Pubblicato SOLO il canale di prova: https://atlaslantern-533e8--prova-g8iaxduu.web.app (scade il 01/12/2026). Il sito principale non è stato toccato.
+- Risultati: login Google NON funziona sul web (atteso: manca la configurazione web). Dadi 3D e carosello dei dadi NON funzionano sul web.
+- Causa dadi trovata: `model_viewer_plus` sul web richiede uno script in `web/index.html`, che mancava. Aggiunto (1 riga). Da ricostruire e ripubblicare sul canale di prova per verificare.
 
 ## Tappa 0 — Preparazione (24/11/2026)
 Valutazione:
@@ -29,9 +50,15 @@ Fatto:
 - Aggiunti: `CLAUDE.md`, `docs/PROGRESS.md`, `docs/audit/AUDIT.md`, `docs/audit/INVENTARIO-UI.md`, `docs/audit/COSTI.md`, `docs/decisioni/` (questionari, note mockup).
 
 Da fare per chiudere la tappa:
-- [ ] Il proprietario controlla i documenti.
-- [ ] `flutter analyze` e `flutter test` di partenza (quando Flutter è libero da Amaterasu) e risultati annotati qui.
-- [ ] Commit sul branch solo dopo l'ok.
+- [x] Il proprietario controlla i documenti (approvati).
+- [x] Commit `c9aceff` sul branch `setup/base-lavoro` (non ancora inviato a GitHub).
+- [x] Vecchia cartella `Desktop\AtlasLantern` cancellata (nel Cestino: svuotarlo dopo il primo `flutter run` riuscito da AtlasLantern_v2).
+- [x] Controlli di partenza (24/11/2026), vedi sotto.
+
+Controlli di partenza (riferimento per le modifiche future):
+- `flutter pub get`: ok. 67 librerie hanno versioni più nuove non compatibili con i vincoli attuali: NON aggiornare ora (eventuale aggiornamento = tappa dedicata).
+- `flutter analyze`: **No issues found** (17,5 s).
+- `flutter test`: **1 test, fallito** (atteso). Cause: il test avvia l'app senza Firebase (`[core/no-app] No Firebase App`) dentro il router, e cerca un testo "AtlasLantern" che non è a schermo. Da sistemare nel Passo 1 (test che non dipendono da Firebase).
 
 Prove per il proprietario (max 8):
 1. Apri `AtlasLantern_v2\app\CLAUDE.md`: le regole sono quelle che vuoi?

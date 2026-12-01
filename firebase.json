@@ -1,1 +1,42 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"atlaslantern-533e8","appId":"1:960894262813:android:699928efbb7cc7e101b0f4","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"atlaslantern-533e8","configurations":{"android":"1:960894262813:android:699928efbb7cc7e101b0f4","ios":"1:960894262813:ios:dbe4c9e776813d5901b0f4","macos":"1:960894262813:ios:dbe4c9e776813d5901b0f4","web":"1:960894262813:web:ac0c847365e399f401b0f4","windows":"1:960894262813:web:a74ada689913905801b0f4"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "atlaslantern-533e8",
+          "appId": "1:960894262813:android:699928efbb7cc7e101b0f4",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "atlaslantern-533e8",
+          "configurations": {
+            "android": "1:960894262813:android:699928efbb7cc7e101b0f4",
+            "ios": "1:960894262813:ios:dbe4c9e776813d5901b0f4",
+            "macos": "1:960894262813:ios:dbe4c9e776813d5901b0f4",
+            "web": "1:960894262813:web:ac0c847365e399f401b0f4",
+            "windows": "1:960894262813:web:a74ada689913905801b0f4"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

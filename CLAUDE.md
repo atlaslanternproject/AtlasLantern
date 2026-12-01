@@ -36,6 +36,9 @@ Decisioni prese: `docs/decisioni/`. Stato attuale: `docs/audit/`.
 - A fine tappa: massimo 8 prove da fare in `docs/PROGRESS.md`. Riepiloghi brevi, dettagli a richiesta.
 - Indicare sempre quale file si modifica e perché. Avvisare prima delle modifiche rischiose.
 
+## Amaterasu Trip
+L'altro progetto del proprietario (`Desktop\AmaterasuTrip`) è **SEMPRE E SOLO IN LETTURA**: si studiano e si riscrivono qui le soluzioni (vedi `docs/decisioni/DA-AMATERASU.md`), mai modificare i suoi file né copiarne chiavi o configurazioni Firebase.
+
 ## Non fare ora
 Homebrew (solo predisporre i dati), motore universale, altri dadi prima dell'ok sul D20, nuove dipendenze senza motivo, riscritture di interi moduli.
 
