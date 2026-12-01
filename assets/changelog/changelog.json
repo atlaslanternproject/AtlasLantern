@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.5.0",
+      "date": "2026-12-01",
+      "it": [
+        "Impostazioni > Informazioni: versione con l'elenco di tutte le Novità, crediti e licenze (anche dei dadi 3D).",
+        "Nuovi \"Segnala un problema\" e \"Suggerisci un'idea\": si apre la tua app di posta con l'email già pronta.",
+        "Dopo ogni aggiornamento, una sola volta, compare il pannello con le novità della versione."
+      ],
+      "en": [
+        "Settings > Information: version with the list of all the news, credits and licences (3D dice included).",
+        "New \"Report a problem\" and \"Suggest an idea\": your mail app opens with the email ready to send.",
+        "After each update, just once, a panel shows what's new in that version."
+      ]
+    },
+    {
       "version": "0.4.0",
       "date": "2026-12-01",
       "it": [

@@ -437,6 +437,138 @@ abstract class AppLocalizations {
   /// **'Bring back a saved copy'**
   String get dataImportSubtitle;
 
+  /// No description provided for @infoVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get infoVersion;
+
+  /// No description provided for @infoVersionValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{version} (build {build}) · tap to see what\'s new'**
+  String infoVersionValue(String version, String build);
+
+  /// No description provided for @infoNews.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new'**
+  String get infoNews;
+
+  /// No description provided for @infoNewsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every version, newest first'**
+  String get infoNewsSubtitle;
+
+  /// No description provided for @infoNewsEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} · {date}'**
+  String infoNewsEntryTitle(String version, String date);
+
+  /// No description provided for @infoCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get infoCredits;
+
+  /// No description provided for @infoCreditsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who forged AtlasLantern'**
+  String get infoCreditsSubtitle;
+
+  /// No description provided for @infoCreditsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'AtlasLantern is forged by a small fellowship of players for their own table.\n\nIdea, design, logo, icons and 3D dice: the AtlasLantern team.\n\nBuilt with Flutter and Firebase.'**
+  String get infoCreditsBody;
+
+  /// No description provided for @infoLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get infoLicenses;
+
+  /// No description provided for @infoLicensesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Libraries, font and 3D dice'**
+  String get infoLicensesSubtitle;
+
+  /// No description provided for @supportBug.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get supportBug;
+
+  /// No description provided for @supportBugSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something broke? Send a raven to the scribes'**
+  String get supportBugSubtitle;
+
+  /// No description provided for @supportBugSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'[AtlasLantern] Problem report'**
+  String get supportBugSubject;
+
+  /// No description provided for @supportBugBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened?\n\nWhat were you doing just before?\n\nWhat did you expect?'**
+  String get supportBugBody;
+
+  /// No description provided for @supportIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest an idea'**
+  String get supportIdea;
+
+  /// No description provided for @supportIdeaSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a spark for the next versions'**
+  String get supportIdeaSubtitle;
+
+  /// No description provided for @supportIdeaSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'[AtlasLantern] Idea'**
+  String get supportIdeaSubject;
+
+  /// No description provided for @supportIdeaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'My idea:\n\nWhy it would help at the table:'**
+  String get supportIdeaBody;
+
+  /// No description provided for @supportNoMailApp.
+  ///
+  /// In en, this message translates to:
+  /// **'No mail app found. Write to {address}'**
+  String supportNoMailApp(String address);
+
+  /// No description provided for @whatsNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new in {version}'**
+  String whatsNewTitle(String version);
+
+  /// Button closing the What's new panel (fantasy tone).
+  ///
+  /// In en, this message translates to:
+  /// **'Onward!'**
+  String get whatsNewClose;
+
+  /// Full privacy notice text. DRAFT to be approved by the owner.
+  ///
+  /// In en, this message translates to:
+  /// **'AtlasLantern privacy notice (draft, 1 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by [OWNER: TO BE COMPLETED]. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, or Google).\n• Your username and the date your profile was created.\n• In the future, the portrait you choose to upload.\nOn your device only: language, appearance choices, dice mode, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Hosting). Google may keep technical logs (for example the IP address) to run the service. Data location: TO BE VERIFIED.\n\nWhy we use it\nTo let you sign in and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. When you delete it, your profile and username are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.'**
+  String get privacyPolicyBody;
+
   /// Intro text on the Language page.
   ///
   /// In en, this message translates to:

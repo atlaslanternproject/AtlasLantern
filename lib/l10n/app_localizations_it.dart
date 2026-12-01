@@ -180,6 +180,80 @@ class AppLocalizationsIt extends AppLocalizations {
   String get dataImportSubtitle => 'Recupera una copia salvata';
 
   @override
+  String get infoVersion => 'Versione';
+
+  @override
+  String infoVersionValue(String version, String build) {
+    return '$version (build $build) · tocca per le novità';
+  }
+
+  @override
+  String get infoNews => 'Novità';
+
+  @override
+  String get infoNewsSubtitle => 'Tutte le versioni, la più recente in alto';
+
+  @override
+  String infoNewsEntryTitle(String version, String date) {
+    return 'Versione $version · $date';
+  }
+
+  @override
+  String get infoCredits => 'Crediti';
+
+  @override
+  String get infoCreditsSubtitle => 'Chi ha forgiato AtlasLantern';
+
+  @override
+  String get infoCreditsBody => 'AtlasLantern è forgiata da una piccola compagnia di giocatori per il proprio tavolo.\n\nIdea, progetto, logo, icone e dadi 3D: il team di AtlasLantern.\n\nRealizzata con Flutter e Firebase.';
+
+  @override
+  String get infoLicenses => 'Licenze';
+
+  @override
+  String get infoLicensesSubtitle => 'Librerie, carattere e dadi 3D';
+
+  @override
+  String get supportBug => 'Segnala un problema';
+
+  @override
+  String get supportBugSubtitle => 'Qualcosa si è rotto? Manda un corvo agli scribi';
+
+  @override
+  String get supportBugSubject => '[AtlasLantern] Segnalazione di un problema';
+
+  @override
+  String get supportBugBody => 'Cosa è successo?\n\nCosa stavi facendo poco prima?\n\nCosa ti aspettavi?';
+
+  @override
+  String get supportIdea => 'Suggerisci un\'idea';
+
+  @override
+  String get supportIdeaSubtitle => 'Una scintilla per le prossime versioni';
+
+  @override
+  String get supportIdeaSubject => '[AtlasLantern] Idea';
+
+  @override
+  String get supportIdeaBody => 'La mia idea:\n\nPerché aiuterebbe al tavolo:';
+
+  @override
+  String supportNoMailApp(String address) {
+    return 'Nessuna app di posta trovata. Scrivi a $address';
+  }
+
+  @override
+  String whatsNewTitle(String version) {
+    return 'Novità della versione $version';
+  }
+
+  @override
+  String get whatsNewClose => 'Avanti, avventuriero!';
+
+  @override
+  String get privacyPolicyBody => 'Informativa privacy di AtlasLantern (bozza del 1° dicembre 2026)\n\nChi siamo\nAtlasLantern è un\'app gratuita per gruppi di gioco, gestita da [TITOLARE: DA COMPLETARE]. Contatto: atlaslanternproject@gmail.com.\n\nQuali dati raccogliamo\n• Il tuo indirizzo email e come accedi (email e password, oppure Google).\n• Il tuo username e la data di creazione del profilo.\n• In futuro, il ritratto che scegli di caricare.\nSolo sul tuo dispositivo: lingua, scelte di aspetto, modalità dei dadi, \"Rimani connesso\" e l\'ultima versione di cui hai visto le novità.\n\nCosa non facciamo mai\nNiente pubblicità, niente profilazione, niente vendita dei dati, niente intelligenza artificiale.\n\nDove stanno i dati\nSui servizi Google Firebase (Authentication, Firestore, Hosting). Google può conservare registri tecnici (per esempio l\'indirizzo IP) per far funzionare il servizio. Zona dei dati: DA VERIFICARE.\n\nPerché li usiamo\nPer farti accedere e per mostrare il tuo username agli altri giocatori. Base giuridica: fornirti il servizio che chiedi.\n\nChi li vede\nGli altri giocatori vedono il tuo username. Email e profilo li vedi solo tu (e il titolare, quando chiedi assistenza).\n\nPer quanto li teniamo\nFinché hai l\'account. Quando lo elimini, profilo e username vengono cancellati.\n\nI tuoi diritti\nPuoi chiedere di vedere, correggere, cancellare o ricevere una copia dei tuoi dati, e opporti al loro uso, scrivendo all\'indirizzo di contatto. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.\n\nEmail all\'assistenza\nSe ci scrivi, riceviamo il tuo indirizzo email e quello che scrivi; l\'app aggiunge solo versione, lingua e piattaforma.';
+
+  @override
   String get languageIntro => 'Scegli la lingua di AtlasLantern. La scelta resta su questo dispositivo.';
 
   @override

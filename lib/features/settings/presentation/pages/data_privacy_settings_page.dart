@@ -1,8 +1,12 @@
 // Sottopagina Impostazioni > Dati e privacy: Informativa privacy, Backup ed
 // esportazione, Importa.
-// Informativa: "in arrivo" finché il proprietario non approva la bozza del testo.
+// Informativa: pagina pronta (privacy_policy_page.dart), "in arrivo" finché il
+// proprietario non approva la bozza (FeatureFlags.privacyPolicyApproved).
 // Backup ed Importa restano "in arrivo" (arriveranno con i personaggi).
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../app/app_routes.dart';
+import '../../../../core/config/feature_flags.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../widgets/settings_subpage.dart';
@@ -21,7 +25,9 @@ class DataPrivacySettingsPage extends StatelessWidget {
           icon: Icons.policy_outlined,
           title: l10n.dataPrivacyPolicy,
           subtitle: l10n.dataPrivacyPolicySubtitle,
-          comingSoon: true,
+          // "In arrivo" finché il proprietario non approva il testo.
+          comingSoon: !FeatureFlags.privacyPolicyApproved,
+          onTap: () => context.push(AppRoutes.privacyPolicy),
         ),
         AtlasSettingsCard(
           icon: Icons.backup_outlined,

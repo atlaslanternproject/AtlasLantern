@@ -8,6 +8,8 @@ import '../features/settings/presentation/pages/data_privacy_settings_page.dart'
 import '../features/settings/presentation/pages/gameplay_settings_page.dart';
 import '../features/settings/presentation/pages/information_settings_page.dart';
 import '../features/settings/presentation/pages/language_settings_page.dart';
+import '../features/settings/presentation/pages/news_settings_page.dart';
+import '../features/settings/presentation/pages/privacy_policy_page.dart';
 import '../features/settings/presentation/pages/profile_settings_page.dart';
 import 'app_routes.dart';
 
@@ -39,5 +41,13 @@ final List<GoRoute> settingsRoutes = [
   GoRoute(
     path: AppRoutes.informationSettings,
     builder: (context, state) => const InformationSettingsPage(),
+  ),
+  GoRoute(
+    path: AppRoutes.newsSettings,
+    builder: (context, state) => const NewsSettingsPage(),
+  ),
+  GoRoute(
+    path: AppRoutes.privacyPolicy,
+    builder: (context, state) => const PrivacyPolicyPage(),
   ),
 ];

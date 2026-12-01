@@ -1,0 +1,81 @@
+// "Cosa c'è di nuovo" (come AmaterasuTrip): dopo un aggiornamento mostra UNA volta
+// sola le novità della versione installata, nella lingua dell'app.
+// Alla prima installazione non mostra nulla (ricorda solo la versione).
+// La regola è in decideWhatsNew (pura, coperta da test/whats_new_test.dart).
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../l10n/l10n_extension.dart';
+import '../utils/app_info.dart';
+import 'changelog.dart';
+
+/// Ultima versione di cui l'utente ha visto le novità (salvata sul dispositivo).
+const String whatsNewStorageKey = 'whats_new_last_version';
+
+/// true = mostrare il pannello. [lastSeen] null = prima installazione → no.
+bool decideWhatsNew({required String? lastSeen, required String current}) {
+  return lastSeen != null && lastSeen != current;
+}
+
+/// Controlla una volta e, se serve, mostra il pannello. Da chiamare dopo il
+/// primo disegno della Home (vedi WhatsNewGate).
+Future<void> checkWhatsNew(BuildContext context, WidgetRef ref) async {
+  final prefs = await SharedPreferences.getInstance();
+  final current = (await AppInfo.info).version;
+  final show = decideWhatsNew(
+    lastSeen: prefs.getString(whatsNewStorageKey),
+    current: current,
+  );
+  await prefs.setString(whatsNewStorageKey, current);
+  if (!show || !context.mounted) return;
+  final entries = await ref.read(changelogProvider.future);
+  final entry = entries.where((e) => e.version == current).firstOrNull;
+  if (entry == null || !context.mounted) return;
+  await showWhatsNewDialog(context, entry);
+}
+
+Future<void> showWhatsNewDialog(BuildContext context, ChangelogEntry entry) {
+  final l10n = context.l10n;
+  final lines = entry.linesFor(Localizations.localeOf(context).languageCode);
+  return showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(l10n.whatsNewTitle(entry.version)),
+      content: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [for (final line in lines) Text('• $line\n')],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.whatsNewClose),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Avvolge la Home: dopo il primo disegno controlla le novità una volta.
+class WhatsNewGate extends ConsumerStatefulWidget {
+  const WhatsNewGate({super.key, required this.child});
+  final Widget child;
+
+  @override
+  ConsumerState<WhatsNewGate> createState() => _WhatsNewGateState();
+}
+
+class _WhatsNewGateState extends ConsumerState<WhatsNewGate> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) checkWhatsNew(context, ref);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}

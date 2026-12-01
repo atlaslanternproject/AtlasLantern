@@ -19,4 +19,6 @@ class AppRoutes {
   static const String gameplaySettings = '/settings/gameplay';
   static const String dataPrivacySettings = '/settings/data-privacy';
   static const String informationSettings = '/settings/information';
+  static const String newsSettings = '/settings/news';
+  static const String privacyPolicy = '/settings/privacy-policy';
 }

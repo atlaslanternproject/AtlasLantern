@@ -12,7 +12,7 @@ Ripartenza: leggere prima `CLAUDE.md`, poi l'ultima tappa qui sotto.
 - **Passo 1 — Sicurezza: chiuso e unito in `main`** (push del 01/12, `276836a`); regole Firestore pubblicate; sito https://atlaslantern.web.app. Restano a bassa priorità S10, S12, S13 e la prova con l'APK.
 - **Cambio di piano (01/12):** la Localizzazione si fa **insieme alle Impostazioni**. Branch `feat/impostazioni-localizzazione`. Report `docs/audit/IMPOSTAZIONI-L10N-2026-12-01.md`; **decisioni del proprietario in `docs/decisioni/QUESTIONARIO-4.md`** (prevalgono: struttura come Amaterasu, 9 sotto-passi).
 - **Nuova regola (CLAUDE.md, 01/12):** a fine sotto-passo con i controlli ok → versione + Novità IT/EN + commit automatico; push, unione in `main` e pubblicazioni solo con ok.
-- **Sotto-passo in corso: 2 completato** (v0.4.0+3), in attesa delle prove. Prove del sotto-passo 1: tono dell'inglese approvato; esito delle 5 prove DA CONFERMARE (risposta rimasta come modello "[ok / cosa non va]"). Prossimo: 3 — Informazioni.
+- **Sotto-passi 3–9 in corso senza fermate** (decisione 01/12): le prove di tutti i sotto-passi (Lingua e 2 compresi) si fanno **alla fine**, tutte insieme → **da fare**. Tono dell'inglese approvato. Report finale unico: `docs/audit/REPORT-IMPOSTAZIONI-L10N.md`.
 
 ## Tappa Impostazioni + Localizzazione — Sotto-passo 1: struttura l10n + pagina Lingua (01/12/2026, v0.3.0+2)
 Valutazione:
@@ -291,3 +291,7 @@ Prove per il proprietario (max 8):
 2. Apri `docs\audit\AUDIT.md`: lo stato descritto corrisponde a quello che ricordi?
 3. In PowerShell, dentro `AtlasLantern_v2\app`: `git status` deve mostrare solo i file nuovi (CLAUDE.md e docs).
 4. La vecchia cartella `Desktop\AtlasLantern` è ancora tutta lì.
+
+## Sotto-passo 3: Informazioni (01/12/2026, v0.5.0+4)
+Valutazione: esistevano 3 righe (Versione, Crediti e Licenze non funzionanti) → **sostituite** e tolte (`about/`, `settings_section.dart`, `settings_tile.dart` rimasti senza uso). Nuovi moduli condivisi: `core/changelog/` (Novità + pannello), `features/support/support_email.dart`, `core/licenses/app_licenses.dart`, `core/config/feature_flags.dart` (voci in attesa di ok). Libreria approvata: `url_launcher`.
+Fatto: Informazioni come Amaterasu (Versione → pagina Novità; Crediti espandibili; Licenze di Flutter + dadi 3D; Segnala un problema / Suggerisci un'idea via email precompilata a atlaslanternproject@gmail.com, solo versione/build/lingua/piattaforma); pannello "Cosa c'è di nuovo" una volta dopo ogni aggiornamento (mai alla prima installazione). Informativa privacy: pagina pronta, testo in bozza (`docs/decisioni/INFORMATIVA-PRIVACY-BOZZA.md`), voce "in arrivo" fino all'ok. Test: 35/35.
