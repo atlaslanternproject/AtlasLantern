@@ -1,3 +1,5 @@
+// Ombre dei dadi: normale e selezionato.
+// Dadi: modulo da riordinare nel "Riordino dadi" (qui solo commenti).
 import 'package:flutter/material.dart';
 class DiceShadow {
   DiceShadow._();

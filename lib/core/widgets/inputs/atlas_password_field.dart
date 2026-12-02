@@ -1,3 +1,4 @@
+// Campo password comune con il pulsante "mostra/nascondi".
 import 'package:flutter/material.dart';
 import '../../l10n/l10n_extension.dart';
 import '../../theme/atlas_palette.dart';

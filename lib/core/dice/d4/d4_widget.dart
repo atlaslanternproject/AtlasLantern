@@ -1,3 +1,5 @@
+// Disegno del d4 (valore, misura, rotazione, selezionato): lo sceglie dice_visual.dart.
+// Dadi: modulo da riordinare nel "Riordino dadi" (qui solo commenti).
 import 'package:flutter/material.dart';
 import '../3d/dice_3d_viewer.dart';
 class D4Widget extends StatelessWidget {

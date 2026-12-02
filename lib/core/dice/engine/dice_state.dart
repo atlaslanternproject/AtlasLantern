@@ -1,3 +1,5 @@
+// Stati di un tiro di dado (fermo, rotola, suspense, risultato, critico...).
+// Dadi: modulo da riordinare nel "Riordino dadi" (qui solo commenti).
 enum DiceState {
   /// Dado fermo, pronto al lancio
   idle,

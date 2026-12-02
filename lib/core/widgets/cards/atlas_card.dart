@@ -1,3 +1,4 @@
+// Riquadro comune (superficie con bordo, angoli grandi) per moduli e pagine d'ingresso.
 import 'package:flutter/material.dart';
 import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';

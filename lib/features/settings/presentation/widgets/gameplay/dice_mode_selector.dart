@@ -1,3 +1,5 @@
+// Impostazioni → Gioco: scelta del modo di tiro (automatico o manuale).
+// Nota: oltre le 200 righe; da dividere nel Riordino dadi.
 import 'package:flutter/material.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/l10n/l10n_extension.dart';

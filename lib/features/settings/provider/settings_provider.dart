@@ -1,3 +1,4 @@
+// Fornitori (Riverpod) delle impostazioni di gioco salvate sul dispositivo.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/dice/dice_mode.dart';
 import '../data/local_settings_storage.dart';

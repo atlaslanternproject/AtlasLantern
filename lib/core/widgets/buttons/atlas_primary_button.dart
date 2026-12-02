@@ -1,3 +1,5 @@
+// Pulsante principale dell'app (colore principale del tema, alto 56): testo, icona facoltativa, attesa (loading).
+// Colori e angoli dai token del tema.
 import 'package:flutter/material.dart';
 import '../../theme/atlas_spacing.dart';
 import '../../theme/atlas_typography.dart';

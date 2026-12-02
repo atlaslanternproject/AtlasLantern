@@ -2,6 +2,7 @@
 // L'username si controlla con UsernameRules prima di creare l'account.
 // "Rimani connesso" (stesso componente del login) si salva prima di email e Google.
 // Dopo la registrazione naviga il router (verso la verifica dell'email).
+// Parte bassa (Google, Discord, "Hai già un account?") in register_social_footer.dart.
 import 'package:flutter/material.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
@@ -9,19 +10,15 @@ import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:go_router/go_router.dart';
 import 'package:atlaslantern_flutter/features/auth/providers/auth_controller.dart';
 import 'package:atlaslantern_flutter/features/profile/domain/username_rules.dart';
 import 'package:atlaslantern_flutter/features/profile/presentation/username_error_text.dart';
-import 'package:atlaslantern_flutter/app/app_routes.dart';
 import '../../../../core/storage/remember_me_storage.dart';
+import 'register_social_footer.dart';
 import 'remember_me_checkbox.dart';
-import '../../../../core/widgets/buttons/atlas_discord_button.dart';
-import '../../../../core/widgets/buttons/atlas_google_button.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
 import '../../../../core/widgets/cards/atlas_card.dart';
 import '../../../../core/widgets/feedback/atlas_error_box.dart';
-import '../../../../core/widgets/common/atlas_divider.dart';
 import '../../../../core/widgets/inputs/atlas_password_field.dart';
 import '../../../../core/widgets/inputs/atlas_text_field.dart';
 class RegisterCard extends ConsumerStatefulWidget {
@@ -176,28 +173,8 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               }
             },
           ),
-          const SizedBox(height: AtlasSpacing.lg),
-          const AtlasDivider(),
-          const SizedBox(height: AtlasSpacing.lg),
-          AtlasGoogleButton(
-            onPressed: () async {
-              await RememberMeStorage.save(rememberMe);
-              if (!context.mounted) return;
-              context.go(AppRoutes.googleAuth);
-            },
-          ),
-          const SizedBox(height: AtlasSpacing.sm2),
-          // Senza onPressed mostra "Funzionalità in arrivo".
-          const AtlasDiscordButton(),
-          const SizedBox(height: AtlasSpacing.md),
-          TextButton(
-            onPressed: () {
-              context.go('/');
-            },
-            child: Text(
-              context.l10n.authHaveAccount,
-            ),
-          ),
+          // Google, Discord e "Hai già un account?": register_social_footer.dart.
+          RegisterSocialFooter(rememberMe: rememberMe),
         ],
       ),
     );

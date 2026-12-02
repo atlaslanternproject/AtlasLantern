@@ -1,3 +1,4 @@
+// Pulsante "Accedi con Google": il pulsante principale con il logo di Google.
 import 'package:flutter/material.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import 'atlas_primary_button.dart';

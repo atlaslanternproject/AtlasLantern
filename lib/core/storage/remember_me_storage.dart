@@ -1,3 +1,5 @@
+// "Rimani connesso": salva, legge e cancella la scelta sul dispositivo.
+// La applica main.dart all'avvio.
 import 'package:shared_preferences/shared_preferences.dart';
 class RememberMeStorage {
   static const _key = 'remember_me';

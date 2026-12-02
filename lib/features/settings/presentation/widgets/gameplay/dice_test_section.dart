@@ -1,3 +1,5 @@
+// Impostazioni → Gioco: prova di un tiro con il dado scelto.
+// Nota: oltre le 200 righe; da dividere nel Riordino dadi.
 import 'package:flutter/material.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/l10n/l10n_extension.dart';

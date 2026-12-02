@@ -1,3 +1,4 @@
+// Linea divisoria con parola al centro (es. "oppure").
 import 'package:flutter/material.dart';
 import '../../theme/atlas_spacing.dart';
 import '../../l10n/l10n_extension.dart';

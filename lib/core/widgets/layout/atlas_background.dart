@@ -1,3 +1,4 @@
+// Sfondo a sfumatura comune delle pagine, colori dal tema.
 import 'package:flutter/material.dart';
 import '../../theme/atlas_palette.dart';
 class AtlasBackground extends StatelessWidget {

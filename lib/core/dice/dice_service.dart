@@ -1,3 +1,5 @@
+// Tiro casuale di un dado con modificatore (regola, nessuna interfaccia).
+// Dadi: modulo da riordinare nel "Riordino dadi" (qui solo commenti).
 import 'dart:math';
 import 'dice_roll_result.dart';
 import 'dice_type.dart';

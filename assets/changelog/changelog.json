@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.21.0",
+      "date": "2026-12-02",
+      "it": [
+        "Lavoro interno: ogni file dell'app ha una descrizione in italiano e il riquadro di registrazione è diviso in due parti. Nessun cambiamento visibile."
+      ],
+      "en": [
+        "Internal work: every app file now has a short description and the sign-up box is split in two parts. No visible changes."
+      ]
+    },
+    {
       "version": "0.20.0",
       "date": "2026-12-02",
       "it": [

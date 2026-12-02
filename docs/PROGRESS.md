@@ -449,3 +449,9 @@ Fatto:
 - Testi di errore riscritti IT/EN in tono semplice (prima avevano il tono da taverna); tolta la chiave `googleAuthFailedCode` (ora il codice sta nel riquadro) e `createUsernameTitle` (non più usata).
 - "Crea username": immagine d'ingresso, riquadro, titolo 26, pulsante principale con attesa, "Esci".
 Verifica: analyze pulito, test superati, chiavi IT/EN allineate, `git diff --check` pulito.
+
+
+## Uniformità – sotto-passo 6: intestazioni e divisione di register_card (02/12/2026, v0.21.0+22, branch `feat/uniformita`)
+Valutazione: 58 file senza intestazione (53 contati prima + 5 tra componenti e file da togliere) → aggiunta solo una descrizione (commenti), codice invariato, dadi compresi. `register_card.dart` (204 righe) → modulo nuovo `register_social_footer.dart` (Google, Discord, "Hai già un account?"), comportamento identico. Test: `file_headers_test.dart` controlla che ogni file in lib/ abbia l'intestazione.
+Trovato nei dadi (solo annotato nelle intestazioni, non toccato): 13 file vuoti; regole d4–d20 e `dice_engine` non usati; `dice_type_controller.dart` doppione di `dice_type_provider.dart`; `dice_mode_extension.dart` con testi in italiano scritti nel codice; `dice_colors.dart` con colori fuori dal tema; `dice_mode_selector` e `dice_test_section` oltre 200 righe. Tutto per il Riordino dadi.
+Verifica: analyze pulito, test superati, `git diff --check` pulito.

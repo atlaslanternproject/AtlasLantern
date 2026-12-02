@@ -1,3 +1,6 @@
+// Regole del d6: valore minimo 1, massimo 6; critico con 6, fallimento con 1.
+// Per ora non usato da nessuna parte.
+// Dadi: modulo da riordinare nel "Riordino dadi" (qui solo commenti).
 import '../rules/dice_rules.dart';
 class D6Rules extends DiceRules {
   const D6Rules();

@@ -1,3 +1,5 @@
+// Base comune delle regole di un dado (minimo, massimo, critico, fallimento).
+// Dadi: modulo da riordinare nel "Riordino dadi" (qui solo commenti).
 abstract class DiceRules {
   const DiceRules();
   /// Valore massimo del dado
