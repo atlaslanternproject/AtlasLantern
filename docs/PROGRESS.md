@@ -353,3 +353,40 @@ Fatto:
 - Informativa: zone precise (Firestore eur3 Europa, Storage europe-west1 Belgio).
 - **Nuova regola in CLAUDE.md**: verifiche che può fare solo il proprietario → chiederle in una riga a fine resoconto, intanto continuare lasciando quella parte "in arrivo"/spenta; fermarsi solo per rischio dati/sicurezza, controlli falliti non risolvibili, decisioni che cambiano qualcosa di approvato.
 - Prossimo: prove del proprietario (6 del report + intestazioni fisse + ritratto), poi unione in `main` con ok.
+
+
+## Correzione: ritratto sul sito (02/12/2026, v0.14.1+14, branch `fix/ritratto-web`)
+Problema (trovato dal proprietario): sul sito il caricamento falliva con MissingPluginException → veniva chiamata la versione "telefono" dei plugin.
+Confronto con AmaterasuTrip (sola lettura):
+- **Librerie**: identiche (firebase_storage 13.6.1 / firebase_storage_web 3.11.13, image_picker 1.2.4 / image_picker_for_web 3.1.1); nessuna configurazione web in più.
+- **Scelta**: Amaterasu sul web apre il picker **direttamente dal clic** (dialogo apposito, nessuna attesa prima); qualità 90, **senza** maxWidth/maxHeight; su telefono anche fotocamera e recupero della foto persa.
+- **Invio**: come noi, `readAsBytes` + `putData` (nessun `putFile`, nessun file locale) → adatto al web. Amaterasu usa un nome di file nuovo a ogni caricamento e salva indirizzo e percorso nel profilo Firestore.
+- **Errori/annullamento**: scelta annullata = niente; errore = messaggio; limite 5 MB nelle regole.
+- **Foto**: `Image.network` con `errorBuilder` → immagine di riserva (già ripreso in v0.12.0).
+**Causa vera in Atlas**: non il codice, ma la **cache di compilazione** (`.dart_tool/flutter_build`): il registro dei plugin web dell'app era stato creato prima di aggiungere firebase_storage e image_picker e non era stato rigenerato → nel sito pubblicato i plugin web non venivano registrati (in `main.dart.js` c'era solo il canale "telefono").
+Fatto:
+- `flutter clean` e ricompilazione: il registro ora contiene FirebaseStorageWeb e ImagePickerPlugin. Da ora `flutter clean` prima di ogni pubblicazione (CLAUDE.md).
+- Come Amaterasu: la finestra di scelta parte **subito dal clic** (nessuna attesa prima).
+- Rimpicciolimento tenuto (512 px, qualità 80): **funziona nel browser** (image_picker_for_web usa il canvas).
+- Log degli errori con **codice e messaggio** (`core/utils/error_description.dart`), non il nome compresso del tipo.
+- **Provato in Chrome sul computer** con gli emulatori di Auth e Storage e le regole vere: immagine 2500×2500 da 20,5 MB → inviata ridotta a 792 KB (image/png, no-cache), foto visibile subito; "Rimuovi" → torna il ritratto di riserva e il file sparisce. Nessun errore.
+- Nota: una PNG "rumorosa" a 512 px pesa ~0,8 MB, vicina al limite di 1 MB; le foto vere (JPEG) pesano molto meno. Se una PNG supera il limite compare "immagine troppo pesante".
+- Test 56/56.
+
+
+## Sotto-passo: ritaglio delle immagini + permessi (02/12/2026, v0.15.0+15, branch `fix/ritratto-web`)
+Prova del ritratto v0.14.1 da parte del proprietario: **da confermare** (risposta lasciata in bianco).
+Valutazione (regola 1):
+- Esiste già? No: c'era solo la scelta del file dentro il repository del ritratto. Nessun componente di ritaglio.
+- Scelta: **MODULO CONDIVISO** unico per tutte le immagini (ritratti, mappe, campagne): `core/media/pick_image_flow.dart` (pop-up + scelta + ritaglio), `core/widgets/media/atlas_image_cropper.dart` (ritaglio), `core/widgets/media/atlas_crop_shape.dart` (forma decisa da chi chiama), `core/media/image_processing.dart` (JPEG 85).
+- Tocca: ritratto (repository + sezione), Dati e privacy (card Permessi), rotte, Info.plist iOS, traduzioni. Test: JPEG, dimensioni, peso, dati non validi.
+Libreria (nuova): **crop_your_image** 2.0.1 — solo Flutter, uguale su sito e telefono, cerchio e proporzioni fisse già pronti, nessuna configurazione web. Scartata image_cropper: usa le schermate native di Android/iOS e sul web richiede script esterni (Cropper.js) nell'index.html. Più **image** 4.x (solo Dart) per il JPEG qualità 85.
+Permessi (studiati da AmaterasuTrip, sola lettura, riscritti qui):
+- Amaterasu: nessuna libreria di permessi, si appoggia a image_picker; sul web un pop-up spiega prima e la scelta parte dal clic su "Continua"; se negato solo un errore generico; pagina "Permessi" in privacy (Notifiche, Foto, Posizione).
+- Atlas: stesso schema, con in più il messaggio "Permesso negato" + come riattivarlo (Android, iPhone, sito) e la pagina Permessi (galleria, fotocamera, notifiche non usate, posizione non usata, come riattivare).
+- **Sito**: nessun permesso da chiedere: il browser apre la sua finestra dei file (sul telefono offre anche la fotocamera). Serve solo che la scelta parta dal clic (fatto).
+- **Android**: il selettore foto di sistema e l'app fotocamera non chiedono permessi all'app → nessun permesso aggiunto al manifest (CAMERA non dichiarato apposta: se dichiarato, Android lo esigerebbe).
+- **iOS**: aggiunti i testi obbligatori NSPhotoLibraryUsageDescription e NSCameraUsageDescription in Info.plist.
+Fatto: ritaglio con griglia, sposta/ingrandisci, Conferma/Annulla; ritratto quadrato mostrato a cerchio, salvato JPEG 512 px qualità 85; contentType sempre image/jpeg.
+Verifica: analyze pulito, test 59/59, IT/EN 231/231, `git diff --check` ok. **Provato in Chrome** (pagina di prova temporanea, poi cancellata): pop-up → Galleria → file 19,7 MB 3000×2000 → ritaglio a cerchio, spostamento → Conferma → JPEG 512×512 da 338 KB (immagine "rumore", il caso peggiore).
+Da provare sul telefono quando ci sarà l'app installata: fotocamera e permesso negato (sul sito non si possono provare davvero).

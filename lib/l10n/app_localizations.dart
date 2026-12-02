@@ -524,7 +524,7 @@ abstract class AppLocalizations {
   /// No description provided for @profilePhotoLimits.
   ///
   /// In en, this message translates to:
-  /// **'JPEG, PNG or WebP · resized to 512 px · under 1 MB'**
+  /// **'Square crop · saved as 512 px JPEG · under 1 MB'**
   String get profilePhotoLimits;
 
   /// No description provided for @profilePhotoTooBig.
@@ -694,6 +694,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bring back a saved copy'**
   String get dataImportSubtitle;
+
+  /// No description provided for @dataPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get dataPermissions;
+
+  /// No description provided for @dataPermissionsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery, camera and what the app uses'**
+  String get dataPermissionsSubtitle;
+
+  /// No description provided for @permissionsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'AtlasLantern asks for a permission only when needed and only after explaining what it is for. You can change your mind at any time.'**
+  String get permissionsIntro;
+
+  /// No description provided for @permissionsPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and gallery'**
+  String get permissionsPhotos;
+
+  /// No description provided for @permissionsPhotosSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Used to choose your portrait'**
+  String get permissionsPhotosSubtitle;
+
+  /// No description provided for @permissionsPhotosBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When you choose a picture, your phone\'s gallery opens (on the website, the browser\'s file window). The app only sees the picture you pick, not the others. You can crop it before saving; it is saved as a small JPEG (under 1 MB).'**
+  String get permissionsPhotosBody;
+
+  /// No description provided for @permissionsCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get permissionsCamera;
+
+  /// No description provided for @permissionsCameraSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Used to take your portrait'**
+  String get permissionsCameraSubtitle;
+
+  /// No description provided for @permissionsCameraBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you choose \"Camera\", the camera app opens for a single photo. The app does not record video and never uses the camera at any other time. On a computer the browser opens the file chooser instead.'**
+  String get permissionsCameraBody;
+
+  /// No description provided for @permissionsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get permissionsNotifications;
+
+  /// No description provided for @permissionsNotificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not used for now'**
+  String get permissionsNotificationsSubtitle;
+
+  /// No description provided for @permissionsNotificationsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'AtlasLantern does not send notifications at the moment. If they are needed in the future (for example for sessions), we will ask you first.'**
+  String get permissionsNotificationsBody;
+
+  /// No description provided for @permissionsLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get permissionsLocation;
+
+  /// No description provided for @permissionsLocationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not used'**
+  String get permissionsLocationSubtitle;
+
+  /// No description provided for @permissionsLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'AtlasLantern does not use your location.'**
+  String get permissionsLocationBody;
+
+  /// No description provided for @permissionsReenable.
+  ///
+  /// In en, this message translates to:
+  /// **'If you denied a permission'**
+  String get permissionsReenable;
+
+  /// No description provided for @permissionsReenableSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to turn it back on'**
+  String get permissionsReenableSubtitle;
+
+  /// No description provided for @permissionsReenableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Android: phone Settings → Apps → AtlasLantern → Permissions.\niPhone: Settings → AtlasLantern → Photos / Camera.\nWebsite: padlock icon next to the address → Site permissions.'**
+  String get permissionsReenableBody;
+
+  /// No description provided for @imageSourceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a picture'**
+  String get imageSourceTitle;
+
+  /// No description provided for @imageSourceBodyPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take it from the gallery or shoot it with the camera. Your phone may ask for permission: it is only for this picture. You can crop it afterwards.'**
+  String get imageSourceBodyPhone;
+
+  /// No description provided for @imageSourceBodyWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser will open a window to choose a file (on a phone you can also take a photo). You can crop it afterwards.'**
+  String get imageSourceBodyWeb;
+
+  /// No description provided for @imageSourceGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get imageSourceGallery;
+
+  /// No description provided for @imageSourceCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get imageSourceCamera;
+
+  /// No description provided for @imagePermissionDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied'**
+  String get imagePermissionDeniedTitle;
+
+  /// No description provided for @imagePermissionDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Without the permission we cannot open the gallery or the camera. You can turn it back on in your phone settings: Settings → Apps → AtlasLantern → Permissions (on iPhone: Settings → AtlasLantern). The steps are also in Data and privacy → Permissions.'**
+  String get imagePermissionDeniedBody;
+
+  /// No description provided for @imagePickError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the picture. Try again.'**
+  String get imagePickError;
+
+  /// No description provided for @imageCropTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop the picture'**
+  String get imageCropTitle;
+
+  /// No description provided for @imageCropHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move and zoom the picture, then choose the area'**
+  String get imageCropHint;
+
+  /// No description provided for @imageCropError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not crop the picture. Try another one.'**
+  String get imageCropError;
 
   /// No description provided for @infoVersion.
   ///

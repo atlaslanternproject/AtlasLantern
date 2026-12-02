@@ -224,7 +224,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilePhotoRemove => 'Remove';
 
   @override
-  String get profilePhotoLimits => 'JPEG, PNG or WebP · resized to 512 px · under 1 MB';
+  String get profilePhotoLimits => 'Square crop · saved as 512 px JPEG · under 1 MB';
 
   @override
   String get profilePhotoTooBig => 'This picture is too heavy even after resizing: choose a smaller one.';
@@ -311,6 +311,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataImportSubtitle => 'Bring back a saved copy';
+
+  @override
+  String get dataPermissions => 'Permissions';
+
+  @override
+  String get dataPermissionsSubtitle => 'Gallery, camera and what the app uses';
+
+  @override
+  String get permissionsIntro => 'AtlasLantern asks for a permission only when needed and only after explaining what it is for. You can change your mind at any time.';
+
+  @override
+  String get permissionsPhotos => 'Photos and gallery';
+
+  @override
+  String get permissionsPhotosSubtitle => 'Used to choose your portrait';
+
+  @override
+  String get permissionsPhotosBody => 'When you choose a picture, your phone\'s gallery opens (on the website, the browser\'s file window). The app only sees the picture you pick, not the others. You can crop it before saving; it is saved as a small JPEG (under 1 MB).';
+
+  @override
+  String get permissionsCamera => 'Camera';
+
+  @override
+  String get permissionsCameraSubtitle => 'Used to take your portrait';
+
+  @override
+  String get permissionsCameraBody => 'If you choose \"Camera\", the camera app opens for a single photo. The app does not record video and never uses the camera at any other time. On a computer the browser opens the file chooser instead.';
+
+  @override
+  String get permissionsNotifications => 'Notifications';
+
+  @override
+  String get permissionsNotificationsSubtitle => 'Not used for now';
+
+  @override
+  String get permissionsNotificationsBody => 'AtlasLantern does not send notifications at the moment. If they are needed in the future (for example for sessions), we will ask you first.';
+
+  @override
+  String get permissionsLocation => 'Location';
+
+  @override
+  String get permissionsLocationSubtitle => 'Not used';
+
+  @override
+  String get permissionsLocationBody => 'AtlasLantern does not use your location.';
+
+  @override
+  String get permissionsReenable => 'If you denied a permission';
+
+  @override
+  String get permissionsReenableSubtitle => 'How to turn it back on';
+
+  @override
+  String get permissionsReenableBody => 'Android: phone Settings → Apps → AtlasLantern → Permissions.\niPhone: Settings → AtlasLantern → Photos / Camera.\nWebsite: padlock icon next to the address → Site permissions.';
+
+  @override
+  String get imageSourceTitle => 'Choose a picture';
+
+  @override
+  String get imageSourceBodyPhone => 'You can take it from the gallery or shoot it with the camera. Your phone may ask for permission: it is only for this picture. You can crop it afterwards.';
+
+  @override
+  String get imageSourceBodyWeb => 'The browser will open a window to choose a file (on a phone you can also take a photo). You can crop it afterwards.';
+
+  @override
+  String get imageSourceGallery => 'Gallery';
+
+  @override
+  String get imageSourceCamera => 'Camera';
+
+  @override
+  String get imagePermissionDeniedTitle => 'Permission denied';
+
+  @override
+  String get imagePermissionDeniedBody => 'Without the permission we cannot open the gallery or the camera. You can turn it back on in your phone settings: Settings → Apps → AtlasLantern → Permissions (on iPhone: Settings → AtlasLantern). The steps are also in Data and privacy → Permissions.';
+
+  @override
+  String get imagePickError => 'Could not open the picture. Try again.';
+
+  @override
+  String get imageCropTitle => 'Crop the picture';
+
+  @override
+  String get imageCropHint => 'Move and zoom the picture, then choose the area';
+
+  @override
+  String get imageCropError => 'Could not crop the picture. Try another one.';
 
   @override
   String get infoVersion => 'Version';

@@ -224,7 +224,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get profilePhotoRemove => 'Rimuovi';
 
   @override
-  String get profilePhotoLimits => 'JPEG, PNG o WebP · ridotta a 512 px · meno di 1 MB';
+  String get profilePhotoLimits => 'Ritaglio quadrato · salvato in JPEG 512 px · meno di 1 MB';
 
   @override
   String get profilePhotoTooBig => 'L\'immagine è troppo pesante anche dopo il ridimensionamento: scegline una più piccola.';
@@ -311,6 +311,93 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get dataImportSubtitle => 'Recupera una copia salvata';
+
+  @override
+  String get dataPermissions => 'Permessi';
+
+  @override
+  String get dataPermissionsSubtitle => 'Galleria, fotocamera e cosa usa l\'app';
+
+  @override
+  String get permissionsIntro => 'AtlasLantern chiede un permesso solo quando serve e solo dopo averti spiegato a cosa serve. Puoi cambiare idea quando vuoi.';
+
+  @override
+  String get permissionsPhotos => 'Foto e galleria';
+
+  @override
+  String get permissionsPhotosSubtitle => 'Usata per scegliere il ritratto';
+
+  @override
+  String get permissionsPhotosBody => 'Quando scegli un\'immagine si apre la galleria del telefono (sul sito, la finestra dei file del browser). L\'app vede solo l\'immagine che scegli tu, non le altre. Prima di salvarla puoi ritagliarla; viene salvata come JPEG piccolo (meno di 1 MB).';
+
+  @override
+  String get permissionsCamera => 'Fotocamera';
+
+  @override
+  String get permissionsCameraSubtitle => 'Usata per scattare il ritratto';
+
+  @override
+  String get permissionsCameraBody => 'Se scegli \"Fotocamera\" si apre l\'app fotocamera per una sola foto. L\'app non registra video e non usa la fotocamera in nessun altro momento. Sul computer il browser apre invece la scelta del file.';
+
+  @override
+  String get permissionsNotifications => 'Notifiche';
+
+  @override
+  String get permissionsNotificationsSubtitle => 'Non usate per ora';
+
+  @override
+  String get permissionsNotificationsBody => 'AtlasLantern al momento non invia notifiche. Se in futuro serviranno (per esempio per le sessioni), te lo chiederemo prima.';
+
+  @override
+  String get permissionsLocation => 'Posizione';
+
+  @override
+  String get permissionsLocationSubtitle => 'Non usata';
+
+  @override
+  String get permissionsLocationBody => 'AtlasLantern non usa la tua posizione.';
+
+  @override
+  String get permissionsReenable => 'Se hai negato un permesso';
+
+  @override
+  String get permissionsReenableSubtitle => 'Come riattivarlo';
+
+  @override
+  String get permissionsReenableBody => 'Android: Impostazioni del telefono → App → AtlasLantern → Autorizzazioni.\niPhone: Impostazioni → AtlasLantern → Foto / Fotocamera.\nSito: icona del lucchetto accanto all\'indirizzo → Autorizzazioni del sito.';
+
+  @override
+  String get imageSourceTitle => 'Scegli un\'immagine';
+
+  @override
+  String get imageSourceBodyPhone => 'Puoi prenderla dalla galleria o scattarla con la fotocamera. Il telefono potrebbe chiederti il permesso: serve solo per questa immagine. Dopo potrai ritagliarla.';
+
+  @override
+  String get imageSourceBodyWeb => 'Si aprirà la finestra del browser per scegliere un file (su telefono puoi anche scattare una foto). Dopo potrai ritagliarla.';
+
+  @override
+  String get imageSourceGallery => 'Galleria';
+
+  @override
+  String get imageSourceCamera => 'Fotocamera';
+
+  @override
+  String get imagePermissionDeniedTitle => 'Permesso negato';
+
+  @override
+  String get imagePermissionDeniedBody => 'Senza il permesso non possiamo aprire la galleria o la fotocamera. Puoi riattivarlo dalle impostazioni del telefono: Impostazioni → App → AtlasLantern → Autorizzazioni (su iPhone: Impostazioni → AtlasLantern). Trovi i passi anche in Dati e privacy → Permessi.';
+
+  @override
+  String get imagePickError => 'Non è stato possibile aprire l\'immagine. Riprova.';
+
+  @override
+  String get imageCropTitle => 'Ritaglia l\'immagine';
+
+  @override
+  String get imageCropHint => 'Sposta e ingrandisci l\'immagine, poi scegli la zona';
+
+  @override
+  String get imageCropError => 'Non è stato possibile ritagliare l\'immagine. Riprova con un\'altra.';
 
   @override
   String get infoVersion => 'Versione';
