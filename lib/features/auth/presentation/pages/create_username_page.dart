@@ -85,7 +85,7 @@ class _CreateUsernamePageState extends ConsumerState<CreateUsernamePage> {
           children: [
             Text(
               context.l10n.createUsernameHeading,
-              style: AtlasText.cardTitle.copyWith(color: context.atlas.textPrimary),
+              style: AtlasText.cardTitle.withTitleFont(context).copyWith(color: context.atlas.textPrimary),
             ),
             const SizedBox(height: AtlasSpacing.lg),
             AtlasTextField(

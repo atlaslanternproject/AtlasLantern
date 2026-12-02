@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.23.0",
+      "date": "2026-12-02",
+      "it": [
+        "Nuovo carattere per i titoli: Cinzel, in stile antico. Il testo normale non cambia; con il carattere per la dislessia attivo anche i titoli usano Lexend."
+      ],
+      "en": [
+        "New font for titles: Cinzel, with an ancient look. Normal text does not change; with the dyslexia font on, titles use Lexend too."
+      ]
+    },
+    {
       "version": "0.22.0",
       "date": "2026-12-02",
       "it": [

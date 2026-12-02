@@ -51,7 +51,7 @@ class AtlasSettingsHeader extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: AtlasText.pageTitle.copyWith(
+                  style: AtlasText.pageTitle.withTitleFont(context).copyWith(
                     color: context.atlas.textPrimary,
                   ),
                 ),

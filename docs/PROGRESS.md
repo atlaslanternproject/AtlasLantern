@@ -484,3 +484,16 @@ In attesa del proprietario:
 6. Verifica email: "Reinvia" → riquadro di avviso; "Ho verificato" senza aver aperto il link → riquadro di errore.
 7. Tablet e computer: barra laterale con la voce attiva evidenziata; immagini d'ingresso con il soggetto visibile allargando e stringendo la finestra.
 8. Impostazioni → Profilo: carica un ritratto PNG trasparente → sfondo scuro come prima.
+
+
+## Uniformità – carattere dei titoli Cinzel (02/12/2026, v0.23.0+24, branch `feat/uniformita`)
+Decisione del proprietario: Cinzel approvato (`docs/decisioni/CARATTERE-TITOLI.md`).
+Valutazione: gli stili dei titoli esistono già (`AtlasText.pageTitle`, `cardTitle`) → MODIFICATO il modulo della tipografia con `.withTitleFont(context)`, usato nei 6 punti dove ci sono i titoli. Test: `typography_test.dart` (Cinzel normalmente, Lexend se attivo).
+Fatto:
+- File Cinzel 400/700 dentro l'app (`assets/fonts/cinzel/`, licenza SIL OFL 1.1): nessuna chiamata a Google mentre si usa l'app, nessun costo.
+- Solo i titoli cambiano carattere; il testo normale resta com'è. Con Lexend attivo anche i titoli sono in Lexend.
+- Licenza aggiunta in Informazioni → Licenze.
+- Nota: anche il nome del dado nella pagina "Scegli il dado" usa lo stile cardTitle, quindi è in Cinzel (cambiato solo lo stile della riga, come da proposta approvata).
+Google dal telefono: confermato funzionante dal proprietario (origine e URI aggiunti in console).
+Unione in `main`: in attesa dell'esito delle prove 1, 2, 4–8 (non ancora comunicato).
+Verifica: analyze pulito, test superati, `git diff --check` pulito.

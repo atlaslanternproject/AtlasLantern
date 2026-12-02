@@ -52,7 +52,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
         children: [
           Text(
             context.l10n.authCreateAccount,
-            style: AtlasText.cardTitle.copyWith(
+            style: AtlasText.cardTitle.withTitleFont(context).copyWith(
               color: context.atlas.textPrimary,
             ),
           ),

@@ -4,6 +4,8 @@
 // Eccezioni: i numeri dei dadi, calcolati nel modulo dei dadi (Riordino dadi).
 import 'dart:io';
 import 'package:atlaslantern_flutter/core/theme/atlas_typography.dart';
+import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -33,4 +35,20 @@ void main() {
     }
     expect(offenders, isEmpty);
   });
+
+  // Carattere dei titoli (approvato il 02/12/2026): Cinzel; con Lexend attivo, Lexend.
+  for (final (font, expected) in [(null, atlasTitleFont), (atlasDyslexiaFont, atlasDyslexiaFont)]) {
+    testWidgets('titoli in $expected (carattere dell\'app: $font)', (tester) async {
+      late TextStyle style;
+      await tester.pumpWidget(MaterialApp(
+        theme: buildAppTheme(fontFamily: font),
+        home: Builder(builder: (context) {
+          style = AtlasText.cardTitle.withTitleFont(context);
+          return const SizedBox();
+        }),
+      ));
+      expect(style.fontFamily, expected);
+      expect(style.fontSize, 26);
+    });
+  }
 }

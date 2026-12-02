@@ -111,7 +111,7 @@ class _VerifyEmailPageState
             Text(
               l10n.verifyTitle,
               textAlign: TextAlign.center,
-              style: AtlasText.cardTitle.copyWith(color: context.atlas.textPrimary),
+              style: AtlasText.cardTitle.withTitleFont(context).copyWith(color: context.atlas.textPrimary),
             ),
             const SizedBox(height: AtlasSpacing.md),
             Text(

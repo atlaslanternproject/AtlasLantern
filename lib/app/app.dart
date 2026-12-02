@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/theme/app_theme.dart';
+import '../core/theme/atlas_typography.dart';
 import '../features/settings/provider/appearance_provider.dart';
 import '../features/settings/provider/language_provider.dart';
 import '../l10n/app_localizations.dart';
@@ -14,7 +15,7 @@ class AtlasLanternApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final appearance = ref.watch(appearanceProvider);
-    final font = appearance.dyslexiaFont ? 'Lexend' : null;
+    final font = appearance.dyslexiaFont ? atlasDyslexiaFont : null;
     return MaterialApp.router(
       title: 'AtlasLantern',
       // Tema: scuro (predefinito), chiaro o come il dispositivo, con il carattere

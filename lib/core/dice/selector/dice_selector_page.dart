@@ -174,7 +174,7 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
           ),
           Text(
             currentDice.name.toUpperCase(),
-            style: AtlasText.cardTitle.copyWith(
+            style: AtlasText.cardTitle.withTitleFont(context).copyWith(
               color: context.atlas.gold,
             ),
           ),

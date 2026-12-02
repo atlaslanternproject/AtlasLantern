@@ -4,7 +4,16 @@
 // Il carattere (normale o Lexend per la dislessia) arriva dal tema, quindi vale
 // per tutti gli stili. Se un testo è troppo grande o piccolo: cambiarlo qui.
 // I numeri dei dadi restano calcolati nel modulo dei dadi (modulo approvato).
+// Titoli (pageTitle, cardTitle): carattere Cinzel (approvato il 02/12/2026), da
+// applicare con .withTitleFont(context). Con Lexend attivo vince Lexend: la
+// leggibilità viene prima dello stile.
 import 'package:flutter/material.dart';
+
+/// Carattere per la dislessia (Impostazioni > Aspetto), dichiarato nel pubspec.
+const atlasDyslexiaFont = 'Lexend';
+
+/// Carattere dei titoli, dichiarato nel pubspec.
+const atlasTitleFont = 'Cinzel';
 
 class AtlasText {
   AtlasText._();
@@ -29,4 +38,12 @@ class AtlasText {
 
   /// Didascalia (voci della barra di navigazione).
   static const caption = TextStyle(fontSize: 11);
+}
+
+extension AtlasTitleFontStyle on TextStyle {
+  /// Stesso stile con il carattere dei titoli: Cinzel, oppure Lexend se è attivo.
+  TextStyle withTitleFont(BuildContext context) {
+    final appFont = Theme.of(context).textTheme.bodyMedium?.fontFamily;
+    return copyWith(fontFamily: appFont == atlasDyslexiaFont ? atlasDyslexiaFont : atlasTitleFont);
+  }
 }

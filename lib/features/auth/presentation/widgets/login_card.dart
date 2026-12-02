@@ -118,7 +118,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
         children: [
           Text(
             context.l10n.authWelcomeBack,
-            style: AtlasText.cardTitle.copyWith(
+            style: AtlasText.cardTitle.withTitleFont(context).copyWith(
               color: context.atlas.textPrimary,
             ),
           ),
