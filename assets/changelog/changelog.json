@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.17.0",
+      "date": "2026-12-02",
+      "it": [
+        "Colori più uniformi: la barra di navigazione, i pop-up e il riquadro della verifica email usano la stessa superficie."
+      ],
+      "en": [
+        "More consistent colours: the navigation bar, pop-ups and the email verification panel share the same surface."
+      ]
+    },
+    {
       "version": "0.16.0",
       "date": "2026-12-02",
       "it": [

@@ -23,7 +23,7 @@ void main() {
     expect(d.textPrimary, Colors.white);
     expect(d.textSecondary, Colors.white70);
     expect(d.gold, const Color(0xFFD4AF37));
-    expect(d.navBar, const Color(0xFF1B1F2A));
+    expect(d.raisedSurface, const Color(0xFF1B1F2A));
     expect(d.diceStage, const Color(0xFF08111F));
   });
 

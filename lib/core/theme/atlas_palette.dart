@@ -3,9 +3,9 @@
 // - dark: ESATTAMENTE i colori usati fino alla v0.6.0 (aspetto invariato);
 // - light: ricavata dalla palette Atlas (ghiaccio + blu + oro), APPROVATA il 02/12/2026.
 // Se un colore non va bene: cambiarlo qui, vale per tutta l'app.
-// Nota: dialogSurface, panelSurface, diceStage, diceDialog e navBar nello scuro sono
-// 5 superfici quasi uguali tenute separate per non cambiare l'aspetto: si unificano
-// nella tappa Uniformità (decisione del 02/12/2026).
+// Superfici: una sola "in rilievo" (raisedSurface: barra di navigazione, pop-up,
+// riquadri) + il palco dei dadi (diceStage). Unificate nella tappa Uniformità
+// (approvato il 02/12/2026: #1B1F2A nello scuro).
 import 'package:flutter/material.dart';
 import 'atlas_colors.dart';
 
@@ -27,12 +27,9 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
     required this.success,
     required this.gold,
     required this.warning,
-    required this.navBar,
+    required this.raisedSurface,
     required this.navActive,
-    required this.dialogSurface,
-    required this.panelSurface,
     required this.diceStage,
-    required this.diceDialog,
     required this.scrim,
     required this.shadow,
   });
@@ -53,12 +50,9 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
   final Color success;
   final Color gold; // oro Atlas: accenti, dado scelto
   final Color warning; // avvisi (es. verifica email)
-  final Color navBar; // barra in basso
+  final Color raisedSurface; // superficie in rilievo: navigazione, pop-up, riquadri
   final Color navActive; // voce attiva della barra
-  final Color dialogSurface; // dialogo di uscita
-  final Color panelSurface; // riquadro verifica email
   final Color diceStage; // sfondo del carosello dei dadi
-  final Color diceDialog; // dialogo del test dei dadi
   final Color scrim; // velo scuro sopra un elemento (dado bloccato)
   final Color shadow;
 
@@ -80,12 +74,9 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
     success: AtlasColors.success,
     gold: Color(0xFFD4AF37),
     warning: Colors.amber,
-    navBar: Color(0xFF1B1F2A),
+    raisedSurface: Color(0xFF1B1F2A),
     navActive: Colors.lightBlueAccent,
-    dialogSurface: Color(0xFF1B1A28),
-    panelSurface: Color(0xFF1C1E26),
     diceStage: Color(0xFF08111F),
-    diceDialog: Color(0xFF111827),
     scrim: Colors.black45,
     shadow: Colors.black,
   );
@@ -109,12 +100,9 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
     success: Color(0xFF2E7D4F),
     gold: Color(0xFF8C6A10), // contrasto 5,0 sul bianco
     warning: Color(0xFFA86B00),
-    navBar: Color(0xFFFFFFFF),
+    raisedSurface: Color(0xFFFFFFFF),
     navActive: Color(0xFF1E6FB8),
-    dialogSurface: Color(0xFFFFFFFF),
-    panelSurface: Color(0xFFFFFFFF),
     diceStage: Color(0xFFE8F0F8),
-    diceDialog: Color(0xFFFFFFFF),
     scrim: Color(0x33000000),
     shadow: Color(0xFF7A8796),
   );

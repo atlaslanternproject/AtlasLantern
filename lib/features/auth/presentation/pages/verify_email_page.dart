@@ -92,7 +92,7 @@ class _VerifyEmailPageState
                   child: Container(
                     padding: const EdgeInsets.all(24),
                     decoration: BoxDecoration(
-                      color: context.atlas.panelSurface,
+                      color: context.atlas.raisedSurface,
                       borderRadius:
                           BorderRadius.circular(20),
                     ),

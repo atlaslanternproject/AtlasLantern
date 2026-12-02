@@ -30,7 +30,7 @@ class AtlasPopup extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return Dialog(
-      backgroundColor: context.atlas.dialogSurface,
+      backgroundColor: context.atlas.raisedSurface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AtlasRadius.lg),
         side: BorderSide(color: context.atlas.border),

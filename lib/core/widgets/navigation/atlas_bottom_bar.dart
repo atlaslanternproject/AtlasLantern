@@ -15,7 +15,7 @@ class AtlasBottomBar extends StatelessWidget {
     return Container(
       height: 78,
       decoration: BoxDecoration(
-        color: context.atlas.navBar,
+        color: context.atlas.raisedSurface,
         border: Border(
           top: BorderSide(
             color: context.atlas.textPrimary.withValues(alpha: 0.08),

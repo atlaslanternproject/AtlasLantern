@@ -401,3 +401,9 @@ Valutazione (regola 1):
 Fatto: `docs/audit/TABELLA-COERENZA.md` (sezioni A–G e 6 domande). Nuova regola in CLAUDE.md: telefono, tablet e computer con le stesse misure, prese da `lib/core/theme/atlas_layout.dart`.
 Trovato: sul sito, su **computer** la pagina di accesso mostra solo l'immagine e il riquadro di login resta sotto, fuori vista; su **tablet** il riquadro è largo quanto lo schermo. Si corregge nel sotto-passo 4 dopo l'ok.
 **In attesa**: ok del proprietario sulla tabella, poi i sotto-passi 2–7 di fila e un report unico.
+
+
+## Uniformità — sotto-passo 2: superfici (02/12/2026, v0.17.0+17)
+Valutazione: esiste già (palette) → MODIFICARE la palette, nessun file nuovo. Tocca la palette e i 3 widget che usavano le superfici; test: palette_test.
+Fatto (approvato): navBar, dialogSurface e panelSurface diventano un solo ruolo `raisedSurface` (#1B1F2A scuro, #FFFFFF chiaro). Cancellato `diceDialog`, che non era mai usato. `diceStage` resta com'è.
+Verifica: analyze pulito, test superati.
