@@ -8,6 +8,7 @@ import '../../../../core/config/feature_flags.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../provider/account_provider.dart';
+import '../widgets/account/change_username_dialog.dart';
 import '../widgets/settings_subpage.dart';
 
 class ProfileSettingsPage extends ConsumerWidget {
@@ -27,7 +28,11 @@ class ProfileSettingsPage extends ConsumerWidget {
           subtitle: username == null
               ? l10n.profileUsernameSubtitle
               : l10n.profileUsernameValue(username),
+          // Cambio username: attivo solo con le regole S13 pubblicate.
           comingSoon: !FeatureFlags.accountRulesPublished,
+          onTap: username == null
+              ? null
+              : () => showChangeUsernameDialog(context, username),
         ),
         AtlasSettingsCard(
           icon: Icons.account_circle_outlined,

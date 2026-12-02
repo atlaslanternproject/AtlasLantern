@@ -15,6 +15,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get commonBack => 'Indietro';
 
   @override
+  String get commonCancel => 'Annulla';
+
+  @override
   String get commonComingSoon => 'Funzionalità in arrivo nelle prossime versioni: gli scribi ci stanno lavorando.';
 
   @override
@@ -165,10 +168,40 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accountDeleteSubtitle => 'Lascia il regno per sempre';
 
   @override
+  String get accountDeleteWarning => 'Profilo e username verranno cancellati per sempre. Non si può tornare indietro.';
+
+  @override
+  String get accountDeleteGoogleNote => 'Confermerai con il tuo account Google.';
+
+  @override
+  String get accountDeleteButton => 'Elimina il mio account per sempre';
+
+  @override
+  String get accountDeleteConfirmTitle => 'Lasciare il regno per sempre?';
+
+  @override
+  String get accountDeleteConfirmBody => 'Account, profilo e username verranno cancellati. Nessun incantesimo potrà riportarli indietro.';
+
+  @override
+  String get accountDeleteConfirmYes => 'Elimina';
+
+  @override
+  String get accountDeleteError => 'Impossibile eliminare l\'account. Riprova.';
+
+  @override
   String get profileUsername => 'Username';
 
   @override
   String get profileUsernameSubtitle => 'Il tuo nome pubblico d\'avventuriero';
+
+  @override
+  String get profileUsernameChangeTitle => 'Cambia username';
+
+  @override
+  String get profileUsernameChanged => 'Fatto: gli araldi ora ti chiamano con il nuovo nome.';
+
+  @override
+  String get profileUsernameChangeError => 'Impossibile cambiare l\'username. Riprova.';
 
   @override
   String profileUsernameValue(String username) {

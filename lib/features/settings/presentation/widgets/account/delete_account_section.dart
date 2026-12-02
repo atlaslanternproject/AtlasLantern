@@ -1,0 +1,119 @@
+// Contenuto della card "Elimina account" (come AmaterasuTrip): avviso, password
+// attuale (o conferma con Google per chi entra solo con Google), pulsante rosso
+// e dialogo di conferma finale. Usa AuthController.deleteAccount (S13).
+// Visibile solo con le regole S13 pubblicate (FeatureFlags.accountRulesPublished).
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../../core/l10n/l10n_extension.dart';
+import '../../../../../core/theme/atlas_palette.dart';
+import '../../../../../core/theme/atlas_spacing.dart';
+import '../../../../../core/widgets/inputs/atlas_password_field.dart';
+import '../../../../auth/providers/auth_controller.dart';
+import '../../../domain/account_access.dart';
+
+class DeleteAccountSection extends ConsumerStatefulWidget {
+  const DeleteAccountSection({super.key, required this.hasPassword});
+  final bool hasPassword;
+
+  @override
+  ConsumerState<DeleteAccountSection> createState() =>
+      _DeleteAccountSectionState();
+}
+
+class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
+  final _password = TextEditingController();
+  String? _error;
+  bool _deleting = false;
+
+  @override
+  void dispose() {
+    _password.dispose();
+    super.dispose();
+  }
+
+  Future<bool> _confirm() async {
+    final l10n = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.accountDeleteConfirmTitle),
+        content: Text(l10n.accountDeleteConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.commonCancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.accountDeleteConfirmYes,
+                style: TextStyle(color: context.atlas.error)),
+          ),
+        ],
+      ),
+    );
+    return ok ?? false;
+  }
+
+  Future<void> _delete() async {
+    if (!await _confirm() || !mounted) return;
+    setState(() {
+      _deleting = true;
+      _error = null;
+    });
+    try {
+      await ref.read(authControllerProvider).deleteAccount(
+            password: widget.hasPassword ? _password.text : null,
+          );
+      // Il router porta al login appena l'utente non c'è più.
+    } on FirebaseAuthException catch (e) {
+      debugPrint('ELIMINA ACCOUNT ERRORE: ${e.code}');
+      if (!mounted) return;
+      final l10n = context.l10n;
+      setState(() => _error = switch (passwordErrorFromCode(e.code)) {
+            PasswordChangeError.wrongCurrent => l10n.accountPasswordWrong,
+            PasswordChangeError.tooManyRequests => l10n.accountPasswordTooMany,
+            _ => l10n.accountDeleteError,
+          });
+    } catch (e) {
+      debugPrint('ELIMINA ACCOUNT ERRORE: ${e.runtimeType}');
+      if (mounted) setState(() => _error = context.l10n.accountDeleteError);
+    } finally {
+      if (mounted) setState(() => _deleting = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.accountDeleteWarning,
+            style: TextStyle(color: context.atlas.textSecondary)),
+        const SizedBox(height: AtlasSpacing.md),
+        if (widget.hasPassword)
+          AtlasPasswordField(
+            hintText: l10n.accountPasswordCurrent,
+            controller: _password,
+          )
+        else
+          Text(l10n.accountDeleteGoogleNote,
+              style: TextStyle(color: context.atlas.textMuted)),
+        if (_error != null) ...[
+          const SizedBox(height: AtlasSpacing.sm),
+          Text(_error!, style: TextStyle(color: context.atlas.error)),
+        ],
+        const SizedBox(height: AtlasSpacing.md),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: context.atlas.errorStrong,
+            foregroundColor: context.atlas.onPrimary,
+          ),
+          onPressed: _deleting ? null : _delete,
+          child: Text(l10n.accountDeleteButton),
+        ),
+      ],
+    );
+  }
+}

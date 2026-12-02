@@ -3,6 +3,7 @@
 
   "commonConfirm": "Conferma",
   "commonBack": "Indietro",
+  "commonCancel": "Annulla",
   "commonComingSoon": "Funzionalità in arrivo nelle prossime versioni: gli scribi ci stanno lavorando.",
 
   "settingsTitle": "Impostazioni",
@@ -55,9 +56,19 @@
   "accountSessionSubtitle": "Dove hai effettuato l'accesso",
   "accountDelete": "Elimina account",
   "accountDeleteSubtitle": "Lascia il regno per sempre",
+  "accountDeleteWarning": "Profilo e username verranno cancellati per sempre. Non si può tornare indietro.",
+  "accountDeleteGoogleNote": "Confermerai con il tuo account Google.",
+  "accountDeleteButton": "Elimina il mio account per sempre",
+  "accountDeleteConfirmTitle": "Lasciare il regno per sempre?",
+  "accountDeleteConfirmBody": "Account, profilo e username verranno cancellati. Nessun incantesimo potrà riportarli indietro.",
+  "accountDeleteConfirmYes": "Elimina",
+  "accountDeleteError": "Impossibile eliminare l'account. Riprova.",
 
   "profileUsername": "Username",
   "profileUsernameSubtitle": "Il tuo nome pubblico d'avventuriero",
+  "profileUsernameChangeTitle": "Cambia username",
+  "profileUsernameChanged": "Fatto: gli araldi ora ti chiamano con il nuovo nome.",
+  "profileUsernameChangeError": "Impossibile cambiare l'username. Riprova.",
   "profileUsernameValue": "@{username}",
   "profilePhoto": "Ritratto",
   "profilePhotoSubtitle": "La tua immagine del profilo",

@@ -69,6 +69,17 @@ class AuthController {
     );
   }
 
+  /// S13 — eliminazione dell'account dall'app (come AmaterasuTrip):
+  /// 1) nuovo accesso (password o Google), 2) profilo + username cancellati
+  /// insieme, 3) utente cancellato da Firebase Auth. Poi il router porta al login.
+  /// Funziona solo con le regole nuove pubblicate (FeatureFlags.accountRulesPublished).
+  Future<void> deleteAccount({String? password}) async {
+    await _repository.reauthenticate(password: password);
+    await _userRepository.deleteProfile();
+    await _repository.deleteCurrentUser();
+    await _repository.signOut();
+  }
+
   Future<void> sendPasswordReset({required String email}) {
     return _repository.sendPasswordReset(email: email.trim());
   }

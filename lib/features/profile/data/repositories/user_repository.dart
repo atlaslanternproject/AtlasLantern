@@ -78,4 +78,54 @@ class UserRepository {
     if (!snapshot.exists) return null;
     return snapshot.data()?['username'] as String?;
   }
+
+  /// S13 — cambio username (richiede le regole nuove pubblicate).
+  /// Un'unica operazione: nuovo nome prenotato, vecchio liberato, profilo aggiornato.
+  /// Se cambia solo maiuscole/minuscole, si aggiorna solo il profilo.
+  Future<void> changeUsername({required String newUsername}) async {
+    final problem = UsernameRules.check(newUsername);
+    if (problem != null) throw UsernameException(problem);
+    final user = _auth.currentUser;
+    if (user == null) throw const UsernameException(UsernameError.notSignedIn);
+    final playerRef = _firestore.collection(_players).doc(user.uid);
+    final oldKey = (await playerRef.get()).data()?['usernameLower'] as String?;
+    if (oldKey == null) throw const UsernameException(UsernameError.notSignedIn);
+
+    final name = UsernameRules.clean(newUsername);
+    final key = UsernameRules.normalize(newUsername);
+    final batch = _firestore.batch();
+    if (key != oldKey) {
+      final newRef = _firestore.collection(_usernames).doc(key);
+      if ((await newRef.get()).exists) {
+        throw const UsernameException(UsernameError.alreadyTaken);
+      }
+      batch.set(newRef, {
+        'uid': user.uid,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+      batch.delete(_firestore.collection(_usernames).doc(oldKey));
+    }
+    batch.update(playerRef, {'username': name, 'usernameLower': key});
+    try {
+      await batch.commit();
+    } on FirebaseException catch (e) {
+      if (e.code == 'permission-denied') {
+        throw const UsernameException(UsernameError.alreadyTaken);
+      }
+      rethrow;
+    }
+  }
+
+  /// S13 — eliminazione dell'account: profilo e username cancellati INSIEME
+  /// (le regole non permettono di lasciare un nome "orfano").
+  Future<void> deleteProfile() async {
+    final user = _auth.currentUser;
+    if (user == null) return;
+    final playerRef = _firestore.collection(_players).doc(user.uid);
+    final key = (await playerRef.get()).data()?['usernameLower'] as String?;
+    final batch = _firestore.batch();
+    if (key != null) batch.delete(_firestore.collection(_usernames).doc(key));
+    batch.delete(playerRef);
+    await batch.commit();
+  }
 }

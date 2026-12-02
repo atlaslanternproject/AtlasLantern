@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.9.0",
+      "date": "2026-12-02",
+      "it": [
+        "Preparati il cambio dell'username e l'eliminazione dell'account dall'app: si attiveranno nelle prossime versioni (per ora restano \"in arrivo\")."
+      ],
+      "en": [
+        "Username change and account deletion from the app are being prepared: they will switch on in a coming version (for now they stay \"coming soon\")."
+      ]
+    },
+    {
       "version": "0.8.0",
       "date": "2026-12-01",
       "it": [

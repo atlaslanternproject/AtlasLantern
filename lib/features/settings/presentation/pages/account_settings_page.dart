@@ -13,6 +13,7 @@ import '../../../auth/providers/access_provider.dart';
 import '../../domain/account_access.dart';
 import '../widgets/account/account_info_rows.dart';
 import '../widgets/account/change_password_form.dart';
+import '../widgets/account/delete_account_section.dart';
 import '../widgets/settings_subpage.dart';
 
 class AccountSettingsPage extends ConsumerStatefulWidget {
@@ -84,8 +85,11 @@ class _AccountSettingsPageState extends ConsumerState<AccountSettingsPage> {
           icon: Icons.delete_outline,
           title: l10n.accountDelete,
           subtitle: l10n.accountDeleteSubtitle,
-          // Sotto-passo 7: attiva solo con le regole nuove pubblicate.
+          // Attiva solo con le regole S13 pubblicate (sotto-passo 7).
           comingSoon: !FeatureFlags.accountRulesPublished,
+          expanded: _open == 'delete',
+          onTap: () => _toggle('delete'),
+          children: [DeleteAccountSection(hasPassword: hasPasswordAccess(ids))],
         ),
       ],
     );

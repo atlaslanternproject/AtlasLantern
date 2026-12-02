@@ -88,6 +88,37 @@ class AuthRepository {
     await user.updatePassword(newPassword);
   }
 
+  /// S13 — nuovo accesso prima di un'operazione delicata (eliminazione):
+  /// con la password se data, altrimenti con Google (finestra sul web).
+  Future<void> reauthenticate({String? password}) async {
+    final user = _firebaseAuth.currentUser;
+    if (user == null) throw FirebaseAuthException(code: 'no-current-user');
+    if (password != null) {
+      await user.reauthenticateWithCredential(
+        EmailAuthProvider.credential(email: user.email ?? '', password: password),
+      );
+    } else if (kIsWeb) {
+      await user.reauthenticateWithPopup(
+        GoogleAuthProvider()..setCustomParameters({'prompt': 'select_account'}),
+      );
+    } else {
+      final googleUser = await GoogleSignIn().signIn();
+      if (googleUser == null) {
+        throw FirebaseAuthException(code: 'popup-closed-by-user');
+      }
+      final auth = await googleUser.authentication;
+      await user.reauthenticateWithCredential(GoogleAuthProvider.credential(
+        accessToken: auth.accessToken,
+        idToken: auth.idToken,
+      ));
+    }
+  }
+
+  /// S13 — cancella l'utente da Firebase Authentication (dopo reauthenticate).
+  Future<void> deleteCurrentUser() async {
+    await _firebaseAuth.currentUser?.delete();
+  }
+
   Future<void> sendPasswordReset({required String email}) {
     return _firebaseAuth.sendPasswordResetEmail(email: email);
   }

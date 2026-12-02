@@ -102,6 +102,58 @@ await check('25. cancello il mio nome', false,
   () => deleteDoc(doc(user('u1'), 'usernames', 'mario_99')));
 await check('26. scrivo in un\'altra collezione', false,
   () => setDoc(doc(user('u1'), 'campagne', 'x'), { a: 1 }));
+
+// --- S13: cambio username (come UserRepository.changeUsername) ---
+function renameBatch(db, uid, oldLower, newName, over = {}) {
+  const newLower = newName.toLowerCase();
+  const b = writeBatch(db);
+  if (newLower !== oldLower) {
+    b.set(doc(db, 'usernames', newLower), { uid: over.nameUid ?? uid, createdAt: serverTimestamp() });
+    if (!over.keepOld) b.delete(doc(db, 'usernames', oldLower));
+  }
+  b.update(doc(db, 'players', uid), over.playerUpdate ?? { username: newName, usernameLower: newLower });
+  return b.commit();
+}
+await check('27. S13 cambio "abc" → "Gandalf" (nuovo prenotato, vecchio liberato)', true,
+  () => renameBatch(user('u4'), 'u4', 'abc', 'Gandalf'));
+await check('28. S13 il vecchio nome "abc" ora è libero per un altro', true,
+  () => appBatch(user('u9'), 'u9', 'abc', 'u9@test.it'));
+await check('29. S13 cambio verso un nome già preso ("luigi")', false,
+  () => renameBatch(user('u4'), 'u4', 'gandalf', 'Luigi'));
+await check('30. S13 cambio senza liberare il vecchio nome (due nomi)', false,
+  () => renameBatch(user('u4'), 'u4', 'gandalf', 'Frodo', { keepOld: true }));
+await check('31. S13 cambio verso un nome non valido', false,
+  () => renameBatch(user('u4'), 'u4', 'gandalf', 'mi'));
+await check('32. S13 solo maiuscole/minuscole ("Gandalf" → "GANDALF")', true,
+  () => renameBatch(user('u4'), 'u4', 'gandalf', 'GANDALF'));
+await check('33. S13 cambiare anche l\'email del profilo', false,
+  () => updateDoc(doc(user('u4'), 'players', 'u4'), { email: 'altra@test.it' }));
+await check('34. S13 nuovo nome intestato a un altro uid', false,
+  () => renameBatch(user('u4'), 'u4', 'gandalf', 'Aragorn', { nameUid: 'u1' }));
+await check('35. S13 liberare il proprio nome tenendo il profilo', false,
+  () => deleteDoc(doc(user('u4'), 'usernames', 'gandalf')));
+await check('36. S13 cancellare il nome di un altro', false,
+  () => deleteDoc(doc(user('u4'), 'usernames', 'luigi')));
+
+// --- S13: eliminazione dell'account (profilo + nome insieme) ---
+await check('37. S13 cancello solo il profilo (il nome resterebbe orfano)', false,
+  () => deleteDoc(doc(user('u9'), 'players', 'u9')));
+await check('38. S13 cancello il profilo di un altro', false, () => {
+  const db = user('u9');
+  const b = writeBatch(db);
+  b.delete(doc(db, 'usernames', 'luigi'));
+  b.delete(doc(db, 'players', 'u6'));
+  return b.commit();
+});
+await check('39. S13 elimino il mio account: profilo + nome insieme', true, () => {
+  const db = user('u9');
+  const b = writeBatch(db);
+  b.delete(doc(db, 'usernames', 'abc'));
+  b.delete(doc(db, 'players', 'u9'));
+  return b.commit();
+});
+await check('40. S13 dopo l\'eliminazione il nome "abc" è di nuovo libero', true,
+  () => appBatch(user('u10'), 'u10', 'abc', 'u10@test.it'));
 await env.cleanup();
 
 // --- Risultato ---

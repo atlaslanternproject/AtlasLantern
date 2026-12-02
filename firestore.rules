@@ -3,7 +3,9 @@
 // Se qualcosa non va: controllare qui chi puo' leggere/scrivere ogni collezione.
 // Le regole dell'username devono restare uguali a lib/features/profile/domain/username_rules.dart
 // (3-20 caratteri, solo lettere senza accenti, numeri e _; maiuscole = minuscole; uno per utente).
-// Nome e profilo si creano INSIEME in un'unica operazione (batch): per questo si usa getAfter().
+// Nome e profilo si creano/cambiano/cancellano INSIEME in un'unica operazione (batch):
+// per questo si usano getAfter() / existsAfter() (stato DOPO l'operazione).
+// S13 (02/12/2026, DA PUBBLICARE solo con ok): cambio username ed eliminazione dell'account.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -16,37 +18,66 @@ service cloud.firestore {
       return /databases/$(database)/documents/$(collection)/$(id);
     }
 
-    // Profilo giocatore: lo legge e lo crea solo il proprietario, una volta sola.
+    function validUsername(data) {
+      return data.username is string
+        && data.username.matches('^[A-Za-z0-9_]{3,20}$')
+        && data.usernameLower == data.username.lower();
+    }
+
+    // Profilo giocatore: lo legge solo il proprietario.
     match /players/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
+
       allow create: if signedIn() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['username', 'usernameLower', 'email', 'createdAt'])
         && request.resource.data.keys().hasAll(['username', 'usernameLower', 'email', 'createdAt'])
-        && request.resource.data.username is string
-        && request.resource.data.username.matches('^[A-Za-z0-9_]{3,20}$')
-        && request.resource.data.usernameLower == request.resource.data.username.lower()
+        && validUsername(request.resource.data)
         && request.resource.data.email == request.auth.token.email
         && request.resource.data.createdAt == request.time
         // il nome deve essere prenotato da questo utente nella stessa operazione
         && getAfter(docPath('usernames', request.resource.data.usernameLower)).data.uid == uid;
-      allow update, delete: if false;
+
+      // S13 - cambio username: cambiano SOLO username/usernameLower; il nuovo nome
+      // e' di questo utente dopo l'operazione; se cambia la chiave minuscola, il
+      // vecchio nome viene liberato nella stessa operazione (uno per utente).
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['username', 'usernameLower'])
+        && validUsername(request.resource.data)
+        && getAfter(docPath('usernames', request.resource.data.usernameLower)).data.uid == uid
+        && (request.resource.data.usernameLower == resource.data.usernameLower
+            || !existsAfter(docPath('usernames', resource.data.usernameLower)));
+
+      // S13 - eliminazione dell'account: solo il proprietario, e il suo nome viene
+      // liberato nella stessa operazione (niente nomi "orfani").
+      allow delete: if signedIn() && request.auth.uid == uid
+        && !existsAfter(docPath('usernames', resource.data.usernameLower));
     }
 
     // Indice username: chi ha fatto l'accesso puo' controllare se un nome e' libero.
-    // Si prenota un nome solo se e' libero, valido, e se l'utente non ha gia' un profilo.
     match /usernames/{name} {
       allow read: if signedIn();
+
+      // Si prenota un nome libero e valido, sempre insieme al profilo che lo usa:
+      // - registrazione: prima il profilo non esiste;
+      // - cambio username (S13): il profilo esiste e passa da un altro nome a questo.
       allow create: if signedIn()
         && name.matches('^[a-z0-9_]{3,20}$')
         && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
         && request.resource.data.keys().hasAll(['uid', 'createdAt'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.createdAt == request.time
-        // uno per utente: prima dell'operazione il profilo non esiste...
-        && !exists(docPath('players', request.auth.uid))
-        // ...e dopo esiste e punta proprio a questo nome
-        && getAfter(docPath('players', request.auth.uid)).data.usernameLower == name;
-      allow update, delete: if false;
+        && getAfter(docPath('players', request.auth.uid)).data.usernameLower == name
+        && (!exists(docPath('players', request.auth.uid))
+            || get(docPath('players', request.auth.uid)).data.usernameLower != name);
+
+      // S13 - si libera solo il proprio nome, e solo se il profilo non lo usa piu'
+      // (cambio username) o viene cancellato (eliminazione dell'account).
+      allow delete: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && (!existsAfter(docPath('players', request.auth.uid))
+            || getAfter(docPath('players', request.auth.uid)).data.usernameLower != name);
+
+      allow update: if false;
     }
 
     // Tutto il resto: chiuso

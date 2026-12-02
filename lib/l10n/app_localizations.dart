@@ -107,6 +107,12 @@ abstract class AppLocalizations {
   /// **'Back'**
   String get commonBack;
 
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
   /// Message shown when tapping a feature that is not ready yet (fantasy tone).
   ///
   /// In en, this message translates to:
@@ -407,6 +413,48 @@ abstract class AppLocalizations {
   /// **'Leave the realm for good'**
   String get accountDeleteSubtitle;
 
+  /// No description provided for @accountDeleteWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile and your username will be erased for good. This cannot be undone.'**
+  String get accountDeleteWarning;
+
+  /// No description provided for @accountDeleteGoogleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You will confirm with your Google account.'**
+  String get accountDeleteGoogleNote;
+
+  /// No description provided for @accountDeleteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account for good'**
+  String get accountDeleteButton;
+
+  /// No description provided for @accountDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the realm for good?'**
+  String get accountDeleteConfirmTitle;
+
+  /// No description provided for @accountDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account, profile and username will be deleted. Nothing can bring them back.'**
+  String get accountDeleteConfirmBody;
+
+  /// No description provided for @accountDeleteConfirmYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get accountDeleteConfirmYes;
+
+  /// No description provided for @accountDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the account. Try again.'**
+  String get accountDeleteError;
+
   /// No description provided for @profileUsername.
   ///
   /// In en, this message translates to:
@@ -418,6 +466,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your public adventurer name'**
   String get profileUsernameSubtitle;
+
+  /// No description provided for @profileUsernameChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change username'**
+  String get profileUsernameChangeTitle;
+
+  /// No description provided for @profileUsernameChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Done: the heralds now call you by your new name.'**
+  String get profileUsernameChanged;
+
+  /// No description provided for @profileUsernameChangeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not change the username. Try again.'**
+  String get profileUsernameChangeError;
 
   /// No description provided for @profileUsernameValue.
   ///
