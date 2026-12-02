@@ -631,6 +631,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get googleAuthFailed => 'Impossibile completare l\'accesso con Google.';
 
   @override
+  String googleAuthFailedCode(String code) {
+    return 'Accesso con Google non riuscito (codice: $code). Premi Riprova; se succede ancora, comunica il codice.';
+  }
+
+  @override
   String get loadingProfileError => 'Impossibile caricare il tuo profilo. Controlla la connessione.';
 
   @override

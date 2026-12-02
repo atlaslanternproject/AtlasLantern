@@ -1,16 +1,23 @@
 // Pagina di accesso con Google: apre la scelta dell'account e mostra l'attesa.
+// Computer e app: finestra di Google (popup / google_sign_in).
+// Sito da telefono: si va alla pagina di Google (google_web_mode.dart). Il ritorno si
+// legge all'avvio (google_redirect_startup.dart); un errore lo mostra il riquadro di
+// accesso. Una chiave sul dispositivo ricorda "partito verso Google".
 // Dopo l'accesso il router porta da solo a Home o a "Crea username":
 // qui niente letture da Firestore e niente dati personali nei log.
-import 'package:firebase_auth/firebase_auth.dart';
+// In caso di errore il messaggio mostra il CODICE tecnico (es. auth/...): serve a capire.
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import '../../../../core/theme/atlas_spacing.dart';
-import '../../../../core/theme/atlas_typography.dart';
-import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/theme/atlas_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:atlaslantern_flutter/app/app_routes.dart';
+import 'package:atlaslantern_flutter/features/auth/data/google_web_mode.dart';
 import 'package:atlaslantern_flutter/features/auth/providers/auth_controller.dart';
+import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../core/theme/atlas_palette.dart';
+import '../../../../core/theme/atlas_spacing.dart';
+import '../../../../core/theme/atlas_typography.dart';
 
 class GoogleAuth extends ConsumerStatefulWidget {
   const GoogleAuth({super.key});
@@ -31,63 +38,81 @@ class _GoogleAuthState extends ConsumerState<GoogleAuth> {
   Future<void> _login() async {
     setState(() => error = null);
     try {
+      if (googleUsesRedirect) {
+        await _loginWithRedirect();
+        return;
+      }
       final credential =
           await ref.read(authControllerProvider).loginWithGoogle();
       if (!mounted) return;
       // Finestra di Google chiusa senza scegliere: si torna al login.
       if (credential == null) context.go(AppRoutes.login);
-    } on FirebaseAuthException catch (e) {
-      debugPrint("GOOGLE AUTH ERROR: ${e.code}");
-      if (!mounted) return;
-      setState(() {
-        // Sul web il browser può bloccare la finestra: "Riprova" è un clic, quindi funziona.
-        error = e.code == 'popup-blocked'
-            ? context.l10n.googleAuthBlocked
-            : context.l10n.googleAuthFailed;
-      });
     } catch (e) {
-      debugPrint("GOOGLE AUTH ERROR: ${e.runtimeType}");
-      if (!mounted) return;
-      setState(() {
-        error = context.l10n.googleAuthFailed;
-      });
+      _showError(e);
     }
+  }
+
+  /// Sito da telefono: andata verso Google (il ritorno si legge all'avvio).
+  Future<void> _loginWithRedirect() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(googleRedirectPendingKey, true);
+    try {
+      await ref.read(authControllerProvider).startGoogleRedirect();
+    } catch (_) {
+      await prefs.remove(googleRedirectPendingKey); // non è partito: niente da aspettare
+      rethrow;
+    }
+  }
+
+  void _showError(Object e) {
+    final code = e is FirebaseException ? 'auth/${e.code}' : e.runtimeType.toString();
+    debugPrint('GOOGLE AUTH ERROR: $code');
+    if (!mounted) return;
+    setState(() {
+      // Sul web il browser può bloccare la finestra: "Riprova" è un clic, quindi funziona.
+      error = code == 'auth/popup-blocked'
+          ? context.l10n.googleAuthBlocked
+          : context.l10n.googleAuthFailedCode(code);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: error == null
-            ? Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const CircularProgressIndicator(),
-                  const SizedBox(height: AtlasSpacing.lg),
-                  Text(
-                    context.l10n.googleAuthInProgress,
-                    style: AtlasText.lead,
-                  ),
-                ],
-              )
-            : Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.error_outline,
-                    size: 48,
-                    color: context.atlas.errorBase,
-                  ),
-                  const SizedBox(height: AtlasSpacing.md),
-                  Text(error!),
-                  const SizedBox(height: AtlasSpacing.lg),
-                  ElevatedButton(
-                    // Prima era sempre disattivato (onPressed: null).
-                    onPressed: _login,
-                    child: Text(context.l10n.commonRetry),
-                  ),
-                ],
-              ),
+        child: Padding(
+          padding: const EdgeInsets.all(AtlasSpacing.lg),
+          child: error == null
+              ? Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const CircularProgressIndicator(),
+                    const SizedBox(height: AtlasSpacing.lg),
+                    Text(context.l10n.googleAuthInProgress, style: AtlasText.lead),
+                  ],
+                )
+              : Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.error_outline,
+                      size: 48,
+                      color: context.atlas.errorBase,
+                    ),
+                    const SizedBox(height: AtlasSpacing.md),
+                    Text(error!, textAlign: TextAlign.center),
+                    const SizedBox(height: AtlasSpacing.lg),
+                    ElevatedButton(
+                      onPressed: _login,
+                      child: Text(context.l10n.commonRetry),
+                    ),
+                    TextButton(
+                      onPressed: () => context.go(AppRoutes.login),
+                      child: Text(context.l10n.commonBack),
+                    ),
+                  ],
+                ),
+        ),
       ),
     );
   }

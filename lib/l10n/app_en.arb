@@ -227,6 +227,8 @@
   "googleAuthInProgress": "Signing in with Google...",
   "googleAuthBlocked": "The browser blocked the Google window. Press Try again.",
   "googleAuthFailed": "Could not complete the Google sign-in.",
+  "googleAuthFailedCode": "Google sign-in failed (code: {code}). Press Try again; if it happens again, report the code.",
+  "@googleAuthFailedCode": {"placeholders": {"code": {"type": "String"}}},
   "loadingProfileError": "Could not load your profile. Check the connection.",
   "verifyTitle": "Verify your email address",
   "verifyBody": "We have sent a verification email to your address.\n\nOpen it and confirm your account before entering the Tavern.",

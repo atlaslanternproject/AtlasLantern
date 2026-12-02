@@ -631,6 +631,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get googleAuthFailed => 'Could not complete the Google sign-in.';
 
   @override
+  String googleAuthFailedCode(String code) {
+    return 'Google sign-in failed (code: $code). Press Try again; if it happens again, report the code.';
+  }
+
+  @override
   String get loadingProfileError => 'Could not load your profile. Check the connection.';
 
   @override

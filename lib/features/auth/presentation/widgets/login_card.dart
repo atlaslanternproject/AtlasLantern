@@ -11,6 +11,7 @@ import '../../../../core/theme/atlas_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
+import 'package:atlaslantern_flutter/features/auth/data/google_redirect_startup.dart';
 import 'package:atlaslantern_flutter/features/auth/providers/auth_controller.dart';
 import '../../../../core/widgets/buttons/atlas_discord_button.dart';
 import '../../../../core/widgets/buttons/atlas_google_button.dart';
@@ -34,6 +35,19 @@ class _LoginCardState extends ConsumerState<LoginCard> {
   String? loginError;
   bool rememberMe = false;
   bool loading = false;
+  @override
+  void initState() {
+    super.initState();
+    // Errore del ritorno da Google (sito da telefono), mostrato una volta sola.
+    final code = pendingGoogleRedirectError;
+    if (code != null) {
+      pendingGoogleRedirectError = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() => loginError = context.l10n.googleAuthFailedCode(code));
+      });
+    }
+  }
+
   @override
   void dispose() {
     emailController.dispose();

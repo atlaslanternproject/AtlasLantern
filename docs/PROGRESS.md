@@ -428,3 +428,15 @@ Fatto (approvato):
 - Testo al 130% e Lexend: foto su telefono, tablet e computer + test automatico. Trovati e corretti 2 punti deboli: il testo dei pulsanti principali ora si rimpicciolisce invece di sbordare, "Rimani connesso" va a capo.
 Cambia a vista: sul telefono i riquadri di accesso e registrazione hanno ora 16 px di margine ai lati (prima toccavano i bordi), come da regola approvata.
 Verifica: analyze pulito, test 76/76; foto in Chrome (pagina di prova temporanea, poi tolta dal repository).
+
+
+## Correzione: accesso con Google dal telefono (02/12/2026, v0.19.1+20, branch `feat/uniformita`)
+Problema (segnalato dal proprietario): sul sito da telefono compare "Impossibile completare l'accesso con Google". Da computer: "funziona" secondo il proprietario. Io non posso entrare con un account Google: ho controllato solo fino alla pagina di Google.
+Causa probabile: il sito è su `atlaslantern.web.app`, ma il dominio di accesso (authDomain) era `atlaslantern-533e8.firebaseapp.com`. I browser recenti dei telefoni (Safari, Chrome, Firefox) separano i dati tra domini diversi, e lo scambio con Google si perde. In più le finestre popup sui telefoni sono fragili.
+Valutazione: l'accesso Google esisteva (auth_repository) → MODIFICATO. Due file nuovi e piccoli: `google_web_mode.dart` (telefono = reindirizzamento, computer = popup; dominio di accesso) e `google_redirect_startup.dart` (ritorno letto all'avvio). Test: `google_web_mode_test.dart`.
+Fatto:
+- Sito da **telefono**: reindirizzamento alla pagina di Google e ritorno al sito, con dominio di accesso = `atlaslantern.web.app` (il sito risponde già a `/__/auth/handler`, controllato). Sito da **computer**: popup come prima, dominio invariato. App: invariata.
+- Il ritorno da Google si legge all'avvio, PRIMA di "Rimani connesso". Altrimenti, con la casella spenta, chi tornava da Google veniva fatto uscire subito (difetto trovato durante il lavoro).
+- Gli errori mostrano il codice tecnico (es. `auth/redirect-result-missing`): nella pagina di Google sul computer, nel riquadro di accesso sul telefono.
+**Serve un passo in console (solo il proprietario)**: in Google Cloud → API e servizi → Credenziali → client OAuth "Web client (auto created by Google Service)" → "URI di reindirizzamento autorizzati" → aggiungere `https://atlaslantern.web.app/__/auth/handler`. Controllare anche che `atlaslantern.web.app` sia in Firebase → Authentication → Impostazioni → Domini autorizzati.
+Verifica: analyze pulito, test superati.

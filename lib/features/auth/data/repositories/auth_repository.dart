@@ -37,8 +37,9 @@ class AuthRepository {
   }
 
   /// null se l'utente chiude la finestra di Google.
-  /// Web: finestra popup di Firebase (serve il dominio tra i "Domini autorizzati"
-  /// di Authentication). Telefono: pacchetto google_sign_in (invariato).
+  /// Web da computer: finestra popup di Firebase (serve il dominio tra i "Domini
+  /// autorizzati" di Authentication). Web da telefono: startGoogleRedirect
+  /// (google_web_mode.dart). App: pacchetto google_sign_in.
   Future<UserCredential?> signInWithGoogle() async {
     if (kIsWeb) return _signInWithGooglePopup();
     final googleSignIn = GoogleSignIn();
@@ -52,6 +53,14 @@ class AuthRepository {
       idToken: googleAuth.idToken,
     );
     return _firebaseAuth.signInWithCredential(credential);
+  }
+
+  /// Sito da telefono: si va alla pagina di Google; il sito si ricarica al ritorno
+  /// e il risultato si legge all'avvio (google_redirect_startup.dart).
+  Future<void> startGoogleRedirect() {
+    return _firebaseAuth.signInWithRedirect(
+      GoogleAuthProvider()..setCustomParameters({'prompt': 'select_account'}),
+    );
   }
 
   Future<UserCredential?> _signInWithGooglePopup() async {

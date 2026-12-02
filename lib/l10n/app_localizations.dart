@@ -1307,6 +1307,12 @@ abstract class AppLocalizations {
   /// **'Could not complete the Google sign-in.'**
   String get googleAuthFailed;
 
+  /// No description provided for @googleAuthFailedCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in failed (code: {code}). Press Try again; if it happens again, report the code.'**
+  String googleAuthFailedCode(String code);
+
   /// No description provided for @loadingProfileError.
   ///
   /// In en, this message translates to:

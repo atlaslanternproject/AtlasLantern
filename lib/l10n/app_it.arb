@@ -212,6 +212,7 @@
   "googleAuthInProgress": "Accesso con Google...",
   "googleAuthBlocked": "Il browser ha bloccato la finestra di Google. Premi Riprova.",
   "googleAuthFailed": "Impossibile completare l'accesso con Google.",
+  "googleAuthFailedCode": "Accesso con Google non riuscito (codice: {code}). Premi Riprova; se succede ancora, comunica il codice.",
   "loadingProfileError": "Impossibile caricare il tuo profilo. Controlla la connessione.",
   "verifyTitle": "Verifica il tuo indirizzo email",
   "verifyBody": "Abbiamo inviato una email di verifica al tuo indirizzo.\n\nAprila e conferma il tuo account prima di entrare nella Taverna.",
