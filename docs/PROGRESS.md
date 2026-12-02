@@ -390,3 +390,14 @@ Permessi (studiati da AmaterasuTrip, sola lettura, riscritti qui):
 Fatto: ritaglio con griglia, sposta/ingrandisci, Conferma/Annulla; ritratto quadrato mostrato a cerchio, salvato JPEG 512 px qualità 85; contentType sempre image/jpeg.
 Verifica: analyze pulito, test 59/59, IT/EN 231/231, `git diff --check` ok. **Provato in Chrome** (pagina di prova temporanea, poi cancellata): pop-up → Galleria → file 19,7 MB 3000×2000 → ritaglio a cerchio, spostamento → Conferma → JPEG 512×512 da 338 KB (immagine "rumore", il caso peggiore).
 Da provare sul telefono quando ci sarà l'app installata: fotocamera e permesso negato (sul sito non si possono provare davvero).
+
+
+## Tappa Uniformità — sotto-passo 1: tabella di coerenza (02/12/2026, v0.16.0+16, branch `feat/uniformita`)
+Branch creato da `fix/ritratto-web` (v0.15.0), che **non è ancora unito in main**: serve l'ok esplicito del proprietario.
+Valutazione (regola 1):
+- Esiste già? In parte: token di spaziature e angoli, palette, componenti unici (pop-up, intestazione fissa, card). Mancano tipografia (file vuoto), misure per tablet e computer, riquadro di errore unico.
+- Scelta: **MODULI CONDIVISI** nei token del tema: `atlas_typography.dart`, `atlas_layout.dart` (nuovo), `AtlasErrorBox`. Moduli approvati (dadi, Gameplay) esclusi salvo ok riga per riga.
+- Tocca: tema, componenti comuni, pagine di accesso e impostazioni. Test: palette, nessun testo o colore scritto a mano, pop-up uniformi, più quelli nuovi su misure e tipografia.
+Fatto: `docs/audit/TABELLA-COERENZA.md` (sezioni A–G e 6 domande). Nuova regola in CLAUDE.md: telefono, tablet e computer con le stesse misure, prese da `lib/core/theme/atlas_layout.dart`.
+Trovato: sul sito, su **computer** la pagina di accesso mostra solo l'immagine e il riquadro di login resta sotto, fuori vista; su **tablet** il riquadro è largo quanto lo schermo. Si corregge nel sotto-passo 4 dopo l'ok.
+**In attesa**: ok del proprietario sulla tabella, poi i sotto-passi 2–7 di fila e un report unico.

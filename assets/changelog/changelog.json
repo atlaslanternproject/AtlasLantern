@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.16.0",
+      "date": "2026-12-02",
+      "it": [
+        "Preparazione della tappa Uniformità: tabella di coerenza di colori, testi, spazi e misure per telefono, tablet e computer. Nessun cambiamento visibile."
+      ],
+      "en": [
+        "Groundwork for the Uniformity stage: consistency table for colours, text, spacing and sizes for phone, tablet and computer. No visible changes."
+      ]
+    },
+    {
       "version": "0.15.0",
       "date": "2026-12-02",
       "it": [
