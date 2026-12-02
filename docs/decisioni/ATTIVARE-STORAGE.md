@@ -1,5 +1,7 @@
 # Attivare Cloud Storage per il ritratto del profilo (sotto-passo 8, 02/12/2026)
 
+> **FATTO il 02/12/2026**: spazio `atlaslantern-533e8.firebasestorage.app`, zona **europe-west1 (Belgio)** verificata dal proprietario in Cloud Shell, CORS impostato (origin `https://atlaslantern.web.app`, GET), regole pubblicate (`firebase deploy --only storage`), ritratto acceso (v0.14.0).
+
 Il codice e le regole sono pronti (`storage.rules`, provate sull'emulatore 11/11). Finché questi passi non sono fatti, la voce **Profilo > Ritratto** resta "Funzionalità in arrivo" e l'app **non chiama mai** Storage.
 
 ## Passi del proprietario in console

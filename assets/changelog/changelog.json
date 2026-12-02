@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.14.0",
+      "date": "2026-12-02",
+      "it": [
+        "Profilo > Ritratto: scegli un'immagine per il tuo profilo (ridotta in automatico, al massimo 1 MB); se non c'è, compare il ritratto di riserva di Atlas."
+      ],
+      "en": [
+        "Profile > Portrait: pick a picture for your profile (resized automatically, at most 1 MB); if there is none, Atlas's fallback portrait appears."
+      ]
+    },
+    {
       "version": "0.13.0",
       "date": "2026-12-02",
       "it": [

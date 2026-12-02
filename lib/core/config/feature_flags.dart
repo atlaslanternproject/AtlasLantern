@@ -15,5 +15,5 @@ class FeatureFlags {
 
   /// Ritratto del profilo: serve Cloud Storage attivo + regole di Storage pubblicate.
   /// true dopo l'attivazione in console E la pubblicazione delle regole.
-  static const bool profilePhotoEnabled = false;
+  static const bool profilePhotoEnabled = true; // Storage attivo (europe-west1) e regole pubblicate il 02/12/2026
 }

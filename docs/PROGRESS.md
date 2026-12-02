@@ -342,3 +342,14 @@ Fatto:
 - Icone: `FOR DES COS INT SAG CAR` rinominate dal proprietario in `AST001–AST006` (stesso ordine); elenco aggiornato in `docs/decisioni/PASSAGGIO-2026-12-01.md`.
 - **Storage**: lo spazio `atlaslantern-533e8.firebasestorage.app` **esiste** (risposta 403 "Permission denied", non 404) e il nome **coincide** con `firebase_options.dart`; CORS fatto dal proprietario. La **zona NON è stata verificata** da qui (nessun `gcloud`; la lettura con le credenziali di Firebase CLI è stata bloccata dal sistema di permessi, giustamente) → regole di Storage **NON pubblicate** e ritratto **spento** finché il proprietario non conferma la zona in console.
 - Test 53/53.
+
+
+## Sotto-passo "Storage attivo" (02/12/2026, v0.14.0+13)
+Valutazione: tutto pronto dal sotto-passo 8 → solo pubblicazione e accensione. Tocca `FeatureFlags`, informativa, documenti. Test: interruttori.
+Fatto:
+- Zona di Storage **europe-west1 (Belgio)** verificata dal proprietario in Cloud Shell; CORS impostato dal proprietario.
+- Regole di Storage riprovate sull'emulatore (11/11) e **pubblicate** (ok già dato): `firebase deploy --only storage`.
+- **Ritratto acceso** (`FeatureFlags.profilePhotoEnabled = true`).
+- Informativa: zone precise (Firestore eur3 Europa, Storage europe-west1 Belgio).
+- **Nuova regola in CLAUDE.md**: verifiche che può fare solo il proprietario → chiederle in una riga a fine resoconto, intanto continuare lasciando quella parte "in arrivo"/spenta; fermarsi solo per rischio dati/sicurezza, controlli falliti non risolvibili, decisioni che cambiano qualcosa di approvato.
+- Prossimo: prove del proprietario (6 del report + intestazioni fisse + ritratto), poi unione in `main` con ok.

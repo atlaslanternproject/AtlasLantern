@@ -11,10 +11,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('interruttori: informativa e S13 accesi, ritratto in attesa di Storage (02/12/2026)', () {
+  test('interruttori: informativa, S13 e ritratto accesi (02/12/2026)', () {
     expect(FeatureFlags.privacyPolicyApproved, isTrue);
     expect(FeatureFlags.accountRulesPublished, isTrue);
-    expect(FeatureFlags.profilePhotoEnabled, isFalse);
+    expect(FeatureFlags.profilePhotoEnabled, isTrue);
   });
 
   testWidgets('Elimina account: conferma finale, Annulla non elimina nulla',
