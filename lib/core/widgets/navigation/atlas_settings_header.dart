@@ -5,6 +5,7 @@ import '../../theme/atlas_typography.dart';
 import '../../theme/atlas_palette.dart';
 import '../../l10n/l10n_extension.dart';
 import '../../theme/atlas_spacing.dart';
+import '../layout/atlas_page_inset.dart';
 class AtlasSettingsHeader extends StatelessWidget {
   final String title;
   /// null = niente freccia indietro (pagine principali, es. Impostazioni).
@@ -18,10 +19,14 @@ class AtlasSettingsHeader extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
+    // Margini laterali uguali a quelli dell'elenco sotto (atlas_layout.dart).
+    final inset = AtlasPageInset.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AtlasSpacing.md,
-        vertical: AtlasSpacing.md,
+      padding: EdgeInsets.fromLTRB(
+        inset,
+        AtlasSpacing.md,
+        inset,
+        AtlasSpacing.md,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -36,7 +41,7 @@ class AtlasSettingsHeader extends StatelessWidget {
               tooltip: context.l10n.commonBack,
             ),
             const SizedBox(
-              width: 8,
+              width: AtlasSpacing.sm,
             ),
           ],
           Expanded(
@@ -52,7 +57,7 @@ class AtlasSettingsHeader extends StatelessWidget {
                 ),
                 if (subtitle != null) ...[
                   const SizedBox(
-                    height: 4,
+                    height: AtlasSpacing.xs,
                   ),
                   Text(
                     subtitle!,

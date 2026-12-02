@@ -65,6 +65,7 @@ class _AtlasImageCropperPageState extends State<_AtlasImageCropperPage> {
       title: l10n.imageCropTitle,
       subtitle: l10n.imageCropHint,
       onBack: () => Navigator.pop(context),
+      fullWidth: true, // l'immagine da ritagliare usa tutto lo spazio
       body: Column(
         children: [
           Expanded(

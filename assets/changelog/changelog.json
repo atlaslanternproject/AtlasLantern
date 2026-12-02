@@ -2,6 +2,22 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.19.0",
+      "date": "2026-12-02",
+      "it": [
+        "L'app si adatta a telefono, tablet e computer: moduli e impostazioni centrati, margini uguali ovunque.",
+        "Su tablet e computer la navigazione diventa una barra laterale a sinistra; sul telefono resta la barra in basso.",
+        "Nuove immagini d'ingresso per accesso e registrazione: su computer il riquadro di accesso si vede subito.",
+        "Pulsanti e voci più facili da toccare (almeno 48 px) e testi che non escono dai pulsanti anche al 130%."
+      ],
+      "en": [
+        "The app adapts to phone, tablet and computer: forms and settings are centred, with the same margins everywhere.",
+        "On tablet and computer navigation becomes a sidebar on the left; on phones the bottom bar stays.",
+        "New welcome images for sign-in and sign-up: on a computer the sign-in panel is visible straight away.",
+        "Buttons and items are easier to tap (at least 48 px) and text no longer spills out of buttons, even at 130%."
+      ]
+    },
+    {
       "version": "0.18.0",
       "date": "2026-12-02",
       "it": [

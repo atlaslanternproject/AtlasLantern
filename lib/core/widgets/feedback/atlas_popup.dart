@@ -5,6 +5,7 @@
 // - showAtlasPopup + AtlasPopup: piccoli moduli (campi + pulsanti), stessa card.
 // Se cambia l'aspetto dei pop-up: cambiarlo qui, vale per tutta l'app.
 import 'package:flutter/material.dart';
+import '../../theme/atlas_layout.dart';
 import '../../l10n/l10n_extension.dart';
 import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
@@ -36,7 +37,7 @@ class AtlasPopup extends StatelessWidget {
         side: BorderSide(color: context.atlas.border),
       ),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
+        constraints: const BoxConstraints(maxWidth: AtlasLayout.popupMaxWidth),
         child: Padding(
           padding: const EdgeInsets.all(AtlasSpacing.lg),
           child: SingleChildScrollView(

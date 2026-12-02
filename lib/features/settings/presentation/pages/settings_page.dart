@@ -7,8 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/app_routes.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/layout/atlas_fixed_header_page.dart';
+import '../../../../core/widgets/layout/atlas_page_list.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../provider/settings_provider.dart';
 import '../widgets/account/logout_button.dart';
@@ -78,22 +78,8 @@ class SettingsPage extends ConsumerWidget {
     // Titolo fisso in alto (stesso componente delle sottopagine, senza freccia).
     return AtlasFixedHeaderPage(
       title: l10n.settingsTitle,
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          AtlasSpacing.md,
-          0,
-          AtlasSpacing.md,
-          AtlasSpacing.md,
-        ),
-        children: [
-          for (final card in cards) ...[
-            card,
-            const SizedBox(height: AtlasSpacing.sm),
-          ],
-          const SizedBox(height: AtlasSpacing.md),
-          const LogoutButton(),
-        ],
-      ),
+      // Margini, larghezza massima e distanza tra le card: AtlasPageList.
+      body: AtlasPageList(footer: const [LogoutButton()], children: cards),
     );
   }
 }

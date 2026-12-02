@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/atlas_spacing.dart';
 import '../../theme/atlas_typography.dart';
 import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
@@ -45,11 +46,17 @@ class AtlasPrimaryButton extends StatelessWidget {
                 children: [
                   if (icon != null) ...[
                     icon!,
-                    const SizedBox(width: 12),
+                    const SizedBox(width: AtlasSpacing.sm2),
                   ],
-                  Text(
-                    text,
-                    style: AtlasText.button,
+                  // Testo lungo o grande (130%, Lexend): si rimpicciolisce invece di sbordare.
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        text,
+                        style: AtlasText.button,
+                      ),
+                    ),
                   ),
                 ],
               ),

@@ -1,17 +1,23 @@
-// Home con la barra in basso (Home, Personaggi, Campagne, Compendio, Impostazioni).
+// Home con la navigazione principale (Home, Personaggi, Campagne, Compendio,
+// Impostazioni): barra in basso sul telefono, laterale su tablet e computer
+// (core/widgets/navigation/atlas_navigation.dart).
 // Le prime quattro pagine sono segnaposto (testi nei file di traduzione, nav…).
 import 'package:flutter/material.dart';
 import '../../../../core/changelog/whats_new.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/widgets/navigation/atlas_bottom_bar.dart';
+import '../../../../core/widgets/navigation/atlas_navigation.dart';
 import '../../../settings/presentation/pages/settings_page.dart';
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
   @override
   State<HomePage> createState() => _HomePageState();
 }
+
 class _HomePageState extends State<HomePage> {
   int currentIndex = 0;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -23,18 +29,11 @@ class _HomePageState extends State<HomePage> {
       Center(child: Text(l10n.navCompendium.toUpperCase())),
       const SettingsPage(),
     ];
-    return Scaffold(
+    return AtlasNavigation(
+      currentIndex: currentIndex,
+      onTap: (index) => setState(() => currentIndex = index),
       // Dopo un aggiornamento mostra una volta le Novità (whats_new.dart).
-      body: WhatsNewGate(child: pages[currentIndex]),
-
-      bottomNavigationBar: AtlasBottomBar(
-        currentIndex: currentIndex,
-        onTap: (index) {
-          setState(() {
-            currentIndex = index;
-          });
-        },
-      ),
+      child: WhatsNewGate(child: pages[currentIndex]),
     );
   }
 }

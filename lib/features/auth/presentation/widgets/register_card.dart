@@ -4,6 +4,8 @@
 // Nota: file sopra le 200 righe, da dividere nella tappa Uniformità (U5).
 // Dopo la registrazione naviga il router (verso la verifica dell'email).
 import 'package:flutter/material.dart';
+import '../../../../core/theme/atlas_radius.dart';
+import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
@@ -57,7 +59,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               color: context.atlas.textPrimary,
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: AtlasSpacing.lg),
           AtlasTextField(
             hintText: context.l10n.authUsername,
             controller: usernameController,
@@ -68,7 +70,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               });
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AtlasSpacing.md),
           AtlasTextField(
             hintText: context.l10n.authEmail,
             controller: emailController,
@@ -80,12 +82,12 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               });
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AtlasSpacing.md),
           AtlasPasswordField(
             hintText: context.l10n.authPassword,
             controller: passwordController,
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AtlasSpacing.md),
           AtlasPasswordField(
            hintText: context.l10n.authConfirmPassword,
             controller: confirmPasswordController,
@@ -94,13 +96,13 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
             value: rememberMe,
             onChanged: (value) => setState(() => rememberMe = value),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AtlasSpacing.sm),
           if (registerError != null) ...[
             Container(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(AtlasSpacing.sm2),
               decoration: BoxDecoration(
                 color: context.atlas.errorBase.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AtlasRadius.md),
                 border: Border.all(
                   color: context.atlas.error.withValues(alpha: 0.40),
                 ),
@@ -112,7 +114,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                     Icons.warning_amber_rounded,
                     color: context.atlas.error,
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: AtlasSpacing.sm),
                   Expanded(
                     child: Text(
                       registerError!,
@@ -124,7 +126,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                 ],
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AtlasSpacing.md),
           ],
           AtlasPrimaryButton(
             text: context.l10n.authSignUp,
@@ -198,9 +200,9 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               }
             },
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AtlasSpacing.lg),
           const AtlasDivider(),
-          const SizedBox(height: 20),
+          const SizedBox(height: AtlasSpacing.lg),
           AtlasGoogleButton(
             onPressed: () async {
               await RememberMeStorage.save(rememberMe);
@@ -208,10 +210,10 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               context.go(AppRoutes.googleAuth);
             },
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AtlasSpacing.sm2),
           // Senza onPressed mostra "Funzionalità in arrivo".
           const AtlasDiscordButton(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AtlasSpacing.md),
           TextButton(
             onPressed: () {
               context.go('/');

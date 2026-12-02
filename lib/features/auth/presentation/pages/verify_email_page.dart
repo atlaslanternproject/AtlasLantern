@@ -6,7 +6,9 @@ import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/widgets/layout/atlas_background.dart';
+import '../../../../core/theme/atlas_radius.dart';
+import '../../../../core/theme/atlas_spacing.dart';
+import '../../../../core/widgets/layout/atlas_entry_page.dart';
 import '../../../../core/widgets/layout/atlas_hero.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
 import '../../providers/access_provider.dart';
@@ -76,113 +78,72 @@ class _VerifyEmailPageState
           : context.l10n.verifyFailed;
     });
   }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: AtlasBackground(
-        child: SafeArea(
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                const AtlasHero(),
-                const SizedBox(height: 24),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                  ),
-                  child: Container(
-                    padding: const EdgeInsets.all(24),
-                    decoration: BoxDecoration(
-                      color: context.atlas.raisedSurface,
-                      borderRadius:
-                          BorderRadius.circular(20),
-                    ),
-                    child: Column(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.stretch,
-                      children: [
-                        Icon(
-                          Icons.mark_email_read_outlined,
-                          color: context.atlas.warning,
-                          size: 72,
-                        ),
-                        const SizedBox(height: 24),
-                        Text(
-                          context.l10n.verifyTitle,
-                          textAlign:
-                              TextAlign.center,
-                          style: AtlasText.cardTitle.copyWith(
-                            color: context.atlas.textPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: 18),
-                        Text(
-                          context.l10n.verifyBody,
-                          textAlign:
-                              TextAlign.center,
-                          style: AtlasText.body.copyWith(
-                            color: context.atlas.textSecondary,
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-                        if (verifyError != null) ...[
-                          Container(
-                            padding:
-                                const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: context.atlas.errorBase.withValues(
-                                alpha: 0.12,
-                              ),
-                              borderRadius:
-                                  BorderRadius.circular(12),
-                              border: Border.all(
-                                color:
-                                    context.atlas.error.withValues(
-                                      alpha: 0.40,
-                                    ),
-                              ),
-                            ),
-                            child: Text(
-                              verifyError!,
-                              style:
-                                  TextStyle(
-                                    color: context.atlas.textPrimary,
-                                  ),
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                        ],
-                        AtlasPrimaryButton(
-                          text:
-                              context.l10n.verifyDone,
-                          onPressed:
-                              checkVerification,
-                        ),
-                        const SizedBox(height: 12),
-                        TextButton(
-                          onPressed:
-                              resendEmail,
-                          child: Text(
-                            context.l10n.verifyResend,
-                          ),
-                        ),
-                        // Via d'uscita (es. email sbagliata): il router
-                        // tiene qui chi non ha verificato l'email.
-                        TextButton(
-                          onPressed: () =>
-                              ref.read(authControllerProvider).logout(),
-                          child: Text(
-                            context.l10n.commonExit,
-                          ),
-                        ),
-                      ],
-                    ),
+    final l10n = context.l10n;
+    return AtlasEntryPage(
+      heroAsset: AtlasHero.login,
+      child: Container(
+        padding: const EdgeInsets.all(AtlasSpacing.lg),
+        decoration: BoxDecoration(
+          color: context.atlas.raisedSurface,
+          borderRadius: BorderRadius.circular(AtlasRadius.lg),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Icon(
+              Icons.mark_email_read_outlined,
+              color: context.atlas.warning,
+              size: 72,
+            ),
+            const SizedBox(height: AtlasSpacing.lg),
+            Text(
+              l10n.verifyTitle,
+              textAlign: TextAlign.center,
+              style: AtlasText.cardTitle.copyWith(color: context.atlas.textPrimary),
+            ),
+            const SizedBox(height: AtlasSpacing.md),
+            Text(
+              l10n.verifyBody,
+              textAlign: TextAlign.center,
+              style: AtlasText.body.copyWith(color: context.atlas.textSecondary),
+            ),
+            const SizedBox(height: AtlasSpacing.lg),
+            if (verifyError != null) ...[
+              Container(
+                padding: const EdgeInsets.all(AtlasSpacing.sm2),
+                decoration: BoxDecoration(
+                  color: context.atlas.errorBase.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(AtlasRadius.md),
+                  border: Border.all(
+                    color: context.atlas.error.withValues(alpha: 0.40),
                   ),
                 ),
-                const SizedBox(height: 40),
-              ],
+                child: Text(
+                  verifyError!,
+                  style: TextStyle(color: context.atlas.textPrimary),
+                ),
+              ),
+              const SizedBox(height: AtlasSpacing.md),
+            ],
+            AtlasPrimaryButton(
+              text: l10n.verifyDone,
+              onPressed: checkVerification,
             ),
-          ),
+            const SizedBox(height: AtlasSpacing.sm2),
+            TextButton(
+              onPressed: resendEmail,
+              child: Text(l10n.verifyResend),
+            ),
+            // Via d'uscita (es. email sbagliata): il router
+            // tiene qui chi non ha verificato l'email.
+            TextButton(
+              onPressed: () => ref.read(authControllerProvider).logout(),
+              child: Text(l10n.commonExit),
+            ),
+          ],
         ),
       ),
     );

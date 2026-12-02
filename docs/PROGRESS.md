@@ -414,3 +414,17 @@ Valutazione: il file `atlas_typography.dart` esisteva ma era vuoto → riempito 
 Fatto: 7 stili comuni (pageTitle 28, cardTitle 26, button 18, lead 18, body 16, subtitle 14, caption 11) con gli stessi valori di prima. L'unico cambiamento a vista è il titolo di "Crea username", da 22 a 26 (approvato). Nuovo test: nessun `fontSize` scritto a mano fuori dal tema, esclusi i numeri dei dadi (modulo approvato).
 Carattere fantasy dei titoli: proposta in `docs/decisioni/CARATTERE-TITOLI.md` con anteprima in `risorse/anteprime_caratteri/anteprima_titoli.png`. Consigliato Cinzel. **Non applicato: aspetta l'ok.**
 Verifica: analyze pulito, test 61/61.
+
+
+## Uniformità — sotto-passo 4: spazi, angoli, misure per telefono/tablet/computer (02/12/2026, v0.19.0+19)
+Valutazione: token di spaziature e angoli già esistenti → MODIFICATI (aggiunto `sm2` = 12). Misure di pagina inesistenti → nuovo MODULO CONDIVISO `lib/core/theme/atlas_layout.dart`. Navigazione: la barra in basso esisteva → UNIFICATA in un componente unico `AtlasNavigation`, che sceglie da solo tra barra in basso e barra laterale. Test nuovi: `atlas_layout_test.dart` e `text_scale_test.dart`.
+Fatto (approvato):
+- `atlas_layout.dart`: soglie 600/1100, margini 16/24/32, moduli max 480, elenchi max 720/840, pop-up 420, immagine d'ingresso max 40% dell'altezza, area toccabile minima 48. Il carosello dei dadi legge le soglie da qui (stessi valori).
+- Componenti nuovi: `AtlasEntryPage` (accesso, registrazione, verifica email), `AtlasPageInset` + `AtlasPageList` (titolo ed elenco allineati e centrati), `AtlasNavigation` / `AtlasSideBar` / `atlas_nav_destinations.dart` (voci scritte una volta sola).
+- Barra laterale: tablet 112 px (nome sotto l'icona), computer 200 px (icona e nome sulla stessa riga), voce attiva evidenziata.
+- Immagini d'ingresso del proprietario (`assets/images/hero/`): accesso (anche verifica email) e registrazione. Sui computer molto larghi l'immagine si ferma a 2,4 volte la sua altezza e sfuma ai lati, così porta e viandante restano interi. Controllato a 390, 820 e 1440 px.
+- Spaziature e angoli scritti a mano → token (20→24, 40→32, 12→`sm2`, angoli 12/16→14, 20→24). L'angolo di "Scegli il dado" (28) resta: si decide nel Riordino dadi.
+- Regola dei 48 px in CLAUDE.md; nel tema `materialTapTargetSize: padded`.
+- Testo al 130% e Lexend: foto su telefono, tablet e computer + test automatico. Trovati e corretti 2 punti deboli: il testo dei pulsanti principali ora si rimpicciolisce invece di sbordare, "Rimani connesso" va a capo.
+Cambia a vista: sul telefono i riquadri di accesso e registrazione hanno ora 16 px di margine ai lati (prima toccavano i bordi), come da regola approvata.
+Verifica: analyze pulito, test 76/76; foto in Chrome (pagina di prova temporanea, poi tolta dal repository).

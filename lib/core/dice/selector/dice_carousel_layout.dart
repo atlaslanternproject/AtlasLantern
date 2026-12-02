@@ -3,6 +3,7 @@
 // Solo calcoli (niente widget): coperto da test/dice_carousel_layout_test.dart.
 // Se i dadi sono troppo piccoli/grandi o se ne vedono troppi: cambiare le costanti qui.
 import 'dart:math' as math;
+import '../../theme/atlas_layout.dart';
 import '../dice_type.dart';
 
 class DiceCarouselLayout {
@@ -21,9 +22,9 @@ class DiceCarouselLayout {
   static const double phoneFraction = .55;
   static const double phoneDiceSize = 150;
 
-  // Soglie di larghezza (pixel logici).
-  static const double tabletMinWidth = 600;
-  static const double desktopMinWidth = 1100;
+  // Soglie di larghezza: dal file unico delle misure (atlas_layout.dart).
+  static const double tabletMinWidth = AtlasLayout.tabletMinWidth;
+  static const double desktopMinWidth = AtlasLayout.computerMinWidth;
 
   // Dadi interi visibili insieme su tablet e computer.
   static const int tabletVisible = 3;

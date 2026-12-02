@@ -1,19 +1,25 @@
+// Barra di navigazione in basso (solo telefono, la sceglie atlas_navigation.dart).
+// Voci in atlas_nav_destinations.dart; aspetto della singola voce in atlas_nav_item.dart.
 import 'package:flutter/material.dart';
-import '../../../core/l10n/l10n_extension.dart';
 import '../../theme/atlas_palette.dart';
+import 'atlas_nav_destinations.dart';
 import 'atlas_nav_item.dart';
+
 class AtlasBottomBar extends StatelessWidget {
-  final int currentIndex;
-  final ValueChanged<int> onTap;
   const AtlasBottomBar({
     super.key,
     required this.currentIndex,
     required this.onTap,
   });
+
+  final int currentIndex;
+  final ValueChanged<int> onTap;
+
   @override
   Widget build(BuildContext context) {
+    final destinations = atlasNavDestinations(context);
     return Container(
-      height: 78,
+      height: 78, // altezza della barra (le voci restano sopra i 48 px)
       decoration: BoxDecoration(
         color: context.atlas.raisedSurface,
         border: Border(
@@ -24,36 +30,15 @@ class AtlasBottomBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          AtlasNavItem(
-            icon: Icons.home_rounded,
-            label: context.l10n.navHome,
-            selected: currentIndex == 0,
-            onTap: () => onTap(0),
-          ),
-          AtlasNavItem(
-            icon: Icons.groups_rounded,
-            label: context.l10n.navCharacters,
-            selected: currentIndex == 1,
-            onTap: () => onTap(1),
-          ),
-          AtlasNavItem(
-            icon: Icons.shield_rounded,
-            label: context.l10n.navCampaigns,
-            selected: currentIndex == 2,
-            onTap: () => onTap(2),
-          ),
-          AtlasNavItem(
-            icon: Icons.menu_book_rounded,
-            label: context.l10n.navCompendium,
-            selected: currentIndex == 3,
-            onTap: () => onTap(3),
-          ),
-          AtlasNavItem(
-            icon: Icons.settings_rounded,
-            label: context.l10n.navSettings,
-            selected: currentIndex == 4,
-            onTap: () => onTap(4),
-          ),
+          for (var i = 0; i < destinations.length; i++)
+            Expanded(
+              child: AtlasNavItem(
+                icon: destinations[i].icon,
+                label: destinations[i].label,
+                selected: currentIndex == i,
+                onTap: () => onTap(i),
+              ),
+            ),
         ],
       ),
     );

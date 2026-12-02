@@ -3,6 +3,8 @@
 // L'accesso è solo con email (Decisione A). Dopo il login naviga il router.
 // Il dialogo "Recupera password" è in password_reset_dialog.dart.
 import 'package:flutter/material.dart';
+import '../../../../core/theme/atlas_radius.dart';
+import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
@@ -97,7 +99,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
               color: context.atlas.textPrimary,
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: AtlasSpacing.lg),
           AtlasTextField(
             hintText: context.l10n.authEmail,
             controller: emailController,
@@ -109,7 +111,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
               });
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AtlasSpacing.md),
           AtlasPasswordField(
             hintText: context.l10n.authPassword,
             controller: passwordController,
@@ -129,11 +131,11 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           ),
           if (loginError != null)
             Container(
-              margin: const EdgeInsets.only(top: 8),
-              padding: const EdgeInsets.all(12),
+              margin: const EdgeInsets.only(top: AtlasSpacing.sm),
+              padding: const EdgeInsets.all(AtlasSpacing.sm2),
               decoration: BoxDecoration(
                 color: context.atlas.errorBase.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AtlasRadius.md),
               ),
               child: Text(
                 loginError!,
@@ -142,7 +144,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
                 ),
               ),
             ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AtlasSpacing.md),
           AtlasPrimaryButton(
             text: loading
                 ? context.l10n.authSigningIn
@@ -151,9 +153,9 @@ class _LoginCardState extends ConsumerState<LoginCard> {
                 ? null
                 : login,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AtlasSpacing.lg),
           const AtlasDivider(),
-          const SizedBox(height: 20),
+          const SizedBox(height: AtlasSpacing.lg),
           AtlasGoogleButton(
             onPressed: () async {
               // "Rimani connesso" vale anche per Google (prima non veniva salvato).
@@ -162,9 +164,9 @@ class _LoginCardState extends ConsumerState<LoginCard> {
               context.go(AppRoutes.googleAuth);
             },
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AtlasSpacing.sm2),
           const AtlasDiscordButton(),
-          const SizedBox(height: 20),
+          const SizedBox(height: AtlasSpacing.lg),
           TextButton(
             onPressed: () {
               context.go('/register');

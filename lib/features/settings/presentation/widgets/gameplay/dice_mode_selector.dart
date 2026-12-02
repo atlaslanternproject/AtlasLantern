@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/dice/dice_mode.dart';
@@ -70,7 +71,7 @@ class _DiceModeSelectorState
           },
           child: Container(
             padding:
-                const EdgeInsets.all(16),
+                const EdgeInsets.all(AtlasSpacing.md),
             decoration:
                 BoxDecoration(
               color:
@@ -121,9 +122,7 @@ class _DiceModeSelectorState
                   size:
                       30,
                 ),
-                const SizedBox(
-                  width: 16,
-                ),
+                const SizedBox(width: AtlasSpacing.md),
                 Expanded(
                   child:
                       Column(

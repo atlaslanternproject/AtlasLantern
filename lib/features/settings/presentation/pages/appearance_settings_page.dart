@@ -4,6 +4,7 @@
 // Le scelte si salvano subito sul dispositivo (appearance_provider.dart).
 // Tema: Scuro (predefinito), Chiaro, Come il dispositivo.
 import 'package:flutter/material.dart';
+import '../../../../core/theme/atlas_spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
@@ -51,7 +52,7 @@ class _AppearanceSettingsPageState
           children: [
             for (final mode in AppearanceSettings.themeModes)
               Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.only(bottom: AtlasSpacing.sm),
                 child: SettingsOptionTile(
                   title: themeName(mode),
                   selected: mode == a.themeMode,
@@ -70,7 +71,7 @@ class _AppearanceSettingsPageState
           children: [
             for (final scale in AppearanceSettings.textScales)
               Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.only(bottom: AtlasSpacing.sm),
                 child: SettingsOptionTile(
                   title: l10n.appearanceTextSizeValue(scale),
                   selected: scale == a.textScale,

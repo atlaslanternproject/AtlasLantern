@@ -3,6 +3,7 @@
 // qui niente letture da Firestore e niente dati personali nei log.
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
@@ -62,7 +63,7 @@ class _GoogleAuthState extends ConsumerState<GoogleAuth> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const CircularProgressIndicator(),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AtlasSpacing.lg),
                   Text(
                     context.l10n.googleAuthInProgress,
                     style: AtlasText.lead,
@@ -77,9 +78,9 @@ class _GoogleAuthState extends ConsumerState<GoogleAuth> {
                     size: 48,
                     color: context.atlas.errorBase,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AtlasSpacing.md),
                   Text(error!),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AtlasSpacing.lg),
                   ElevatedButton(
                     // Prima era sempre disattivato (onPressed: null).
                     onPressed: _login,
