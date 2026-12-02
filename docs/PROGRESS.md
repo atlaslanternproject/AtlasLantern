@@ -455,3 +455,32 @@ Verifica: analyze pulito, test superati, chiavi IT/EN allineate, `git diff --che
 Valutazione: 58 file senza intestazione (53 contati prima + 5 tra componenti e file da togliere) → aggiunta solo una descrizione (commenti), codice invariato, dadi compresi. `register_card.dart` (204 righe) → modulo nuovo `register_social_footer.dart` (Google, Discord, "Hai già un account?"), comportamento identico. Test: `file_headers_test.dart` controlla che ogni file in lib/ abbia l'intestazione.
 Trovato nei dadi (solo annotato nelle intestazioni, non toccato): 13 file vuoti; regole d4–d20 e `dice_engine` non usati; `dice_type_controller.dart` doppione di `dice_type_provider.dart`; `dice_mode_extension.dart` con testi in italiano scritti nel codice; `dice_colors.dart` con colori fuori dal tema; `dice_mode_selector` e `dice_test_section` oltre 200 righe. Tutto per il Riordino dadi.
 Verifica: analyze pulito, test superati, `git diff --check` pulito.
+
+
+## Uniformità – sotto-passo 7: pulizia (02/12/2026, v0.22.0+23, branch `feat/uniformita`)
+Valutazione: prima di cancellare ho cercato ogni riferimento nel codice, nei test e nelle cartelle delle piattaforme: nessuno. Analyze e test superati dopo la cancellazione.
+Fatto:
+- Cancellati `app_constants.dart`, `remember_me_provider.dart`, `firebase_service.dart` (restano nella storia di Git).
+- Tolta la libreria `flutter_3d_controller` (i registri dei plugin di Windows/macOS si sono aggiornati da soli). `model_viewer_plus` resta.
+- Cancellate le immagini vecchie `assets/branding/banner_login.png` e `banner_home.png` (sostituite dalle immagini d'ingresso nel sotto-passo 4).
+- Descrizione nel pubspec: "AtlasLantern: personaggi e campagne di D&D 2024."
+- `image_processing.dart`: lo sfondo delle immagini trasparenti prende il colore dal tema (`AtlasColors.background`), stesso colore di prima.
+- File dei dadi non toccati.
+Verifica: analyze pulito, test superati, `git diff --check` pulito.
+
+## Report finale – tappa Uniformità (sotto-passi 2–7, v0.17.0 → v0.22.0)
+Tutto è sul branch `feat/uniformita`, pubblicato sul sito. **Non è unito in `main`**: serve l'ok del proprietario dopo le prove.
+Cambiamenti visibili: una sola superficie in rilievo; stili comuni dei testi; margini 16/24/32 e larghezze massime; barra in basso sul telefono e barra laterale su tablet e computer; nuove immagini d'ingresso; errori in un riquadro unico (perché + cosa fare + codice), senza il tono da taverna; "Crea username" come l'accesso; accesso con Google dal telefono con reindirizzamento.
+In attesa del proprietario:
+- **Carattere dei titoli**: proposta in `docs/decisioni/CARATTERE-TITOLI.md` (consigliato Cinzel), non applicato.
+- **Google dal telefono**: aggiungere in Google Cloud → Credenziali → "Web client (auto created by Google Service)" l'URI `https://atlaslantern.web.app/__/auth/handler`.
+
+### Prove da fare (massimo 8)
+1. Telefono: accesso con password sbagliata → riquadro con il perché, cosa fare e "Codice: auth/...".
+2. Registrazione con campi vuoti e poi con due password diverse → riquadro con il messaggio giusto.
+3. Telefono, dopo il passo in console: "Accedi con Google" → si va su Google e si torna dentro l'app.
+4. Computer: "Accedi con Google" funziona ancora con la finestra.
+5. Account Google nuovo → "Crea username" con lo stesso aspetto dell'accesso; un nome non valido mostra il riquadro di errore.
+6. Verifica email: "Reinvia" → riquadro di avviso; "Ho verificato" senza aver aperto il link → riquadro di errore.
+7. Tablet e computer: barra laterale con la voce attiva evidenziata; immagini d'ingresso con il soggetto visibile allargando e stringendo la finestra.
+8. Impostazioni → Profilo: carica un ritratto PNG trasparente → sfondo scuro come prima.
