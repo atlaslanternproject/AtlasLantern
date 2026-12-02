@@ -215,6 +215,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilePhotoSubtitle => 'Your profile picture';
 
   @override
+  String get profilePhotoChoose => 'Choose a picture';
+
+  @override
+  String get profilePhotoRemove => 'Remove';
+
+  @override
+  String get profilePhotoLimits => 'JPEG, PNG or WebP · resized to 512 px · under 1 MB';
+
+  @override
+  String get profilePhotoTooBig => 'This picture is too heavy even after resizing: choose a smaller one.';
+
+  @override
+  String get profilePhotoError => 'Could not save the portrait. Try again.';
+
+  @override
   String get appearanceTheme => 'Theme';
 
   @override

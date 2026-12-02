@@ -27,7 +27,7 @@ Stima oggi: poche letture per utente al giorno → **≈ 0 €**.
 | Servizio | Per cosa | Note costi |
 |---|---|---|
 | Firebase App Check | protezione delle chiavi (tappa prima di dare il link fuori dal gruppo) | DA VERIFICARE i limiti gratuiti di reCAPTCHA e Play Integrity |
-| Cloud Storage | ritratti, immagini profilo, mappe | richiede Blaze; da limitare dimensione e formato delle immagini |
+| Cloud Storage | **ritratto del profilo** (pronto dal 02/12/2026, da attivare: `docs/decisioni/ATTIVARE-STORAGE.md`); in futuro mappe | richiede Blaze. Limiti messi da noi: 1 file per utente, ridotto a 512 px, **max 1 MB** (regola sul server). Stima: 100 utenti × ~100 KB = ~10 MB → ≈ 0 €. Quota gratuita solo nelle zone USA "senza costi"; nelle zone europee prezzo per GB molto basso (valori attuali DA VERIFICARE sul listino Google Cloud). Librerie: `firebase_storage`, `image_picker` (gratuite) |
 | Cloud Functions | login Discord, inviti | richiede Blaze; poche chiamate, quota gratuita |
 | Firestore (personaggi, campagne) | dati personali | attenzione agli ascoltatori in tempo reale nelle campagne (v2) |
 | Login Apple | rimandato | abbonamento Apple Developer annuale |

@@ -9,6 +9,7 @@ import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../provider/account_provider.dart';
 import '../widgets/account/change_username_dialog.dart';
+import '../widgets/account/profile_photo_section.dart';
 import '../widgets/settings_subpage.dart';
 
 class ProfileSettingsPage extends ConsumerWidget {
@@ -38,7 +39,10 @@ class ProfileSettingsPage extends ConsumerWidget {
           icon: Icons.account_circle_outlined,
           title: l10n.profilePhoto,
           subtitle: l10n.profilePhotoSubtitle,
+          // Attivo solo con Cloud Storage acceso e regole pubblicate.
           comingSoon: !FeatureFlags.profilePhotoEnabled,
+          expanded: true,
+          children: const [ProfilePhotoSection()],
         ),
       ],
     );

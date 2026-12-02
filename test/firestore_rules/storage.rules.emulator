@@ -1,0 +1,4 @@
+// Segnaposto per avviare l'emulatore di Storage: le regole vere le carica
+// storage.test.mjs da ../../storage.rules.
+rules_version = '2';
+service firebase.storage { match /b/{bucket}/o { match /{allPaths=**} { allow read, write: if false; } } }

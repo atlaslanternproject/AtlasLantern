@@ -503,6 +503,36 @@ abstract class AppLocalizations {
   /// **'Your profile picture'**
   String get profilePhotoSubtitle;
 
+  /// No description provided for @profilePhotoChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a picture'**
+  String get profilePhotoChoose;
+
+  /// No description provided for @profilePhotoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get profilePhotoRemove;
+
+  /// No description provided for @profilePhotoLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG, PNG or WebP · resized to 512 px · under 1 MB'**
+  String get profilePhotoLimits;
+
+  /// No description provided for @profilePhotoTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'This picture is too heavy even after resizing: choose a smaller one.'**
+  String get profilePhotoTooBig;
+
+  /// No description provided for @profilePhotoError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the portrait. Try again.'**
+  String get profilePhotoError;
+
   /// No description provided for @appearanceTheme.
   ///
   /// In en, this message translates to:

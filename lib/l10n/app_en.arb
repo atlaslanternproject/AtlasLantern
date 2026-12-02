@@ -78,6 +78,11 @@
   "@profileUsernameValue": { "placeholders": { "username": { "type": "String" } } },
   "profilePhoto": "Portrait",
   "profilePhotoSubtitle": "Your profile picture",
+  "profilePhotoChoose": "Choose a picture",
+  "profilePhotoRemove": "Remove",
+  "profilePhotoLimits": "JPEG, PNG or WebP · resized to 512 px · under 1 MB",
+  "profilePhotoTooBig": "This picture is too heavy even after resizing: choose a smaller one.",
+  "profilePhotoError": "Could not save the portrait. Try again.",
 
   "appearanceTheme": "Theme",
   "appearanceThemeSubtitle": "Light or dark",

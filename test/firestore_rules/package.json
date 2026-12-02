@@ -1,10 +1,10 @@
 {
   "name": "atlaslantern-firestore-rules-test",
   "private": true,
-  "description": "Prove delle regole Firestore di AtlasLantern sull'emulatore locale (fuori dall'app Flutter).",
+  "description": "Prove delle regole Firestore e Storage di AtlasLantern sull emulatore locale (fuori dall app Flutter).",
   "type": "module",
   "scripts": {
-    "test": "firebase emulators:exec --only firestore --project demo-atlas \"node rules.test.mjs\""
+    "test": "firebase emulators:exec --only firestore,storage --project demo-atlas \"node rules.test.mjs && node storage.test.mjs\""
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "4.0.1",

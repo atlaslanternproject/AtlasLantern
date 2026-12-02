@@ -72,6 +72,11 @@
   "profileUsernameValue": "@{username}",
   "profilePhoto": "Ritratto",
   "profilePhotoSubtitle": "La tua immagine del profilo",
+  "profilePhotoChoose": "Scegli un'immagine",
+  "profilePhotoRemove": "Rimuovi",
+  "profilePhotoLimits": "JPEG, PNG o WebP · ridotta a 512 px · meno di 1 MB",
+  "profilePhotoTooBig": "L'immagine è troppo pesante anche dopo il ridimensionamento: scegline una più piccola.",
+  "profilePhotoError": "Impossibile salvare il ritratto. Riprova.",
 
   "appearanceTheme": "Tema",
   "appearanceThemeSubtitle": "Chiaro o scuro",

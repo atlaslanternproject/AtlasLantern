@@ -9,7 +9,9 @@ import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/widgets/inputs/atlas_password_field.dart';
+import '../../../../../core/config/feature_flags.dart';
 import '../../../../auth/providers/auth_controller.dart';
+import '../../../../profile/providers/profile_photo_provider.dart';
 import '../../../domain/account_access.dart';
 
 class DeleteAccountSection extends ConsumerStatefulWidget {
@@ -64,6 +66,10 @@ class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
     try {
       await ref.read(authControllerProvider).deleteAccount(
             password: widget.hasPassword ? _password.text : null,
+            // Con il ritratto attivo si cancella anche la foto su Storage.
+            deleteExtraData: FeatureFlags.profilePhotoEnabled
+                ? ref.read(profilePhotoRepositoryProvider).deletePhoto
+                : null,
           );
       // Il router porta al login appena l'utente non c'è più.
     } on FirebaseAuthException catch (e) {

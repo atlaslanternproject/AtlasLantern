@@ -1,0 +1,29 @@
+// Regole di sicurezza di Cloud Storage di AtlasLantern (sotto-passo 8, 02/12/2026).
+// DA PUBBLICARE solo con l'ok del proprietario e dopo aver attivato Storage in console:
+//   firebase deploy --only storage
+// Prove sull'emulatore: test/firestore_rules (npm test).
+// Se cambia il limite di dimensione: cambiarlo anche in
+// lib/features/profile/data/profile_photo_repository.dart (maxPhotoBytes).
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Ritratto del profilo: un solo file per utente.
+    match /users/{uid}/profile/avatar {
+      // Lo vede chi ha fatto l'accesso (gli altri giocatori, in futuro).
+      allow read: if request.auth != null;
+      // Lo carica o sostituisce solo il proprietario: immagine, meno di 1 MB.
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.size < 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+      // Lo cancella solo il proprietario (anche quando elimina l'account).
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Tutto il resto: chiuso.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

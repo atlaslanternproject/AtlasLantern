@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.10.0",
+      "date": "2026-12-02",
+      "it": [
+        "Preparato il ritratto del profilo: potrai scegliere un'immagine (ridotta in automatico) appena lo spazio per le immagini sarà attivo. Per ora resta \"in arrivo\"."
+      ],
+      "en": [
+        "Profile portrait prepared: you will be able to pick a picture (resized automatically) as soon as image storage is switched on. For now it stays \"coming soon\"."
+      ]
+    },
+    {
       "version": "0.9.0",
       "date": "2026-12-02",
       "it": [
