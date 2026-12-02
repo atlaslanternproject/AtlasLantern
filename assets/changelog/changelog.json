@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.13.0",
+      "date": "2026-12-02",
+      "it": [
+        "Il titolo delle Impostazioni, di ogni sottopagina e di \"Scegli il dado\" resta fisso in alto con la freccia indietro mentre scorri."
+      ],
+      "en": [
+        "The title of Settings, of every sub-page and of \"Choose your die\" stays fixed at the top, with the back arrow, while you scroll."
+      ]
+    },
+    {
       "version": "0.12.0",
       "date": "2026-12-02",
       "it": [

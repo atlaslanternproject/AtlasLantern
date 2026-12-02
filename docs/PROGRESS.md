@@ -333,3 +333,12 @@ Fatto:
 - **Informazioni da computer**: il contenuto delle card che si aprono occupa tutta la larghezza, allineato a sinistra (`AtlasSettingsCard`: vale per tutte le sottopagine). Verificato con foto a 1.280 px.
 - **Ritratto**: come Amaterasu, immagine di riserva `assets/images/profile/avatar_fallback.png` anche se la foto non si carica (`ProfileAvatar`); foto caricata con `no-cache` e memoria svuotata dopo il cambio. Da Amaterasu NON ripreso ora: indirizzo della foto salvato nel profilo Firestore (serve una regola nuova; utile quando le foto saranno negli elenchi). **Ritratto ancora spento**: si accende dopo "Storage attivo" del proprietario (regole Storage: ok già dato).
 - Test 52/52.
+
+
+## Sotto-passo "intestazione fissa" (02/12/2026, v0.13.0+12)
+Valutazione: esisteva `AtlasSettingsHeader` (dentro la lista, quindi scorreva via) → **riusato** dentro un nuovo modulo unico `AtlasFixedHeaderPage` (intestazione fissa + contenuto che scorre). Tocca Impostazioni, `SettingsSubpage` (tutte le sottopagine), "Scegli il dado" (solo il titolo; carosello invariato). Test: titolo fermo mentre la lista scorre.
+Fatto:
+- Intestazione fissa (titolo, sottotitolo, freccia indietro facoltativa) per Impostazioni (senza freccia), tutte le sottopagine e "Scegli il dado" (al posto del titolo grande, con lo sfondo del carosello).
+- Icone: `FOR DES COS INT SAG CAR` rinominate dal proprietario in `AST001–AST006` (stesso ordine); elenco aggiornato in `docs/decisioni/PASSAGGIO-2026-12-01.md`.
+- **Storage**: lo spazio `atlaslantern-533e8.firebasestorage.app` **esiste** (risposta 403 "Permission denied", non 404) e il nome **coincide** con `firebase_options.dart`; CORS fatto dal proprietario. La **zona NON è stata verificata** da qui (nessun `gcloud`; la lettura con le credenziali di Firebase CLI è stata bloccata dal sistema di permessi, giustamente) → regole di Storage **NON pubblicate** e ritratto **spento** finché il proprietario non conferma la zona in console.
+- Test 53/53.

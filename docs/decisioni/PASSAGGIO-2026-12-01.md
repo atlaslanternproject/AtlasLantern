@@ -55,7 +55,7 @@ Cartella: `assets/models/items/`. Nome file = ID. Bianco `#F5F8FB` + azzurro `#8
 - `OBJ001–094` oggetti · `WPN001–038` armi · `ARM001–013` armature
 - `CLS001–012` classi · `SMG001–008` scuole di magia · `SPC001–010` specie · `BCK001–016` background
 - `CND001–015` condizioni: badge "stato" stile Pokémon, **un colore per condizione** (fuori palette: scelta da confermare)
-- `TLS001–037` strumenti · `ABL001–018` abilità · `FOR DES COS INT SAG CAR` caratteristiche
+- `TLS001–037` strumenti · `ABL001–018` abilità · `AST001–006` caratteristiche (Forza, Destrezza, Costituzione, Intelligenza, Saggezza, Carisma, in quest'ordine; rinominate dal proprietario il 02/12/2026, prima `FOR DES COS INT SAG CAR`)
 - `TLN001–075` talenti, con cornice per categoria: cerchio = Origini, esagono = Generale, scudo = Stile di combattimento, stella a raggi = Dono epico
 - `MR MA ME MO MP` monete · `fallback.png` icona di riserva
 

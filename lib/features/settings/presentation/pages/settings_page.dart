@@ -7,9 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/app_routes.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
-import '../../../../core/widgets/layout/atlas_background.dart';
+import '../../../../core/widgets/layout/atlas_fixed_header_page.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../provider/settings_provider.dart';
 import '../widgets/account/logout_button.dart';
@@ -76,29 +75,24 @@ class SettingsPage extends ConsumerWidget {
       ),
     ];
 
-    return Scaffold(
-      body: AtlasBackground(
-        child: SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.all(AtlasSpacing.md),
-            children: [
-              Text(
-                l10n.settingsTitle,
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      color: context.atlas.textPrimary,
-                      fontWeight: FontWeight.bold,
-                    ),
-              ),
-              const SizedBox(height: AtlasSpacing.lg),
-              for (final card in cards) ...[
-                card,
-                const SizedBox(height: AtlasSpacing.sm),
-              ],
-              const SizedBox(height: AtlasSpacing.md),
-              const LogoutButton(),
-            ],
-          ),
+    // Titolo fisso in alto (stesso componente delle sottopagine, senza freccia).
+    return AtlasFixedHeaderPage(
+      title: l10n.settingsTitle,
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(
+          AtlasSpacing.md,
+          0,
+          AtlasSpacing.md,
+          AtlasSpacing.md,
         ),
+        children: [
+          for (final card in cards) ...[
+            card,
+            const SizedBox(height: AtlasSpacing.sm),
+          ],
+          const SizedBox(height: AtlasSpacing.md),
+          const LogoutButton(),
+        ],
       ),
     );
   }
