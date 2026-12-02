@@ -12,7 +12,7 @@ Ripartenza: leggere prima `CLAUDE.md`, poi l'ultima tappa qui sotto.
 - **Passo 1 — Sicurezza: chiuso e unito in `main`** (push del 01/12, `276836a`); regole Firestore pubblicate; sito https://atlaslantern.web.app. Restano a bassa priorità S10, S12, S13 e la prova con l'APK.
 - **Cambio di piano (01/12):** la Localizzazione si fa **insieme alle Impostazioni**. Branch `feat/impostazioni-localizzazione`. Report `docs/audit/IMPOSTAZIONI-L10N-2026-12-01.md`; **decisioni del proprietario in `docs/decisioni/QUESTIONARIO-4.md`** (prevalgono: struttura come Amaterasu, 9 sotto-passi).
 - **Nuova regola (CLAUDE.md, 01/12):** a fine sotto-passo con i controlli ok → versione + Novità IT/EN + commit automatico; push, unione in `main` e pubblicazioni solo con ok.
-- **Sotto-passi 3–9 in corso senza fermate** (decisione 01/12): le prove di tutti i sotto-passi (Lingua e 2 compresi) si fanno **alla fine**, tutte insieme → **da fare**. Tono dell'inglese approvato. Report finale unico: `docs/audit/REPORT-IMPOSTAZIONI-L10N.md`.
+- **Tappa Impostazioni + Localizzazione: sotto-passi 1–9 completati** (02/12/2026, v0.11.0+10, branch `feat/impostazioni-localizzazione`, NON unito in `main`). Report finale e prove (8, tutte insieme, **da fare**): `docs/audit/REPORT-IMPOSTAZIONI-L10N.md`. In attesa del proprietario: prove sul sito, palette chiara, regole S13, attivazione di Storage, informativa, rilettura dell'inglese, unione in `main`.
 
 ## Tappa Impostazioni + Localizzazione — Sotto-passo 1: struttura l10n + pagina Lingua (01/12/2026, v0.3.0+2)
 Valutazione:
