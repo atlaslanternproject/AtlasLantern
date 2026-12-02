@@ -1,6 +1,7 @@
 // Intestazione delle pagine (freccia indietro facoltativa, titolo, sottotitolo).
 // Resta fissa in alto perché la usa AtlasFixedHeaderPage (layout/atlas_fixed_header_page.dart).
 import 'package:flutter/material.dart';
+import '../../theme/atlas_typography.dart';
 import '../../theme/atlas_palette.dart';
 import '../../l10n/l10n_extension.dart';
 import '../../theme/atlas_spacing.dart';
@@ -45,10 +46,8 @@ class AtlasSettingsHeader extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: TextStyle(
+                  style: AtlasText.pageTitle.copyWith(
                     color: context.atlas.textPrimary,
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
                   ),
                 ),
                 if (subtitle != null) ...[
@@ -57,9 +56,8 @@ class AtlasSettingsHeader extends StatelessWidget {
                   ),
                   Text(
                     subtitle!,
-                    style: TextStyle(
+                    style: AtlasText.subtitle.copyWith(
                       color: context.atlas.textSecondary,
-                      fontSize: 14,
                     ),
                   ),
                 ],

@@ -3,6 +3,7 @@
 // L'accesso è solo con email (Decisione A). Dopo il login naviga il router.
 // Il dialogo "Recupera password" è in password_reset_dialog.dart.
 import 'package:flutter/material.dart';
+import '../../../../core/theme/atlas_typography.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -92,9 +93,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
         children: [
           Text(
             context.l10n.authWelcomeBack,
-            style: TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.bold,
+            style: AtlasText.cardTitle.copyWith(
               color: context.atlas.textPrimary,
             ),
           ),

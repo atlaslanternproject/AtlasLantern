@@ -4,6 +4,7 @@
 // Nota: file sopra le 200 righe, da dividere nella tappa Uniformità (U5).
 // Dopo la registrazione naviga il router (verso la verifica dell'email).
 import 'package:flutter/material.dart';
+import '../../../../core/theme/atlas_typography.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -52,9 +53,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
         children: [
           Text(
             context.l10n.authCreateAccount,
-            style: TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.bold,
+            style: AtlasText.cardTitle.copyWith(
               color: context.atlas.textPrimary,
             ),
           ),

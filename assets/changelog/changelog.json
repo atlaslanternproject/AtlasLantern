@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.18.0",
+      "date": "2026-12-02",
+      "it": [
+        "Testi più uniformi: titoli, pulsanti e didascalie usano gli stessi stili in tutta l'app.",
+        "Il titolo di \"Crea username\" ha la stessa grandezza degli altri titoli."
+      ],
+      "en": [
+        "More consistent text: titles, buttons and captions use the same styles across the app.",
+        "The \"Create username\" title is now the same size as the other titles."
+      ]
+    },
+    {
       "version": "0.17.0",
       "date": "2026-12-02",
       "it": [

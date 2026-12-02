@@ -3,6 +3,7 @@
 // Dopo il salvataggio il router porta da solo alla Home (nessuna navigazione qui).
 // Aspetto da allineare ai componenti Atlas nella tappa Uniformità (U9).
 import 'package:flutter/material.dart';
+import '../../../../core/theme/atlas_typography.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:atlaslantern_flutter/features/auth/providers/auth_controller.dart';
@@ -68,10 +69,7 @@ class _CreateUsernamePageState extends ConsumerState<CreateUsernamePage> {
           children: [
             Text(
               context.l10n.createUsernameHeading,
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
+              style: AtlasText.cardTitle,
             ),
             const SizedBox(height: 24),
             TextField(

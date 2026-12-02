@@ -6,6 +6,7 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
+import '../../theme/atlas_typography.dart';
 import '../../widgets/layout/atlas_fixed_header_page.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../theme/atlas_palette.dart';
@@ -171,10 +172,8 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
           ),
           Text(
             currentDice.name.toUpperCase(),
-            style: TextStyle(
+            style: AtlasText.cardTitle.copyWith(
               color: context.atlas.gold,
-              fontSize: 26,
-              fontWeight: FontWeight.bold,
             ),
           ),
           const SizedBox(height: 30),

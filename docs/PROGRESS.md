@@ -407,3 +407,10 @@ Trovato: sul sito, su **computer** la pagina di accesso mostra solo l'immagine e
 Valutazione: esiste già (palette) → MODIFICARE la palette, nessun file nuovo. Tocca la palette e i 3 widget che usavano le superfici; test: palette_test.
 Fatto (approvato): navBar, dialogSurface e panelSurface diventano un solo ruolo `raisedSurface` (#1B1F2A scuro, #FFFFFF chiaro). Cancellato `diceDialog`, che non era mai usato. `diceStage` resta com'è.
 Verifica: analyze pulito, test superati.
+
+
+## Uniformità — sotto-passo 3: tipografia (02/12/2026, v0.18.0+18)
+Valutazione: il file `atlas_typography.dart` esisteva ma era vuoto → riempito come MODULO CONDIVISO (`AtlasText`). Tocca intestazione, pulsante principale, barra di navigazione, accesso, registrazione, verifica email, Google, Crea username e nome del dado. Test: `typography_test.dart`.
+Fatto: 7 stili comuni (pageTitle 28, cardTitle 26, button 18, lead 18, body 16, subtitle 14, caption 11) con gli stessi valori di prima. L'unico cambiamento a vista è il titolo di "Crea username", da 22 a 26 (approvato). Nuovo test: nessun `fontSize` scritto a mano fuori dal tema, esclusi i numeri dei dadi (modulo approvato).
+Carattere fantasy dei titoli: proposta in `docs/decisioni/CARATTERE-TITOLI.md` con anteprima in `risorse/anteprime_caratteri/anteprima_titoli.png`. Consigliato Cinzel. **Non applicato: aspetta l'ok.**
+Verifica: analyze pulito, test 61/61.

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/atlas_typography.dart';
 import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
 class AtlasPrimaryButton extends StatelessWidget {
@@ -48,10 +49,7 @@ class AtlasPrimaryButton extends StatelessWidget {
                   ],
                   Text(
                     text,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: AtlasText.button,
                   ),
                 ],
               ),

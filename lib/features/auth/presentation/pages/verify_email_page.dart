@@ -1,6 +1,7 @@
 // Pagina "Verifica la tua email": context.l10n.verifyDone ricontrolla, context.l10n.verifyResend rimanda il link.
 // Quando l'email risulta verificata il router porta avanti da solo (nessuna navigazione qui).
 import 'package:flutter/material.dart';
+import '../../../../core/theme/atlas_typography.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -110,11 +111,8 @@ class _VerifyEmailPageState
                           context.l10n.verifyTitle,
                           textAlign:
                               TextAlign.center,
-                          style: TextStyle(
+                          style: AtlasText.cardTitle.copyWith(
                             color: context.atlas.textPrimary,
-                            fontSize: 26,
-                            fontWeight:
-                                FontWeight.bold,
                           ),
                         ),
                         const SizedBox(height: 18),
@@ -122,10 +120,8 @@ class _VerifyEmailPageState
                           context.l10n.verifyBody,
                           textAlign:
                               TextAlign.center,
-                          style: TextStyle(
+                          style: AtlasText.body.copyWith(
                             color: context.atlas.textSecondary,
-                            fontSize: 16,
-                            height: 1.5,
                           ),
                         ),
                         const SizedBox(height: 20),
