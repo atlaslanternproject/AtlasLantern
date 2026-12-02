@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
+import '../../../../../core/utils/error_description.dart';
 import '../../../../../core/widgets/profile/profile_avatar.dart';
 import '../../../../profile/data/profile_photo_repository.dart';
 import '../../../../profile/providers/profile_photo_provider.dart';
@@ -21,14 +22,14 @@ class _ProfilePhotoSectionState extends ConsumerState<ProfilePhotoSection> {
   bool _busy = false;
   String? _error;
 
-  Future<void> _run(Future<void> Function(ProfilePhotoRepository repo) task) async {
+  Future<void> _run(Future<void> Function() task) async {
     final l10n = context.l10n;
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
-      await task(ref.read(profilePhotoRepositoryProvider));
+      await task();
       // Il file ha sempre lo stesso nome: si toglie dalla memoria la foto
       // vecchia, così si vede subito quella nuova.
       final oldUrl = ref.read(profilePhotoUrlProvider).value;
@@ -41,17 +42,29 @@ class _ProfilePhotoSectionState extends ConsumerState<ProfilePhotoSection> {
             : l10n.profilePhotoError);
       }
     } catch (e) {
-      debugPrint('RITRATTO ERRORE: ${e.runtimeType}');
+      // Codice e messaggio (non il nome compresso del tipo): solo dati tecnici.
+      debugPrint('RITRATTO ERRORE: ${describeError(e)}');
       if (mounted) setState(() => _error = l10n.profilePhotoError);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
-  Future<void> _choose() => _run((repo) async {
-        final file = await repo.pickPhoto();
-        if (file != null) await repo.uploadPhoto(file);
-      });
+  void _choose() {
+    // Come AmaterasuTrip: la finestra di scelta parte SUBITO dal clic, senza
+    // nessuna attesa prima (sul web il browser può bloccarla se non è "dal clic").
+    final repo = ref.read(profilePhotoRepositoryProvider);
+    final picking = repo.pickPhoto();
+    _run(() async {
+      final file = await picking;
+      if (file != null) await repo.uploadPhoto(file); // null = scelta annullata
+    });
+  }
+
+  void _remove() {
+    final repo = ref.read(profilePhotoRepositoryProvider);
+    _run(repo.deletePhoto);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +88,7 @@ class _ProfilePhotoSectionState extends ConsumerState<ProfilePhotoSection> {
             ),
             if (url != null)
               TextButton(
-                onPressed: _busy ? null : () => _run((repo) => repo.deletePhoto()),
+                onPressed: _busy ? null : _remove,
                 child: Text(l10n.profilePhotoRemove),
               ),
           ],

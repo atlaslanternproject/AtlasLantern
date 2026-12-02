@@ -353,3 +353,22 @@ Fatto:
 - Informativa: zone precise (Firestore eur3 Europa, Storage europe-west1 Belgio).
 - **Nuova regola in CLAUDE.md**: verifiche che può fare solo il proprietario → chiederle in una riga a fine resoconto, intanto continuare lasciando quella parte "in arrivo"/spenta; fermarsi solo per rischio dati/sicurezza, controlli falliti non risolvibili, decisioni che cambiano qualcosa di approvato.
 - Prossimo: prove del proprietario (6 del report + intestazioni fisse + ritratto), poi unione in `main` con ok.
+
+
+## Correzione: ritratto sul sito (02/12/2026, v0.14.1+14, branch `fix/ritratto-web`)
+Problema (trovato dal proprietario): sul sito il caricamento falliva con MissingPluginException → veniva chiamata la versione "telefono" dei plugin.
+Confronto con AmaterasuTrip (sola lettura):
+- **Librerie**: identiche (firebase_storage 13.6.1 / firebase_storage_web 3.11.13, image_picker 1.2.4 / image_picker_for_web 3.1.1); nessuna configurazione web in più.
+- **Scelta**: Amaterasu sul web apre il picker **direttamente dal clic** (dialogo apposito, nessuna attesa prima); qualità 90, **senza** maxWidth/maxHeight; su telefono anche fotocamera e recupero della foto persa.
+- **Invio**: come noi, `readAsBytes` + `putData` (nessun `putFile`, nessun file locale) → adatto al web. Amaterasu usa un nome di file nuovo a ogni caricamento e salva indirizzo e percorso nel profilo Firestore.
+- **Errori/annullamento**: scelta annullata = niente; errore = messaggio; limite 5 MB nelle regole.
+- **Foto**: `Image.network` con `errorBuilder` → immagine di riserva (già ripreso in v0.12.0).
+**Causa vera in Atlas**: non il codice, ma la **cache di compilazione** (`.dart_tool/flutter_build`): il registro dei plugin web dell'app era stato creato prima di aggiungere firebase_storage e image_picker e non era stato rigenerato → nel sito pubblicato i plugin web non venivano registrati (in `main.dart.js` c'era solo il canale "telefono").
+Fatto:
+- `flutter clean` e ricompilazione: il registro ora contiene FirebaseStorageWeb e ImagePickerPlugin. Da ora `flutter clean` prima di ogni pubblicazione (CLAUDE.md).
+- Come Amaterasu: la finestra di scelta parte **subito dal clic** (nessuna attesa prima).
+- Rimpicciolimento tenuto (512 px, qualità 80): **funziona nel browser** (image_picker_for_web usa il canvas).
+- Log degli errori con **codice e messaggio** (`core/utils/error_description.dart`), non il nome compresso del tipo.
+- **Provato in Chrome sul computer** con gli emulatori di Auth e Storage e le regole vere: immagine 2500×2500 da 20,5 MB → inviata ridotta a 792 KB (image/png, no-cache), foto visibile subito; "Rimuovi" → torna il ritratto di riserva e il file sparisce. Nessun errore.
+- Nota: una PNG "rumorosa" a 512 px pesa ~0,8 MB, vicina al limite di 1 MB; le foto vere (JPEG) pesano molto meno. Se una PNG supera il limite compare "immagine troppo pesante".
+- Test 56/56.
