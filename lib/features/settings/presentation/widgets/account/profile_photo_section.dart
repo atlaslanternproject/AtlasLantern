@@ -1,12 +1,15 @@
 // Contenuto della card "Ritratto" in Profilo: anteprima, "Scegli immagine",
 // "Rimuovi". Visibile solo con FeatureFlags.profilePhotoEnabled (Storage attivo).
-// Limiti (512 px, 1 MB, JPEG/PNG/WebP) in profile_photo_repository.dart.
+// Scelta + ritaglio a cerchio con il componente unico (core/media/pick_image_flow.dart);
+// si salva un JPEG quadrato 512 px qualità 85, meno di 1 MB (profile_photo_repository.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
+import '../../../../../core/media/pick_image_flow.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/utils/error_description.dart';
+import '../../../../../core/widgets/media/atlas_crop_shape.dart';
 import '../../../../../core/widgets/profile/profile_avatar.dart';
 import '../../../../profile/data/profile_photo_repository.dart';
 import '../../../../profile/providers/profile_photo_provider.dart';
@@ -50,15 +53,12 @@ class _ProfilePhotoSectionState extends ConsumerState<ProfilePhotoSection> {
     }
   }
 
-  void _choose() {
-    // Come AmaterasuTrip: la finestra di scelta parte SUBITO dal clic, senza
-    // nessuna attesa prima (sul web il browser può bloccarla se non è "dal clic").
+  Future<void> _choose() async {
     final repo = ref.read(profilePhotoRepositoryProvider);
-    final picking = repo.pickPhoto();
-    _run(() async {
-      final file = await picking;
-      if (file != null) await repo.uploadPhoto(file); // null = scelta annullata
-    });
+    // Pop-up di spiegazione, scelta, ritaglio: null = annullato in un punto qualsiasi.
+    final jpeg = await pickAndCropImage(context, shape: AtlasCropShape.portrait);
+    if (jpeg == null || !mounted) return;
+    await _run(() => repo.uploadPhoto(jpeg));
   }
 
   void _remove() {

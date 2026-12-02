@@ -1,5 +1,5 @@
-// Sottopagina Impostazioni > Dati e privacy: Informativa privacy, Backup ed
-// esportazione, Importa.
+// Sottopagina Impostazioni > Dati e privacy: Informativa privacy, Permessi
+// (permissions_settings_page.dart), Backup ed esportazione, Importa.
 // Informativa: pagina pronta (privacy_policy_page.dart), "in arrivo" finché il
 // proprietario non approva la bozza (FeatureFlags.privacyPolicyApproved).
 // Backup ed Importa restano "in arrivo" (arriveranno con i personaggi).
@@ -28,6 +28,12 @@ class DataPrivacySettingsPage extends StatelessWidget {
           // "In arrivo" finché il proprietario non approva il testo.
           comingSoon: !FeatureFlags.privacyPolicyApproved,
           onTap: () => context.push(AppRoutes.privacyPolicy),
+        ),
+        AtlasSettingsCard(
+          icon: Icons.verified_user_outlined,
+          title: l10n.dataPermissions,
+          subtitle: l10n.dataPermissionsSubtitle,
+          onTap: () => context.push(AppRoutes.permissionsSettings),
         ),
         AtlasSettingsCard(
           icon: Icons.backup_outlined,

@@ -2,6 +2,22 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.15.0",
+      "date": "2026-12-02",
+      "it": [
+        "Ritaglio delle immagini: dopo la scelta puoi spostare, ingrandire e scegliere la zona del ritratto, poi Conferma o Annulla.",
+        "Prima di aprire galleria o fotocamera l'app spiega cosa succede; se un permesso è negato ti dice come riattivarlo.",
+        "Nuova pagina Permessi in Dati e privacy.",
+        "Il ritratto si salva sempre in JPEG leggero (512 px, molto sotto 1 MB)."
+      ],
+      "en": [
+        "Image cropping: after choosing a picture you can move, zoom and pick the area of your portrait, then Confirm or Cancel.",
+        "Before opening the gallery or camera the app explains what happens; if a permission is denied it tells you how to turn it back on.",
+        "New Permissions page in Data and privacy.",
+        "Portraits are always saved as a light JPEG (512 px, well under 1 MB)."
+      ]
+    },
+    {
       "version": "0.14.1",
       "date": "2026-12-02",
       "it": [

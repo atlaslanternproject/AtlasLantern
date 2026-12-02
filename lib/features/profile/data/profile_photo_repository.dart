@@ -1,28 +1,20 @@
-// Ritratto del profilo su Cloud Storage (sotto-passo 8): un solo file per utente
-// in users/{uid}/profile/avatar. L'immagine viene rimpicciolita PRIMA dell'invio
-// (image_picker: 512 px, qualità 80) e non può superare maxPhotoBytes (come storage.rules).
-// Attivo solo con Storage acceso in console e regole pubblicate (FeatureFlags.profilePhotoEnabled).
+// Ritratto del profilo su Cloud Storage: un solo file per utente in
+// users/{uid}/profile/avatar. Riceve il JPEG già ritagliato (qualità 85, 512 px)
+// dal componente unico core/media/pick_image_flow.dart e non può superare
+// maxPhotoBytes (come storage.rules).
+// Attivo solo con FeatureFlags.profilePhotoEnabled (Storage acceso, regole pubblicate).
+import 'dart:typed_data';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:image_picker/image_picker.dart';
 
 /// Limite di dimensione: deve restare uguale a storage.rules (1 MB).
 const int maxPhotoBytes = 1024 * 1024;
 
-/// Lato massimo dell'immagine dopo il ridimensionamento.
-const double photoMaxSide = 512;
-
-enum PhotoError { tooBig, notAnImage, failed }
+enum PhotoError { tooBig, failed }
 
 class PhotoException implements Exception {
   const PhotoException(this.error);
   final PhotoError error;
-}
-
-/// Tipo dell'immagine ammesso dalle regole, oppure null.
-String? allowedPhotoType(String? mimeType) {
-  const allowed = ['image/jpeg', 'image/png', 'image/webp'];
-  return allowed.contains(mimeType) ? mimeType : null;
 }
 
 class ProfilePhotoRepository {
@@ -45,27 +37,15 @@ class ProfilePhotoRepository {
     }
   }
 
-  /// Apre la galleria / la scelta del file; null se l'utente annulla.
-  Future<XFile?> pickPhoto() {
-    return ImagePicker().pickImage(
-      source: ImageSource.gallery,
-      maxWidth: photoMaxSide,
-      maxHeight: photoMaxSide,
-      imageQuality: 80,
-    );
-  }
-
-  Future<void> uploadPhoto(XFile file) async {
+  /// Invia il ritratto: [jpeg] arriva sempre dal ritaglio (JPEG qualità 85).
+  Future<void> uploadPhoto(Uint8List jpeg) async {
     final uid = _auth.currentUser?.uid;
     if (uid == null) throw const PhotoException(PhotoError.failed);
-    final type = allowedPhotoType(file.mimeType) ??
-        (file.name.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg');
-    final bytes = await file.readAsBytes();
-    if (bytes.length >= maxPhotoBytes) throw const PhotoException(PhotoError.tooBig);
+    if (jpeg.length >= maxPhotoBytes) throw const PhotoException(PhotoError.tooBig);
     // no-cache: il browser ricontrolla la foto (il nome del file non cambia mai).
     await _avatar(uid).putData(
-      bytes,
-      SettableMetadata(contentType: type, cacheControl: 'no-cache'),
+      jpeg,
+      SettableMetadata(contentType: 'image/jpeg', cacheControl: 'no-cache'),
     );
   }
 

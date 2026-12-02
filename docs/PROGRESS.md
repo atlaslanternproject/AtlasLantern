@@ -372,3 +372,21 @@ Fatto:
 - **Provato in Chrome sul computer** con gli emulatori di Auth e Storage e le regole vere: immagine 2500×2500 da 20,5 MB → inviata ridotta a 792 KB (image/png, no-cache), foto visibile subito; "Rimuovi" → torna il ritratto di riserva e il file sparisce. Nessun errore.
 - Nota: una PNG "rumorosa" a 512 px pesa ~0,8 MB, vicina al limite di 1 MB; le foto vere (JPEG) pesano molto meno. Se una PNG supera il limite compare "immagine troppo pesante".
 - Test 56/56.
+
+
+## Sotto-passo: ritaglio delle immagini + permessi (02/12/2026, v0.15.0+15, branch `fix/ritratto-web`)
+Prova del ritratto v0.14.1 da parte del proprietario: **da confermare** (risposta lasciata in bianco).
+Valutazione (regola 1):
+- Esiste già? No: c'era solo la scelta del file dentro il repository del ritratto. Nessun componente di ritaglio.
+- Scelta: **MODULO CONDIVISO** unico per tutte le immagini (ritratti, mappe, campagne): `core/media/pick_image_flow.dart` (pop-up + scelta + ritaglio), `core/widgets/media/atlas_image_cropper.dart` (ritaglio), `core/widgets/media/atlas_crop_shape.dart` (forma decisa da chi chiama), `core/media/image_processing.dart` (JPEG 85).
+- Tocca: ritratto (repository + sezione), Dati e privacy (card Permessi), rotte, Info.plist iOS, traduzioni. Test: JPEG, dimensioni, peso, dati non validi.
+Libreria (nuova): **crop_your_image** 2.0.1 — solo Flutter, uguale su sito e telefono, cerchio e proporzioni fisse già pronti, nessuna configurazione web. Scartata image_cropper: usa le schermate native di Android/iOS e sul web richiede script esterni (Cropper.js) nell'index.html. Più **image** 4.x (solo Dart) per il JPEG qualità 85.
+Permessi (studiati da AmaterasuTrip, sola lettura, riscritti qui):
+- Amaterasu: nessuna libreria di permessi, si appoggia a image_picker; sul web un pop-up spiega prima e la scelta parte dal clic su "Continua"; se negato solo un errore generico; pagina "Permessi" in privacy (Notifiche, Foto, Posizione).
+- Atlas: stesso schema, con in più il messaggio "Permesso negato" + come riattivarlo (Android, iPhone, sito) e la pagina Permessi (galleria, fotocamera, notifiche non usate, posizione non usata, come riattivare).
+- **Sito**: nessun permesso da chiedere: il browser apre la sua finestra dei file (sul telefono offre anche la fotocamera). Serve solo che la scelta parta dal clic (fatto).
+- **Android**: il selettore foto di sistema e l'app fotocamera non chiedono permessi all'app → nessun permesso aggiunto al manifest (CAMERA non dichiarato apposta: se dichiarato, Android lo esigerebbe).
+- **iOS**: aggiunti i testi obbligatori NSPhotoLibraryUsageDescription e NSCameraUsageDescription in Info.plist.
+Fatto: ritaglio con griglia, sposta/ingrandisci, Conferma/Annulla; ritratto quadrato mostrato a cerchio, salvato JPEG 512 px qualità 85; contentType sempre image/jpeg.
+Verifica: analyze pulito, test 59/59, IT/EN 231/231, `git diff --check` ok. **Provato in Chrome** (pagina di prova temporanea, poi cancellata): pop-up → Galleria → file 19,7 MB 3000×2000 → ritaglio a cerchio, spostamento → Conferma → JPEG 512×512 da 338 KB (immagine "rumore", il caso peggiore).
+Da provare sul telefono quando ci sarà l'app installata: fotocamera e permesso negato (sul sito non si possono provare davvero).

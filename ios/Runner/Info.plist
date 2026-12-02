@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>AtlasLantern usa la galleria solo per scegliere il ritratto del profilo.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>AtlasLantern usa la fotocamera solo per scattare il ritratto del profilo.</string>
 </dict>
 </plist>
