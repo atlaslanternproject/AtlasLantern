@@ -5,7 +5,7 @@
 // accesso. Una chiave sul dispositivo ricorda "partito verso Google".
 // Dopo l'accesso il router porta da solo a Home o a "Crea username":
 // qui niente letture da Firestore e niente dati personali nei log.
-// In caso di errore il messaggio mostra il CODICE tecnico (es. auth/...): serve a capire.
+// In caso di errore: riquadro unico (AtlasErrorBox) con il CODICE tecnico (es. auth/...).
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,9 +15,10 @@ import 'package:atlaslantern_flutter/app/app_routes.dart';
 import 'package:atlaslantern_flutter/features/auth/data/google_web_mode.dart';
 import 'package:atlaslantern_flutter/features/auth/providers/auth_controller.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/theme/atlas_palette.dart';
+import '../../../../core/theme/atlas_layout.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
+import '../../../../core/widgets/feedback/atlas_error_box.dart';
 
 class GoogleAuth extends ConsumerStatefulWidget {
   const GoogleAuth({super.key});
@@ -28,6 +29,7 @@ class GoogleAuth extends ConsumerStatefulWidget {
 
 class _GoogleAuthState extends ConsumerState<GoogleAuth> {
   String? error;
+  String? errorCode; // codice tecnico mostrato nel riquadro di errore
 
   @override
   void initState() {
@@ -70,9 +72,10 @@ class _GoogleAuthState extends ConsumerState<GoogleAuth> {
     if (!mounted) return;
     setState(() {
       // Sul web il browser può bloccare la finestra: "Riprova" è un clic, quindi funziona.
+      errorCode = code;
       error = code == 'auth/popup-blocked'
           ? context.l10n.googleAuthBlocked
-          : context.l10n.googleAuthFailedCode(code);
+          : context.l10n.googleAuthFailed;
     });
   }
 
@@ -94,13 +97,10 @@ class _GoogleAuthState extends ConsumerState<GoogleAuth> {
               : Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(
-                      Icons.error_outline,
-                      size: 48,
-                      color: context.atlas.errorBase,
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: AtlasLayout.formMaxWidth),
+                      child: AtlasErrorBox(message: error!, code: errorCode),
                     ),
-                    const SizedBox(height: AtlasSpacing.md),
-                    Text(error!, textAlign: TextAlign.center),
                     const SizedBox(height: AtlasSpacing.lg),
                     ElevatedButton(
                       onPressed: _login,

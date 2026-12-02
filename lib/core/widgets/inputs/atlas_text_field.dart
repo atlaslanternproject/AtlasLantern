@@ -1,3 +1,5 @@
+// Campo di testo comune dell'app: stile dai token del tema (colori, angoli).
+// [maxLength] facoltativo: mostra il contatore dei caratteri (es. username).
 import 'package:flutter/material.dart';
 import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
@@ -8,6 +10,7 @@ class AtlasTextField extends StatelessWidget {
   final TextInputType keyboardType;
   final bool enabled;
   final ValueChanged<String>? onChanged;
+  final int? maxLength; // limite di caratteri (con contatore); null = nessuno
   const AtlasTextField({
     super.key,
     this.controller,
@@ -16,6 +19,7 @@ class AtlasTextField extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.enabled = true,
     this.onChanged,
+    this.maxLength,
   });
   @override
   Widget build(BuildContext context) {
@@ -24,6 +28,7 @@ class AtlasTextField extends StatelessWidget {
       keyboardType: keyboardType,
       enabled: enabled,
       onChanged: onChanged,
+      maxLength: maxLength,
       style: TextStyle(
         color: context.atlas.textPrimary,
       ),

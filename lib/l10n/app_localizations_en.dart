@@ -483,7 +483,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonExit => 'Leave';
 
   @override
-  String get commonTooManyAttempts => 'Too many attempts. Try again in a few minutes.';
+  String get commonTooManyAttempts => 'Too many attempts in a short time: wait a few minutes and try again.';
+
+  @override
+  String commonErrorCode(String code) {
+    return 'Code: $code';
+  }
 
   @override
   String get navHome => 'Home';
@@ -549,34 +554,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authWithDiscord => 'Sign in with Discord';
 
   @override
-  String get authErrorNotFound => 'No adventurer found with these credentials.';
+  String get authErrorNotFound => 'Wrong email or password: check them and try again. If you forgot the password, use “Forgot your password?”.';
 
   @override
-  String get authErrorWrongPassword => 'The secret word does not open the tavern door.';
+  String get authErrorWrongPassword => 'Wrong password: check it and try again, or use “Forgot your password?”.';
 
   @override
-  String get authErrorInvalidEmail => 'This email does not look valid.';
+  String get authErrorInvalidEmail => 'Invalid email: write it in full, for example name@example.com.';
 
   @override
-  String get authErrorDenied => 'Access denied. Try again.';
+  String get authErrorDenied => 'Sign-in failed, maybe because of the connection: check your internet and try again.';
 
   @override
-  String get authErrorFillAll => '⚠️ Fill in all the required fields.';
+  String get authErrorFillAll => 'Some fields are empty: fill in username, email and both passwords.';
 
   @override
-  String get authErrorPasswordsMismatch => '⚠️ The two secret words do not match.';
+  String get authErrorPasswordsMismatch => 'The two passwords are different: type the same one twice.';
 
   @override
-  String get authErrorEmailInUse => '⚠️ An adventurer is already registered with this scroll.';
+  String get authErrorEmailInUse => 'This email already has an account: sign in, or use “Forgot your password?” if you do not remember it.';
 
   @override
-  String get authErrorWeakPassword => '⚠️ The secret word is too weak.';
+  String get authErrorWeakPassword => 'Password too weak: make it longer and add numbers or symbols.';
 
   @override
-  String get authErrorRavenLost => '⚠️ The raven cannot reach this address.';
+  String get authErrorRavenLost => 'Invalid email: write it in full, for example name@example.com.';
 
   @override
-  String get authErrorRegisterFailed => '⚠️ Could not complete the registration.';
+  String get authErrorRegisterFailed => 'Sign-up failed, maybe because of the connection: check your internet and try again.';
 
   @override
   String get authResetTitle => 'Recover password';
@@ -591,13 +596,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authResetFailed => 'Could not send it. Try again.';
 
   @override
-  String get createUsernameTitle => 'Create username';
-
-  @override
   String get createUsernameHeading => 'Choose your adventurer name';
 
   @override
-  String get createUsernameSaveError => 'Could not save the username. Try again.';
+  String get createUsernameSaveError => 'Username not saved, maybe because of the connection: check your internet and try again.';
 
   @override
   String usernameTooShort(int min) {
@@ -628,12 +630,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get googleAuthBlocked => 'The browser blocked the Google window. Press Try again.';
 
   @override
-  String get googleAuthFailed => 'Could not complete the Google sign-in.';
-
-  @override
-  String googleAuthFailedCode(String code) {
-    return 'Google sign-in failed (code: $code). Press Try again; if it happens again, report the code.';
-  }
+  String get googleAuthFailed => 'Google sign-in failed: try again; if it happens again, report the code below.';
 
   @override
   String get loadingProfileError => 'Could not load your profile. Check the connection.';
@@ -651,16 +648,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verifyResend => 'Send the email again';
 
   @override
-  String get verifyNotYet => '⚠️ The scroll is not signed yet. Check your email.';
+  String get verifyNotYet => 'Your email is not verified yet: open the link we sent you (check the spam folder too), then press “I have verified it”.';
 
   @override
-  String get verifyResent => '📜 New scroll sent. Check your inbox.';
+  String get verifyResent => 'Email sent again: check your inbox, and the spam folder too.';
 
   @override
-  String get verifyTooMany => '⚠️ Too many attempts. Try again in a few minutes.';
+  String get verifyTooMany => 'Too many attempts in a short time: wait a few minutes and try again.';
 
   @override
-  String get verifyFailed => '⚠️ Something went wrong. Check the connection and try again.';
+  String get verifyFailed => 'That did not work, maybe because of the connection: check your internet and try again.';
 
   @override
   String get logoutButton => 'Logout';

@@ -3,7 +3,6 @@
 // L'accesso è solo con email (Decisione A). Dopo il login naviga il router.
 // Il dialogo "Recupera password" è in password_reset_dialog.dart.
 import 'package:flutter/material.dart';
-import '../../../../core/theme/atlas_radius.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
 import '../../../../core/l10n/l10n_extension.dart';
@@ -17,6 +16,7 @@ import '../../../../core/widgets/buttons/atlas_discord_button.dart';
 import '../../../../core/widgets/buttons/atlas_google_button.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
 import '../../../../core/widgets/cards/atlas_card.dart';
+import '../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../../core/widgets/common/atlas_divider.dart';
 import '../../../../core/widgets/inputs/atlas_password_field.dart';
 import '../../../../core/widgets/inputs/atlas_text_field.dart';
@@ -33,6 +33,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   String? loginError;
+  String? loginErrorCode; // codice tecnico mostrato nel riquadro di errore
   bool rememberMe = false;
   bool loading = false;
   @override
@@ -43,7 +44,12 @@ class _LoginCardState extends ConsumerState<LoginCard> {
     if (code != null) {
       pendingGoogleRedirectError = null;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) setState(() => loginError = context.l10n.googleAuthFailedCode(code));
+        if (mounted) {
+          setState(() {
+            loginError = context.l10n.googleAuthFailed;
+            loginErrorCode = code;
+          });
+        }
       });
     }
   }
@@ -59,6 +65,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
     setState(() {
       loading = true;
       loginError = null;
+      loginErrorCode = null;
     });
     try {
       await RememberMeStorage.save(rememberMe);
@@ -72,6 +79,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
       debugPrint("ERRORE LOGIN: ${e.code}");
       if (!mounted) return;
       setState(() {
+        loginErrorCode = 'auth/${e.code}';
         loginError = switch (e.code) {
           // Firebase oggi usa soprattutto 'invalid-credential' per email o password sbagliate.
           'invalid-credential' || 'user-not-found' =>
@@ -92,6 +100,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
       if (!mounted) return;
       setState(() {
         loginError = context.l10n.authErrorDenied;
+        loginErrorCode = e.runtimeType.toString();
       });
     } finally {
       if (mounted) {
@@ -144,19 +153,9 @@ class _LoginCardState extends ConsumerState<LoginCard> {
             onChanged: (value) => setState(() => rememberMe = value),
           ),
           if (loginError != null)
-            Container(
-              margin: const EdgeInsets.only(top: AtlasSpacing.sm),
-              padding: const EdgeInsets.all(AtlasSpacing.sm2),
-              decoration: BoxDecoration(
-                color: context.atlas.errorBase.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(AtlasRadius.md),
-              ),
-              child: Text(
-                loginError!,
-                style: TextStyle(
-                  color: context.atlas.textPrimary,
-                ),
-              ),
+            Padding(
+              padding: const EdgeInsets.only(top: AtlasSpacing.sm),
+              child: AtlasErrorBox(message: loginError!, code: loginErrorCode),
             ),
           const SizedBox(height: AtlasSpacing.md),
           AtlasPrimaryButton(

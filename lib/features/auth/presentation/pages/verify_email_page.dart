@@ -8,6 +8,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/atlas_radius.dart';
 import '../../../../core/theme/atlas_spacing.dart';
+import '../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../../core/widgets/layout/atlas_entry_page.dart';
 import '../../../../core/widgets/layout/atlas_hero.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
@@ -24,6 +25,8 @@ class VerifyEmailPage extends ConsumerStatefulWidget {
 class _VerifyEmailPageState
     extends ConsumerState<VerifyEmailPage> {
   String? verifyError;
+  String? verifyCode; // codice tecnico mostrato nel riquadro
+  bool verifyInfo = false; // true = avviso (email reinviata), non errore
   Future<void> checkVerification() async {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) {
@@ -46,6 +49,8 @@ class _VerifyEmailPageState
       setState(() {
         verifyError =
             context.l10n.verifyNotYet;
+        verifyCode = null;
+        verifyInfo = false;
       });
     }
   }
@@ -65,6 +70,8 @@ class _VerifyEmailPageState
     setState(() {
       verifyError =
           context.l10n.verifyResent;
+      verifyCode = null;
+      verifyInfo = true;
     });
   }
   /// Messaggio a schermo per gli errori; nel log solo il codice.
@@ -73,6 +80,8 @@ class _VerifyEmailPageState
     debugPrint("ERRORE VERIFICA EMAIL: $code");
     if (!mounted) return;
     setState(() {
+      verifyCode = e is FirebaseAuthException ? 'auth/$code' : code;
+      verifyInfo = false;
       verifyError = code == 'too-many-requests'
           ? context.l10n.verifyTooMany
           : context.l10n.verifyFailed;
@@ -112,20 +121,7 @@ class _VerifyEmailPageState
             ),
             const SizedBox(height: AtlasSpacing.lg),
             if (verifyError != null) ...[
-              Container(
-                padding: const EdgeInsets.all(AtlasSpacing.sm2),
-                decoration: BoxDecoration(
-                  color: context.atlas.errorBase.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(AtlasRadius.md),
-                  border: Border.all(
-                    color: context.atlas.error.withValues(alpha: 0.40),
-                  ),
-                ),
-                child: Text(
-                  verifyError!,
-                  style: TextStyle(color: context.atlas.textPrimary),
-                ),
-              ),
+              AtlasErrorBox(message: verifyError!, code: verifyCode, info: verifyInfo),
               const SizedBox(height: AtlasSpacing.md),
             ],
             AtlasPrimaryButton(

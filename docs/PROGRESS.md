@@ -440,3 +440,12 @@ Fatto:
 - Gli errori mostrano il codice tecnico (es. `auth/redirect-result-missing`): nella pagina di Google sul computer, nel riquadro di accesso sul telefono.
 **Serve un passo in console (solo il proprietario)**: in Google Cloud → API e servizi → Credenziali → client OAuth "Web client (auto created by Google Service)" → "URI di reindirizzamento autorizzati" → aggiungere `https://atlaslantern.web.app/__/auth/handler`. Controllare anche che `atlaslantern.web.app` sia in Firebase → Authentication → Impostazioni → Domini autorizzati.
 Verifica: analyze pulito, test superati.
+
+
+## Uniformità – sotto-passo 5: riquadro di errore unico e "Crea username" (02/12/2026, v0.20.0+21, branch `feat/uniformita`)
+Valutazione: gli errori erano disegnati a mano in 4 pagine (accesso, registrazione, verifica email, Google) → estratti in un MODULO CONDIVISO `core/widgets/feedback/atlas_error_box.dart`. "Crea username" riscritta con i componenti dell'accesso; al campo comune `AtlasTextField` aggiunto solo `maxLength` facoltativo. Test: `error_box_test.dart` (+ "crea username" nel test del testo al 130%).
+Fatto:
+- `AtlasErrorBox`: icona + messaggio (perché + cosa fare) + "Codice: auth/..." selezionabile; versione "avviso" per "Email inviata di nuovo".
+- Testi di errore riscritti IT/EN in tono semplice (prima avevano il tono da taverna); tolta la chiave `googleAuthFailedCode` (ora il codice sta nel riquadro) e `createUsernameTitle` (non più usata).
+- "Crea username": immagine d'ingresso, riquadro, titolo 26, pulsante principale con attesa, "Esci".
+Verifica: analyze pulito, test superati, chiavi IT/EN allineate, `git diff --check` pulito.

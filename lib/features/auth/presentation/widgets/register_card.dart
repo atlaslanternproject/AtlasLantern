@@ -1,10 +1,8 @@
 // Riquadro di registrazione: username, email, password e conferma.
 // L'username si controlla con UsernameRules prima di creare l'account.
 // "Rimani connesso" (stesso componente del login) si salva prima di email e Google.
-// Nota: file sopra le 200 righe, da dividere nella tappa Uniformità (U5).
 // Dopo la registrazione naviga il router (verso la verifica dell'email).
 import 'package:flutter/material.dart';
-import '../../../../core/theme/atlas_radius.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
 import '../../../../core/l10n/l10n_extension.dart';
@@ -22,6 +20,7 @@ import '../../../../core/widgets/buttons/atlas_discord_button.dart';
 import '../../../../core/widgets/buttons/atlas_google_button.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
 import '../../../../core/widgets/cards/atlas_card.dart';
+import '../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../../core/widgets/common/atlas_divider.dart';
 import '../../../../core/widgets/inputs/atlas_password_field.dart';
 import '../../../../core/widgets/inputs/atlas_text_field.dart';
@@ -38,6 +37,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
   String? registerError;
+  String? registerErrorCode; // codice tecnico mostrato nel riquadro di errore
   bool rememberMe = false;
   @override
   void dispose() {
@@ -98,34 +98,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
           ),
           const SizedBox(height: AtlasSpacing.sm),
           if (registerError != null) ...[
-            Container(
-              padding: const EdgeInsets.all(AtlasSpacing.sm2),
-              decoration: BoxDecoration(
-                color: context.atlas.errorBase.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(AtlasRadius.md),
-                border: Border.all(
-                  color: context.atlas.error.withValues(alpha: 0.40),
-                ),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.warning_amber_rounded,
-                    color: context.atlas.error,
-                  ),
-                  const SizedBox(width: AtlasSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      registerError!,
-                      style: TextStyle(
-                        color: context.atlas.textPrimary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            AtlasErrorBox(message: registerError!, code: registerErrorCode),
             const SizedBox(height: AtlasSpacing.md),
           ],
           AtlasPrimaryButton(
@@ -133,6 +106,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
             onPressed: () async {
               setState(() {
                 registerError = null;
+                registerErrorCode = null;
               });
               if (usernameController.text.trim().isEmpty ||
                   emailController.text.trim().isEmpty ||
@@ -158,7 +132,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               if (usernameProblem != null) {
                 setState(() {
                   registerError =
-                      "⚠️ ${usernameErrorText(context.l10n, usernameProblem)}";
+                      usernameErrorText(context.l10n, usernameProblem);
                 });
                 return;
               }
@@ -178,6 +152,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                 );
                 if (!context.mounted) return;
                 setState(() {
+                  registerErrorCode = 'auth/${e.code}';
                   registerError = switch (e.code) {
                     'email-already-in-use' =>
                       context.l10n.authErrorEmailInUse,
@@ -196,6 +171,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                 setState(() {
                   registerError =
                       context.l10n.authErrorRegisterFailed;
+                  registerErrorCode = e.runtimeType.toString();
                 });
               }
             },

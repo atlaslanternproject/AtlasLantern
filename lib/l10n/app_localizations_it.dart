@@ -483,7 +483,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get commonExit => 'Esci';
 
   @override
-  String get commonTooManyAttempts => 'Troppi tentativi. Riprova tra qualche minuto.';
+  String get commonTooManyAttempts => 'Troppi tentativi in poco tempo: aspetta qualche minuto e riprova.';
+
+  @override
+  String commonErrorCode(String code) {
+    return 'Codice: $code';
+  }
 
   @override
   String get navHome => 'Home';
@@ -549,34 +554,34 @@ class AppLocalizationsIt extends AppLocalizations {
   String get authWithDiscord => 'Accedi con Discord';
 
   @override
-  String get authErrorNotFound => 'Nessun avventuriero trovato con queste credenziali.';
+  String get authErrorNotFound => 'Email o password errate: ricontrolla e riprova. Se non ricordi la password, usa «Password dimenticata?».';
 
   @override
-  String get authErrorWrongPassword => 'La parola segreta non apre la porta della taverna.';
+  String get authErrorWrongPassword => 'Password errata: ricontrollala e riprova, oppure usa «Password dimenticata?».';
 
   @override
-  String get authErrorInvalidEmail => 'Questa email non sembra valida.';
+  String get authErrorInvalidEmail => 'Email non valida: scrivila per intero, per esempio nome@esempio.it.';
 
   @override
-  String get authErrorDenied => 'Accesso negato. Riprova.';
+  String get authErrorDenied => 'Accesso non riuscito, forse per la connessione: controlla internet e riprova.';
 
   @override
-  String get authErrorFillAll => '⚠️ Compila tutti i campi richiesti.';
+  String get authErrorFillAll => 'Mancano dei campi: compila username, email e le due password.';
 
   @override
-  String get authErrorPasswordsMismatch => '⚠️ Le due parole segrete non coincidono.';
+  String get authErrorPasswordsMismatch => 'Le due password sono diverse: riscrivile uguali.';
 
   @override
-  String get authErrorEmailInUse => '⚠️ Un avventuriero è già registrato con questa pergamena.';
+  String get authErrorEmailInUse => 'Questa email ha già un account: accedi, oppure usa «Password dimenticata?» se non ricordi la password.';
 
   @override
-  String get authErrorWeakPassword => '⚠️ La parola segreta è troppo debole.';
+  String get authErrorWeakPassword => 'Password troppo debole: allungala e aggiungi numeri o simboli.';
 
   @override
-  String get authErrorRavenLost => '⚠️ Il corvo non riesce a raggiungere questo indirizzo.';
+  String get authErrorRavenLost => 'Email non valida: scrivila per intero, per esempio nome@esempio.it.';
 
   @override
-  String get authErrorRegisterFailed => '⚠️ Impossibile completare la registrazione.';
+  String get authErrorRegisterFailed => 'Registrazione non riuscita, forse per la connessione: controlla internet e riprova.';
 
   @override
   String get authResetTitle => 'Recupera password';
@@ -591,13 +596,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get authResetFailed => 'Invio non riuscito. Riprova.';
 
   @override
-  String get createUsernameTitle => 'Crea Username';
-
-  @override
   String get createUsernameHeading => 'Scegli il tuo nome avventuriero';
 
   @override
-  String get createUsernameSaveError => 'Impossibile salvare l\'username. Riprova.';
+  String get createUsernameSaveError => 'Username non salvato, forse per la connessione: controlla internet e riprova.';
 
   @override
   String usernameTooShort(int min) {
@@ -628,12 +630,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get googleAuthBlocked => 'Il browser ha bloccato la finestra di Google. Premi Riprova.';
 
   @override
-  String get googleAuthFailed => 'Impossibile completare l\'accesso con Google.';
-
-  @override
-  String googleAuthFailedCode(String code) {
-    return 'Accesso con Google non riuscito (codice: $code). Premi Riprova; se succede ancora, comunica il codice.';
-  }
+  String get googleAuthFailed => 'Accesso con Google non riuscito: riprova; se succede ancora, comunica il codice qui sotto.';
 
   @override
   String get loadingProfileError => 'Impossibile caricare il tuo profilo. Controlla la connessione.';
@@ -651,16 +648,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get verifyResend => 'Reinvia email';
 
   @override
-  String get verifyNotYet => '⚠️ La pergamena non risulta ancora firmata. Controlla la tua email.';
+  String get verifyNotYet => 'L\'email non risulta ancora verificata: apri il link che ti abbiamo mandato (guarda anche nello spam), poi premi «Ho verificato».';
 
   @override
-  String get verifyResent => '📜 Nuova pergamena inviata. Controlla la tua casella email.';
+  String get verifyResent => 'Email inviata di nuovo: controlla la posta, anche nello spam.';
 
   @override
-  String get verifyTooMany => '⚠️ Troppi tentativi. Riprova tra qualche minuto.';
+  String get verifyTooMany => 'Troppi tentativi in poco tempo: aspetta qualche minuto e riprova.';
 
   @override
-  String get verifyFailed => '⚠️ Operazione non riuscita. Controlla la connessione e riprova.';
+  String get verifyFailed => 'Operazione non riuscita, forse per la connessione: controlla internet e riprova.';
 
   @override
   String get logoutButton => 'Logout';
