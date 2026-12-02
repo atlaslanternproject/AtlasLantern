@@ -2,6 +2,24 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.12.0",
+      "date": "2026-12-02",
+      "it": [
+        "Tutti i messaggi e le conferme ora compaiono in una card al centro dello schermo, con \"Ho capito\": si chiudono anche toccando fuori.",
+        "Tema: nuova scelta \"Come il dispositivo\"; il tema chiaro non è più in anteprima.",
+        "Profilo e Account: ora puoi cambiare l'username ed eliminare l'account dall'app.",
+        "Nuova informativa privacy in Impostazioni > Dati e privacy; crediti e licenze dei dadi 3D aggiornati.",
+        "Su computer il testo delle impostazioni occupa tutta la larghezza."
+      ],
+      "en": [
+        "All messages and confirmations now appear in a card in the middle of the screen, with \"Got it\": tap outside to close them too.",
+        "Theme: new \"Same as the device\" choice; the light theme is no longer a preview.",
+        "Profile and Account: you can now change your username and delete your account from the app.",
+        "New privacy notice in Settings > Data and privacy; 3D dice credits and licences updated.",
+        "On computers the settings text now uses the full width."
+      ]
+    },
+    {
       "version": "0.11.0",
       "date": "2026-12-02",
       "it": [

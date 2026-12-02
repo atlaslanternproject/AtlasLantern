@@ -1,17 +1,15 @@
 // Dialogo "Recupera password": invia l'email per reimpostare la password.
-// Gli errori si vedono sotto il campo (prima finivano solo nei log).
-// Aspetto invariato rispetto a prima; testi nei file di traduzione (auth…).
+// Gli errori si vedono sotto il campo; l'esito con il pop-up comune (atlas_popup.dart).
+// Testi nei file di traduzione (auth…).
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import '../../../../core/l10n/l10n_extension.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../providers/auth_controller.dart';
 
 Future<void> showPasswordResetDialog(BuildContext context) {
-  return showDialog(
-    context: context,
-    builder: (_) => const _PasswordResetDialog(),
-  );
+  return showAtlasPopup<void>(context, (_) => const _PasswordResetDialog());
 }
 
 class _PasswordResetDialog extends ConsumerStatefulWidget {
@@ -34,8 +32,7 @@ class _PasswordResetDialogState extends ConsumerState<_PasswordResetDialog> {
   }
 
   Future<void> _send() async {
-    // Preso prima di chiudere il dialogo: dopo il suo context non esiste più.
-    final messenger = ScaffoldMessenger.of(context);
+    // Presi prima di chiudere il pop-up: dopo il suo context non esiste più.
     final navigator = Navigator.of(context);
     final sentText = context.l10n.authResetSent;
     setState(() {
@@ -47,13 +44,9 @@ class _PasswordResetDialogState extends ConsumerState<_PasswordResetDialog> {
           .read(authControllerProvider)
           .sendPasswordReset(email: emailController.text);
       navigator.pop();
-      messenger.showSnackBar(
-        SnackBar(
-          // Con la protezione dall'enumerazione delle email Firebase non dice se
-          // l'email esiste: il messaggio deve valere in entrambi i casi.
-          content: Text(sentText),
-        ),
-      );
+      // Con la protezione dall'enumerazione delle email Firebase non dice se
+      // l'email esiste: il messaggio deve valere in entrambi i casi.
+      if (navigator.mounted) await showAtlasMessage(navigator.context, sentText);
     } on FirebaseAuthException catch (e) {
       debugPrint("RESET PASSWORD ERRORE: ${e.code}");
       if (!mounted) return;
@@ -61,8 +54,7 @@ class _PasswordResetDialogState extends ConsumerState<_PasswordResetDialog> {
         error = switch (e.code) {
           'invalid-email' || 'missing-email' =>
             context.l10n.authErrorInvalidEmail,
-          'too-many-requests' =>
-            context.l10n.commonTooManyAttempts,
+          'too-many-requests' => context.l10n.commonTooManyAttempts,
           _ => context.l10n.authResetFailed,
         };
       });
@@ -77,8 +69,8 @@ class _PasswordResetDialogState extends ConsumerState<_PasswordResetDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      title: Text(context.l10n.authResetTitle),
+    return AtlasPopup(
+      title: context.l10n.authResetTitle,
       content: TextField(
         controller: emailController,
         keyboardType: TextInputType.emailAddress,
@@ -93,9 +85,9 @@ class _PasswordResetDialogState extends ConsumerState<_PasswordResetDialog> {
           onPressed: () => Navigator.pop(context),
           child: Text(context.l10n.commonCancel),
         ),
-        TextButton(
+        AtlasPopupButton(
+          text: context.l10n.commonContinue,
           onPressed: sending ? null : _send,
-          child: Text(context.l10n.commonContinue),
         ),
       ],
     );

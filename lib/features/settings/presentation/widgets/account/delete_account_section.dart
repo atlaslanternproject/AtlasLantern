@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
+import '../../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/widgets/inputs/atlas_password_field.dart';
@@ -34,27 +35,16 @@ class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
     super.dispose();
   }
 
-  Future<bool> _confirm() async {
+  Future<bool> _confirm() {
     final l10n = context.l10n;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.accountDeleteConfirmTitle),
-        content: Text(l10n.accountDeleteConfirmBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(l10n.commonCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(l10n.accountDeleteConfirmYes,
-                style: TextStyle(color: context.atlas.error)),
-          ),
-        ],
-      ),
+    return showAtlasConfirm(
+      context,
+      icon: Icons.warning_amber_rounded,
+      title: l10n.accountDeleteConfirmTitle,
+      message: l10n.accountDeleteConfirmBody,
+      confirmText: l10n.accountDeleteConfirmYes,
+      destructive: true,
     );
-    return ok ?? false;
   }
 
   Future<void> _delete() async {

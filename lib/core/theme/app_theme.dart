@@ -1,4 +1,4 @@
-// Tema dell'app: scuro (predefinito) o chiaro (proposta da approvare), scelto in
+// Tema dell'app: scuro (predefinito), chiaro o come il dispositivo, scelto in
 // Impostazioni > Aspetto. I colori dei widget vengono da AtlasPalette
 // (context.atlas...). [fontFamily]: 'Lexend' se è attivo il carattere per la dislessia.
 import 'package:flutter/material.dart';

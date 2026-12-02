@@ -16,11 +16,11 @@ class AppearanceSettings {
   /// true = tutta l'app con il carattere Lexend.
   final bool dyslexiaFont;
 
-  /// 'dark' o 'light' (sotto-passo 5).
+  /// 'dark' (predefinito), 'light' o 'system' (come il dispositivo).
   final String themeMode;
 
   static const List<int> textScales = [100, 110, 120, 130];
-  static const List<String> themeModes = ['dark', 'light'];
+  static const List<String> themeModes = ['dark', 'light', 'system'];
 
   AppearanceSettings copyWith({
     int? textScale,

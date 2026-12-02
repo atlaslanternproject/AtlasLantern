@@ -113,6 +113,12 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get commonCancel;
 
+  /// No description provided for @commonUnderstood.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get commonUnderstood;
+
   /// Message shown when tapping a feature that is not ready yet (fantasy tone).
   ///
   /// In en, this message translates to:
@@ -542,7 +548,7 @@ abstract class AppLocalizations {
   /// No description provided for @appearanceThemeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Light or dark'**
+  /// **'Dark, light or like the device'**
   String get appearanceThemeSubtitle;
 
   /// No description provided for @appearanceThemeDark.
@@ -554,8 +560,14 @@ abstract class AppLocalizations {
   /// No description provided for @appearanceThemeLight.
   ///
   /// In en, this message translates to:
-  /// **'Light (preview)'**
+  /// **'Light'**
   String get appearanceThemeLight;
+
+  /// No description provided for @appearanceThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the device'**
+  String get appearanceThemeSystem;
 
   /// No description provided for @appearanceTextSize.
   ///
@@ -728,7 +740,7 @@ abstract class AppLocalizations {
   /// No description provided for @infoCreditsBody.
   ///
   /// In en, this message translates to:
-  /// **'AtlasLantern is forged by a small fellowship of players for their own table.\n\nIdea, design, logo, icons and 3D dice: the AtlasLantern team.\n\nBuilt with Flutter and Firebase.'**
+  /// **'AtlasLantern is forged by a small fellowship of players for their own table.\n\nIdea, design, logo and icons: the AtlasLantern team.\n\n3D dice: \"Dungeons and Dragons Dice Set\" by JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, licence CC Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified for AtlasLantern (colours and numbers).\n\nBuilt with Flutter and Firebase.'**
   String get infoCreditsBody;
 
   /// No description provided for @infoLicenses.
@@ -812,7 +824,7 @@ abstract class AppLocalizations {
   /// Full privacy notice text. DRAFT to be approved by the owner.
   ///
   /// In en, this message translates to:
-  /// **'AtlasLantern privacy notice (draft, 1 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by [OWNER: TO BE COMPLETED]. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, or Google).\n• Your username and the date your profile was created.\n• In the future, the portrait you choose to upload.\nOn your device only: language, appearance choices, dice mode, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Hosting). Google may keep technical logs (for example the IP address) to run the service. Data location: TO BE VERIFIED.\n\nWhy we use it\nTo let you sign in and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. When you delete it, your profile and username are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.'**
+  /// **'AtlasLantern privacy notice (2 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by Tommaso Dal Santo (AtlasLantern), the data controller. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, or Google).\n• Your username and the date your profile was created.\n• The portrait you choose to upload, if any (resized by the app, at most 1 MB).\nOn your device only: language, appearance choices, dice mode, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Storage, Hosting). Google may keep technical logs (for example the IP address) to run the service. Data location: European Union (Firestore region eur3, Europe).\n\nWhy we use it\nTo let you sign in and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. You can delete it from Settings > Account: your profile, username and portrait are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.'**
   String get privacyPolicyBody;
 
   /// No description provided for @commonContinue.

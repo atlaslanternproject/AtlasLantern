@@ -62,7 +62,11 @@ class ProfilePhotoRepository {
         (file.name.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg');
     final bytes = await file.readAsBytes();
     if (bytes.length >= maxPhotoBytes) throw const PhotoException(PhotoError.tooBig);
-    await _avatar(uid).putData(bytes, SettableMetadata(contentType: type));
+    // no-cache: il browser ricontrolla la foto (il nome del file non cambia mai).
+    await _avatar(uid).putData(
+      bytes,
+      SettableMetadata(contentType: type, cacheControl: 'no-cache'),
+    );
   }
 
   /// Cancella il ritratto (anche quando si elimina l'account); nessun errore se non c'è.

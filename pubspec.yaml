@@ -17,7 +17,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
 # Regola delle versioni in CLAUDE.md (MAGGIORE.MINORE.CORREZIONE+BUILD). Unica fonte della versione.
-version: 0.11.0+10
+version: 0.12.0+11
 
 environment:
   sdk: ^3.12.2
@@ -83,6 +83,8 @@ flutter:
     - assets/models/dice/
     # Licenza del carattere Lexend (mostrata in Informazioni > Licenze).
     - assets/fonts/lexend/OFL.txt
+    # Ritratto di riserva (come AmaterasuTrip), copiato da risorse/grafica/avatar_fallback.png.
+    - assets/images/profile/
 
   # Carattere per la dislessia (Impostazioni > Aspetto), licenza SIL OFL 1.1.
   fonts:

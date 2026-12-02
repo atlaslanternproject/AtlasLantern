@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
+import '../../../../../core/widgets/profile/profile_avatar.dart';
 import '../../../../profile/data/profile_photo_repository.dart';
 import '../../../../profile/providers/profile_photo_provider.dart';
 
@@ -28,6 +29,10 @@ class _ProfilePhotoSectionState extends ConsumerState<ProfilePhotoSection> {
     });
     try {
       await task(ref.read(profilePhotoRepositoryProvider));
+      // Il file ha sempre lo stesso nome: si toglie dalla memoria la foto
+      // vecchia, così si vede subito quella nuova.
+      final oldUrl = ref.read(profilePhotoUrlProvider).value;
+      if (oldUrl != null) await NetworkImage(oldUrl).evict();
       ref.invalidate(profilePhotoUrlProvider);
     } on PhotoException catch (e) {
       if (mounted) {
@@ -54,12 +59,7 @@ class _ProfilePhotoSectionState extends ConsumerState<ProfilePhotoSection> {
     final url = ref.watch(profilePhotoUrlProvider).value;
     return Column(
       children: [
-        CircleAvatar(
-          radius: 48,
-          backgroundColor: context.atlas.surface,
-          foregroundImage: url == null ? null : NetworkImage(url),
-          child: Icon(Icons.person, size: 48, color: context.atlas.textMuted),
-        ),
+        ProfileAvatar(url: url, size: 96),
         if (_error != null) ...[
           const SizedBox(height: AtlasSpacing.sm),
           Text(_error!, style: TextStyle(color: context.atlas.error)),

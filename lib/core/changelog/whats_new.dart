@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n/l10n_extension.dart';
+import '../widgets/feedback/atlas_popup.dart';
 import '../utils/app_info.dart';
 import 'changelog.dart';
 
@@ -37,21 +38,20 @@ Future<void> checkWhatsNew(BuildContext context, WidgetRef ref) async {
 Future<void> showWhatsNewDialog(BuildContext context, ChangelogEntry entry) {
   final l10n = context.l10n;
   final lines = entry.linesFor(Localizations.localeOf(context).languageCode);
-  return showDialog<void>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(l10n.whatsNewTitle(entry.version)),
-      content: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [for (final line in lines) Text('• $line\n')],
-        ),
+  return showAtlasPopup<void>(
+    context,
+    (popupContext) => AtlasPopup(
+      icon: Icons.new_releases_outlined,
+      title: l10n.whatsNewTitle(entry.version),
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [for (final line in lines) Text('• $line\n')],
       ),
       actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(l10n.whatsNewClose),
+        AtlasPopupButton(
+          text: l10n.whatsNewClose,
+          onPressed: () => Navigator.pop(popupContext),
         ),
       ],
     ),

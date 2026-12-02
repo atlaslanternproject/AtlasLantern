@@ -1,4 +1,6 @@
-# Informativa privacy — BOZZA da rileggere (01/12/2026)
+# Informativa privacy — APPROVATA e attiva dal 02/12/2026 (v0.12.0)
+
+> Completata con le risposte del Questionario 5: titolare "Tommaso Dal Santo (AtlasLantern)", zona dei dati **eur3 (Europa)** letta dalla configurazione di Firestore, nessuna età minima. Il testo in vigore è quello di `privacyPolicyBody` nei file di traduzione; quello qui sotto è la bozza storica.
 
 Non è consulenza legale: è una bozza scritta a partire da cosa fa davvero l'app oggi (codice e regole Firestore). Il proprietario la rilegge e la approva.
 

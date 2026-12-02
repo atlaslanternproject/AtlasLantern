@@ -2,7 +2,7 @@
 // si apre sul posto), Carattere per la dislessia (Lexend, interruttore),
 // Riduci animazioni ("in arrivo" stabile, decisione del 01/12/2026).
 // Le scelte si salvano subito sul dispositivo (appearance_provider.dart).
-// Tema: scuro o chiaro (il chiaro è in anteprima, palette da approvare).
+// Tema: Scuro (predefinito), Chiaro, Come il dispositivo.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
@@ -33,6 +33,11 @@ class _AppearanceSettingsPageState
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final a = ref.watch(appearanceProvider);
+    String themeName(String mode) => switch (mode) {
+          'light' => l10n.appearanceThemeLight,
+          'system' => l10n.appearanceThemeSystem,
+          _ => l10n.appearanceThemeDark,
+        };
     return SettingsSubpage(
       title: l10n.settingsAppearance,
       subtitle: l10n.settingsAppearanceSubtitle,
@@ -40,20 +45,15 @@ class _AppearanceSettingsPageState
         AtlasSettingsCard(
           icon: Icons.dark_mode_outlined,
           title: l10n.appearanceTheme,
-          subtitle: a.themeMode == 'light'
-              ? l10n.appearanceThemeLight
-              : l10n.appearanceThemeDark,
+          subtitle: themeName(a.themeMode),
           expanded: _themeOpen,
           onTap: () => setState(() => _themeOpen = !_themeOpen),
           children: [
-            // Il chiaro è una proposta da approvare: etichetta "anteprima".
             for (final mode in AppearanceSettings.themeModes)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: SettingsOptionTile(
-                  title: mode == 'light'
-                      ? l10n.appearanceThemeLight
-                      : l10n.appearanceThemeDark,
+                  title: themeName(mode),
                   selected: mode == a.themeMode,
                   onTap: () => _save(a.copyWith(themeMode: mode)),
                 ),

@@ -5,16 +5,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
+import '../../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../profile/domain/username_rules.dart';
 import '../../../../profile/presentation/username_error_text.dart';
 import '../../../../profile/providers/user_provider.dart';
 import '../../../provider/account_provider.dart';
 
 Future<void> showChangeUsernameDialog(BuildContext context, String current) {
-  return showDialog<void>(
-    context: context,
-    builder: (_) => _ChangeUsernameDialog(current: current),
-  );
+  return showAtlasPopup<void>(
+      context, (_) => _ChangeUsernameDialog(current: current));
 }
 
 class _ChangeUsernameDialog extends ConsumerStatefulWidget {
@@ -41,7 +40,6 @@ class _ChangeUsernameDialogState extends ConsumerState<_ChangeUsernameDialog> {
     final problem = UsernameRules.check(_controller.text);
     if (problem != null) return setState(() => _error = usernameErrorText(context.l10n, problem));
     final navigator = Navigator.of(context);
-    final messenger = ScaffoldMessenger.of(context);
     final done = context.l10n.profileUsernameChanged;
     setState(() {
       _saving = true;
@@ -53,7 +51,7 @@ class _ChangeUsernameDialogState extends ConsumerState<_ChangeUsernameDialog> {
           .changeUsername(newUsername: _controller.text);
       ref.invalidate(usernameProvider);
       navigator.pop();
-      messenger.showSnackBar(SnackBar(content: Text(done)));
+      if (navigator.mounted) await showAtlasMessage(navigator.context, done);
     } on UsernameException catch (e) {
       if (mounted) setState(() => _error = usernameErrorText(context.l10n, e.error));
     } catch (e) {
@@ -67,8 +65,8 @@ class _ChangeUsernameDialogState extends ConsumerState<_ChangeUsernameDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AlertDialog(
-      title: Text(l10n.profileUsernameChangeTitle),
+    return AtlasPopup(
+      title: l10n.profileUsernameChangeTitle,
       content: TextField(
         controller: _controller,
         maxLength: UsernameRules.maxLength,
@@ -83,9 +81,9 @@ class _ChangeUsernameDialogState extends ConsumerState<_ChangeUsernameDialog> {
           onPressed: () => Navigator.pop(context),
           child: Text(l10n.commonCancel),
         ),
-        TextButton(
+        AtlasPopupButton(
+          text: l10n.commonConfirm,
           onPressed: _saving ? null : _save,
-          child: Text(l10n.commonConfirm),
         ),
       ],
     );

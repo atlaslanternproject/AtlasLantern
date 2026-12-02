@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
+import '../../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/widgets/buttons/atlas_primary_button.dart';
@@ -50,7 +51,6 @@ class _ChangePasswordFormState extends ConsumerState<ChangePasswordForm> {
   Future<void> _save() async {
     final problem = checkNewPassword(_new.text, _confirm.text);
     if (problem != null) return setState(() => _error = problem);
-    final messenger = ScaffoldMessenger.of(context);
     final done = context.l10n.accountPasswordChanged;
     setState(() {
       _saving = true;
@@ -64,7 +64,7 @@ class _ChangePasswordFormState extends ConsumerState<ChangePasswordForm> {
       for (final c in [_current, _new, _confirm]) {
         c.clear();
       }
-      messenger.showSnackBar(SnackBar(content: Text(done)));
+      if (mounted) await showAtlasMessage(context, done);
     } on FirebaseAuthException catch (e) {
       debugPrint('CAMBIO PASSWORD ERRORE: ${e.code}');
       if (mounted) setState(() => _error = passwordErrorFromCode(e.code));
@@ -74,13 +74,12 @@ class _ChangePasswordFormState extends ConsumerState<ChangePasswordForm> {
   }
 
   Future<void> _sendReset() async {
-    final messenger = ScaffoldMessenger.of(context);
     final sent = context.l10n.accountPasswordResetSent;
     await ref
         .read(authControllerProvider)
         .sendPasswordReset(email: widget.email)
         .catchError((Object e) => debugPrint('RESET ERRORE: ${e.runtimeType}'));
-    messenger.showSnackBar(SnackBar(content: Text(sent)));
+    if (mounted) await showAtlasMessage(context, sent);
   }
 
   @override

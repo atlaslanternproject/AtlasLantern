@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/app_routes.dart';
 import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/utils/app_info.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
@@ -27,7 +28,6 @@ class _InformationSettingsPageState
 
   Future<void> _email(SupportKind kind, String version, String build) async {
     final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
     final info = supportTechnicalInfo(
       version: version,
       build: build,
@@ -41,11 +41,9 @@ class _InformationSettingsPageState
           '\n\n—\n$info',
     );
     final opened = await openSupportEmail(uri);
-    if (!opened) {
+    if (!opened && mounted) {
       // Nessuna app di posta: si mostra l'indirizzo da copiare.
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.supportNoMailApp(supportEmailAddress))),
-      );
+      await showAtlasMessage(context, l10n.supportNoMailApp(supportEmailAddress));
     }
   }
 

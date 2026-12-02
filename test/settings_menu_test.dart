@@ -59,12 +59,28 @@ void main() {
   testWidgets('una card apre la sua sottopagina; le voci non pronte avvisano',
       (tester) async {
     await _pumpSettings(tester);
-    await tester.tap(find.text('Account'));
+    await tester.tap(find.text('Aspetto'));
     await tester.pumpAndSettle();
-    expect(find.text('Elimina account'), findsOneWidget);
+    expect(find.text('Riduci animazioni'), findsOneWidget);
 
-    await tester.tap(find.text('Elimina account'));
-    await tester.pump();
+    // Pop-up comune: card al centro con "Ho capito", si chiude con il pulsante.
+    await tester.tap(find.text('Riduci animazioni'));
+    await tester.pumpAndSettle();
     expect(find.textContaining('Funzionalità in arrivo'), findsOneWidget);
+    expect(find.byType(SnackBar), findsNothing);
+    await tester.tap(find.text('Ho capito'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Funzionalità in arrivo'), findsNothing);
+  });
+
+  testWidgets('pop-up comune: si chiude anche toccando fuori', (tester) async {
+    await _pumpSettings(tester);
+    await tester.tap(find.text('Notifiche'));
+    await tester.pumpAndSettle();
+    expect(find.text('Le notifiche arriveranno con le campagne.'),
+        findsOneWidget);
+    await tester.tapAt(const Offset(5, 5)); // fuori dalla card
+    await tester.pumpAndSettle();
+    expect(find.text('Le notifiche arriveranno con le campagne.'), findsNothing);
   });
 }

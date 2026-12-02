@@ -18,6 +18,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get commonCancel => 'Annulla';
 
   @override
+  String get commonUnderstood => 'Ho capito';
+
+  @override
   String get commonComingSoon => 'Funzionalità in arrivo nelle prossime versioni: gli scribi ci stanno lavorando.';
 
   @override
@@ -233,13 +236,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appearanceTheme => 'Tema';
 
   @override
-  String get appearanceThemeSubtitle => 'Chiaro o scuro';
+  String get appearanceThemeSubtitle => 'Scuro, chiaro o come il dispositivo';
 
   @override
   String get appearanceThemeDark => 'Scuro';
 
   @override
-  String get appearanceThemeLight => 'Chiaro (anteprima)';
+  String get appearanceThemeLight => 'Chiaro';
+
+  @override
+  String get appearanceThemeSystem => 'Come il dispositivo';
 
   @override
   String get appearanceTextSize => 'Dimensione del testo';
@@ -332,7 +338,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get infoCreditsSubtitle => 'Chi ha forgiato AtlasLantern';
 
   @override
-  String get infoCreditsBody => 'AtlasLantern è forgiata da una piccola compagnia di giocatori per il proprio tavolo.\n\nIdea, progetto, logo, icone e dadi 3D: il team di AtlasLantern.\n\nRealizzata con Flutter e Firebase.';
+  String get infoCreditsBody => 'AtlasLantern è forgiata da una piccola compagnia di giocatori per il proprio tavolo.\n\nIdea, progetto, logo e icone: il team di AtlasLantern.\n\nDadi 3D: \"Dungeons and Dragons Dice Set\" di JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, licenza CC Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Modificati per AtlasLantern (colori e numeri).\n\nRealizzata con Flutter e Firebase.';
 
   @override
   String get infoLicenses => 'Licenze';
@@ -378,7 +384,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get whatsNewClose => 'Avanti, avventuriero!';
 
   @override
-  String get privacyPolicyBody => 'Informativa privacy di AtlasLantern (bozza del 1° dicembre 2026)\n\nChi siamo\nAtlasLantern è un\'app gratuita per gruppi di gioco, gestita da [TITOLARE: DA COMPLETARE]. Contatto: atlaslanternproject@gmail.com.\n\nQuali dati raccogliamo\n• Il tuo indirizzo email e come accedi (email e password, oppure Google).\n• Il tuo username e la data di creazione del profilo.\n• In futuro, il ritratto che scegli di caricare.\nSolo sul tuo dispositivo: lingua, scelte di aspetto, modalità dei dadi, \"Rimani connesso\" e l\'ultima versione di cui hai visto le novità.\n\nCosa non facciamo mai\nNiente pubblicità, niente profilazione, niente vendita dei dati, niente intelligenza artificiale.\n\nDove stanno i dati\nSui servizi Google Firebase (Authentication, Firestore, Hosting). Google può conservare registri tecnici (per esempio l\'indirizzo IP) per far funzionare il servizio. Zona dei dati: DA VERIFICARE.\n\nPerché li usiamo\nPer farti accedere e per mostrare il tuo username agli altri giocatori. Base giuridica: fornirti il servizio che chiedi.\n\nChi li vede\nGli altri giocatori vedono il tuo username. Email e profilo li vedi solo tu (e il titolare, quando chiedi assistenza).\n\nPer quanto li teniamo\nFinché hai l\'account. Quando lo elimini, profilo e username vengono cancellati.\n\nI tuoi diritti\nPuoi chiedere di vedere, correggere, cancellare o ricevere una copia dei tuoi dati, e opporti al loro uso, scrivendo all\'indirizzo di contatto. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.\n\nEmail all\'assistenza\nSe ci scrivi, riceviamo il tuo indirizzo email e quello che scrivi; l\'app aggiunge solo versione, lingua e piattaforma.';
+  String get privacyPolicyBody => 'Informativa privacy di AtlasLantern (2 dicembre 2026)\n\nChi siamo\nAtlasLantern è un\'app gratuita per gruppi di gioco, gestita da Tommaso Dal Santo (AtlasLantern), titolare del trattamento. Contatto: atlaslanternproject@gmail.com.\n\nQuali dati raccogliamo\n• Il tuo indirizzo email e come accedi (email e password, oppure Google).\n• Il tuo username e la data di creazione del profilo.\n• Il ritratto che scegli di caricare, se lo carichi (ridotto dall\'app, al massimo 1 MB).\nSolo sul tuo dispositivo: lingua, scelte di aspetto, modalità dei dadi, \"Rimani connesso\" e l\'ultima versione di cui hai visto le novità.\n\nCosa non facciamo mai\nNiente pubblicità, niente profilazione, niente vendita dei dati, niente intelligenza artificiale.\n\nDove stanno i dati\nSui servizi Google Firebase (Authentication, Firestore, Storage, Hosting). Google può conservare registri tecnici (per esempio l\'indirizzo IP) per far funzionare il servizio. Zona dei dati: Unione Europea (zona Firestore eur3, Europa).\n\nPerché li usiamo\nPer farti accedere e per mostrare il tuo username agli altri giocatori. Base giuridica: fornirti il servizio che chiedi.\n\nChi li vede\nGli altri giocatori vedono il tuo username. Email e profilo li vedi solo tu (e il titolare, quando chiedi assistenza).\n\nPer quanto li teniamo\nFinché hai l\'account. Puoi eliminarlo da Impostazioni > Account: profilo, username e ritratto vengono cancellati.\n\nI tuoi diritti\nPuoi chiedere di vedere, correggere, cancellare o ricevere una copia dei tuoi dati, e opporti al loro uso, scrivendo all\'indirizzo di contatto. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.\n\nEmail all\'assistenza\nSe ci scrivi, riceviamo il tuo indirizzo email e quello che scrivi; l\'app aggiunge solo versione, lingua e piattaforma.';
 
   @override
   String get commonContinue => 'Continua';

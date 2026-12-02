@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/dice/dice_provider.dart';
 import '../../../../../core/dice/dice_type.dart';
 import '../../../../../core/theme/atlas_palette.dart';
+import '../../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../provider/settings_provider.dart';
 import '../../../../../core/dice/dice_mode.dart';
 import '../../../../../core/dice/dice_type_provider.dart';
@@ -41,9 +42,9 @@ class _DiceTestSectionState
     final controller =
         TextEditingController();
     String? error;
-    showDialog(
-      context: context,
-      builder: (context) {
+    showAtlasPopup<void>(
+      context,
+      (context) {
         return StatefulBuilder(
           builder: (
             context,
@@ -60,25 +61,10 @@ class _DiceTestSectionState
                   DiceType.d20 => 20,
                   DiceType.d100 => 100,
                 };
-            return AlertDialog(
-              backgroundColor:
-                  context.atlas.diceDialog,
-              shape:
-                  RoundedRectangleBorder(
-                    borderRadius:
-                        BorderRadius.circular(20),
-                  ),
+            // Cornice: pop-up comune (atlas_popup.dart); logica invariata.
+            return AtlasPopup(
               title:
-                  Text(
-                    context.l10n.diceTestEnterRoll(selectedDice.name),
-                    style:
-                        TextStyle(
-                      color:
-                          context.atlas.textPrimary,
-                      fontWeight:
-                          FontWeight.bold,
-                    ),
-                  ),
+                  context.l10n.diceTestEnterRoll(selectedDice.name),
               content:
                   TextField(
                     controller:
@@ -115,7 +101,8 @@ class _DiceTestSectionState
                     context.l10n.commonCancel,
                   ),
                 ),
-                ElevatedButton(
+                AtlasPopupButton(
+                  text: context.l10n.commonConfirm,
                   onPressed: () {
                     final value =
                         int.tryParse(
@@ -136,10 +123,6 @@ class _DiceTestSectionState
                     });
                     Navigator.pop(context);
                   },
-                  child:
-                      Text(
-                    context.l10n.commonConfirm,
-                  ),
                 ),
               ],
             );

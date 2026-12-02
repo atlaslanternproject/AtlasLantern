@@ -1,12 +1,11 @@
 // Palette di AtlasLantern dentro il tema: UNICA fonte dei colori dei widget
 // (si usa con context.atlas.nomeRuolo). Due versioni:
 // - dark: ESATTAMENTE i colori usati fino alla v0.6.0 (aspetto invariato);
-// - light: proposta del 01/12/2026, ricavata dalla palette Atlas (ghiaccio + blu + oro),
-//   DA APPROVARE (docs/audit/REPORT-IMPOSTAZIONI-L10N.md).
+// - light: ricavata dalla palette Atlas (ghiaccio + blu + oro), APPROVATA il 02/12/2026.
 // Se un colore non va bene: cambiarlo qui, vale per tutta l'app.
 // Nota: dialogSurface, panelSurface, diceStage, diceDialog e navBar nello scuro sono
-// 5 superfici quasi uguali tenute separate per non cambiare l'aspetto: unificarle è
-// una proposta della tabella di coerenza (tappa Uniformità).
+// 5 superfici quasi uguali tenute separate per non cambiare l'aspetto: si unificano
+// nella tappa Uniformità (decisione del 02/12/2026).
 import 'package:flutter/material.dart';
 import 'atlas_colors.dart';
 
@@ -91,7 +90,7 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
     shadow: Colors.black,
   );
 
-  /// Chiaro: PROPOSTA da approvare (ghiaccio, blu Atlas scurito per il contrasto,
+  /// Chiaro: approvato il 02/12/2026 (ghiaccio, blu Atlas scurito per il contrasto,
   /// oro scurito per leggersi sul bianco).
   static const light = AtlasPalette(
     background: Color(0xFFF3F7FB),

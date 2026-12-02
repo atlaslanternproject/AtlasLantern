@@ -7,11 +7,11 @@ class FeatureFlags {
 
   /// Informativa privacy: testo in bozza (docs/decisioni/INFORMATIVA-PRIVACY-BOZZA.md).
   /// true dopo l'ok del proprietario sul testo.
-  static const bool privacyPolicyApproved = false;
+  static const bool privacyPolicyApproved = true; // approvata il 02/12/2026
 
   /// Cambio username ed eliminazione account: servono le regole Firestore nuove (S13).
   /// true dopo l'ok del proprietario E la pubblicazione delle regole.
-  static const bool accountRulesPublished = false;
+  static const bool accountRulesPublished = true; // regole S13 pubblicate il 02/12/2026
 
   /// Ritratto del profilo: serve Cloud Storage attivo + regole di Storage pubblicate.
   /// true dopo l'attivazione in console E la pubblicazione delle regole.

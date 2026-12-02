@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
@@ -25,11 +26,11 @@ class _LanguageSettingsPageState extends ConsumerState<LanguageSettingsPage> {
   late String _selected = ref.read(languageProvider).languageCode;
 
   Future<void> _confirm() async {
-    final messenger = ScaffoldMessenger.of(context);
     await ref.read(languageProvider.notifier).setLanguage(_selected);
     if (!mounted) return;
-    // Il messaggio esce già nella lingua nuova.
-    messenger.showSnackBar(SnackBar(content: Text(context.l10n.languageSaved)));
+    // Il messaggio esce già nella lingua nuova (aspetta il disegno con la lingua nuova).
+    await WidgetsBinding.instance.endOfFrame;
+    if (mounted) await showAtlasMessage(context, context.l10n.languageSaved);
   }
 
   @override

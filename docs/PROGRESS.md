@@ -319,3 +319,17 @@ Fatto: `storage.rules` (**NON pubblicate**; solo `users/{uid}/profile/avatar`, i
 ## Sotto-passo 9: spostamento dei testi rimasti nei file di traduzione (02/12/2026, v0.11.0+10)
 Valutazione: i ~111 testi dell'audit (in parte già spostati nei sotto-passi 1–8) → **77 chiavi nuove** con prefisso di zona (`common…`, `nav…`, `auth…`, `createUsername…`, `username…`, `googleAuth…`, `loading…`, `verify…`, `logout…`, `dice…`); italiano **identico** a prima (tono fantasy ed emoji compresi), inglese scritto nuovo con lo stesso tono. Tocca 20 file (anche i widget dei dadi: solo i testi). Test: chiavi IT/EN + nuovo controllo "nessun testo scritto a mano".
 Fatto: accesso, registrazione, recupero password, verifica email, crea username, accesso Google, attesa, barra in basso e segnaposto della Home, logout, modalità e test dei dadi, scelta del dado; messaggi dell'username con i limiti come segnaposto; `AtlasPasswordField`/`AtlasDivider` con testo predefinito tradotto; un messaggio letto dopo un'attesa spostato prima (avviso dell'analisi). Restano in italiano solo 2 file dei dadi mai usati (Riordino dadi) e il testo legale delle licenze (bilingue). Test 50/50.
+
+
+## Sotto-passo "Questionario 5": risposte al report (02/12/2026, v0.12.0+11)
+Valutazione: tutto su moduli esistenti → **modificati**; nuovi moduli unici `AtlasPopup` (tutti i pop-up) e `ProfileAvatar` (ritratto con riserva). Tocca tema, Profilo/Account, Informazioni, Dati e privacy, 10 punti con pop-up, regole Firestore (pubblicate con ok). Test: pop-up unico, menu, interruttori.
+Fatto:
+- Decisioni: `docs/decisioni/QUESTIONARIO-5.md`.
+- **Tema**: palette chiara approvata; terza scelta "Come il dispositivo"; predefinito Scuro. Le 5 superfici scure si unificano in Uniformità.
+- **Regole Firestore S13 pubblicate** (ok del proprietario; prove 45/45 subito prima) → accesi cambio username ed eliminazione dell'account.
+- **Informativa** completata (titolare, zona eur3 = Europa, nessuna età minima) e attivata.
+- **Crediti e Licenze**: dadi 3D "Dungeons and Dragons Dice Set" di JayDesigns3D, CC BY 4.0, link, "modificati per AtlasLantern (colori e numeri)"; tolto "creati dal proprietario".
+- **Pop-up**: un solo componente `lib/core/widgets/feedback/atlas_popup.dart` (card al centro, "Ho capito", si chiude toccando fuori) per in arrivo, conferme, messaggi, moduli (recupero password, cambio username, test dei dadi: solo la cornice), Novità, logout, eliminazione. Nessuna SnackBar/AlertDialog altrove (test).
+- **Informazioni da computer**: il contenuto delle card che si aprono occupa tutta la larghezza, allineato a sinistra (`AtlasSettingsCard`: vale per tutte le sottopagine). Verificato con foto a 1.280 px.
+- **Ritratto**: come Amaterasu, immagine di riserva `assets/images/profile/avatar_fallback.png` anche se la foto non si carica (`ProfileAvatar`); foto caricata con `no-cache` e memoria svuotata dopo il cambio. Da Amaterasu NON ripreso ora: indirizzo della foto salvato nel profilo Firestore (serve una regola nuova; utile quando le foto saranno negli elenchi). **Ritratto ancora spento**: si accende dopo "Storage attivo" del proprietario (regole Storage: ok già dato).
+- Test 52/52.

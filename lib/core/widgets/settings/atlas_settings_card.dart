@@ -111,7 +111,12 @@ class AtlasSettingsCard extends StatelessWidget {
                       AtlasSpacing.md,
                       AtlasSpacing.md,
                     ),
-                    child: Column(children: children),
+                    // Tutta la larghezza della card, allineato a sinistra
+                    // (prima il testo era centrato e stretto su computer).
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: children,
+                    ),
                   ),
               ],
             ),
