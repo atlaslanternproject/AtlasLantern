@@ -1,4 +1,4 @@
-// Pagina "Scegli il dado": carosello dei dadi 3D.
+// Pagina context.l10n.diceChooseTitle: carosello dei dadi 3D.
 // Modifica del 01/12/2026 (eccezione approvata sul modulo dadi): solo il web
 // (scorrimento col mouse e trascinamento non catturato dal 3D). Telefono invariato.
 // Misure adattive (tablet/computer) e dado di partenza: dice_carousel_layout.dart.
@@ -6,6 +6,7 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
+import '../../../core/l10n/l10n_extension.dart';
 import '../../theme/atlas_palette.dart';
 import '../dice_type.dart';
 import 'dice_carousel_layout.dart';
@@ -101,7 +102,7 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
           children: [
             const SizedBox(height: 30),
             Text(
-              "Scegli il dado",
+              context.l10n.diceChooseTitle,
               style: TextStyle(
                 color: context.atlas.textPrimary,
                 fontSize: 30,
@@ -191,7 +192,7 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
                 widget.onSelected(currentDice);
                 Navigator.pop(context);
               },
-              child: const Text("Conferma"),
+              child: Text(context.l10n.commonConfirm),
             ),
             const SizedBox(height: 40),
           ],

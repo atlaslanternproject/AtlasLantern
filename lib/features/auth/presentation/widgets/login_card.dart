@@ -3,6 +3,7 @@
 // L'accesso è solo con email (Decisione A). Dopo il login naviga il router.
 // Il dialogo "Recupera password" è in password_reset_dialog.dart.
 import 'package:flutter/material.dart';
+import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -57,15 +58,15 @@ class _LoginCardState extends ConsumerState<LoginCard> {
         loginError = switch (e.code) {
           // Firebase oggi usa soprattutto 'invalid-credential' per email o password sbagliate.
           'invalid-credential' || 'user-not-found' =>
-            'Nessun avventuriero trovato con queste credenziali.',
+            context.l10n.authErrorNotFound,
           'wrong-password' =>
-            'La parola segreta non apre la porta della taverna.',
+            context.l10n.authErrorWrongPassword,
           'invalid-email' =>
-            'Questa email non sembra valida.',
+            context.l10n.authErrorInvalidEmail,
           'too-many-requests' =>
-            'Troppi tentativi. Riprova tra qualche minuto.',
+            context.l10n.commonTooManyAttempts,
           _ =>
-            'Accesso negato. Riprova.',
+            context.l10n.authErrorDenied,
         };
       });
     } catch (e) {
@@ -73,7 +74,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
       debugPrint("ERRORE LOGIN: ${e.runtimeType}");
       if (!mounted) return;
       setState(() {
-        loginError = 'Accesso negato. Riprova.';
+        loginError = context.l10n.authErrorDenied;
       });
     } finally {
       if (mounted) {
@@ -90,7 +91,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Bentornato',
+            context.l10n.authWelcomeBack,
             style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.bold,
@@ -99,7 +100,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           ),
           const SizedBox(height: 24),
           AtlasTextField(
-            hintText: 'Email',
+            hintText: context.l10n.authEmail,
             controller: emailController,
             keyboardType: TextInputType.emailAddress,
             prefixIcon: Icons.email_outlined,
@@ -111,15 +112,15 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           ),
           const SizedBox(height: 16),
           AtlasPasswordField(
-            hintText: 'Password',
+            hintText: context.l10n.authPassword,
             controller: passwordController,
           ),
           Align(
             alignment: Alignment.centerRight,
             child: TextButton(
               onPressed: () => showPasswordResetDialog(context),
-              child: const Text(
-                "Password dimenticata?",
+              child: Text(
+                context.l10n.authForgotPassword,
               ),
             ),
           ),
@@ -145,8 +146,8 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           const SizedBox(height: 16),
           AtlasPrimaryButton(
             text: loading
-                ? 'Accesso...'
-                : 'Accedi',
+                ? context.l10n.authSigningIn
+                : context.l10n.authSignIn,
             onPressed: loading
                 ? null
                 : login,
@@ -169,8 +170,8 @@ class _LoginCardState extends ConsumerState<LoginCard> {
             onPressed: () {
               context.go('/register');
             },
-            child: const Text(
-              "Non hai un account? Registrati",
+            child: Text(
+              context.l10n.authNoAccount,
             ),
           ),
         ],

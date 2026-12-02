@@ -4,6 +4,7 @@
 // Nota: file sopra le 200 righe, da dividere nella tappa Uniformità (U5).
 // Dopo la registrazione naviga il router (verso la verifica dell'email).
 import 'package:flutter/material.dart';
+import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -50,7 +51,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            "Crea il tuo account",
+            context.l10n.authCreateAccount,
             style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.bold,
@@ -59,7 +60,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
           ),
           const SizedBox(height: 24),
           AtlasTextField(
-            hintText: "Username",
+            hintText: context.l10n.authUsername,
             controller: usernameController,
             prefixIcon: Icons.person_outline,
             onChanged: (_) {
@@ -70,7 +71,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
           ),
           const SizedBox(height: 16),
           AtlasTextField(
-            hintText: "Email",
+            hintText: context.l10n.authEmail,
             controller: emailController,
             keyboardType: TextInputType.emailAddress,
             prefixIcon: Icons.email_outlined,
@@ -82,12 +83,12 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
           ),
           const SizedBox(height: 16),
           AtlasPasswordField(
-            hintText: "Password",
+            hintText: context.l10n.authPassword,
             controller: passwordController,
           ),
           const SizedBox(height: 16),
           AtlasPasswordField(
-           hintText: "Conferma password",
+           hintText: context.l10n.authConfirmPassword,
             controller: confirmPasswordController,
           ),
           RememberMeCheckbox(
@@ -127,7 +128,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
             const SizedBox(height: 16),
           ],
           AtlasPrimaryButton(
-            text: "Registrati",
+            text: context.l10n.authSignUp,
             onPressed: () async {
               setState(() {
                 registerError = null;
@@ -138,7 +139,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                   confirmPasswordController.text.isEmpty) {
                 setState(() {
                   registerError =
-                      "⚠️ Compila tutti i campi richiesti.";
+                      context.l10n.authErrorFillAll;
                 });
                 return;
               }
@@ -146,7 +147,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                   confirmPasswordController.text) {
                 setState(() {
                   registerError =
-                      "⚠️ Le due parole segrete non coincidono.";
+                      context.l10n.authErrorPasswordsMismatch;
                 });
                 return;
               }
@@ -156,7 +157,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               if (usernameProblem != null) {
                 setState(() {
                   registerError =
-                      "⚠️ ${usernameErrorText(usernameProblem)}";
+                      "⚠️ ${usernameErrorText(context.l10n, usernameProblem)}";
                 });
                 return;
               }
@@ -178,13 +179,13 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                 setState(() {
                   registerError = switch (e.code) {
                     'email-already-in-use' =>
-                      "⚠️ Un avventuriero è già registrato con questa pergamena.",
+                      context.l10n.authErrorEmailInUse,
                     'weak-password' =>
-                      "⚠️ La parola segreta è troppo debole.",
+                      context.l10n.authErrorWeakPassword,
                     'invalid-email' =>
-                      "⚠️ Il corvo non riesce a raggiungere questo indirizzo.",
+                      context.l10n.authErrorRavenLost,
                     _ =>
-                      "⚠️ Impossibile completare la registrazione.",
+                      context.l10n.authErrorRegisterFailed,
                   };
                 });
               } catch (e) {
@@ -193,7 +194,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                 if (!context.mounted) return;
                 setState(() {
                   registerError =
-                      "⚠️ Impossibile completare la registrazione.";
+                      context.l10n.authErrorRegisterFailed;
                 });
               }
             },
@@ -216,8 +217,8 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
             onPressed: () {
               context.go('/');
             },
-            child: const Text(
-              "Hai già un account? Accedi",
+            child: Text(
+              context.l10n.authHaveAccount,
             ),
           ),
         ],

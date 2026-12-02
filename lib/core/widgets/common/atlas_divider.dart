@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../../l10n/l10n_extension.dart';
 import '../../theme/atlas_palette.dart';
 class AtlasDivider extends StatelessWidget {
-  final String text;
+  /// Se manca: "oppure" / "or" (authOr) nella lingua dell'app.
+  final String? text;
   const AtlasDivider({
     super.key,
-    this.text = "oppure",
+    this.text,
   });
   @override
   Widget build(BuildContext context) {
@@ -20,7 +22,7 @@ class AtlasDivider extends StatelessWidget {
             horizontal: 12,
           ),
           child: Text(
-            text,
+            text ?? context.l10n.authOr,
             style: TextStyle(
               color: context.atlas.textMuted,
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../core/l10n/l10n_extension.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/dice/dice_mode.dart';
 import '../../../../../core/theme/atlas_palette.dart';
@@ -176,7 +177,7 @@ class _DiceModeSelectorState
           CrossAxisAlignment.stretch,
       children: [
         Text(
-          "Modalità lancio dei dadi",
+          context.l10n.diceModeTitle,
           style:
               TextStyle(
             color:
@@ -195,9 +196,9 @@ class _DiceModeSelectorState
           mode:
               DiceMode.manual,
           title:
-              "Manuale",
+              context.l10n.diceModeManual,
           description:
-              "Inserisci il risultato naturale del dado fisico.",
+              context.l10n.diceModeManualDescription,
           icon:
               Icons.back_hand,
         ),
@@ -209,9 +210,9 @@ class _DiceModeSelectorState
           mode:
               DiceMode.automatic,
           title:
-              "Automatico",
+              context.l10n.diceModeAutomatic,
           description:
-              "AtlasLantern tirerà il dado virtualmente mostrando il risultato naturale.",
+              context.l10n.diceModeAutomaticDescription,
           icon:
               Icons.casino,
         ),

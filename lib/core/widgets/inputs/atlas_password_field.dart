@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import '../../l10n/l10n_extension.dart';
 import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
 class AtlasPasswordField extends StatefulWidget {
   final TextEditingController? controller;
-  final String hintText;
+  /// Se manca: "Password" (authPassword) nella lingua dell'app.
+  final String? hintText;
   const AtlasPasswordField({
     super.key,
     this.controller,
-    this.hintText = "Password",
+    this.hintText,
   });
   @override
   State<AtlasPasswordField> createState() =>
@@ -25,7 +27,7 @@ class _AtlasPasswordFieldState
         color: context.atlas.textPrimary,
       ),
       decoration: InputDecoration(
-        hintText: widget.hintText,
+        hintText: widget.hintText ?? context.l10n.authPassword,
         hintStyle: TextStyle(
           color: context.atlas.textMuted,
         ),

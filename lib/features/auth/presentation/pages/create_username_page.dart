@@ -3,6 +3,7 @@
 // Dopo il salvataggio il router porta da solo alla Home (nessuna navigazione qui).
 // Aspetto da allineare ai componenti Atlas nella tappa Uniformità (U9).
 import 'package:flutter/material.dart';
+import '../../../../core/l10n/l10n_extension.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:atlaslantern_flutter/features/auth/providers/auth_controller.dart';
 import 'package:atlaslantern_flutter/features/profile/domain/username_rules.dart';
@@ -32,7 +33,7 @@ class _CreateUsernamePageState extends ConsumerState<CreateUsernamePage> {
     final username = usernameController.text;
     final problem = UsernameRules.check(username);
     if (problem != null) {
-      setState(() => error = usernameErrorText(problem));
+      setState(() => error = usernameErrorText(context.l10n, problem));
       return;
     }
     setState(() {
@@ -43,12 +44,12 @@ class _CreateUsernamePageState extends ConsumerState<CreateUsernamePage> {
       await ref.read(userRepositoryProvider).createUsername(username: username);
     } on UsernameException catch (e) {
       if (!mounted) return;
-      setState(() => error = usernameErrorText(e.error));
+      setState(() => error = usernameErrorText(context.l10n, e.error));
     } catch (e) {
       // Solo il tipo d'errore nel log, niente dati personali.
       debugPrint('ERRORE CREA USERNAME: ${e.runtimeType}');
       if (!mounted) return;
-      setState(() => error = 'Impossibile salvare l\'username. Riprova.');
+      setState(() => error = context.l10n.createUsernameSaveError);
     } finally {
       if (mounted) setState(() => loading = false);
     }
@@ -58,15 +59,15 @@ class _CreateUsernamePageState extends ConsumerState<CreateUsernamePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Crea Username'),
+        title: Text(context.l10n.createUsernameTitle),
       ),
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text(
-              'Scegli il tuo nome avventuriero',
+            Text(
+              context.l10n.createUsernameHeading,
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
@@ -78,7 +79,7 @@ class _CreateUsernamePageState extends ConsumerState<CreateUsernamePage> {
               maxLength: UsernameRules.maxLength,
               onChanged: (_) => setState(() => error = null),
               decoration: InputDecoration(
-                hintText: 'Username',
+                hintText: context.l10n.authUsername,
                 errorText: error,
               ),
             ),
@@ -86,12 +87,12 @@ class _CreateUsernamePageState extends ConsumerState<CreateUsernamePage> {
             ElevatedButton(
               // Disattivato mentre salva: evita doppi invii.
               onPressed: loading ? null : _save,
-              child: const Text('Continua'),
+              child: Text(context.l10n.commonContinue),
             ),
             // Via d'uscita: il router tiene qui chi non ha ancora l'username.
             TextButton(
               onPressed: () => ref.read(authControllerProvider).logout(),
-              child: const Text('Esci'),
+              child: Text(context.l10n.commonExit),
             ),
           ],
         ),

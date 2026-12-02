@@ -4,6 +4,7 @@
 // Il resto del modulo dadi si sistema nel passo "Riordino dadi".
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import '../../../core/l10n/l10n_extension.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
 class Dice3DViewer extends StatelessWidget {
   const Dice3DViewer({
@@ -27,7 +28,7 @@ class Dice3DViewer extends StatelessWidget {
         // Su telefono il percorso resta quello del pacchetto (invariato).
         // Se i dadi non si vedono sul web: aprire l'indirizzo del .glb e controllare che risponda.
         src: kIsWeb ? 'assets/$assetPath' : assetPath,
-        alt: "Atlas Dice",
+        alt: context.l10n.diceModelAlt,
         backgroundColor: Colors.transparent,
         ar: false,
         autoRotate: false,

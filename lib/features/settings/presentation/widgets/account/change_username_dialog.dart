@@ -39,7 +39,7 @@ class _ChangeUsernameDialogState extends ConsumerState<_ChangeUsernameDialog> {
 
   Future<void> _save() async {
     final problem = UsernameRules.check(_controller.text);
-    if (problem != null) return setState(() => _error = usernameErrorText(problem));
+    if (problem != null) return setState(() => _error = usernameErrorText(context.l10n, problem));
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final done = context.l10n.profileUsernameChanged;
@@ -55,7 +55,7 @@ class _ChangeUsernameDialogState extends ConsumerState<_ChangeUsernameDialog> {
       navigator.pop();
       messenger.showSnackBar(SnackBar(content: Text(done)));
     } on UsernameException catch (e) {
-      if (mounted) setState(() => _error = usernameErrorText(e.error));
+      if (mounted) setState(() => _error = usernameErrorText(context.l10n, e.error));
     } catch (e) {
       debugPrint('CAMBIO USERNAME ERRORE: ${e.runtimeType}');
       if (mounted) setState(() => _error = context.l10n.profileUsernameChangeError);

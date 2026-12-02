@@ -2,8 +2,9 @@
 // Il router la lascia da solo appena lo stato è pronto: nessuna navigazione qui.
 // Se il profilo non si riesce a leggere (es. senza rete) mostra "Riprova" ed "Esci"
 // invece di restare bloccata.
-// Testi da spostare nei file .arb (tappa Localizzazione).
+// Testi nei file di traduzione (loadingProfileError, commonRetry, commonExit).
 import 'package:flutter/material.dart';
+import '../../../../core/l10n/l10n_extension.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
@@ -43,20 +44,20 @@ class _ProfileErrorView extends ConsumerWidget {
           Icon(Icons.cloud_off_outlined,
               size: AtlasSpacing.xxl, color: context.atlas.error),
           const SizedBox(height: AtlasSpacing.md),
-          const Text(
-            'Impossibile caricare il tuo profilo. Controlla la connessione.',
+          Text(
+            context.l10n.loadingProfileError,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AtlasSpacing.lg),
           AtlasPrimaryButton(
-            text: 'Riprova',
+            text: context.l10n.commonRetry,
             // Riascolta il profilo: se ora si legge, il router porta avanti.
             onPressed: () => ref.invalidate(hasProfileProvider),
           ),
           const SizedBox(height: AtlasSpacing.sm),
           TextButton(
             onPressed: () => ref.read(authControllerProvider).logout(),
-            child: const Text('Esci'),
+            child: Text(context.l10n.commonExit),
           ),
         ],
       ),

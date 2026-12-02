@@ -2,6 +2,7 @@
 // Aspetto identico a quello che c'era nel login (colori da portare sui token: Uniformità).
 // Il valore si salva con RememberMeStorage prima di accedere/registrarsi.
 import 'package:flutter/material.dart';
+import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 
 class RememberMeCheckbox extends StatelessWidget {
@@ -23,7 +24,7 @@ class RememberMeCheckbox extends StatelessWidget {
           onChanged: (newValue) => onChanged(newValue ?? false),
         ),
         Text(
-          'Rimani connesso',
+          context.l10n.authStaySignedIn,
           style: TextStyle(
             color: context.atlas.textSecondary,
           ),

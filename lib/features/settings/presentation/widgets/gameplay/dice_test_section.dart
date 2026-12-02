@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../core/l10n/l10n_extension.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/dice/dice_provider.dart';
 import '../../../../../core/dice/dice_type.dart';
@@ -69,7 +70,7 @@ class _DiceTestSectionState
                   ),
               title:
                   Text(
-                    "Inserisci tiro ${selectedDice.name}",
+                    context.l10n.diceTestEnterRoll(selectedDice.name),
                     style:
                         TextStyle(
                       color:
@@ -92,7 +93,7 @@ class _DiceTestSectionState
                     decoration:
                         InputDecoration(
                       hintText:
-                          "1 - $maxValue",
+                          context.l10n.diceTestRange(maxValue),
                       errorText:
                           error,
                     ),
@@ -110,8 +111,8 @@ class _DiceTestSectionState
                     Navigator.pop(context);
                   },
                   child:
-                      const Text(
-                    "Annulla",
+                      Text(
+                    context.l10n.commonCancel,
                   ),
                 ),
                 ElevatedButton(
@@ -125,7 +126,7 @@ class _DiceTestSectionState
                        value > maxValue) {
                       dialogSetState(() {
                         error =
-                            "Il dado ${selectedDice.name} va da 1 a $maxValue";
+                            context.l10n.diceTestOutOfRange(selectedDice.name, maxValue);
                       });
                       return;
                     }
@@ -136,8 +137,8 @@ class _DiceTestSectionState
                     Navigator.pop(context);
                   },
                   child:
-                      const Text(
-                    "Conferma",
+                      Text(
+                    context.l10n.commonConfirm,
                   ),
                 ),
               ],
@@ -160,7 +161,7 @@ class _DiceTestSectionState
               ),
           label:
               Text(
-                "Lancia ${selectedDice.name}",
+                context.l10n.diceTestRoll(selectedDice.name),
               ),
           onPressed:
               _rollDice,
@@ -195,7 +196,7 @@ class _DiceTestSectionState
                 Column(
                   children: [
                     Text(
-                      "Risultato naturale",
+                      context.l10n.diceTestNaturalResult,
                       style:
                           TextStyle(
                         color:

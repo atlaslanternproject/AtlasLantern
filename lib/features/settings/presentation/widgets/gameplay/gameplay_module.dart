@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../core/l10n/l10n_extension.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/dice/dice_type.dart';
 import '../../../../../core/dice/dice_type_provider.dart';
@@ -33,7 +34,7 @@ class GameplayModule extends ConsumerWidget {
               ),
           label:
               Text(
-                "Scegli dado (${selected.name})",
+                context.l10n.diceChooseButton(selected.name),
               ),
           onPressed: () {
             Navigator.push(

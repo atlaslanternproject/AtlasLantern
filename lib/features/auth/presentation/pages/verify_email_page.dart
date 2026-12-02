@@ -1,6 +1,7 @@
-// Pagina "Verifica la tua email": "Ho verificato" ricontrolla, "Reinvia email" rimanda il link.
+// Pagina "Verifica la tua email": context.l10n.verifyDone ricontrolla, context.l10n.verifyResend rimanda il link.
 // Quando l'email risulta verificata il router porta avanti da solo (nessuna navigazione qui).
 import 'package:flutter/material.dart';
+import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -41,7 +42,7 @@ class _VerifyEmailPageState
       if (!mounted) return;
       setState(() {
         verifyError =
-            "⚠️ La pergamena non risulta ancora firmata. Controlla la tua email.";
+            context.l10n.verifyNotYet;
       });
     }
   }
@@ -60,7 +61,7 @@ class _VerifyEmailPageState
     if (!mounted) return;
     setState(() {
       verifyError =
-          "📜 Nuova pergamena inviata. Controlla la tua casella email.";
+          context.l10n.verifyResent;
     });
   }
   /// Messaggio a schermo per gli errori; nel log solo il codice.
@@ -70,8 +71,8 @@ class _VerifyEmailPageState
     if (!mounted) return;
     setState(() {
       verifyError = code == 'too-many-requests'
-          ? "⚠️ Troppi tentativi. Riprova tra qualche minuto."
-          : "⚠️ Operazione non riuscita. Controlla la connessione e riprova.";
+          ? context.l10n.verifyTooMany
+          : context.l10n.verifyFailed;
     });
   }
   @override
@@ -106,7 +107,7 @@ class _VerifyEmailPageState
                         ),
                         const SizedBox(height: 24),
                         Text(
-                          "Verifica il tuo indirizzo email",
+                          context.l10n.verifyTitle,
                           textAlign:
                               TextAlign.center,
                           style: TextStyle(
@@ -118,7 +119,7 @@ class _VerifyEmailPageState
                         ),
                         const SizedBox(height: 18),
                         Text(
-                          "Abbiamo inviato una email di verifica al tuo indirizzo.\n\nAprila e conferma il tuo account prima di entrare nella Taverna.",
+                          context.l10n.verifyBody,
                           textAlign:
                               TextAlign.center,
                           style: TextStyle(
@@ -157,7 +158,7 @@ class _VerifyEmailPageState
                         ],
                         AtlasPrimaryButton(
                           text:
-                              "Ho verificato",
+                              context.l10n.verifyDone,
                           onPressed:
                               checkVerification,
                         ),
@@ -165,8 +166,8 @@ class _VerifyEmailPageState
                         TextButton(
                           onPressed:
                               resendEmail,
-                          child: const Text(
-                            "Reinvia email",
+                          child: Text(
+                            context.l10n.verifyResend,
                           ),
                         ),
                         // Via d'uscita (es. email sbagliata): il router
@@ -174,8 +175,8 @@ class _VerifyEmailPageState
                         TextButton(
                           onPressed: () =>
                               ref.read(authControllerProvider).logout(),
-                          child: const Text(
-                            "Esci",
+                          child: Text(
+                            context.l10n.commonExit,
                           ),
                         ),
                       ],

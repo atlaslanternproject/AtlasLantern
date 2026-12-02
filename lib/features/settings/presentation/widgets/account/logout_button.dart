@@ -1,7 +1,8 @@
 // Pulsante "Logout" con dialogo di conferma (in fondo al menu delle impostazioni).
 // Esce tramite il controller (come AmaterasuTrip): chiude anche Google sul telefono.
-// Dopo l'uscita il router riporta da solo al login. Testi da tradurre: sotto-passo 9.
+// Dopo l'uscita il router riporta da solo al login. Testi nei file di traduzione (logout…).
 import 'package:flutter/material.dart';
+import '../../../../../core/l10n/l10n_extension.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_radius.dart';
@@ -62,7 +63,7 @@ class LogoutButton extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  'Uscire da AtlasLantern?',
+                  context.l10n.logoutTitle,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: context.atlas.textPrimary,
@@ -72,7 +73,7 @@ class LogoutButton extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'La sessione verrà chiusa su questo dispositivo.',
+                  context.l10n.logoutBody,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: context.atlas.textSecondary,
@@ -97,8 +98,8 @@ class LogoutButton extends StatelessWidget {
                         onPressed: () {
                           Navigator.pop(context);
                         },
-                        child: const Text(
-                          'Resta',
+                        child: Text(
+                          context.l10n.logoutStay,
                         ),
                       ),
                     ),
@@ -121,7 +122,7 @@ class LogoutButton extends StatelessWidget {
                           logout.ignore();
                         },
                         child: Text(
-                          'Esci',
+                          context.l10n.commonExit,
                           style: TextStyle(
                             // Testo sopra un pulsante colorato: sempre chiaro.
                             color: context.atlas.onPrimary,
@@ -146,7 +147,7 @@ class LogoutButton extends StatelessWidget {
         color: context.atlas.error,
       ),
       title: Text(
-        'Logout',
+        context.l10n.logoutButton,
         style: TextStyle(
           color: context.atlas.error,
           fontWeight: FontWeight.w600,

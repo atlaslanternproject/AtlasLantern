@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.11.0",
+      "date": "2026-12-02",
+      "it": [
+        "Tutta l'app ora parla anche inglese: accesso, registrazione, verifica dell'email, barra in basso, dadi e impostazioni seguono la lingua scelta."
+      ],
+      "en": [
+        "The whole app now speaks English too: sign-in, sign-up, email verification, bottom bar, dice and settings follow the chosen language."
+      ]
+    },
+    {
       "version": "0.10.0",
       "date": "2026-12-02",
       "it": [

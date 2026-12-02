@@ -3,6 +3,7 @@
 // qui niente letture da Firestore e niente dati personali nei log.
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -39,14 +40,14 @@ class _GoogleAuthState extends ConsumerState<GoogleAuth> {
       setState(() {
         // Sul web il browser può bloccare la finestra: "Riprova" è un clic, quindi funziona.
         error = e.code == 'popup-blocked'
-            ? "Il browser ha bloccato la finestra di Google. Premi Riprova."
-            : "Impossibile completare l'accesso con Google.";
+            ? context.l10n.googleAuthBlocked
+            : context.l10n.googleAuthFailed;
       });
     } catch (e) {
       debugPrint("GOOGLE AUTH ERROR: ${e.runtimeType}");
       if (!mounted) return;
       setState(() {
-        error = "Impossibile completare l'accesso con Google.";
+        error = context.l10n.googleAuthFailed;
       });
     }
   }
@@ -56,13 +57,13 @@ class _GoogleAuthState extends ConsumerState<GoogleAuth> {
     return Scaffold(
       body: Center(
         child: error == null
-            ? const Column(
+            ? Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CircularProgressIndicator(),
                   SizedBox(height: 24),
                   Text(
-                    "Accesso con Google...",
+                    context.l10n.googleAuthInProgress,
                     style: TextStyle(fontSize: 18),
                   ),
                 ],
@@ -81,7 +82,7 @@ class _GoogleAuthState extends ConsumerState<GoogleAuth> {
                   ElevatedButton(
                     // Prima era sempre disattivato (onPressed: null).
                     onPressed: _login,
-                    child: const Text("Riprova"),
+                    child: Text(context.l10n.commonRetry),
                   ),
                 ],
               ),

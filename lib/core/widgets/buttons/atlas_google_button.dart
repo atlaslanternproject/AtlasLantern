@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/l10n/l10n_extension.dart';
 import 'atlas_primary_button.dart';
 class AtlasGoogleButton extends StatelessWidget {
   final VoidCallback? onPressed;
@@ -9,7 +10,7 @@ class AtlasGoogleButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AtlasPrimaryButton(
-      text: "Accedi con Google",
+      text: context.l10n.authWithGoogle,
       icon: Image.asset(
         'assets/icons/google.png',
         width: 22,

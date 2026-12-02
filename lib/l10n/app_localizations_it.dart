@@ -381,6 +381,251 @@ class AppLocalizationsIt extends AppLocalizations {
   String get privacyPolicyBody => 'Informativa privacy di AtlasLantern (bozza del 1° dicembre 2026)\n\nChi siamo\nAtlasLantern è un\'app gratuita per gruppi di gioco, gestita da [TITOLARE: DA COMPLETARE]. Contatto: atlaslanternproject@gmail.com.\n\nQuali dati raccogliamo\n• Il tuo indirizzo email e come accedi (email e password, oppure Google).\n• Il tuo username e la data di creazione del profilo.\n• In futuro, il ritratto che scegli di caricare.\nSolo sul tuo dispositivo: lingua, scelte di aspetto, modalità dei dadi, \"Rimani connesso\" e l\'ultima versione di cui hai visto le novità.\n\nCosa non facciamo mai\nNiente pubblicità, niente profilazione, niente vendita dei dati, niente intelligenza artificiale.\n\nDove stanno i dati\nSui servizi Google Firebase (Authentication, Firestore, Hosting). Google può conservare registri tecnici (per esempio l\'indirizzo IP) per far funzionare il servizio. Zona dei dati: DA VERIFICARE.\n\nPerché li usiamo\nPer farti accedere e per mostrare il tuo username agli altri giocatori. Base giuridica: fornirti il servizio che chiedi.\n\nChi li vede\nGli altri giocatori vedono il tuo username. Email e profilo li vedi solo tu (e il titolare, quando chiedi assistenza).\n\nPer quanto li teniamo\nFinché hai l\'account. Quando lo elimini, profilo e username vengono cancellati.\n\nI tuoi diritti\nPuoi chiedere di vedere, correggere, cancellare o ricevere una copia dei tuoi dati, e opporti al loro uso, scrivendo all\'indirizzo di contatto. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.\n\nEmail all\'assistenza\nSe ci scrivi, riceviamo il tuo indirizzo email e quello che scrivi; l\'app aggiunge solo versione, lingua e piattaforma.';
 
   @override
+  String get commonContinue => 'Continua';
+
+  @override
+  String get commonRetry => 'Riprova';
+
+  @override
+  String get commonExit => 'Esci';
+
+  @override
+  String get commonTooManyAttempts => 'Troppi tentativi. Riprova tra qualche minuto.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navCharacters => 'Personaggi';
+
+  @override
+  String get navCampaigns => 'Campagne';
+
+  @override
+  String get navCompendium => 'Compendio';
+
+  @override
+  String get navSettings => 'Impostazioni';
+
+  @override
+  String get authWelcomeBack => 'Bentornato';
+
+  @override
+  String get authEmail => 'Email';
+
+  @override
+  String get authPassword => 'Password';
+
+  @override
+  String get authUsername => 'Username';
+
+  @override
+  String get authConfirmPassword => 'Conferma password';
+
+  @override
+  String get authForgotPassword => 'Password dimenticata?';
+
+  @override
+  String get authStaySignedIn => 'Rimani connesso';
+
+  @override
+  String get authSignIn => 'Accedi';
+
+  @override
+  String get authSigningIn => 'Accesso...';
+
+  @override
+  String get authNoAccount => 'Non hai un account? Registrati';
+
+  @override
+  String get authHaveAccount => 'Hai già un account? Accedi';
+
+  @override
+  String get authCreateAccount => 'Crea il tuo account';
+
+  @override
+  String get authSignUp => 'Registrati';
+
+  @override
+  String get authOr => 'oppure';
+
+  @override
+  String get authWithGoogle => 'Accedi con Google';
+
+  @override
+  String get authWithDiscord => 'Accedi con Discord';
+
+  @override
+  String get authErrorNotFound => 'Nessun avventuriero trovato con queste credenziali.';
+
+  @override
+  String get authErrorWrongPassword => 'La parola segreta non apre la porta della taverna.';
+
+  @override
+  String get authErrorInvalidEmail => 'Questa email non sembra valida.';
+
+  @override
+  String get authErrorDenied => 'Accesso negato. Riprova.';
+
+  @override
+  String get authErrorFillAll => '⚠️ Compila tutti i campi richiesti.';
+
+  @override
+  String get authErrorPasswordsMismatch => '⚠️ Le due parole segrete non coincidono.';
+
+  @override
+  String get authErrorEmailInUse => '⚠️ Un avventuriero è già registrato con questa pergamena.';
+
+  @override
+  String get authErrorWeakPassword => '⚠️ La parola segreta è troppo debole.';
+
+  @override
+  String get authErrorRavenLost => '⚠️ Il corvo non riesce a raggiungere questo indirizzo.';
+
+  @override
+  String get authErrorRegisterFailed => '⚠️ Impossibile completare la registrazione.';
+
+  @override
+  String get authResetTitle => 'Recupera password';
+
+  @override
+  String get authResetHint => 'Inserisci Email';
+
+  @override
+  String get authResetSent => '📜 Se l\'email è registrata, ti abbiamo inviato una pergamena per recuperare la password. Controlla anche lo spam.';
+
+  @override
+  String get authResetFailed => 'Invio non riuscito. Riprova.';
+
+  @override
+  String get createUsernameTitle => 'Crea Username';
+
+  @override
+  String get createUsernameHeading => 'Scegli il tuo nome avventuriero';
+
+  @override
+  String get createUsernameSaveError => 'Impossibile salvare l\'username. Riprova.';
+
+  @override
+  String usernameTooShort(int min) {
+    return 'L\'username deve avere almeno $min caratteri.';
+  }
+
+  @override
+  String usernameTooLong(int max) {
+    return 'L\'username può avere al massimo $max caratteri.';
+  }
+
+  @override
+  String get usernameInvalidChars => 'Usa solo lettere senza accenti, numeri e trattino basso (_).';
+
+  @override
+  String get usernameTaken => 'Questo username è già in uso. Scegline un altro.';
+
+  @override
+  String get usernameAlreadyHas => 'Hai già un username.';
+
+  @override
+  String get usernameNotSignedIn => 'Accesso non trovato. Esci e rientra.';
+
+  @override
+  String get googleAuthInProgress => 'Accesso con Google...';
+
+  @override
+  String get googleAuthBlocked => 'Il browser ha bloccato la finestra di Google. Premi Riprova.';
+
+  @override
+  String get googleAuthFailed => 'Impossibile completare l\'accesso con Google.';
+
+  @override
+  String get loadingProfileError => 'Impossibile caricare il tuo profilo. Controlla la connessione.';
+
+  @override
+  String get verifyTitle => 'Verifica il tuo indirizzo email';
+
+  @override
+  String get verifyBody => 'Abbiamo inviato una email di verifica al tuo indirizzo.\n\nAprila e conferma il tuo account prima di entrare nella Taverna.';
+
+  @override
+  String get verifyDone => 'Ho verificato';
+
+  @override
+  String get verifyResend => 'Reinvia email';
+
+  @override
+  String get verifyNotYet => '⚠️ La pergamena non risulta ancora firmata. Controlla la tua email.';
+
+  @override
+  String get verifyResent => '📜 Nuova pergamena inviata. Controlla la tua casella email.';
+
+  @override
+  String get verifyTooMany => '⚠️ Troppi tentativi. Riprova tra qualche minuto.';
+
+  @override
+  String get verifyFailed => '⚠️ Operazione non riuscita. Controlla la connessione e riprova.';
+
+  @override
+  String get logoutButton => 'Logout';
+
+  @override
+  String get logoutTitle => 'Uscire da AtlasLantern?';
+
+  @override
+  String get logoutBody => 'La sessione verrà chiusa su questo dispositivo.';
+
+  @override
+  String get logoutStay => 'Resta';
+
+  @override
+  String get diceChooseTitle => 'Scegli il dado';
+
+  @override
+  String diceChooseButton(String dice) {
+    return 'Scegli dado ($dice)';
+  }
+
+  @override
+  String get diceModelAlt => 'Dado 3D';
+
+  @override
+  String get diceModeTitle => 'Modalità lancio dei dadi';
+
+  @override
+  String get diceModeManual => 'Manuale';
+
+  @override
+  String get diceModeManualDescription => 'Inserisci il risultato naturale del dado fisico.';
+
+  @override
+  String get diceModeAutomatic => 'Automatico';
+
+  @override
+  String get diceModeAutomaticDescription => 'AtlasLantern tirerà il dado virtualmente mostrando il risultato naturale.';
+
+  @override
+  String diceTestEnterRoll(String dice) {
+    return 'Inserisci tiro $dice';
+  }
+
+  @override
+  String diceTestRange(int max) {
+    return '1 - $max';
+  }
+
+  @override
+  String diceTestOutOfRange(String dice, int max) {
+    return 'Il dado $dice va da 1 a $max';
+  }
+
+  @override
+  String diceTestRoll(String dice) {
+    return 'Lancia $dice';
+  }
+
+  @override
+  String get diceTestNaturalResult => 'Risultato naturale';
+
+  @override
   String get languageIntro => 'Scegli la lingua di AtlasLantern. La scelta resta su questo dispositivo.';
 
   @override

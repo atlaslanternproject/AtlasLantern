@@ -381,6 +381,251 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyPolicyBody => 'AtlasLantern privacy notice (draft, 1 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by [OWNER: TO BE COMPLETED]. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, or Google).\n• Your username and the date your profile was created.\n• In the future, the portrait you choose to upload.\nOn your device only: language, appearance choices, dice mode, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Hosting). Google may keep technical logs (for example the IP address) to run the service. Data location: TO BE VERIFIED.\n\nWhy we use it\nTo let you sign in and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. When you delete it, your profile and username are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.';
 
   @override
+  String get commonContinue => 'Continue';
+
+  @override
+  String get commonRetry => 'Try again';
+
+  @override
+  String get commonExit => 'Leave';
+
+  @override
+  String get commonTooManyAttempts => 'Too many attempts. Try again in a few minutes.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navCharacters => 'Characters';
+
+  @override
+  String get navCampaigns => 'Campaigns';
+
+  @override
+  String get navCompendium => 'Compendium';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get authWelcomeBack => 'Welcome back';
+
+  @override
+  String get authEmail => 'Email';
+
+  @override
+  String get authPassword => 'Password';
+
+  @override
+  String get authUsername => 'Username';
+
+  @override
+  String get authConfirmPassword => 'Confirm password';
+
+  @override
+  String get authForgotPassword => 'Forgot your password?';
+
+  @override
+  String get authStaySignedIn => 'Stay signed in';
+
+  @override
+  String get authSignIn => 'Sign in';
+
+  @override
+  String get authSigningIn => 'Signing in...';
+
+  @override
+  String get authNoAccount => 'No account yet? Join the party';
+
+  @override
+  String get authHaveAccount => 'Already have an account? Sign in';
+
+  @override
+  String get authCreateAccount => 'Create your account';
+
+  @override
+  String get authSignUp => 'Sign up';
+
+  @override
+  String get authOr => 'or';
+
+  @override
+  String get authWithGoogle => 'Sign in with Google';
+
+  @override
+  String get authWithDiscord => 'Sign in with Discord';
+
+  @override
+  String get authErrorNotFound => 'No adventurer found with these credentials.';
+
+  @override
+  String get authErrorWrongPassword => 'The secret word does not open the tavern door.';
+
+  @override
+  String get authErrorInvalidEmail => 'This email does not look valid.';
+
+  @override
+  String get authErrorDenied => 'Access denied. Try again.';
+
+  @override
+  String get authErrorFillAll => '⚠️ Fill in all the required fields.';
+
+  @override
+  String get authErrorPasswordsMismatch => '⚠️ The two secret words do not match.';
+
+  @override
+  String get authErrorEmailInUse => '⚠️ An adventurer is already registered with this scroll.';
+
+  @override
+  String get authErrorWeakPassword => '⚠️ The secret word is too weak.';
+
+  @override
+  String get authErrorRavenLost => '⚠️ The raven cannot reach this address.';
+
+  @override
+  String get authErrorRegisterFailed => '⚠️ Could not complete the registration.';
+
+  @override
+  String get authResetTitle => 'Recover password';
+
+  @override
+  String get authResetHint => 'Enter your email';
+
+  @override
+  String get authResetSent => '📜 If the email is registered, we have sent you a scroll to recover your password. Check the spam folder too.';
+
+  @override
+  String get authResetFailed => 'Could not send it. Try again.';
+
+  @override
+  String get createUsernameTitle => 'Create username';
+
+  @override
+  String get createUsernameHeading => 'Choose your adventurer name';
+
+  @override
+  String get createUsernameSaveError => 'Could not save the username. Try again.';
+
+  @override
+  String usernameTooShort(int min) {
+    return 'The username needs at least $min characters.';
+  }
+
+  @override
+  String usernameTooLong(int max) {
+    return 'The username can have at most $max characters.';
+  }
+
+  @override
+  String get usernameInvalidChars => 'Use only letters without accents, numbers and underscore (_).';
+
+  @override
+  String get usernameTaken => 'This username is already taken. Choose another one.';
+
+  @override
+  String get usernameAlreadyHas => 'You already have a username.';
+
+  @override
+  String get usernameNotSignedIn => 'Sign-in not found. Leave and come back in.';
+
+  @override
+  String get googleAuthInProgress => 'Signing in with Google...';
+
+  @override
+  String get googleAuthBlocked => 'The browser blocked the Google window. Press Try again.';
+
+  @override
+  String get googleAuthFailed => 'Could not complete the Google sign-in.';
+
+  @override
+  String get loadingProfileError => 'Could not load your profile. Check the connection.';
+
+  @override
+  String get verifyTitle => 'Verify your email address';
+
+  @override
+  String get verifyBody => 'We have sent a verification email to your address.\n\nOpen it and confirm your account before entering the Tavern.';
+
+  @override
+  String get verifyDone => 'I have verified it';
+
+  @override
+  String get verifyResend => 'Send the email again';
+
+  @override
+  String get verifyNotYet => '⚠️ The scroll is not signed yet. Check your email.';
+
+  @override
+  String get verifyResent => '📜 New scroll sent. Check your inbox.';
+
+  @override
+  String get verifyTooMany => '⚠️ Too many attempts. Try again in a few minutes.';
+
+  @override
+  String get verifyFailed => '⚠️ Something went wrong. Check the connection and try again.';
+
+  @override
+  String get logoutButton => 'Logout';
+
+  @override
+  String get logoutTitle => 'Leave AtlasLantern?';
+
+  @override
+  String get logoutBody => 'The session will be closed on this device.';
+
+  @override
+  String get logoutStay => 'Stay';
+
+  @override
+  String get diceChooseTitle => 'Choose your die';
+
+  @override
+  String diceChooseButton(String dice) {
+    return 'Choose die ($dice)';
+  }
+
+  @override
+  String get diceModelAlt => '3D die';
+
+  @override
+  String get diceModeTitle => 'Dice rolling mode';
+
+  @override
+  String get diceModeManual => 'Manual';
+
+  @override
+  String get diceModeManualDescription => 'Enter the natural result of your physical die.';
+
+  @override
+  String get diceModeAutomatic => 'Automatic';
+
+  @override
+  String get diceModeAutomaticDescription => 'AtlasLantern rolls the die for you and shows the natural result.';
+
+  @override
+  String diceTestEnterRoll(String dice) {
+    return 'Enter $dice roll';
+  }
+
+  @override
+  String diceTestRange(int max) {
+    return '1 - $max';
+  }
+
+  @override
+  String diceTestOutOfRange(String dice, int max) {
+    return 'The $dice goes from 1 to $max';
+  }
+
+  @override
+  String diceTestRoll(String dice) {
+    return 'Roll $dice';
+  }
+
+  @override
+  String get diceTestNaturalResult => 'Natural result';
+
+  @override
   String get languageIntro => 'Choose the language of AtlasLantern. Your choice is kept on this device.';
 
   @override

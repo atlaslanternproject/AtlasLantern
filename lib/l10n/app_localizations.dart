@@ -815,6 +815,468 @@ abstract class AppLocalizations {
   /// **'AtlasLantern privacy notice (draft, 1 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by [OWNER: TO BE COMPLETED]. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, or Google).\n• Your username and the date your profile was created.\n• In the future, the portrait you choose to upload.\nOn your device only: language, appearance choices, dice mode, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Hosting). Google may keep technical logs (for example the IP address) to run the service. Data location: TO BE VERIFIED.\n\nWhy we use it\nTo let you sign in and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. When you delete it, your profile and username are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.'**
   String get privacyPolicyBody;
 
+  /// No description provided for @commonContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get commonContinue;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get commonRetry;
+
+  /// No description provided for @commonExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get commonExit;
+
+  /// No description provided for @commonTooManyAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in a few minutes.'**
+  String get commonTooManyAttempts;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters'**
+  String get navCharacters;
+
+  /// No description provided for @navCampaigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaigns'**
+  String get navCampaigns;
+
+  /// No description provided for @navCompendium.
+  ///
+  /// In en, this message translates to:
+  /// **'Compendium'**
+  String get navCompendium;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// No description provided for @authWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get authWelcomeBack;
+
+  /// No description provided for @authEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmail;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPassword;
+
+  /// No description provided for @authUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get authUsername;
+
+  /// No description provided for @authConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authConfirmPassword;
+
+  /// No description provided for @authForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your password?'**
+  String get authForgotPassword;
+
+  /// No description provided for @authStaySignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay signed in'**
+  String get authStaySignedIn;
+
+  /// No description provided for @authSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get authSignIn;
+
+  /// No description provided for @authSigningIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in...'**
+  String get authSigningIn;
+
+  /// No description provided for @authNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'No account yet? Join the party'**
+  String get authNoAccount;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get authHaveAccount;
+
+  /// No description provided for @authCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get authCreateAccount;
+
+  /// No description provided for @authSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get authSignUp;
+
+  /// No description provided for @authOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get authOr;
+
+  /// No description provided for @authWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Google'**
+  String get authWithGoogle;
+
+  /// No description provided for @authWithDiscord.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Discord'**
+  String get authWithDiscord;
+
+  /// No description provided for @authErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No adventurer found with these credentials.'**
+  String get authErrorNotFound;
+
+  /// No description provided for @authErrorWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'The secret word does not open the tavern door.'**
+  String get authErrorWrongPassword;
+
+  /// No description provided for @authErrorInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'This email does not look valid.'**
+  String get authErrorInvalidEmail;
+
+  /// No description provided for @authErrorDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Access denied. Try again.'**
+  String get authErrorDenied;
+
+  /// No description provided for @authErrorFillAll.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ Fill in all the required fields.'**
+  String get authErrorFillAll;
+
+  /// No description provided for @authErrorPasswordsMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ The two secret words do not match.'**
+  String get authErrorPasswordsMismatch;
+
+  /// No description provided for @authErrorEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ An adventurer is already registered with this scroll.'**
+  String get authErrorEmailInUse;
+
+  /// No description provided for @authErrorWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ The secret word is too weak.'**
+  String get authErrorWeakPassword;
+
+  /// No description provided for @authErrorRavenLost.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ The raven cannot reach this address.'**
+  String get authErrorRavenLost;
+
+  /// No description provided for @authErrorRegisterFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ Could not complete the registration.'**
+  String get authErrorRegisterFailed;
+
+  /// No description provided for @authResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recover password'**
+  String get authResetTitle;
+
+  /// No description provided for @authResetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get authResetHint;
+
+  /// No description provided for @authResetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'📜 If the email is registered, we have sent you a scroll to recover your password. Check the spam folder too.'**
+  String get authResetSent;
+
+  /// No description provided for @authResetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send it. Try again.'**
+  String get authResetFailed;
+
+  /// No description provided for @createUsernameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create username'**
+  String get createUsernameTitle;
+
+  /// No description provided for @createUsernameHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your adventurer name'**
+  String get createUsernameHeading;
+
+  /// No description provided for @createUsernameSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the username. Try again.'**
+  String get createUsernameSaveError;
+
+  /// No description provided for @usernameTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'The username needs at least {min} characters.'**
+  String usernameTooShort(int min);
+
+  /// No description provided for @usernameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The username can have at most {max} characters.'**
+  String usernameTooLong(int max);
+
+  /// No description provided for @usernameInvalidChars.
+  ///
+  /// In en, this message translates to:
+  /// **'Use only letters without accents, numbers and underscore (_).'**
+  String get usernameInvalidChars;
+
+  /// No description provided for @usernameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This username is already taken. Choose another one.'**
+  String get usernameTaken;
+
+  /// No description provided for @usernameAlreadyHas.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a username.'**
+  String get usernameAlreadyHas;
+
+  /// No description provided for @usernameNotSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in not found. Leave and come back in.'**
+  String get usernameNotSignedIn;
+
+  /// No description provided for @googleAuthInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in with Google...'**
+  String get googleAuthInProgress;
+
+  /// No description provided for @googleAuthBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser blocked the Google window. Press Try again.'**
+  String get googleAuthBlocked;
+
+  /// No description provided for @googleAuthFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete the Google sign-in.'**
+  String get googleAuthFailed;
+
+  /// No description provided for @loadingProfileError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your profile. Check the connection.'**
+  String get loadingProfileError;
+
+  /// No description provided for @verifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email address'**
+  String get verifyTitle;
+
+  /// No description provided for @verifyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We have sent a verification email to your address.\n\nOpen it and confirm your account before entering the Tavern.'**
+  String get verifyBody;
+
+  /// No description provided for @verifyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'I have verified it'**
+  String get verifyDone;
+
+  /// No description provided for @verifyResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the email again'**
+  String get verifyResend;
+
+  /// No description provided for @verifyNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ The scroll is not signed yet. Check your email.'**
+  String get verifyNotYet;
+
+  /// No description provided for @verifyResent.
+  ///
+  /// In en, this message translates to:
+  /// **'📜 New scroll sent. Check your inbox.'**
+  String get verifyResent;
+
+  /// No description provided for @verifyTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ Too many attempts. Try again in a few minutes.'**
+  String get verifyTooMany;
+
+  /// No description provided for @verifyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ Something went wrong. Check the connection and try again.'**
+  String get verifyFailed;
+
+  /// No description provided for @logoutButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logoutButton;
+
+  /// No description provided for @logoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave AtlasLantern?'**
+  String get logoutTitle;
+
+  /// No description provided for @logoutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The session will be closed on this device.'**
+  String get logoutBody;
+
+  /// No description provided for @logoutStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get logoutStay;
+
+  /// No description provided for @diceChooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your die'**
+  String get diceChooseTitle;
+
+  /// No description provided for @diceChooseButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose die ({dice})'**
+  String diceChooseButton(String dice);
+
+  /// No description provided for @diceModelAlt.
+  ///
+  /// In en, this message translates to:
+  /// **'3D die'**
+  String get diceModelAlt;
+
+  /// No description provided for @diceModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice rolling mode'**
+  String get diceModeTitle;
+
+  /// No description provided for @diceModeManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get diceModeManual;
+
+  /// No description provided for @diceModeManualDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the natural result of your physical die.'**
+  String get diceModeManualDescription;
+
+  /// No description provided for @diceModeAutomatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get diceModeAutomatic;
+
+  /// No description provided for @diceModeAutomaticDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'AtlasLantern rolls the die for you and shows the natural result.'**
+  String get diceModeAutomaticDescription;
+
+  /// No description provided for @diceTestEnterRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter {dice} roll'**
+  String diceTestEnterRoll(String dice);
+
+  /// No description provided for @diceTestRange.
+  ///
+  /// In en, this message translates to:
+  /// **'1 - {max}'**
+  String diceTestRange(int max);
+
+  /// No description provided for @diceTestOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'The {dice} goes from 1 to {max}'**
+  String diceTestOutOfRange(String dice, int max);
+
+  /// No description provided for @diceTestRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll {dice}'**
+  String diceTestRoll(String dice);
+
+  /// No description provided for @diceTestNaturalResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural result'**
+  String get diceTestNaturalResult;
+
   /// Intro text on the Language page.
   ///
   /// In en, this message translates to:
