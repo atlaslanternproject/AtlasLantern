@@ -166,6 +166,8 @@
 
   "commonContinue": "Continua",
   "commonRetry": "Riprova",
+  "commonLoading": "Caricamento in corso",
+  "appearanceReduceMotionDevice": "Già attivo nelle impostazioni del dispositivo",
   "commonExit": "Esci",
   "commonTooManyAttempts": "Troppi tentativi in poco tempo: aspetta qualche minuto e riprova.",
   "commonErrorCode": "Codice: {code}",

@@ -34,12 +34,18 @@ class AtlasLanternApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(routerProvider),
       // Dimensione del testo (100–130 %) per tutta l'app, come AmaterasuTrip.
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(
-          textScaler: TextScaler.linear(appearance.textScale / 100),
-        ),
-        child: child!,
-      ),
+      // "Riduci animazioni": scelta in Aspetto OPPURE impostazione del dispositivo;
+      // i widget la leggono con MediaQuery.disableAnimationsOf(context).
+      builder: (context, child) {
+        final device = MediaQuery.of(context);
+        return MediaQuery(
+          data: device.copyWith(
+            textScaler: TextScaler.linear(appearance.textScale / 100),
+            disableAnimations: device.disableAnimations || appearance.reduceMotion,
+          ),
+          child: child!,
+        );
+      },
     );
   }
 }

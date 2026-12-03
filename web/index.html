@@ -35,8 +35,52 @@
   <!-- AtlasLantern: componente 3D usato dai dadi (model_viewer_plus) sul web.
        Se i dadi 3D non si vedono nel browser, controllare che questa riga ci sia. -->
   <script type="module" src="./assets/packages/model_viewer_plus/assets/model-viewer.min.js" defer></script>
+  <!-- AtlasLantern: schermata di avvio del sito (prima che parta l'app).
+       Simbolo di Atlas con le punte N-E-S-O che girano e la fiamma che respira;
+       con "riduci animazioni" del dispositivo resta ferma. Sparisce da sola al
+       primo disegno dell'app (evento flutter-first-frame, script in fondo).
+       Colori = token del tema scuro (emblemLine, emblemFlame, textPrimary). -->
+  <style>
+    html, body { margin: 0; background: #0B1220; }
+    #atlas-splash { position: fixed; inset: 0; display: flex; align-items: center;
+      justify-content: center; background: #0B1220; transition: opacity .3s; }
+    #atlas-splash svg { width: 140px; height: 140px; }
+    #atlas-splash .pt { opacity: .25; animation: atlas-pt 1.4s infinite steps(1); }
+    #atlas-splash .p1 { animation-delay: .35s; }
+    #atlas-splash .p2 { animation-delay: .7s; }
+    #atlas-splash .p3 { animation-delay: 1.05s; }
+    #atlas-splash .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: atlas-flame 1.4s ease-in-out infinite; }
+    @keyframes atlas-pt { 0% { opacity: 1; } 25% { opacity: .25; } }
+    @keyframes atlas-flame { 0%, 100% { transform: scale(.6); } 50% { transform: scale(.85); } }
+    @media (prefers-reduced-motion: reduce) {
+      #atlas-splash .pt, #atlas-splash .flame { animation: none; }
+    }
+  </style>
 </head>
 <body>
+  <div id="atlas-splash" aria-label="Atlas" role="img">
+    <svg viewBox="56 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#8FCBFF">
+        <g stroke-width="5" opacity=".35">
+          <path d="M274.1 71.3A130 130 0 0 1 334.2 96.2"/><path d="M359.8 121.8A130 130 0 0 1 384.7 181.9"/>
+          <path d="M384.7 218.1A130 130 0 0 1 359.8 278.2"/><path d="M334.2 303.8A130 130 0 0 1 274.1 328.7"/>
+          <path d="M237.9 328.7A130 130 0 0 1 177.8 303.8"/><path d="M152.2 278.2A130 130 0 0 1 127.3 218.1"/>
+          <path d="M127.3 181.9A130 130 0 0 1 152.2 121.8"/><path d="M177.8 96.2A130 130 0 0 1 237.9 71.3"/>
+        </g>
+        <g stroke-width="4">
+          <path class="pt p0" transform="rotate(0 256 200)" d="M256 25L265 75L256 92L247 75Z"/>
+          <path class="pt p1" transform="rotate(90 256 200)" d="M256 25L265 75L256 92L247 75Z"/>
+          <path class="pt p2" transform="rotate(180 256 200)" d="M256 25L265 75L256 92L247 75Z"/>
+          <path class="pt p3" transform="rotate(270 256 200)" d="M256 25L265 75L256 92L247 75Z"/>
+        </g>
+        <g transform="translate(256 205) scale(1.25)" stroke="#F5F8FB" stroke-width="6">
+          <circle cx="0" cy="-62" r="8"/><path d="M-30 -34L0 -54L30 -34Z"/>
+          <path d="M-26 -34V30M26 -34V30M-34 -34H34M-34 30H34"/><path d="M-20 30L0 48L20 30"/>
+          <path class="flame" d="M0 -14C-10 -2 -10 12 0 18C10 12 10 -2 0 -14Z" fill="#E8B964" stroke="none"/>
+        </g>
+      </g>
+    </svg>
+  </div>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
@@ -45,6 +89,15 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <script>
+    // Toglie la schermata di avvio quando l'app ha disegnato la prima schermata.
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('atlas-splash');
+      if (!s) return;
+      s.style.opacity = '0';
+      setTimeout(function () { s.remove(); }, 300);
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

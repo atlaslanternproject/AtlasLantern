@@ -59,12 +59,13 @@ void main() {
   testWidgets('una card apre la sua sottopagina; le voci non pronte avvisano',
       (tester) async {
     await _pumpSettings(tester);
-    await tester.tap(find.text('Aspetto'));
+    await tester.tap(find.text('Gameplay'));
     await tester.pumpAndSettle();
-    expect(find.text('Riduci animazioni'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Suoni'), 200);
+    expect(find.text('Suoni'), findsOneWidget);
 
     // Pop-up comune: card al centro con "Ho capito", si chiude con il pulsante.
-    await tester.tap(find.text('Riduci animazioni'));
+    await tester.tap(find.text('Suoni'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Funzionalità in arrivo'), findsOneWidget);
     expect(find.byType(SnackBar), findsNothing);

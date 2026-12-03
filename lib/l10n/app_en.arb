@@ -179,6 +179,8 @@
 
   "commonContinue": "Continue",
   "commonRetry": "Try again",
+  "commonLoading": "Loading",
+  "appearanceReduceMotionDevice": "Already on in the device settings",
   "commonExit": "Leave",
   "commonTooManyAttempts": "Too many attempts in a short time: wait a few minutes and try again.",
   "commonErrorCode": "Code: {code}",

@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.25.0",
+      "date": "2026-12-02",
+      "it": [
+        "Nuova animazione di caricamento: le punte della bussola si accendono una dopo l'altra e la lanterna prende fuoco. Compare solo se l'attesa supera mezzo secondo.",
+        "Schermata di avvio con il simbolo di Atlas, sul sito e su Android.",
+        "Aspetto → \"Riduci animazioni\" ora funziona: vale anche se è già attivo sul dispositivo."
+      ],
+      "en": [
+        "New loading animation: the compass points light up one after another and the lantern catches fire. It only appears if the wait is longer than half a second.",
+        "Startup screen with the Atlas symbol, on the website and on Android.",
+        "Appearance → \"Reduce motion\" now works: it also applies when it is already on in the device settings."
+      ]
+    },
+    {
       "version": "0.24.5",
       "date": "2026-12-02",
       "it": [

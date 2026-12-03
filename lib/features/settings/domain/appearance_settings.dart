@@ -1,6 +1,7 @@
 // Preferenze "Aspetto" (idea di AmaterasuAppearance): dimensione del testo,
 // carattere per la dislessia (Lexend), tema e navigazione su tablet e computer
-// (barra laterale o in basso, decisione del 03/12/2026).
+// (barra laterale o in basso, decisione del 03/12/2026) e "Riduci animazioni"
+// (vale anche se è attivo sul dispositivo: app.dart).
 // Solo scelte di visualizzazione, salvate sul dispositivo.
 // Valori ammessi qui sotto: se un valore salvato non è valido si usa quello predefinito.
 
@@ -10,6 +11,7 @@ class AppearanceSettings {
     this.dyslexiaFont = false,
     this.themeMode = 'dark',
     this.navigation = navigationSide,
+    this.reduceMotion = false,
   });
 
   /// Dimensione del testo in percentuale.
@@ -25,6 +27,10 @@ class AppearanceSettings {
   /// 'bottom' (barra in basso, come il telefono). Sul telefono non conta.
   final String navigation;
 
+  /// true = meno movimento (AtlasLoader, dadi, effetti). Si somma alla scelta
+  /// del dispositivo: basta una delle due.
+  final bool reduceMotion;
+
   static const List<int> textScales = [100, 110, 120, 130];
   static const List<String> themeModes = ['dark', 'light', 'system'];
   static const String navigationSide = 'side';
@@ -36,12 +42,14 @@ class AppearanceSettings {
     bool? dyslexiaFont,
     String? themeMode,
     String? navigation,
+    bool? reduceMotion,
   }) {
     return AppearanceSettings(
       textScale: textScale ?? this.textScale,
       dyslexiaFont: dyslexiaFont ?? this.dyslexiaFont,
       themeMode: themeMode ?? this.themeMode,
       navigation: navigation ?? this.navigation,
+      reduceMotion: reduceMotion ?? this.reduceMotion,
     );
   }
 
@@ -50,6 +58,7 @@ class AppearanceSettings {
         'dyslexiaFont': dyslexiaFont,
         'themeMode': themeMode,
         'navigation': navigation,
+        'reduceMotion': reduceMotion,
       };
 
   /// Legge un salvataggio; i valori mancanti o non validi tornano ai predefiniti.
@@ -65,6 +74,7 @@ class AppearanceSettings {
       themeMode:
           themeModes.contains(theme) ? theme as String : defaults.themeMode,
       navigation: navigations.contains(nav) ? nav as String : defaults.navigation,
+      reduceMotion: map['reduceMotion'] == true,
     );
   }
 
@@ -74,8 +84,10 @@ class AppearanceSettings {
       other.textScale == textScale &&
       other.dyslexiaFont == dyslexiaFont &&
       other.themeMode == themeMode &&
-      other.navigation == navigation;
+      other.navigation == navigation &&
+      other.reduceMotion == reduceMotion;
 
   @override
-  int get hashCode => Object.hash(textScale, dyslexiaFont, themeMode, navigation);
+  int get hashCode =>
+      Object.hash(textScale, dyslexiaFont, themeMode, navigation, reduceMotion);
 }

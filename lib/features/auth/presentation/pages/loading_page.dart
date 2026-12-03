@@ -1,4 +1,6 @@
-// Pagina di attesa mostrata mentre si controlla l'accesso (avvio, dopo il login).
+// Pagina di attesa mostrata mentre si controlla l'accesso (avvio, dopo il login):
+// AtlasLoader (simbolo + lanterna) subito, senza il mezzo secondo, perché prende
+// il posto della schermata di avvio del browser (web/index.html).
 // Il router la lascia da solo appena lo stato è pronto: nessuna navigazione qui.
 // Se il profilo non si riesce a leggere (es. senza rete) mostra "Riprova" ed "Esci"
 // invece di restare bloccata.
@@ -8,6 +10,7 @@ import '../../../../core/l10n/l10n_extension.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
+import '../../../../core/widgets/brand/atlas_loader.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
 import '../../../../core/widgets/layout/atlas_background.dart';
 import '../../providers/access_provider.dart';
@@ -24,7 +27,8 @@ class LoadingPage extends ConsumerWidget {
         child: Center(
           child: profileError
               ? const _ProfileErrorView()
-              : const CircularProgressIndicator(),
+              // 140 = grandezza del simbolo nel sito (web/index.html).
+              : const AtlasLoader(size: 140, delay: Duration.zero),
         ),
       ),
     );

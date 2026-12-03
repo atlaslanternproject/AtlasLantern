@@ -1,6 +1,6 @@
 // Sottopagina Impostazioni > Aspetto: Tema, Dimensione del testo (100–130 %,
 // si apre sul posto), Carattere per la dislessia (Lexend, interruttore),
-// Riduci animazioni ("in arrivo" stabile, decisione del 01/12/2026),
+// Riduci animazioni (interruttore; vale anche l'impostazione del dispositivo),
 // Navigazione (solo tablet e computer: barra laterale o in basso, 03/12/2026).
 // Le scelte si salvano subito sul dispositivo (appearance_provider.dart).
 // Tema: Scuro (predefinito), Chiaro, Come il dispositivo.
@@ -122,8 +122,16 @@ class _AppearanceSettingsPageState
         AtlasSettingsCard(
           icon: Icons.motion_photos_off_outlined,
           title: l10n.appearanceReduceMotion,
-          subtitle: l10n.appearanceReduceMotionSubtitle,
-          comingSoon: true,
+          // Se il dispositivo chiede già meno animazioni, lo si dice.
+          subtitle: MediaQuery.of(context).disableAnimations && !a.reduceMotion
+              ? l10n.appearanceReduceMotionDevice
+              : l10n.appearanceReduceMotionSubtitle,
+          onTap: () => _save(a.copyWith(reduceMotion: !a.reduceMotion)),
+          trailing: Switch(
+            value: a.reduceMotion,
+            activeThumbColor: context.atlas.primary,
+            onChanged: (on) => _save(a.copyWith(reduceMotion: on)),
+          ),
         ),
       ],
     );

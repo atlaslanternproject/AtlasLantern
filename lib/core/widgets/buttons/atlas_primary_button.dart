@@ -5,6 +5,7 @@ import '../../theme/atlas_spacing.dart';
 import '../../theme/atlas_typography.dart';
 import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
+import '../brand/atlas_loader.dart';
 class AtlasPrimaryButton extends StatelessWidget {
   final String text;
   final Widget? icon;
@@ -34,14 +35,8 @@ class AtlasPrimaryButton extends StatelessWidget {
           ),
         ),
         child: loading
-            ? SizedBox(
-                width: 22,
-                height: 22,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: context.atlas.onPrimary,
-                ),
-              )
+            // Attesa: AtlasLoader piccolo (compare dopo mezzo secondo).
+            ? const AtlasLoader(size: AtlasSpacing.lg + AtlasSpacing.xs)
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,

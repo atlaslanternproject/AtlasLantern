@@ -561,3 +561,9 @@ Fatto:
 - Marchio: barra laterale (computer simbolo + ATLAS, tablet simbolo), Home (simbolo grande, ATLAS e motto: la Home è ancora un segnaposto), Informazioni (logo + motto).
 - Manifest del sito (U11 dell'audit): nome, nome breve e colori di Atlas.
 Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefono, tablet e computer.
+
+
+### 5b — AtlasLoader e Riduci animazioni (v0.25.0)
+- Valutazione: esisteva solo la rotellina di Flutter in 4 punti → MODULO UNICO `lib/core/widgets/brand/atlas_loader.dart` (+ regole in `atlas_loader_look.dart`), riusa AtlasEmblem. Tocca: pulsante principale, ritaglio immagini, accesso Google, pagina di avvio, impostazioni Aspetto, app.dart, web/index.html, avvio Android. Test: `test/atlas_loader_test.dart`.
+- Fatto: AtlasLoader (versione B normale, versione A con Riduci animazioni; avanzamento noto/non noto; compare dopo 0,5 s; niente barra). Usato al posto di tutte le rotelline (non c'erano scheletri). "Riduci animazioni" in Aspetto è un interruttore vero, salvato con le altre preferenze; vale anche l'impostazione del dispositivo (app.dart → MediaQuery.disableAnimations). Schermata di avvio del sito (SVG nel file, punte che girano, ferma con prefers-reduced-motion, sparisce al primo disegno) e di Android (sfondo #0B1220 + simbolo; da Android 12 il sistema mostra l'icona).
+- Controlli: analyze ok, 104 test ok, diff --check ok.

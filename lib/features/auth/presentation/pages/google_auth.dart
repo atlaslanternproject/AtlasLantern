@@ -19,6 +19,7 @@ import '../../../../core/theme/atlas_layout.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
 import '../../../../core/widgets/feedback/atlas_error_box.dart';
+import '../../../../core/widgets/brand/atlas_loader.dart';
 
 class GoogleAuth extends ConsumerStatefulWidget {
   const GoogleAuth({super.key});
@@ -89,7 +90,7 @@ class _GoogleAuthState extends ConsumerState<GoogleAuth> {
               ? Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const CircularProgressIndicator(),
+                    const AtlasLoader(),
                     const SizedBox(height: AtlasSpacing.lg),
                     Text(context.l10n.googleAuthInProgress, style: AtlasText.lead),
                   ],

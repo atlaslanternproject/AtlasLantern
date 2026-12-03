@@ -10,6 +10,7 @@ import '../../media/image_processing.dart';
 import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_spacing.dart';
 import '../feedback/atlas_popup.dart';
+import '../brand/atlas_loader.dart';
 import '../layout/atlas_fixed_header_page.dart';
 import 'atlas_crop_shape.dart';
 
@@ -78,7 +79,7 @@ class _AtlasImageCropperPageState extends State<_AtlasImageCropperPage> {
               baseColor: context.atlas.background,
               maskColor: context.atlas.scrim,
               onCropped: _onCropped,
-              progressIndicator: const CircularProgressIndicator(),
+              progressIndicator: const AtlasLoader(),
               overlayBuilder: (context, rect) => const _CropGrid(),
             ),
           ),

@@ -71,7 +71,8 @@ void main() {
     expect(scale, 1.0);
     expect(font, isNot('Lexend'));
 
-    await tester.tap(find.byType(Switch));
+    // Primo interruttore = Lexend (il secondo è "Riduci animazioni").
+    await tester.tap(find.byType(Switch).first);
     await tester.pumpAndSettle();
     expect(font, 'Lexend');
 
