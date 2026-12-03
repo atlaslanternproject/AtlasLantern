@@ -971,6 +971,66 @@ abstract class AppLocalizations {
   /// **'Fewer moving effects'**
   String get appearanceReduceMotionSubtitle;
 
+  /// No description provided for @appearanceTexture.
+  ///
+  /// In en, this message translates to:
+  /// **'Background texture'**
+  String get appearanceTexture;
+
+  /// No description provided for @appearanceTextureParchment.
+  ///
+  /// In en, this message translates to:
+  /// **'Parchment'**
+  String get appearanceTextureParchment;
+
+  /// No description provided for @appearanceTextureStone.
+  ///
+  /// In en, this message translates to:
+  /// **'Stone'**
+  String get appearanceTextureStone;
+
+  /// No description provided for @appearanceTextureNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get appearanceTextureNone;
+
+  /// No description provided for @appearanceCompendiumView.
+  ///
+  /// In en, this message translates to:
+  /// **'Compendium: list or grid'**
+  String get appearanceCompendiumView;
+
+  /// No description provided for @appearanceCompendiumViewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to show compendium entries'**
+  String get appearanceCompendiumViewSubtitle;
+
+  /// No description provided for @previewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview of the current choices'**
+  String get previewLabel;
+
+  /// No description provided for @previewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get previewTitle;
+
+  /// No description provided for @previewCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The Lazy Dragon Tavern'**
+  String get previewCardTitle;
+
+  /// No description provided for @previewCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Perception check'**
+  String get previewCardBody;
+
   /// No description provided for @gameplaySounds.
   ///
   /// In en, this message translates to:

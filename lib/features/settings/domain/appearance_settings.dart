@@ -1,9 +1,12 @@
 // Preferenze "Aspetto" (idea di AmaterasuAppearance): dimensione del testo,
 // carattere per la dislessia (Lexend), tema e navigazione su tablet e computer
 // (barra laterale o in basso, decisione del 03/12/2026) e "Riduci animazioni"
-// (vale anche se è attivo sul dispositivo: app.dart).
+// (vale anche se è attivo sul dispositivo: app.dart) e la texture dello sfondo
+// (pergamena predefinita, pietra o nessuna: core/widgets/layout/atlas_texture.dart).
 // Solo scelte di visualizzazione, salvate sul dispositivo.
 // Valori ammessi qui sotto: se un valore salvato non è valido si usa quello predefinito.
+
+import '../../../core/theme/atlas_texture_kinds.dart';
 
 class AppearanceSettings {
   const AppearanceSettings({
@@ -12,6 +15,7 @@ class AppearanceSettings {
     this.themeMode = 'dark',
     this.navigation = navigationSide,
     this.reduceMotion = false,
+    this.texture = textureParchment,
   });
 
   /// Dimensione del testo in percentuale.
@@ -31,6 +35,9 @@ class AppearanceSettings {
   /// del dispositivo: basta una delle due.
   final bool reduceMotion;
 
+  /// Texture dello sfondo: 'parchment' (predefinita), 'stone' o 'none'.
+  final String texture;
+
   static const List<int> textScales = [100, 110, 120, 130];
   static const List<String> themeModes = ['dark', 'light', 'system'];
   static const String navigationSide = 'side';
@@ -43,6 +50,7 @@ class AppearanceSettings {
     String? themeMode,
     String? navigation,
     bool? reduceMotion,
+    String? texture,
   }) {
     return AppearanceSettings(
       textScale: textScale ?? this.textScale,
@@ -50,6 +58,7 @@ class AppearanceSettings {
       themeMode: themeMode ?? this.themeMode,
       navigation: navigation ?? this.navigation,
       reduceMotion: reduceMotion ?? this.reduceMotion,
+      texture: texture ?? this.texture,
     );
   }
 
@@ -59,6 +68,7 @@ class AppearanceSettings {
         'themeMode': themeMode,
         'navigation': navigation,
         'reduceMotion': reduceMotion,
+        'texture': texture,
       };
 
   /// Legge un salvataggio; i valori mancanti o non validi tornano ai predefiniti.
@@ -75,6 +85,9 @@ class AppearanceSettings {
           themeModes.contains(theme) ? theme as String : defaults.themeMode,
       navigation: navigations.contains(nav) ? nav as String : defaults.navigation,
       reduceMotion: map['reduceMotion'] == true,
+      texture: textureKinds.contains(map['texture'])
+          ? map['texture'] as String
+          : defaults.texture,
     );
   }
 
@@ -85,9 +98,10 @@ class AppearanceSettings {
       other.dyslexiaFont == dyslexiaFont &&
       other.themeMode == themeMode &&
       other.navigation == navigation &&
-      other.reduceMotion == reduceMotion;
+      other.reduceMotion == reduceMotion &&
+      other.texture == texture;
 
   @override
   int get hashCode =>
-      Object.hash(textScale, dyslexiaFont, themeMode, navigation, reduceMotion);
+      Object.hash(textScale, dyslexiaFont, themeMode, navigation, reduceMotion, texture);
 }

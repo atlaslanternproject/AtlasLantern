@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.29.0",
+      "date": "2026-12-02",
+      "it": [
+        "Aspetto: nuova texture dello sfondo (pergamena, pietra o nessuna), attiva di base.",
+        "Aspetto e Accessibilità: anteprima dal vivo in cima, cambia appena tocchi un'opzione."
+      ],
+      "en": [
+        "Appearance: new background texture (parchment, stone or none), on by default.",
+        "Appearance and Accessibility: live preview at the top, it changes as soon as you tap an option."
+      ]
+    },
+    {
       "version": "0.28.0",
       "date": "2026-12-02",
       "it": [

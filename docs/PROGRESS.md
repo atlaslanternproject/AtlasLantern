@@ -614,3 +614,11 @@ Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefon
 - Fatto: metri/piedi (predefinito m), kg/libbre (predefinito kg), data gg/mm/aaaa (predefinita), mm/dd/yyyy, aaaa-mm-gg; esempi veri nei sottotitoli. Conversione come i manuali italiani: 5 ft = 1,5 m, 1 lb = 0,5 kg. Date dell'Account già dal formattatore unico. Ripristina rimette anche questi. Tolta la voce doppia "Unità di misura" da Gameplay.
 - Salvataggio sull'account: con le regole V2 (in attesa di ok); per ora sul dispositivo.
 - Controlli: analyze ok, 124 test ok, diff --check ok.
+
+
+### 6b-4 — Impostazioni > Aspetto (v0.29.0)
+- Valutazione: pagina esistente → modificata. Nuovi moduli: `core/widgets/layout/atlas_texture.dart` (texture disegnata dal codice, seme fisso, una volta sola), `core/theme/atlas_texture_kinds.dart` (codici), token `textureInk` nella palette, `settings_preview_card.dart` (anteprima UNICA per Aspetto e Accessibilità). AtlasBackground: texture + modo `fillPage: false`. Test: suite esistente (124 ok).
+- Fatto: texture pergamena (predefinita) / pietra / nessuna, salvata con Aspetto e ripristinata con Ripristina; anteprima dal vivo; "Compendio: elenco o griglia" in arrivo. Nessuna scelta del colore d'accento (come deciso).
+- Corretto prima della pubblicazione: lo sfondo nell'anteprima chiedeva altezza infinita dentro l'elenco (pagina rotta nei test) → modo fillPage.
+- Anteprime per il proprietario: `Desktop/AtlasLantern_v2/risorse/anteprime/` (pergamena scuro/chiaro, pietra scuro/telefono).
+- Controlli: analyze ok, 124 test ok, diff --check ok, foto senza errori in console.

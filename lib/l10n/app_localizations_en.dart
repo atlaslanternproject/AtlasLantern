@@ -465,6 +465,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceReduceMotionSubtitle => 'Fewer moving effects';
 
   @override
+  String get appearanceTexture => 'Background texture';
+
+  @override
+  String get appearanceTextureParchment => 'Parchment';
+
+  @override
+  String get appearanceTextureStone => 'Stone';
+
+  @override
+  String get appearanceTextureNone => 'None';
+
+  @override
+  String get appearanceCompendiumView => 'Compendium: list or grid';
+
+  @override
+  String get appearanceCompendiumViewSubtitle => 'How to show compendium entries';
+
+  @override
+  String get previewLabel => 'Preview of the current choices';
+
+  @override
+  String get previewTitle => 'Preview';
+
+  @override
+  String get previewCardTitle => 'The Lazy Dragon Tavern';
+
+  @override
+  String get previewCardBody => 'Perception check';
+
+  @override
   String get gameplaySounds => 'Sounds';
 
   @override

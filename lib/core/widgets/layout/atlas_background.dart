@@ -1,17 +1,22 @@
-// Sfondo a sfumatura comune delle pagine, colori dal tema.
+// Sfondo a sfumatura comune delle pagine, colori dal tema, con sopra la texture
+// scelta in Aspetto (pergamena, pietra o nessuna: atlas_texture.dart).
+// [fillPage] true (predefinito) = riempie tutta la pagina; false = grande quanto
+// il contenuto (es. anteprima dentro un elenco che scorre).
 import 'package:flutter/material.dart';
 import '../../theme/atlas_palette.dart';
+import 'atlas_texture.dart';
+
 class AtlasBackground extends StatelessWidget {
+  const AtlasBackground({super.key, required this.child, this.fillPage = true});
+
   final Widget child;
-  const AtlasBackground({
-    super.key,
-    required this.child,
-  });
+  final bool fillPage;
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
-      height: double.infinity,
+      width: fillPage ? double.infinity : null,
+      height: fillPage ? double.infinity : null,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -23,7 +28,13 @@ class AtlasBackground extends StatelessWidget {
           ],
         ),
       ),
-      child: child,
+      child: Stack(
+        fit: fillPage ? StackFit.expand : StackFit.loose,
+        children: [
+          Positioned.fill(child: AtlasTextureLayer(kind: AtlasTextureScope.of(context))),
+          child,
+        ],
+      ),
     );
   }
 }

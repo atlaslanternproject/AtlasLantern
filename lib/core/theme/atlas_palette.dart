@@ -34,6 +34,7 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
     required this.shadow,
     required this.emblemLine,
     required this.emblemFlame,
+    required this.textureInk,
   });
 
   final Color background; // sfondo pagine (sfumatura con backgroundSecondary)
@@ -59,6 +60,7 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
   final Color shadow;
   final Color emblemLine; // linee azzurre del logo (bussola) e di AtlasLoader
   final Color emblemFlame; // fiamma oro della lanterna del logo
+  final Color textureInk; // segni della texture di sfondo (pergamena/pietra), usati molto trasparenti
 
   /// Scuro: valori identici a quelli scritti a mano fino alla v0.6.0.
   static const dark = AtlasPalette(
@@ -85,6 +87,7 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
     shadow: Colors.black,
     emblemLine: Color(0xFF8FCBFF), // dal logo approvato (03/12/2026)
     emblemFlame: Color(0xFFE8B964),
+    textureInk: Color(0xFFE8D9B5), // carta chiara, su fondo scuro
   );
 
   /// Chiaro: approvato il 02/12/2026 (ghiaccio, blu Atlas scurito per il contrasto,
@@ -113,6 +116,7 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
     shadow: Color(0xFF7A8796),
     emblemLine: Color(0xFF1E6FB8), // azzurro del logo scurito per il bianco
     emblemFlame: Color(0xFFB7811C), // oro del logo scurito per il bianco
+    textureInk: Color(0xFF6B4E2A), // inchiostro bruno, su fondo chiaro
   );
 
   @override

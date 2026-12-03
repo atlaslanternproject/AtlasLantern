@@ -2,6 +2,8 @@
 // si apre sul posto), Riduci animazioni (interruttore; vale anche l'impostazione del dispositivo),
 // Navigazione (solo tablet e computer: barra laterale o in basso, 03/12/2026).
 // Il carattere per la dislessia (Lexend) è in Accessibilità (03/12/2026).
+// In cima l'anteprima dal vivo; Texture dello sfondo (pergamena predefinita,
+// pietra, nessuna); Compendio a elenco/griglia "in arrivo".
 // Le scelte si salvano subito sul dispositivo (appearance_provider.dart).
 // Tema: Scuro (predefinito), Chiaro, Come il dispositivo.
 import 'package:flutter/material.dart';
@@ -13,7 +15,9 @@ import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../domain/appearance_settings.dart';
 import '../../provider/appearance_provider.dart';
+import '../../../../core/theme/atlas_texture_kinds.dart';
 import '../widgets/settings_option_tile.dart';
+import '../widgets/settings_preview_card.dart';
 import '../widgets/settings_subpage.dart';
 
 class AppearanceSettingsPage extends ConsumerStatefulWidget {
@@ -29,6 +33,7 @@ class _AppearanceSettingsPageState
   bool _textSizeOpen = false;
   bool _themeOpen = false;
   bool _navigationOpen = false;
+  bool _textureOpen = false;
 
   void _save(AppearanceSettings value) =>
       ref.read(appearanceProvider.notifier).update(value);
@@ -42,6 +47,11 @@ class _AppearanceSettingsPageState
           'system' => l10n.appearanceThemeSystem,
           _ => l10n.appearanceThemeDark,
         };
+    String textureName(String kind) => switch (kind) {
+          textureStone => l10n.appearanceTextureStone,
+          textureNone => l10n.appearanceTextureNone,
+          _ => l10n.appearanceTextureParchment,
+        };
     String navigationName(String nav) => nav == AppearanceSettings.navigationBottom
         ? l10n.appearanceNavigationBottom
         : l10n.appearanceNavigationSide;
@@ -52,6 +62,7 @@ class _AppearanceSettingsPageState
       title: l10n.settingsAppearance,
       subtitle: l10n.settingsAppearanceSubtitle,
       children: [
+        const SettingsPreviewCard(),
         AtlasSettingsCard(
           icon: Icons.dark_mode_outlined,
           title: l10n.appearanceTheme,
@@ -66,6 +77,24 @@ class _AppearanceSettingsPageState
                   title: themeName(mode),
                   selected: mode == a.themeMode,
                   onTap: () => _save(a.copyWith(themeMode: mode)),
+                ),
+              ),
+          ],
+        ),
+        AtlasSettingsCard(
+          icon: Icons.texture,
+          title: l10n.appearanceTexture,
+          subtitle: textureName(a.texture),
+          expanded: _textureOpen,
+          onTap: () => setState(() => _textureOpen = !_textureOpen),
+          children: [
+            for (final kind in textureKinds)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AtlasSpacing.sm),
+                child: SettingsOptionTile(
+                  title: textureName(kind),
+                  selected: kind == a.texture,
+                  onTap: () => _save(a.copyWith(texture: kind)),
                 ),
               ),
           ],
@@ -121,6 +150,12 @@ class _AppearanceSettingsPageState
             activeThumbColor: context.atlas.primary,
             onChanged: (on) => _save(a.copyWith(reduceMotion: on)),
           ),
+        ),
+        AtlasSettingsCard(
+          icon: Icons.grid_view,
+          title: l10n.appearanceCompendiumView,
+          subtitle: l10n.appearanceCompendiumViewSubtitle,
+          comingSoon: true,
         ),
       ],
     );

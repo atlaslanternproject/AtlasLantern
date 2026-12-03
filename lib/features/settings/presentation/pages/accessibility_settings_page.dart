@@ -8,6 +8,7 @@ import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../provider/appearance_provider.dart';
+import '../widgets/settings_preview_card.dart';
 import '../widgets/settings_subpage.dart';
 
 class AccessibilitySettingsPage extends ConsumerWidget {
@@ -23,6 +24,8 @@ class AccessibilitySettingsPage extends ConsumerWidget {
       title: l10n.settingsAccessibility,
       subtitle: l10n.settingsAccessibilitySubtitle,
       children: [
+        // Anteprima dal vivo (stessa di Aspetto).
+        const SettingsPreviewCard(),
         AtlasSettingsCard(
           icon: Icons.font_download_outlined,
           title: l10n.appearanceDyslexiaFont,

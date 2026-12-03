@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/atlas_typography.dart';
 import '../core/widgets/brand/atlas_brand.dart';
+import '../core/widgets/layout/atlas_texture.dart';
 import '../features/settings/provider/appearance_provider.dart';
 import '../features/settings/provider/language_provider.dart';
 import '../l10n/app_localizations.dart';
@@ -43,7 +44,8 @@ class AtlasLanternApp extends ConsumerWidget {
             textScaler: TextScaler.linear(appearance.textScale / 100),
             disableAnimations: device.disableAnimations || appearance.reduceMotion,
           ),
-          child: child!,
+          // Texture dello sfondo scelta in Aspetto (AtlasBackground la legge da qui).
+          child: AtlasTextureScope(kind: appearance.texture, child: child!),
         );
       },
     );

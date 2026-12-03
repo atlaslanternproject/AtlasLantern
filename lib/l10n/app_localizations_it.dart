@@ -465,6 +465,36 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appearanceReduceMotionSubtitle => 'Meno effetti in movimento';
 
   @override
+  String get appearanceTexture => 'Texture dello sfondo';
+
+  @override
+  String get appearanceTextureParchment => 'Pergamena';
+
+  @override
+  String get appearanceTextureStone => 'Pietra';
+
+  @override
+  String get appearanceTextureNone => 'Nessuna';
+
+  @override
+  String get appearanceCompendiumView => 'Compendio: elenco o griglia';
+
+  @override
+  String get appearanceCompendiumViewSubtitle => 'Come vedere le voci del compendio';
+
+  @override
+  String get previewLabel => 'Anteprima delle scelte attuali';
+
+  @override
+  String get previewTitle => 'Anteprima';
+
+  @override
+  String get previewCardTitle => 'Taverna del Drago Pigro';
+
+  @override
+  String get previewCardBody => 'Tiro di Percezione';
+
+  @override
   String get gameplaySounds => 'Suoni';
 
   @override
