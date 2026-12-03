@@ -44,13 +44,9 @@ void main() {
   });
 
   test('nessun colore scritto a mano fuori dal tema', () {
-    // Eccezioni: il tema stesso e 4 file dei dadi mai usati (Riordino dadi).
+    // Eccezioni: il tema stesso e i testi generati.
     const allowed = [
       'lib/core/theme/',
-      'dice_colors.dart',
-      'dice_theme.dart',
-      'dice_shadow.dart',
-      'dice_selector_dialog.dart',
       'lib/l10n/',
     ];
     final bad = RegExp(r'Color\(0x|Colors\.(white|black|red|amber|blue|grey|green|lightBlue)');

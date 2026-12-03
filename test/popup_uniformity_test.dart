@@ -9,7 +9,6 @@ void main() {
   test('pop-up solo dal componente unico', () {
     const allowed = [
       'lib/core/widgets/feedback/atlas_popup.dart',
-      'dice_selector_dialog.dart', // mai usato: Riordino dadi
     ];
     final bad = RegExp(r'SnackBar\(|showSnackBar|AlertDialog\(|showDialog[<(]');
     final offenders = <String>[];

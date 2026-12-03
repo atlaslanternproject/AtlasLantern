@@ -22,8 +22,6 @@ void main() {
     const allowed = [
       'lib/core/theme/',
       'lib/l10n/',
-      'dice_theme.dart',
-      'dice_selector_dialog.dart',
       'dice_mode_selector.dart',
       'dice_test_section.dart',
     ];

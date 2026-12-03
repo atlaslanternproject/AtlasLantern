@@ -531,3 +531,11 @@ Fatto:
 - Controllo leggibilità: screenshot sul telefono a 100% e 130% e ingrandimento a densità reale (DPR 3) di sottotitoli e voci della barra: leggibili. Misure dei testi invariate.
 Uniformità, audit finale: restano 4 errori scritti in rosso semplice (cambio password, eliminazione account, ritratto, reset password): passano al riquadro unico nelle card Account e Profilo (impostazioni complete, 6b). Manifest del sito: con il logo (punto 5).
 Verifica: analyze pulito, test superati.
+
+
+## Riordino dadi – sotto-passo 1: cancellazioni (03/12/2026, v0.24.3+28)
+Decisione del proprietario: piano dei 6 punti approvato; punto 3 = A (cancellare regole d4–d20, dice_engine, dice_state); angolo di "Scegli il dado" 24; posizione del pulsante dadi invariata.
+Valutazione: ogni file controllato prima (nessuno lo usava); dopo la cancellazione analyze e test superati. Le eccezioni nei test di colori, testi, pop-up e misure sono state tolte: i dadi rispettano le stesse regole del resto dell'app.
+Cancellati (restano nella storia di Git): 13 file vuoti; `dice_selector_dialog.dart` (vecchia finestra), `dice_theme.dart`, `dice_colors.dart`, `dice_shadow.dart`, `dice_mode_extension.dart` (testi italiani nel codice), `dice_type_controller.dart` (doppione); regole d4–d20, `dice_engine.dart`, `dice_state.dart` e di conseguenza `rules/dice_rules.dart` (base delle sole regole cancellate). Il numero di facce resta in `dice_service.dart`.
+Nota animazioni: critico → il dado brilla; fallimento critico → il dado si rompe. Il messaggio del 03/12 (punto 6b, Gameplay) chiede di farle ORA nel motore dei dadi, rispettando "Riduci animazioni": si fanno nella card Gameplay delle impostazioni complete.
+Verifica: analyze pulito, test superati.
