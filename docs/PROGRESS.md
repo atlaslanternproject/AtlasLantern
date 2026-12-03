@@ -567,3 +567,10 @@ Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefon
 - Valutazione: esisteva solo la rotellina di Flutter in 4 punti → MODULO UNICO `lib/core/widgets/brand/atlas_loader.dart` (+ regole in `atlas_loader_look.dart`), riusa AtlasEmblem. Tocca: pulsante principale, ritaglio immagini, accesso Google, pagina di avvio, impostazioni Aspetto, app.dart, web/index.html, avvio Android. Test: `test/atlas_loader_test.dart`.
 - Fatto: AtlasLoader (versione B normale, versione A con Riduci animazioni; avanzamento noto/non noto; compare dopo 0,5 s; niente barra). Usato al posto di tutte le rotelline (non c'erano scheletri). "Riduci animazioni" in Aspetto è un interruttore vero, salvato con le altre preferenze; vale anche l'impostazione del dispositivo (app.dart → MediaQuery.disableAnimations). Schermata di avvio del sito (SVG nel file, punte che girano, ferma con prefers-reduced-motion, sparisce al primo disegno) e di Android (sfondo #0B1220 + simbolo; da Android 12 il sistema mostra l'icona).
 - Controlli: analyze ok, 104 test ok, diff --check ok.
+
+
+### 6 — Icone degli incantesimi (v0.25.1)
+- Valutazione: non esisteva niente → nuova cartella `assets/icons/spells/` + piccolo modulo `lib/core/widgets/icons/spell_icon.dart` (percorso dall'ID, widget SpellIcon). Nessuna pagina nuova (come chiesto). Test: `test/spell_icons_test.dart`.
+- Fatto: estratti i due zip in `risorse/grafica/incantesimi/png` e `/svg` (fuori da Git); copiati i 391 PNG (256×256, CAN001–CAN034 + SPL001–SPL357, nessun buco); registrati in pubspec. Versione solo CORREZIONE: nessuna funzione visibile.
+- Nota per il compendio: le icone hanno parti bianche, sul tema chiaro serviranno su un fondo scuro (da decidere con l'aspetto del compendio).
+- Controlli: analyze ok, 106 test ok, diff --check ok.

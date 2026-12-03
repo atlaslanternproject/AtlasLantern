@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.25.1",
+      "date": "2026-12-02",
+      "it": [
+        "Preparate le 391 icone degli incantesimi: si vedranno con il compendio."
+      ],
+      "en": [
+        "The 391 spell icons are ready: they will show up with the compendium."
+      ]
+    },
+    {
       "version": "0.25.0",
       "date": "2026-12-02",
       "it": [

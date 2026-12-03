@@ -17,7 +17,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
 # Regola delle versioni in CLAUDE.md (MAGGIORE.MINORE.CORREZIONE+BUILD). Unica fonte della versione.
-version: 0.25.0+31
+version: 0.25.1+32
 
 environment:
   sdk: ^3.12.2
@@ -81,6 +81,9 @@ flutter:
     - assets/icons/
     # Icone dell'interfaccia del proprietario (bianche, colorate dal tema: AtlasIcon).
     - assets/icons/ui/
+    # Icone degli incantesimi (v2 a colori, nome = ID: CAN001 trucchetti, SPL001 incantesimi).
+    # Percorso da lib/core/widgets/icons/spell_icon.dart.
+    - assets/icons/spells/
     - assets/artwork/
     - assets/models/dice/
     # Licenza del carattere Lexend (mostrata in Informazioni > Licenze).
