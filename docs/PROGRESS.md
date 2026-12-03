@@ -629,3 +629,10 @@ Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefon
 - Fatto: daltonismo (5 scelte), alto contrasto (anche quello del dispositivo, con highContrastTheme), etichette per i lettori di schermo (occhio della password, lucchetto del dado, schede modalità dadi); controllo automatico: ogni IconButton deve avere un tooltip.
 - Controllo simboli accanto ai colori: errori (icona di avviso), dado bloccato (lucchetto), scelte (spunta), uscita (icona): già presenti. Il "18" oro dell'anteprima non ha significato.
 - Controlli: analyze ok, 131 test ok, diff --check ok, foto (normale, acromatopsia, alto contrasto chiaro) senza errori in console.
+
+
+### 6b-6 — Impostazioni > Gameplay (v0.31.0)
+- Valutazione: modulo dadi approvato → toccato SOLO per le richieste del proprietario. Nuovi moduli UNICI: `core/dice/dice_roll_format.dart` (dettaglio "14 + 5 = 19"), `core/dice/widgets/dice_roll_result_view.dart` + `dice_roll_effects.dart` (risultato, critico/fallimento), `gameplay/dice_roll_action.dart` (rollDice: dado fisico per tiro, vibrazione, storico), `gameplay/confirm_before_apply.dart`, `gameplay_settings.dart` + `gameplay_provider.dart` (gameplay.v1), `roll_history_*` (rollHistory.v1, max 50, solo dispositivo). Dice3DViewer: ora rispetta `autoRotate` (gli altri usi passano false: invariati). Test: nuovo `gameplay_test.dart`.
+- Decisioni prese da me (modificabili): animazione predefinita "2D veloce" (leggera su telefono e sito); modificatore di prova da −10 a +20; Ripristina non cancella lo storico. Vibrazione con HapticFeedback di Flutter (nessuna dipendenza nuova; sul sito non vibra).
+- La conferma prima di applicare è pronta ma nessuna funzione applica ancora danni: la useranno personaggi e combattimento. Regole opzionali personali, Suoni e Principiante: in arrivo.
+- Controlli: analyze ok, 137 test ok, diff --check ok, foto della pagina e di un tiro senza errori in console.

@@ -1,6 +1,7 @@
 // Visualizzatore 3D di un dado (.glb) con model_viewer_plus.
 // Modifiche del 01/12/2026 (eccezioni approvate sul modulo dadi), solo per il web:
-// percorso dei file e niente "manina" di suggerimento.
+// percorso dei file e niente "manina" di suggerimento. 03/12/2026 (richiesta del
+// proprietario, Gameplay): autoRotate rispettato per l'animazione 3D del tiro.
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../../../core/l10n/l10n_extension.dart';
@@ -30,7 +31,9 @@ class Dice3DViewer extends StatelessWidget {
         alt: context.l10n.diceModelAlt,
         backgroundColor: Colors.transparent,
         ar: false,
-        autoRotate: false,
+        // 03/12/2026: rispetta [autoRotate] (lancio 3D nel risultato del tiro);
+        // gli altri usi passano false come prima.
+        autoRotate: autoRotate,
         cameraControls: true,
         cameraOrbit: "45deg 60deg auto",
         cameraTarget: "0m 0m 0m",

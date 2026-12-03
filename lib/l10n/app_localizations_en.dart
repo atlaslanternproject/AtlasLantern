@@ -528,13 +528,99 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gameplayVibration => 'Vibration';
 
   @override
-  String get gameplayVibrationSubtitle => 'Feel the dice roll';
+  String get gameplayVibrationSubtitle => 'The phone vibrates on a roll, stronger on crits and fumbles';
 
   @override
   String get gameplayBeginnerMode => 'Beginner mode';
 
   @override
   String get gameplayBeginnerModeSubtitle => 'Extra guidance for new adventurers';
+
+  @override
+  String get gameplayAnimation => 'Dice animation';
+
+  @override
+  String get gameplayAnimation3d => '3D';
+
+  @override
+  String get gameplayAnimation3dSubtitle => 'The 3D die spins before the result';
+
+  @override
+  String get gameplayAnimationFast2d => 'Fast 2D';
+
+  @override
+  String get gameplayAnimationFast2dSubtitle => 'Quick numbers, light on every device';
+
+  @override
+  String get gameplayConfirmApply => 'Confirm before applying';
+
+  @override
+  String get gameplayConfirmApplySubtitle => 'Asks before applying suggested damage or effects';
+
+  @override
+  String get gameplayOptionalRules => 'Personal optional rules';
+
+  @override
+  String get gameplayOptionalRulesSubtitle => 'Your rule variants, agreed with the DM';
+
+  @override
+  String get applyConfirmTitle => 'Apply?';
+
+  @override
+  String get applyConfirmButton => 'Apply';
+
+  @override
+  String get rollModifier => 'Modifier';
+
+  @override
+  String get rollModifierDown => 'Lower the modifier by 1';
+
+  @override
+  String get rollModifierUp => 'Raise the modifier by 1';
+
+  @override
+  String get rollUsePhysical => 'Use my physical die this time';
+
+  @override
+  String get rollUseApp => 'Let the app roll this time';
+
+  @override
+  String get rollPhysical => 'Physical die';
+
+  @override
+  String get rollCritical => 'Critical!';
+
+  @override
+  String get rollFumble => 'Critical failure';
+
+  @override
+  String rollSemantic(String dice, String detail, String tag) {
+    return '$dice roll: $detail. $tag';
+  }
+
+  @override
+  String get rollHistory => 'Roll history';
+
+  @override
+  String rollHistoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rolls, on this device only',
+      one: '1 roll, on this device only',
+      zero: 'No saved rolls',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rollHistoryEmpty => 'No rolls yet. Try a roll above.';
+
+  @override
+  String get rollHistoryClear => 'Clear history';
+
+  @override
+  String get rollHistoryClearBody => 'The rolls saved on this device will be deleted.';
 
   @override
   String get dataPrivacyPolicy => 'Privacy notice';
@@ -967,9 +1053,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String diceTestRoll(String dice) {
     return 'Roll $dice';
   }
-
-  @override
-  String get diceTestNaturalResult => 'Natural result';
 
   @override
   String get languageIntro => 'Choose the language of AtlasLantern. Your choice is kept on this device.';

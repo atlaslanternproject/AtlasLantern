@@ -2,6 +2,22 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.31.0",
+      "date": "2026-12-02",
+      "it": [
+        "Gameplay: animazione dei dadi 3D o 2D veloce; il dettaglio del tiro è sempre visibile (14 + 5 = 19).",
+        "Dadi: bagliore sul critico e scossa sul fallimento critico, con icona e scritta; fermi con \"Riduci animazioni\".",
+        "Nel tiro puoi scegliere di usare il dado fisico solo per quella volta; vibrazione attivabile.",
+        "Storico dei tiri sul dispositivo con \"Cancella storico\"; conferma prima di applicare danni o effetti."
+      ],
+      "en": [
+        "Gameplay: 3D or fast 2D dice animation; the roll detail is always visible (14 + 5 = 19).",
+        "Dice: glow on a critical and shake on a critical failure, with icon and label; still with \"Reduce motion\".",
+        "When rolling you can use your physical die just for that roll; vibration can be turned on or off.",
+        "Roll history on your device with \"Clear history\"; confirmation before applying damage or effects."
+      ]
+    },
+    {
       "version": "0.30.0",
       "date": "2026-12-02",
       "it": [

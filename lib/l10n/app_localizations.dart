@@ -1100,7 +1100,7 @@ abstract class AppLocalizations {
   /// No description provided for @gameplayVibrationSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Feel the dice roll'**
+  /// **'The phone vibrates on a roll, stronger on crits and fumbles'**
   String get gameplayVibrationSubtitle;
 
   /// No description provided for @gameplayBeginnerMode.
@@ -1114,6 +1114,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Extra guidance for new adventurers'**
   String get gameplayBeginnerModeSubtitle;
+
+  /// No description provided for @gameplayAnimation.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice animation'**
+  String get gameplayAnimation;
+
+  /// No description provided for @gameplayAnimation3d.
+  ///
+  /// In en, this message translates to:
+  /// **'3D'**
+  String get gameplayAnimation3d;
+
+  /// No description provided for @gameplayAnimation3dSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The 3D die spins before the result'**
+  String get gameplayAnimation3dSubtitle;
+
+  /// No description provided for @gameplayAnimationFast2d.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast 2D'**
+  String get gameplayAnimationFast2d;
+
+  /// No description provided for @gameplayAnimationFast2dSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick numbers, light on every device'**
+  String get gameplayAnimationFast2dSubtitle;
+
+  /// No description provided for @gameplayConfirmApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm before applying'**
+  String get gameplayConfirmApply;
+
+  /// No description provided for @gameplayConfirmApplySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks before applying suggested damage or effects'**
+  String get gameplayConfirmApplySubtitle;
+
+  /// No description provided for @gameplayOptionalRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal optional rules'**
+  String get gameplayOptionalRules;
+
+  /// No description provided for @gameplayOptionalRulesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rule variants, agreed with the DM'**
+  String get gameplayOptionalRulesSubtitle;
+
+  /// No description provided for @applyConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply?'**
+  String get applyConfirmTitle;
+
+  /// No description provided for @applyConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get applyConfirmButton;
+
+  /// No description provided for @rollModifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Modifier'**
+  String get rollModifier;
+
+  /// No description provided for @rollModifierDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower the modifier by 1'**
+  String get rollModifierDown;
+
+  /// No description provided for @rollModifierUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise the modifier by 1'**
+  String get rollModifierUp;
+
+  /// No description provided for @rollUsePhysical.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my physical die this time'**
+  String get rollUsePhysical;
+
+  /// No description provided for @rollUseApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the app roll this time'**
+  String get rollUseApp;
+
+  /// No description provided for @rollPhysical.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical die'**
+  String get rollPhysical;
+
+  /// No description provided for @rollCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical!'**
+  String get rollCritical;
+
+  /// No description provided for @rollFumble.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical failure'**
+  String get rollFumble;
+
+  /// No description provided for @rollSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'{dice} roll: {detail}. {tag}'**
+  String rollSemantic(String dice, String detail, String tag);
+
+  /// No description provided for @rollHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll history'**
+  String get rollHistory;
+
+  /// No description provided for @rollHistoryCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No saved rolls} =1{1 roll, on this device only} other{{count} rolls, on this device only}}'**
+  String rollHistoryCount(int count);
+
+  /// No description provided for @rollHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No rolls yet. Try a roll above.'**
+  String get rollHistoryEmpty;
+
+  /// No description provided for @rollHistoryClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get rollHistoryClear;
+
+  /// No description provided for @rollHistoryClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The rolls saved on this device will be deleted.'**
+  String get rollHistoryClearBody;
 
   /// No description provided for @dataPrivacyPolicy.
   ///
@@ -1930,12 +2080,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Roll {dice}'**
   String diceTestRoll(String dice);
-
-  /// No description provided for @diceTestNaturalResult.
-  ///
-  /// In en, this message translates to:
-  /// **'Natural result'**
-  String get diceTestNaturalResult;
 
   /// Intro text on the Language page.
   ///

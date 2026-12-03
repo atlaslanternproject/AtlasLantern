@@ -10,6 +10,7 @@ import 'core/licenses/app_licenses.dart';
 import 'features/auth/data/remember_me_startup.dart';
 import 'features/settings/data/local_settings_storage.dart';
 import 'features/settings/provider/appearance_provider.dart';
+import 'features/settings/provider/gameplay_provider.dart';
 import 'features/settings/provider/language_provider.dart';
 import 'features/settings/provider/regional_provider.dart';
 import 'firebase_options.dart';
@@ -38,12 +39,14 @@ void main() async {
   final language = await loadSavedLanguage(storage);
   final appearance = await loadSavedAppearance(storage);
   final regional = await loadSavedRegional(storage);
+  final gameplay = await loadSavedGameplay(storage);
   runApp(
     ProviderScope(
       overrides: [
         initialLanguageProvider.overrideWithValue(language),
         initialAppearanceProvider.overrideWithValue(appearance),
         initialRegionalProvider.overrideWithValue(regional),
+        initialGameplayProvider.overrideWithValue(gameplay),
       ],
       child: const AtlasLanternApp(),
     ),

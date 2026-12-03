@@ -528,13 +528,99 @@ class AppLocalizationsIt extends AppLocalizations {
   String get gameplayVibration => 'Vibrazione';
 
   @override
-  String get gameplayVibrationSubtitle => 'Senti il dado che rotola';
+  String get gameplayVibrationSubtitle => 'Il telefono vibra al tiro, più forte su critico e fallimento';
 
   @override
   String get gameplayBeginnerMode => 'Modalità principiante';
 
   @override
   String get gameplayBeginnerModeSubtitle => 'Più spiegazioni per i nuovi avventurieri';
+
+  @override
+  String get gameplayAnimation => 'Animazione dei dadi';
+
+  @override
+  String get gameplayAnimation3d => '3D';
+
+  @override
+  String get gameplayAnimation3dSubtitle => 'Il dado 3D gira prima del risultato';
+
+  @override
+  String get gameplayAnimationFast2d => '2D veloce';
+
+  @override
+  String get gameplayAnimationFast2dSubtitle => 'Numeri rapidi, leggera su ogni dispositivo';
+
+  @override
+  String get gameplayConfirmApply => 'Conferma prima di applicare';
+
+  @override
+  String get gameplayConfirmApplySubtitle => 'Chiede conferma prima di applicare danni o effetti suggeriti';
+
+  @override
+  String get gameplayOptionalRules => 'Regole opzionali personali';
+
+  @override
+  String get gameplayOptionalRulesSubtitle => 'Le tue varianti delle regole, decise con il DM';
+
+  @override
+  String get applyConfirmTitle => 'Applicare?';
+
+  @override
+  String get applyConfirmButton => 'Applica';
+
+  @override
+  String get rollModifier => 'Modificatore';
+
+  @override
+  String get rollModifierDown => 'Togli 1 al modificatore';
+
+  @override
+  String get rollModifierUp => 'Aggiungi 1 al modificatore';
+
+  @override
+  String get rollUsePhysical => 'Questa volta uso il dado fisico';
+
+  @override
+  String get rollUseApp => 'Questa volta tira l\'app';
+
+  @override
+  String get rollPhysical => 'Dado fisico';
+
+  @override
+  String get rollCritical => 'Critico!';
+
+  @override
+  String get rollFumble => 'Fallimento critico';
+
+  @override
+  String rollSemantic(String dice, String detail, String tag) {
+    return 'Tiro $dice: $detail. $tag';
+  }
+
+  @override
+  String get rollHistory => 'Storico dei tiri';
+
+  @override
+  String rollHistoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tiri, solo su questo dispositivo',
+      one: '1 tiro, solo su questo dispositivo',
+      zero: 'Nessun tiro salvato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rollHistoryEmpty => 'Ancora nessun tiro. Prova un tiro qui sopra.';
+
+  @override
+  String get rollHistoryClear => 'Cancella storico';
+
+  @override
+  String get rollHistoryClearBody => 'I tiri salvati su questo dispositivo verranno cancellati.';
 
   @override
   String get dataPrivacyPolicy => 'Informativa privacy';
@@ -967,9 +1053,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String diceTestRoll(String dice) {
     return 'Lancia $dice';
   }
-
-  @override
-  String get diceTestNaturalResult => 'Risultato naturale';
 
   @override
   String get languageIntro => 'Scegli la lingua di AtlasLantern. La scelta resta su questo dispositivo.';
