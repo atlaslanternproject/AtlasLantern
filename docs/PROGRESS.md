@@ -520,3 +520,14 @@ Fatto: 18 PNG in `assets/icons/ui/`; navigazione (barra in basso e laterale), ca
 Regola delle versioni corretta in CLAUDE.md (decisione del 03/12/2026): pulizie, correzioni, ritocchi e riordini → solo CORREZIONE; MINORE solo per funzioni nuove. Applicata da questa versione.
 Nota: i file grafici (icone, logo, immagini d'ingresso) contengono la firma "fatto con Claude" (metadati C2PA). La regola "niente AI" riguarda le funzioni dell'app; con la decisione "Claude scrive, io approvo" non è un blocco.
 Verifica: analyze pulito, test superati, screenshot tema scuro, chiaro, telefono e computer.
+
+
+## Carattere Alegreya per i testi (03/12/2026, v0.24.2+27)
+Decisione del proprietario: Cinzel per i titoli, Alegreya per tutti gli altri testi, dentro l'app (nessuna chiamata a Google), licenza OFL in Informazioni → Licenze; Lexend prevale sempre.
+Valutazione: il carattere dei testi arriva da un solo punto (`app_theme.dart`) → MODIFICATO lì; costante `atlasBodyFont` in `atlas_typography.dart`. Test: `typography_test.dart`.
+Fatto:
+- Alegreya 400/500/600/700 in `assets/fonts/alegreya/` con la licenza; Lexend (se attivo) vale per tutto, titoli compresi.
+- Cifre "allineate" in tutta l'app: Alegreya di serie scrive i numeri all'antica (altezze diverse), meno leggibili in punteggi e dadi.
+- Controllo leggibilità: screenshot sul telefono a 100% e 130% e ingrandimento a densità reale (DPR 3) di sottotitoli e voci della barra: leggibili. Misure dei testi invariate.
+Uniformità, audit finale: restano 4 errori scritti in rosso semplice (cambio password, eliminazione account, ritratto, reset password): passano al riquadro unico nelle card Account e Profilo (impostazioni complete, 6b). Manifest del sito: con il logo (punto 5).
+Verifica: analyze pulito, test superati.

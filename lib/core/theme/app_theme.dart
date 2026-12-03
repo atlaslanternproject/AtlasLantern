@@ -1,16 +1,28 @@
 // Tema dell'app: scuro (predefinito), chiaro o come il dispositivo, scelto in
 // Impostazioni > Aspetto. I colori dei widget vengono da AtlasPalette
-// (context.atlas...). [fontFamily]: 'Lexend' se è attivo il carattere per la dislessia.
+// (context.atlas...).
+// Caratteri (decisione del 03/12/2026): Alegreya per tutti i testi, Cinzel per i
+// titoli (atlas_typography.dart). [fontFamily] = 'Lexend' se è attivo il carattere
+// per la dislessia: allora Lexend vale per TUTTO, titoli compresi.
+// Numeri: cifre "allineate" (lnum) ovunque, perché Alegreya di serie usa cifre
+// all'antica, meno leggibili in punteggi e dadi. Se un numero sembra strano: _figures.
 import 'package:flutter/material.dart';
 import 'atlas_palette.dart';
+import 'atlas_typography.dart';
+
+/// Cifre allineate e della stessa larghezza (colonne di numeri ordinate).
+const List<FontFeature> _figures = [
+  FontFeature.liningFigures(),
+  FontFeature.tabularFigures(),
+];
 
 ThemeData buildAppTheme({String? fontFamily, bool light = false}) {
   final palette = light ? AtlasPalette.light : AtlasPalette.dark;
   final brightness = light ? Brightness.light : Brightness.dark;
-  return ThemeData(
+  final base = ThemeData(
     useMaterial3: true,
     brightness: brightness,
-    fontFamily: fontFamily,
+    fontFamily: fontFamily ?? atlasBodyFont,
     scaffoldBackgroundColor: palette.background,
     // Aree toccabili di almeno 48 px anche su computer e sito (regola di CLAUDE.md).
     materialTapTargetSize: MaterialTapTargetSize.padded,
@@ -20,7 +32,30 @@ ThemeData buildAppTheme({String? fontFamily, bool light = false}) {
     ),
     extensions: [palette],
   );
+  return base.copyWith(textTheme: _withFigures(base.textTheme));
 }
 
-/// Tema predefinito (scuro, senza Lexend).
+/// Stessi stili del tema, con le cifre allineate in tutti.
+TextTheme _withFigures(TextTheme t) {
+  TextStyle? f(TextStyle? s) => s?.copyWith(fontFeatures: _figures);
+  return t.copyWith(
+    displayLarge: f(t.displayLarge),
+    displayMedium: f(t.displayMedium),
+    displaySmall: f(t.displaySmall),
+    headlineLarge: f(t.headlineLarge),
+    headlineMedium: f(t.headlineMedium),
+    headlineSmall: f(t.headlineSmall),
+    titleLarge: f(t.titleLarge),
+    titleMedium: f(t.titleMedium),
+    titleSmall: f(t.titleSmall),
+    bodyLarge: f(t.bodyLarge),
+    bodyMedium: f(t.bodyMedium),
+    bodySmall: f(t.bodySmall),
+    labelLarge: f(t.labelLarge),
+    labelMedium: f(t.labelMedium),
+    labelSmall: f(t.labelSmall),
+  );
+}
+
+/// Tema predefinito (scuro, Alegreya, senza Lexend).
 final ThemeData appTheme = buildAppTheme();

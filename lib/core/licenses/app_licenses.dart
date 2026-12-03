@@ -1,5 +1,5 @@
 // Licenze aggiunte a mano alla pagina delle licenze di Flutter
-// (Impostazioni > Informazioni > Licenze): modelli 3D dei dadi e caratteri Lexend e Cinzel.
+// (Impostazioni > Informazioni > Licenze): modelli 3D dei dadi e caratteri Lexend, Cinzel e Alegreya.
 // Le librerie si aggiungono da sole. Si registra una volta in main.dart.
 // Attribuzione dei dadi richiesta dalla licenza CC BY 4.0: tenerla anche nei Crediti
 // (infoCreditsBody in lib/l10n/app_*.arb).
@@ -35,6 +35,13 @@ void registerAppLicenses() {
     yield LicenseEntryWithLineBreaks(
       ['Cinzel'],
       await rootBundle.loadString('assets/fonts/cinzel/OFL.txt'),
+    );
+  });
+  // Carattere Alegreya dei testi: testo ufficiale della licenza SIL OFL 1.1 (file nell'app).
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(
+      ['Alegreya'],
+      await rootBundle.loadString('assets/fonts/alegreya/OFL.txt'),
     );
   });
 }

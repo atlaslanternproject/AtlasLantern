@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.24.2",
+      "date": "2026-12-02",
+      "it": [
+        "Nuovo carattere per tutti i testi: Alegreya, in stile libro antico. I titoli restano in Cinzel; con il carattere per la dislessia attivo tutto è in Lexend. I numeri sono scritti tutti della stessa altezza, per leggerli meglio."
+      ],
+      "en": [
+        "New font for all texts: Alegreya, with an old-book look. Titles stay in Cinzel; with the dyslexia font on, everything is in Lexend. Numbers all have the same height, so they are easier to read."
+      ]
+    },
+    {
       "version": "0.24.1",
       "date": "2026-12-02",
       "it": [

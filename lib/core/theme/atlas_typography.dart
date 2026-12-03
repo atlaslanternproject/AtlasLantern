@@ -1,7 +1,7 @@
 // Stili dei testi di AtlasLantern: UNICA fonte di misure e pesi dei testi
 // (approvati nella tabella di coerenza del 02/12/2026, stessi valori di prima).
 // Il colore NON è qui: si aggiunge con .copyWith(color: context.atlas.<ruolo>).
-// Il carattere (normale o Lexend per la dislessia) arriva dal tema, quindi vale
+// Il carattere (Alegreya, o Lexend per la dislessia) arriva dal tema, quindi vale
 // per tutti gli stili. Se un testo è troppo grande o piccolo: cambiarlo qui.
 // I numeri dei dadi restano calcolati nel modulo dei dadi (modulo approvato).
 // Titoli (pageTitle, cardTitle): carattere Cinzel (approvato il 02/12/2026), da
@@ -14,6 +14,9 @@ const atlasDyslexiaFont = 'Lexend';
 
 /// Carattere dei titoli, dichiarato nel pubspec.
 const atlasTitleFont = 'Cinzel';
+
+/// Carattere di tutti gli altri testi (decisione del 03/12/2026), dichiarato nel pubspec.
+const atlasBodyFont = 'Alegreya';
 
 class AtlasText {
   AtlasText._();

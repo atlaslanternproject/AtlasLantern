@@ -51,4 +51,13 @@ void main() {
       expect(style.fontSize, 26);
     });
   }
+
+  test('testo normale in Alegreya, Lexend vince su tutto, cifre allineate', () {
+    final normal = buildAppTheme();
+    expect(normal.textTheme.bodyMedium?.fontFamily, atlasBodyFont);
+    expect(buildAppTheme(fontFamily: atlasDyslexiaFont).textTheme.bodyMedium?.fontFamily,
+        atlasDyslexiaFont);
+    expect(normal.textTheme.bodyMedium?.fontFeatures,
+        contains(const FontFeature.liningFigures()));
+  });
 }
