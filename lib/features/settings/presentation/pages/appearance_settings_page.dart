@@ -1,9 +1,11 @@
 // Sottopagina Impostazioni > Aspetto: Tema, Dimensione del testo (100–130 %,
 // si apre sul posto), Carattere per la dislessia (Lexend, interruttore),
-// Riduci animazioni ("in arrivo" stabile, decisione del 01/12/2026).
+// Riduci animazioni ("in arrivo" stabile, decisione del 01/12/2026),
+// Navigazione (solo tablet e computer: barra laterale o in basso, 03/12/2026).
 // Le scelte si salvano subito sul dispositivo (appearance_provider.dart).
 // Tema: Scuro (predefinito), Chiaro, Come il dispositivo.
 import 'package:flutter/material.dart';
+import '../../../../core/theme/atlas_layout.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
@@ -26,6 +28,7 @@ class _AppearanceSettingsPageState
     extends ConsumerState<AppearanceSettingsPage> {
   bool _textSizeOpen = false;
   bool _themeOpen = false;
+  bool _navigationOpen = false;
 
   void _save(AppearanceSettings value) =>
       ref.read(appearanceProvider.notifier).update(value);
@@ -39,6 +42,12 @@ class _AppearanceSettingsPageState
           'system' => l10n.appearanceThemeSystem,
           _ => l10n.appearanceThemeDark,
         };
+    String navigationName(String nav) => nav == AppearanceSettings.navigationBottom
+        ? l10n.appearanceNavigationBottom
+        : l10n.appearanceNavigationSide;
+    // La scelta della navigazione conta solo dove c'è la barra laterale.
+    final showNavigation =
+        AtlasLayout.sideNavWidth(MediaQuery.sizeOf(context).width) > 0;
     return SettingsSubpage(
       title: l10n.settingsAppearance,
       subtitle: l10n.settingsAppearanceSubtitle,
@@ -61,6 +70,25 @@ class _AppearanceSettingsPageState
               ),
           ],
         ),
+        if (showNavigation)
+          AtlasSettingsCard(
+            icon: Icons.view_sidebar_outlined,
+            title: l10n.appearanceNavigation,
+            subtitle: navigationName(a.navigation),
+            expanded: _navigationOpen,
+            onTap: () => setState(() => _navigationOpen = !_navigationOpen),
+            children: [
+              for (final nav in AppearanceSettings.navigations)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AtlasSpacing.sm),
+                  child: SettingsOptionTile(
+                    title: navigationName(nav),
+                    selected: nav == a.navigation,
+                    onTap: () => _save(a.copyWith(navigation: nav)),
+                  ),
+                ),
+            ],
+          ),
         AtlasSettingsCard(
           icon: Icons.format_size,
           title: l10n.appearanceTextSize,

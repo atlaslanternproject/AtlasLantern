@@ -1,0 +1,60 @@
+// Cornice delle pagine dopo l'accesso (Home e tutte le sottopagine delle
+// impostazioni, "Scegli il dado" compreso): contiene la navigazione principale
+// (AtlasNavigation), così su tablet e computer la barra laterale non sparisce mai.
+// La usa router.dart (ShellRoute). La voce attiva è in [navIndexProvider].
+// Se la voce evidenziata è sbagliata in una sottopagina: guardare _activeIndex.
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../core/widgets/navigation/atlas_navigation.dart';
+import '../features/settings/domain/appearance_settings.dart';
+import '../features/settings/provider/appearance_provider.dart';
+import 'app_routes.dart';
+
+/// Posizione di "Impostazioni" nella navigazione (atlas_nav_destinations.dart).
+const int settingsNavIndex = 4;
+
+/// Voce scelta nella navigazione principale. Si azzera quando la cornice si
+/// chiude (es. uscita dall'account): al prossimo accesso si riparte dalla Home.
+final navIndexProvider = NotifierProvider.autoDispose<NavIndexController, int>(
+  NavIndexController.new,
+);
+
+class NavIndexController extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void select(int index) => state = index;
+}
+
+class MainShell extends ConsumerWidget {
+  const MainShell({super.key, required this.location, required this.child});
+
+  /// Percorso della pagina mostrata (es. /home, /settings/account).
+  final String location;
+  final Widget child;
+
+  bool get _isMainPage => location == AppRoutes.home;
+
+  /// Nelle sottopagine delle impostazioni resta evidenziata "Impostazioni"
+  /// (anche se la pagina si apre direttamente dall'indirizzo, sul sito).
+  int _activeIndex(int chosen) =>
+      location.startsWith('/settings') ? settingsNavIndex : chosen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final chosen = ref.watch(navIndexProvider);
+    final navigation = ref.watch(appearanceProvider.select((a) => a.navigation));
+    return AtlasNavigation(
+      currentIndex: _activeIndex(chosen),
+      mainPage: _isMainPage,
+      preferSideBar: navigation == AppearanceSettings.navigationSide,
+      onTap: (index) {
+        ref.read(navIndexProvider.notifier).select(index);
+        // Da una sottopagina si torna alla pagina principale della voce scelta.
+        if (!_isMainPage) context.go(AppRoutes.home);
+      },
+      child: child,
+    );
+  }
+}

@@ -497,3 +497,17 @@ Fatto:
 Google dal telefono: confermato funzionante dal proprietario (origine e URI aggiunti in console).
 Unione in `main`: in attesa dell'esito delle prove 1, 2, 4–8 (non ancora comunicato).
 Verifica: analyze pulito, test superati, `git diff --check` pulito.
+
+
+## Unione in main della tappa Uniformità (03/12/2026)
+Prove del proprietario: tutte superate (Google dal telefono compreso). `feat/uniformita` unito in `main` (commit `1b1579d`) e caricato su GitHub, dopo analyze e test su `main`. Il sito aveva già la v0.23.0, identica a `main`.
+Nuovo branch di lavoro: `feat/lotto-2026-12-03`.
+
+## Navigazione: barra laterale sempre visibile e scelta in Aspetto (03/12/2026, v0.24.0+25)
+Decisione del proprietario: barra laterale approvata; deve restare nelle sottopagine e in "Scegli il dado"; nuova scelta "Navigazione" in Aspetto (solo tablet e computer).
+Valutazione: la navigazione era dentro la Home e le sottopagine si aprivano sopra di lei → MODULO CONDIVISO `app/main_shell.dart` (cornice comune, ShellRoute di go_router) che contiene Home, sottopagine e dadi. `AtlasNavigation` MODIFICATO (parametri `mainPage`, `preferSideBar`). Voce scelta in `navIndexProvider`. Test: `main_shell_test.dart`.
+Fatto:
+- Tablet e computer: barra laterale sempre visibile; nelle sottopagine resta evidenziata "Impostazioni"; toccando una voce da una sottopagina si torna alla pagina principale.
+- Telefono: come prima (barra in basso solo sulle pagine principali).
+- Aspetto → Navigazione: "Barra laterale" (predefinita) o "Barra in basso"; la card compare solo dove c'è la barra laterale. Salvata sul dispositivo come le altre preferenze di Aspetto.
+Verifica: analyze pulito, test superati, screenshot a 1440 e 820 px (sottopagina, "Scegli il dado", barra in basso).

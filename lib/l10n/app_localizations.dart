@@ -569,6 +569,24 @@ abstract class AppLocalizations {
   /// **'Same as the device'**
   String get appearanceThemeSystem;
 
+  /// No description provided for @appearanceNavigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigation'**
+  String get appearanceNavigation;
+
+  /// No description provided for @appearanceNavigationSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Side bar'**
+  String get appearanceNavigationSide;
+
+  /// No description provided for @appearanceNavigationBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom bar'**
+  String get appearanceNavigationBottom;
+
   /// No description provided for @appearanceTextSize.
   ///
   /// In en, this message translates to:

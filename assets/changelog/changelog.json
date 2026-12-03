@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.24.0",
+      "date": "2026-12-02",
+      "it": [
+        "Su tablet e computer la barra laterale resta sempre visibile, anche nelle sottopagine delle impostazioni e in \"Scegli il dado\".",
+        "Nuova scelta in Aspetto → Navigazione (solo tablet e computer): barra laterale oppure barra in basso."
+      ],
+      "en": [
+        "On tablets and computers the side bar always stays visible, also in the settings subpages and in \"Choose your die\".",
+        "New choice in Appearance → Navigation (tablets and computers only): side bar or bottom bar."
+      ]
+    },
+    {
       "version": "0.23.0",
       "date": "2026-12-02",
       "it": [

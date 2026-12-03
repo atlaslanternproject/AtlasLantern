@@ -1,26 +1,22 @@
-// Home con la navigazione principale (Home, Personaggi, Campagne, Compendio,
-// Impostazioni): barra in basso sul telefono, laterale su tablet e computer
-// (core/widgets/navigation/atlas_navigation.dart).
+// Home: mostra la pagina della voce scelta nella navigazione principale (Home,
+// Personaggi, Campagne, Compendio, Impostazioni). La navigazione (barra in basso
+// o laterale) è nella cornice comune app/main_shell.dart; la voce scelta è in
+// navIndexProvider.
 // Le prime quattro pagine sono segnaposto (testi nei file di traduzione, nav…).
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../app/main_shell.dart';
 import '../../../../core/changelog/whats_new.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/widgets/navigation/atlas_navigation.dart';
 import '../../../settings/presentation/pages/settings_page.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  int currentIndex = 0;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final index = ref.watch(navIndexProvider);
     // Segnaposto (in maiuscolo come prima) finché le pagine non esistono.
     final pages = [
       Center(child: Text(l10n.navHome.toUpperCase())),
@@ -29,11 +25,7 @@ class _HomePageState extends State<HomePage> {
       Center(child: Text(l10n.navCompendium.toUpperCase())),
       const SettingsPage(),
     ];
-    return AtlasNavigation(
-      currentIndex: currentIndex,
-      onTap: (index) => setState(() => currentIndex = index),
-      // Dopo un aggiornamento mostra una volta le Novità (whats_new.dart).
-      child: WhatsNewGate(child: pages[currentIndex]),
-    );
+    // Dopo un aggiornamento mostra una volta le Novità (whats_new.dart).
+    return WhatsNewGate(child: pages[index]);
   }
 }

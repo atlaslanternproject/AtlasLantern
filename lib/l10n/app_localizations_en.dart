@@ -248,6 +248,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceThemeSystem => 'Same as the device';
 
   @override
+  String get appearanceNavigation => 'Navigation';
+
+  @override
+  String get appearanceNavigationSide => 'Side bar';
+
+  @override
+  String get appearanceNavigationBottom => 'Bottom bar';
+
+  @override
   String get appearanceTextSize => 'Text size';
 
   @override
