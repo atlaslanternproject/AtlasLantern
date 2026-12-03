@@ -154,6 +154,34 @@ await check('39. S13 elimino il mio account: profilo + nome insieme', true, () =
 });
 await check('40. S13 dopo l\'eliminazione il nome "abc" è di nuovo libero', true,
   () => appBatch(user('u10'), 'u10', 'abc', 'u10@test.it'));
+// --- V2 (03/12/2026): biografia, email allineata, impostazioni sull'account ---
+const u10 = () => doc(user('u10'), 'players', 'u10');
+await check('41. V2 scrivo la mia bio (150 caratteri)', true,
+  () => updateDoc(u10(), { bio: 'x'.repeat(150) }));
+await check('42. V2 bio troppo lunga (151)', false,
+  () => updateDoc(u10(), { bio: 'x'.repeat(151) }));
+await check('43. V2 bio che non è testo', false, () => updateDoc(u10(), { bio: 5 }));
+await check('44. V2 bio + username insieme (fuori dalle regole)', false,
+  () => updateDoc(u10(), { bio: 'ciao', username: 'Altro' }));
+await check('45. V2 bio di un altro', false,
+  () => updateDoc(doc(user('u1'), 'players', 'u10'), { bio: 'ciao' }));
+await check('46. V2 email allineata a quella vera dell\'accesso', true,
+  () => updateDoc(u10(), { email: 'u10@test.it' }));
+await check('47. V2 email diversa da quella dell\'accesso', false,
+  () => updateDoc(u10(), { email: 'finta@test.it' }));
+const prefs = (who, owner = who) => doc(user(who), 'players', owner, 'settings', 'preferences');
+await check('48. V2 salvo le mie impostazioni', true,
+  () => setDoc(prefs('u10'), { textScale: 110, theme: 'dark' }));
+await check('49. V2 rileggo le mie impostazioni', true, () => getDoc(prefs('u10')));
+await check('50. V2 leggo le impostazioni di un altro', false, () => getDoc(prefs('u1', 'u10')));
+await check('51. V2 scrivo le impostazioni di un altro', false,
+  () => setDoc(prefs('u1', 'u10'), { theme: 'light' }));
+await check('52. V2 documento con un altro nome', false,
+  () => setDoc(doc(user('u10'), 'players', 'u10', 'settings', 'altro'), { a: 1 }));
+const tooMany = Object.fromEntries(Array.from({ length: 41 }, (_, i) => [`k${i}`, i]));
+await check('53. V2 troppe voci (41)', false, () => setDoc(prefs('u10'), tooMany));
+await check('54. V2 cancello le mie impostazioni (eliminazione account)', true,
+  () => deleteDoc(prefs('u10')));
 await env.cleanup();
 
 // --- Risultato ---

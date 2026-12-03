@@ -5,6 +5,7 @@
 // i controlli lato server sono in firestore.rules (vanno tenuti uguali).
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import '../../../../core/config/feature_flags.dart';
 import '../../domain/username_rules.dart';
 
 class UserRepository {
@@ -123,6 +124,11 @@ class UserRepository {
     if (user == null) return;
     final playerRef = _firestore.collection(_players).doc(user.uid);
     final key = (await playerRef.get()).data()?['usernameLower'] as String?;
+    // V2: anche le impostazioni salvate sull'account. Solo con le regole V2
+    // pubblicate (prima la cancellazione verrebbe rifiutata e bloccherebbe tutto).
+    if (FeatureFlags.accountRulesV2Published) {
+      await playerRef.collection('settings').doc('preferences').delete();
+    }
     final batch = _firestore.batch();
     if (key != null) batch.delete(_firestore.collection(_usernames).doc(key));
     batch.delete(playerRef);

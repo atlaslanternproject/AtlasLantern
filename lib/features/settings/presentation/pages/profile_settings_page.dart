@@ -1,24 +1,33 @@
-// Sottopagina Impostazioni > Profilo (come AmaterasuTrip): username e ritratto.
-// Username: visibile ("@nome"); il cambio è pronto nel sotto-passo 7 ma resta
-// "in arrivo" finché le regole nuove non sono pubblicate (FeatureFlags).
-// Ritratto: sotto-passo 8, "in arrivo" finché Cloud Storage non è attivo.
+// Sottopagina Impostazioni > Profilo (03/12/2026): username (cambio con le regole
+// S13), ritratto (ritaglio come WhatsApp: core/widgets/media/atlas_image_cropper.dart),
+// biografia (max 150 caratteri, serve la regola V2: "in arrivo" finché non è
+// pubblicata), personaggio principale e anteprima del profilo "in arrivo".
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/config/feature_flags.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../provider/account_provider.dart';
+import '../widgets/account/bio_editor.dart';
 import '../widgets/account/change_username_dialog.dart';
 import '../widgets/account/profile_photo_section.dart';
 import '../widgets/settings_subpage.dart';
 
-class ProfileSettingsPage extends ConsumerWidget {
+class ProfileSettingsPage extends ConsumerStatefulWidget {
   const ProfileSettingsPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ProfileSettingsPage> createState() => _ProfileSettingsPageState();
+}
+
+class _ProfileSettingsPageState extends ConsumerState<ProfileSettingsPage> {
+  bool _bioOpen = false;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final username = ref.watch(usernameProvider).value;
+    final bio = ref.watch(bioProvider).value ?? '';
     return SettingsSubpage(
       title: l10n.settingsProfile,
       subtitle: l10n.settingsProfileSubtitle,
@@ -43,6 +52,29 @@ class ProfileSettingsPage extends ConsumerWidget {
           comingSoon: !FeatureFlags.profilePhotoEnabled,
           expanded: true,
           children: const [ProfilePhotoSection()],
+        ),
+        AtlasSettingsCard(
+          icon: Icons.notes_outlined,
+          title: l10n.profileBio,
+          subtitle: bio.isEmpty ? l10n.profileBioSubtitle : bio,
+          // Serve la regola V2 di firestore.rules (da pubblicare con ok).
+          comingSoon: !FeatureFlags.accountRulesV2Published,
+          expanded: _bioOpen,
+          onTap: () => setState(() => _bioOpen = !_bioOpen),
+          children: [BioEditor(initial: bio)],
+        ),
+        AtlasSettingsCard(
+          icon: Icons.person_pin_outlined,
+          title: l10n.profileMainCharacter,
+          subtitle: l10n.profileMainCharacterSubtitle,
+          comingSoon: true,
+          comingSoonMessage: l10n.profileMainCharacterComingSoon,
+        ),
+        AtlasSettingsCard(
+          icon: Icons.preview_outlined,
+          title: l10n.profilePreview,
+          subtitle: l10n.profilePreviewSubtitle,
+          comingSoon: true,
         ),
       ],
     );

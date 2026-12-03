@@ -36,7 +36,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsProfile => 'Profile';
 
   @override
-  String get settingsProfileSubtitle => 'Your adventurer name and portrait';
+  String get settingsProfileSubtitle => 'Adventurer name, portrait and bio';
+
+  @override
+  String get profileBio => 'Bio';
+
+  @override
+  String get profileBioSubtitle => 'A couple of lines about you (up to 150 characters)';
+
+  @override
+  String get profileBioHint => 'Write your bio';
+
+  @override
+  String get profileBioSave => 'Save bio';
+
+  @override
+  String get profileBioSaved => 'Bio saved.';
+
+  @override
+  String get profileMainCharacter => 'Main character';
+
+  @override
+  String get profileMainCharacterSubtitle => 'The character that represents your profile';
+
+  @override
+  String get profileMainCharacterComingSoon => 'It will arrive together with characters.';
+
+  @override
+  String get profilePreview => 'Profile preview';
+
+  @override
+  String get profilePreviewSubtitle => 'How other players see you';
 
   @override
   String get settingsLanguage => 'Language';

@@ -599,3 +599,11 @@ Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefon
 - Android (da fare alla pubblicazione dell'app): indirizzo di ritorno che apra l'app (App Links + assetlinks.json o schema atlas://) registrato anche su Discord.
 - npm audit (functions): 8 avvisi "moderate" da `uuid` dentro firebase-admin, parte non usata da noi → nel report Normative.
 - Controlli: analyze ok, 120 test ok, prove server 6 ok, diff --check ok.
+
+
+### 6b-2 — Impostazioni > Profilo (v0.27.2)
+- Valutazione: pagina esistente → modificata. Ritaglio stile WhatsApp: esisteva già (atlas_image_cropper.dart) e tutte le immagini passano da pick_image_flow.dart → riusato. Nuovi: `profile_details_repository.dart` (bio), `bio_editor.dart`, `bioProvider`. Test: prove regole 41-54 sull'emulatore.
+- Regole Firestore V2 (firestore.rules, NON pubblicate): bio ≤150, email del profilo allineata a quella vera dell'accesso, `players/{uid}/settings/preferences` (solo il proprietario, max 40 voci). Emulatore: 59/59 Firestore + 11/11 Storage come atteso.
+- Interruttore `FeatureFlags.accountRulesV2Published = false`: Biografia "in arrivo"; l'eliminazione account cancella anche le impostazioni salvate solo quando le regole V2 sono pubblicate (prima verrebbe bloccata).
+- In arrivo: Personaggio principale (con i personaggi), Anteprima del profilo.
+- Controlli: analyze ok, 120 test ok, diff --check ok.

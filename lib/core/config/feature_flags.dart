@@ -21,4 +21,9 @@ class FeatureFlags {
   /// controllo della modalità sviluppatore. true dopo l'ok del proprietario E
   /// `firebase deploy --only functions`. Finché è false: voci "in arrivo".
   static const bool serverFunctionsPublished = false;
+
+  /// Regole Firestore V2 (firestore.rules, prove 41-54 sull'emulatore): bio del
+  /// profilo, email allineata, impostazioni salvate sull'account.
+  /// true dopo l'ok del proprietario E `firebase deploy --only firestore:rules`.
+  static const bool accountRulesV2Published = false;
 }

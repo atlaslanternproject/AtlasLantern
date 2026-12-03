@@ -152,8 +152,68 @@ abstract class AppLocalizations {
   /// No description provided for @settingsProfileSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Your adventurer name and portrait'**
+  /// **'Adventurer name, portrait and bio'**
   String get settingsProfileSubtitle;
+
+  /// No description provided for @profileBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio'**
+  String get profileBio;
+
+  /// No description provided for @profileBioSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A couple of lines about you (up to 150 characters)'**
+  String get profileBioSubtitle;
+
+  /// No description provided for @profileBioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your bio'**
+  String get profileBioHint;
+
+  /// No description provided for @profileBioSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save bio'**
+  String get profileBioSave;
+
+  /// No description provided for @profileBioSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio saved.'**
+  String get profileBioSaved;
+
+  /// No description provided for @profileMainCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Main character'**
+  String get profileMainCharacter;
+
+  /// No description provided for @profileMainCharacterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The character that represents your profile'**
+  String get profileMainCharacterSubtitle;
+
+  /// No description provided for @profileMainCharacterComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'It will arrive together with characters.'**
+  String get profileMainCharacterComingSoon;
+
+  /// No description provided for @profilePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile preview'**
+  String get profilePreview;
+
+  /// No description provided for @profilePreviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How other players see you'**
+  String get profilePreviewSubtitle;
 
   /// Settings card and Language page title.
   ///
