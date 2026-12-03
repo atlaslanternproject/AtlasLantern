@@ -26,7 +26,7 @@ List<SettingsSearchEntry> settingsSearchIndex(BuildContext context) {
     e(l.accountEmail, l.settingsAccount, AppRoutes.accountSettings),
     e(l.accountPassword, l.settingsAccount, AppRoutes.accountSettings),
     e(l.accountLinkedAccounts, l.settingsAccount, AppRoutes.accountSettings),
-    e(l.accountSession, l.settingsAccount, AppRoutes.accountSettings),
+    e(l.accountSignOutAll, l.settingsAccount, AppRoutes.accountSettings),
     e(l.accountDelete, l.settingsAccount, AppRoutes.accountSettings),
     e(l.settingsProfile, l.settingsProfile, AppRoutes.profileSettings),
     e(l.settingsLanguage, l.settingsLanguage, AppRoutes.languageSettings),

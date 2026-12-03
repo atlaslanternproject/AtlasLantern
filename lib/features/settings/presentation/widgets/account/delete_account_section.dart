@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
+import '../../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
@@ -98,7 +99,7 @@ class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
               style: TextStyle(color: context.atlas.textMuted)),
         if (_error != null) ...[
           const SizedBox(height: AtlasSpacing.sm),
-          Text(_error!, style: TextStyle(color: context.atlas.error)),
+          AtlasErrorBox(message: _error!),
         ],
         const SizedBox(height: AtlasSpacing.md),
         ElevatedButton(

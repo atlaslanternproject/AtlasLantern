@@ -581,3 +581,11 @@ Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefon
 - Fatto: ordine Account, Profilo, Lingua, Aspetto, Accessibilità, Gameplay, Notifiche, Dati e privacy, Permessi, Informazioni; in fondo Ripristina ed Esci (rosso, con conferma). Lexend spostato in Accessibilità (stesso dato). Permessi tolto da Dati e privacy. Daltonismo e Alto contrasto "in arrivo" fino al sotto-passo di Accessibilità.
 - Manca: icona del proprietario `set_accessibilita` (per ora quella di Flutter).
 - Controlli: analyze ok, 109 test ok, diff --check ok; foto telefono e computer ok.
+
+
+### 6b-1 — Impostazioni > Account (v0.27.0)
+- Valutazione: pagina esistente → modificata. Nuovi moduli: `core/format/atlas_formats.dart` (date UNICHE, il formato si sceglierà in Lingua), `auth/data/repositories/account_methods_repository.dart` (cambio email, collega/scollega), widget `change_email_form`, `sign_in_methods_section`, `sign_in_method_row`, `add_password_form`, `account_method_message`. Tolto `account_info_rows.dart` (non più usato) e 5 testi inutili. Test: `test/account_methods_test.dart`.
+- Fatto: date in alto; cambio email con verifica al nuovo indirizzo; password + "Dimenticata?"; metodi di accesso con Aggiungi/Rimuovi (mai l'ultimo) e messaggio "appartiene già a un altro profilo Atlas"; eliminazione subito con conferma (già c'era). I 4 errori in rosso semplice ora usano AtlasErrorBox.
+- In arrivo (serve la funzione sul server, da pubblicare con ok): Discord ed "Esci da tutti i dispositivi".
+- Da ricordare: dopo un cambio email il campo `email` del profilo (players) resta quello vecchio; si sistema con le regole nuove (pacchetto unico da approvare).
+- Controlli: analyze ok, 115 test ok, diff --check ok.

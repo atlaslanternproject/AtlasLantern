@@ -1,19 +1,22 @@
-// Sottopagina Impostazioni > Account (come AmaterasuTrip): Email (con stato di
-// verifica), Password (cambio sul posto; per chi entra solo con Google un avviso),
-// Account collegati, Sessione, Elimina account.
-// Elimina account: pronta nel sotto-passo 7 ma "in arrivo" finché le regole
-// nuove (S13) non sono pubblicate (FeatureFlags.accountRulesPublished).
+// Sottopagina Impostazioni > Account (completa, 03/12/2026):
+// in alto, piccole: data di creazione e ultimo accesso (formato da atlas_formats.dart);
+// Email (stato + cambio con nuova verifica), Password (cambio + "Password dimenticata"),
+// Metodi di accesso (aggiungi/rimuovi, mai l'ultimo; Discord in arrivo),
+// Esci da tutti i dispositivi ("in arrivo": serve la funzione sul server),
+// Elimina account (subito, con conferma).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/config/feature_flags.dart';
+import '../../../../core/format/atlas_formats.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
+import '../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../../auth/providers/access_provider.dart';
 import '../../domain/account_access.dart';
-import '../widgets/account/account_info_rows.dart';
+import '../widgets/account/change_email_form.dart';
 import '../widgets/account/change_password_form.dart';
 import '../widgets/account/delete_account_section.dart';
+import '../widgets/account/sign_in_methods_section.dart';
 import '../widgets/settings_subpage.dart';
 
 class AccountSettingsPage extends ConsumerStatefulWidget {
@@ -36,18 +39,29 @@ class _AccountSettingsPageState extends ConsumerState<AccountSettingsPage> {
     final ids = user?.providerData.map((p) => p.providerId).toList() ?? [];
     final email = user?.email ?? '—';
     final verified = user?.emailVerified ?? false;
+    String date(DateTime? d) => d == null ? '—' : formatDate(d);
     return SettingsSubpage(
       title: l10n.settingsAccount,
       subtitle: l10n.settingsAccountSubtitle,
       children: [
+        if (user != null)
+          Text(
+            l10n.accountDates(date(user.metadata.creationTime),
+                date(user.metadata.lastSignInTime)),
+            style: Theme.of(context)
+                .textTheme
+                .bodySmall
+                ?.copyWith(color: context.atlas.textMuted),
+          ),
         AtlasSettingsCard(
           icon: Icons.alternate_email,
           title: l10n.accountEmail,
           subtitle: '$email · ${verified ? l10n.accountEmailVerified : l10n.accountEmailNotVerified}',
-          trailing: Icon(
-            verified ? Icons.verified_outlined : Icons.error_outline,
-            color: verified ? context.atlas.success : context.atlas.warning,
-          ),
+          expanded: _open == 'email',
+          onTap: () => _toggle('email'),
+          children: [
+            ChangeEmailForm(currentEmail: user?.email, hasPassword: hasPasswordAccess(ids)),
+          ],
         ),
         AtlasSettingsCard(
           icon: Icons.key_outlined,
@@ -59,10 +73,7 @@ class _AccountSettingsPageState extends ConsumerState<AccountSettingsPage> {
             if (hasPasswordAccess(ids))
               ChangePasswordForm(email: email)
             else
-              Text(
-                l10n.accountPasswordGoogleOnly,
-                style: TextStyle(color: context.atlas.textSecondary),
-              ),
+              AtlasErrorBox(message: l10n.accountEmailNeedsPassword, info: true),
           ],
         ),
         AtlasSettingsCard(
@@ -71,22 +82,20 @@ class _AccountSettingsPageState extends ConsumerState<AccountSettingsPage> {
           subtitle: l10n.accountLinkedAccountsSubtitle,
           expanded: _open == 'linked',
           onTap: () => _toggle('linked'),
-          children: [if (user != null) LinkedAccountsInfo(user: user)],
+          children: [if (user != null) SignInMethodsSection(user: user)],
         ),
+        // Serve la funzione sul server (revoca degli accessi): poi si attiva.
         AtlasSettingsCard(
           icon: Icons.devices_outlined,
-          title: l10n.accountSession,
-          subtitle: l10n.accountSessionSubtitle,
-          expanded: _open == 'session',
-          onTap: () => _toggle('session'),
-          children: [if (user != null) SessionInfo(user: user)],
+          title: l10n.accountSignOutAll,
+          subtitle: l10n.accountSignOutAllSubtitle,
+          comingSoon: true,
+          comingSoonMessage: l10n.accountSignOutAllComingSoon,
         ),
         AtlasSettingsCard(
           icon: Icons.delete_outline,
           title: l10n.accountDelete,
           subtitle: l10n.accountDeleteSubtitle,
-          // Attiva solo con le regole S13 pubblicate (sotto-passo 7).
-          comingSoon: !FeatureFlags.accountRulesPublished,
           expanded: _open == 'delete',
           onTap: () => _toggle('delete'),
           children: [DeleteAccountSection(hasPassword: hasPasswordAccess(ids))],

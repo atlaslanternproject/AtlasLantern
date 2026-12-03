@@ -317,12 +317,6 @@ abstract class AppLocalizations {
   /// **'Email'**
   String get accountEmail;
 
-  /// No description provided for @accountEmailSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your current email'**
-  String get accountEmailSubtitle;
-
   /// No description provided for @accountEmailVerified.
   ///
   /// In en, this message translates to:
@@ -437,18 +431,6 @@ abstract class AppLocalizations {
   /// **'not linked'**
   String get accountLinkedNotActive;
 
-  /// No description provided for @accountSessionLastSignIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Last sign-in on this device'**
-  String get accountSessionLastSignIn;
-
-  /// No description provided for @accountSessionCreated.
-  ///
-  /// In en, this message translates to:
-  /// **'Account created'**
-  String get accountSessionCreated;
-
   /// No description provided for @accountPassword.
   ///
   /// In en, this message translates to:
@@ -464,26 +446,14 @@ abstract class AppLocalizations {
   /// No description provided for @accountLinkedAccounts.
   ///
   /// In en, this message translates to:
-  /// **'Linked accounts'**
+  /// **'Sign-in methods'**
   String get accountLinkedAccounts;
 
   /// No description provided for @accountLinkedAccountsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Email and Google access'**
+  /// **'Email and password, Google, Discord'**
   String get accountLinkedAccountsSubtitle;
-
-  /// No description provided for @accountSession.
-  ///
-  /// In en, this message translates to:
-  /// **'Session'**
-  String get accountSession;
-
-  /// No description provided for @accountSessionSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Where you are signed in'**
-  String get accountSessionSubtitle;
 
   /// No description provided for @accountDelete.
   ///
@@ -538,6 +508,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not delete the account. Try again.'**
   String get accountDeleteError;
+
+  /// No description provided for @accountDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created on {created} · Last sign-in {last}'**
+  String accountDates(String created, String last);
+
+  /// No description provided for @accountEmailNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New email'**
+  String get accountEmailNew;
+
+  /// No description provided for @accountEmailChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change email'**
+  String get accountEmailChange;
+
+  /// No description provided for @accountEmailChangeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'We wrote to {email}: open the link to confirm. Until then your current email stays valid.'**
+  String accountEmailChangeSent(String email);
+
+  /// No description provided for @accountEmailNeedsPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'To change your email, first add a password under \"Sign-in methods\".'**
+  String get accountEmailNeedsPassword;
+
+  /// No description provided for @accountLinkedDiscord.
+  ///
+  /// In en, this message translates to:
+  /// **'Discord'**
+  String get accountLinkedDiscord;
+
+  /// No description provided for @accountMethodAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get accountMethodAdd;
+
+  /// No description provided for @accountMethodRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get accountMethodRemove;
+
+  /// No description provided for @accountMethodAddPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the password'**
+  String get accountMethodAddPassword;
+
+  /// No description provided for @accountMethodLast.
+  ///
+  /// In en, this message translates to:
+  /// **'It is your only sign-in method: add another one before removing it.'**
+  String get accountMethodLast;
+
+  /// No description provided for @accountMethodRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {method}?'**
+  String accountMethodRemoveTitle(String method);
+
+  /// No description provided for @accountMethodRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer be able to sign in with {method}. The other methods stay active.'**
+  String accountMethodRemoveBody(String method);
+
+  /// No description provided for @accountMethodAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Done: you can now also sign in with {method}.'**
+  String accountMethodAdded(String method);
+
+  /// No description provided for @accountMethodRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Done: {method} is no longer linked.'**
+  String accountMethodRemoved(String method);
+
+  /// No description provided for @accountDiscordComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Discord sign-in is coming soon: it first needs a service on the Atlas server.'**
+  String get accountDiscordComingSoon;
+
+  /// No description provided for @accountErrOtherProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'It already belongs to another Atlas profile: sign in with that one.'**
+  String get accountErrOtherProfile;
+
+  /// No description provided for @accountErrInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email: check it and try again.'**
+  String get accountErrInvalidEmail;
+
+  /// No description provided for @accountErrSameEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'That is already your current email.'**
+  String get accountErrSameEmail;
+
+  /// No description provided for @accountErrRecentLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'For your safety, sign out, sign back in and try again.'**
+  String get accountErrRecentLogin;
+
+  /// No description provided for @accountErrPopupBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser blocked the window: allow pop-ups and try again.'**
+  String get accountErrPopupBlocked;
+
+  /// No description provided for @accountErrGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Try again shortly.'**
+  String get accountErrGeneric;
+
+  /// No description provided for @accountSignOutAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of all devices'**
+  String get accountSignOutAll;
+
+  /// No description provided for @accountSignOutAllSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends your session on phones, tablets and computers'**
+  String get accountSignOutAllSubtitle;
+
+  /// No description provided for @accountSignOutAllComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'It will arrive together with the service on the Atlas server.'**
+  String get accountSignOutAllComingSoon;
+
+  /// No description provided for @commonComingSoonShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get commonComingSoonShort;
 
   /// No description provided for @profileUsername.
   ///

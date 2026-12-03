@@ -2,6 +2,22 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.27.0",
+      "date": "2026-12-02",
+      "it": [
+        "Account: puoi cambiare email (con un link di conferma al nuovo indirizzo).",
+        "Account: nuova sezione \"Metodi di accesso\" per aggiungere o togliere email e password o Google (mai l'ultimo).",
+        "Account: in alto la data di creazione e l'ultimo accesso.",
+        "Errori dell'account mostrati nel riquadro comune, con il motivo e cosa fare."
+      ],
+      "en": [
+        "Account: you can change your email (with a confirmation link sent to the new address).",
+        "Account: new \"Sign-in methods\" section to add or remove email and password or Google (never the last one).",
+        "Account: creation date and last sign-in at the top.",
+        "Account errors shown in the shared box, with the reason and what to do."
+      ]
+    },
+    {
       "version": "0.26.0",
       "date": "2026-12-02",
       "it": [

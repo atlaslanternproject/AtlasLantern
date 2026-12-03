@@ -120,9 +120,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accountEmail => 'Email';
 
   @override
-  String get accountEmailSubtitle => 'La tua email attuale';
-
-  @override
   String get accountEmailVerified => 'verificata';
 
   @override
@@ -180,28 +177,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accountLinkedNotActive => 'non collegato';
 
   @override
-  String get accountSessionLastSignIn => 'Ultimo accesso su questo dispositivo';
-
-  @override
-  String get accountSessionCreated => 'Account creato il';
-
-  @override
   String get accountPassword => 'Password';
 
   @override
   String get accountPasswordSubtitle => 'Cambia la tua parola segreta';
 
   @override
-  String get accountLinkedAccounts => 'Account collegati';
+  String get accountLinkedAccounts => 'Metodi di accesso';
 
   @override
-  String get accountLinkedAccountsSubtitle => 'Accesso con email e Google';
-
-  @override
-  String get accountSession => 'Sessione';
-
-  @override
-  String get accountSessionSubtitle => 'Dove hai effettuato l\'accesso';
+  String get accountLinkedAccountsSubtitle => 'Email e password, Google, Discord';
 
   @override
   String get accountDelete => 'Elimina account';
@@ -229,6 +214,93 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get accountDeleteError => 'Impossibile eliminare l\'account. Riprova.';
+
+  @override
+  String accountDates(String created, String last) {
+    return 'Account creato il $created · Ultimo accesso $last';
+  }
+
+  @override
+  String get accountEmailNew => 'Nuova email';
+
+  @override
+  String get accountEmailChange => 'Cambia email';
+
+  @override
+  String accountEmailChangeSent(String email) {
+    return 'Ti abbiamo scritto a $email: apri il link per confermare. Fino ad allora resta valida l\'email attuale.';
+  }
+
+  @override
+  String get accountEmailNeedsPassword => 'Per cambiare email aggiungi prima una password in \"Metodi di accesso\".';
+
+  @override
+  String get accountLinkedDiscord => 'Discord';
+
+  @override
+  String get accountMethodAdd => 'Aggiungi';
+
+  @override
+  String get accountMethodRemove => 'Rimuovi';
+
+  @override
+  String get accountMethodAddPassword => 'Aggiungi la password';
+
+  @override
+  String get accountMethodLast => 'È il tuo unico metodo di accesso: per toglierlo aggiungine prima un altro.';
+
+  @override
+  String accountMethodRemoveTitle(String method) {
+    return 'Togliere $method?';
+  }
+
+  @override
+  String accountMethodRemoveBody(String method) {
+    return 'Non potrai più entrare con $method. Gli altri metodi restano attivi.';
+  }
+
+  @override
+  String accountMethodAdded(String method) {
+    return 'Fatto: ora puoi entrare anche con $method.';
+  }
+
+  @override
+  String accountMethodRemoved(String method) {
+    return 'Fatto: $method non è più collegato.';
+  }
+
+  @override
+  String get accountDiscordComingSoon => 'L\'accesso con Discord arriverà presto: serve prima un servizio sul server di Atlas.';
+
+  @override
+  String get accountErrOtherProfile => 'Appartiene già a un altro profilo Atlas: entra con quello.';
+
+  @override
+  String get accountErrInvalidEmail => 'Email non valida: ricontrollala e riprova.';
+
+  @override
+  String get accountErrSameEmail => 'È già la tua email attuale.';
+
+  @override
+  String get accountErrRecentLogin => 'Per sicurezza esci, rientra e riprova.';
+
+  @override
+  String get accountErrPopupBlocked => 'Il browser ha bloccato la finestra: consenti le finestre pop-up e riprova.';
+
+  @override
+  String get accountErrGeneric => 'Operazione non riuscita. Riprova tra poco.';
+
+  @override
+  String get accountSignOutAll => 'Esci da tutti i dispositivi';
+
+  @override
+  String get accountSignOutAllSubtitle => 'Chiude l\'accesso su telefoni, tablet e computer';
+
+  @override
+  String get accountSignOutAllComingSoon => 'Arriverà insieme al servizio sul server di Atlas.';
+
+  @override
+  String get commonComingSoonShort => 'In arrivo';
 
   @override
   String get profileUsername => 'Username';

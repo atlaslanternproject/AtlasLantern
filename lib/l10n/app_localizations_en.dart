@@ -120,9 +120,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountEmail => 'Email';
 
   @override
-  String get accountEmailSubtitle => 'Your current email';
-
-  @override
   String get accountEmailVerified => 'verified';
 
   @override
@@ -180,28 +177,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountLinkedNotActive => 'not linked';
 
   @override
-  String get accountSessionLastSignIn => 'Last sign-in on this device';
-
-  @override
-  String get accountSessionCreated => 'Account created';
-
-  @override
   String get accountPassword => 'Password';
 
   @override
   String get accountPasswordSubtitle => 'Change your secret word';
 
   @override
-  String get accountLinkedAccounts => 'Linked accounts';
+  String get accountLinkedAccounts => 'Sign-in methods';
 
   @override
-  String get accountLinkedAccountsSubtitle => 'Email and Google access';
-
-  @override
-  String get accountSession => 'Session';
-
-  @override
-  String get accountSessionSubtitle => 'Where you are signed in';
+  String get accountLinkedAccountsSubtitle => 'Email and password, Google, Discord';
 
   @override
   String get accountDelete => 'Delete account';
@@ -229,6 +214,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountDeleteError => 'Could not delete the account. Try again.';
+
+  @override
+  String accountDates(String created, String last) {
+    return 'Account created on $created · Last sign-in $last';
+  }
+
+  @override
+  String get accountEmailNew => 'New email';
+
+  @override
+  String get accountEmailChange => 'Change email';
+
+  @override
+  String accountEmailChangeSent(String email) {
+    return 'We wrote to $email: open the link to confirm. Until then your current email stays valid.';
+  }
+
+  @override
+  String get accountEmailNeedsPassword => 'To change your email, first add a password under \"Sign-in methods\".';
+
+  @override
+  String get accountLinkedDiscord => 'Discord';
+
+  @override
+  String get accountMethodAdd => 'Add';
+
+  @override
+  String get accountMethodRemove => 'Remove';
+
+  @override
+  String get accountMethodAddPassword => 'Add the password';
+
+  @override
+  String get accountMethodLast => 'It is your only sign-in method: add another one before removing it.';
+
+  @override
+  String accountMethodRemoveTitle(String method) {
+    return 'Remove $method?';
+  }
+
+  @override
+  String accountMethodRemoveBody(String method) {
+    return 'You will no longer be able to sign in with $method. The other methods stay active.';
+  }
+
+  @override
+  String accountMethodAdded(String method) {
+    return 'Done: you can now also sign in with $method.';
+  }
+
+  @override
+  String accountMethodRemoved(String method) {
+    return 'Done: $method is no longer linked.';
+  }
+
+  @override
+  String get accountDiscordComingSoon => 'Discord sign-in is coming soon: it first needs a service on the Atlas server.';
+
+  @override
+  String get accountErrOtherProfile => 'It already belongs to another Atlas profile: sign in with that one.';
+
+  @override
+  String get accountErrInvalidEmail => 'Invalid email: check it and try again.';
+
+  @override
+  String get accountErrSameEmail => 'That is already your current email.';
+
+  @override
+  String get accountErrRecentLogin => 'For your safety, sign out, sign back in and try again.';
+
+  @override
+  String get accountErrPopupBlocked => 'The browser blocked the window: allow pop-ups and try again.';
+
+  @override
+  String get accountErrGeneric => 'That did not work. Try again shortly.';
+
+  @override
+  String get accountSignOutAll => 'Sign out of all devices';
+
+  @override
+  String get accountSignOutAllSubtitle => 'Ends your session on phones, tablets and computers';
+
+  @override
+  String get accountSignOutAllComingSoon => 'It will arrive together with the service on the Atlas server.';
+
+  @override
+  String get commonComingSoonShort => 'Coming soon';
 
   @override
   String get profileUsername => 'Username';
