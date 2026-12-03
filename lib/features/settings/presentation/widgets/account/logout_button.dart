@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/widgets/feedback/atlas_popup.dart';
+import '../../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../auth/providers/auth_controller.dart';
 
 class LogoutButton extends ConsumerWidget {
@@ -31,7 +32,7 @@ class LogoutButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return ListTile(
-      leading: Icon(Icons.logout, color: context.atlas.error),
+      leading: AtlasIcon(AtlasIcons.setLogout, color: context.atlas.error),
       title: Text(
         context.l10n.logoutButton,
         style: TextStyle(

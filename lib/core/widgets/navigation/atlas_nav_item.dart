@@ -8,6 +8,7 @@ import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
 import '../../theme/atlas_spacing.dart';
 import '../../theme/atlas_typography.dart';
+import '../icons/atlas_icon.dart';
 
 class AtlasNavItem extends StatelessWidget {
   const AtlasNavItem({
@@ -20,7 +21,8 @@ class AtlasNavItem extends StatelessWidget {
     this.highlight = false,
   });
 
-  final IconData icon;
+  /// Costante di AtlasIcons (icona del proprietario).
+  final String icon;
   final String label;
   final bool selected;
   final VoidCallback onTap;
@@ -40,12 +42,12 @@ class AtlasNavItem extends StatelessWidget {
     );
     final content = horizontal
         ? Row(children: [
-            Icon(icon, color: color),
+            AtlasIcon(icon, color: color),
             const SizedBox(width: AtlasSpacing.sm2),
             Expanded(child: text),
           ])
         : Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icon, color: color),
+            AtlasIcon(icon, color: color),
             const SizedBox(height: AtlasSpacing.xs),
             // Nome lungo o testo grande (130%): si rimpicciolisce invece di tagliarsi.
             FittedBox(fit: BoxFit.scaleDown, child: text),

@@ -511,3 +511,12 @@ Fatto:
 - Telefono: come prima (barra in basso solo sulle pagine principali).
 - Aspetto → Navigazione: "Barra laterale" (predefinita) o "Barra in basso"; la card compare solo dove c'è la barra laterale. Salvata sul dispositivo come le altre preferenze di Aspetto.
 Verifica: analyze pulito, test superati, screenshot a 1440 e 820 px (sottopagina, "Scegli il dado", barra in basso).
+
+
+## Icone dell'interfaccia del proprietario (03/12/2026, v0.24.1+26)
+Decisione del proprietario: sostituire le icone con quelle in `risorse/grafica/icone_ui/` (nav_* navigazione, set_* card delle impostazioni, set_permessi, set_in_arrivo), colorate dal tema.
+Valutazione: le icone erano di Flutter, scritte in ogni card → MODULO CONDIVISO `core/widgets/icons/atlas_icon.dart` (`AtlasIcons` = percorsi, `AtlasIcon` = icona colorata). `AtlasSettingsCard` MODIFICATA (`iconAsset`). Nessuna libreria: si usano i PNG (gli SVG richiederebbero `flutter_svg`, non serve). Test: `atlas_icons_test.dart`.
+Fatto: 18 PNG in `assets/icons/ui/`; navigazione (barra in basso e laterale), card del menu Impostazioni, Permessi, Novità, Crediti, Logout e segno "in arrivo". Colori: spente/attive dal tema, anche nel tema chiaro. Le icone dentro le sottopagine (es. Tema, Password) restano quelle di Flutter: non c'erano file per loro.
+Regola delle versioni corretta in CLAUDE.md (decisione del 03/12/2026): pulizie, correzioni, ritocchi e riordini → solo CORREZIONE; MINORE solo per funzioni nuove. Applicata da questa versione.
+Nota: i file grafici (icone, logo, immagini d'ingresso) contengono la firma "fatto con Claude" (metadati C2PA). La regola "niente AI" riguarda le funzioni dell'app; con la decisione "Claude scrive, io approvo" non è un blocco.
+Verifica: analyze pulito, test superati, screenshot tema scuro, chiaro, telefono e computer.

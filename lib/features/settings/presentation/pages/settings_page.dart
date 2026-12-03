@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/app_routes.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/widgets/layout/atlas_fixed_header_page.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/layout/atlas_page_list.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../provider/settings_provider.dart';
@@ -25,50 +26,50 @@ class SettingsPage extends ConsumerWidget {
 
     final cards = [
       AtlasSettingsCard(
-        icon: Icons.lock_outline,
+        iconAsset: AtlasIcons.setAccount,
         title: l10n.settingsAccount,
         subtitle: l10n.settingsAccountSubtitle,
         onTap: () => open(AppRoutes.accountSettings),
       ),
       AtlasSettingsCard(
-        icon: Icons.person_outline,
+        iconAsset: AtlasIcons.setProfile,
         title: l10n.settingsProfile,
         subtitle: l10n.settingsProfileSubtitle,
         onTap: () => open(AppRoutes.profileSettings),
       ),
       AtlasSettingsCard(
-        icon: Icons.language,
+        iconAsset: AtlasIcons.setLanguage,
         title: l10n.settingsLanguage,
         subtitle: l10n.settingsLanguageSubtitle,
         onTap: () => open(AppRoutes.languageSettings),
       ),
       AtlasSettingsCard(
-        icon: Icons.palette_outlined,
+        iconAsset: AtlasIcons.setAppearance,
         title: l10n.settingsAppearance,
         subtitle: l10n.settingsAppearanceSubtitle,
         onTap: () => open(AppRoutes.appearanceSettings),
       ),
       AtlasSettingsCard(
-        icon: Icons.casino_outlined,
+        iconAsset: AtlasIcons.setGameplay,
         title: l10n.settingsGameplay,
         subtitle: l10n.settingsGameplaySubtitle,
         onTap: () => open(AppRoutes.gameplaySettings),
       ),
       AtlasSettingsCard(
-        icon: Icons.notifications_none_outlined,
+        iconAsset: AtlasIcons.setNotifications,
         title: l10n.settingsNotifications,
         subtitle: l10n.settingsNotificationsSubtitle,
         comingSoon: true,
         comingSoonMessage: l10n.settingsNotificationsComingSoon,
       ),
       AtlasSettingsCard(
-        icon: Icons.shield_outlined,
+        iconAsset: AtlasIcons.setPrivacy,
         title: l10n.settingsDataPrivacy,
         subtitle: l10n.settingsDataPrivacySubtitle,
         onTap: () => open(AppRoutes.dataPrivacySettings),
       ),
       AtlasSettingsCard(
-        icon: Icons.info_outline,
+        iconAsset: AtlasIcons.setInformation,
         title: l10n.settingsInformation,
         subtitle: l10n.settingsInformationSubtitle,
         onTap: () => open(AppRoutes.informationSettings),

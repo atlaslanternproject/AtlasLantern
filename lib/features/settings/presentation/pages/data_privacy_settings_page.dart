@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/app_routes.dart';
 import '../../../../core/config/feature_flags.dart';
 import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../widgets/settings_subpage.dart';
 
@@ -30,7 +31,7 @@ class DataPrivacySettingsPage extends StatelessWidget {
           onTap: () => context.push(AppRoutes.privacyPolicy),
         ),
         AtlasSettingsCard(
-          icon: Icons.verified_user_outlined,
+          iconAsset: AtlasIcons.setPermissions,
           title: l10n.dataPermissions,
           subtitle: l10n.dataPermissionsSubtitle,
           onTap: () => context.push(AppRoutes.permissionsSettings),

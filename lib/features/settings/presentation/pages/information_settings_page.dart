@@ -10,6 +10,7 @@ import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/utils/app_info.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../../support/support_email.dart';
 import '../widgets/settings_subpage.dart';
@@ -58,13 +59,13 @@ class _InformationSettingsPageState
       subtitle: l10n.settingsInformationSubtitle,
       children: [
         AtlasSettingsCard(
-          icon: Icons.new_releases_outlined,
+          iconAsset: AtlasIcons.setNews,
           title: l10n.infoVersion,
           subtitle: l10n.infoVersionValue(version, build),
           onTap: () => context.push(AppRoutes.newsSettings),
         ),
         AtlasSettingsCard(
-          icon: Icons.groups_outlined,
+          iconAsset: AtlasIcons.setCredits,
           title: l10n.infoCredits,
           subtitle: l10n.infoCreditsSubtitle,
           expanded: _creditsOpen,
