@@ -6,7 +6,6 @@
 // Elimina account (subito, con conferma).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/format/atlas_formats.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/widgets/feedback/atlas_error_box.dart';
@@ -14,6 +13,7 @@ import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../../auth/data/discord_redirect_startup.dart';
 import '../../../auth/providers/access_provider.dart';
 import '../../domain/account_access.dart';
+import '../../provider/regional_provider.dart';
 import '../widgets/account/change_email_form.dart';
 import '../widgets/account/change_password_form.dart';
 import '../widgets/account/delete_account_section.dart';
@@ -48,7 +48,8 @@ class _AccountSettingsPageState extends ConsumerState<AccountSettingsPage> {
     final ids = user?.providerData.map((p) => p.providerId).toList() ?? [];
     final email = user?.email ?? '—';
     final verified = user?.emailVerified ?? false;
-    String date(DateTime? d) => d == null ? '—' : formatDate(d);
+    final formats = ref.watch(atlasFormatsProvider);
+    String date(DateTime? d) => d == null ? '—' : formats.date(d);
     return SettingsSubpage(
       title: l10n.settingsAccount,
       subtitle: l10n.settingsAccountSubtitle,

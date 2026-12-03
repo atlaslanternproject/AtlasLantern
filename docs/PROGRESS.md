@@ -607,3 +607,10 @@ Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefon
 - Interruttore `FeatureFlags.accountRulesV2Published = false`: Biografia "in arrivo"; l'eliminazione account cancella anche le impostazioni salvate solo quando le regole V2 sono pubblicate (prima verrebbe bloccata).
 - In arrivo: Personaggio principale (con i personaggi), Anteprima del profilo.
 - Controlli: analyze ok, 120 test ok, diff --check ok.
+
+
+### 6b-3 — Impostazioni > Lingua: unità e formato data (v0.28.0)
+- Valutazione: pagina Lingua esistente → aggiunta una sezione. Nuovi moduli: `domain/regional_settings.dart`, `provider/regional_provider.dart` (salvataggio regional.v1 letto in main.dart prima dell'avvio + `atlasFormatsProvider`, formattatore UNICO), `regional_settings_section.dart`; `core/format/atlas_formats.dart` esteso con distanze e pesi. Test: `test/regional_test.dart`.
+- Fatto: metri/piedi (predefinito m), kg/libbre (predefinito kg), data gg/mm/aaaa (predefinita), mm/dd/yyyy, aaaa-mm-gg; esempi veri nei sottotitoli. Conversione come i manuali italiani: 5 ft = 1,5 m, 1 lb = 0,5 kg. Date dell'Account già dal formattatore unico. Ripristina rimette anche questi. Tolta la voce doppia "Unità di misura" da Gameplay.
+- Salvataggio sull'account: con le regole V2 (in attesa di ok); per ora sul dispositivo.
+- Controlli: analyze ok, 124 test ok, diff --check ok.

@@ -72,7 +72,33 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsLanguage => 'Lingua';
 
   @override
-  String get settingsLanguageSubtitle => 'Scegli la lingua delle tue pergamene';
+  String get settingsLanguageSubtitle => 'Lingua, unità di misura e formato della data';
+
+  @override
+  String get regionalLength => 'Distanze';
+
+  @override
+  String get regionalWeight => 'Pesi';
+
+  @override
+  String get regionalDate => 'Formato della data';
+
+  @override
+  String get regionalMeters => 'Metri';
+
+  @override
+  String get regionalFeet => 'Piedi';
+
+  @override
+  String get regionalKilograms => 'Chilogrammi';
+
+  @override
+  String get regionalPounds => 'Libbre';
+
+  @override
+  String regionalExample(String value) {
+    return 'Esempio: $value';
+  }
 
   @override
   String get settingsAppearance => 'Aspetto';
@@ -437,12 +463,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get appearanceReduceMotionSubtitle => 'Meno effetti in movimento';
-
-  @override
-  String get gameplayUnits => 'Unità di misura';
-
-  @override
-  String get gameplayUnitsSubtitle => 'Metri o piedi';
 
   @override
   String get gameplaySounds => 'Suoni';

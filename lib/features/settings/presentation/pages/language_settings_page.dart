@@ -2,6 +2,7 @@
 // (Italiano, English), si sceglie e si conferma. La scelta si salva sul
 // dispositivo e vale subito per tutta l'app (language_provider.dart).
 // Usa la base comune SettingsSubpage, come le altre sottopagine.
+// Sotto: distanze, pesi e formato della data (regional_settings_section.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
@@ -10,6 +11,7 @@ import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
 import '../../provider/language_provider.dart';
+import '../widgets/regional_settings_section.dart';
 import '../widgets/settings_option_tile.dart';
 import '../widgets/settings_subpage.dart';
 
@@ -60,6 +62,8 @@ class _LanguageSettingsPageState extends ConsumerState<LanguageSettingsPage> {
           // Disattivato se la scelta è già quella in uso.
           onPressed: _selected == current ? null : _confirm,
         ),
+        const SizedBox(height: AtlasSpacing.md),
+        const RegionalSettingsSection(),
       ],
     );
   }

@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.28.0",
+      "date": "2026-12-02",
+      "it": [
+        "Lingua: scegli metri o piedi, chilogrammi o libbre e il formato della data (gg/mm/aaaa, mm/dd/yyyy o aaaa-mm-gg).",
+        "Le date dell'app seguono il formato scelto."
+      ],
+      "en": [
+        "Language: choose metres or feet, kilograms or pounds and the date format (dd/mm/yyyy, mm/dd/yyyy or yyyy-mm-dd).",
+        "Dates in the app follow the chosen format."
+      ]
+    },
+    {
       "version": "0.27.2",
       "date": "2026-12-02",
       "it": [

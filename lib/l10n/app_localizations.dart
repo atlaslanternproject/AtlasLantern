@@ -224,8 +224,56 @@ abstract class AppLocalizations {
   /// Settings card subtitle for Language (fantasy tone).
   ///
   /// In en, this message translates to:
-  /// **'Choose the tongue of your scrolls'**
+  /// **'Language, units and date format'**
   String get settingsLanguageSubtitle;
+
+  /// No description provided for @regionalLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Distances'**
+  String get regionalLength;
+
+  /// No description provided for @regionalWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weights'**
+  String get regionalWeight;
+
+  /// No description provided for @regionalDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date format'**
+  String get regionalDate;
+
+  /// No description provided for @regionalMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'Metres'**
+  String get regionalMeters;
+
+  /// No description provided for @regionalFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Feet'**
+  String get regionalFeet;
+
+  /// No description provided for @regionalKilograms.
+  ///
+  /// In en, this message translates to:
+  /// **'Kilograms'**
+  String get regionalKilograms;
+
+  /// No description provided for @regionalPounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Pounds'**
+  String get regionalPounds;
+
+  /// No description provided for @regionalExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: {value}'**
+  String regionalExample(String value);
 
   /// No description provided for @settingsAppearance.
   ///
@@ -922,18 +970,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fewer moving effects'**
   String get appearanceReduceMotionSubtitle;
-
-  /// No description provided for @gameplayUnits.
-  ///
-  /// In en, this message translates to:
-  /// **'Units of measure'**
-  String get gameplayUnits;
-
-  /// No description provided for @gameplayUnitsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Metres or feet'**
-  String get gameplayUnitsSubtitle;
 
   /// No description provided for @gameplaySounds.
   ///

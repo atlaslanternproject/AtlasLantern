@@ -72,7 +72,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguage => 'Language';
 
   @override
-  String get settingsLanguageSubtitle => 'Choose the tongue of your scrolls';
+  String get settingsLanguageSubtitle => 'Language, units and date format';
+
+  @override
+  String get regionalLength => 'Distances';
+
+  @override
+  String get regionalWeight => 'Weights';
+
+  @override
+  String get regionalDate => 'Date format';
+
+  @override
+  String get regionalMeters => 'Metres';
+
+  @override
+  String get regionalFeet => 'Feet';
+
+  @override
+  String get regionalKilograms => 'Kilograms';
+
+  @override
+  String get regionalPounds => 'Pounds';
+
+  @override
+  String regionalExample(String value) {
+    return 'Example: $value';
+  }
 
   @override
   String get settingsAppearance => 'Appearance';
@@ -437,12 +463,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appearanceReduceMotionSubtitle => 'Fewer moving effects';
-
-  @override
-  String get gameplayUnits => 'Units of measure';
-
-  @override
-  String get gameplayUnitsSubtitle => 'Metres or feet';
 
   @override
   String get gameplaySounds => 'Sounds';

@@ -1,7 +1,8 @@
 // Sottopagina Impostazioni > Gameplay (unica: il doppione gameplay_page.dart è stato tolto).
 // In alto la modalità di lancio, la scelta del dado e il test dei dadi
 // (GameplayModule, logica invariata: modulo dadi approvato).
-// Sotto, le voci "in arrivo": Unità di misura, Suoni, Vibrazione, Modalità principiante.
+// Sotto, le voci "in arrivo": Suoni, Vibrazione, Modalità principiante
+// (le unità di misura sono in Impostazioni > Lingua dal 03/12/2026).
 import 'package:flutter/material.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
@@ -19,12 +20,6 @@ class GameplaySettingsPage extends StatelessWidget {
       subtitle: l10n.settingsGameplaySubtitle,
       children: [
         const GameplayModule(),
-        AtlasSettingsCard(
-          icon: Icons.straighten,
-          title: l10n.gameplayUnits,
-          subtitle: l10n.gameplayUnitsSubtitle,
-          comingSoon: true,
-        ),
         AtlasSettingsCard(
           icon: Icons.volume_up_outlined,
           title: l10n.gameplaySounds,
