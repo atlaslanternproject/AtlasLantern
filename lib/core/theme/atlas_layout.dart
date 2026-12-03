@@ -1,0 +1,75 @@
+// Misure di pagina per telefono, tablet e computer: UNICA fonte (regola di CLAUDE.md,
+// approvata il 02/12/2026). Ogni pagina le legge da qui, mai numeri scritti a mano.
+// Solo calcoli (niente widget): coperto da test/atlas_layout_test.dart.
+// Se una pagina è troppo larga/stretta su un formato: cambiare i valori qui.
+import 'dart:math' as math;
+
+enum AtlasFormFactor { phone, tablet, computer }
+
+class AtlasLayout {
+  AtlasLayout._();
+
+  // Soglie di larghezza (pixel logici). Le usa anche il carosello dei dadi.
+  static const double tabletMinWidth = 600;
+  static const double computerMinWidth = 1100;
+
+  /// Larghezza massima dei moduli (accesso, registrazione, verifica email, username).
+  static const double formMaxWidth = 480;
+
+  /// Larghezza massima del pop-up (uguale su tutti i formati).
+  static const double popupMaxWidth = 420;
+
+  /// Altezza massima dell'immagine d'ingresso su tablet e computer (parte dello schermo).
+  static const double heroMaxHeightShare = .40;
+
+  /// Proporzioni delle immagini d'ingresso (1600×900).
+  static const double heroAspectRatio = 16 / 9;
+
+  /// Larghezza massima dell'immagine d'ingresso rispetto alla sua altezza:
+  /// oltre, ai lati si sfuma nello sfondo (il soggetto al centro resta intero).
+  static const double heroMaxWidthPerHeight = 2.4;
+
+  /// Area toccabile minima (regola fissa di CLAUDE.md).
+  static const double minTouchTarget = 48;
+
+  static AtlasFormFactor formFactor(double width) {
+    if (width >= computerMinWidth) return AtlasFormFactor.computer;
+    if (width >= tabletMinWidth) return AtlasFormFactor.tablet;
+    return AtlasFormFactor.phone;
+  }
+
+  /// Margine laterale della pagina: 16 · 24 · 32.
+  static double pageMargin(double width) => switch (formFactor(width)) {
+        AtlasFormFactor.phone => 16,
+        AtlasFormFactor.tablet => 24,
+        AtlasFormFactor.computer => 32,
+      };
+
+  /// Larghezza massima delle pagine a elenco: tutta · 720 · 840.
+  static double listMaxWidth(double width) => switch (formFactor(width)) {
+        AtlasFormFactor.phone => double.infinity,
+        AtlasFormFactor.tablet => 720,
+        AtlasFormFactor.computer => 840,
+      };
+
+  /// Larghezza della barra di navigazione laterale (0 = barra in basso, telefono).
+  static double sideNavWidth(double width) => switch (formFactor(width)) {
+        AtlasFormFactor.phone => 0,
+        AtlasFormFactor.tablet => 112,
+        AtlasFormFactor.computer => 200,
+      };
+
+  /// Spazio a sinistra e a destra del contenuto largo al massimo [maxWidth],
+  /// centrato in [available], mai meno del margine della pagina. Il formato
+  /// (telefono/tablet/computer) si decide da [screenWidth], la larghezza dello schermo.
+  static double sideInset(double available, double maxWidth, {double? screenWidth}) =>
+      math.max(pageMargin(screenWidth ?? available), (available - maxWidth) / 2);
+
+  /// Altezza dell'immagine d'ingresso: proporzioni 16:9, al massimo il 40%
+  /// dello schermo su tablet e computer (sul telefono come prima).
+  static double heroHeight(double width, double screenHeight) {
+    final natural = width / heroAspectRatio;
+    if (formFactor(width) == AtlasFormFactor.phone) return natural;
+    return math.min(natural, screenHeight * heroMaxHeightShare);
+  }
+}

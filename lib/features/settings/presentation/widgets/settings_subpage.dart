@@ -4,8 +4,8 @@
 // sottotitolo e voci.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/layout/atlas_fixed_header_page.dart';
+import '../../../../core/widgets/layout/atlas_page_list.dart';
 
 class SettingsSubpage extends StatelessWidget {
   const SettingsSubpage({
@@ -25,21 +25,8 @@ class SettingsSubpage extends StatelessWidget {
       title: title,
       subtitle: subtitle,
       onBack: () => context.pop(),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          AtlasSpacing.md,
-          0,
-          AtlasSpacing.md,
-          AtlasSpacing.md,
-        ),
-        children: [
-          // Stessa distanza tra tutte le voci (come le card di Amaterasu).
-          for (final child in children) ...[
-            child,
-            const SizedBox(height: AtlasSpacing.sm),
-          ],
-        ],
-      ),
+      // Margini, larghezza massima e distanza tra le voci: AtlasPageList.
+      body: AtlasPageList(children: children),
     );
   }
 }

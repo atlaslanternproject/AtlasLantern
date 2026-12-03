@@ -1,4 +1,6 @@
+// Linea divisoria con parola al centro (es. "oppure").
 import 'package:flutter/material.dart';
+import '../../theme/atlas_spacing.dart';
 import '../../l10n/l10n_extension.dart';
 import '../../theme/atlas_palette.dart';
 class AtlasDivider extends StatelessWidget {
@@ -18,9 +20,7 @@ class AtlasDivider extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 12,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.sm2),
           child: Text(
             text ?? context.l10n.authOr,
             style: TextStyle(

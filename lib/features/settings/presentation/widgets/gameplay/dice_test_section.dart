@@ -1,4 +1,7 @@
+// Impostazioni → Gioco: prova di un tiro con il dado scelto.
+// Nota: oltre le 200 righe; da dividere nel Riordino dadi.
 import 'package:flutter/material.dart';
+import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/dice/dice_provider.dart';
@@ -156,7 +159,7 @@ class _DiceTestSectionState
           ),
           Container(
             padding:
-                const EdgeInsets.all(20),
+                const EdgeInsets.all(AtlasSpacing.lg),
             decoration:
                 BoxDecoration(
               color:

@@ -1,3 +1,4 @@
+// Impostazioni di gioco salvate sul dispositivo: per ora il modo di tiro dei dadi.
 import '../../../core/dice/dice_mode.dart';
 import 'local_settings_storage.dart';
 class UserSettingsRepository {

@@ -12,6 +12,8 @@ ThemeData buildAppTheme({String? fontFamily, bool light = false}) {
     brightness: brightness,
     fontFamily: fontFamily,
     scaffoldBackgroundColor: palette.background,
+    // Aree toccabili di almeno 48 px anche su computer e sito (regola di CLAUDE.md).
+    materialTapTargetSize: MaterialTapTargetSize.padded,
     colorScheme: ColorScheme.fromSeed(
       seedColor: palette.primary,
       brightness: brightness,

@@ -1,25 +1,24 @@
 // Riquadro di registrazione: username, email, password e conferma.
 // L'username si controlla con UsernameRules prima di creare l'account.
 // "Rimani connesso" (stesso componente del login) si salva prima di email e Google.
-// Nota: file sopra le 200 righe, da dividere nella tappa Uniformità (U5).
 // Dopo la registrazione naviga il router (verso la verifica dell'email).
+// Parte bassa (Google, Discord, "Hai già un account?") in register_social_footer.dart.
 import 'package:flutter/material.dart';
+import '../../../../core/theme/atlas_spacing.dart';
+import '../../../../core/theme/atlas_typography.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:go_router/go_router.dart';
 import 'package:atlaslantern_flutter/features/auth/providers/auth_controller.dart';
 import 'package:atlaslantern_flutter/features/profile/domain/username_rules.dart';
 import 'package:atlaslantern_flutter/features/profile/presentation/username_error_text.dart';
-import 'package:atlaslantern_flutter/app/app_routes.dart';
 import '../../../../core/storage/remember_me_storage.dart';
+import 'register_social_footer.dart';
 import 'remember_me_checkbox.dart';
-import '../../../../core/widgets/buttons/atlas_discord_button.dart';
-import '../../../../core/widgets/buttons/atlas_google_button.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
 import '../../../../core/widgets/cards/atlas_card.dart';
-import '../../../../core/widgets/common/atlas_divider.dart';
+import '../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../../core/widgets/inputs/atlas_password_field.dart';
 import '../../../../core/widgets/inputs/atlas_text_field.dart';
 class RegisterCard extends ConsumerStatefulWidget {
@@ -35,6 +34,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
   String? registerError;
+  String? registerErrorCode; // codice tecnico mostrato nel riquadro di errore
   bool rememberMe = false;
   @override
   void dispose() {
@@ -52,13 +52,11 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
         children: [
           Text(
             context.l10n.authCreateAccount,
-            style: TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.bold,
+            style: AtlasText.cardTitle.withTitleFont(context).copyWith(
               color: context.atlas.textPrimary,
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: AtlasSpacing.lg),
           AtlasTextField(
             hintText: context.l10n.authUsername,
             controller: usernameController,
@@ -69,7 +67,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               });
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AtlasSpacing.md),
           AtlasTextField(
             hintText: context.l10n.authEmail,
             controller: emailController,
@@ -81,12 +79,12 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               });
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AtlasSpacing.md),
           AtlasPasswordField(
             hintText: context.l10n.authPassword,
             controller: passwordController,
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AtlasSpacing.md),
           AtlasPasswordField(
            hintText: context.l10n.authConfirmPassword,
             controller: confirmPasswordController,
@@ -95,43 +93,17 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
             value: rememberMe,
             onChanged: (value) => setState(() => rememberMe = value),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AtlasSpacing.sm),
           if (registerError != null) ...[
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: context.atlas.errorBase.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: context.atlas.error.withValues(alpha: 0.40),
-                ),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.warning_amber_rounded,
-                    color: context.atlas.error,
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      registerError!,
-                      style: TextStyle(
-                        color: context.atlas.textPrimary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
+            AtlasErrorBox(message: registerError!, code: registerErrorCode),
+            const SizedBox(height: AtlasSpacing.md),
           ],
           AtlasPrimaryButton(
             text: context.l10n.authSignUp,
             onPressed: () async {
               setState(() {
                 registerError = null;
+                registerErrorCode = null;
               });
               if (usernameController.text.trim().isEmpty ||
                   emailController.text.trim().isEmpty ||
@@ -157,7 +129,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               if (usernameProblem != null) {
                 setState(() {
                   registerError =
-                      "⚠️ ${usernameErrorText(context.l10n, usernameProblem)}";
+                      usernameErrorText(context.l10n, usernameProblem);
                 });
                 return;
               }
@@ -177,6 +149,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                 );
                 if (!context.mounted) return;
                 setState(() {
+                  registerErrorCode = 'auth/${e.code}';
                   registerError = switch (e.code) {
                     'email-already-in-use' =>
                       context.l10n.authErrorEmailInUse,
@@ -195,32 +168,13 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                 setState(() {
                   registerError =
                       context.l10n.authErrorRegisterFailed;
+                  registerErrorCode = e.runtimeType.toString();
                 });
               }
             },
           ),
-          const SizedBox(height: 20),
-          const AtlasDivider(),
-          const SizedBox(height: 20),
-          AtlasGoogleButton(
-            onPressed: () async {
-              await RememberMeStorage.save(rememberMe);
-              if (!context.mounted) return;
-              context.go(AppRoutes.googleAuth);
-            },
-          ),
-          const SizedBox(height: 12),
-          // Senza onPressed mostra "Funzionalità in arrivo".
-          const AtlasDiscordButton(),
-          const SizedBox(height: 16),
-          TextButton(
-            onPressed: () {
-              context.go('/');
-            },
-            child: Text(
-              context.l10n.authHaveAccount,
-            ),
-          ),
+          // Google, Discord e "Hai già un account?": register_social_footer.dart.
+          RegisterSocialFooter(rememberMe: rememberMe),
         ],
       ),
     );

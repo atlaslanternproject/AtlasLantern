@@ -1,3 +1,4 @@
+// Controllo del modo di tiro: lo carica e lo salva sul dispositivo.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/dice/dice_mode.dart';
 import '../data/user_settings_repository.dart';

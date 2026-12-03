@@ -1022,8 +1022,14 @@ abstract class AppLocalizations {
   /// No description provided for @commonTooManyAttempts.
   ///
   /// In en, this message translates to:
-  /// **'Too many attempts. Try again in a few minutes.'**
+  /// **'Too many attempts in a short time: wait a few minutes and try again.'**
   String get commonTooManyAttempts;
+
+  /// No description provided for @commonErrorCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code: {code}'**
+  String commonErrorCode(String code);
 
   /// No description provided for @navHome.
   ///
@@ -1154,61 +1160,61 @@ abstract class AppLocalizations {
   /// No description provided for @authErrorNotFound.
   ///
   /// In en, this message translates to:
-  /// **'No adventurer found with these credentials.'**
+  /// **'Wrong email or password: check them and try again. If you forgot the password, use “Forgot your password?”.'**
   String get authErrorNotFound;
 
   /// No description provided for @authErrorWrongPassword.
   ///
   /// In en, this message translates to:
-  /// **'The secret word does not open the tavern door.'**
+  /// **'Wrong password: check it and try again, or use “Forgot your password?”.'**
   String get authErrorWrongPassword;
 
   /// No description provided for @authErrorInvalidEmail.
   ///
   /// In en, this message translates to:
-  /// **'This email does not look valid.'**
+  /// **'Invalid email: write it in full, for example name@example.com.'**
   String get authErrorInvalidEmail;
 
   /// No description provided for @authErrorDenied.
   ///
   /// In en, this message translates to:
-  /// **'Access denied. Try again.'**
+  /// **'Sign-in failed, maybe because of the connection: check your internet and try again.'**
   String get authErrorDenied;
 
   /// No description provided for @authErrorFillAll.
   ///
   /// In en, this message translates to:
-  /// **'⚠️ Fill in all the required fields.'**
+  /// **'Some fields are empty: fill in username, email and both passwords.'**
   String get authErrorFillAll;
 
   /// No description provided for @authErrorPasswordsMismatch.
   ///
   /// In en, this message translates to:
-  /// **'⚠️ The two secret words do not match.'**
+  /// **'The two passwords are different: type the same one twice.'**
   String get authErrorPasswordsMismatch;
 
   /// No description provided for @authErrorEmailInUse.
   ///
   /// In en, this message translates to:
-  /// **'⚠️ An adventurer is already registered with this scroll.'**
+  /// **'This email already has an account: sign in, or use “Forgot your password?” if you do not remember it.'**
   String get authErrorEmailInUse;
 
   /// No description provided for @authErrorWeakPassword.
   ///
   /// In en, this message translates to:
-  /// **'⚠️ The secret word is too weak.'**
+  /// **'Password too weak: make it longer and add numbers or symbols.'**
   String get authErrorWeakPassword;
 
   /// No description provided for @authErrorRavenLost.
   ///
   /// In en, this message translates to:
-  /// **'⚠️ The raven cannot reach this address.'**
+  /// **'Invalid email: write it in full, for example name@example.com.'**
   String get authErrorRavenLost;
 
   /// No description provided for @authErrorRegisterFailed.
   ///
   /// In en, this message translates to:
-  /// **'⚠️ Could not complete the registration.'**
+  /// **'Sign-up failed, maybe because of the connection: check your internet and try again.'**
   String get authErrorRegisterFailed;
 
   /// No description provided for @authResetTitle.
@@ -1235,12 +1241,6 @@ abstract class AppLocalizations {
   /// **'Could not send it. Try again.'**
   String get authResetFailed;
 
-  /// No description provided for @createUsernameTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Create username'**
-  String get createUsernameTitle;
-
   /// No description provided for @createUsernameHeading.
   ///
   /// In en, this message translates to:
@@ -1250,7 +1250,7 @@ abstract class AppLocalizations {
   /// No description provided for @createUsernameSaveError.
   ///
   /// In en, this message translates to:
-  /// **'Could not save the username. Try again.'**
+  /// **'Username not saved, maybe because of the connection: check your internet and try again.'**
   String get createUsernameSaveError;
 
   /// No description provided for @usernameTooShort.
@@ -1304,7 +1304,7 @@ abstract class AppLocalizations {
   /// No description provided for @googleAuthFailed.
   ///
   /// In en, this message translates to:
-  /// **'Could not complete the Google sign-in.'**
+  /// **'Google sign-in failed: try again; if it happens again, report the code below.'**
   String get googleAuthFailed;
 
   /// No description provided for @loadingProfileError.
@@ -1340,25 +1340,25 @@ abstract class AppLocalizations {
   /// No description provided for @verifyNotYet.
   ///
   /// In en, this message translates to:
-  /// **'⚠️ The scroll is not signed yet. Check your email.'**
+  /// **'Your email is not verified yet: open the link we sent you (check the spam folder too), then press “I have verified it”.'**
   String get verifyNotYet;
 
   /// No description provided for @verifyResent.
   ///
   /// In en, this message translates to:
-  /// **'📜 New scroll sent. Check your inbox.'**
+  /// **'Email sent again: check your inbox, and the spam folder too.'**
   String get verifyResent;
 
   /// No description provided for @verifyTooMany.
   ///
   /// In en, this message translates to:
-  /// **'⚠️ Too many attempts. Try again in a few minutes.'**
+  /// **'Too many attempts in a short time: wait a few minutes and try again.'**
   String get verifyTooMany;
 
   /// No description provided for @verifyFailed.
   ///
   /// In en, this message translates to:
-  /// **'⚠️ Something went wrong. Check the connection and try again.'**
+  /// **'That did not work, maybe because of the connection: check your internet and try again.'**
   String get verifyFailed;
 
   /// No description provided for @logoutButton.

@@ -37,6 +37,10 @@ class AuthController {
     return _repository.signInWithGoogle();
   }
 
+  /// Sito da telefono (google_web_mode.dart): andata verso Google; il ritorno
+  /// si legge all'avvio (google_redirect_startup.dart).
+  Future<void> startGoogleRedirect() => _repository.startGoogleRedirect();
+
   /// Controllare l'username con UsernameRules PRIMA di chiamarlo.
   /// Se il nome viene preso da altri nel frattempo, l'account resta valido:
   /// dopo la verifica dell'email il router porta alla pagina "Crea username".

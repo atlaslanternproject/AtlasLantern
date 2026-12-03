@@ -1,3 +1,6 @@
+// Nome e descrizione dei modi di tiro.
+// Nota: testi scritti qui e non nei file di traduzione (le impostazioni usano già l10n).
+// Dadi: modulo da riordinare nel "Riordino dadi" (qui solo commenti).
 import 'dice_mode.dart';
 extension DiceModeExtension on DiceMode {
   String get label {

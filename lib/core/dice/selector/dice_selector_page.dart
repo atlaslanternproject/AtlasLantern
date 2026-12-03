@@ -6,6 +6,8 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
+import '../../theme/atlas_spacing.dart';
+import '../../theme/atlas_typography.dart';
 import '../../widgets/layout/atlas_fixed_header_page.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../theme/atlas_palette.dart';
@@ -101,9 +103,10 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
       title: context.l10n.diceChooseTitle,
       onBack: () => Navigator.pop(context),
       backgroundColor: context.atlas.diceStage,
+      fullWidth: true, // il carosello usa tutta la larghezza
       body: Column(
         children: [
-          const SizedBox(height: 20),
+          const SizedBox(height: AtlasSpacing.lg),
           Expanded(
             // Misure in base allo spazio disponibile (telefono: come prima).
             child: LayoutBuilder(
@@ -171,13 +174,11 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
           ),
           Text(
             currentDice.name.toUpperCase(),
-            style: TextStyle(
+            style: AtlasText.cardTitle.withTitleFont(context).copyWith(
               color: context.atlas.gold,
-              fontSize: 26,
-              fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(height: 30),
+          const SizedBox(height: AtlasSpacing.xl),
           ElevatedButton(
             onPressed: () {
               if (!isDiceAvailable(currentDice)) {
@@ -188,7 +189,7 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
             },
             child: Text(context.l10n.commonConfirm),
           ),
-          const SizedBox(height: 40),
+          const SizedBox(height: AtlasSpacing.xl),
         ],
       ),
     );

@@ -4,6 +4,7 @@
 // (libreria "image", solo Dart). Coperto da test/image_processing_test.dart.
 import 'dart:typed_data';
 import 'package:image/image.dart' as img;
+import '../theme/atlas_colors.dart';
 
 /// Qualità JPEG di tutte le immagini salvate.
 const int atlasJpegQuality = 85;
@@ -26,8 +27,10 @@ Uint8List toAtlasJpeg(Uint8List bytes, {required int maxSide}) {
   }
   if (image.hasAlpha) {
     // JPEG non ha trasparenza: si appoggia l'immagine su uno sfondo pieno.
+    // Colore dello sfondo dell'app, dal tema (AtlasColors.background).
+    const bg = AtlasColors.background;
     final background = img.Image(width: image.width, height: image.height)
-      ..clear(img.ColorRgb8(7, 19, 33)); // = AtlasColors.background
+      ..clear(img.ColorRgb8((bg.r * 255).round(), (bg.g * 255).round(), (bg.b * 255).round()));
     image = img.compositeImage(background, image);
   }
   return Uint8List.fromList(img.encodeJpg(image, quality: atlasJpegQuality));

@@ -390,3 +390,110 @@ Permessi (studiati da AmaterasuTrip, sola lettura, riscritti qui):
 Fatto: ritaglio con griglia, sposta/ingrandisci, Conferma/Annulla; ritratto quadrato mostrato a cerchio, salvato JPEG 512 px qualità 85; contentType sempre image/jpeg.
 Verifica: analyze pulito, test 59/59, IT/EN 231/231, `git diff --check` ok. **Provato in Chrome** (pagina di prova temporanea, poi cancellata): pop-up → Galleria → file 19,7 MB 3000×2000 → ritaglio a cerchio, spostamento → Conferma → JPEG 512×512 da 338 KB (immagine "rumore", il caso peggiore).
 Da provare sul telefono quando ci sarà l'app installata: fotocamera e permesso negato (sul sito non si possono provare davvero).
+
+
+## Tappa Uniformità — sotto-passo 1: tabella di coerenza (02/12/2026, v0.16.0+16, branch `feat/uniformita`)
+Branch creato da `fix/ritratto-web` (v0.15.0), che **non è ancora unito in main**: serve l'ok esplicito del proprietario.
+Valutazione (regola 1):
+- Esiste già? In parte: token di spaziature e angoli, palette, componenti unici (pop-up, intestazione fissa, card). Mancano tipografia (file vuoto), misure per tablet e computer, riquadro di errore unico.
+- Scelta: **MODULI CONDIVISI** nei token del tema: `atlas_typography.dart`, `atlas_layout.dart` (nuovo), `AtlasErrorBox`. Moduli approvati (dadi, Gameplay) esclusi salvo ok riga per riga.
+- Tocca: tema, componenti comuni, pagine di accesso e impostazioni. Test: palette, nessun testo o colore scritto a mano, pop-up uniformi, più quelli nuovi su misure e tipografia.
+Fatto: `docs/audit/TABELLA-COERENZA.md` (sezioni A–G e 6 domande). Nuova regola in CLAUDE.md: telefono, tablet e computer con le stesse misure, prese da `lib/core/theme/atlas_layout.dart`.
+Trovato: sul sito, su **computer** la pagina di accesso mostra solo l'immagine e il riquadro di login resta sotto, fuori vista; su **tablet** il riquadro è largo quanto lo schermo. Si corregge nel sotto-passo 4 dopo l'ok.
+**In attesa**: ok del proprietario sulla tabella, poi i sotto-passi 2–7 di fila e un report unico.
+
+
+## Uniformità — sotto-passo 2: superfici (02/12/2026, v0.17.0+17)
+Valutazione: esiste già (palette) → MODIFICARE la palette, nessun file nuovo. Tocca la palette e i 3 widget che usavano le superfici; test: palette_test.
+Fatto (approvato): navBar, dialogSurface e panelSurface diventano un solo ruolo `raisedSurface` (#1B1F2A scuro, #FFFFFF chiaro). Cancellato `diceDialog`, che non era mai usato. `diceStage` resta com'è.
+Verifica: analyze pulito, test superati.
+
+
+## Uniformità — sotto-passo 3: tipografia (02/12/2026, v0.18.0+18)
+Valutazione: il file `atlas_typography.dart` esisteva ma era vuoto → riempito come MODULO CONDIVISO (`AtlasText`). Tocca intestazione, pulsante principale, barra di navigazione, accesso, registrazione, verifica email, Google, Crea username e nome del dado. Test: `typography_test.dart`.
+Fatto: 7 stili comuni (pageTitle 28, cardTitle 26, button 18, lead 18, body 16, subtitle 14, caption 11) con gli stessi valori di prima. L'unico cambiamento a vista è il titolo di "Crea username", da 22 a 26 (approvato). Nuovo test: nessun `fontSize` scritto a mano fuori dal tema, esclusi i numeri dei dadi (modulo approvato).
+Carattere fantasy dei titoli: proposta in `docs/decisioni/CARATTERE-TITOLI.md` con anteprima in `risorse/anteprime_caratteri/anteprima_titoli.png`. Consigliato Cinzel. **Non applicato: aspetta l'ok.**
+Verifica: analyze pulito, test 61/61.
+
+
+## Uniformità — sotto-passo 4: spazi, angoli, misure per telefono/tablet/computer (02/12/2026, v0.19.0+19)
+Valutazione: token di spaziature e angoli già esistenti → MODIFICATI (aggiunto `sm2` = 12). Misure di pagina inesistenti → nuovo MODULO CONDIVISO `lib/core/theme/atlas_layout.dart`. Navigazione: la barra in basso esisteva → UNIFICATA in un componente unico `AtlasNavigation`, che sceglie da solo tra barra in basso e barra laterale. Test nuovi: `atlas_layout_test.dart` e `text_scale_test.dart`.
+Fatto (approvato):
+- `atlas_layout.dart`: soglie 600/1100, margini 16/24/32, moduli max 480, elenchi max 720/840, pop-up 420, immagine d'ingresso max 40% dell'altezza, area toccabile minima 48. Il carosello dei dadi legge le soglie da qui (stessi valori).
+- Componenti nuovi: `AtlasEntryPage` (accesso, registrazione, verifica email), `AtlasPageInset` + `AtlasPageList` (titolo ed elenco allineati e centrati), `AtlasNavigation` / `AtlasSideBar` / `atlas_nav_destinations.dart` (voci scritte una volta sola).
+- Barra laterale: tablet 112 px (nome sotto l'icona), computer 200 px (icona e nome sulla stessa riga), voce attiva evidenziata.
+- Immagini d'ingresso del proprietario (`assets/images/hero/`): accesso (anche verifica email) e registrazione. Sui computer molto larghi l'immagine si ferma a 2,4 volte la sua altezza e sfuma ai lati, così porta e viandante restano interi. Controllato a 390, 820 e 1440 px.
+- Spaziature e angoli scritti a mano → token (20→24, 40→32, 12→`sm2`, angoli 12/16→14, 20→24). L'angolo di "Scegli il dado" (28) resta: si decide nel Riordino dadi.
+- Regola dei 48 px in CLAUDE.md; nel tema `materialTapTargetSize: padded`.
+- Testo al 130% e Lexend: foto su telefono, tablet e computer + test automatico. Trovati e corretti 2 punti deboli: il testo dei pulsanti principali ora si rimpicciolisce invece di sbordare, "Rimani connesso" va a capo.
+Cambia a vista: sul telefono i riquadri di accesso e registrazione hanno ora 16 px di margine ai lati (prima toccavano i bordi), come da regola approvata.
+Verifica: analyze pulito, test 76/76; foto in Chrome (pagina di prova temporanea, poi tolta dal repository).
+
+
+## Correzione: accesso con Google dal telefono (02/12/2026, v0.19.1+20, branch `feat/uniformita`)
+Problema (segnalato dal proprietario): sul sito da telefono compare "Impossibile completare l'accesso con Google". Da computer: "funziona" secondo il proprietario. Io non posso entrare con un account Google: ho controllato solo fino alla pagina di Google.
+Causa probabile: il sito è su `atlaslantern.web.app`, ma il dominio di accesso (authDomain) era `atlaslantern-533e8.firebaseapp.com`. I browser recenti dei telefoni (Safari, Chrome, Firefox) separano i dati tra domini diversi, e lo scambio con Google si perde. In più le finestre popup sui telefoni sono fragili.
+Valutazione: l'accesso Google esisteva (auth_repository) → MODIFICATO. Due file nuovi e piccoli: `google_web_mode.dart` (telefono = reindirizzamento, computer = popup; dominio di accesso) e `google_redirect_startup.dart` (ritorno letto all'avvio). Test: `google_web_mode_test.dart`.
+Fatto:
+- Sito da **telefono**: reindirizzamento alla pagina di Google e ritorno al sito, con dominio di accesso = `atlaslantern.web.app` (il sito risponde già a `/__/auth/handler`, controllato). Sito da **computer**: popup come prima, dominio invariato. App: invariata.
+- Il ritorno da Google si legge all'avvio, PRIMA di "Rimani connesso". Altrimenti, con la casella spenta, chi tornava da Google veniva fatto uscire subito (difetto trovato durante il lavoro).
+- Gli errori mostrano il codice tecnico (es. `auth/redirect-result-missing`): nella pagina di Google sul computer, nel riquadro di accesso sul telefono.
+**Serve un passo in console (solo il proprietario)**: in Google Cloud → API e servizi → Credenziali → client OAuth "Web client (auto created by Google Service)" → "URI di reindirizzamento autorizzati" → aggiungere `https://atlaslantern.web.app/__/auth/handler`. Controllare anche che `atlaslantern.web.app` sia in Firebase → Authentication → Impostazioni → Domini autorizzati.
+Verifica: analyze pulito, test superati.
+
+
+## Uniformità – sotto-passo 5: riquadro di errore unico e "Crea username" (02/12/2026, v0.20.0+21, branch `feat/uniformita`)
+Valutazione: gli errori erano disegnati a mano in 4 pagine (accesso, registrazione, verifica email, Google) → estratti in un MODULO CONDIVISO `core/widgets/feedback/atlas_error_box.dart`. "Crea username" riscritta con i componenti dell'accesso; al campo comune `AtlasTextField` aggiunto solo `maxLength` facoltativo. Test: `error_box_test.dart` (+ "crea username" nel test del testo al 130%).
+Fatto:
+- `AtlasErrorBox`: icona + messaggio (perché + cosa fare) + "Codice: auth/..." selezionabile; versione "avviso" per "Email inviata di nuovo".
+- Testi di errore riscritti IT/EN in tono semplice (prima avevano il tono da taverna); tolta la chiave `googleAuthFailedCode` (ora il codice sta nel riquadro) e `createUsernameTitle` (non più usata).
+- "Crea username": immagine d'ingresso, riquadro, titolo 26, pulsante principale con attesa, "Esci".
+Verifica: analyze pulito, test superati, chiavi IT/EN allineate, `git diff --check` pulito.
+
+
+## Uniformità – sotto-passo 6: intestazioni e divisione di register_card (02/12/2026, v0.21.0+22, branch `feat/uniformita`)
+Valutazione: 58 file senza intestazione (53 contati prima + 5 tra componenti e file da togliere) → aggiunta solo una descrizione (commenti), codice invariato, dadi compresi. `register_card.dart` (204 righe) → modulo nuovo `register_social_footer.dart` (Google, Discord, "Hai già un account?"), comportamento identico. Test: `file_headers_test.dart` controlla che ogni file in lib/ abbia l'intestazione.
+Trovato nei dadi (solo annotato nelle intestazioni, non toccato): 13 file vuoti; regole d4–d20 e `dice_engine` non usati; `dice_type_controller.dart` doppione di `dice_type_provider.dart`; `dice_mode_extension.dart` con testi in italiano scritti nel codice; `dice_colors.dart` con colori fuori dal tema; `dice_mode_selector` e `dice_test_section` oltre 200 righe. Tutto per il Riordino dadi.
+Verifica: analyze pulito, test superati, `git diff --check` pulito.
+
+
+## Uniformità – sotto-passo 7: pulizia (02/12/2026, v0.22.0+23, branch `feat/uniformita`)
+Valutazione: prima di cancellare ho cercato ogni riferimento nel codice, nei test e nelle cartelle delle piattaforme: nessuno. Analyze e test superati dopo la cancellazione.
+Fatto:
+- Cancellati `app_constants.dart`, `remember_me_provider.dart`, `firebase_service.dart` (restano nella storia di Git).
+- Tolta la libreria `flutter_3d_controller` (i registri dei plugin di Windows/macOS si sono aggiornati da soli). `model_viewer_plus` resta.
+- Cancellate le immagini vecchie `assets/branding/banner_login.png` e `banner_home.png` (sostituite dalle immagini d'ingresso nel sotto-passo 4).
+- Descrizione nel pubspec: "AtlasLantern: personaggi e campagne di D&D 2024."
+- `image_processing.dart`: lo sfondo delle immagini trasparenti prende il colore dal tema (`AtlasColors.background`), stesso colore di prima.
+- File dei dadi non toccati.
+Verifica: analyze pulito, test superati, `git diff --check` pulito.
+
+## Report finale – tappa Uniformità (sotto-passi 2–7, v0.17.0 → v0.22.0)
+Tutto è sul branch `feat/uniformita`, pubblicato sul sito. **Non è unito in `main`**: serve l'ok del proprietario dopo le prove.
+Cambiamenti visibili: una sola superficie in rilievo; stili comuni dei testi; margini 16/24/32 e larghezze massime; barra in basso sul telefono e barra laterale su tablet e computer; nuove immagini d'ingresso; errori in un riquadro unico (perché + cosa fare + codice), senza il tono da taverna; "Crea username" come l'accesso; accesso con Google dal telefono con reindirizzamento.
+In attesa del proprietario:
+- **Carattere dei titoli**: proposta in `docs/decisioni/CARATTERE-TITOLI.md` (consigliato Cinzel), non applicato.
+- **Google dal telefono**: aggiungere in Google Cloud → Credenziali → "Web client (auto created by Google Service)" l'URI `https://atlaslantern.web.app/__/auth/handler`.
+
+### Prove da fare (massimo 8)
+1. Telefono: accesso con password sbagliata → riquadro con il perché, cosa fare e "Codice: auth/...".
+2. Registrazione con campi vuoti e poi con due password diverse → riquadro con il messaggio giusto.
+3. Telefono, dopo il passo in console: "Accedi con Google" → si va su Google e si torna dentro l'app.
+4. Computer: "Accedi con Google" funziona ancora con la finestra.
+5. Account Google nuovo → "Crea username" con lo stesso aspetto dell'accesso; un nome non valido mostra il riquadro di errore.
+6. Verifica email: "Reinvia" → riquadro di avviso; "Ho verificato" senza aver aperto il link → riquadro di errore.
+7. Tablet e computer: barra laterale con la voce attiva evidenziata; immagini d'ingresso con il soggetto visibile allargando e stringendo la finestra.
+8. Impostazioni → Profilo: carica un ritratto PNG trasparente → sfondo scuro come prima.
+
+
+## Uniformità – carattere dei titoli Cinzel (02/12/2026, v0.23.0+24, branch `feat/uniformita`)
+Decisione del proprietario: Cinzel approvato (`docs/decisioni/CARATTERE-TITOLI.md`).
+Valutazione: gli stili dei titoli esistono già (`AtlasText.pageTitle`, `cardTitle`) → MODIFICATO il modulo della tipografia con `.withTitleFont(context)`, usato nei 6 punti dove ci sono i titoli. Test: `typography_test.dart` (Cinzel normalmente, Lexend se attivo).
+Fatto:
+- File Cinzel 400/700 dentro l'app (`assets/fonts/cinzel/`, licenza SIL OFL 1.1): nessuna chiamata a Google mentre si usa l'app, nessun costo.
+- Solo i titoli cambiano carattere; il testo normale resta com'è. Con Lexend attivo anche i titoli sono in Lexend.
+- Licenza aggiunta in Informazioni → Licenze.
+- Nota: anche il nome del dado nella pagina "Scegli il dado" usa lo stile cardTitle, quindi è in Cinzel (cambiato solo lo stile della riga, come da proposta approvata).
+Google dal telefono: confermato funzionante dal proprietario (origine e URI aggiunti in console).
+Unione in `main`: in attesa dell'esito delle prove 1, 2, 4–8 (non ancora comunicato).
+Verifica: analyze pulito, test superati, `git diff --check` pulito.

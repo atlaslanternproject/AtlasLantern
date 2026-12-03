@@ -1,3 +1,6 @@
+// Colori dei materiali dei dadi (cristallo, oro).
+// Nota: colori scritti qui e non nel tema; da portare nei token nel Riordino dadi.
+// Dadi: modulo da riordinare nel "Riordino dadi" (qui solo commenti).
 import 'package:flutter/material.dart';
 class DiceColors {
   DiceColors._();

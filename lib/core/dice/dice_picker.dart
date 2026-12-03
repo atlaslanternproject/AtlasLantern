@@ -1,3 +1,5 @@
+// Elenco dei dadi che si possono scegliere nell'app.
+// Dadi: modulo da riordinare nel "Riordino dadi" (qui solo commenti).
 import 'dice_type.dart';
 /// Elenco ufficiale dei dadi disponibili in AtlasLantern.
 /// Tutta l'app deve leggere da qui.

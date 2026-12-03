@@ -1,3 +1,5 @@
+// Finestra per scegliere il dado.
+// Dadi: modulo da riordinare nel "Riordino dadi" (qui solo commenti).
 import 'package:flutter/material.dart';
 import '../dice_type.dart';
 class DiceSelectorDialog extends StatelessWidget {

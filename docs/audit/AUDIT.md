@@ -15,7 +15,7 @@ Legenda: COMPLETATO · PARZIALE · NON IMPLEMENTATO · DA VERIFICARE
 ## 2. Tecnologie e dipendenze
 - Flutter, Dart SDK ^3.12.2, versione 0.2.0 (ma `AppConstants.appVersion` = 0.0.0: incoerenza).
 - Riverpod 3, go_router 17, firebase_core / firebase_auth / cloud_firestore, google_sign_in 6, shared_preferences, package_info_plus, flutter_launcher_icons.
-- 3D: `model_viewer_plus` (usato) + `flutter_3d_controller` (installato, NON usato).
+- 3D: `model_viewer_plus` (usato). `flutter_3d_controller` (mai usato) tolto il 02/12/2026, v0.22.0.
 - Nessuna libreria SQLite, nessuna libreria di traduzione, **nessuna libreria AI**.
 
 ## 3. Funzioni

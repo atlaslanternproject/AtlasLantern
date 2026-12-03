@@ -12,15 +12,21 @@ import 'features/settings/data/local_settings_storage.dart';
 import 'features/settings/provider/appearance_provider.dart';
 import 'features/settings/provider/language_provider.dart';
 import 'firebase_options.dart';
+import 'features/auth/data/google_redirect_startup.dart';
+import 'features/auth/data/google_web_mode.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Licenze aggiunte a mano (dadi 3D, Lexend) per Impostazioni > Informazioni > Licenze.
   registerAppLicenses();
   await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
+    // Sul sito da telefono il dominio di accesso è quello del sito (google_web_mode.dart).
+    options: withSiteAuthDomain(DefaultFirebaseOptions.currentPlatform),
   );
-  await applyRememberMeAtStartup(FirebaseAuth.instance);
+  // Prima il ritorno da Google (sito da telefono), poi "Rimani connesso":
+  // chi torna adesso da Google non va fatto uscire (google_redirect_startup.dart).
+  final backFromGoogle = await finishGoogleRedirectAtStartup(FirebaseAuth.instance);
+  if (!backFromGoogle) await applyRememberMeAtStartup(FirebaseAuth.instance);
   final storage = LocalSettingsStorage();
   final language = await loadSavedLanguage(storage);
   final appearance = await loadSavedAppearance(storage);

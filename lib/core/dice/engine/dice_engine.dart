@@ -1,3 +1,6 @@
+// Motore del tiro: rotolamento, fermo, attesa di suspense, risultato.
+// Per ora non usato da nessuna parte.
+// Dadi: modulo da riordinare nel "Riordino dadi" (qui solo commenti).
 import 'dart:async';
 import '../dice_roll_result.dart';
 import '../rules/dice_rules.dart';

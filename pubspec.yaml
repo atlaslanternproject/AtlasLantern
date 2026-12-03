@@ -1,5 +1,5 @@
 name: atlaslantern_flutter
-description: "A new Flutter project."
+description: "AtlasLantern: personaggi e campagne di D&D 2024."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -17,7 +17,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
 # Regola delle versioni in CLAUDE.md (MAGGIORE.MINORE.CORREZIONE+BUILD). Unica fonte della versione.
-version: 0.15.0+15
+version: 0.23.0+24
 
 environment:
   sdk: ^3.12.2
@@ -30,7 +30,6 @@ environment:
 # versions available, run `flutter pub outdated`.
 dependencies:
   google_sign_in: ^6.2.1
-  flutter_3d_controller: ^2.0.2
   model_viewer_plus: ^1.9.3
   flutter:
     sdk: flutter
@@ -79,14 +78,16 @@ flutter:
   assets:
     # Novità per versione (IT/EN): si aggiunge una voce a ogni sotto-passo completato.
     - assets/changelog/
-    - assets/branding/
     - assets/icons/
     - assets/artwork/
     - assets/models/dice/
     # Licenza del carattere Lexend (mostrata in Informazioni > Licenze).
     - assets/fonts/lexend/OFL.txt
+    - assets/fonts/cinzel/OFL.txt
     # Ritratto di riserva (come AmaterasuTrip), copiato da risorse/grafica/avatar_fallback.png.
     - assets/images/profile/
+    # Immagini d'ingresso (accesso, registrazione), copiate da risorse/grafica/.
+    - assets/images/hero/
 
   # Carattere per la dislessia (Impostazioni > Aspetto), licenza SIL OFL 1.1.
   fonts:
@@ -94,6 +95,12 @@ flutter:
       fonts:
         - asset: assets/fonts/lexend/Lexend-400.ttf
         - asset: assets/fonts/lexend/Lexend-700.ttf
+          weight: 700
+    # Carattere dei titoli (approvato il 02/12/2026), licenza SIL OFL 1.1.
+    - family: Cinzel
+      fonts:
+        - asset: assets/fonts/cinzel/Cinzel-400.ttf
+        - asset: assets/fonts/cinzel/Cinzel-700.ttf
           weight: 700
 
   # An image asset can refer to one or more resolution-specific "variants", see

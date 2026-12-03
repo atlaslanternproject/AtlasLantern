@@ -1,3 +1,5 @@
+// Sfumature e stile dei numeri dei dadi (cristallo, bordo oro).
+// Dadi: modulo da riordinare nel "Riordino dadi" (qui solo commenti).
 import 'package:flutter/material.dart';
 import 'dice_colors.dart';
 class DiceTheme {

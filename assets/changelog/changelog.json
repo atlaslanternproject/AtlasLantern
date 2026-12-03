@@ -2,6 +2,106 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.23.0",
+      "date": "2026-12-02",
+      "it": [
+        "Nuovo carattere per i titoli: Cinzel, in stile antico. Il testo normale non cambia; con il carattere per la dislessia attivo anche i titoli usano Lexend."
+      ],
+      "en": [
+        "New font for titles: Cinzel, with an ancient look. Normal text does not change; with the dyslexia font on, titles use Lexend too."
+      ]
+    },
+    {
+      "version": "0.22.0",
+      "date": "2026-12-02",
+      "it": [
+        "Pulizia: tolti file e una libreria mai usati, e due immagini vecchie. L'app è un po' più leggera; nessun cambiamento visibile."
+      ],
+      "en": [
+        "Cleanup: removed files, a library and two old images that were never used. The app is a bit lighter; no visible changes."
+      ]
+    },
+    {
+      "version": "0.21.0",
+      "date": "2026-12-02",
+      "it": [
+        "Lavoro interno: ogni file dell'app ha una descrizione in italiano e il riquadro di registrazione è diviso in due parti. Nessun cambiamento visibile."
+      ],
+      "en": [
+        "Internal work: every app file now has a short description and the sign-up box is split in two parts. No visible changes."
+      ]
+    },
+    {
+      "version": "0.20.0",
+      "date": "2026-12-02",
+      "it": [
+        "Messaggi di errore più chiari: dicono perché è successo e cosa fare, in un riquadro uguale in tutte le pagine, con il codice tecnico quando serve.",
+        "La pagina \"Crea username\" ora ha lo stesso aspetto della pagina di accesso."
+      ],
+      "en": [
+        "Clearer error messages: they say why it happened and what to do, in the same box on every page, with the technical code when useful.",
+        "The \"Create username\" page now looks like the sign-in page."
+      ]
+    },
+    {
+      "version": "0.19.1",
+      "date": "2026-12-02",
+      "it": [
+        "Accesso con Google dal telefono: ora si passa dalla pagina di Google e si torna al sito, invece della finestra. In caso di errore compare anche il codice tecnico."
+      ],
+      "en": [
+        "Google sign-in from a phone: you now go to Google's page and come back to the site instead of a pop-up window. If something fails, the technical code is shown too."
+      ]
+    },
+    {
+      "version": "0.19.0",
+      "date": "2026-12-02",
+      "it": [
+        "L'app si adatta a telefono, tablet e computer: moduli e impostazioni centrati, margini uguali ovunque.",
+        "Su tablet e computer la navigazione diventa una barra laterale a sinistra; sul telefono resta la barra in basso.",
+        "Nuove immagini d'ingresso per accesso e registrazione: su computer il riquadro di accesso si vede subito.",
+        "Pulsanti e voci più facili da toccare (almeno 48 px) e testi che non escono dai pulsanti anche al 130%."
+      ],
+      "en": [
+        "The app adapts to phone, tablet and computer: forms and settings are centred, with the same margins everywhere.",
+        "On tablet and computer navigation becomes a sidebar on the left; on phones the bottom bar stays.",
+        "New welcome images for sign-in and sign-up: on a computer the sign-in panel is visible straight away.",
+        "Buttons and items are easier to tap (at least 48 px) and text no longer spills out of buttons, even at 130%."
+      ]
+    },
+    {
+      "version": "0.18.0",
+      "date": "2026-12-02",
+      "it": [
+        "Testi più uniformi: titoli, pulsanti e didascalie usano gli stessi stili in tutta l'app.",
+        "Il titolo di \"Crea username\" ha la stessa grandezza degli altri titoli."
+      ],
+      "en": [
+        "More consistent text: titles, buttons and captions use the same styles across the app.",
+        "The \"Create username\" title is now the same size as the other titles."
+      ]
+    },
+    {
+      "version": "0.17.0",
+      "date": "2026-12-02",
+      "it": [
+        "Colori più uniformi: la barra di navigazione, i pop-up e il riquadro della verifica email usano la stessa superficie."
+      ],
+      "en": [
+        "More consistent colours: the navigation bar, pop-ups and the email verification panel share the same surface."
+      ]
+    },
+    {
+      "version": "0.16.0",
+      "date": "2026-12-02",
+      "it": [
+        "Preparazione della tappa Uniformità: tabella di coerenza di colori, testi, spazi e misure per telefono, tablet e computer. Nessun cambiamento visibile."
+      ],
+      "en": [
+        "Groundwork for the Uniformity stage: consistency table for colours, text, spacing and sizes for phone, tablet and computer. No visible changes."
+      ]
+    },
+    {
       "version": "0.15.0",
       "date": "2026-12-02",
       "it": [

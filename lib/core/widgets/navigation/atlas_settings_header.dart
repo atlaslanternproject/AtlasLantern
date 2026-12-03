@@ -1,9 +1,11 @@
 // Intestazione delle pagine (freccia indietro facoltativa, titolo, sottotitolo).
 // Resta fissa in alto perché la usa AtlasFixedHeaderPage (layout/atlas_fixed_header_page.dart).
 import 'package:flutter/material.dart';
+import '../../theme/atlas_typography.dart';
 import '../../theme/atlas_palette.dart';
 import '../../l10n/l10n_extension.dart';
 import '../../theme/atlas_spacing.dart';
+import '../layout/atlas_page_inset.dart';
 class AtlasSettingsHeader extends StatelessWidget {
   final String title;
   /// null = niente freccia indietro (pagine principali, es. Impostazioni).
@@ -17,10 +19,14 @@ class AtlasSettingsHeader extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
+    // Margini laterali uguali a quelli dell'elenco sotto (atlas_layout.dart).
+    final inset = AtlasPageInset.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AtlasSpacing.md,
-        vertical: AtlasSpacing.md,
+      padding: EdgeInsets.fromLTRB(
+        inset,
+        AtlasSpacing.md,
+        inset,
+        AtlasSpacing.md,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -35,7 +41,7 @@ class AtlasSettingsHeader extends StatelessWidget {
               tooltip: context.l10n.commonBack,
             ),
             const SizedBox(
-              width: 8,
+              width: AtlasSpacing.sm,
             ),
           ],
           Expanded(
@@ -45,21 +51,18 @@ class AtlasSettingsHeader extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: TextStyle(
+                  style: AtlasText.pageTitle.withTitleFont(context).copyWith(
                     color: context.atlas.textPrimary,
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
                   ),
                 ),
                 if (subtitle != null) ...[
                   const SizedBox(
-                    height: 4,
+                    height: AtlasSpacing.xs,
                   ),
                   Text(
                     subtitle!,
-                    style: TextStyle(
+                    style: AtlasText.subtitle.copyWith(
                       color: context.atlas.textSecondary,
-                      fontSize: 14,
                     ),
                   ),
                 ],
