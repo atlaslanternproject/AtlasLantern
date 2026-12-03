@@ -1,0 +1,1551 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_it.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('it')
+  ];
+
+  /// Generic confirm button.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get commonConfirm;
+
+  /// Tooltip of the back arrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get commonBack;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// No description provided for @commonUnderstood.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get commonUnderstood;
+
+  /// Message shown when tapping a feature that is not ready yet (fantasy tone).
+  ///
+  /// In en, this message translates to:
+  /// **'Coming in a future version: the scribes are still at work.'**
+  String get commonComingSoon;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsAccount;
+
+  /// No description provided for @settingsAccountSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Email, password and access'**
+  String get settingsAccountSubtitle;
+
+  /// No description provided for @settingsProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get settingsProfile;
+
+  /// No description provided for @settingsProfileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your adventurer name and portrait'**
+  String get settingsProfileSubtitle;
+
+  /// Settings card and Language page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// Settings card subtitle for Language (fantasy tone).
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the tongue of your scrolls'**
+  String get settingsLanguageSubtitle;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsAppearanceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme, text size and font'**
+  String get settingsAppearanceSubtitle;
+
+  /// No description provided for @settingsGameplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Gameplay'**
+  String get settingsGameplay;
+
+  /// No description provided for @settingsGameplaySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice and table preferences'**
+  String get settingsGameplaySubtitle;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsNotificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages from your campaigns'**
+  String get settingsNotificationsSubtitle;
+
+  /// No description provided for @settingsNotificationsComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications will arrive with the campaigns.'**
+  String get settingsNotificationsComingSoon;
+
+  /// No description provided for @settingsDataPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Data and privacy'**
+  String get settingsDataPrivacy;
+
+  /// No description provided for @settingsDataPrivacySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups and privacy notice'**
+  String get settingsDataPrivacySubtitle;
+
+  /// No description provided for @settingsInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Information'**
+  String get settingsInformation;
+
+  /// No description provided for @settingsInformationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Version, news, credits and licences'**
+  String get settingsInformationSubtitle;
+
+  /// No description provided for @accountEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get accountEmail;
+
+  /// No description provided for @accountEmailSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current email'**
+  String get accountEmailSubtitle;
+
+  /// No description provided for @accountEmailVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'verified'**
+  String get accountEmailVerified;
+
+  /// No description provided for @accountEmailNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'not verified yet'**
+  String get accountEmailNotVerified;
+
+  /// No description provided for @accountPasswordCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get accountPasswordCurrent;
+
+  /// No description provided for @accountPasswordNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get accountPasswordNew;
+
+  /// No description provided for @accountPasswordConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get accountPasswordConfirm;
+
+  /// No description provided for @accountPasswordSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get accountPasswordSave;
+
+  /// No description provided for @accountPasswordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Done: your new secret word guards the gate.'**
+  String get accountPasswordChanged;
+
+  /// No description provided for @accountPasswordWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'The current password does not open the gate.'**
+  String get accountPasswordWrong;
+
+  /// No description provided for @accountPasswordWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'The new password is too weak: use at least 6 characters.'**
+  String get accountPasswordWeak;
+
+  /// No description provided for @accountPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The two new passwords do not match.'**
+  String get accountPasswordMismatch;
+
+  /// No description provided for @accountPasswordTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in a few minutes.'**
+  String get accountPasswordTooMany;
+
+  /// No description provided for @accountPasswordGenericError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not change the password. Try again.'**
+  String get accountPasswordGenericError;
+
+  /// No description provided for @accountPasswordGoogleOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'You sign in with Google: your password is managed by your Google account.'**
+  String get accountPasswordGoogleOnly;
+
+  /// No description provided for @accountPasswordResetLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot it? Send me a recovery scroll'**
+  String get accountPasswordResetLink;
+
+  /// No description provided for @accountPasswordResetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If the email is registered, a recovery scroll is on its way. Check the spam folder too.'**
+  String get accountPasswordResetSent;
+
+  /// No description provided for @accountLinkedEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email and password'**
+  String get accountLinkedEmail;
+
+  /// No description provided for @accountLinkedGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get accountLinkedGoogle;
+
+  /// No description provided for @accountLinkedActive.
+  ///
+  /// In en, this message translates to:
+  /// **'linked'**
+  String get accountLinkedActive;
+
+  /// No description provided for @accountLinkedNotActive.
+  ///
+  /// In en, this message translates to:
+  /// **'not linked'**
+  String get accountLinkedNotActive;
+
+  /// No description provided for @accountSessionLastSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sign-in on this device'**
+  String get accountSessionLastSignIn;
+
+  /// No description provided for @accountSessionCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created'**
+  String get accountSessionCreated;
+
+  /// No description provided for @accountPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get accountPassword;
+
+  /// No description provided for @accountPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your secret word'**
+  String get accountPasswordSubtitle;
+
+  /// No description provided for @accountLinkedAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked accounts'**
+  String get accountLinkedAccounts;
+
+  /// No description provided for @accountLinkedAccountsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Email and Google access'**
+  String get accountLinkedAccountsSubtitle;
+
+  /// No description provided for @accountSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Session'**
+  String get accountSession;
+
+  /// No description provided for @accountSessionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you are signed in'**
+  String get accountSessionSubtitle;
+
+  /// No description provided for @accountDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get accountDelete;
+
+  /// No description provided for @accountDeleteSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the realm for good'**
+  String get accountDeleteSubtitle;
+
+  /// No description provided for @accountDeleteWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile and your username will be erased for good. This cannot be undone.'**
+  String get accountDeleteWarning;
+
+  /// No description provided for @accountDeleteGoogleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You will confirm with your Google account.'**
+  String get accountDeleteGoogleNote;
+
+  /// No description provided for @accountDeleteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account for good'**
+  String get accountDeleteButton;
+
+  /// No description provided for @accountDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the realm for good?'**
+  String get accountDeleteConfirmTitle;
+
+  /// No description provided for @accountDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account, profile and username will be deleted. Nothing can bring them back.'**
+  String get accountDeleteConfirmBody;
+
+  /// No description provided for @accountDeleteConfirmYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get accountDeleteConfirmYes;
+
+  /// No description provided for @accountDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the account. Try again.'**
+  String get accountDeleteError;
+
+  /// No description provided for @profileUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get profileUsername;
+
+  /// No description provided for @profileUsernameSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your public adventurer name'**
+  String get profileUsernameSubtitle;
+
+  /// No description provided for @profileUsernameChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change username'**
+  String get profileUsernameChangeTitle;
+
+  /// No description provided for @profileUsernameChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Done: the heralds now call you by your new name.'**
+  String get profileUsernameChanged;
+
+  /// No description provided for @profileUsernameChangeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not change the username. Try again.'**
+  String get profileUsernameChangeError;
+
+  /// No description provided for @profileUsernameValue.
+  ///
+  /// In en, this message translates to:
+  /// **'@{username}'**
+  String profileUsernameValue(String username);
+
+  /// No description provided for @profilePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait'**
+  String get profilePhoto;
+
+  /// No description provided for @profilePhotoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile picture'**
+  String get profilePhotoSubtitle;
+
+  /// No description provided for @profilePhotoChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a picture'**
+  String get profilePhotoChoose;
+
+  /// No description provided for @profilePhotoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get profilePhotoRemove;
+
+  /// No description provided for @profilePhotoLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Square crop · saved as 512 px JPEG · under 1 MB'**
+  String get profilePhotoLimits;
+
+  /// No description provided for @profilePhotoTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'This picture is too heavy even after resizing: choose a smaller one.'**
+  String get profilePhotoTooBig;
+
+  /// No description provided for @profilePhotoError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the portrait. Try again.'**
+  String get profilePhotoError;
+
+  /// No description provided for @appearanceTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get appearanceTheme;
+
+  /// No description provided for @appearanceThemeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark, light or like the device'**
+  String get appearanceThemeSubtitle;
+
+  /// No description provided for @appearanceThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get appearanceThemeDark;
+
+  /// No description provided for @appearanceThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get appearanceThemeLight;
+
+  /// No description provided for @appearanceThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the device'**
+  String get appearanceThemeSystem;
+
+  /// No description provided for @appearanceNavigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigation'**
+  String get appearanceNavigation;
+
+  /// No description provided for @appearanceNavigationSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Side bar'**
+  String get appearanceNavigationSide;
+
+  /// No description provided for @appearanceNavigationBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom bar'**
+  String get appearanceNavigationBottom;
+
+  /// No description provided for @appearanceTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get appearanceTextSize;
+
+  /// No description provided for @appearanceTextSizeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the scrolls easier to read'**
+  String get appearanceTextSizeSubtitle;
+
+  /// No description provided for @appearanceTextSizeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} %'**
+  String appearanceTextSizeValue(int percent);
+
+  /// No description provided for @appearanceDyslexiaFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Dyslexia-friendly font'**
+  String get appearanceDyslexiaFont;
+
+  /// No description provided for @appearanceDyslexiaFontSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Lexend throughout the app'**
+  String get appearanceDyslexiaFontSubtitle;
+
+  /// No description provided for @appearanceReduceMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce animations'**
+  String get appearanceReduceMotion;
+
+  /// No description provided for @appearanceReduceMotionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer moving effects'**
+  String get appearanceReduceMotionSubtitle;
+
+  /// No description provided for @gameplayUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Units of measure'**
+  String get gameplayUnits;
+
+  /// No description provided for @gameplayUnitsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Metres or feet'**
+  String get gameplayUnitsSubtitle;
+
+  /// No description provided for @gameplaySounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds'**
+  String get gameplaySounds;
+
+  /// No description provided for @gameplaySoundsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice and table sounds'**
+  String get gameplaySoundsSubtitle;
+
+  /// No description provided for @gameplayVibration.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get gameplayVibration;
+
+  /// No description provided for @gameplayVibrationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Feel the dice roll'**
+  String get gameplayVibrationSubtitle;
+
+  /// No description provided for @gameplayBeginnerMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner mode'**
+  String get gameplayBeginnerMode;
+
+  /// No description provided for @gameplayBeginnerModeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra guidance for new adventurers'**
+  String get gameplayBeginnerModeSubtitle;
+
+  /// No description provided for @dataPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy notice'**
+  String get dataPrivacyPolicy;
+
+  /// No description provided for @dataPrivacyPolicySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How we keep your data'**
+  String get dataPrivacyPolicySubtitle;
+
+  /// No description provided for @dataBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup and export'**
+  String get dataBackup;
+
+  /// No description provided for @dataBackupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a copy of your characters'**
+  String get dataBackupSubtitle;
+
+  /// No description provided for @dataImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get dataImport;
+
+  /// No description provided for @dataImportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back a saved copy'**
+  String get dataImportSubtitle;
+
+  /// No description provided for @dataPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get dataPermissions;
+
+  /// No description provided for @dataPermissionsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery, camera and what the app uses'**
+  String get dataPermissionsSubtitle;
+
+  /// No description provided for @permissionsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'AtlasLantern asks for a permission only when needed and only after explaining what it is for. You can change your mind at any time.'**
+  String get permissionsIntro;
+
+  /// No description provided for @permissionsPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and gallery'**
+  String get permissionsPhotos;
+
+  /// No description provided for @permissionsPhotosSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Used to choose your portrait'**
+  String get permissionsPhotosSubtitle;
+
+  /// No description provided for @permissionsPhotosBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When you choose a picture, your phone\'s gallery opens (on the website, the browser\'s file window). The app only sees the picture you pick, not the others. You can crop it before saving; it is saved as a small JPEG (under 1 MB).'**
+  String get permissionsPhotosBody;
+
+  /// No description provided for @permissionsCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get permissionsCamera;
+
+  /// No description provided for @permissionsCameraSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Used to take your portrait'**
+  String get permissionsCameraSubtitle;
+
+  /// No description provided for @permissionsCameraBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you choose \"Camera\", the camera app opens for a single photo. The app does not record video and never uses the camera at any other time. On a computer the browser opens the file chooser instead.'**
+  String get permissionsCameraBody;
+
+  /// No description provided for @permissionsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get permissionsNotifications;
+
+  /// No description provided for @permissionsNotificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not used for now'**
+  String get permissionsNotificationsSubtitle;
+
+  /// No description provided for @permissionsNotificationsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'AtlasLantern does not send notifications at the moment. If they are needed in the future (for example for sessions), we will ask you first.'**
+  String get permissionsNotificationsBody;
+
+  /// No description provided for @permissionsLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get permissionsLocation;
+
+  /// No description provided for @permissionsLocationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not used'**
+  String get permissionsLocationSubtitle;
+
+  /// No description provided for @permissionsLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'AtlasLantern does not use your location.'**
+  String get permissionsLocationBody;
+
+  /// No description provided for @permissionsReenable.
+  ///
+  /// In en, this message translates to:
+  /// **'If you denied a permission'**
+  String get permissionsReenable;
+
+  /// No description provided for @permissionsReenableSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to turn it back on'**
+  String get permissionsReenableSubtitle;
+
+  /// No description provided for @permissionsReenableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Android: phone Settings → Apps → AtlasLantern → Permissions.\niPhone: Settings → AtlasLantern → Photos / Camera.\nWebsite: padlock icon next to the address → Site permissions.'**
+  String get permissionsReenableBody;
+
+  /// No description provided for @imageSourceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a picture'**
+  String get imageSourceTitle;
+
+  /// No description provided for @imageSourceBodyPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take it from the gallery or shoot it with the camera. Your phone may ask for permission: it is only for this picture. You can crop it afterwards.'**
+  String get imageSourceBodyPhone;
+
+  /// No description provided for @imageSourceBodyWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser will open a window to choose a file (on a phone you can also take a photo). You can crop it afterwards.'**
+  String get imageSourceBodyWeb;
+
+  /// No description provided for @imageSourceGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get imageSourceGallery;
+
+  /// No description provided for @imageSourceCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get imageSourceCamera;
+
+  /// No description provided for @imagePermissionDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied'**
+  String get imagePermissionDeniedTitle;
+
+  /// No description provided for @imagePermissionDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Without the permission we cannot open the gallery or the camera. You can turn it back on in your phone settings: Settings → Apps → AtlasLantern → Permissions (on iPhone: Settings → AtlasLantern). The steps are also in Data and privacy → Permissions.'**
+  String get imagePermissionDeniedBody;
+
+  /// No description provided for @imagePickError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the picture. Try again.'**
+  String get imagePickError;
+
+  /// No description provided for @imageCropTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop the picture'**
+  String get imageCropTitle;
+
+  /// No description provided for @imageCropHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move and zoom the picture, then choose the area'**
+  String get imageCropHint;
+
+  /// No description provided for @imageCropError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not crop the picture. Try another one.'**
+  String get imageCropError;
+
+  /// No description provided for @infoVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get infoVersion;
+
+  /// No description provided for @infoVersionValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{version} (build {build}) · tap to see what\'s new'**
+  String infoVersionValue(String version, String build);
+
+  /// No description provided for @infoNews.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new'**
+  String get infoNews;
+
+  /// No description provided for @infoNewsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every version, newest first'**
+  String get infoNewsSubtitle;
+
+  /// No description provided for @infoNewsEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} · {date}'**
+  String infoNewsEntryTitle(String version, String date);
+
+  /// No description provided for @infoCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get infoCredits;
+
+  /// No description provided for @infoCreditsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who forged AtlasLantern'**
+  String get infoCreditsSubtitle;
+
+  /// No description provided for @infoCreditsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'AtlasLantern is forged by a small fellowship of players for their own table.\n\nIdea, design, logo and icons: the AtlasLantern team.\n\n3D dice: \"Dungeons and Dragons Dice Set\" by JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, licence CC Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified for AtlasLantern (colours and numbers).\n\nBuilt with Flutter and Firebase.'**
+  String get infoCreditsBody;
+
+  /// No description provided for @infoLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get infoLicenses;
+
+  /// No description provided for @infoLicensesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Libraries, font and 3D dice'**
+  String get infoLicensesSubtitle;
+
+  /// No description provided for @supportBug.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get supportBug;
+
+  /// No description provided for @supportBugSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something broke? Send a raven to the scribes'**
+  String get supportBugSubtitle;
+
+  /// No description provided for @supportBugSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'[AtlasLantern] Problem report'**
+  String get supportBugSubject;
+
+  /// No description provided for @supportBugBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened?\n\nWhat were you doing just before?\n\nWhat did you expect?'**
+  String get supportBugBody;
+
+  /// No description provided for @supportIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest an idea'**
+  String get supportIdea;
+
+  /// No description provided for @supportIdeaSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a spark for the next versions'**
+  String get supportIdeaSubtitle;
+
+  /// No description provided for @supportIdeaSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'[AtlasLantern] Idea'**
+  String get supportIdeaSubject;
+
+  /// No description provided for @supportIdeaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'My idea:\n\nWhy it would help at the table:'**
+  String get supportIdeaBody;
+
+  /// No description provided for @supportNoMailApp.
+  ///
+  /// In en, this message translates to:
+  /// **'No mail app found. Write to {address}'**
+  String supportNoMailApp(String address);
+
+  /// No description provided for @whatsNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new in {version}'**
+  String whatsNewTitle(String version);
+
+  /// Button closing the What's new panel (fantasy tone).
+  ///
+  /// In en, this message translates to:
+  /// **'Onward!'**
+  String get whatsNewClose;
+
+  /// Full privacy notice text. DRAFT to be approved by the owner.
+  ///
+  /// In en, this message translates to:
+  /// **'AtlasLantern privacy notice (2 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by Tommaso Dal Santo (AtlasLantern), the data controller. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, or Google).\n• Your username and the date your profile was created.\n• The portrait you choose to upload, if any (resized by the app, at most 1 MB).\nOn your device only: language, appearance choices, dice mode, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Storage, Hosting). Google may keep technical logs (for example the IP address) to run the service. Data location: European Union — profile and username in Firestore region eur3 (Europe), portraits in Cloud Storage region europe-west1 (Belgium).\n\nWhy we use it\nTo let you sign in and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. You can delete it from Settings > Account: your profile, username and portrait are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.'**
+  String get privacyPolicyBody;
+
+  /// No description provided for @commonContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get commonContinue;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get commonRetry;
+
+  /// No description provided for @commonLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get commonLoading;
+
+  /// No description provided for @appearanceReduceMotionDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Already on in the device settings'**
+  String get appearanceReduceMotionDevice;
+
+  /// No description provided for @commonExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get commonExit;
+
+  /// No description provided for @commonTooManyAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts in a short time: wait a few minutes and try again.'**
+  String get commonTooManyAttempts;
+
+  /// No description provided for @commonErrorCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code: {code}'**
+  String commonErrorCode(String code);
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters'**
+  String get navCharacters;
+
+  /// No description provided for @navCampaigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaigns'**
+  String get navCampaigns;
+
+  /// No description provided for @navCompendium.
+  ///
+  /// In en, this message translates to:
+  /// **'Compendium'**
+  String get navCompendium;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// No description provided for @appMotto.
+  ///
+  /// In en, this message translates to:
+  /// **'Light the lantern: adventure awaits.'**
+  String get appMotto;
+
+  /// No description provided for @authWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get authWelcomeBack;
+
+  /// No description provided for @authEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmail;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPassword;
+
+  /// No description provided for @authUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get authUsername;
+
+  /// No description provided for @authConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authConfirmPassword;
+
+  /// No description provided for @authForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your password?'**
+  String get authForgotPassword;
+
+  /// No description provided for @authStaySignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay signed in'**
+  String get authStaySignedIn;
+
+  /// No description provided for @authSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get authSignIn;
+
+  /// No description provided for @authSigningIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in...'**
+  String get authSigningIn;
+
+  /// No description provided for @authNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'No account yet? Join the party'**
+  String get authNoAccount;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get authHaveAccount;
+
+  /// No description provided for @authCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get authCreateAccount;
+
+  /// No description provided for @authSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get authSignUp;
+
+  /// No description provided for @authOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get authOr;
+
+  /// No description provided for @authWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Google'**
+  String get authWithGoogle;
+
+  /// No description provided for @authWithDiscord.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Discord'**
+  String get authWithDiscord;
+
+  /// No description provided for @authErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password: check them and try again. If you forgot the password, use “Forgot your password?”.'**
+  String get authErrorNotFound;
+
+  /// No description provided for @authErrorWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password: check it and try again, or use “Forgot your password?”.'**
+  String get authErrorWrongPassword;
+
+  /// No description provided for @authErrorInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email: write it in full, for example name@example.com.'**
+  String get authErrorInvalidEmail;
+
+  /// No description provided for @authErrorDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in failed, maybe because of the connection: check your internet and try again.'**
+  String get authErrorDenied;
+
+  /// No description provided for @authErrorFillAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Some fields are empty: fill in username, email and both passwords.'**
+  String get authErrorFillAll;
+
+  /// No description provided for @authErrorPasswordsMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The two passwords are different: type the same one twice.'**
+  String get authErrorPasswordsMismatch;
+
+  /// No description provided for @authErrorEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This email already has an account: sign in, or use “Forgot your password?” if you do not remember it.'**
+  String get authErrorEmailInUse;
+
+  /// No description provided for @authErrorWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password too weak: make it longer and add numbers or symbols.'**
+  String get authErrorWeakPassword;
+
+  /// No description provided for @authErrorRavenLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email: write it in full, for example name@example.com.'**
+  String get authErrorRavenLost;
+
+  /// No description provided for @authErrorRegisterFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-up failed, maybe because of the connection: check your internet and try again.'**
+  String get authErrorRegisterFailed;
+
+  /// No description provided for @authResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recover password'**
+  String get authResetTitle;
+
+  /// No description provided for @authResetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get authResetHint;
+
+  /// No description provided for @authResetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'📜 If the email is registered, we have sent you a scroll to recover your password. Check the spam folder too.'**
+  String get authResetSent;
+
+  /// No description provided for @authResetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send it. Try again.'**
+  String get authResetFailed;
+
+  /// No description provided for @createUsernameHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your adventurer name'**
+  String get createUsernameHeading;
+
+  /// No description provided for @createUsernameSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Username not saved, maybe because of the connection: check your internet and try again.'**
+  String get createUsernameSaveError;
+
+  /// No description provided for @usernameTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'The username needs at least {min} characters.'**
+  String usernameTooShort(int min);
+
+  /// No description provided for @usernameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The username can have at most {max} characters.'**
+  String usernameTooLong(int max);
+
+  /// No description provided for @usernameInvalidChars.
+  ///
+  /// In en, this message translates to:
+  /// **'Use only letters without accents, numbers and underscore (_).'**
+  String get usernameInvalidChars;
+
+  /// No description provided for @usernameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This username is already taken. Choose another one.'**
+  String get usernameTaken;
+
+  /// No description provided for @usernameAlreadyHas.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a username.'**
+  String get usernameAlreadyHas;
+
+  /// No description provided for @usernameNotSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in not found. Leave and come back in.'**
+  String get usernameNotSignedIn;
+
+  /// No description provided for @googleAuthInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in with Google...'**
+  String get googleAuthInProgress;
+
+  /// No description provided for @googleAuthBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser blocked the Google window. Press Try again.'**
+  String get googleAuthBlocked;
+
+  /// No description provided for @googleAuthFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in failed: try again; if it happens again, report the code below.'**
+  String get googleAuthFailed;
+
+  /// No description provided for @loadingProfileError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your profile. Check the connection.'**
+  String get loadingProfileError;
+
+  /// No description provided for @verifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email address'**
+  String get verifyTitle;
+
+  /// No description provided for @verifyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We have sent a verification email to your address.\n\nOpen it and confirm your account before entering the Tavern.'**
+  String get verifyBody;
+
+  /// No description provided for @verifyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'I have verified it'**
+  String get verifyDone;
+
+  /// No description provided for @verifyResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the email again'**
+  String get verifyResend;
+
+  /// No description provided for @verifyNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email is not verified yet: open the link we sent you (check the spam folder too), then press “I have verified it”.'**
+  String get verifyNotYet;
+
+  /// No description provided for @verifyResent.
+  ///
+  /// In en, this message translates to:
+  /// **'Email sent again: check your inbox, and the spam folder too.'**
+  String get verifyResent;
+
+  /// No description provided for @verifyTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts in a short time: wait a few minutes and try again.'**
+  String get verifyTooMany;
+
+  /// No description provided for @verifyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work, maybe because of the connection: check your internet and try again.'**
+  String get verifyFailed;
+
+  /// No description provided for @logoutButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logoutButton;
+
+  /// No description provided for @logoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave AtlasLantern?'**
+  String get logoutTitle;
+
+  /// No description provided for @logoutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The session will be closed on this device.'**
+  String get logoutBody;
+
+  /// No description provided for @logoutStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get logoutStay;
+
+  /// No description provided for @diceChooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your die'**
+  String get diceChooseTitle;
+
+  /// No description provided for @diceChooseButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose die ({dice})'**
+  String diceChooseButton(String dice);
+
+  /// No description provided for @diceModelAlt.
+  ///
+  /// In en, this message translates to:
+  /// **'3D die'**
+  String get diceModelAlt;
+
+  /// No description provided for @diceModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice rolling mode'**
+  String get diceModeTitle;
+
+  /// No description provided for @diceModeManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get diceModeManual;
+
+  /// No description provided for @diceModeManualDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the natural result of your physical die.'**
+  String get diceModeManualDescription;
+
+  /// No description provided for @diceModeAutomatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get diceModeAutomatic;
+
+  /// No description provided for @diceModeAutomaticDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'AtlasLantern rolls the die for you and shows the natural result.'**
+  String get diceModeAutomaticDescription;
+
+  /// No description provided for @diceTestEnterRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter {dice} roll'**
+  String diceTestEnterRoll(String dice);
+
+  /// No description provided for @diceTestRange.
+  ///
+  /// In en, this message translates to:
+  /// **'1 - {max}'**
+  String diceTestRange(int max);
+
+  /// No description provided for @diceTestOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'The {dice} goes from 1 to {max}'**
+  String diceTestOutOfRange(String dice, int max);
+
+  /// No description provided for @diceTestRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll {dice}'**
+  String diceTestRoll(String dice);
+
+  /// No description provided for @diceTestNaturalResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural result'**
+  String get diceTestNaturalResult;
+
+  /// Intro text on the Language page.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the language of AtlasLantern. Your choice is kept on this device.'**
+  String get languageIntro;
+
+  /// Name of a language, always written in that language.
+  ///
+  /// In en, this message translates to:
+  /// **'{languageCode, select, it {Italiano} en {English} other {Language}}'**
+  String languageName(String languageCode);
+
+  /// Message after saving a new language (fantasy tone).
+  ///
+  /// In en, this message translates to:
+  /// **'Language changed: the scrolls have been rewritten.'**
+  String get languageSaved;
+}
+
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>['en', 'it'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en': return AppLocalizationsEn();
+    case 'it': return AppLocalizationsIt();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.'
+  );
+}

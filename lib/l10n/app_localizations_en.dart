@@ -1,0 +1,759 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get commonConfirm => 'Confirm';
+
+  @override
+  String get commonBack => 'Back';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonUnderstood => 'Got it';
+
+  @override
+  String get commonComingSoon => 'Coming in a future version: the scribes are still at work.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsAccount => 'Account';
+
+  @override
+  String get settingsAccountSubtitle => 'Email, password and access';
+
+  @override
+  String get settingsProfile => 'Profile';
+
+  @override
+  String get settingsProfileSubtitle => 'Your adventurer name and portrait';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSubtitle => 'Choose the tongue of your scrolls';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsAppearanceSubtitle => 'Theme, text size and font';
+
+  @override
+  String get settingsGameplay => 'Gameplay';
+
+  @override
+  String get settingsGameplaySubtitle => 'Dice and table preferences';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get settingsNotificationsSubtitle => 'Messages from your campaigns';
+
+  @override
+  String get settingsNotificationsComingSoon => 'Notifications will arrive with the campaigns.';
+
+  @override
+  String get settingsDataPrivacy => 'Data and privacy';
+
+  @override
+  String get settingsDataPrivacySubtitle => 'Backups and privacy notice';
+
+  @override
+  String get settingsInformation => 'Information';
+
+  @override
+  String get settingsInformationSubtitle => 'Version, news, credits and licences';
+
+  @override
+  String get accountEmail => 'Email';
+
+  @override
+  String get accountEmailSubtitle => 'Your current email';
+
+  @override
+  String get accountEmailVerified => 'verified';
+
+  @override
+  String get accountEmailNotVerified => 'not verified yet';
+
+  @override
+  String get accountPasswordCurrent => 'Current password';
+
+  @override
+  String get accountPasswordNew => 'New password';
+
+  @override
+  String get accountPasswordConfirm => 'Confirm new password';
+
+  @override
+  String get accountPasswordSave => 'Change password';
+
+  @override
+  String get accountPasswordChanged => 'Done: your new secret word guards the gate.';
+
+  @override
+  String get accountPasswordWrong => 'The current password does not open the gate.';
+
+  @override
+  String get accountPasswordWeak => 'The new password is too weak: use at least 6 characters.';
+
+  @override
+  String get accountPasswordMismatch => 'The two new passwords do not match.';
+
+  @override
+  String get accountPasswordTooMany => 'Too many attempts. Try again in a few minutes.';
+
+  @override
+  String get accountPasswordGenericError => 'Could not change the password. Try again.';
+
+  @override
+  String get accountPasswordGoogleOnly => 'You sign in with Google: your password is managed by your Google account.';
+
+  @override
+  String get accountPasswordResetLink => 'Forgot it? Send me a recovery scroll';
+
+  @override
+  String get accountPasswordResetSent => 'If the email is registered, a recovery scroll is on its way. Check the spam folder too.';
+
+  @override
+  String get accountLinkedEmail => 'Email and password';
+
+  @override
+  String get accountLinkedGoogle => 'Google';
+
+  @override
+  String get accountLinkedActive => 'linked';
+
+  @override
+  String get accountLinkedNotActive => 'not linked';
+
+  @override
+  String get accountSessionLastSignIn => 'Last sign-in on this device';
+
+  @override
+  String get accountSessionCreated => 'Account created';
+
+  @override
+  String get accountPassword => 'Password';
+
+  @override
+  String get accountPasswordSubtitle => 'Change your secret word';
+
+  @override
+  String get accountLinkedAccounts => 'Linked accounts';
+
+  @override
+  String get accountLinkedAccountsSubtitle => 'Email and Google access';
+
+  @override
+  String get accountSession => 'Session';
+
+  @override
+  String get accountSessionSubtitle => 'Where you are signed in';
+
+  @override
+  String get accountDelete => 'Delete account';
+
+  @override
+  String get accountDeleteSubtitle => 'Leave the realm for good';
+
+  @override
+  String get accountDeleteWarning => 'Your profile and your username will be erased for good. This cannot be undone.';
+
+  @override
+  String get accountDeleteGoogleNote => 'You will confirm with your Google account.';
+
+  @override
+  String get accountDeleteButton => 'Delete my account for good';
+
+  @override
+  String get accountDeleteConfirmTitle => 'Leave the realm for good?';
+
+  @override
+  String get accountDeleteConfirmBody => 'Your account, profile and username will be deleted. Nothing can bring them back.';
+
+  @override
+  String get accountDeleteConfirmYes => 'Delete';
+
+  @override
+  String get accountDeleteError => 'Could not delete the account. Try again.';
+
+  @override
+  String get profileUsername => 'Username';
+
+  @override
+  String get profileUsernameSubtitle => 'Your public adventurer name';
+
+  @override
+  String get profileUsernameChangeTitle => 'Change username';
+
+  @override
+  String get profileUsernameChanged => 'Done: the heralds now call you by your new name.';
+
+  @override
+  String get profileUsernameChangeError => 'Could not change the username. Try again.';
+
+  @override
+  String profileUsernameValue(String username) {
+    return '@$username';
+  }
+
+  @override
+  String get profilePhoto => 'Portrait';
+
+  @override
+  String get profilePhotoSubtitle => 'Your profile picture';
+
+  @override
+  String get profilePhotoChoose => 'Choose a picture';
+
+  @override
+  String get profilePhotoRemove => 'Remove';
+
+  @override
+  String get profilePhotoLimits => 'Square crop · saved as 512 px JPEG · under 1 MB';
+
+  @override
+  String get profilePhotoTooBig => 'This picture is too heavy even after resizing: choose a smaller one.';
+
+  @override
+  String get profilePhotoError => 'Could not save the portrait. Try again.';
+
+  @override
+  String get appearanceTheme => 'Theme';
+
+  @override
+  String get appearanceThemeSubtitle => 'Dark, light or like the device';
+
+  @override
+  String get appearanceThemeDark => 'Dark';
+
+  @override
+  String get appearanceThemeLight => 'Light';
+
+  @override
+  String get appearanceThemeSystem => 'Same as the device';
+
+  @override
+  String get appearanceNavigation => 'Navigation';
+
+  @override
+  String get appearanceNavigationSide => 'Side bar';
+
+  @override
+  String get appearanceNavigationBottom => 'Bottom bar';
+
+  @override
+  String get appearanceTextSize => 'Text size';
+
+  @override
+  String get appearanceTextSizeSubtitle => 'Make the scrolls easier to read';
+
+  @override
+  String appearanceTextSizeValue(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get appearanceDyslexiaFont => 'Dyslexia-friendly font';
+
+  @override
+  String get appearanceDyslexiaFontSubtitle => 'Use Lexend throughout the app';
+
+  @override
+  String get appearanceReduceMotion => 'Reduce animations';
+
+  @override
+  String get appearanceReduceMotionSubtitle => 'Fewer moving effects';
+
+  @override
+  String get gameplayUnits => 'Units of measure';
+
+  @override
+  String get gameplayUnitsSubtitle => 'Metres or feet';
+
+  @override
+  String get gameplaySounds => 'Sounds';
+
+  @override
+  String get gameplaySoundsSubtitle => 'Dice and table sounds';
+
+  @override
+  String get gameplayVibration => 'Vibration';
+
+  @override
+  String get gameplayVibrationSubtitle => 'Feel the dice roll';
+
+  @override
+  String get gameplayBeginnerMode => 'Beginner mode';
+
+  @override
+  String get gameplayBeginnerModeSubtitle => 'Extra guidance for new adventurers';
+
+  @override
+  String get dataPrivacyPolicy => 'Privacy notice';
+
+  @override
+  String get dataPrivacyPolicySubtitle => 'How we keep your data';
+
+  @override
+  String get dataBackup => 'Backup and export';
+
+  @override
+  String get dataBackupSubtitle => 'Save a copy of your characters';
+
+  @override
+  String get dataImport => 'Import';
+
+  @override
+  String get dataImportSubtitle => 'Bring back a saved copy';
+
+  @override
+  String get dataPermissions => 'Permissions';
+
+  @override
+  String get dataPermissionsSubtitle => 'Gallery, camera and what the app uses';
+
+  @override
+  String get permissionsIntro => 'AtlasLantern asks for a permission only when needed and only after explaining what it is for. You can change your mind at any time.';
+
+  @override
+  String get permissionsPhotos => 'Photos and gallery';
+
+  @override
+  String get permissionsPhotosSubtitle => 'Used to choose your portrait';
+
+  @override
+  String get permissionsPhotosBody => 'When you choose a picture, your phone\'s gallery opens (on the website, the browser\'s file window). The app only sees the picture you pick, not the others. You can crop it before saving; it is saved as a small JPEG (under 1 MB).';
+
+  @override
+  String get permissionsCamera => 'Camera';
+
+  @override
+  String get permissionsCameraSubtitle => 'Used to take your portrait';
+
+  @override
+  String get permissionsCameraBody => 'If you choose \"Camera\", the camera app opens for a single photo. The app does not record video and never uses the camera at any other time. On a computer the browser opens the file chooser instead.';
+
+  @override
+  String get permissionsNotifications => 'Notifications';
+
+  @override
+  String get permissionsNotificationsSubtitle => 'Not used for now';
+
+  @override
+  String get permissionsNotificationsBody => 'AtlasLantern does not send notifications at the moment. If they are needed in the future (for example for sessions), we will ask you first.';
+
+  @override
+  String get permissionsLocation => 'Location';
+
+  @override
+  String get permissionsLocationSubtitle => 'Not used';
+
+  @override
+  String get permissionsLocationBody => 'AtlasLantern does not use your location.';
+
+  @override
+  String get permissionsReenable => 'If you denied a permission';
+
+  @override
+  String get permissionsReenableSubtitle => 'How to turn it back on';
+
+  @override
+  String get permissionsReenableBody => 'Android: phone Settings → Apps → AtlasLantern → Permissions.\niPhone: Settings → AtlasLantern → Photos / Camera.\nWebsite: padlock icon next to the address → Site permissions.';
+
+  @override
+  String get imageSourceTitle => 'Choose a picture';
+
+  @override
+  String get imageSourceBodyPhone => 'You can take it from the gallery or shoot it with the camera. Your phone may ask for permission: it is only for this picture. You can crop it afterwards.';
+
+  @override
+  String get imageSourceBodyWeb => 'The browser will open a window to choose a file (on a phone you can also take a photo). You can crop it afterwards.';
+
+  @override
+  String get imageSourceGallery => 'Gallery';
+
+  @override
+  String get imageSourceCamera => 'Camera';
+
+  @override
+  String get imagePermissionDeniedTitle => 'Permission denied';
+
+  @override
+  String get imagePermissionDeniedBody => 'Without the permission we cannot open the gallery or the camera. You can turn it back on in your phone settings: Settings → Apps → AtlasLantern → Permissions (on iPhone: Settings → AtlasLantern). The steps are also in Data and privacy → Permissions.';
+
+  @override
+  String get imagePickError => 'Could not open the picture. Try again.';
+
+  @override
+  String get imageCropTitle => 'Crop the picture';
+
+  @override
+  String get imageCropHint => 'Move and zoom the picture, then choose the area';
+
+  @override
+  String get imageCropError => 'Could not crop the picture. Try another one.';
+
+  @override
+  String get infoVersion => 'Version';
+
+  @override
+  String infoVersionValue(String version, String build) {
+    return '$version (build $build) · tap to see what\'s new';
+  }
+
+  @override
+  String get infoNews => 'What\'s new';
+
+  @override
+  String get infoNewsSubtitle => 'Every version, newest first';
+
+  @override
+  String infoNewsEntryTitle(String version, String date) {
+    return 'Version $version · $date';
+  }
+
+  @override
+  String get infoCredits => 'Credits';
+
+  @override
+  String get infoCreditsSubtitle => 'Who forged AtlasLantern';
+
+  @override
+  String get infoCreditsBody => 'AtlasLantern is forged by a small fellowship of players for their own table.\n\nIdea, design, logo and icons: the AtlasLantern team.\n\n3D dice: \"Dungeons and Dragons Dice Set\" by JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, licence CC Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified for AtlasLantern (colours and numbers).\n\nBuilt with Flutter and Firebase.';
+
+  @override
+  String get infoLicenses => 'Licences';
+
+  @override
+  String get infoLicensesSubtitle => 'Libraries, font and 3D dice';
+
+  @override
+  String get supportBug => 'Report a problem';
+
+  @override
+  String get supportBugSubtitle => 'Something broke? Send a raven to the scribes';
+
+  @override
+  String get supportBugSubject => '[AtlasLantern] Problem report';
+
+  @override
+  String get supportBugBody => 'What happened?\n\nWhat were you doing just before?\n\nWhat did you expect?';
+
+  @override
+  String get supportIdea => 'Suggest an idea';
+
+  @override
+  String get supportIdeaSubtitle => 'Share a spark for the next versions';
+
+  @override
+  String get supportIdeaSubject => '[AtlasLantern] Idea';
+
+  @override
+  String get supportIdeaBody => 'My idea:\n\nWhy it would help at the table:';
+
+  @override
+  String supportNoMailApp(String address) {
+    return 'No mail app found. Write to $address';
+  }
+
+  @override
+  String whatsNewTitle(String version) {
+    return 'What\'s new in $version';
+  }
+
+  @override
+  String get whatsNewClose => 'Onward!';
+
+  @override
+  String get privacyPolicyBody => 'AtlasLantern privacy notice (2 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by Tommaso Dal Santo (AtlasLantern), the data controller. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, or Google).\n• Your username and the date your profile was created.\n• The portrait you choose to upload, if any (resized by the app, at most 1 MB).\nOn your device only: language, appearance choices, dice mode, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Storage, Hosting). Google may keep technical logs (for example the IP address) to run the service. Data location: European Union — profile and username in Firestore region eur3 (Europe), portraits in Cloud Storage region europe-west1 (Belgium).\n\nWhy we use it\nTo let you sign in and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. You can delete it from Settings > Account: your profile, username and portrait are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.';
+
+  @override
+  String get commonContinue => 'Continue';
+
+  @override
+  String get commonRetry => 'Try again';
+
+  @override
+  String get commonLoading => 'Loading';
+
+  @override
+  String get appearanceReduceMotionDevice => 'Already on in the device settings';
+
+  @override
+  String get commonExit => 'Leave';
+
+  @override
+  String get commonTooManyAttempts => 'Too many attempts in a short time: wait a few minutes and try again.';
+
+  @override
+  String commonErrorCode(String code) {
+    return 'Code: $code';
+  }
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navCharacters => 'Characters';
+
+  @override
+  String get navCampaigns => 'Campaigns';
+
+  @override
+  String get navCompendium => 'Compendium';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get appMotto => 'Light the lantern: adventure awaits.';
+
+  @override
+  String get authWelcomeBack => 'Welcome back';
+
+  @override
+  String get authEmail => 'Email';
+
+  @override
+  String get authPassword => 'Password';
+
+  @override
+  String get authUsername => 'Username';
+
+  @override
+  String get authConfirmPassword => 'Confirm password';
+
+  @override
+  String get authForgotPassword => 'Forgot your password?';
+
+  @override
+  String get authStaySignedIn => 'Stay signed in';
+
+  @override
+  String get authSignIn => 'Sign in';
+
+  @override
+  String get authSigningIn => 'Signing in...';
+
+  @override
+  String get authNoAccount => 'No account yet? Join the party';
+
+  @override
+  String get authHaveAccount => 'Already have an account? Sign in';
+
+  @override
+  String get authCreateAccount => 'Create your account';
+
+  @override
+  String get authSignUp => 'Sign up';
+
+  @override
+  String get authOr => 'or';
+
+  @override
+  String get authWithGoogle => 'Sign in with Google';
+
+  @override
+  String get authWithDiscord => 'Sign in with Discord';
+
+  @override
+  String get authErrorNotFound => 'Wrong email or password: check them and try again. If you forgot the password, use “Forgot your password?”.';
+
+  @override
+  String get authErrorWrongPassword => 'Wrong password: check it and try again, or use “Forgot your password?”.';
+
+  @override
+  String get authErrorInvalidEmail => 'Invalid email: write it in full, for example name@example.com.';
+
+  @override
+  String get authErrorDenied => 'Sign-in failed, maybe because of the connection: check your internet and try again.';
+
+  @override
+  String get authErrorFillAll => 'Some fields are empty: fill in username, email and both passwords.';
+
+  @override
+  String get authErrorPasswordsMismatch => 'The two passwords are different: type the same one twice.';
+
+  @override
+  String get authErrorEmailInUse => 'This email already has an account: sign in, or use “Forgot your password?” if you do not remember it.';
+
+  @override
+  String get authErrorWeakPassword => 'Password too weak: make it longer and add numbers or symbols.';
+
+  @override
+  String get authErrorRavenLost => 'Invalid email: write it in full, for example name@example.com.';
+
+  @override
+  String get authErrorRegisterFailed => 'Sign-up failed, maybe because of the connection: check your internet and try again.';
+
+  @override
+  String get authResetTitle => 'Recover password';
+
+  @override
+  String get authResetHint => 'Enter your email';
+
+  @override
+  String get authResetSent => '📜 If the email is registered, we have sent you a scroll to recover your password. Check the spam folder too.';
+
+  @override
+  String get authResetFailed => 'Could not send it. Try again.';
+
+  @override
+  String get createUsernameHeading => 'Choose your adventurer name';
+
+  @override
+  String get createUsernameSaveError => 'Username not saved, maybe because of the connection: check your internet and try again.';
+
+  @override
+  String usernameTooShort(int min) {
+    return 'The username needs at least $min characters.';
+  }
+
+  @override
+  String usernameTooLong(int max) {
+    return 'The username can have at most $max characters.';
+  }
+
+  @override
+  String get usernameInvalidChars => 'Use only letters without accents, numbers and underscore (_).';
+
+  @override
+  String get usernameTaken => 'This username is already taken. Choose another one.';
+
+  @override
+  String get usernameAlreadyHas => 'You already have a username.';
+
+  @override
+  String get usernameNotSignedIn => 'Sign-in not found. Leave and come back in.';
+
+  @override
+  String get googleAuthInProgress => 'Signing in with Google...';
+
+  @override
+  String get googleAuthBlocked => 'The browser blocked the Google window. Press Try again.';
+
+  @override
+  String get googleAuthFailed => 'Google sign-in failed: try again; if it happens again, report the code below.';
+
+  @override
+  String get loadingProfileError => 'Could not load your profile. Check the connection.';
+
+  @override
+  String get verifyTitle => 'Verify your email address';
+
+  @override
+  String get verifyBody => 'We have sent a verification email to your address.\n\nOpen it and confirm your account before entering the Tavern.';
+
+  @override
+  String get verifyDone => 'I have verified it';
+
+  @override
+  String get verifyResend => 'Send the email again';
+
+  @override
+  String get verifyNotYet => 'Your email is not verified yet: open the link we sent you (check the spam folder too), then press “I have verified it”.';
+
+  @override
+  String get verifyResent => 'Email sent again: check your inbox, and the spam folder too.';
+
+  @override
+  String get verifyTooMany => 'Too many attempts in a short time: wait a few minutes and try again.';
+
+  @override
+  String get verifyFailed => 'That did not work, maybe because of the connection: check your internet and try again.';
+
+  @override
+  String get logoutButton => 'Logout';
+
+  @override
+  String get logoutTitle => 'Leave AtlasLantern?';
+
+  @override
+  String get logoutBody => 'The session will be closed on this device.';
+
+  @override
+  String get logoutStay => 'Stay';
+
+  @override
+  String get diceChooseTitle => 'Choose your die';
+
+  @override
+  String diceChooseButton(String dice) {
+    return 'Choose die ($dice)';
+  }
+
+  @override
+  String get diceModelAlt => '3D die';
+
+  @override
+  String get diceModeTitle => 'Dice rolling mode';
+
+  @override
+  String get diceModeManual => 'Manual';
+
+  @override
+  String get diceModeManualDescription => 'Enter the natural result of your physical die.';
+
+  @override
+  String get diceModeAutomatic => 'Automatic';
+
+  @override
+  String get diceModeAutomaticDescription => 'AtlasLantern rolls the die for you and shows the natural result.';
+
+  @override
+  String diceTestEnterRoll(String dice) {
+    return 'Enter $dice roll';
+  }
+
+  @override
+  String diceTestRange(int max) {
+    return '1 - $max';
+  }
+
+  @override
+  String diceTestOutOfRange(String dice, int max) {
+    return 'The $dice goes from 1 to $max';
+  }
+
+  @override
+  String diceTestRoll(String dice) {
+    return 'Roll $dice';
+  }
+
+  @override
+  String get diceTestNaturalResult => 'Natural result';
+
+  @override
+  String get languageIntro => 'Choose the language of AtlasLantern. Your choice is kept on this device.';
+
+  @override
+  String languageName(String languageCode) {
+    String _temp0 = intl.Intl.selectLogic(
+      languageCode,
+      {
+        'it': 'Italiano',
+        'en': 'English',
+        'other': 'Language',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get languageSaved => 'Language changed: the scrolls have been rewritten.';
+}
