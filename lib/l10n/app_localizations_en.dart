@@ -671,13 +671,86 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataBackup => 'Backup and export';
 
   @override
-  String get dataBackupSubtitle => 'Save a copy of your characters';
+  String get dataBackupSubtitle => 'A copy of your characters (coming with characters)';
 
   @override
   String get dataImport => 'Import';
 
   @override
   String get dataImportSubtitle => 'Bring back a saved copy';
+
+  @override
+  String get dataWhatWeStore => 'What we store and where';
+
+  @override
+  String get dataWhatWeStoreSubtitle => 'In plain words';
+
+  @override
+  String get dataWhatWeStoreBody => 'On the server (Google Firebase, in the European Union):\n• email and how you sign in (password or Google);\n• username, profile creation date and portrait, if you upload one.\n\nOnly on this device:\n• language, appearance, accessibility, gameplay and notifications;\n• roll history and \"Stay signed in\".\n\nNo ads, no selling of data, no artificial intelligence.';
+
+  @override
+  String get dataExport => 'Export my data';
+
+  @override
+  String get dataExportSubtitle => 'A file with your account, profile and the choices on this device';
+
+  @override
+  String get dataExportBusy => 'Preparing the file…';
+
+  @override
+  String dataExportSaved(String file) {
+    return 'File saved: $file';
+  }
+
+  @override
+  String get dataExportCopied => 'On phones the file can\'t be saved yet: your data was copied to the clipboard, paste it into a note or an email.';
+
+  @override
+  String get dataExportFailed => 'I can\'t prepare the file. Check your connection and try again.';
+
+  @override
+  String get dataDevice => 'On this device';
+
+  @override
+  String dataDeviceSpace(String kb) {
+    return 'Space used: $kb KB';
+  }
+
+  @override
+  String get dataDeviceBody => 'Preferences and roll history take little space. \"Clear cache\" frees images already loaded (like portraits): your choices and data stay.';
+
+  @override
+  String get dataOnline => 'Online: your data is up to date';
+
+  @override
+  String get dataOffline => 'Offline: some features wait for a connection';
+
+  @override
+  String get dataClearCache => 'Clear cache';
+
+  @override
+  String get dataCacheCleared => 'Cache cleared.';
+
+  @override
+  String get dataTerms => 'Terms of use';
+
+  @override
+  String get dataTermsSubtitle => 'The rules for using AtlasLantern';
+
+  @override
+  String get dataOfflineCompendium => 'Offline compendium';
+
+  @override
+  String get dataOfflineCompendiumSubtitle => 'Download the compendium to use it without a connection';
+
+  @override
+  String get dataTrash => 'Trash';
+
+  @override
+  String get dataTrashSubtitle => 'What you delete stays here for 30 days';
+
+  @override
+  String get termsBody => 'AtlasLantern terms of use (draft, 3 December 2026)\n\nWhat it is\nAtlasLantern is a free app that helps groups play tabletop role-playing games in person. It does not replace the table: decisions stay with the players and the DM.\n\nYour account\nYou are responsible for your account and what you write. Choose a respectful username. You can delete your account at any time from Settings > Account.\n\nFair use\nDo not use the app to harass others, for illegal content or to try to break its security.\n\nGame content\nThe base rules come from the System Reference Document 5.2 (CC-BY-4.0). AtlasLantern is not affiliated with Wizards of the Coast.\n\nAs is\nThe app is offered for free and as is: we do our best, but there may be errors or interruptions.\n\nChanges\nIf these terms change, we will say so in What\'s new.\n\nContact\natlaslanternproject@gmail.com';
 
   @override
   String get dataPermissions => 'Permissions';

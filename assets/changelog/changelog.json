@@ -2,6 +2,22 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.33.0",
+      "date": "2026-12-02",
+      "it": [
+        "Dati e privacy: \"Cosa salviamo e dove\" spiegato in parole semplici.",
+        "Esporta i miei dati: un file con account, profilo e scelte di questo dispositivo.",
+        "Su questo dispositivo: connessione (sul sito), spazio usato e \"Svuota cache\".",
+        "Termini d'uso, compendio offline e cestino: in arrivo."
+      ],
+      "en": [
+        "Data and privacy: \"What we store and where\" explained in plain words.",
+        "Export my data: a file with your account, profile and the choices on this device.",
+        "On this device: connection (on the website), space used and \"Clear cache\".",
+        "Terms of use, offline compendium and trash: coming soon."
+      ]
+    },
+    {
       "version": "0.32.0",
       "date": "2026-12-02",
       "it": [

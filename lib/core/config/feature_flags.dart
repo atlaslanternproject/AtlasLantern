@@ -26,4 +26,8 @@ class FeatureFlags {
   /// profilo, email allineata, impostazioni salvate sull'account.
   /// true dopo l'ok del proprietario E `firebase deploy --only firestore:rules`.
   static const bool accountRulesV2Published = false;
+
+  /// Termini d'uso: bozza da approvare (docs/decisioni/TERMINI-BOZZA.md, testo
+  /// in termsBody). true dopo l'ok del proprietario sul testo.
+  static const bool termsApproved = false;
 }

@@ -100,7 +100,9 @@ class AtlasSettingsCard extends StatelessWidget {
                       if (comingSoon)
                         // Segno "in arrivo" (icona del proprietario).
                         AtlasIcon(AtlasIcons.comingSoon, color: context.atlas.textMuted)
-                      else
+                      // Freccia solo se la card fa qualcosa (03/12/2026: le card
+                      // solo informative, es. Email di sicurezza, non la mostrano).
+                      else if (onTap != null || children.isNotEmpty)
                         Icon(
                           // Freccia = apre la sottopagina o si espande sul posto.
                           children.isNotEmpty

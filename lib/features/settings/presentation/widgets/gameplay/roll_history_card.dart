@@ -25,26 +25,16 @@ class _RollHistoryCardState extends ConsumerState<RollHistoryCard> {
   bool _open = false;
 
   Future<void> _clear() async {
-    final ok = await showAtlasPopup<bool>(context, (context) {
-      final l10n = context.l10n;
-      return AtlasPopup(
-        icon: Icons.delete_outline,
-        title: l10n.rollHistoryClear,
-        message: l10n.rollHistoryClearBody,
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(l10n.commonCancel),
-          ),
-          AtlasPopupButton(
-            text: l10n.rollHistoryClear,
-            destructive: true,
-            onPressed: () => Navigator.pop(context, true),
-          ),
-        ],
-      );
-    });
-    if (ok == true) await ref.read(rollHistoryProvider.notifier).clear();
+    // Domanda di conferma comune (atlas_popup.dart).
+    final ok = await showAtlasConfirm(
+      context,
+      icon: Icons.delete_outline,
+      title: context.l10n.rollHistoryClear,
+      message: context.l10n.rollHistoryClearBody,
+      confirmText: context.l10n.rollHistoryClear,
+      destructive: true,
+    );
+    if (ok) await ref.read(rollHistoryProvider.notifier).clear();
   }
 
   @override

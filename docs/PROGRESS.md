@@ -642,3 +642,9 @@ Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefon
 - Valutazione: voce "in arrivo" → pagina nuova. Riusati: WhatsNewGate (ora con scelte e controllo al ritorno sulla scheda), pagina Novità. Nuovi: `notification_settings.dart` + `notification_provider.dart` (notifications.v1), `core/update/` (version.json con dart:js_interop, nessuna dipendenza nuova; telefono: niente). COSTI.md aggiornato. Test: nuovo `notifications_test.dart`, 2 test del menu aggiornati.
 - Funziona: Novità dopo un aggiornamento (sì/no), Leggi tutte le novità, Nuova versione disponibile (solo sito, max ogni 30 min). In arrivo: notifiche push. Email di sicurezza: restano i modelli di Firebase (email personalizzate: da fare più avanti, serve un dominio/servizio di invio → DA VERIFICARE costi).
 - Controlli: analyze ok, 139 test ok, diff --check ok.
+
+
+### 6b-8 — Impostazioni > Dati e privacy (v0.33.0)
+- Valutazione: pagina esistente → modificata. Nuovi moduli: `core/files/save_text_file*.dart` (sito: scaricamento con dart:js_interop; computer: Download; telefono: null → appunti), `settings/data/data_export.dart` (JSON, 1 lettura del profilo solo al tocco), `widgets/data/` (esportazione, dispositivo/cache), `legal_text_page.dart` (pagina UNICA per Informativa e Termini; l'Informativa ora la usa). Riusato `showAtlasConfirm` anche in storico, conferma danni e nuova versione (prima erano pop-up fatti a mano). AtlasSettingsCard: niente freccia se la card non fa nulla. Test: nuovo `data_export_test.dart`.
+- In attesa del proprietario: bozza dei Termini (`docs/decisioni/TERMINI-BOZZA.md`, voce "in arrivo"); l'Informativa approvata non cita ancora storico dei tiri/gameplay/notifiche sul dispositivo (serve ok sul nuovo testo). Su telefono il file non si salva ancora (servirebbe un plugin: per ora appunti).
+- Controlli: analyze ok, 142 test ok, diff --check ok, foto senza errori in console.

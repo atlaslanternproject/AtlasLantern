@@ -1364,7 +1364,7 @@ abstract class AppLocalizations {
   /// No description provided for @dataBackupSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Save a copy of your characters'**
+  /// **'A copy of your characters (coming with characters)'**
   String get dataBackupSubtitle;
 
   /// No description provided for @dataImport.
@@ -1378,6 +1378,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bring back a saved copy'**
   String get dataImportSubtitle;
+
+  /// No description provided for @dataWhatWeStore.
+  ///
+  /// In en, this message translates to:
+  /// **'What we store and where'**
+  String get dataWhatWeStore;
+
+  /// No description provided for @dataWhatWeStoreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In plain words'**
+  String get dataWhatWeStoreSubtitle;
+
+  /// No description provided for @dataWhatWeStoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On the server (Google Firebase, in the European Union):\n• email and how you sign in (password or Google);\n• username, profile creation date and portrait, if you upload one.\n\nOnly on this device:\n• language, appearance, accessibility, gameplay and notifications;\n• roll history and \"Stay signed in\".\n\nNo ads, no selling of data, no artificial intelligence.'**
+  String get dataWhatWeStoreBody;
+
+  /// No description provided for @dataExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my data'**
+  String get dataExport;
+
+  /// No description provided for @dataExportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A file with your account, profile and the choices on this device'**
+  String get dataExportSubtitle;
+
+  /// No description provided for @dataExportBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the file…'**
+  String get dataExportBusy;
+
+  /// No description provided for @dataExportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'File saved: {file}'**
+  String dataExportSaved(String file);
+
+  /// No description provided for @dataExportCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'On phones the file can\'t be saved yet: your data was copied to the clipboard, paste it into a note or an email.'**
+  String get dataExportCopied;
+
+  /// No description provided for @dataExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t prepare the file. Check your connection and try again.'**
+  String get dataExportFailed;
+
+  /// No description provided for @dataDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get dataDevice;
+
+  /// No description provided for @dataDeviceSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Space used: {kb} KB'**
+  String dataDeviceSpace(String kb);
+
+  /// No description provided for @dataDeviceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences and roll history take little space. \"Clear cache\" frees images already loaded (like portraits): your choices and data stay.'**
+  String get dataDeviceBody;
+
+  /// No description provided for @dataOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online: your data is up to date'**
+  String get dataOnline;
+
+  /// No description provided for @dataOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: some features wait for a connection'**
+  String get dataOffline;
+
+  /// No description provided for @dataClearCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cache'**
+  String get dataClearCache;
+
+  /// No description provided for @dataCacheCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Cache cleared.'**
+  String get dataCacheCleared;
+
+  /// No description provided for @dataTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get dataTerms;
+
+  /// No description provided for @dataTermsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The rules for using AtlasLantern'**
+  String get dataTermsSubtitle;
+
+  /// No description provided for @dataOfflineCompendium.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline compendium'**
+  String get dataOfflineCompendium;
+
+  /// No description provided for @dataOfflineCompendiumSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the compendium to use it without a connection'**
+  String get dataOfflineCompendiumSubtitle;
+
+  /// No description provided for @dataTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get dataTrash;
+
+  /// No description provided for @dataTrashSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you delete stays here for 30 days'**
+  String get dataTrashSubtitle;
+
+  /// No description provided for @termsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'AtlasLantern terms of use (draft, 3 December 2026)\n\nWhat it is\nAtlasLantern is a free app that helps groups play tabletop role-playing games in person. It does not replace the table: decisions stay with the players and the DM.\n\nYour account\nYou are responsible for your account and what you write. Choose a respectful username. You can delete your account at any time from Settings > Account.\n\nFair use\nDo not use the app to harass others, for illegal content or to try to break its security.\n\nGame content\nThe base rules come from the System Reference Document 5.2 (CC-BY-4.0). AtlasLantern is not affiliated with Wizards of the Coast.\n\nAs is\nThe app is offered for free and as is: we do our best, but there may be errors or interruptions.\n\nChanges\nIf these terms change, we will say so in What\'s new.\n\nContact\natlaslanternproject@gmail.com'**
+  String get termsBody;
 
   /// No description provided for @dataPermissions.
   ///

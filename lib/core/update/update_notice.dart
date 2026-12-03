@@ -29,25 +29,17 @@ Future<void> checkForUpdate(BuildContext context) async {
   final deployed = await fetchDeployedBuild();
   if (!decideUpdate(current: current, deployed: deployed) || deployed == _dismissedBuild) return;
   if (!context.mounted) return;
-  final reload = await showAtlasPopup<bool>(context, (popupContext) {
-    final l10n = popupContext.l10n;
-    return AtlasPopup(
-      icon: Icons.system_update_alt,
-      title: l10n.updateNoticeTitle,
-      message: l10n.updateNoticeBody,
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(popupContext, false),
-          child: Text(l10n.updateNoticeLater),
-        ),
-        AtlasPopupButton(
-          text: l10n.updateNoticeReload,
-          onPressed: () => Navigator.pop(popupContext, true),
-        ),
-      ],
-    );
-  });
-  if (reload == true) {
+  final l10n = context.l10n;
+  // Domanda di conferma comune (atlas_popup.dart).
+  final reload = await showAtlasConfirm(
+    context,
+    icon: Icons.system_update_alt,
+    title: l10n.updateNoticeTitle,
+    message: l10n.updateNoticeBody,
+    confirmText: l10n.updateNoticeReload,
+    cancelText: l10n.updateNoticeLater,
+  );
+  if (reload) {
     reloadPage();
   } else {
     _dismissedBuild = deployed;

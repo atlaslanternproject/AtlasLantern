@@ -16,26 +16,12 @@ Future<bool> confirmBeforeApply(
   required String description, // es. "8 danni da fuoco a Thorin"
 }) async {
   if (!ref.read(gameplayProvider).confirmApply) return true;
-  final ok = await showAtlasPopup<bool>(
+  // Domanda di conferma comune (atlas_popup.dart).
+  return showAtlasConfirm(
     context,
-    (context) {
-      final l10n = context.l10n;
-      return AtlasPopup(
-        icon: Icons.help_outline,
-        title: l10n.applyConfirmTitle,
-        message: description,
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(l10n.commonCancel),
-          ),
-          AtlasPopupButton(
-            text: l10n.applyConfirmButton,
-            onPressed: () => Navigator.pop(context, true),
-          ),
-        ],
-      );
-    },
+    icon: Icons.help_outline,
+    title: context.l10n.applyConfirmTitle,
+    message: description,
+    confirmText: context.l10n.applyConfirmButton,
   );
-  return ok ?? false;
 }
