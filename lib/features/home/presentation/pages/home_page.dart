@@ -12,6 +12,7 @@ import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/brand/atlas_brand.dart';
 import '../../../settings/presentation/pages/settings_page.dart';
+import '../../../settings/provider/notification_provider.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -34,6 +35,12 @@ class HomePage extends ConsumerWidget {
       const SettingsPage(),
     ];
     // Dopo un aggiornamento mostra una volta le Novità (whats_new.dart).
-    return WhatsNewGate(child: pages[index]);
+    // Le scelte di Impostazioni > Notifiche decidono quali avvisi mostrare.
+    final notices = ref.watch(notificationProvider);
+    return WhatsNewGate(
+      showWhatsNew: notices.whatsNew,
+      showUpdates: notices.updateNotice,
+      child: pages[index],
+    );
   }
 }

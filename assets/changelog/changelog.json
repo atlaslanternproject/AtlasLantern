@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.32.0",
+      "date": "2026-12-02",
+      "it": [
+        "Notifiche: nuova pagina con gli avvisi nell'app (Novità dopo un aggiornamento, attivabili o no).",
+        "Sul sito: avviso \"Nuova versione disponibile\" con il pulsante Ricarica quando torni sulla scheda.",
+        "Notifiche push in arrivo con le campagne; le email di sicurezza arrivano sempre."
+      ],
+      "en": [
+        "Notifications: new page with in-app notices (What's new after an update, on or off).",
+        "On the website: \"New version available\" notice with a Reload button when you come back to the tab.",
+        "Push notifications coming with campaigns; security emails always arrive."
+      ]
+    },
+    {
       "version": "0.31.0",
       "date": "2026-12-02",
       "it": [

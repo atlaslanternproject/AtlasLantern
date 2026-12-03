@@ -116,10 +116,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsNotifications => 'Notifications';
 
   @override
-  String get settingsNotificationsSubtitle => 'Messages from your campaigns';
+  String get settingsNotificationsSubtitle => 'In-app notices and, later, from your campaigns';
 
   @override
-  String get settingsNotificationsComingSoon => 'Notifications will arrive with the campaigns.';
+  String get notifyWhatsNew => 'What\'s new after an update';
+
+  @override
+  String get notifyWhatsNewSubtitle => 'Shows once what changed in the new version';
+
+  @override
+  String get notifyReadNews => 'Read all the news';
+
+  @override
+  String get notifyReadNewsSubtitle => 'App versions with their news';
+
+  @override
+  String get notifyUpdate => 'New version available';
+
+  @override
+  String get notifyUpdateSubtitle => 'On the website, tells you when a newer version is ready to load';
+
+  @override
+  String get notifyPush => 'Push notifications';
+
+  @override
+  String get notifyPushSubtitle => 'Sessions and campaign messages';
+
+  @override
+  String get notifySecurityEmails => 'Security emails';
+
+  @override
+  String get notifySecurityEmailsSubtitle => 'Email verification, forgotten password and email change always arrive: they protect your account';
+
+  @override
+  String get updateNoticeTitle => 'New version available';
+
+  @override
+  String get updateNoticeBody => 'A newer version of AtlasLantern is ready. Reload to use it: your saved choices stay.';
+
+  @override
+  String get updateNoticeLater => 'Later';
+
+  @override
+  String get updateNoticeReload => 'Reload';
 
   @override
   String get settingsDataPrivacy => 'Data and privacy';

@@ -10,6 +10,7 @@ Avviso di spesa: **FATTO il 01/12/2026** — budget "AtlasLantern - Sicurezza co
 | Cloud Firestore | profilo giocatore, username | quota gratuita giornaliera ampia per un gruppo di amici |
 | Google Sign-In | accesso con Google (telefono: google_sign_in; web: finestra di Firebase) | gratuito |
 | Firebase Hosting | sito https://atlaslantern.web.app (dal 01/12/2026) | quota gratuita (valori attuali DA VERIFICARE); sito di pochi MB |
+| Firebase Hosting: controllo `version.json` (dal 03/12/2026) | avviso "Nuova versione disponibile" sul sito: 1 lettura di un file di ~100 byte quando si torna sulla scheda, **al massimo ogni 30 minuti** (mai in cicli); spegnibile in Impostazioni > Notifiche | ≈ 0 € (traffico trascurabile dentro la quota di Hosting) |
 | Emulatore Firestore (Firebase CLI) | prove delle regole sul computer (`test/firestore_rules/`) | gratuito, tutto in locale, nessuna chiamata a Firebase |
 | Nessun altro servizio (niente AI, niente API a pagamento) | | |
 

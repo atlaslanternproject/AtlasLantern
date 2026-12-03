@@ -102,12 +102,15 @@ void main() {
     expect(find.text('Nessuna voce trovata.'), findsOneWidget);
   });
 
-  testWidgets('Notifiche: messaggio "in arrivo" specifico', (tester) async {
+  testWidgets('Notifiche: la pagina si apre e la scelta si salva', (tester) async {
     await _pumpSettings(tester);
     await tester.tap(find.text('Notifiche'));
-    await tester.pump();
-    expect(find.text('Le notifiche arriveranno con le campagne.'),
-        findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text('Novità dopo un aggiornamento'), findsOneWidget);
+    expect(tester.widget<Switch>(find.byType(Switch).first).value, isTrue);
+    await tester.tap(find.byType(Switch).first);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Switch>(find.byType(Switch).first).value, isFalse);
   });
 
   testWidgets('una card apre la sua sottopagina; le voci non pronte avvisano',
@@ -130,12 +133,14 @@ void main() {
 
   testWidgets('pop-up comune: si chiude anche toccando fuori', (tester) async {
     await _pumpSettings(tester);
-    await tester.tap(find.text('Notifiche'));
+    await tester.tap(find.text('Gameplay'));
     await tester.pumpAndSettle();
-    expect(find.text('Le notifiche arriveranno con le campagne.'),
-        findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Suoni'), 200);
+    await tester.tap(find.text('Suoni'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ho capito'), findsOneWidget);
     await tester.tapAt(const Offset(5, 5)); // fuori dalla card
     await tester.pumpAndSettle();
-    expect(find.text('Le notifiche arriveranno con le campagne.'), findsNothing);
+    expect(find.text('Ho capito'), findsNothing);
   });
 }

@@ -636,3 +636,9 @@ Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefon
 - Decisioni prese da me (modificabili): animazione predefinita "2D veloce" (leggera su telefono e sito); modificatore di prova da −10 a +20; Ripristina non cancella lo storico. Vibrazione con HapticFeedback di Flutter (nessuna dipendenza nuova; sul sito non vibra).
 - La conferma prima di applicare è pronta ma nessuna funzione applica ancora danni: la useranno personaggi e combattimento. Regole opzionali personali, Suoni e Principiante: in arrivo.
 - Controlli: analyze ok, 137 test ok, diff --check ok, foto della pagina e di un tiro senza errori in console.
+
+
+### 6b-7 — Impostazioni > Notifiche (v0.32.0)
+- Valutazione: voce "in arrivo" → pagina nuova. Riusati: WhatsNewGate (ora con scelte e controllo al ritorno sulla scheda), pagina Novità. Nuovi: `notification_settings.dart` + `notification_provider.dart` (notifications.v1), `core/update/` (version.json con dart:js_interop, nessuna dipendenza nuova; telefono: niente). COSTI.md aggiornato. Test: nuovo `notifications_test.dart`, 2 test del menu aggiornati.
+- Funziona: Novità dopo un aggiornamento (sì/no), Leggi tutte le novità, Nuova versione disponibile (solo sito, max ogni 30 min). In arrivo: notifiche push. Email di sicurezza: restano i modelli di Firebase (email personalizzate: da fare più avanti, serve un dominio/servizio di invio → DA VERIFICARE costi).
+- Controlli: analyze ok, 139 test ok, diff --check ok.

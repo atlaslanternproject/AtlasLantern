@@ -116,10 +116,49 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsNotifications => 'Notifiche';
 
   @override
-  String get settingsNotificationsSubtitle => 'Messaggi dalle tue campagne';
+  String get settingsNotificationsSubtitle => 'Avvisi nell\'app e, in futuro, dalle campagne';
 
   @override
-  String get settingsNotificationsComingSoon => 'Le notifiche arriveranno con le campagne.';
+  String get notifyWhatsNew => 'Novità dopo un aggiornamento';
+
+  @override
+  String get notifyWhatsNewSubtitle => 'Mostra una volta cosa è cambiato nella nuova versione';
+
+  @override
+  String get notifyReadNews => 'Leggi tutte le novità';
+
+  @override
+  String get notifyReadNewsSubtitle => 'Le versioni dell\'app con le loro novità';
+
+  @override
+  String get notifyUpdate => 'Nuova versione disponibile';
+
+  @override
+  String get notifyUpdateSubtitle => 'Sul sito avvisa quando c\'è una versione più nuova da caricare';
+
+  @override
+  String get notifyPush => 'Notifiche push';
+
+  @override
+  String get notifyPushSubtitle => 'Sessioni e messaggi delle campagne';
+
+  @override
+  String get notifySecurityEmails => 'Email di sicurezza';
+
+  @override
+  String get notifySecurityEmailsSubtitle => 'Verifica dell\'email, password dimenticata e cambio email arrivano sempre: servono a proteggere l\'account';
+
+  @override
+  String get updateNoticeTitle => 'Nuova versione disponibile';
+
+  @override
+  String get updateNoticeBody => 'È pronta una versione più nuova di AtlasLantern. Ricarica per usarla: le scelte salvate restano.';
+
+  @override
+  String get updateNoticeLater => 'Più tardi';
+
+  @override
+  String get updateNoticeReload => 'Ricarica';
 
   @override
   String get settingsDataPrivacy => 'Dati e privacy';

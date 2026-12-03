@@ -308,14 +308,92 @@ abstract class AppLocalizations {
   /// No description provided for @settingsNotificationsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Messages from your campaigns'**
+  /// **'In-app notices and, later, from your campaigns'**
   String get settingsNotificationsSubtitle;
 
-  /// No description provided for @settingsNotificationsComingSoon.
+  /// No description provided for @notifyWhatsNew.
   ///
   /// In en, this message translates to:
-  /// **'Notifications will arrive with the campaigns.'**
-  String get settingsNotificationsComingSoon;
+  /// **'What\'s new after an update'**
+  String get notifyWhatsNew;
+
+  /// No description provided for @notifyWhatsNewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows once what changed in the new version'**
+  String get notifyWhatsNewSubtitle;
+
+  /// No description provided for @notifyReadNews.
+  ///
+  /// In en, this message translates to:
+  /// **'Read all the news'**
+  String get notifyReadNews;
+
+  /// No description provided for @notifyReadNewsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App versions with their news'**
+  String get notifyReadNewsSubtitle;
+
+  /// No description provided for @notifyUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'New version available'**
+  String get notifyUpdate;
+
+  /// No description provided for @notifyUpdateSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On the website, tells you when a newer version is ready to load'**
+  String get notifyUpdateSubtitle;
+
+  /// No description provided for @notifyPush.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications'**
+  String get notifyPush;
+
+  /// No description provided for @notifyPushSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions and campaign messages'**
+  String get notifyPushSubtitle;
+
+  /// No description provided for @notifySecurityEmails.
+  ///
+  /// In en, this message translates to:
+  /// **'Security emails'**
+  String get notifySecurityEmails;
+
+  /// No description provided for @notifySecurityEmailsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Email verification, forgotten password and email change always arrive: they protect your account'**
+  String get notifySecurityEmailsSubtitle;
+
+  /// No description provided for @updateNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New version available'**
+  String get updateNoticeTitle;
+
+  /// No description provided for @updateNoticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A newer version of AtlasLantern is ready. Reload to use it: your saved choices stay.'**
+  String get updateNoticeBody;
+
+  /// No description provided for @updateNoticeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateNoticeLater;
+
+  /// No description provided for @updateNoticeReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get updateNoticeReload;
 
   /// No description provided for @settingsDataPrivacy.
   ///

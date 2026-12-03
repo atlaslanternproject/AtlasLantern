@@ -3,7 +3,7 @@
 // Dati e privacy, Permessi, Informazioni; in fondo "Ripristina impostazioni
 // predefinite" ed Esci (rosso, con conferma).
 // In alto il campo di ricerca FISSO: con del testo l'elenco mostra le voci trovate
-// (settings_search.dart). Notifiche: "in arrivo" fino al suo sotto-passo.
+// (settings_search.dart). Notifiche: pagina vera dal 03/12/2026.
 // Per aggiungere una voce: nuova card qui + rotta in app_routes.dart e settings_routes.dart
 // + riga in settings_search.dart.
 import 'package:flutter/material.dart';
@@ -63,13 +63,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           icon: Icons.accessibility_new),
       card(AtlasIcons.setGameplay, l10n.settingsGameplay, l10n.settingsGameplaySubtitle,
           AppRoutes.gameplaySettings),
-      AtlasSettingsCard(
-        iconAsset: AtlasIcons.setNotifications,
-        title: l10n.settingsNotifications,
-        subtitle: l10n.settingsNotificationsSubtitle,
-        comingSoon: true,
-        comingSoonMessage: l10n.settingsNotificationsComingSoon,
-      ),
+      card(AtlasIcons.setNotifications, l10n.settingsNotifications,
+          l10n.settingsNotificationsSubtitle, AppRoutes.notificationSettings),
       card(AtlasIcons.setPrivacy, l10n.settingsDataPrivacy,
           l10n.settingsDataPrivacySubtitle, AppRoutes.dataPrivacySettings),
       card(AtlasIcons.setPermissions, l10n.dataPermissions, l10n.dataPermissionsSubtitle,
