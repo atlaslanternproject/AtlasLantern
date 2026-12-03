@@ -14,6 +14,7 @@ import 'features/settings/provider/language_provider.dart';
 import 'firebase_options.dart';
 import 'features/auth/data/google_redirect_startup.dart';
 import 'features/auth/data/google_web_mode.dart';
+import 'features/auth/data/discord_redirect_startup.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,8 +26,13 @@ void main() async {
   );
   // Prima il ritorno da Google (sito da telefono), poi "Rimani connesso":
   // chi torna adesso da Google non va fatto uscire (google_redirect_startup.dart).
+  // Stesso per il ritorno da Discord (discord_redirect_startup.dart).
   final backFromGoogle = await finishGoogleRedirectAtStartup(FirebaseAuth.instance);
-  if (!backFromGoogle) await applyRememberMeAtStartup(FirebaseAuth.instance);
+  final backFromDiscord =
+      await finishDiscordRedirectAtStartup(FirebaseAuth.instance, Uri.base);
+  if (!backFromGoogle && !backFromDiscord) {
+    await applyRememberMeAtStartup(FirebaseAuth.instance);
+  }
   final storage = LocalSettingsStorage();
   final language = await loadSavedLanguage(storage);
   final appearance = await loadSavedAppearance(storage);

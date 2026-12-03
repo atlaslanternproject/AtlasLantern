@@ -1,5 +1,6 @@
-// Pulsante "Accedi con Discord". Il login Discord non c'è ancora: senza onPressed
-// mostra "Funzionalità in arrivo" (componente unico coming_soon.dart).
+// Pulsante "Accedi con Discord". Senza onPressed mostra "Funzionalità in arrivo"
+// (componente unico coming_soon.dart): chi lo usa passa onPressed solo quando
+// l'accesso con Discord è attivo (discord_start.dart, discordAvailable).
 // Testo nei file di traduzione (authWithDiscord).
 import 'package:flutter/material.dart';
 import '../../../core/l10n/l10n_extension.dart';
@@ -21,7 +22,8 @@ class AtlasDiscordButton extends StatelessWidget {
         width: 22,
         height: 22,
       ),
-      onPressed: onPressed ?? () => showComingSoon(context),
+      onPressed: onPressed ??
+          () => showComingSoon(context, message: context.l10n.accountDiscordComingSoon),
     );
   }
 }

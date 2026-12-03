@@ -589,3 +589,13 @@ Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefon
 - In arrivo (serve la funzione sul server, da pubblicare con ok): Discord ed "Esci da tutti i dispositivi".
 - Da ricordare: dopo un cambio email il campo `email` del profilo (players) resta quello vecchio; si sistema con le regole nuove (pacchetto unico da approvare).
 - Controlli: analyze ok, 115 test ok, diff --check ok.
+
+
+### 6b-1b — Funzioni sul server (pronte, NON pubblicate) e Discord nell'app (spento) (v0.27.1)
+- Valutazione: non esisteva niente → nuova cartella `functions/` (Node 22, firebase-functions 6, europe-west1, max 2 istanze): `discordAuth` (entrare/collegare/scollegare; collegamenti in `discordLinks/{discordId}`, solo server), `revokeSessions`, `devModeCheck` (solo proprietario con email verificata: nessuna regola Firestore), `cleanupDeletedUser`. Decisioni pure in `src/discord_logic.js`, 6 prove (`npm test`). Nell'app: `discord_oauth.dart`, `discord_start.dart`, `discord_redirect_startup.dart`, `server_functions.dart`, `discord_provider.dart`, `sign_out_all_card.dart`; nuova libreria `cloud_functions`. Test: `test/discord_oauth_test.dart`.
+- Interruttore: `FeatureFlags.serverFunctionsPublished = false` → Discord ed "Esci ovunque" restano "in arrivo".
+- Segreto: `DISCORD_CLIENT_SECRET` presente in Secret Manager (versione 1 attiva, controllato solo l'elenco versioni, mai il valore).
+- Sicurezza: email di Discord già di un profilo Atlas NON collegato → nessuna unione automatica; collegamento già di un altro profilo → errore chiaro; mai togliere l'ultimo metodo; "state" casuale contro i link falsi.
+- Android (da fare alla pubblicazione dell'app): indirizzo di ritorno che apra l'app (App Links + assetlinks.json o schema atlas://) registrato anche su Discord.
+- npm audit (functions): 8 avvisi "moderate" da `uuid` dentro firebase-admin, parte non usata da noi → nel report Normative.
+- Controlli: analyze ok, 120 test ok, prove server 6 ok, diff --check ok.

@@ -28,7 +28,9 @@ Stima oggi: poche letture per utente al giorno → **≈ 0 €**.
 |---|---|---|
 | Firebase App Check | protezione delle chiavi (tappa prima di dare il link fuori dal gruppo) | DA VERIFICARE i limiti gratuiti di reCAPTCHA e Play Integrity |
 | Cloud Storage | **ritratto del profilo** (attivo dal 02/12/2026, zona europe-west1 Belgio); in futuro mappe | richiede Blaze. Limiti messi da noi: 1 file per utente, ridotto a 512 px, **max 1 MB** (regola sul server). Stima: 100 utenti × ~100 KB = ~10 MB → ≈ 0 €. Quota gratuita solo nelle zone USA "senza costi"; nelle zone europee prezzo per GB molto basso (valori attuali DA VERIFICARE sul listino Google Cloud). Librerie: `firebase_storage`, `image_picker` (gratuite) |
-| Cloud Functions | login Discord, inviti | richiede Blaze; poche chiamate, quota gratuita |
+| Cloud Functions (codice pronto in `functions/` il 03/12/2026, **NON pubblicato**: serve l'ok) | accesso/collegamento Discord, "Esci da tutti i dispositivi", controllo modalità sviluppatore, pulizia all'eliminazione account | richiede Blaze. Zona europe-west1, **max 2 istanze** per funzione. Una chiamata solo quando l'utente preme il pulsante (mai in cicli). Quota gratuita mensile ampia (valori attuali DA VERIFICARE sul listino); stima per un gruppo di amici ≈ 0 €. Piccolo costo possibile: le immagini delle funzioni in Artifact Registry (pochi centesimi al mese; impostare la pulizia automatica proposta da firebase deploy) |
+| Secret Manager | Client Secret di Discord (`DISCORD_CLIENT_SECRET`, salvato dal proprietario il 03/12/2026, versione 1 attiva) | pochi segreti e poche letture: dentro la quota gratuita (DA VERIFICARE) |
+| Discord API (OAuth2) | accesso con Discord: 2 chiamate per accesso (token + utente), permessi `identify email` | gratuita; termini d'uso per sviluppatori Discord da rispettare (niente uso dei dati oltre l'accesso) |
 | Firestore (personaggi, campagne) | dati personali | attenzione agli ascoltatori in tempo reale nelle campagne (v2) |
 | Login Apple | rimandato | abbonamento Apple Developer annuale |
 

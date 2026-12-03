@@ -10,6 +10,8 @@ import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/buttons/atlas_discord_button.dart';
 import '../../../../core/widgets/buttons/atlas_google_button.dart';
 import '../../../../core/widgets/common/atlas_divider.dart';
+import '../../data/discord_oauth.dart';
+import '../../data/discord_start.dart';
 
 class RegisterSocialFooter extends StatelessWidget {
   const RegisterSocialFooter({super.key, required this.rememberMe});
@@ -34,7 +36,14 @@ class RegisterSocialFooter extends StatelessWidget {
         ),
         const SizedBox(height: AtlasSpacing.sm2),
         // Senza onPressed mostra "Funzionalità in arrivo".
-        const AtlasDiscordButton(),
+        AtlasDiscordButton(
+          onPressed: discordAvailable
+              ? () async {
+                  await RememberMeStorage.save(rememberMe);
+                  await startDiscord(DiscordMode.signin);
+                }
+              : null,
+        ),
         const SizedBox(height: AtlasSpacing.md),
         TextButton(
           onPressed: () => context.go('/'),

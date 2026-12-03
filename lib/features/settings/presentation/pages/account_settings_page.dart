@@ -11,12 +11,14 @@ import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
+import '../../../auth/data/discord_redirect_startup.dart';
 import '../../../auth/providers/access_provider.dart';
 import '../../domain/account_access.dart';
 import '../widgets/account/change_email_form.dart';
 import '../widgets/account/change_password_form.dart';
 import '../widgets/account/delete_account_section.dart';
 import '../widgets/account/sign_in_methods_section.dart';
+import '../widgets/account/sign_out_all_card.dart';
 import '../widgets/settings_subpage.dart';
 
 class AccountSettingsPage extends ConsumerStatefulWidget {
@@ -31,6 +33,13 @@ class _AccountSettingsPageState extends ConsumerState<AccountSettingsPage> {
   // Una sola card aperta alla volta.
   String? _open;
   void _toggle(String id) => setState(() => _open = _open == id ? null : id);
+
+  @override
+  void initState() {
+    super.initState();
+    // Ritorno da Discord (collegamento): si apre la card dei metodi con l'esito.
+    if (pendingDiscordError != null || discordJustLinked) _open = 'linked';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -84,14 +93,8 @@ class _AccountSettingsPageState extends ConsumerState<AccountSettingsPage> {
           onTap: () => _toggle('linked'),
           children: [if (user != null) SignInMethodsSection(user: user)],
         ),
-        // Serve la funzione sul server (revoca degli accessi): poi si attiva.
-        AtlasSettingsCard(
-          icon: Icons.devices_outlined,
-          title: l10n.accountSignOutAll,
-          subtitle: l10n.accountSignOutAllSubtitle,
-          comingSoon: true,
-          comingSoonMessage: l10n.accountSignOutAllComingSoon,
-        ),
+        // Serve la funzione sul server (revoca degli accessi): sign_out_all_card.dart.
+        const SignOutAllCard(),
         AtlasSettingsCard(
           icon: Icons.delete_outline,
           title: l10n.accountDelete,

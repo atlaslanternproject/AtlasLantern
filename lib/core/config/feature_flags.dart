@@ -16,4 +16,9 @@ class FeatureFlags {
   /// Ritratto del profilo: serve Cloud Storage attivo + regole di Storage pubblicate.
   /// true dopo l'attivazione in console E la pubblicazione delle regole.
   static const bool profilePhotoEnabled = true; // Storage attivo (europe-west1) e regole pubblicate il 02/12/2026
+
+  /// Funzioni sul server (functions/): Discord, "Esci da tutti i dispositivi",
+  /// controllo della modalità sviluppatore. true dopo l'ok del proprietario E
+  /// `firebase deploy --only functions`. Finché è false: voci "in arrivo".
+  static const bool serverFunctionsPublished = false;
 }

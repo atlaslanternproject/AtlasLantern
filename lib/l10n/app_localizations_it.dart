@@ -291,6 +291,24 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accountErrGeneric => 'Operazione non riuscita. Riprova tra poco.';
 
   @override
+  String get discordErrCancelled => 'Accesso con Discord annullato.';
+
+  @override
+  String get discordErrInvalidReturn => 'Il ritorno da Discord non è valido: riprova dal pulsante.';
+
+  @override
+  String get discordErrEmailTaken => 'Questa email è già di un profilo Atlas: entra con il tuo metodo solito e collega Discord in Impostazioni > Account.';
+
+  @override
+  String get accountSignOutAllTitle => 'Uscire da tutti i dispositivi?';
+
+  @override
+  String get accountSignOutAllBody => 'L\'accesso si chiude su telefoni, tablet e computer (entro un\'ora al massimo). Anche qui dovrai rientrare.';
+
+  @override
+  String get accountSignOutAllConfirm => 'Esci ovunque';
+
+  @override
   String get accountSignOutAll => 'Esci da tutti i dispositivi';
 
   @override

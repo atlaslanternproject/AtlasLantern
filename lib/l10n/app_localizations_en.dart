@@ -291,6 +291,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountErrGeneric => 'That did not work. Try again shortly.';
 
   @override
+  String get discordErrCancelled => 'Discord sign-in cancelled.';
+
+  @override
+  String get discordErrInvalidReturn => 'The return from Discord is not valid: try again from the button.';
+
+  @override
+  String get discordErrEmailTaken => 'This email already belongs to an Atlas profile: sign in the usual way and link Discord in Settings > Account.';
+
+  @override
+  String get accountSignOutAllTitle => 'Sign out of all devices?';
+
+  @override
+  String get accountSignOutAllBody => 'Your session ends on phones, tablets and computers (within one hour at most). You will need to sign in again here too.';
+
+  @override
+  String get accountSignOutAllConfirm => 'Sign out everywhere';
+
+  @override
   String get accountSignOutAll => 'Sign out of all devices';
 
   @override

@@ -635,6 +635,42 @@ abstract class AppLocalizations {
   /// **'That did not work. Try again shortly.'**
   String get accountErrGeneric;
 
+  /// No description provided for @discordErrCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Discord sign-in cancelled.'**
+  String get discordErrCancelled;
+
+  /// No description provided for @discordErrInvalidReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'The return from Discord is not valid: try again from the button.'**
+  String get discordErrInvalidReturn;
+
+  /// No description provided for @discordErrEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This email already belongs to an Atlas profile: sign in the usual way and link Discord in Settings > Account.'**
+  String get discordErrEmailTaken;
+
+  /// No description provided for @accountSignOutAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of all devices?'**
+  String get accountSignOutAllTitle;
+
+  /// No description provided for @accountSignOutAllBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session ends on phones, tablets and computers (within one hour at most). You will need to sign in again here too.'**
+  String get accountSignOutAllBody;
+
+  /// No description provided for @accountSignOutAllConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out everywhere'**
+  String get accountSignOutAllConfirm;
+
   /// No description provided for @accountSignOutAll.
   ///
   /// In en, this message translates to:

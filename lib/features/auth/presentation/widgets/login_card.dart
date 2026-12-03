@@ -24,6 +24,10 @@ import '../../../../core/storage/remember_me_storage.dart';
 import '../../../../app/app_routes.dart';
 import 'password_reset_dialog.dart';
 import 'remember_me_checkbox.dart';
+import '../../data/discord_oauth.dart';
+import '../../data/discord_redirect_startup.dart';
+import '../../data/discord_start.dart';
+import '../discord_error_message.dart';
 class LoginCard extends ConsumerStatefulWidget {
   const LoginCard({super.key});
   @override
@@ -48,6 +52,19 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           setState(() {
             loginError = context.l10n.googleAuthFailed;
             loginErrorCode = code;
+          });
+        }
+      });
+    }
+    // Stesso per il ritorno da Discord.
+    final discordCode = pendingDiscordError;
+    if (discordCode != null) {
+      pendingDiscordError = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          setState(() {
+            loginError = discordErrorMessage(context, discordCode);
+            loginErrorCode = discordCode;
           });
         }
       });
@@ -178,7 +195,14 @@ class _LoginCardState extends ConsumerState<LoginCard> {
             },
           ),
           const SizedBox(height: AtlasSpacing.sm2),
-          const AtlasDiscordButton(),
+          AtlasDiscordButton(
+            onPressed: discordAvailable
+                ? () async {
+                    await RememberMeStorage.save(rememberMe);
+                    await startDiscord(DiscordMode.signin);
+                  }
+                : null,
+          ),
           const SizedBox(height: AtlasSpacing.lg),
           TextButton(
             onPressed: () {
