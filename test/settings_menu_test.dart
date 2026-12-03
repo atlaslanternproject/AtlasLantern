@@ -32,20 +32,74 @@ Future<void> _pumpSettings(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('il menu mostra le 8 voci come Amaterasu', (tester) async {
+  testWidgets('il menu mostra le 10 voci nell\'ordine deciso (03/12/2026)',
+      (tester) async {
     await _pumpSettings(tester);
-    for (final title in [
+    const titles = [
       'Account',
       'Profilo',
       'Lingua',
       'Aspetto',
+      'Accessibilità',
       'Gameplay',
       'Notifiche',
       'Dati e privacy',
+      'Permessi',
       'Informazioni',
-    ]) {
+    ];
+    for (final title in titles) {
       expect(find.text(title), findsOneWidget, reason: title);
     }
+    // Ordine: ogni voce sta sotto la precedente.
+    for (var i = 1; i < titles.length; i++) {
+      expect(tester.getTopLeft(find.text(titles[i])).dy,
+          greaterThan(tester.getTopLeft(find.text(titles[i - 1])).dy),
+          reason: titles[i]);
+    }
+    expect(find.text('Ripristina impostazioni predefinite'), findsOneWidget);
+  });
+
+  testWidgets('ricerca: trova le voci anche senza accenti e apre la pagina',
+      (tester) async {
+    await _pumpSettings(tester);
+    await tester.enterText(find.byType(TextField), 'accessibilita');
+    await tester.pumpAndSettle();
+    expect(find.text('Carattere per la dislessia'), findsOneWidget);
+    await tester.tap(find.text('Carattere per la dislessia'));
+    await tester.pumpAndSettle();
+    expect(find.byType(Switch), findsOneWidget);
+  });
+
+  testWidgets('ripristina: chiede conferma e rimette i valori iniziali',
+      (tester) async {
+    await _pumpSettings(tester);
+    // Prima si accende Lexend in Accessibilità.
+    await tester.tap(find.text('Accessibilità'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
+    await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Ripristina impostazioni predefinite'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ripristina'));
+    await tester.pumpAndSettle();
+    expect(find.text('Impostazioni ripristinate.'), findsOneWidget);
+    await tester.tap(find.text('Ho capito'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Accessibilità'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
+  });
+
+  testWidgets('ricerca: nessun risultato', (tester) async {
+    await _pumpSettings(tester);
+    await tester.enterText(find.byType(TextField), 'zzzz');
+    await tester.pumpAndSettle();
+    expect(find.text('Nessuna voce trovata.'), findsOneWidget);
   });
 
   testWidgets('Notifiche: messaggio "in arrivo" specifico', (tester) async {

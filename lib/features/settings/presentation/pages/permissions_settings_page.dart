@@ -1,4 +1,4 @@
-// Sottopagina Impostazioni > Dati e privacy > Permessi (come la pagina di AmaterasuTrip):
+// Sottopagina Impostazioni > Permessi (nel menu principale dal 03/12/2026) (come la pagina di AmaterasuTrip):
 // spiega quali permessi usa l'app, a cosa servono e come riattivarli se negati.
 // Solo testi fissi (file di traduzione). La richiesta vera è in core/media/pick_image_flow.dart.
 // Se in futuro si usa un permesso nuovo: aggiungere qui una card con il suo testo.

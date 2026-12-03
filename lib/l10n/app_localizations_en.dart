@@ -48,7 +48,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAppearance => 'Appearance';
 
   @override
-  String get settingsAppearanceSubtitle => 'Theme, text size and font';
+  String get settingsAppearanceSubtitle => 'Theme, text, navigation and motion';
 
   @override
   String get settingsGameplay => 'Gameplay';
@@ -69,13 +69,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsDataPrivacy => 'Data and privacy';
 
   @override
-  String get settingsDataPrivacySubtitle => 'Backups and privacy notice';
+  String get settingsDataPrivacySubtitle => 'Your data, backups and privacy notice';
 
   @override
   String get settingsInformation => 'Information';
 
   @override
   String get settingsInformationSubtitle => 'Version, news, credits and licences';
+
+  @override
+  String get settingsAccessibility => 'Accessibility';
+
+  @override
+  String get settingsAccessibilitySubtitle => 'Font, colours and contrast';
+
+  @override
+  String get accessibilityColorBlind => 'Colour blindness';
+
+  @override
+  String get accessibilityColorBlindSubtitle => 'Symbols next to colours and a suitable palette';
+
+  @override
+  String get accessibilityHighContrast => 'High contrast';
+
+  @override
+  String get accessibilityHighContrastSubtitle => 'Stronger text and borders';
+
+  @override
+  String get settingsSearchHint => 'Search settings';
+
+  @override
+  String get settingsSearchClear => 'Clear search';
+
+  @override
+  String get settingsSearchEmpty => 'No matching settings.';
+
+  @override
+  String get settingsReset => 'Restore default settings';
+
+  @override
+  String get settingsResetBody => 'Appearance, accessibility and gameplay go back to how they were at the start. Language, account and profile stay as they are.';
+
+  @override
+  String get settingsResetConfirm => 'Restore';
+
+  @override
+  String get settingsResetDone => 'Settings restored.';
 
   @override
   String get accountEmail => 'Email';

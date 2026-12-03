@@ -2,6 +2,22 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.26.0",
+      "date": "2026-12-02",
+      "it": [
+        "Impostazioni nel nuovo ordine, con le nuove voci Accessibilità e Permessi nel menu principale.",
+        "Campo di ricerca in cima alle impostazioni: trova le voci anche senza accenti.",
+        "Nuovo pulsante \"Ripristina impostazioni predefinite\" (lingua, account e profilo restano come sono).",
+        "Il carattere per la dislessia ora è in Accessibilità."
+      ],
+      "en": [
+        "Settings in the new order, with the new Accessibility and Permissions entries in the main menu.",
+        "Search field at the top of the settings: it finds entries even without accents.",
+        "New \"Restore default settings\" button (language, account and profile stay as they are).",
+        "The dyslexia-friendly font is now under Accessibility."
+      ]
+    },
+    {
       "version": "0.25.1",
       "date": "2026-12-02",
       "it": [

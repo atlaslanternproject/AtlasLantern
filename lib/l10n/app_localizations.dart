@@ -176,7 +176,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAppearanceSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Theme, text size and font'**
+  /// **'Theme, text, navigation and motion'**
   String get settingsAppearanceSubtitle;
 
   /// No description provided for @settingsGameplay.
@@ -218,7 +218,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsDataPrivacySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Backups and privacy notice'**
+  /// **'Your data, backups and privacy notice'**
   String get settingsDataPrivacySubtitle;
 
   /// No description provided for @settingsInformation.
@@ -232,6 +232,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version, news, credits and licences'**
   String get settingsInformationSubtitle;
+
+  /// No description provided for @settingsAccessibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility'**
+  String get settingsAccessibility;
+
+  /// No description provided for @settingsAccessibilitySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Font, colours and contrast'**
+  String get settingsAccessibilitySubtitle;
+
+  /// No description provided for @accessibilityColorBlind.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour blindness'**
+  String get accessibilityColorBlind;
+
+  /// No description provided for @accessibilityColorBlindSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Symbols next to colours and a suitable palette'**
+  String get accessibilityColorBlindSubtitle;
+
+  /// No description provided for @accessibilityHighContrast.
+  ///
+  /// In en, this message translates to:
+  /// **'High contrast'**
+  String get accessibilityHighContrast;
+
+  /// No description provided for @accessibilityHighContrastSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stronger text and borders'**
+  String get accessibilityHighContrastSubtitle;
+
+  /// No description provided for @settingsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search settings'**
+  String get settingsSearchHint;
+
+  /// No description provided for @settingsSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get settingsSearchClear;
+
+  /// No description provided for @settingsSearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching settings.'**
+  String get settingsSearchEmpty;
+
+  /// No description provided for @settingsReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore default settings'**
+  String get settingsReset;
+
+  /// No description provided for @settingsResetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance, accessibility and gameplay go back to how they were at the start. Language, account and profile stay as they are.'**
+  String get settingsResetBody;
+
+  /// No description provided for @settingsResetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get settingsResetConfirm;
+
+  /// No description provided for @settingsResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings restored.'**
+  String get settingsResetDone;
 
   /// No description provided for @accountEmail.
   ///

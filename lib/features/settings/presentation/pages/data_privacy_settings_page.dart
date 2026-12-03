@@ -1,5 +1,5 @@
-// Sottopagina Impostazioni > Dati e privacy: Informativa privacy, Permessi
-// (permissions_settings_page.dart), Backup ed esportazione, Importa.
+// Sottopagina Impostazioni > Dati e privacy: Informativa privacy, Backup ed
+// esportazione, Importa. Permessi ora è nel menu principale (03/12/2026).
 // Informativa: pagina pronta (privacy_policy_page.dart), "in arrivo" finché il
 // proprietario non approva la bozza (FeatureFlags.privacyPolicyApproved).
 // Backup ed Importa restano "in arrivo" (arriveranno con i personaggi).
@@ -8,7 +8,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/app_routes.dart';
 import '../../../../core/config/feature_flags.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../widgets/settings_subpage.dart';
 
@@ -29,12 +28,6 @@ class DataPrivacySettingsPage extends StatelessWidget {
           // "In arrivo" finché il proprietario non approva il testo.
           comingSoon: !FeatureFlags.privacyPolicyApproved,
           onTap: () => context.push(AppRoutes.privacyPolicy),
-        ),
-        AtlasSettingsCard(
-          iconAsset: AtlasIcons.setPermissions,
-          title: l10n.dataPermissions,
-          subtitle: l10n.dataPermissionsSubtitle,
-          onTap: () => context.push(AppRoutes.permissionsSettings),
         ),
         AtlasSettingsCard(
           icon: Icons.backup_outlined,

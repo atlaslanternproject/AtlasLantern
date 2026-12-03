@@ -574,3 +574,10 @@ Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefon
 - Fatto: estratti i due zip in `risorse/grafica/incantesimi/png` e `/svg` (fuori da Git); copiati i 391 PNG (256×256, CAN001–CAN034 + SPL001–SPL357, nessun buco); registrati in pubspec. Versione solo CORREZIONE: nessuna funzione visibile.
 - Nota per il compendio: le icone hanno parti bianche, sul tema chiaro serviranno su un fondo scuro (da decidere con l'aspetto del compendio).
 - Controlli: analyze ok, 106 test ok, diff --check ok.
+
+
+### 6b-0 — Impostazioni: struttura, ricerca e ripristino (v0.26.0)
+- Valutazione: menu esistente (settings_page.dart) → modificato, non rifatto. Nuovi moduli piccoli: `settings_search.dart` (indice + filtro), `settings_search_field.dart`, `settings_search_results.dart`, `reset_settings_button.dart`, `provider/settings_reset.dart` (UNICO ripristino), pagina `accessibility_settings_page.dart`. Test: settings_menu_test (ordine, ricerca, ripristino), appearance_test.
+- Fatto: ordine Account, Profilo, Lingua, Aspetto, Accessibilità, Gameplay, Notifiche, Dati e privacy, Permessi, Informazioni; in fondo Ripristina ed Esci (rosso, con conferma). Lexend spostato in Accessibilità (stesso dato). Permessi tolto da Dati e privacy. Daltonismo e Alto contrasto "in arrivo" fino al sotto-passo di Accessibilità.
+- Manca: icona del proprietario `set_accessibilita` (per ora quella di Flutter).
+- Controlli: analyze ok, 109 test ok, diff --check ok; foto telefono e computer ok.

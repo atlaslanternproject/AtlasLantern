@@ -16,6 +16,7 @@ class AppRoutes {
   static const String profileSettings = '/settings/profile';
   static const String languageSettings = '/settings/language';
   static const String appearanceSettings = '/settings/appearance';
+  static const String accessibilitySettings = '/settings/accessibility';
   static const String gameplaySettings = '/settings/gameplay';
   static const String dataPrivacySettings = '/settings/data-privacy';
   static const String informationSettings = '/settings/information';

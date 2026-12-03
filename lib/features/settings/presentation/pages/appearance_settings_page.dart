@@ -1,7 +1,7 @@
 // Sottopagina Impostazioni > Aspetto: Tema, Dimensione del testo (100–130 %,
-// si apre sul posto), Carattere per la dislessia (Lexend, interruttore),
-// Riduci animazioni (interruttore; vale anche l'impostazione del dispositivo),
+// si apre sul posto), Riduci animazioni (interruttore; vale anche l'impostazione del dispositivo),
 // Navigazione (solo tablet e computer: barra laterale o in basso, 03/12/2026).
+// Il carattere per la dislessia (Lexend) è in Accessibilità (03/12/2026).
 // Le scelte si salvano subito sul dispositivo (appearance_provider.dart).
 // Tema: Scuro (predefinito), Chiaro, Come il dispositivo.
 import 'package:flutter/material.dart';
@@ -107,17 +107,6 @@ class _AppearanceSettingsPageState
                 ),
               ),
           ],
-        ),
-        AtlasSettingsCard(
-          icon: Icons.font_download_outlined,
-          title: l10n.appearanceDyslexiaFont,
-          subtitle: l10n.appearanceDyslexiaFontSubtitle,
-          onTap: () => _save(a.copyWith(dyslexiaFont: !a.dyslexiaFont)),
-          trailing: Switch(
-            value: a.dyslexiaFont,
-            activeThumbColor: context.atlas.primary,
-            onChanged: (on) => _save(a.copyWith(dyslexiaFont: on)),
-          ),
         ),
         AtlasSettingsCard(
           icon: Icons.motion_photos_off_outlined,

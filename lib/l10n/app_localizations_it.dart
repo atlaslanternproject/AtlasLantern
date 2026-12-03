@@ -48,7 +48,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsAppearance => 'Aspetto';
 
   @override
-  String get settingsAppearanceSubtitle => 'Tema, dimensione del testo e carattere';
+  String get settingsAppearanceSubtitle => 'Tema, testo, navigazione e animazioni';
 
   @override
   String get settingsGameplay => 'Gameplay';
@@ -69,13 +69,52 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsDataPrivacy => 'Dati e privacy';
 
   @override
-  String get settingsDataPrivacySubtitle => 'Backup e informativa privacy';
+  String get settingsDataPrivacySubtitle => 'I tuoi dati, backup e informativa privacy';
 
   @override
   String get settingsInformation => 'Informazioni';
 
   @override
   String get settingsInformationSubtitle => 'Versione, novità, crediti e licenze';
+
+  @override
+  String get settingsAccessibility => 'Accessibilità';
+
+  @override
+  String get settingsAccessibilitySubtitle => 'Carattere, colori e contrasto';
+
+  @override
+  String get accessibilityColorBlind => 'Daltonismo';
+
+  @override
+  String get accessibilityColorBlindSubtitle => 'Simboli accanto ai colori e tavolozza adatta';
+
+  @override
+  String get accessibilityHighContrast => 'Alto contrasto';
+
+  @override
+  String get accessibilityHighContrastSubtitle => 'Testi e bordi più marcati';
+
+  @override
+  String get settingsSearchHint => 'Cerca nelle impostazioni';
+
+  @override
+  String get settingsSearchClear => 'Svuota la ricerca';
+
+  @override
+  String get settingsSearchEmpty => 'Nessuna voce trovata.';
+
+  @override
+  String get settingsReset => 'Ripristina impostazioni predefinite';
+
+  @override
+  String get settingsResetBody => 'Aspetto, accessibilità e gameplay tornano come all\'inizio. Lingua, account e profilo restano come sono.';
+
+  @override
+  String get settingsResetConfirm => 'Ripristina';
+
+  @override
+  String get settingsResetDone => 'Impostazioni ripristinate.';
 
   @override
   String get accountEmail => 'Email';

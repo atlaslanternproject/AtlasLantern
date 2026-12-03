@@ -1,10 +1,12 @@
 // Test di Aspetto: valori ammessi, salvataggio/lettura all'avvio, e la pagina
 // che cambia davvero carattere (Lexend) e dimensione del testo dell'app.
 // Se fallisce: domain/appearance_settings.dart, provider/appearance_provider.dart,
-// pages/appearance_settings_page.dart, app/app.dart.
+// pages/appearance_settings_page.dart,
+// pages/accessibility_settings_page.dart, app/app.dart.
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
 import 'package:atlaslantern_flutter/features/settings/data/local_settings_storage.dart';
 import 'package:atlaslantern_flutter/features/settings/domain/appearance_settings.dart';
+import 'package:atlaslantern_flutter/features/settings/presentation/pages/accessibility_settings_page.dart';
 import 'package:atlaslantern_flutter/features/settings/presentation/pages/appearance_settings_page.dart';
 import 'package:atlaslantern_flutter/features/settings/provider/appearance_provider.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
@@ -62,7 +64,11 @@ void main() {
           home: Builder(builder: (context) {
             scale = MediaQuery.textScalerOf(context).scale(10) / 10;
             font = Theme.of(context).textTheme.bodyMedium?.fontFamily;
-            return const AppearanceSettingsPage();
+            // Lexend è in Accessibilità, la dimensione del testo in Aspetto.
+            return Column(children: const [
+              Expanded(child: AccessibilitySettingsPage()),
+              Expanded(child: AppearanceSettingsPage()),
+            ]);
           }),
         );
       }),
@@ -71,7 +77,7 @@ void main() {
     expect(scale, 1.0);
     expect(font, isNot('Lexend'));
 
-    // Primo interruttore = Lexend (il secondo è "Riduci animazioni").
+    // Primo interruttore = Lexend (Accessibilità, in alto).
     await tester.tap(find.byType(Switch).first);
     await tester.pumpAndSettle();
     expect(font, 'Lexend');
