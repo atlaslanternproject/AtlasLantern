@@ -622,3 +622,10 @@ Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefon
 - Corretto prima della pubblicazione: lo sfondo nell'anteprima chiedeva altezza infinita dentro l'elenco (pagina rotta nei test) → modo fillPage.
 - Anteprime per il proprietario: `Desktop/AtlasLantern_v2/risorse/anteprime/` (pergamena scuro/chiaro, pietra scuro/telefono).
 - Controlli: analyze ok, 124 test ok, diff --check ok, foto senza errori in console.
+
+
+### 6b-5 — Impostazioni > Accessibilità (v0.30.0)
+- Valutazione: pagina esistente → modificata. Nuovo modulo `core/theme/atlas_palette_adapt.dart` (tavolozze che cambiano SOLO i colori con significato + alto contrasto), `copyWith` completo nella palette, `buildAppTheme(colorVision, highContrast)`. Dati salvati con Aspetto (`colorVision`, `highContrast`), azzerati da Ripristina. Test: nuovo `accessibility_test.dart` + aggiornati 2 test (ora 2 interruttori).
+- Fatto: daltonismo (5 scelte), alto contrasto (anche quello del dispositivo, con highContrastTheme), etichette per i lettori di schermo (occhio della password, lucchetto del dado, schede modalità dadi); controllo automatico: ogni IconButton deve avere un tooltip.
+- Controllo simboli accanto ai colori: errori (icona di avviso), dado bloccato (lucchetto), scelte (spunta), uscita (icona): già presenti. Il "18" oro dell'anteprima non ha significato.
+- Controlli: analyze ok, 131 test ok, diff --check ok, foto (normale, acromatopsia, alto contrasto chiaro) senza errori in console.

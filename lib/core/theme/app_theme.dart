@@ -6,8 +6,10 @@
 // per la dislessia: allora Lexend vale per TUTTO, titoli compresi.
 // Numeri: cifre "allineate" (lnum) ovunque, perché Alegreya di serie usa cifre
 // all'antica, meno leggibili in punteggi e dadi. Se un numero sembra strano: _figures.
+// [colorVision] e [highContrast]: tavolozze di Accessibilità (atlas_palette_adapt.dart).
 import 'package:flutter/material.dart';
 import 'atlas_palette.dart';
+import 'atlas_palette_adapt.dart';
 import 'atlas_typography.dart';
 
 /// Cifre allineate e della stessa larghezza (colonne di numeri ordinate).
@@ -16,8 +18,18 @@ const List<FontFeature> _figures = [
   FontFeature.tabularFigures(),
 ];
 
-ThemeData buildAppTheme({String? fontFamily, bool light = false}) {
-  final palette = light ? AtlasPalette.light : AtlasPalette.dark;
+ThemeData buildAppTheme({
+  String? fontFamily,
+  bool light = false,
+  String colorVision = colorVisionNone,
+  bool highContrast = false,
+}) {
+  final palette = adaptPalette(
+    light ? AtlasPalette.light : AtlasPalette.dark,
+    light: light,
+    colorVision: colorVision,
+    highContrast: highContrast,
+  );
   final brightness = light ? Brightness.light : Brightness.dark;
   final base = ThemeData(
     useMaterial3: true,

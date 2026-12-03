@@ -159,6 +159,7 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
                                   ),
                                   child: Icon(
                                     Icons.lock_outline,
+                                    semanticLabel: context.l10n.diceLocked,
                                     color: context.atlas.gold,
                                     size: 40,
                                   ),

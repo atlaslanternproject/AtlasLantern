@@ -143,13 +143,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accessibilityColorBlind => 'Colour blindness';
 
   @override
-  String get accessibilityColorBlindSubtitle => 'Symbols next to colours and a suitable palette';
+  String get accessibilityColorBlindSubtitle => 'Suitable palette: symbols always stay next to colors';
 
   @override
   String get accessibilityHighContrast => 'High contrast';
 
   @override
   String get accessibilityHighContrastSubtitle => 'Stronger text and borders';
+
+  @override
+  String get accessibilityVisionNone => 'None (standard colors)';
+
+  @override
+  String get accessibilityVisionProtanopia => 'Protanopia (red hard to see)';
+
+  @override
+  String get accessibilityVisionDeuteranopia => 'Deuteranopia (green hard to see)';
+
+  @override
+  String get accessibilityVisionTritanopia => 'Tritanopia (blue and yellow hard to see)';
+
+  @override
+  String get accessibilityVisionAchromatopsia => 'Achromatopsia (no colors)';
+
+  @override
+  String get passwordShow => 'Show password';
+
+  @override
+  String get passwordHide => 'Hide password';
+
+  @override
+  String get diceLocked => 'Locked die';
 
   @override
   String get settingsSearchHint => 'Search settings';

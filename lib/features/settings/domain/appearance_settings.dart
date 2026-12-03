@@ -3,9 +3,11 @@
 // (barra laterale o in basso, decisione del 03/12/2026) e "Riduci animazioni"
 // (vale anche se è attivo sul dispositivo: app.dart) e la texture dello sfondo
 // (pergamena predefinita, pietra o nessuna: core/widgets/layout/atlas_texture.dart).
+// Da Accessibilità: visione dei colori e alto contrasto (atlas_palette_adapt.dart).
 // Solo scelte di visualizzazione, salvate sul dispositivo.
 // Valori ammessi qui sotto: se un valore salvato non è valido si usa quello predefinito.
 
+import '../../../core/theme/atlas_palette_adapt.dart';
 import '../../../core/theme/atlas_texture_kinds.dart';
 
 class AppearanceSettings {
@@ -16,6 +18,8 @@ class AppearanceSettings {
     this.navigation = navigationSide,
     this.reduceMotion = false,
     this.texture = textureParchment,
+    this.colorVision = colorVisionNone,
+    this.highContrast = false,
   });
 
   /// Dimensione del testo in percentuale.
@@ -38,6 +42,13 @@ class AppearanceSettings {
   /// Texture dello sfondo: 'parchment' (predefinita), 'stone' o 'none'.
   final String texture;
 
+  /// Tavolozza per il daltonismo: 'none', 'protanopia', 'deuteranopia',
+  /// 'tritanopia' o 'achromatopsia'.
+  final String colorVision;
+
+  /// true = testi secondari e bordi più marcati.
+  final bool highContrast;
+
   static const List<int> textScales = [100, 110, 120, 130];
   static const List<String> themeModes = ['dark', 'light', 'system'];
   static const String navigationSide = 'side';
@@ -51,6 +62,8 @@ class AppearanceSettings {
     String? navigation,
     bool? reduceMotion,
     String? texture,
+    String? colorVision,
+    bool? highContrast,
   }) {
     return AppearanceSettings(
       textScale: textScale ?? this.textScale,
@@ -59,6 +72,8 @@ class AppearanceSettings {
       navigation: navigation ?? this.navigation,
       reduceMotion: reduceMotion ?? this.reduceMotion,
       texture: texture ?? this.texture,
+      colorVision: colorVision ?? this.colorVision,
+      highContrast: highContrast ?? this.highContrast,
     );
   }
 
@@ -69,6 +84,8 @@ class AppearanceSettings {
         'navigation': navigation,
         'reduceMotion': reduceMotion,
         'texture': texture,
+        'colorVision': colorVision,
+        'highContrast': highContrast,
       };
 
   /// Legge un salvataggio; i valori mancanti o non validi tornano ai predefiniti.
@@ -88,6 +105,10 @@ class AppearanceSettings {
       texture: textureKinds.contains(map['texture'])
           ? map['texture'] as String
           : defaults.texture,
+      colorVision: colorVisionModes.contains(map['colorVision'])
+          ? map['colorVision'] as String
+          : defaults.colorVision,
+      highContrast: map['highContrast'] == true,
     );
   }
 
@@ -99,9 +120,12 @@ class AppearanceSettings {
       other.themeMode == themeMode &&
       other.navigation == navigation &&
       other.reduceMotion == reduceMotion &&
-      other.texture == texture;
+      other.texture == texture &&
+      other.colorVision == colorVision &&
+      other.highContrast == highContrast;
 
   @override
   int get hashCode =>
-      Object.hash(textScale, dyslexiaFont, themeMode, navigation, reduceMotion, texture);
+      Object.hash(textScale, dyslexiaFont, themeMode, navigation, reduceMotion,
+          texture, colorVision, highContrast);
 }

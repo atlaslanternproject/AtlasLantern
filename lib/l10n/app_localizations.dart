@@ -362,7 +362,7 @@ abstract class AppLocalizations {
   /// No description provided for @accessibilityColorBlindSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Symbols next to colours and a suitable palette'**
+  /// **'Suitable palette: symbols always stay next to colors'**
   String get accessibilityColorBlindSubtitle;
 
   /// No description provided for @accessibilityHighContrast.
@@ -376,6 +376,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stronger text and borders'**
   String get accessibilityHighContrastSubtitle;
+
+  /// No description provided for @accessibilityVisionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None (standard colors)'**
+  String get accessibilityVisionNone;
+
+  /// No description provided for @accessibilityVisionProtanopia.
+  ///
+  /// In en, this message translates to:
+  /// **'Protanopia (red hard to see)'**
+  String get accessibilityVisionProtanopia;
+
+  /// No description provided for @accessibilityVisionDeuteranopia.
+  ///
+  /// In en, this message translates to:
+  /// **'Deuteranopia (green hard to see)'**
+  String get accessibilityVisionDeuteranopia;
+
+  /// No description provided for @accessibilityVisionTritanopia.
+  ///
+  /// In en, this message translates to:
+  /// **'Tritanopia (blue and yellow hard to see)'**
+  String get accessibilityVisionTritanopia;
+
+  /// No description provided for @accessibilityVisionAchromatopsia.
+  ///
+  /// In en, this message translates to:
+  /// **'Achromatopsia (no colors)'**
+  String get accessibilityVisionAchromatopsia;
+
+  /// No description provided for @passwordShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get passwordShow;
+
+  /// No description provided for @passwordHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get passwordHide;
+
+  /// No description provided for @diceLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked die'**
+  String get diceLocked;
 
   /// No description provided for @settingsSearchHint.
   ///

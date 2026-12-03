@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.30.0",
+      "date": "2026-12-02",
+      "it": [
+        "Accessibilità: tavolozza per il daltonismo (protanopia, deuteranopia, tritanopia, acromatopsia), i simboli restano accanto ai colori.",
+        "Accessibilità: alto contrasto per testi e bordi; si attiva anche se è acceso sul dispositivo.",
+        "Lettori di schermo: etichette per il pulsante della password, il dado bloccato e le modalità dei dadi."
+      ],
+      "en": [
+        "Accessibility: color-blind palette (protanopia, deuteranopia, tritanopia, achromatopsia); symbols stay next to colors.",
+        "Accessibility: high contrast for texts and borders; it also turns on when your device has it on.",
+        "Screen readers: labels for the password button, the locked die and the dice modes."
+      ]
+    },
+    {
       "version": "0.29.0",
       "date": "2026-12-02",
       "it": [

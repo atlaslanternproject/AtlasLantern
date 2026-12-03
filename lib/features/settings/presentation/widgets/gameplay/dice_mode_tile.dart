@@ -31,6 +31,10 @@ class DiceModeTile extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
+      // Etichetta per i lettori di schermo: titolo + descrizione (03/12/2026).
+      label: "$title. $description",
+      excludeSemantics: true,
+      onTap: onTap,
       child: GestureDetector(
         onTap: onTap,
         child: Container(

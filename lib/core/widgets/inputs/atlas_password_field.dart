@@ -37,6 +37,8 @@ class _AtlasPasswordFieldState
           color: context.atlas.textMuted,
         ),
         suffixIcon: IconButton(
+          // Etichetta per i lettori di schermo (Accessibilità, 03/12/2026).
+          tooltip: _obscure ? context.l10n.passwordShow : context.l10n.passwordHide,
           onPressed: () {
             setState(() {
               _obscure = !_obscure;

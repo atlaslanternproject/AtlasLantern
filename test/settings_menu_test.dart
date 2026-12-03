@@ -67,7 +67,7 @@ void main() {
     expect(find.text('Carattere per la dislessia'), findsOneWidget);
     await tester.tap(find.text('Carattere per la dislessia'));
     await tester.pumpAndSettle();
-    expect(find.byType(Switch), findsOneWidget);
+    expect(find.byType(Switch), findsNWidgets(2)); // Lexend e Alto contrasto
   });
 
   testWidgets('ripristina: chiede conferma e rimette i valori iniziali',
@@ -76,9 +76,9 @@ void main() {
     // Prima si accende Lexend in Accessibilità.
     await tester.tap(find.text('Accessibilità'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(Switch));
+    await tester.tap(find.byType(Switch).first);
     await tester.pumpAndSettle();
-    expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
+    expect(tester.widget<Switch>(find.byType(Switch).first).value, isTrue);
     await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
     await tester.pumpAndSettle();
 
@@ -92,7 +92,7 @@ void main() {
 
     await tester.tap(find.text('Accessibilità'));
     await tester.pumpAndSettle();
-    expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
+    expect(tester.widget<Switch>(find.byType(Switch).first).value, isFalse);
   });
 
   testWidgets('ricerca: nessun risultato', (tester) async {

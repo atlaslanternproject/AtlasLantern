@@ -18,12 +18,22 @@ class AtlasLanternApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final appearance = ref.watch(appearanceProvider);
     final font = appearance.dyslexiaFont ? atlasDyslexiaFont : null;
+    ThemeData theme({bool light = false, bool contrast = false}) => buildAppTheme(
+          fontFamily: font,
+          light: light,
+          colorVision: appearance.colorVision,
+          highContrast: contrast || appearance.highContrast,
+        );
     return MaterialApp.router(
       title: atlasShortName,
       // Tema: scuro (predefinito), chiaro o come il dispositivo, con il carattere
-      // per la dislessia se attivo (Impostazioni > Aspetto).
-      theme: buildAppTheme(fontFamily: font, light: true),
-      darkTheme: buildAppTheme(fontFamily: font),
+      // per la dislessia se attivo (Impostazioni > Aspetto), tavolozza per il
+      // daltonismo e alto contrasto (Impostazioni > Accessibilità). Le versioni
+      // "highContrast" valgono se l'alto contrasto è acceso sul dispositivo.
+      theme: theme(light: true),
+      darkTheme: theme(),
+      highContrastTheme: theme(light: true, contrast: true),
+      highContrastDarkTheme: theme(contrast: true),
       themeMode: switch (appearance.themeMode) {
         'light' => ThemeMode.light,
         'system' => ThemeMode.system,

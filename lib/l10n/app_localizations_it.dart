@@ -143,13 +143,37 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accessibilityColorBlind => 'Daltonismo';
 
   @override
-  String get accessibilityColorBlindSubtitle => 'Simboli accanto ai colori e tavolozza adatta';
+  String get accessibilityColorBlindSubtitle => 'Tavolozza adatta: i simboli restano sempre accanto ai colori';
 
   @override
   String get accessibilityHighContrast => 'Alto contrasto';
 
   @override
   String get accessibilityHighContrastSubtitle => 'Testi e bordi più marcati';
+
+  @override
+  String get accessibilityVisionNone => 'Nessuna (colori normali)';
+
+  @override
+  String get accessibilityVisionProtanopia => 'Protanopia (rosso poco visibile)';
+
+  @override
+  String get accessibilityVisionDeuteranopia => 'Deuteranopia (verde poco visibile)';
+
+  @override
+  String get accessibilityVisionTritanopia => 'Tritanopia (blu e giallo poco visibili)';
+
+  @override
+  String get accessibilityVisionAchromatopsia => 'Acromatopsia (nessun colore)';
+
+  @override
+  String get passwordShow => 'Mostra la password';
+
+  @override
+  String get passwordHide => 'Nascondi la password';
+
+  @override
+  String get diceLocked => 'Dado bloccato';
 
   @override
   String get settingsSearchHint => 'Cerca nelle impostazioni';

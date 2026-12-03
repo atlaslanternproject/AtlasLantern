@@ -119,8 +119,60 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
     textureInk: Color(0xFF6B4E2A), // inchiostro bruno, su fondo chiaro
   );
 
+  /// Copia con alcuni colori cambiati (tavolozze per l'accessibilità).
   @override
-  AtlasPalette copyWith() => this;
+  AtlasPalette copyWith({
+    Color? background,
+    Color? backgroundSecondary,
+    Color? surface,
+    Color? border,
+    Color? primary,
+    Color? onPrimary,
+    Color? textPrimary,
+    Color? textSecondary,
+    Color? textMuted,
+    Color? textFaint,
+    Color? error,
+    Color? errorBase,
+    Color? errorStrong,
+    Color? success,
+    Color? gold,
+    Color? warning,
+    Color? raisedSurface,
+    Color? navActive,
+    Color? diceStage,
+    Color? scrim,
+    Color? shadow,
+    Color? emblemLine,
+    Color? emblemFlame,
+    Color? textureInk,
+  }) =>
+      AtlasPalette(
+        background: background ?? this.background,
+        backgroundSecondary: backgroundSecondary ?? this.backgroundSecondary,
+        surface: surface ?? this.surface,
+        border: border ?? this.border,
+        primary: primary ?? this.primary,
+        onPrimary: onPrimary ?? this.onPrimary,
+        textPrimary: textPrimary ?? this.textPrimary,
+        textSecondary: textSecondary ?? this.textSecondary,
+        textMuted: textMuted ?? this.textMuted,
+        textFaint: textFaint ?? this.textFaint,
+        error: error ?? this.error,
+        errorBase: errorBase ?? this.errorBase,
+        errorStrong: errorStrong ?? this.errorStrong,
+        success: success ?? this.success,
+        gold: gold ?? this.gold,
+        warning: warning ?? this.warning,
+        raisedSurface: raisedSurface ?? this.raisedSurface,
+        navActive: navActive ?? this.navActive,
+        diceStage: diceStage ?? this.diceStage,
+        scrim: scrim ?? this.scrim,
+        shadow: shadow ?? this.shadow,
+        emblemLine: emblemLine ?? this.emblemLine,
+        emblemFlame: emblemFlame ?? this.emblemFlame,
+        textureInk: textureInk ?? this.textureInk,
+      );
 
   @override
   AtlasPalette lerp(ThemeExtension<AtlasPalette>? other, double t) =>
