@@ -2,7 +2,6 @@
 // Modifica del 01/12/2026 (eccezione approvata sul modulo dadi): solo il web
 // (scorrimento col mouse e trascinamento non catturato dal 3D). Telefono invariato.
 // Misure adattive (tablet/computer) e dado di partenza: dice_carousel_layout.dart.
-// Il resto si sistema nel passo "Riordino dadi".
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
@@ -11,6 +10,7 @@ import '../../theme/atlas_typography.dart';
 import '../../widgets/layout/atlas_fixed_header_page.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../theme/atlas_palette.dart';
+import '../../theme/atlas_radius.dart';
 import '../dice_type.dart';
 import 'dice_carousel_layout.dart';
 import '../widgets/dice_visual.dart';
@@ -154,7 +154,8 @@ class _DiceSelectorPageState extends State<DiceSelectorPage> {
                                   height: layout.diceSize,
                                   decoration: BoxDecoration(
                                     color: context.atlas.scrim,
-                                    borderRadius: BorderRadius.circular(28),
+                                    // Angolo 24 come gli altri riquadri grandi (03/12/2026).
+                                    borderRadius: BorderRadius.circular(AtlasRadius.lg),
                                   ),
                                   child: Icon(
                                     Icons.lock_outline,

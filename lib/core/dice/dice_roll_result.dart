@@ -1,5 +1,4 @@
 // Risultato di un tiro: dado, numero naturale, modificatore, totale; critico e fallimento.
-// Dadi: modulo da riordinare nel "Riordino dadi" (qui solo commenti).
 import 'dice_type.dart';
 class DiceRollResult {
   final DiceType diceType;

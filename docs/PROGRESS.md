@@ -539,3 +539,14 @@ Valutazione: ogni file controllato prima (nessuno lo usava); dopo la cancellazio
 Cancellati (restano nella storia di Git): 13 file vuoti; `dice_selector_dialog.dart` (vecchia finestra), `dice_theme.dart`, `dice_colors.dart`, `dice_shadow.dart`, `dice_mode_extension.dart` (testi italiani nel codice), `dice_type_controller.dart` (doppione); regole d4–d20, `dice_engine.dart`, `dice_state.dart` e di conseguenza `rules/dice_rules.dart` (base delle sole regole cancellate). Il numero di facce resta in `dice_service.dart`.
 Nota animazioni: critico → il dado brilla; fallimento critico → il dado si rompe. Il messaggio del 03/12 (punto 6b, Gameplay) chiede di farle ORA nel motore dei dadi, rispettando "Riduci animazioni": si fanno nella card Gameplay delle impostazioni complete.
 Verifica: analyze pulito, test superati.
+
+
+## Riordino dadi – sotto-passo 2: misure, divisioni, angolo (03/12/2026, v0.24.4+29)
+Valutazione: le misure dei testi dei dadi erano scritte a mano → 3 stili nuovi nel tema (`AtlasText.sectionTitle` 20, `optionTitle` 18, `rollResult` 42, stesse misure di prima). Il numero di facce era scritto in 2 posti → MODULO UNICO `DiceTypeSides.sides` in `dice_type.dart`. Test: `dice_test.dart`, `typography_test.dart`.
+Fatto:
+- `dice_mode_selector.dart` (222 righe) → + `dice_mode_tile.dart` (la card della singola modalità).
+- `dice_test_section.dart` (214 righe) → + `manual_roll_popup.dart` (pop-up del dado fisico).
+- Spazi e angoli dei dadi con i token approvati (20→24, 16→14, 12→12, 6→8); angolo del lucchetto in "Scegli il dado" 28→24.
+- Note "da riordinare" tolte dalle intestazioni dei dadi; eccezioni dei test tolte.
+Posizione del pulsante dadi: invariata. Tutti i file dei dadi sotto le 200 righe.
+Verifica: analyze pulito, test superati, screenshot della pagina Gameplay sul telefono (aspetto invariato).

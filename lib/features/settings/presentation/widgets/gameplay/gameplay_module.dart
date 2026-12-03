@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/dice/dice_type.dart';
 import '../../../../../core/dice/dice_type_provider.dart';
 import '../../../../../core/dice/selector/dice_selector_page.dart';
+import '../../../../../core/theme/atlas_spacing.dart';
 import 'dice_mode_selector.dart';
 import 'dice_test_section.dart';
 class GameplayModule extends ConsumerWidget {
@@ -25,9 +26,7 @@ class GameplayModule extends ConsumerWidget {
           CrossAxisAlignment.stretch,
       children: [
         const DiceModeSelector(),
-        const SizedBox(
-          height: 20,
-        ),
+        const SizedBox(height: AtlasSpacing.lg),
         ElevatedButton.icon(
           icon:
               const Icon(
@@ -61,9 +60,7 @@ class GameplayModule extends ConsumerWidget {
             );
           },
         ),
-        const SizedBox(
-          height: 20,
-        ),
+        const SizedBox(height: AtlasSpacing.lg),
         const DiceTestSection(),
       ],
     );
