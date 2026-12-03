@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.24.5",
+      "date": "2026-12-02",
+      "it": [
+        "Nuovo logo di Atlas (bussola e lanterna): icona dell'app sul sito, su Android e su Windows, in alto nella barra laterale, nella Home e in Informazioni, con il motto \"Accendi la lanterna: l'avventura ti aspetta.\"",
+        "Nome breve dell'app: Atlas."
+      ],
+      "en": [
+        "New Atlas logo (compass and lantern): app icon on the website, Android and Windows, at the top of the side bar, on the Home page and in Information, with the motto \"Light the lantern: adventure awaits.\"",
+        "Short app name: Atlas."
+      ]
+    },
+    {
       "version": "0.24.4",
       "date": "2026-12-02",
       "it": [

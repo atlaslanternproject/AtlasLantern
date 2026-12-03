@@ -550,3 +550,14 @@ Fatto:
 - Note "da riordinare" tolte dalle intestazioni dei dadi; eccezioni dei test tolte.
 Posizione del pulsante dadi: invariata. Tutti i file dei dadi sotto le 200 righe.
 Verifica: analyze pulito, test superati, screenshot della pagina Gameplay sul telefono (aspetto invariato).
+
+
+## Logo, nome breve e motto (03/12/2026, v0.24.5+30)
+Decisione del proprietario: logo approvato (bussola + lanterna, azzurro con fiamma oro) per icona dell'app (sito, Android, Windows), avvio e intestazione; scritta ATLAS in Cinzel; nome breve "Atlas"; motto nei file di traduzione.
+Valutazione: nessun logo nell'app → MODULO CONDIVISO `core/widgets/brand/`: `atlas_emblem_painter.dart` (simbolo disegnato con il codice, stessa geometria dell'SVG, colori dal tema; servirà anche ad AtlasLoader) e `atlas_brand.dart` (`AtlasEmblem`, `AtlasBrand`, `atlasShortName`). Nuovi colori del tema `emblemLine`/`emblemFlame` (scuro = colori del logo; chiaro = scuriti). Test: `brand_test.dart`.
+Fatto:
+- Icone: create dagli SVG con Chrome (nitide): sito (favicon, 192/512, "maskable" con il simbolo nella zona sicura), Android (icona normale + adattiva con fondo #0B1220), Windows (app_icon.ico) con `flutter_launcher_icons`. iOS: no. Vecchio `atlas_logo.jpeg` tolto.
+- Nome "Atlas": titolo della scheda del browser, app installata dal sito, etichetta Android, finestra e descrizione Windows. Il nome completo AtlasLantern resta in manifest, licenze e testi legali.
+- Marchio: barra laterale (computer simbolo + ATLAS, tablet simbolo), Home (simbolo grande, ATLAS e motto: la Home è ancora un segnaposto), Informazioni (logo + motto).
+- Manifest del sito (U11 dell'audit): nome, nome breve e colori di Atlas.
+Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefono, tablet e computer.

@@ -1,9 +1,10 @@
-// Widget principale: tema, carattere e dimensione del testo (Aspetto), lingua
+// Widget principale (nome visibile "Atlas"): tema, carattere e dimensione del testo (Aspetto), lingua
 // (testi tradotti) e router (con il controllo di accesso).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/atlas_typography.dart';
+import '../core/widgets/brand/atlas_brand.dart';
 import '../features/settings/provider/appearance_provider.dart';
 import '../features/settings/provider/language_provider.dart';
 import '../l10n/app_localizations.dart';
@@ -17,7 +18,7 @@ class AtlasLanternApp extends ConsumerWidget {
     final appearance = ref.watch(appearanceProvider);
     final font = appearance.dyslexiaFont ? atlasDyslexiaFont : null;
     return MaterialApp.router(
-      title: 'AtlasLantern',
+      title: atlasShortName,
       // Tema: scuro (predefinito), chiaro o come il dispositivo, con il carattere
       // per la dislessia se attivo (Impostazioni > Aspetto).
       theme: buildAppTheme(fontFamily: font, light: true),

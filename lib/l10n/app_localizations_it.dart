@@ -515,6 +515,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get navSettings => 'Impostazioni';
 
   @override
+  String get appMotto => 'Accendi la lanterna: l\'avventura ti aspetta.';
+
+  @override
   String get authWelcomeBack => 'Bentornato';
 
   @override

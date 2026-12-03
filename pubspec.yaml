@@ -17,7 +17,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
 # Regola delle versioni in CLAUDE.md (MAGGIORE.MINORE.CORREZIONE+BUILD). Unica fonte della versione.
-version: 0.24.4+29
+version: 0.24.5+30
 
 environment:
   sdk: ^3.12.2
@@ -142,7 +142,17 @@ flutter:
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
 
+# Icona dell'app (logo approvato il 03/12/2026): dart run flutter_launcher_icons.
+# Sorgenti in assets/branding/ (create dagli SVG del logo; non entrano nell'app).
+# Sito (web/icons, favicon): creati dagli SVG, non da qui. iOS: non previsto.
 flutter_launcher_icons:
   android: true
-  ios: true
-  image_path: "assets/icons/atlas_logo.jpeg"
+  ios: false
+  image_path: "assets/branding/atlas_icona_app.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#0B1220"
+  adaptive_icon_foreground: "assets/branding/atlas_icona_adattiva.png"
+  windows:
+    generate: true
+    image_path: "assets/branding/atlas_icona_app.png"
+    icon_size: 256

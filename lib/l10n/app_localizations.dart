@@ -1079,6 +1079,12 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get navSettings;
 
+  /// No description provided for @appMotto.
+  ///
+  /// In en, this message translates to:
+  /// **'Light the lantern: adventure awaits.'**
+  String get appMotto;
+
   /// No description provided for @authWelcomeBack.
   ///
   /// In en, this message translates to:

@@ -32,6 +32,8 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
     required this.diceStage,
     required this.scrim,
     required this.shadow,
+    required this.emblemLine,
+    required this.emblemFlame,
   });
 
   final Color background; // sfondo pagine (sfumatura con backgroundSecondary)
@@ -55,6 +57,8 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
   final Color diceStage; // sfondo del carosello dei dadi
   final Color scrim; // velo scuro sopra un elemento (dado bloccato)
   final Color shadow;
+  final Color emblemLine; // linee azzurre del logo (bussola) e di AtlasLoader
+  final Color emblemFlame; // fiamma oro della lanterna del logo
 
   /// Scuro: valori identici a quelli scritti a mano fino alla v0.6.0.
   static const dark = AtlasPalette(
@@ -79,6 +83,8 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
     diceStage: Color(0xFF08111F),
     scrim: Colors.black45,
     shadow: Colors.black,
+    emblemLine: Color(0xFF8FCBFF), // dal logo approvato (03/12/2026)
+    emblemFlame: Color(0xFFE8B964),
   );
 
   /// Chiaro: approvato il 02/12/2026 (ghiaccio, blu Atlas scurito per il contrasto,
@@ -105,6 +111,8 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
     diceStage: Color(0xFFE8F0F8),
     scrim: Color(0x33000000),
     shadow: Color(0xFF7A8796),
+    emblemLine: Color(0xFF1E6FB8), // azzurro del logo scurito per il bianco
+    emblemFlame: Color(0xFFB7811C), // oro del logo scurito per il bianco
   );
 
   @override

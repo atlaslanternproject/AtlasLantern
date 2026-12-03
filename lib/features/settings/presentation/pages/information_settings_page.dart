@@ -10,6 +10,8 @@ import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/utils/app_info.dart';
+import '../../../../core/theme/atlas_spacing.dart';
+import '../../../../core/widgets/brand/atlas_brand.dart';
 import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../../support/support_email.dart';
@@ -58,6 +60,11 @@ class _InformationSettingsPageState
       title: l10n.settingsInformation,
       subtitle: l10n.settingsInformationSubtitle,
       children: [
+        // Logo e motto (decisione del 03/12/2026).
+        const Padding(
+          padding: EdgeInsets.symmetric(vertical: AtlasSpacing.md),
+          child: AtlasBrand(emblemSize: 96, nameSize: 28, showMotto: true),
+        ),
         AtlasSettingsCard(
           iconAsset: AtlasIcons.setNews,
           title: l10n.infoVersion,

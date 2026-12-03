@@ -35,6 +35,9 @@ class AtlasText {
   /// Numero grande del risultato di un tiro.
   static const rollResult = TextStyle(fontSize: 42, fontWeight: FontWeight.bold);
 
+  /// Scritta "ATLAS" del marchio (Cinzel con .withTitleFont, lettere spaziate).
+  static const brandName = TextStyle(fontSize: 28, letterSpacing: 5);
+
   /// Testo dei pulsanti principali.
   static const button = TextStyle(fontSize: 18, fontWeight: FontWeight.w600);
 

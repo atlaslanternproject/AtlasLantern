@@ -2,12 +2,15 @@
 // Personaggi, Campagne, Compendio, Impostazioni). La navigazione (barra in basso
 // o laterale) è nella cornice comune app/main_shell.dart; la voce scelta è in
 // navIndexProvider.
-// Le prime quattro pagine sono segnaposto (testi nei file di traduzione, nav…).
+// Le prime quattro pagine sono segnaposto (testi nei file di traduzione, nav…);
+// la Home per ora mostra il marchio di Atlas con il motto (atlas_brand.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/main_shell.dart';
 import '../../../../core/changelog/whats_new.dart';
 import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../core/theme/atlas_spacing.dart';
+import '../../../../core/widgets/brand/atlas_brand.dart';
 import '../../../settings/presentation/pages/settings_page.dart';
 
 class HomePage extends ConsumerWidget {
@@ -19,7 +22,12 @@ class HomePage extends ConsumerWidget {
     final index = ref.watch(navIndexProvider);
     // Segnaposto (in maiuscolo come prima) finché le pagine non esistono.
     final pages = [
-      Center(child: Text(l10n.navHome.toUpperCase())),
+      const Center(
+        child: Padding(
+          padding: EdgeInsets.all(AtlasSpacing.lg),
+          child: AtlasBrand(emblemSize: 160, nameSize: 40, showMotto: true),
+        ),
+      ),
       Center(child: Text(l10n.navCharacters.toUpperCase())),
       Center(child: Text(l10n.navCampaigns.toUpperCase())),
       Center(child: Text(l10n.navCompendium.toUpperCase())),
