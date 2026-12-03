@@ -801,10 +801,55 @@ class AppLocalizationsIt extends AppLocalizations {
   String get permissionsReenable => 'Se hai negato un permesso';
 
   @override
-  String get permissionsReenableSubtitle => 'Come riattivarlo';
+  String get permissionsReenableBody => 'Android: Impostazioni del telefono → App → AtlasLantern → Autorizzazioni.\niPhone: Impostazioni → AtlasLantern → Foto / Fotocamera.\nSito: icona del lucchetto accanto all\'indirizzo → Autorizzazioni del sito.';
 
   @override
-  String get permissionsReenableBody => 'Android: Impostazioni del telefono → App → AtlasLantern → Autorizzazioni.\niPhone: Impostazioni → AtlasLantern → Foto / Fotocamera.\nSito: icona del lucchetto accanto all\'indirizzo → Autorizzazioni del sito.';
+  String get permissionsVibration => 'Vibrazione';
+
+  @override
+  String get permissionsVibrationSubtitle => 'Usata quando tiri i dadi';
+
+  @override
+  String get permissionsVibrationBody => 'Una breve vibrazione a ogni tiro, più forte su critico e fallimento. Si spegne in Impostazioni > Gameplay > Vibrazione.';
+
+  @override
+  String get permissionsOpenDevice => 'Apri impostazioni del dispositivo';
+
+  @override
+  String get permissionsOpenDeviceSubtitle => 'Per concedere o togliere i permessi di AtlasLantern';
+
+  @override
+  String get permissionsBrowserLock => 'Sul sito: icona del lucchetto accanto all\'indirizzo → Autorizzazioni del sito';
+
+  @override
+  String get permStateGranted => 'Consentito dal browser';
+
+  @override
+  String get permStateDenied => 'Bloccato dal browser';
+
+  @override
+  String get permStatePrompt => 'Il browser lo chiederà solo se serve';
+
+  @override
+  String get permStateUnknown => 'Il browser non indica lo stato';
+
+  @override
+  String get permStatePicker => 'Nessun permesso: scegli tu l\'immagine dalla finestra del sistema';
+
+  @override
+  String get permStateFileWindow => 'Nessun permesso: scegli tu il file dalla finestra del browser';
+
+  @override
+  String get permStateAskedWhenUsed => 'Chiesto solo quando scatti una foto';
+
+  @override
+  String get permStateNotUsed => 'Non usato';
+
+  @override
+  String get permStateNoneNeeded => 'Nessun permesso necessario';
+
+  @override
+  String get permStateBrowserDepends => 'Dipende dal browser: molti computer non vibrano';
 
   @override
   String get imageSourceTitle => 'Scegli un\'immagine';

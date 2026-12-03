@@ -61,6 +61,9 @@ List<SettingsSearchEntry> settingsSearchIndex(BuildContext context) {
     e(l.dataClearCache, l.settingsDataPrivacy, AppRoutes.dataPrivacySettings),
     e(l.dataTerms, l.settingsDataPrivacy, AppRoutes.dataPrivacySettings),
     e(l.dataPermissions, l.dataPermissions, AppRoutes.permissionsSettings),
+    e(l.permissionsOpenDevice, l.dataPermissions, AppRoutes.permissionsSettings),
+    e(l.permissionsCamera, l.dataPermissions, AppRoutes.permissionsSettings),
+    e(l.permissionsVibration, l.dataPermissions, AppRoutes.permissionsSettings),
     e(l.settingsInformation, l.settingsInformation, AppRoutes.informationSettings),
   ];
 }

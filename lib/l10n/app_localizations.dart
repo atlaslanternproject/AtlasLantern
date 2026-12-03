@@ -1613,17 +1613,107 @@ abstract class AppLocalizations {
   /// **'If you denied a permission'**
   String get permissionsReenable;
 
-  /// No description provided for @permissionsReenableSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'How to turn it back on'**
-  String get permissionsReenableSubtitle;
-
   /// No description provided for @permissionsReenableBody.
   ///
   /// In en, this message translates to:
   /// **'Android: phone Settings → Apps → AtlasLantern → Permissions.\niPhone: Settings → AtlasLantern → Photos / Camera.\nWebsite: padlock icon next to the address → Site permissions.'**
   String get permissionsReenableBody;
+
+  /// No description provided for @permissionsVibration.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get permissionsVibration;
+
+  /// No description provided for @permissionsVibrationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Used when you roll dice'**
+  String get permissionsVibrationSubtitle;
+
+  /// No description provided for @permissionsVibrationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A short vibration on each roll, stronger on crits and fumbles. Turn it off in Settings > Gameplay > Vibration.'**
+  String get permissionsVibrationBody;
+
+  /// No description provided for @permissionsOpenDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Open device settings'**
+  String get permissionsOpenDevice;
+
+  /// No description provided for @permissionsOpenDeviceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To grant or remove AtlasLantern\'s permissions'**
+  String get permissionsOpenDeviceSubtitle;
+
+  /// No description provided for @permissionsBrowserLock.
+  ///
+  /// In en, this message translates to:
+  /// **'On the website: lock icon next to the address → Site permissions'**
+  String get permissionsBrowserLock;
+
+  /// No description provided for @permStateGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed by the browser'**
+  String get permStateGranted;
+
+  /// No description provided for @permStateDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked by the browser'**
+  String get permStateDenied;
+
+  /// No description provided for @permStatePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser will ask only if needed'**
+  String get permStatePrompt;
+
+  /// No description provided for @permStateUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser doesn\'t show the status'**
+  String get permStateUnknown;
+
+  /// No description provided for @permStatePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'No permission: you pick the image from the system window'**
+  String get permStatePicker;
+
+  /// No description provided for @permStateFileWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'No permission: you pick the file from the browser window'**
+  String get permStateFileWindow;
+
+  /// No description provided for @permStateAskedWhenUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked only when you take a photo'**
+  String get permStateAskedWhenUsed;
+
+  /// No description provided for @permStateNotUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not used'**
+  String get permStateNotUsed;
+
+  /// No description provided for @permStateNoneNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'No permission needed'**
+  String get permStateNoneNeeded;
+
+  /// No description provided for @permStateBrowserDepends.
+  ///
+  /// In en, this message translates to:
+  /// **'Depends on the browser: most computers don\'t vibrate'**
+  String get permStateBrowserDepends;
 
   /// No description provided for @imageSourceTitle.
   ///

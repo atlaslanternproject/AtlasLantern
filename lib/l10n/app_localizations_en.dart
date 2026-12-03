@@ -801,10 +801,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get permissionsReenable => 'If you denied a permission';
 
   @override
-  String get permissionsReenableSubtitle => 'How to turn it back on';
+  String get permissionsReenableBody => 'Android: phone Settings → Apps → AtlasLantern → Permissions.\niPhone: Settings → AtlasLantern → Photos / Camera.\nWebsite: padlock icon next to the address → Site permissions.';
 
   @override
-  String get permissionsReenableBody => 'Android: phone Settings → Apps → AtlasLantern → Permissions.\niPhone: Settings → AtlasLantern → Photos / Camera.\nWebsite: padlock icon next to the address → Site permissions.';
+  String get permissionsVibration => 'Vibration';
+
+  @override
+  String get permissionsVibrationSubtitle => 'Used when you roll dice';
+
+  @override
+  String get permissionsVibrationBody => 'A short vibration on each roll, stronger on crits and fumbles. Turn it off in Settings > Gameplay > Vibration.';
+
+  @override
+  String get permissionsOpenDevice => 'Open device settings';
+
+  @override
+  String get permissionsOpenDeviceSubtitle => 'To grant or remove AtlasLantern\'s permissions';
+
+  @override
+  String get permissionsBrowserLock => 'On the website: lock icon next to the address → Site permissions';
+
+  @override
+  String get permStateGranted => 'Allowed by the browser';
+
+  @override
+  String get permStateDenied => 'Blocked by the browser';
+
+  @override
+  String get permStatePrompt => 'The browser will ask only if needed';
+
+  @override
+  String get permStateUnknown => 'The browser doesn\'t show the status';
+
+  @override
+  String get permStatePicker => 'No permission: you pick the image from the system window';
+
+  @override
+  String get permStateFileWindow => 'No permission: you pick the file from the browser window';
+
+  @override
+  String get permStateAskedWhenUsed => 'Asked only when you take a photo';
+
+  @override
+  String get permStateNotUsed => 'Not used';
+
+  @override
+  String get permStateNoneNeeded => 'No permission needed';
+
+  @override
+  String get permStateBrowserDepends => 'Depends on the browser: most computers don\'t vibrate';
 
   @override
   String get imageSourceTitle => 'Choose a picture';

@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.34.0",
+      "date": "2026-12-02",
+      "it": [
+        "Permessi: per foto, fotocamera, notifiche e vibrazione vedi lo stato e a cosa servono.",
+        "Sul sito lo stato è quello vero del browser; nell'app c'è \"Apri impostazioni del dispositivo\"."
+      ],
+      "en": [
+        "Permissions: for photos, camera, notifications and vibration you see the status and what they are for.",
+        "On the website the status comes from your browser; in the app there is \"Open device settings\"."
+      ]
+    },
+    {
       "version": "0.33.0",
       "date": "2026-12-02",
       "it": [
