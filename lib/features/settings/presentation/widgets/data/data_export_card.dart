@@ -10,6 +10,7 @@ import '../../../../../core/files/save_text_file.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/utils/app_info.dart';
 import '../../../../../core/widgets/feedback/atlas_popup.dart';
+import '../../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../../data/data_export.dart';
 
@@ -56,7 +57,7 @@ class _DataExportCardState extends State<DataExportCard> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return AtlasSettingsCard(
-      icon: Icons.file_download_outlined,
+      iconAsset: AtlasIcons.setExport,
       title: l10n.dataExport,
       subtitle: _busy ? l10n.dataExportBusy : l10n.dataExportSubtitle,
       onTap: _export,

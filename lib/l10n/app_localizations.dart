@@ -224,7 +224,7 @@ abstract class AppLocalizations {
   /// Settings card subtitle for Language (fantasy tone).
   ///
   /// In en, this message translates to:
-  /// **'Language, units and date format'**
+  /// **'Choose the language of your scrolls'**
   String get settingsLanguageSubtitle;
 
   /// No description provided for @regionalLength.
@@ -322,18 +322,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shows once what changed in the new version'**
   String get notifyWhatsNewSubtitle;
-
-  /// No description provided for @notifyReadNews.
-  ///
-  /// In en, this message translates to:
-  /// **'Read all the news'**
-  String get notifyReadNews;
-
-  /// No description provided for @notifyReadNewsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'App versions with their news'**
-  String get notifyReadNewsSubtitle;
 
   /// No description provided for @notifyUpdate.
   ///
@@ -442,6 +430,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suitable palette: symbols always stay next to colors'**
   String get accessibilityColorBlindSubtitle;
+
+  /// No description provided for @colorSampleSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get colorSampleSuccess;
+
+  /// No description provided for @colorSampleError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get colorSampleError;
+
+  /// No description provided for @colorSampleWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get colorSampleWarning;
+
+  /// No description provided for @colorSampleRare.
+  ///
+  /// In en, this message translates to:
+  /// **'Rare'**
+  String get colorSampleRare;
+
+  /// No description provided for @colorSampleChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get colorSampleChoice;
+
+  /// No description provided for @colorSamplesLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage types, rarities and schools of magic will appear here with the compendium.'**
+  String get colorSamplesLater;
+
+  /// No description provided for @accessibilityImagesUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Images loaded from outside (maps, portraits) are not changed.'**
+  String get accessibilityImagesUnchanged;
 
   /// No description provided for @accessibilityHighContrast.
   ///
@@ -1121,23 +1151,17 @@ abstract class AppLocalizations {
   /// **'None'**
   String get appearanceTextureNone;
 
-  /// No description provided for @appearanceCompendiumView.
-  ///
-  /// In en, this message translates to:
-  /// **'Compendium: list or grid'**
-  String get appearanceCompendiumView;
-
-  /// No description provided for @appearanceCompendiumViewSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'How to show compendium entries'**
-  String get appearanceCompendiumViewSubtitle;
-
   /// No description provided for @previewLabel.
   ///
   /// In en, this message translates to:
   /// **'Preview of the current choices'**
   String get previewLabel;
+
+  /// No description provided for @previewPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview: changes apply only after Confirm.'**
+  String get previewPending;
 
   /// No description provided for @previewTitle.
   ///
@@ -1223,30 +1247,6 @@ abstract class AppLocalizations {
   /// **'Quick numbers, light on every device'**
   String get gameplayAnimationFast2dSubtitle;
 
-  /// No description provided for @gameplayConfirmApply.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm before applying'**
-  String get gameplayConfirmApply;
-
-  /// No description provided for @gameplayConfirmApplySubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Asks before applying suggested damage or effects'**
-  String get gameplayConfirmApplySubtitle;
-
-  /// No description provided for @gameplayOptionalRules.
-  ///
-  /// In en, this message translates to:
-  /// **'Personal optional rules'**
-  String get gameplayOptionalRules;
-
-  /// No description provided for @gameplayOptionalRulesSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your rule variants, agreed with the DM'**
-  String get gameplayOptionalRulesSubtitle;
-
   /// No description provided for @applyConfirmTitle.
   ///
   /// In en, this message translates to:
@@ -1276,18 +1276,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Raise the modifier by 1'**
   String get rollModifierUp;
-
-  /// No description provided for @rollUsePhysical.
-  ///
-  /// In en, this message translates to:
-  /// **'Use my physical die this time'**
-  String get rollUsePhysical;
-
-  /// No description provided for @rollUseApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Let the app roll this time'**
-  String get rollUseApp;
 
   /// No description provided for @rollPhysical.
   ///
@@ -1444,6 +1432,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Space used: {kb} KB'**
   String dataDeviceSpace(String kb);
+
+  /// No description provided for @dataDevicePrefs.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences (appearance, language, gameplay, notifications)'**
+  String get dataDevicePrefs;
+
+  /// No description provided for @dataDeviceHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll history'**
+  String get dataDeviceHistory;
+
+  /// No description provided for @dataDeviceImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Images in memory (portraits)'**
+  String get dataDeviceImages;
+
+  /// No description provided for @dataSizeKb.
+  ///
+  /// In en, this message translates to:
+  /// **'{kb} KB'**
+  String dataSizeKb(String kb);
 
   /// No description provided for @dataDeviceBody.
   ///
@@ -2171,6 +2183,30 @@ abstract class AppLocalizations {
   /// **'Settings > Information > Report a problem: write what happened and an email for us is prepared.'**
   String get faqA10;
 
+  /// No description provided for @faqQ11.
+  ///
+  /// In en, this message translates to:
+  /// **'I changed the theme but the app stayed the same: why?'**
+  String get faqQ11;
+
+  /// No description provided for @faqA11.
+  ///
+  /// In en, this message translates to:
+  /// **'In Appearance and Accessibility your choices first change only the preview: press «Confirm» to apply them, «Cancel» to go back.'**
+  String get faqA11;
+
+  /// No description provided for @faqQ12.
+  ///
+  /// In en, this message translates to:
+  /// **'The verification email doesn\'t arrive: what should I do?'**
+  String get faqQ12;
+
+  /// No description provided for @faqA12.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the address shown on the verification page and look in your spam folder. If the address is wrong press «Change it»; otherwise «Resend email». If an error appears, the code in the box helps us understand.'**
+  String get faqA12;
+
   /// No description provided for @whatsNewTitle.
   ///
   /// In en, this message translates to:
@@ -2525,10 +2561,34 @@ abstract class AppLocalizations {
   /// **'Verify your email address'**
   String get verifyTitle;
 
+  /// No description provided for @verifySentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent an email to {email}.'**
+  String verifySentTo(String email);
+
+  /// No description provided for @verifyWrongAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong address? Change it'**
+  String get verifyWrongAddress;
+
+  /// No description provided for @verifyChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change email address'**
+  String get verifyChangeTitle;
+
+  /// No description provided for @verifySignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Your address has changed: sign in again with the new email.'**
+  String get verifySignInAgain;
+
   /// No description provided for @verifyBody.
   ///
   /// In en, this message translates to:
-  /// **'We have sent a verification email to your address.\n\nOpen it and confirm your account before entering the Tavern.'**
+  /// **'Open it and confirm your account before entering the Tavern. If you can\'t find it, check your spam folder too.'**
   String get verifyBody;
 
   /// No description provided for @verifyDone.
@@ -2666,8 +2726,20 @@ abstract class AppLocalizations {
   /// Intro text on the Language page.
   ///
   /// In en, this message translates to:
-  /// **'Choose the language of AtlasLantern. Your choice is kept on this device.'**
+  /// **'Choose the language of AtlasLantern: it applies to the whole app and to the emails we send you.'**
   String get languageIntro;
+
+  /// No description provided for @languageSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a language'**
+  String get languageSearchHint;
+
+  /// No description provided for @languageNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No language found.'**
+  String get languageNoResults;
 
   /// Name of a language, always written in that language.
   ///

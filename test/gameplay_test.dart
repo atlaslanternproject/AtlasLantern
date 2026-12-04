@@ -29,9 +29,10 @@ void main() {
     const g = GameplaySettings();
     expect(g.diceAnimation, GameplaySettings.animationFast2d);
     expect(g.vibration, isTrue);
-    expect(g.confirmApply, isTrue);
     expect(GameplaySettings.fromMap({'diceAnimation': 'boh', 'vibration': 'x'}), g);
-    final custom = g.copyWith(diceAnimation: '3d', vibration: false, confirmApply: false);
+    final custom = g.copyWith(diceAnimation: '3d', vibration: false);
+    // Il vecchio "confirmApply" salvato si ignora (conferma sempre attiva dal 04/12/2026).
+    expect(GameplaySettings.fromMap({...custom.toMap(), 'confirmApply': false}), custom);
     expect(GameplaySettings.fromMap(custom.toMap()), custom);
   });
 

@@ -4,6 +4,7 @@
 // "Cancella storico" chiede conferma e svuota l'elenco.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../../core/dice/dice_roll_format.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_palette.dart';
@@ -42,7 +43,7 @@ class _RollHistoryCardState extends ConsumerState<RollHistoryCard> {
     final l10n = context.l10n;
     final history = ref.watch(rollHistoryProvider);
     return AtlasSettingsCard(
-      icon: Icons.history,
+      iconAsset: AtlasIcons.setHistory,
       title: l10n.rollHistory,
       subtitle: l10n.rollHistoryCount(history.length),
       expanded: _open,

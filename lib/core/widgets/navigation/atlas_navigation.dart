@@ -5,7 +5,9 @@
 //   sottopagine e in "Scegli il dado" (decisione del 03/12/2026): cambia solo il
 //   contenuto a destra;
 // - tablet e computer con la scelta "Barra in basso" (Impostazioni > Aspetto >
-//   Navigazione, [preferSideBar] = false): come il telefono.
+//   Navigazione, [preferSideBar] = false): barra in basso SEMPRE visibile, anche nelle
+//   sottopagine, come la barra laterale (correzione del 04/12/2026: prima spariva
+//   appena scelta, perché Aspetto è una sottopagina).
 // Le voci sono in atlas_nav_destinations.dart.
 import 'package:flutter/material.dart';
 import '../../theme/atlas_layout.dart';
@@ -48,7 +50,8 @@ class AtlasNavigation extends StatelessWidget {
         ),
       );
     }
-    if (!mainPage) return child;
+    // Solo sul telefono le sottopagine occupano tutto lo schermo, senza barra.
+    if (!mainPage && sideWidth == 0) return child;
     return Scaffold(
       body: child,
       bottomNavigationBar: AtlasBottomBar(currentIndex: currentIndex, onTap: onTap),

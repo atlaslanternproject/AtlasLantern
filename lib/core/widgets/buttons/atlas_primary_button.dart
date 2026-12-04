@@ -7,6 +7,9 @@ import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
 import '../brand/atlas_loader.dart';
 class AtlasPrimaryButton extends StatelessWidget {
+  /// Altezza dei pulsanti grandi (anche quelli accanto, es. "Annulla" in Aspetto).
+  static const double height = 56;
+
   final String text;
   final Widget? icon;
   final VoidCallback? onPressed;
@@ -22,7 +25,7 @@ class AtlasPrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      height: 56,
+      height: height,
       child: ElevatedButton(
         onPressed: loading ? null : onPressed,
         style: ElevatedButton.styleFrom(

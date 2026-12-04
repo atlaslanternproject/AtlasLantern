@@ -691,3 +691,12 @@ Report Normative: `docs/audit/NORMATIVE-2026-12-04.md`. Play Store: `docs/decisi
 - Android: `com.atlaslantern.app`, nuova app Firebase, `google-services.json` aggiornato, MainActivity spostata. Manca lo SHA-1 della chiave del proprietario (accesso Google su Android). Guida: `docs/decisioni/PLAY-STORE-TEST-INTERNO.md`.
 - App Check: quota reCAPTCHA 10.000 verifiche/mese gratis, poi 8 $ fissi fino a 100.000 → in attesa dell'ok.
 - Controlli: analyze ok, 150 test ok, diff --check ok.
+
+
+### 04/12 A–B (parte 1) — Impostazioni riordinate (v0.38.0)
+- Valutazione: tutto con i componenti esistenti (AtlasSettingsCard, SettingsOptionTile, SettingsSearchField riusato in Lingua, RegionalSettingsSection con `kinds`); nuovi moduli unici: `appearance_draft.dart` (bozza + anteprima + Conferma/Annulla per Aspetto E Accessibilità), `color_vision_samples.dart`, `remember_me_choice.dart`, `auth_language.dart`. Test aggiornati (appearance, language, settings_menu, accessibility) + nuovi casi.
+- Spostati: Distanze/Pesi → Gameplay; Formato data → Aspetto; Compendio offline → Gameplay (in arrivo). Tolti e annotati qui: vista lista/griglia del compendio (→ filtri del compendio), "Conferma prima di applicare" (ora sempre attiva), Regole opzionali (→ impostazioni della campagna), "Leggi novità" in Notifiche (resta in Informazioni > Versione), "Questa volta uso il dado fisico".
+- Regole: freccia solo se il tocco fa qualcosa (giù = espande, destra = apre); Permessi chiusi all'apertura; 36 icone nuove in `assets/icons/ui`. Mancano icone per: elimina account, modalità principiante, termini d'uso, cestino, backup, importa, nuova versione, idea, loghi Google/Discord.
+- Corretti: barra in basso su tablet/computer anche nelle sottopagine; Rimani connesso (sul sito persistenza Firebase LOCAL/SESSION); errori dell'invio della verifica con codice; email di Firebase nella lingua dell'app; lingua al primo avvio dal dispositivo (it/en, altrimenti en).
+- Texture: costanti `_Ink` in atlas_texture.dart, ×1,5 nel tema chiaro.
+- Controlli: analyze ok, 151 test ok, IT/EN 443 = 443, diff --check ok.

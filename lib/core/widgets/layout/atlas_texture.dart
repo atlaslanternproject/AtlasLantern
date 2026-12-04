@@ -4,7 +4,8 @@
 // trasparenti per non disturbare la lettura. Disegnata una volta e messa da parte
 // (RepaintBoundary): non pesa mentre si scorre.
 // La scelta arriva da AtlasTextureScope (messo in app.dart).
-// Se la texture è troppo forte o debole: cambiare le opacità qui sotto.
+// Se la texture è troppo forte o debole: cambiare le costanti _Ink qui sotto.
+// 04/12/2026: più netta (meno sfocatura, segni più marcati) e più forte nel tema chiaro.
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../theme/atlas_palette.dart';
@@ -12,6 +13,16 @@ import '../../theme/atlas_texture_kinds.dart';
 
 export '../../theme/atlas_texture_kinds.dart';
 
+/// Forza dei segni (opacità da 0 a 1). Un solo posto per regolarla.
+class _Ink {
+  static const blotchMin = 0.02, blotchExtra = 0.03, blotchBlur = 12.0;
+  static const fiber = 0.11, fiberWidth = 0.9;
+  static const grainMin = 0.05, grainExtra = 0.09;
+  static const vein = 0.13, veinWidth = 1.0;
+
+  /// Nel tema chiaro l'inchiostro bruno su carta chiara si vede meno: ×1,5.
+  static const lightBoost = 1.5;
+}
 
 /// Texture scelta, per tutta l'app (app.dart). Senza scope: nessuna texture.
 class AtlasTextureScope extends InheritedWidget {
@@ -36,7 +47,11 @@ class AtlasTextureLayer extends StatelessWidget {
     return IgnorePointer(
       child: RepaintBoundary(
         child: CustomPaint(
-          painter: AtlasTexturePainter(kind: kind, ink: context.atlas.textureInk),
+          painter: AtlasTexturePainter(
+            kind: kind,
+            ink: context.atlas.textureInk,
+            strength: Theme.of(context).brightness == Brightness.light ? _Ink.lightBoost : 1,
+          ),
         ),
       ),
     );
@@ -44,9 +59,14 @@ class AtlasTextureLayer extends StatelessWidget {
 }
 
 class AtlasTexturePainter extends CustomPainter {
-  AtlasTexturePainter({required this.kind, required this.ink});
+  AtlasTexturePainter({required this.kind, required this.ink, this.strength = 1});
   final String kind;
   final Color ink;
+
+  /// Moltiplica tutte le opacità (tema chiaro: più forte).
+  final double strength;
+
+  Color _a(double alpha) => ink.withValues(alpha: (alpha * strength).clamp(0.0, 1.0));
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -56,14 +76,14 @@ class AtlasTexturePainter extends CustomPainter {
       // Macchie morbide + fibre corte.
       for (var i = 0; i < area / 9000; i++) {
         final paint = Paint()
-          ..color = ink.withValues(alpha: 0.015 + random.nextDouble() * 0.025)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 24);
+          ..color = _a(_Ink.blotchMin + random.nextDouble() * _Ink.blotchExtra)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, _Ink.blotchBlur);
         canvas.drawCircle(Offset(random.nextDouble() * size.width, random.nextDouble() * size.height),
             20 + random.nextDouble() * 70, paint);
       }
       final fiber = Paint()
-        ..color = ink.withValues(alpha: 0.05)
-        ..strokeWidth = 0.6;
+        ..color = _a(_Ink.fiber)
+        ..strokeWidth = _Ink.fiberWidth;
       for (var i = 0; i < area / 2500; i++) {
         final start = Offset(random.nextDouble() * size.width, random.nextDouble() * size.height);
         final angle = random.nextDouble() * math.pi;
@@ -73,13 +93,13 @@ class AtlasTexturePainter extends CustomPainter {
     } else if (kind == textureStone) {
       // Grana fine + qualche venatura.
       for (var i = 0; i < area / 260; i++) {
-        final paint = Paint()..color = ink.withValues(alpha: 0.03 + random.nextDouble() * 0.05);
+        final paint = Paint()..color = _a(_Ink.grainMin + random.nextDouble() * _Ink.grainExtra);
         canvas.drawCircle(Offset(random.nextDouble() * size.width, random.nextDouble() * size.height),
             0.4 + random.nextDouble() * 1.1, paint);
       }
       final vein = Paint()
-        ..color = ink.withValues(alpha: 0.06)
-        ..strokeWidth = 0.8
+        ..color = _a(_Ink.vein)
+        ..strokeWidth = _Ink.veinWidth
         ..style = PaintingStyle.stroke;
       for (var i = 0; i < area / 120000 + 2; i++) {
         var p = Offset(random.nextDouble() * size.width, random.nextDouble() * size.height);
@@ -94,5 +114,6 @@ class AtlasTexturePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(AtlasTexturePainter old) => old.kind != kind || old.ink != ink;
+  bool shouldRepaint(AtlasTexturePainter old) =>
+      old.kind != kind || old.ink != ink || old.strength != strength;
 }

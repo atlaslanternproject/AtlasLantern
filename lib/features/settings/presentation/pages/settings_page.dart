@@ -57,10 +57,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           AppRoutes.languageSettings),
       card(AtlasIcons.setAppearance, l10n.settingsAppearance,
           l10n.settingsAppearanceSubtitle, AppRoutes.appearanceSettings),
-      // Icona del proprietario per Accessibilità: DA RICEVERE (per ora quella di Flutter).
-      card(null, l10n.settingsAccessibility, l10n.settingsAccessibilitySubtitle,
-          AppRoutes.accessibilitySettings,
-          icon: Icons.accessibility_new),
+      card(AtlasIcons.setAccessibility, l10n.settingsAccessibility,
+          l10n.settingsAccessibilitySubtitle, AppRoutes.accessibilitySettings),
       card(AtlasIcons.setGameplay, l10n.settingsGameplay, l10n.settingsGameplaySubtitle,
           AppRoutes.gameplaySettings),
       card(AtlasIcons.setNotifications, l10n.settingsNotifications,

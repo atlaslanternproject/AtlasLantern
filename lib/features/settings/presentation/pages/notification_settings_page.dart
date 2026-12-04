@@ -5,13 +5,13 @@
 // - Email di sicurezza: solo informazione (verifica dell'email, password
 //   dimenticata, cambio email arrivano sempre: modelli di Firebase).
 // Le scelte si salvano sul dispositivo (notification_provider.dart).
+// 04/12/2026: tolto "Leggi tutte le novità" (c'è già in Informazioni > Versione).
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import '../../../../app/app_routes.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../domain/notification_settings.dart';
 import '../../provider/notification_provider.dart';
@@ -35,19 +35,14 @@ class NotificationSettingsPage extends ConsumerWidget {
       subtitle: l10n.settingsNotificationsSubtitle,
       children: [
         AtlasSettingsCard(
-          icon: Icons.new_releases_outlined,
+          iconAsset: AtlasIcons.setNews,
           title: l10n.notifyWhatsNew,
           subtitle: l10n.notifyWhatsNewSubtitle,
           onTap: () => save(n.copyWith(whatsNew: !n.whatsNew)),
           trailing: toggle(n.whatsNew, (on) => n.copyWith(whatsNew: on)),
         ),
-        AtlasSettingsCard(
-          icon: Icons.history_edu_outlined,
-          title: l10n.notifyReadNews,
-          subtitle: l10n.notifyReadNewsSubtitle,
-          onTap: () => context.push(AppRoutes.newsSettings),
-        ),
         if (kIsWeb)
+          // Icona "nuova versione": manca tra quelle del proprietario (per ora Flutter).
           AtlasSettingsCard(
             icon: Icons.system_update_alt,
             title: l10n.notifyUpdate,
@@ -56,13 +51,13 @@ class NotificationSettingsPage extends ConsumerWidget {
             trailing: toggle(n.updateNotice, (on) => n.copyWith(updateNotice: on)),
           ),
         AtlasSettingsCard(
-          icon: Icons.notifications_active_outlined,
+          iconAsset: AtlasIcons.setNotifications,
           title: l10n.notifyPush,
           subtitle: l10n.notifyPushSubtitle,
           comingSoon: true,
         ),
         AtlasSettingsCard(
-          icon: Icons.mark_email_read_outlined,
+          iconAsset: AtlasIcons.setSecurity,
           title: l10n.notifySecurityEmails,
           subtitle: l10n.notifySecurityEmailsSubtitle,
         ),

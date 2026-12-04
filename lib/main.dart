@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app/app.dart';
 import 'core/licenses/app_licenses.dart';
+import 'features/auth/data/auth_language.dart';
 import 'features/auth/data/remember_me_startup.dart';
 import 'features/settings/data/local_settings_storage.dart';
 import 'features/settings/provider/appearance_provider.dart';
@@ -38,6 +39,7 @@ void main() async {
   }
   final storage = LocalSettingsStorage();
   final language = await loadSavedLanguage(storage);
+  await syncAuthLanguage(language.languageCode); // email di Firebase nella lingua dell'app
   final appearance = await loadSavedAppearance(storage);
   final regional = await loadSavedRegional(storage);
   final gameplay = await loadSavedGameplay(storage);

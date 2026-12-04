@@ -1,19 +1,26 @@
-// Card di Impostazioni > Lingua sotto la scelta della lingua (03/12/2026):
-// Distanze (metri/piedi), Pesi (kg/libbre), Formato della data. Una sola card
-// aperta alla volta; ogni scelta si salva subito (regional_provider.dart).
+// Card delle unità e della data (03/12/2026; spostate il 04/12/2026):
+// Distanze e Pesi in Gameplay, Formato della data in Aspetto ([kinds] sceglie quali).
+// Una sola card aperta alla volta; ogni scelta si salva subito (regional_provider.dart).
 // Il sottotitolo mostra un esempio vero, fatto con il formattatore unico.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/format/atlas_formats.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_spacing.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../domain/regional_settings.dart';
 import '../../provider/regional_provider.dart';
 import 'settings_option_tile.dart';
 
 class RegionalSettingsSection extends ConsumerStatefulWidget {
-  const RegionalSettingsSection({super.key});
+  const RegionalSettingsSection({super.key, required this.kinds});
+
+  /// Quali card mostrare: 'length', 'weight', 'date'.
+  final List<String> kinds;
+
+  static const unitKinds = ['length', 'weight'];
+  static const dateKinds = ['date'];
 
   @override
   ConsumerState<RegionalSettingsSection> createState() => _RegionalSettingsSectionState();
@@ -28,7 +35,7 @@ class _RegionalSettingsSectionState extends ConsumerState<RegionalSettingsSectio
 
   Widget _card({
     required String id,
-    required IconData icon,
+    required String icon,
     required String title,
     required String current,
     required List<String> options,
@@ -37,7 +44,7 @@ class _RegionalSettingsSectionState extends ConsumerState<RegionalSettingsSectio
     required String selected,
   }) {
     return AtlasSettingsCard(
-      icon: icon,
+      iconAsset: icon,
       title: title,
       subtitle: current,
       expanded: _open == id,
@@ -63,12 +70,10 @@ class _RegionalSettingsSectionState extends ConsumerState<RegionalSettingsSectio
     final f = ref.watch(atlasFormatsProvider);
     final locale = f.locale;
     final today = DateTime.now();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _card(
+    final cards = <String, Widget>{
+      'length': _card(
           id: 'length',
-          icon: Icons.straighten,
+          icon: AtlasIcons.setDistance,
           title: l10n.regionalLength,
           current: l10n.regionalExample(f.length(_sampleFeet)),
           options: RegionalSettings.lengthUnits,
@@ -77,10 +82,9 @@ class _RegionalSettingsSectionState extends ConsumerState<RegionalSettingsSectio
           apply: (u) => r.copyWith(lengthUnit: u),
           selected: r.lengthUnit,
         ),
-        const SizedBox(height: AtlasSpacing.sm),
-        _card(
+      'weight': _card(
           id: 'weight',
-          icon: Icons.scale_outlined,
+          icon: AtlasIcons.setWeight,
           title: l10n.regionalWeight,
           current: l10n.regionalExample(f.weight(_samplePounds)),
           options: RegionalSettings.weightUnits,
@@ -89,10 +93,9 @@ class _RegionalSettingsSectionState extends ConsumerState<RegionalSettingsSectio
           apply: (u) => r.copyWith(weightUnit: u),
           selected: r.weightUnit,
         ),
-        const SizedBox(height: AtlasSpacing.sm),
-        _card(
+      'date': _card(
           id: 'date',
-          icon: Icons.calendar_month_outlined,
+          icon: AtlasIcons.setDateFormat,
           title: l10n.regionalDate,
           current: l10n.regionalExample(f.date(today)),
           options: RegionalSettings.dateFormats,
@@ -100,6 +103,15 @@ class _RegionalSettingsSectionState extends ConsumerState<RegionalSettingsSectio
           apply: (d) => r.copyWith(dateFormat: d),
           selected: r.dateFormat,
         ),
+    };
+    final shown = [for (final k in widget.kinds) cards[k]!];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < shown.length; i++) ...[
+          if (i > 0) const SizedBox(height: AtlasSpacing.sm),
+          shown[i],
+        ],
       ],
     );
   }

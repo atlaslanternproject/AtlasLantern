@@ -2,6 +2,7 @@
 // Chiede conferma nel pop-up comune; cosa si ripristina: provider/settings_reset.dart.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/widgets/feedback/atlas_popup.dart';
@@ -27,7 +28,7 @@ class ResetSettingsButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return ListTile(
-      leading: Icon(Icons.restart_alt, color: context.atlas.textSecondary),
+      leading: AtlasIcon(AtlasIcons.setReset, color: context.atlas.textSecondary),
       title: Text(
         context.l10n.settingsReset,
         style: TextStyle(color: context.atlas.textSecondary),

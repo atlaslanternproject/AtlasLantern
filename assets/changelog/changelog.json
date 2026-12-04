@@ -2,6 +2,26 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.38.0",
+      "date": "2026-12-04",
+      "it": [
+        "Aspetto e Accessibilità: anteprima con Conferma e Annulla, le modifiche valgono solo dopo Conferma.",
+        "Accessibilità: prova del daltonismo con i simboli accanto a ogni colore.",
+        "Impostazioni riordinate: nuove icone su ogni riga, voci chiuse all'apertura, niente doppioni; Distanze e Pesi in Gameplay, Formato della data in Aspetto.",
+        "Lingua: campo Cerca; al primo avvio la lingua del telefono (italiano o inglese, altrimenti inglese).",
+        "Verifica dell'email: si vede l'indirizzo, si può correggere e gli errori mostrano il codice.",
+        "Rimani connesso vale per tutti i metodi di accesso; barra in basso sul computer corretta; texture più netta."
+      ],
+      "en": [
+        "Appearance and Accessibility: preview with Confirm and Cancel, changes apply only after Confirm.",
+        "Accessibility: color-blindness test with symbols next to every color.",
+        "Settings reorganized: new icons on every row, items closed when opened, no duplicates; Distances and Weights in Gameplay, Date format in Appearance.",
+        "Language: Search field; on first launch the phone's language (Italian or English, otherwise English).",
+        "Email verification: the address is shown, it can be corrected and errors show their code.",
+        "Stay signed in works for every sign-in method; bottom bar on computer fixed; sharper texture."
+      ]
+    },
+    {
       "version": "0.37.0",
       "date": "2026-12-04",
       "it": [

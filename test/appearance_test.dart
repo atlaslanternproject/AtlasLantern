@@ -77,14 +77,27 @@ void main() {
     expect(scale, 1.0);
     expect(font, isNot('Lexend'));
 
+    // 04/12/2026: le scelte cambiano solo l'anteprima; l'app cambia con Conferma.
     // Primo interruttore = Lexend (Accessibilità, in alto).
     await tester.tap(find.byType(Switch).first);
+    await tester.pumpAndSettle();
+    expect(font, isNot('Lexend'));
+    await tester.tap(find.text('Conferma').first);
     await tester.pumpAndSettle();
     expect(font, 'Lexend');
 
     await tester.tap(find.text('Dimensione del testo'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('130 %').last);
+    await tester.pumpAndSettle();
+    expect(scale, 1.0);
+    // Annulla: la bozza torna com'era, l'app non cambia.
+    await tester.tap(find.text('Annulla').last);
+    await tester.pumpAndSettle();
+    expect(scale, 1.0);
+    await tester.tap(find.text('130 %').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Conferma').last);
     await tester.pumpAndSettle();
     expect(scale, closeTo(1.3, 0.001));
   });

@@ -1,6 +1,7 @@
 // Scheda "Su questo dispositivo" (Dati e privacy, 03/12/2026):
 // - connessione (solo sito: online/offline; altrove non si legge senza plugin);
-// - spazio usato dalle preferenze e dallo storico dei tiri;
+// - cosa c'è salvato e quanto spazio occupa, voce per voce (04/12/2026):
+//   preferenze, storico dei tiri, immagini tenute in memoria (cache);
 // - "Svuota cache": libera le immagini in memoria (ritratti) e le rilegge;
 //   NON tocca preferenze, storico, account o profilo.
 import 'package:flutter/material.dart';
@@ -12,18 +13,28 @@ import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/widgets/feedback/atlas_popup.dart';
+import '../../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../../../profile/providers/profile_photo_provider.dart';
+import '../../../provider/roll_history_provider.dart';
 
-/// Byte (circa) delle preferenze salvate sul dispositivo.
-final localDataBytesProvider = FutureProvider.autoDispose<int>((ref) async {
+/// Byte (circa) salvati sul dispositivo: (preferenze, storico dei tiri).
+final localDataBytesProvider = FutureProvider.autoDispose<(int, int)>((ref) async {
   final prefs = await SharedPreferences.getInstance();
-  var total = 0;
+  var settings = 0, history = 0;
   for (final k in prefs.getKeys()) {
-    total += k.length + '${prefs.get(k)}'.length;
+    final size = k.length + '${prefs.get(k)}'.length;
+    if (k == rollHistoryStorageKey) {
+      history += size;
+    } else {
+      settings += size;
+    }
   }
-  return total;
+  return (settings, history);
 });
+
+/// "12,3 KB" (una cifra decimale).
+String _kb(int bytes) => (bytes / 1024).toStringAsFixed(1);
 
 class DeviceDataCard extends ConsumerStatefulWidget {
   const DeviceDataCard({super.key});
@@ -41,6 +52,7 @@ class _DeviceDataCardState extends ConsumerState<DeviceDataCard> {
       ..clearLiveImages();
     ref.invalidate(profilePhotoUrlProvider);
     ref.invalidate(changelogProvider);
+    setState(() {}); // aggiorna lo spazio delle immagini
     await showAtlasMessage(context, context.l10n.dataCacheCleared, icon: Icons.cleaning_services);
   }
 
@@ -48,13 +60,20 @@ class _DeviceDataCardState extends ConsumerState<DeviceDataCard> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final online = isOnline();
-    final bytes = ref.watch(localDataBytesProvider).value ?? 0;
-    final kb = (bytes / 1024).toStringAsFixed(1);
+    final (settings, history) = ref.watch(localDataBytesProvider).value ?? (0, 0);
+    final images = PaintingBinding.instance.imageCache.currentSizeBytes;
     final style = TextStyle(color: context.atlas.textSecondary);
+    Widget line(String label, int bytes) => Padding(
+          padding: const EdgeInsets.only(bottom: AtlasSpacing.xs),
+          child: Row(children: [
+            Expanded(child: Text(label, style: style)),
+            Text(l10n.dataSizeKb(_kb(bytes)), style: style),
+          ]),
+        );
     return AtlasSettingsCard(
-      icon: Icons.storage_outlined,
+      iconAsset: AtlasIcons.setCache,
       title: l10n.dataDevice,
-      subtitle: l10n.dataDeviceSpace(kb),
+      subtitle: l10n.dataDeviceSpace(_kb(settings + history + images)),
       expanded: _open,
       onTap: () => setState(() => _open = !_open),
       children: [
@@ -64,6 +83,10 @@ class _DeviceDataCardState extends ConsumerState<DeviceDataCard> {
             const SizedBox(width: AtlasSpacing.sm),
             Expanded(child: Text(online ? l10n.dataOnline : l10n.dataOffline, style: style)),
           ]),
+        const SizedBox(height: AtlasSpacing.sm),
+        line(l10n.dataDevicePrefs, settings),
+        line(l10n.dataDeviceHistory, history),
+        line(l10n.dataDeviceImages, images),
         const SizedBox(height: AtlasSpacing.sm),
         Text(l10n.dataDeviceBody, style: style),
         const SizedBox(height: AtlasSpacing.sm),

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/config/feature_flags.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/widgets/feedback/atlas_popup.dart';
+import '../../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../../../auth/data/server_functions.dart';
 import '../../../../auth/providers/auth_controller.dart';
@@ -38,7 +39,7 @@ class SignOutAllCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     return AtlasSettingsCard(
-      icon: Icons.devices_outlined,
+      iconAsset: AtlasIcons.setSignOutAll,
       title: l10n.accountSignOutAll,
       subtitle: l10n.accountSignOutAllSubtitle,
       comingSoon: !FeatureFlags.serverFunctionsPublished,

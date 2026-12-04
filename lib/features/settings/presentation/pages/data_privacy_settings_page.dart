@@ -4,13 +4,15 @@
 // - Su questo dispositivo: connessione, spazio usato, Svuota cache;
 // - Informativa privacy (approvata) e Termini d'uso ("in arrivo" finché il
 //   proprietario non approva la bozza: FeatureFlags.termsApproved);
-// - "in arrivo": compendio offline, cestino (30 giorni), backup e importa.
+// - "in arrivo": cestino (30 giorni), backup e importa (icone: mancano, per ora Flutter).
+// 04/12/2026: compendio offline spostato in Gameplay; icone del proprietario.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/app_routes.dart';
 import '../../../../core/config/feature_flags.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../widgets/data/data_export_card.dart';
 import '../widgets/data/device_data_card.dart';
@@ -36,7 +38,7 @@ class _DataPrivacySettingsPageState extends State<DataPrivacySettingsPage> {
       subtitle: l10n.settingsDataPrivacySubtitle,
       children: [
         AtlasSettingsCard(
-          icon: Icons.info_outline,
+          iconAsset: AtlasIcons.setInformation,
           title: l10n.dataWhatWeStore,
           subtitle: l10n.dataWhatWeStoreSubtitle,
           expanded: _summaryOpen,
@@ -48,21 +50,20 @@ class _DataPrivacySettingsPageState extends State<DataPrivacySettingsPage> {
         const DataExportCard(),
         const DeviceDataCard(),
         AtlasSettingsCard(
-          icon: Icons.policy_outlined,
+          iconAsset: AtlasIcons.setPrivacy,
           title: l10n.dataPrivacyPolicy,
           subtitle: l10n.dataPrivacyPolicySubtitle,
           comingSoon: !FeatureFlags.privacyPolicyApproved,
           onTap: () => context.push(AppRoutes.privacyPolicy),
         ),
         AtlasSettingsCard(
-          icon: Icons.gavel_outlined,
+          icon: Icons.gavel_outlined, // icona "termini": manca tra quelle del proprietario
           title: l10n.dataTerms,
           subtitle: l10n.dataTermsSubtitle,
           // "In arrivo" finché il proprietario non approva la bozza.
           comingSoon: !FeatureFlags.termsApproved,
           onTap: () => context.push(AppRoutes.terms),
         ),
-        soon(Icons.cloud_off_outlined, l10n.dataOfflineCompendium, l10n.dataOfflineCompendiumSubtitle),
         soon(Icons.delete_sweep_outlined, l10n.dataTrash, l10n.dataTrashSubtitle),
         soon(Icons.backup_outlined, l10n.dataBackup, l10n.dataBackupSubtitle),
         soon(Icons.upload_file_outlined, l10n.dataImport, l10n.dataImportSubtitle),

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:atlaslantern_flutter/app/app_routes.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/storage/remember_me_storage.dart';
+import '../../data/remember_me_choice.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/buttons/atlas_discord_button.dart';
 import '../../../../core/widgets/buttons/atlas_google_button.dart';
@@ -29,7 +29,7 @@ class RegisterSocialFooter extends StatelessWidget {
         const SizedBox(height: AtlasSpacing.lg),
         AtlasGoogleButton(
           onPressed: () async {
-            await RememberMeStorage.save(rememberMe);
+            await saveRememberMeChoice(rememberMe);
             if (!context.mounted) return;
             context.go(AppRoutes.googleAuth);
           },
@@ -39,7 +39,7 @@ class RegisterSocialFooter extends StatelessWidget {
         AtlasDiscordButton(
           onPressed: discordAvailable
               ? () async {
-                  await RememberMeStorage.save(rememberMe);
+                  await saveRememberMeChoice(rememberMe);
                   await startDiscord(DiscordMode.signin);
                 }
               : null,

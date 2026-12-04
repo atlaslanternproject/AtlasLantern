@@ -118,11 +118,11 @@ void main() {
     await _pumpSettings(tester);
     await tester.tap(find.text('Gameplay'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Suoni'), 200);
-    expect(find.text('Suoni'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Modalità principiante'), 200);
+    expect(find.text('Modalità principiante'), findsOneWidget);
 
     // Pop-up comune: card al centro con "Ho capito", si chiude con il pulsante.
-    await tester.tap(find.text('Suoni'));
+    await tester.tap(find.text('Modalità principiante'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Funzionalità in arrivo'), findsOneWidget);
     expect(find.byType(SnackBar), findsNothing);
@@ -135,8 +135,8 @@ void main() {
     await _pumpSettings(tester);
     await tester.tap(find.text('Gameplay'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Suoni'), 200);
-    await tester.tap(find.text('Suoni'));
+    await tester.scrollUntilVisible(find.text('Modalità principiante'), 200);
+    await tester.tap(find.text('Modalità principiante'));
     await tester.pumpAndSettle();
     expect(find.text('Ho capito'), findsOneWidget);
     await tester.tapAt(const Offset(5, 5)); // fuori dalla card

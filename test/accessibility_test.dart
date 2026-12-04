@@ -56,6 +56,7 @@ void main() {
       if (!f.path.endsWith('.dart')) continue;
       final src = f.readAsStringSync();
       for (final m in RegExp(r'IconButton(\.\w+)?\(').allMatches(src)) {
+        if (m.group(1) == '.styleFrom') continue; // è uno stile, non un pulsante
         // Cerca "tooltip:" nelle righe successive dello stesso pulsante.
         final end = (m.start + 600).clamp(0, src.length);
         final chunk = src.substring(m.start, end);

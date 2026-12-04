@@ -71,7 +71,7 @@ class _InformationSettingsPageState
           onTap: () => context.push(AppRoutes.newsSettings),
         ),
         AtlasSettingsCard(
-          icon: Icons.quiz_outlined,
+          iconAsset: AtlasIcons.setFaq,
           title: l10n.infoFaq,
           subtitle: l10n.infoFaqSubtitle,
           onTap: () => context.push(AppRoutes.faq),
@@ -93,7 +93,7 @@ class _InformationSettingsPageState
           ],
         ),
         AtlasSettingsCard(
-          icon: Icons.description_outlined,
+          iconAsset: AtlasIcons.setLicenses,
           title: l10n.infoLicenses,
           subtitle: l10n.infoLicensesSubtitle,
           onTap: () => showLicensePage(
@@ -103,32 +103,32 @@ class _InformationSettingsPageState
           ),
         ),
         AtlasSettingsCard(
-          icon: Icons.mail_outline,
+          iconAsset: AtlasIcons.setEmail,
           title: l10n.infoContact,
           subtitle: supportEmailAddress,
           onTap: () => openSupportEmail(Uri(scheme: 'mailto', path: supportEmailAddress)),
         ),
         AtlasSettingsCard(
-          icon: Icons.bug_report_outlined,
+          iconAsset: AtlasIcons.setReport,
           title: l10n.supportBug,
           subtitle: l10n.supportBugSubtitle,
           onTap: () => form(SupportKind.bug),
         ),
         AtlasSettingsCard(
-          icon: Icons.lightbulb_outline,
+          icon: Icons.lightbulb_outline, // icona "idea": manca tra quelle del proprietario
           title: l10n.supportIdea,
           subtitle: l10n.supportIdeaSubtitle,
           onTap: () => form(SupportKind.idea),
         ),
         if (ref.watch(devModeProvider).enabled)
           AtlasSettingsCard(
-            icon: Icons.developer_mode,
+            iconAsset: AtlasIcons.setDeveloper,
             title: l10n.devMode,
             subtitle: l10n.devModeSubtitle,
             onTap: () => context.push(AppRoutes.developer),
           ),
         AtlasSettingsCard(
-          icon: Icons.shield_outlined,
+          iconAsset: AtlasIcons.setSecurity,
           title: l10n.supportSecurity,
           subtitle: l10n.supportSecuritySubtitle,
           onTap: () => form(SupportKind.security),

@@ -10,6 +10,10 @@ import '../../profile/providers/user_provider.dart';
 import '../data/repositories/auth_repository.dart';
 import 'auth_provider.dart';
 
+/// Codice dell'errore dell'invio della verifica alla registrazione (es. auth/...),
+/// mostrato una volta dalla pagina "Verifica la tua email".
+String? verificationSendError;
+
 final authControllerProvider = Provider<AuthController>((ref) {
   return AuthController(
     ref.watch(authRepositoryProvider),
@@ -53,7 +57,15 @@ class AuthController {
       email: email.trim(),
       password: password,
     );
-    await credential.user?.sendEmailVerification();
+    // 04/12/2026: se l'invio fallisce l'account resta creato; il codice dell'errore
+    // si mostra nella pagina di verifica (prima si perdeva: "l'email non arriva").
+    try {
+      await credential.user?.sendEmailVerification();
+      verificationSendError = null;
+    } on FirebaseAuthException catch (e) {
+      verificationSendError = 'auth/${e.code}';
+      debugPrint('Invio verifica non riuscito: ${e.code}');
+    }
     try {
       await _userRepository.createUsername(username: username);
     } on UsernameException catch (e) {

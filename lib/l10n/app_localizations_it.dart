@@ -72,7 +72,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsLanguage => 'Lingua';
 
   @override
-  String get settingsLanguageSubtitle => 'Lingua, unità di misura e formato della data';
+  String get settingsLanguageSubtitle => 'Scegli la lingua delle tue pergamene';
 
   @override
   String get regionalLength => 'Distanze';
@@ -123,12 +123,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get notifyWhatsNewSubtitle => 'Mostra una volta cosa è cambiato nella nuova versione';
-
-  @override
-  String get notifyReadNews => 'Leggi tutte le novità';
-
-  @override
-  String get notifyReadNewsSubtitle => 'Le versioni dell\'app con le loro novità';
 
   @override
   String get notifyUpdate => 'Nuova versione disponibile';
@@ -183,6 +177,27 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get accessibilityColorBlindSubtitle => 'Tavolozza adatta: i simboli restano sempre accanto ai colori';
+
+  @override
+  String get colorSampleSuccess => 'Riuscito';
+
+  @override
+  String get colorSampleError => 'Errore';
+
+  @override
+  String get colorSampleWarning => 'Avviso';
+
+  @override
+  String get colorSampleRare => 'Raro';
+
+  @override
+  String get colorSampleChoice => 'Scelta';
+
+  @override
+  String get colorSamplesLater => 'Tipi di danno, rarità e scuole di magia compariranno qui con il compendio.';
+
+  @override
+  String get accessibilityImagesUnchanged => 'Le immagini caricate da fuori (mappe, ritratti) non vengono modificate.';
 
   @override
   String get accessibilityHighContrast => 'Alto contrasto';
@@ -540,13 +555,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appearanceTextureNone => 'Nessuna';
 
   @override
-  String get appearanceCompendiumView => 'Compendio: elenco o griglia';
-
-  @override
-  String get appearanceCompendiumViewSubtitle => 'Come vedere le voci del compendio';
-
-  @override
   String get previewLabel => 'Anteprima delle scelte attuali';
+
+  @override
+  String get previewPending => 'Anteprima: le modifiche valgono solo dopo Conferma.';
 
   @override
   String get previewTitle => 'Anteprima';
@@ -591,18 +603,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get gameplayAnimationFast2dSubtitle => 'Numeri rapidi, leggera su ogni dispositivo';
 
   @override
-  String get gameplayConfirmApply => 'Conferma prima di applicare';
-
-  @override
-  String get gameplayConfirmApplySubtitle => 'Chiede conferma prima di applicare danni o effetti suggeriti';
-
-  @override
-  String get gameplayOptionalRules => 'Regole opzionali personali';
-
-  @override
-  String get gameplayOptionalRulesSubtitle => 'Le tue varianti delle regole, decise con il DM';
-
-  @override
   String get applyConfirmTitle => 'Applicare?';
 
   @override
@@ -616,12 +616,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get rollModifierUp => 'Aggiungi 1 al modificatore';
-
-  @override
-  String get rollUsePhysical => 'Questa volta uso il dado fisico';
-
-  @override
-  String get rollUseApp => 'Questa volta tira l\'app';
 
   @override
   String get rollPhysical => 'Dado fisico';
@@ -714,6 +708,20 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String dataDeviceSpace(String kb) {
     return 'Spazio usato: $kb KB';
+  }
+
+  @override
+  String get dataDevicePrefs => 'Preferenze (aspetto, lingua, gameplay, notifiche)';
+
+  @override
+  String get dataDeviceHistory => 'Storico dei tiri';
+
+  @override
+  String get dataDeviceImages => 'Immagini in memoria (ritratti)';
+
+  @override
+  String dataSizeKb(String kb) {
+    return '$kb KB';
   }
 
   @override
@@ -1088,6 +1096,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA10 => 'Impostazioni > Informazioni > Segnala un problema: scrivi cosa è successo e si prepara un\'email per noi.';
 
   @override
+  String get faqQ11 => 'Ho cambiato il tema ma l\'app è rimasta uguale: perché?';
+
+  @override
+  String get faqA11 => 'In Aspetto e Accessibilità le scelte cambiano prima solo l\'anteprima: premi «Conferma» per applicarle, «Annulla» per tornare indietro.';
+
+  @override
+  String get faqQ12 => 'Non mi arriva l\'email di verifica: cosa faccio?';
+
+  @override
+  String get faqA12 => 'Controlla l\'indirizzo scritto nella pagina di verifica e guarda nello spam. Se l\'indirizzo è sbagliato premi «Cambialo»; altrimenti «Reinvia email». Se compare un errore, il codice nel riquadro ci aiuta a capire.';
+
+  @override
   String whatsNewTitle(String version) {
     return 'Novità della versione $version';
   }
@@ -1273,7 +1293,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get verifyTitle => 'Verifica il tuo indirizzo email';
 
   @override
-  String get verifyBody => 'Abbiamo inviato una email di verifica al tuo indirizzo.\n\nAprila e conferma il tuo account prima di entrare nella Taverna.';
+  String verifySentTo(String email) {
+    return 'Abbiamo inviato un\'email a $email.';
+  }
+
+  @override
+  String get verifyWrongAddress => 'Hai sbagliato indirizzo? Cambialo';
+
+  @override
+  String get verifyChangeTitle => 'Cambia indirizzo email';
+
+  @override
+  String get verifySignInAgain => 'L\'indirizzo è cambiato: accedi di nuovo con la nuova email.';
+
+  @override
+  String get verifyBody => 'Aprila e conferma il tuo account prima di entrare nella Taverna. Se non la trovi, guarda anche nello spam.';
 
   @override
   String get verifyDone => 'Ho verificato';
@@ -1352,7 +1386,13 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get languageIntro => 'Scegli la lingua di AtlasLantern. La scelta resta su questo dispositivo.';
+  String get languageIntro => 'Scegli la lingua di AtlasLantern: vale per tutta l\'app e per le email che ti mandiamo.';
+
+  @override
+  String get languageSearchHint => 'Cerca una lingua';
+
+  @override
+  String get languageNoResults => 'Nessuna lingua trovata.';
 
   @override
   String languageName(String languageCode) {

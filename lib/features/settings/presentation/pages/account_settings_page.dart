@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/widgets/feedback/atlas_error_box.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../../auth/data/discord_redirect_startup.dart';
 import '../../../auth/providers/access_provider.dart';
@@ -64,7 +65,7 @@ class _AccountSettingsPageState extends ConsumerState<AccountSettingsPage> {
                 ?.copyWith(color: context.atlas.textMuted),
           ),
         AtlasSettingsCard(
-          icon: Icons.alternate_email,
+          iconAsset: AtlasIcons.setEmail,
           title: l10n.accountEmail,
           subtitle: '$email · ${verified ? l10n.accountEmailVerified : l10n.accountEmailNotVerified}',
           expanded: _open == 'email',
@@ -74,7 +75,7 @@ class _AccountSettingsPageState extends ConsumerState<AccountSettingsPage> {
           ],
         ),
         AtlasSettingsCard(
-          icon: Icons.key_outlined,
+          iconAsset: AtlasIcons.setPassword,
           title: l10n.accountPassword,
           subtitle: l10n.accountPasswordSubtitle,
           expanded: _open == 'password',
@@ -87,7 +88,7 @@ class _AccountSettingsPageState extends ConsumerState<AccountSettingsPage> {
           ],
         ),
         AtlasSettingsCard(
-          icon: Icons.link,
+          iconAsset: AtlasIcons.setSignInMethods,
           title: l10n.accountLinkedAccounts,
           subtitle: l10n.accountLinkedAccountsSubtitle,
           expanded: _open == 'linked',
@@ -96,6 +97,7 @@ class _AccountSettingsPageState extends ConsumerState<AccountSettingsPage> {
         ),
         // Serve la funzione sul server (revoca degli accessi): sign_out_all_card.dart.
         const SignOutAllCard(),
+        // Icona "elimina account": manca tra quelle del proprietario (per ora Flutter).
         AtlasSettingsCard(
           icon: Icons.delete_outline,
           title: l10n.accountDelete,

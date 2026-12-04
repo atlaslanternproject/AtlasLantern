@@ -13,7 +13,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:atlaslantern_flutter/features/auth/providers/auth_controller.dart';
 import 'package:atlaslantern_flutter/features/profile/domain/username_rules.dart';
 import 'package:atlaslantern_flutter/features/profile/presentation/username_error_text.dart';
-import '../../../../core/storage/remember_me_storage.dart';
+import '../../data/remember_me_choice.dart';
 import 'register_social_footer.dart';
 import 'remember_me_checkbox.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
@@ -134,7 +134,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                 return;
               }
               try {
-                await RememberMeStorage.save(rememberMe);
+                await saveRememberMeChoice(rememberMe);
                 // Dopo la registrazione il router porta alla verifica dell'email.
                 await ref
                     .read(authControllerProvider)

@@ -20,7 +20,7 @@ import '../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../../core/widgets/common/atlas_divider.dart';
 import '../../../../core/widgets/inputs/atlas_password_field.dart';
 import '../../../../core/widgets/inputs/atlas_text_field.dart';
-import '../../../../core/storage/remember_me_storage.dart';
+import '../../data/remember_me_choice.dart';
 import '../../../../app/app_routes.dart';
 import 'password_reset_dialog.dart';
 import 'remember_me_checkbox.dart';
@@ -85,7 +85,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
       loginErrorCode = null;
     });
     try {
-      await RememberMeStorage.save(rememberMe);
+      await saveRememberMeChoice(rememberMe);
       // Dopo il login la pagina giusta (Home o verifica email) la sceglie il router.
       await ref.read(authControllerProvider).login(
             email: emailController.text,
@@ -189,7 +189,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           AtlasGoogleButton(
             onPressed: () async {
               // "Rimani connesso" vale anche per Google (prima non veniva salvato).
-              await RememberMeStorage.save(rememberMe);
+              await saveRememberMeChoice(rememberMe);
               if (!context.mounted) return;
               context.go(AppRoutes.googleAuth);
             },
@@ -198,7 +198,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           AtlasDiscordButton(
             onPressed: discordAvailable
                 ? () async {
-                    await RememberMeStorage.save(rememberMe);
+                    await saveRememberMeChoice(rememberMe);
                     await startDiscord(DiscordMode.signin);
                   }
                 : null,

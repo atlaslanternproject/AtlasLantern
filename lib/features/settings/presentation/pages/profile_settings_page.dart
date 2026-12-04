@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/config/feature_flags.dart';
 import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../provider/account_provider.dart';
 import '../widgets/account/bio_editor.dart';
@@ -33,7 +34,7 @@ class _ProfileSettingsPageState extends ConsumerState<ProfileSettingsPage> {
       subtitle: l10n.settingsProfileSubtitle,
       children: [
         AtlasSettingsCard(
-          icon: Icons.badge_outlined,
+          iconAsset: AtlasIcons.setProfile,
           title: l10n.profileUsername,
           subtitle: username == null
               ? l10n.profileUsernameSubtitle
@@ -45,16 +46,16 @@ class _ProfileSettingsPageState extends ConsumerState<ProfileSettingsPage> {
               : () => showChangeUsernameDialog(context, username),
         ),
         AtlasSettingsCard(
-          icon: Icons.account_circle_outlined,
+          iconAsset: AtlasIcons.setPortrait,
           title: l10n.profilePhoto,
           subtitle: l10n.profilePhotoSubtitle,
-          // Attivo solo con Cloud Storage acceso e regole pubblicate.
+          // Sempre aperto, senza freccia (04/12/2026). Attivo con Storage e regole pubblicate.
           comingSoon: !FeatureFlags.profilePhotoEnabled,
           expanded: true,
           children: const [ProfilePhotoSection()],
         ),
         AtlasSettingsCard(
-          icon: Icons.notes_outlined,
+          iconAsset: AtlasIcons.setBio,
           title: l10n.profileBio,
           subtitle: bio.isEmpty ? l10n.profileBioSubtitle : bio,
           // Serve la regola V2 di firestore.rules (da pubblicare con ok).

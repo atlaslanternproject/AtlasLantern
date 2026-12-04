@@ -72,7 +72,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguage => 'Language';
 
   @override
-  String get settingsLanguageSubtitle => 'Language, units and date format';
+  String get settingsLanguageSubtitle => 'Choose the language of your scrolls';
 
   @override
   String get regionalLength => 'Distances';
@@ -123,12 +123,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifyWhatsNewSubtitle => 'Shows once what changed in the new version';
-
-  @override
-  String get notifyReadNews => 'Read all the news';
-
-  @override
-  String get notifyReadNewsSubtitle => 'App versions with their news';
 
   @override
   String get notifyUpdate => 'New version available';
@@ -183,6 +177,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accessibilityColorBlindSubtitle => 'Suitable palette: symbols always stay next to colors';
+
+  @override
+  String get colorSampleSuccess => 'Success';
+
+  @override
+  String get colorSampleError => 'Error';
+
+  @override
+  String get colorSampleWarning => 'Warning';
+
+  @override
+  String get colorSampleRare => 'Rare';
+
+  @override
+  String get colorSampleChoice => 'Selected';
+
+  @override
+  String get colorSamplesLater => 'Damage types, rarities and schools of magic will appear here with the compendium.';
+
+  @override
+  String get accessibilityImagesUnchanged => 'Images loaded from outside (maps, portraits) are not changed.';
 
   @override
   String get accessibilityHighContrast => 'High contrast';
@@ -540,13 +555,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceTextureNone => 'None';
 
   @override
-  String get appearanceCompendiumView => 'Compendium: list or grid';
-
-  @override
-  String get appearanceCompendiumViewSubtitle => 'How to show compendium entries';
-
-  @override
   String get previewLabel => 'Preview of the current choices';
+
+  @override
+  String get previewPending => 'Preview: changes apply only after Confirm.';
 
   @override
   String get previewTitle => 'Preview';
@@ -591,18 +603,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gameplayAnimationFast2dSubtitle => 'Quick numbers, light on every device';
 
   @override
-  String get gameplayConfirmApply => 'Confirm before applying';
-
-  @override
-  String get gameplayConfirmApplySubtitle => 'Asks before applying suggested damage or effects';
-
-  @override
-  String get gameplayOptionalRules => 'Personal optional rules';
-
-  @override
-  String get gameplayOptionalRulesSubtitle => 'Your rule variants, agreed with the DM';
-
-  @override
   String get applyConfirmTitle => 'Apply?';
 
   @override
@@ -616,12 +616,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rollModifierUp => 'Raise the modifier by 1';
-
-  @override
-  String get rollUsePhysical => 'Use my physical die this time';
-
-  @override
-  String get rollUseApp => 'Let the app roll this time';
 
   @override
   String get rollPhysical => 'Physical die';
@@ -714,6 +708,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String dataDeviceSpace(String kb) {
     return 'Space used: $kb KB';
+  }
+
+  @override
+  String get dataDevicePrefs => 'Preferences (appearance, language, gameplay, notifications)';
+
+  @override
+  String get dataDeviceHistory => 'Roll history';
+
+  @override
+  String get dataDeviceImages => 'Images in memory (portraits)';
+
+  @override
+  String dataSizeKb(String kb) {
+    return '$kb KB';
   }
 
   @override
@@ -1088,6 +1096,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqA10 => 'Settings > Information > Report a problem: write what happened and an email for us is prepared.';
 
   @override
+  String get faqQ11 => 'I changed the theme but the app stayed the same: why?';
+
+  @override
+  String get faqA11 => 'In Appearance and Accessibility your choices first change only the preview: press «Confirm» to apply them, «Cancel» to go back.';
+
+  @override
+  String get faqQ12 => 'The verification email doesn\'t arrive: what should I do?';
+
+  @override
+  String get faqA12 => 'Check the address shown on the verification page and look in your spam folder. If the address is wrong press «Change it»; otherwise «Resend email». If an error appears, the code in the box helps us understand.';
+
+  @override
   String whatsNewTitle(String version) {
     return 'What\'s new in $version';
   }
@@ -1273,7 +1293,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verifyTitle => 'Verify your email address';
 
   @override
-  String get verifyBody => 'We have sent a verification email to your address.\n\nOpen it and confirm your account before entering the Tavern.';
+  String verifySentTo(String email) {
+    return 'We sent an email to $email.';
+  }
+
+  @override
+  String get verifyWrongAddress => 'Wrong address? Change it';
+
+  @override
+  String get verifyChangeTitle => 'Change email address';
+
+  @override
+  String get verifySignInAgain => 'Your address has changed: sign in again with the new email.';
+
+  @override
+  String get verifyBody => 'Open it and confirm your account before entering the Tavern. If you can\'t find it, check your spam folder too.';
 
   @override
   String get verifyDone => 'I have verified it';
@@ -1352,7 +1386,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get languageIntro => 'Choose the language of AtlasLantern. Your choice is kept on this device.';
+  String get languageIntro => 'Choose the language of AtlasLantern: it applies to the whole app and to the emails we send you.';
+
+  @override
+  String get languageSearchHint => 'Search a language';
+
+  @override
+  String get languageNoResults => 'No language found.';
 
   @override
   String languageName(String languageCode) {

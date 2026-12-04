@@ -1,21 +1,25 @@
-// Sottopagina Impostazioni > Gameplay (03/12/2026).
+// Sottopagina Impostazioni > Gameplay (03/12/2026; riordinata il 04/12/2026).
 // In alto la modalità di lancio, la scelta del dado e la prova del tiro
-// (GameplayModule, modulo dadi approvato: dettaglio del tiro, critico/fallimento
-// e dado fisico per tiro aggiunti su richiesta del proprietario).
-// Sotto: animazione dei dadi (3D o 2D veloce), vibrazione, conferma prima di
-// applicare danni o effetti, storico dei tiri; "in arrivo": regole opzionali
-// personali, suoni, modalità principiante.
+// (GameplayModule, modulo dadi approvato).
+// Sotto: animazione dei dadi (3D o 2D veloce), vibrazione, storico dei tiri,
+// Distanze e Pesi (spostati da Lingua), compendio offline e modalità principiante
+// "in arrivo".
+// Tolti il 04/12/2026 (annotato in docs/PROGRESS.md): "Conferma prima di applicare"
+// (ora sempre attiva) e "Regole opzionali" (andranno nelle impostazioni della
+// campagna); Suoni va in Notifiche.
 // Le scelte si salvano sul dispositivo (gameplay_provider.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../domain/gameplay_settings.dart';
 import '../../provider/gameplay_provider.dart';
 import '../widgets/gameplay/gameplay_module.dart';
 import '../widgets/gameplay/roll_history_card.dart';
+import '../widgets/regional_settings_section.dart';
 import '../widgets/settings_option_tile.dart';
 import '../widgets/settings_subpage.dart';
 
@@ -37,18 +41,13 @@ class _GameplaySettingsPageState extends ConsumerState<GameplaySettingsPage> {
     final g = ref.watch(gameplayProvider);
     String animationName(String a) =>
         a == GameplaySettings.animation3d ? l10n.gameplayAnimation3d : l10n.gameplayAnimationFast2d;
-    Widget toggle(bool value, GameplaySettings Function(bool) change) => Switch(
-          value: value,
-          activeThumbColor: context.atlas.primary,
-          onChanged: (on) => _save(change(on)),
-        );
     return SettingsSubpage(
       title: l10n.settingsGameplay,
       subtitle: l10n.settingsGameplaySubtitle,
       children: [
         const GameplayModule(),
         AtlasSettingsCard(
-          icon: Icons.view_in_ar_outlined,
+          iconAsset: AtlasIcons.setDice,
           title: l10n.gameplayAnimation,
           subtitle: animationName(g.diceAnimation),
           expanded: _animationOpen,
@@ -69,32 +68,25 @@ class _GameplaySettingsPageState extends ConsumerState<GameplaySettingsPage> {
           ],
         ),
         AtlasSettingsCard(
-          icon: Icons.vibration,
+          iconAsset: AtlasIcons.setVibration,
           title: l10n.gameplayVibration,
           subtitle: l10n.gameplayVibrationSubtitle,
           onTap: () => _save(g.copyWith(vibration: !g.vibration)),
-          trailing: toggle(g.vibration, (on) => g.copyWith(vibration: on)),
-        ),
-        AtlasSettingsCard(
-          icon: Icons.fact_check_outlined,
-          title: l10n.gameplayConfirmApply,
-          subtitle: l10n.gameplayConfirmApplySubtitle,
-          onTap: () => _save(g.copyWith(confirmApply: !g.confirmApply)),
-          trailing: toggle(g.confirmApply, (on) => g.copyWith(confirmApply: on)),
+          trailing: Switch(
+            value: g.vibration,
+            activeThumbColor: context.atlas.primary,
+            onChanged: (on) => _save(g.copyWith(vibration: on)),
+          ),
         ),
         const RollHistoryCard(),
+        const RegionalSettingsSection(kinds: RegionalSettingsSection.unitKinds),
         AtlasSettingsCard(
-          icon: Icons.rule_folder_outlined,
-          title: l10n.gameplayOptionalRules,
-          subtitle: l10n.gameplayOptionalRulesSubtitle,
+          iconAsset: AtlasIcons.setOffline,
+          title: l10n.dataOfflineCompendium,
+          subtitle: l10n.dataOfflineCompendiumSubtitle,
           comingSoon: true,
         ),
-        AtlasSettingsCard(
-          icon: Icons.volume_up_outlined,
-          title: l10n.gameplaySounds,
-          subtitle: l10n.gameplaySoundsSubtitle,
-          comingSoon: true,
-        ),
+        // Icona "modalità principiante": manca tra quelle del proprietario (per ora Flutter).
         AtlasSettingsCard(
           icon: Icons.school_outlined,
           title: l10n.gameplayBeginnerMode,
