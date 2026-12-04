@@ -3,6 +3,7 @@
 Ripartenza: leggere prima `CLAUDE.md`, poi l'ultima tappa qui sotto.
 
 ## Stato attuale
+- **04/12/2026 — SCALETTA AGGIORNATA (prevale sulle roadmap più vecchie qui sotto):** Uniformità (fatta) → 2. Riordino dadi (fatto) → 2b. Impostazioni complete (in corso: correzioni delle prove del 04/12) → 3. Normative → 4. Progetto database → 5. Motore di base → 6. Struttura del compendio → 7. Contenuti dal basso verso l'alto → personaggi. Stato in parole semplici: `docs/manuale/STATO-DEL-PROGETTO.md`; manuale `docs/manuale/MANUALE.md`; guida di stile `docs/manuale/GUIDA-STILE.md`; decisioni del Questionario 7: `docs/decisioni/QUESTIONARIO-7.md`.
 - **01/12/2026 — NUOVO ORDINE DI LAVORO e passaggio dalla chat: leggere `docs/decisioni/PASSAGGIO-2026-12-01.md`** (impostazioni → compendio con motore delle regole → resto; icone create in `assets/models/items/`; percorso Flutter di VS Code da correggere). Prevale su "Prossima tappa proposta" qui sotto.
 - Branch di lavoro: `setup/base-lavoro` (da `main`, commit `d3cd794`).
 - **PROGETTO IN PAUSA dal 24/11/2026**: il proprietario chiude prima Amaterasu Trip. Si riparte dal Passo 1 (meglio dall'estensione Claude di VS Code).
