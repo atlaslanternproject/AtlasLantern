@@ -7,6 +7,42 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:960894262813:android:08fd23b2c4fa318d01b0f4",
+        "android_client_info": {
+          "package_name": "com.atlaslantern.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "960894262813-mqm7r51pqau6ka3s92ti8ouig9fg935t.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8gHvyd1mO5yMKpZ8BWAO2ZS82LgvjKcs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "960894262813-mqm7r51pqau6ka3s92ti8ouig9fg935t.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "960894262813-v9l6f93nn95c7rpsksl0f9p0o3kb0ibo.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.atlaslanternFlutter"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:960894262813:android:699928efbb7cc7e101b0f4",
         "android_client_info": {
           "package_name": "com.example.atlaslantern_flutter"

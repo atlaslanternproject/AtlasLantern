@@ -6,6 +6,7 @@ const admin = require('firebase-admin');
 
 exports.cleanupDeletedUser = functions
   .region('europe-west1')
+  .runWith({ maxInstances: 2 }) // stesso limite delle altre funzioni
   .auth.user()
   .onDelete(async (user) => {
     const links = await admin.firestore().collection('discordLinks').where('uid', '==', user.uid).get();

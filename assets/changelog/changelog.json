@@ -2,6 +2,22 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.37.0",
+      "date": "2026-12-04",
+      "it": [
+        "Accesso con Discord, Esci da tutti i dispositivi e Biografia del profilo ora attivi.",
+        "Eliminando l'account si cancellano anche le preferenze e lo storico dei tiri su questo dispositivo.",
+        "Dopo un cambio email il profilo usa subito l'indirizzo nuovo.",
+        "Il sito non scarica più nulla dai server di Google per disegnare l'app."
+      ],
+      "en": [
+        "Discord sign-in, Sign out of all devices and profile Bio are now active.",
+        "Deleting your account also clears preferences and roll history on this device.",
+        "After an email change the profile uses the new address right away.",
+        "The website no longer downloads anything from Google servers to draw the app."
+      ]
+    },
+    {
       "version": "0.36.1",
       "date": "2026-12-04",
       "it": [

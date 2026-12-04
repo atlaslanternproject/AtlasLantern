@@ -683,3 +683,11 @@ Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefon
 7. Informazioni: FAQ, Crediti, Segnala un problema di sicurezza (apre l'email).
 8. Informazioni: 7 tocchi sul logo → "in arrivo" (modalità sviluppatore spenta finché il server non è pubblicato).
 Report Normative: `docs/audit/NORMATIVE-2026-12-04.md`. Play Store: `docs/decisioni/PLAY-STORE-TEST-INTERNO.md`.
+
+
+### Approvazioni del 04/12 — server, regole V2, normative, Android (v0.37.0)
+- Valutazione: interruttori già pronti (`serverFunctionsPublished`, `accountRulesV2Published`) → accesi dopo la pubblicazione; riusato `resetAllSettings` (ora anche con il container) per `clearDeviceDataAfterDeletion`; nuovo `_alignEmail` dentro l'ascolto del profilo esistente (scrive solo se diversa). Test: nuovo `delete_device_data_test.dart`, regole 59/59 + Storage 11/11 sull'emulatore.
+- Pubblicato: 4 funzioni (europe-west1, max 2 istanze anche per `cleanupDeletedUser`), pulizia immagini a 1 giorno, regole Firestore V2. Sito con `--no-web-resources-cdn` (regola in CLAUDE.md). LICENSE "tutti i diritti riservati" (Amaterasu non ha il file: stessa sostanza).
+- Android: `com.atlaslantern.app`, nuova app Firebase, `google-services.json` aggiornato, MainActivity spostata. Manca lo SHA-1 della chiave del proprietario (accesso Google su Android). Guida: `docs/decisioni/PLAY-STORE-TEST-INTERNO.md`.
+- App Check: quota reCAPTCHA 10.000 verifiche/mese gratis, poi 8 $ fissi fino a 100.000 → in attesa dell'ok.
+- Controlli: analyze ok, 150 test ok, diff --check ok.

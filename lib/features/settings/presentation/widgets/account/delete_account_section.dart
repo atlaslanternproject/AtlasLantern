@@ -15,6 +15,7 @@ import '../../../../../core/config/feature_flags.dart';
 import '../../../../auth/providers/auth_controller.dart';
 import '../../../../profile/providers/profile_photo_provider.dart';
 import '../../../domain/account_access.dart';
+import '../../../provider/settings_reset.dart';
 
 class DeleteAccountSection extends ConsumerStatefulWidget {
   const DeleteAccountSection({super.key, required this.hasPassword});
@@ -54,6 +55,8 @@ class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
       _deleting = true;
       _error = null;
     });
+    // Preso PRIMA: dopo l'eliminazione la pagina può chiudersi (router → login).
+    final container = ProviderScope.containerOf(context, listen: false);
     try {
       await ref.read(authControllerProvider).deleteAccount(
             password: widget.hasPassword ? _password.text : null,
@@ -62,6 +65,8 @@ class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
                 ? ref.read(profilePhotoRepositoryProvider).deletePhoto
                 : null,
           );
+      // Anche le preferenze e lo storico sul dispositivo (scelta del 04/12/2026).
+      await clearDeviceDataAfterDeletion(container);
       // Il router porta al login appena l'utente non c'è più.
     } on FirebaseAuthException catch (e) {
       debugPrint('ELIMINA ACCOUNT ERRORE: ${e.code}');

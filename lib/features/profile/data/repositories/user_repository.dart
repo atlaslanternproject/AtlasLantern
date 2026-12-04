@@ -71,7 +71,21 @@ class UserRepository {
         .collection(_players)
         .doc(uid)
         .snapshots()
-        .map((doc) => doc.exists);
+        .map((doc) {
+          _alignEmail(doc);
+          return doc.exists;
+        });
+  }
+
+  /// V2 (04/12/2026): dopo un cambio email il profilo teneva quella vecchia.
+  /// Si aggiorna SOLO se è diversa da quella dell'accesso: una scrittura, poi
+  /// il prossimo aggiornamento trova le email uguali e non scrive più.
+  /// Se fallisce (es. senza rete) si riprova al prossimo avvio: nessun errore all'utente.
+  void _alignEmail(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final email = _auth.currentUser?.email;
+    if (!FeatureFlags.accountRulesV2Published || !doc.exists || email == null) return;
+    if (doc.data()?['email'] == email) return;
+    doc.reference.update({'email': email}).catchError((Object _) {});
   }
 
   Future<String?> getUsernameFromUid({required String uid}) async {

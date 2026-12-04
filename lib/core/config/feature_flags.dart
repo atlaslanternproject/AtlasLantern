@@ -20,12 +20,12 @@ class FeatureFlags {
   /// Funzioni sul server (functions/): Discord, "Esci da tutti i dispositivi",
   /// controllo della modalità sviluppatore. true dopo l'ok del proprietario E
   /// `firebase deploy --only functions`. Finché è false: voci "in arrivo".
-  static const bool serverFunctionsPublished = false;
+  static const bool serverFunctionsPublished = true; // pubblicate il 04/12/2026 (ok del proprietario)
 
   /// Regole Firestore V2 (firestore.rules, prove 41-54 sull'emulatore): bio del
   /// profilo, email allineata, impostazioni salvate sull'account.
   /// true dopo l'ok del proprietario E `firebase deploy --only firestore:rules`.
-  static const bool accountRulesV2Published = false;
+  static const bool accountRulesV2Published = true; // pubblicate il 04/12/2026 dopo l'emulatore (59/59)
 
   /// Termini d'uso: bozza da approvare (docs/decisioni/TERMINI-BOZZA.md, testo
   /// in termsBody). true dopo l'ok del proprietario sul testo.

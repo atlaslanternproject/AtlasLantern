@@ -1,7 +1,7 @@
 // Build Android. Firma per il Play Store (04/12/2026): se esiste android/key.properties
 // (MAI nel repository: è in android/.gitignore) si firma con la chiave di caricamento
 // del proprietario; altrimenti con la chiave di prova (build locali e prove).
-// applicationId: resta com.example... finché il proprietario non sceglie quello definitivo.
+// applicationId: com.atlaslantern.app (scelto dal proprietario il 04/12/2026; NON si cambia più dopo il primo caricamento sullo store).
 import java.util.Properties
 
 val keyProperties = Properties().apply {
@@ -18,7 +18,7 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 android {
-    namespace = "com.example.atlaslantern_flutter"
+    namespace = "com.atlaslantern.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -28,7 +28,7 @@ android {
     }
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.atlaslantern_flutter"
+        applicationId = "com.atlaslantern.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

@@ -2,7 +2,7 @@
 // canale "atlas/device_settings": il metodo "open" apre la pagina di AtlasLantern
 // nelle Impostazioni del telefono (permessi, notifiche). Lo chiama
 // lib/core/platform/device_settings.dart. Nessun permesso nuovo.
-package com.example.atlaslantern_flutter
+package com.atlaslantern.app
 
 import android.content.Intent
 import android.net.Uri

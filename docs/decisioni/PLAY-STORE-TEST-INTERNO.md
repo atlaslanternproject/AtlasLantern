@@ -1,44 +1,61 @@
-# Play Store — test interno (preparato il 04/12/2026, NIENTE pubblicato)
+# Play Store — test interno (aggiornato il 04/12/2026, NIENTE pubblicato)
 
-Stato: il progetto Android compila il pacchetto per lo store (`flutter build appbundle --release`,
-67 MB, verificato il 04/12/2026 dopo aver allineato firebase_auth 6.7.1 a firebase_core 4.15.2).
-Oggi è firmato con la chiave di prova: lo store lo accetta solo dopo il punto 2.
-Mancano 3 cose che **può fare solo il proprietario**.
+Stato: identificativo **`com.atlaslantern.app`** (scelto dal proprietario il 04/12/2026, non si cambia più
+dopo il primo caricamento). App Android registrata in Firebase con questo identificativo
+(`1:960894262813:android:08fd23b2c4fa318d01b0f4`), `google-services.json` aggiornato.
+Il pacchetto si crea con `flutter build appbundle --release`; finché manca `android/key.properties`
+è firmato con la chiave di prova e lo store non lo accetta.
 
-Windows: il codice è pronto, ma su questo computer manca Visual Studio con il componente
-"Sviluppo di applicazioni desktop con C++" (serve a `flutter build windows`). iOS: non previsto ora.
+Windows: rimandato (decisione del 04/12/2026). iOS: non previsto ora.
 
-## 1. Scegliere l'identificativo definitivo (DECISIONE)
-Oggi è `com.example.atlaslantern_flutter`: **il Play Store rifiuta "com.example"** e l'identificativo
-non si può più cambiare dopo il primo caricamento.
-Proposta: `com.atlaslantern.app` (DA DECIDERE).
-Dopo la scelta, Claude:
-- cambia `applicationId` e `namespace` in `android/app/build.gradle.kts` e la cartella di `MainActivity.kt`;
-- ti chiede di aggiungere in Firebase (Impostazioni progetto → Le tue app → Aggiungi app Android) l'app con il nuovo identificativo
-  e l'impronta SHA-1 della chiave (serve per l'accesso con Google), poi di scaricare il nuovo `google-services.json`.
+## 1. Creare la chiave di caricamento (una volta sola, ~5 minuti)
+La chiave sta in una cartella **fuori dal repository**: `C:\Users\UTENTE\AtlasLantern-chiavi\`.
+Git ignora già `key.properties`, `*.jks` e `*.keystore` (`android/.gitignore`), ma tenerla fuori è più sicuro.
 
-## 2. Creare la chiave di caricamento (sul tuo computer, una volta sola)
-Nel terminale (il programma `keytool` arriva con Android Studio / Java):
-```
-keytool -genkey -v -keystore %USERPROFILE%\atlaslantern-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
-```
-Le password le scegli tu e **non vanno mai nel repository né in chat**.
-Poi crea il file `android/key.properties` (è già escluso da Git):
-```
-storeFile=C:/Users/<tuo utente>/atlaslantern-upload.jks
-storePassword=<la tua password>
-keyAlias=upload
-keyPassword=<la tua password>
-```
-Conserva il file `.jks` in un posto sicuro con una copia: se lo perdi serve una procedura di Google per cambiarlo.
+1. Apri **PowerShell** (non serve il terminale di VS Code) e crea la cartella:
+   ```
+   mkdir $env:USERPROFILE\AtlasLantern-chiavi
+   ```
+2. Crea la chiave (il programma `keytool` è già installato):
+   ```
+   keytool -genkey -v -keystore $env:USERPROFILE\AtlasLantern-chiavi\atlaslantern-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+   ```
+   - Ti chiede una **password** (due volte): scegline una lunga e scrivila nel tuo gestore di password.
+   - Poi nome, organizzazione, città, paese: puoi scrivere "Team AtlasLantern", "IT"; il resto si può lasciare vuoto.
+   - Alla domanda finale rispondi `sì` (o `yes`).
+   - **Le password non vanno mai in chat, nel repository o in un file condiviso.**
+3. Crea il file `C:\Users\UTENTE\Desktop\AtlasLantern_v2\app\android\key.properties` con il Blocco note
+   (4 righe; al posto di `<password>` scrivi la tua, stessa password per entrambe le righe):
+   ```
+   storeFile=C:/Users/UTENTE/AtlasLantern-chiavi/atlaslantern-upload.jks
+   storePassword=<password>
+   keyAlias=upload
+   keyPassword=<password>
+   ```
+   Controllo: in VS Code il file deve comparire **grigio** (ignorato da Git). Se non è grigio, non fare commit e dimmelo.
+4. Impronta **SHA-1** (serve all'accesso con Google sul telefono; non è un segreto, puoi incollarla in chat):
+   ```
+   keytool -list -v -keystore $env:USERPROFILE\AtlasLantern-chiavi\atlaslantern-upload.jks -alias upload
+   ```
+   Copia la riga `SHA1: AA:BB:...`. Claude la aggiunge all'app in Firebase e aggiorna `google-services.json`.
+
+## 2. Copia di sicurezza della chiave
+Se perdi il file `.jks` o la password, serve una procedura di Google per cambiarli (giorni di attesa).
+- **Copia 1**: chiavetta USB (o disco esterno) tenuta in casa, con dentro `atlaslantern-upload.jks`.
+- **Copia 2**: il tuo spazio cloud personale (es. Google Drive, cartella non condivisa) oppure come allegato
+  nel gestore di password, insieme alla password.
+- **Mai**: nel repository, su Discord/WhatsApp, in email, nella cartella `AtlasLantern_v2\app`.
+- `key.properties` non serve copiarlo: si riscrive in un minuto con il punto 1.3.
 
 ## 3. Play Console (test interno)
 1. Crea l'app (nome "AtlasLantern", gratuita) e accetta le dichiarazioni.
 2. Compila: Accesso all'app (serve un account di prova per i revisori), Annunci (nessuno), Classificazione dei contenuti,
    Pubblico di destinazione, Sicurezza dei dati (come in Dati e privacy dell'app), **URL dell'informativa privacy**
-   (proposta: pagina pubblica del sito, vedi il report del 04/12).
+   (proposta: `https://atlaslantern.web.app/privacy`, pagina pubblica in preparazione).
 3. Test → Test interno → crea una release → carica `build/app/outputs/bundle/release/app-release.aab`
-   (dopo i punti 1 e 2) → aggiungi i tester (email del gruppo).
+   (Claude lo ricrea dopo il punto 1) → aggiungi i tester (email del gruppo).
 4. Play App Signing: lascia che sia Google a custodire la chiave dell'app (consigliato).
+   Poi in Play Console → Configurazione → Integrità dell'app copia lo **SHA-1 della chiave di firma dell'app**:
+   va aggiunto anche quello in Firebase, altrimenti l'accesso con Google non funziona nell'app scaricata dallo store.
 
 Claude non carica nulla sullo store.
