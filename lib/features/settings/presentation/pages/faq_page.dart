@@ -1,0 +1,58 @@
+// Impostazioni > Informazioni > Domande frequenti (03/12/2026): domande e risposte
+// fisse, scritte a mano, nei file di traduzione (faqQ1/faqA1, ...). Ogni domanda
+// si apre sul posto. REGOLA (CLAUDE.md): a ogni tappa si aggiungono qui le domande
+// nuove (nuova coppia di testi IT/EN + una riga in _faq).
+import 'package:flutter/material.dart';
+import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../core/theme/atlas_palette.dart';
+import '../../../../core/widgets/settings/atlas_settings_card.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../widgets/settings_subpage.dart';
+
+/// Elenco delle domande, nell'ordine in cui si vedono.
+List<(String, String)> _faq(AppLocalizations l) => [
+      (l.faqQ1, l.faqA1),
+      (l.faqQ2, l.faqA2),
+      (l.faqQ3, l.faqA3),
+      (l.faqQ4, l.faqA4),
+      (l.faqQ5, l.faqA5),
+      (l.faqQ6, l.faqA6),
+      (l.faqQ7, l.faqA7),
+      (l.faqQ8, l.faqA8),
+      (l.faqQ9, l.faqA9),
+      (l.faqQ10, l.faqA10),
+    ];
+
+class FaqPage extends StatefulWidget {
+  const FaqPage({super.key});
+
+  @override
+  State<FaqPage> createState() => _FaqPageState();
+}
+
+class _FaqPageState extends State<FaqPage> {
+  int? _open;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final items = _faq(l10n);
+    return SettingsSubpage(
+      title: l10n.infoFaq,
+      subtitle: l10n.infoFaqSubtitle,
+      children: [
+        for (var i = 0; i < items.length; i++)
+          AtlasSettingsCard(
+            icon: Icons.help_outline,
+            title: items[i].$1,
+            subtitle: l10n.faqTapToRead,
+            expanded: _open == i,
+            onTap: () => setState(() => _open = _open == i ? null : i),
+            children: [
+              Text(items[i].$2, style: TextStyle(color: context.atlas.textSecondary)),
+            ],
+          ),
+      ],
+    );
+  }
+}

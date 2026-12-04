@@ -654,3 +654,9 @@ Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefon
 - Valutazione: pagina esistente → modificata (stesse card aperte). Nuovi: `core/platform/device_settings.dart` (Android: canale nativo in MainActivity.kt; iPhone `app-settings:`; Windows `ms-settings:privacy`; sito: impossibile → spiegazione del lucchetto), `core/platform/browser_permissions*.dart` (navigator.permissions: legge lo stato, non chiede mai), `widgets/permissions/permission_status_row.dart` (icona + testo). Nessun plugin nuovo, nessun permesso nuovo nel manifest.
 - Nell'app lo stato è quello che l'app chiede davvero (foto: nessun permesso, si sceglie dal sistema; fotocamera: solo allo scatto; notifiche: non usate; vibrazione: nessun permesso). Leggere lo stato reale del telefono richiederebbe il plugin permission_handler: non aggiunto (DA VALUTARE se servirà con le notifiche push).
 - Controlli: analyze ok, 142 test ok, diff --check ok. MainActivity.kt si verifica con la build Android (punto 9).
+
+
+### 6b-10 — Impostazioni > Informazioni (v0.35.0)
+- Valutazione: pagina esistente → modificata. Nuovi: `widgets/information/support_form.dart` (modulo UNICO per problema/idea/sicurezza, prepara l'email; sicurezza con avviso "niente password"), `faq_page.dart` (10 domande IT/EN), rotta `/settings/faq`, `SupportKind.security`. Crediti: SRD 5.2 CC-BY-4.0, "non affiliata con Wizards of the Coast", caratteri OFL, "Team AtlasLantern" (servirà per la modalità sviluppatore). Regola FAQ aggiunta in CLAUDE.md. Test: nuovo `faq_credits_test.dart`.
+- Corretto: lo script di chiusura scriveva sempre la data 02/12 nelle Novità → ora usa la data del giorno; sistemate le 19 voci dalla 0.24.0 (03/12/2026).
+- Controlli: analyze ok, 146 test ok, diff --check ok.

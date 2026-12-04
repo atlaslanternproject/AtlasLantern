@@ -910,7 +910,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get infoCreditsSubtitle => 'Who forged AtlasLantern';
 
   @override
-  String get infoCreditsBody => 'AtlasLantern is forged by a small fellowship of players for their own table.\n\nIdea, design, logo and icons: the AtlasLantern team.\n\n3D dice: \"Dungeons and Dragons Dice Set\" by JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, licence CC Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified for AtlasLantern (colours and numbers).\n\nBuilt with Flutter and Firebase.';
+  String get infoCreditsBody => 'AtlasLantern is forged by a small company of players for their own table.\n\nIdea, design, logo and icons: Team AtlasLantern.\n\nRules: this work includes material from the System Reference Document 5.2 (\"SRD 5.2\") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/legalcode).\n\nAtlasLantern is not affiliated with or endorsed by Wizards of the Coast.\n\n3D dice: \"Dungeons and Dragons Dice Set\" by JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, CC Attribution 4.0 license (https://creativecommons.org/licenses/by/4.0/). Modified for AtlasLantern (colours and numbers).\n\nFonts: Alegreya, Cinzel and Lexend, SIL Open Font License 1.1.\n\nMade with Flutter and Firebase; the libraries used are listed in Licenses.';
 
   @override
   String get infoLicenses => 'Licences';
@@ -946,6 +946,101 @@ class AppLocalizationsEn extends AppLocalizations {
   String supportNoMailApp(String address) {
     return 'No mail app found. Write to $address';
   }
+
+  @override
+  String infoVersionDated(String version, String build, String date) {
+    return '$version (build $build) · $date · tap for what\'s new';
+  }
+
+  @override
+  String get infoFaq => 'Frequently asked questions';
+
+  @override
+  String get infoFaqSubtitle => 'Answers to the most common questions';
+
+  @override
+  String get faqTapToRead => 'Tap to read the answer';
+
+  @override
+  String get infoContact => 'Contact';
+
+  @override
+  String get supportSecurity => 'Report a security issue';
+
+  @override
+  String get supportSecuritySubtitle => 'Found a weak spot? Tell us privately';
+
+  @override
+  String get supportSecuritySubject => '[AtlasLantern] Security';
+
+  @override
+  String get supportSecurityBody => 'What you found:\n\nHow to repeat it:\n\nWhat could happen:';
+
+  @override
+  String get supportSecurityWarning => 'Never write passwords or codes: they are not needed.';
+
+  @override
+  String get supportPrepareEmail => 'Prepare the email';
+
+  @override
+  String get faqQ1 => 'What is AtlasLantern?';
+
+  @override
+  String get faqA1 => 'An app to create and manage D&D 2024 characters and campaigns. It helps the table with rules and math, but the game and the decisions stay with you and the DM.';
+
+  @override
+  String get faqQ2 => 'Is it free?';
+
+  @override
+  String get faqA2 => 'Yes. No ads and no subscriptions.';
+
+  @override
+  String get faqQ3 => 'Does it use artificial intelligence?';
+
+  @override
+  String get faqA3 => 'No. No generated texts, images or stories: everything is written by hand or computed with the rules.';
+
+  @override
+  String get faqQ4 => 'Is it an official D&D product?';
+
+  @override
+  String get faqA4 => 'No. AtlasLantern uses the System Reference Document 5.2 (CC-BY-4.0 license) and is not affiliated with Wizards of the Coast.';
+
+  @override
+  String get faqQ5 => 'Can I use my real dice?';
+
+  @override
+  String get faqA5 => 'Yes. In Gameplay choose \"Manual\" and type the number you rolled; or, on any roll, \"Use my physical die this time\".';
+
+  @override
+  String get faqQ6 => 'Where is my data stored?';
+
+  @override
+  String get faqA6 => 'Account and profile on Google Firebase, in the European Union; your app choices only on this device. You\'ll find a summary in Data and privacy, where you can also export them.';
+
+  @override
+  String get faqQ7 => 'Does it work offline?';
+
+  @override
+  String get faqA7 => 'Partly: choices and dice yes; sign-in and profile need a connection. The offline compendium will come later.';
+
+  @override
+  String get faqQ8 => 'How do I change language, theme or font?';
+
+  @override
+  String get faqA8 => 'In Settings: Language for language and units, Appearance for theme and texture, Accessibility for the Lexend font, colors and contrast.';
+
+  @override
+  String get faqQ9 => 'How do I delete my account?';
+
+  @override
+  String get faqA9 => 'Settings > Account > Delete account. Profile, username and portrait are deleted.';
+
+  @override
+  String get faqQ10 => 'How do I report a problem?';
+
+  @override
+  String get faqA10 => 'Settings > Information > Report a problem: write what happened and an email for us is prepared.';
 
   @override
   String whatsNewTitle(String version) {

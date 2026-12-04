@@ -1826,7 +1826,7 @@ abstract class AppLocalizations {
   /// No description provided for @infoCreditsBody.
   ///
   /// In en, this message translates to:
-  /// **'AtlasLantern is forged by a small fellowship of players for their own table.\n\nIdea, design, logo and icons: the AtlasLantern team.\n\n3D dice: \"Dungeons and Dragons Dice Set\" by JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, licence CC Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified for AtlasLantern (colours and numbers).\n\nBuilt with Flutter and Firebase.'**
+  /// **'AtlasLantern is forged by a small company of players for their own table.\n\nIdea, design, logo and icons: Team AtlasLantern.\n\nRules: this work includes material from the System Reference Document 5.2 (\"SRD 5.2\") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/legalcode).\n\nAtlasLantern is not affiliated with or endorsed by Wizards of the Coast.\n\n3D dice: \"Dungeons and Dragons Dice Set\" by JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, CC Attribution 4.0 license (https://creativecommons.org/licenses/by/4.0/). Modified for AtlasLantern (colours and numbers).\n\nFonts: Alegreya, Cinzel and Lexend, SIL Open Font License 1.1.\n\nMade with Flutter and Firebase; the libraries used are listed in Licenses.'**
   String get infoCreditsBody;
 
   /// No description provided for @infoLicenses.
@@ -1894,6 +1894,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No mail app found. Write to {address}'**
   String supportNoMailApp(String address);
+
+  /// No description provided for @infoVersionDated.
+  ///
+  /// In en, this message translates to:
+  /// **'{version} (build {build}) · {date} · tap for what\'s new'**
+  String infoVersionDated(String version, String build, String date);
+
+  /// No description provided for @infoFaq.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently asked questions'**
+  String get infoFaq;
+
+  /// No description provided for @infoFaqSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers to the most common questions'**
+  String get infoFaqSubtitle;
+
+  /// No description provided for @faqTapToRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to read the answer'**
+  String get faqTapToRead;
+
+  /// No description provided for @infoContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get infoContact;
+
+  /// No description provided for @supportSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a security issue'**
+  String get supportSecurity;
+
+  /// No description provided for @supportSecuritySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Found a weak spot? Tell us privately'**
+  String get supportSecuritySubtitle;
+
+  /// No description provided for @supportSecuritySubject.
+  ///
+  /// In en, this message translates to:
+  /// **'[AtlasLantern] Security'**
+  String get supportSecuritySubject;
+
+  /// No description provided for @supportSecurityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you found:\n\nHow to repeat it:\n\nWhat could happen:'**
+  String get supportSecurityBody;
+
+  /// No description provided for @supportSecurityWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Never write passwords or codes: they are not needed.'**
+  String get supportSecurityWarning;
+
+  /// No description provided for @supportPrepareEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare the email'**
+  String get supportPrepareEmail;
+
+  /// No description provided for @faqQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'What is AtlasLantern?'**
+  String get faqQ1;
+
+  /// No description provided for @faqA1.
+  ///
+  /// In en, this message translates to:
+  /// **'An app to create and manage D&D 2024 characters and campaigns. It helps the table with rules and math, but the game and the decisions stay with you and the DM.'**
+  String get faqA1;
+
+  /// No description provided for @faqQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it free?'**
+  String get faqQ2;
+
+  /// No description provided for @faqA2.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. No ads and no subscriptions.'**
+  String get faqA2;
+
+  /// No description provided for @faqQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'Does it use artificial intelligence?'**
+  String get faqQ3;
+
+  /// No description provided for @faqA3.
+  ///
+  /// In en, this message translates to:
+  /// **'No. No generated texts, images or stories: everything is written by hand or computed with the rules.'**
+  String get faqA3;
+
+  /// No description provided for @faqQ4.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it an official D&D product?'**
+  String get faqQ4;
+
+  /// No description provided for @faqA4.
+  ///
+  /// In en, this message translates to:
+  /// **'No. AtlasLantern uses the System Reference Document 5.2 (CC-BY-4.0 license) and is not affiliated with Wizards of the Coast.'**
+  String get faqA4;
+
+  /// No description provided for @faqQ5.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I use my real dice?'**
+  String get faqQ5;
+
+  /// No description provided for @faqA5.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. In Gameplay choose \"Manual\" and type the number you rolled; or, on any roll, \"Use my physical die this time\".'**
+  String get faqA5;
+
+  /// No description provided for @faqQ6.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is my data stored?'**
+  String get faqQ6;
+
+  /// No description provided for @faqA6.
+  ///
+  /// In en, this message translates to:
+  /// **'Account and profile on Google Firebase, in the European Union; your app choices only on this device. You\'ll find a summary in Data and privacy, where you can also export them.'**
+  String get faqA6;
+
+  /// No description provided for @faqQ7.
+  ///
+  /// In en, this message translates to:
+  /// **'Does it work offline?'**
+  String get faqQ7;
+
+  /// No description provided for @faqA7.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly: choices and dice yes; sign-in and profile need a connection. The offline compendium will come later.'**
+  String get faqA7;
+
+  /// No description provided for @faqQ8.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I change language, theme or font?'**
+  String get faqQ8;
+
+  /// No description provided for @faqA8.
+  ///
+  /// In en, this message translates to:
+  /// **'In Settings: Language for language and units, Appearance for theme and texture, Accessibility for the Lexend font, colors and contrast.'**
+  String get faqA8;
+
+  /// No description provided for @faqQ9.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I delete my account?'**
+  String get faqQ9;
+
+  /// No description provided for @faqA9.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings > Account > Delete account. Profile, username and portrait are deleted.'**
+  String get faqA9;
+
+  /// No description provided for @faqQ10.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I report a problem?'**
+  String get faqQ10;
+
+  /// No description provided for @faqA10.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings > Information > Report a problem: write what happened and an email for us is prepared.'**
+  String get faqA10;
 
   /// No description provided for @whatsNewTitle.
   ///

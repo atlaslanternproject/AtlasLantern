@@ -24,5 +24,6 @@ class AppRoutes {
   static const String newsSettings = '/settings/news';
   static const String privacyPolicy = '/settings/privacy-policy';
   static const String terms = '/settings/terms';
+  static const String faq = '/settings/faq';
   static const String permissionsSettings = '/settings/permissions';
 }

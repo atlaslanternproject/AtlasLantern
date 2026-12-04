@@ -40,6 +40,7 @@ Decisioni prese: `docs/decisioni/`. Stato attuale: `docs/audit/`.
 - **Verifiche che può fare solo il proprietario** (console, zone, impostazioni del suo account): Claude non si ferma. Le chiede **in una riga alla fine del resoconto**, intanto continua con tutto il resto lasciando la parte che ne dipende **"in arrivo" o spenta**, e la completa appena arriva la risposta.
 - **Fermarsi davvero solo per**: rischio per i dati o la sicurezza; controlli che falliscono e non si riescono a sistemare; decisioni che cambiano qualcosa di già approvato.
 - A fine tappa: massimo 8 prove da fare in `docs/PROGRESS.md`. Riepiloghi brevi, dettagli a richiesta.
+- **FAQ**: a ogni tappa si aggiungono le domande nuove in Impostazioni > Informazioni > Domande frequenti (testi IT/EN `faqQn`/`faqAn` + una riga in `faq_page.dart`).
 - Indicare sempre quale file si modifica e perché. Avvisare prima delle modifiche rischiose.
 
 ## Amaterasu Trip
