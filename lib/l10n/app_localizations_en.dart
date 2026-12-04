@@ -742,7 +742,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataWhatWeStoreSubtitle => 'In plain words';
 
   @override
-  String get dataWhatWeStoreBody => 'On the server (Google Firebase, in the European Union):\n• email and how you sign in (password or Google);\n• username, profile creation date and portrait, if you upload one.\n\nOnly on this device:\n• language, appearance, accessibility, gameplay and notifications;\n• roll history and \"Stay signed in\".\n\nNo ads, no selling of data, no artificial intelligence.';
+  String get dataWhatWeStoreBody => 'On the server (Google Firebase, in the European Union):\n• email and how you sign in (password, Google or Discord);\n• username, profile creation date and portrait, if you upload one;\n• your preferences: language, appearance, accessibility, gameplay, alerts and dice mode (so you find them on every device).\n\nOnly on this device:\n• navigation, vibration and sounds;\n• roll history, cached images and \"Stay signed in\".\n\nNo ads, no selling of data, no artificial intelligence.';
 
   @override
   String get dataExport => 'Export my data';
@@ -787,7 +787,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dataDeviceBody => 'Preferences and roll history take little space. \"Clear cache\" frees images already loaded (like portraits): your choices and data stay.';
+  String get dataDeviceBody => 'Preferences and roll history take little space; your preferences also have a copy on your account. \"Clear cache\" frees images already loaded (like portraits): your choices and data stay.';
 
   @override
   String get dataOnline => 'Online: your data is up to date';
@@ -1131,7 +1131,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ6 => 'Where is my data stored?';
 
   @override
-  String get faqA6 => 'Account and profile on Google Firebase, in the European Union; your app choices only on this device. You\'ll find a summary in Data and privacy, where you can also export them.';
+  String get faqA6 => 'Account, profile and preferences on Google Firebase, in the European Union; navigation, vibration, sounds and roll history only on this device. You\'ll find a summary in Data and privacy, where you can also export them.';
 
   @override
   String get faqQ7 => 'Does it work offline?';
@@ -1176,6 +1176,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqA13 => 'Settings > Notifications > Vibration: one switch for all and one for each type (critical, failure, damage, buttons), with «Try» to feel them. The same for Sounds, off by default.';
 
   @override
+  String get faqQ14 => 'Why do I find my theme on another device?';
+
+  @override
+  String get faqA14 => 'Language, appearance, accessibility, gameplay, alerts and dice mode are saved to your account: when you sign in on another device you find them there. Navigation, vibration, sounds and roll history stay on each device instead, because they depend on the screen or the phone.';
+
+  @override
   String whatsNewTitle(String version) {
     return 'What\'s new in $version';
   }
@@ -1184,7 +1190,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsNewClose => 'Onward!';
 
   @override
-  String get privacyPolicyBody => 'AtlasLantern privacy notice (2 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by Tommaso Dal Santo (AtlasLantern), the data controller. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, or Google).\n• Your username and the date your profile was created.\n• The portrait you choose to upload, if any (resized by the app, at most 1 MB).\nOn your device only: language, appearance choices, dice mode, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Storage, Hosting). Google may keep technical logs (for example the IP address) to run the service. Data location: European Union — profile and username in Firestore region eur3 (Europe), portraits in Cloud Storage region europe-west1 (Belgium).\n\nWhy we use it\nTo let you sign in and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. You can delete it from Settings > Account: your profile, username and portrait are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.';
+  String get privacyPolicyBody => 'AtlasLantern privacy notice (2 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by Tommaso Dal Santo (AtlasLantern), the data controller. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, or Google).\n• Your username and the date your profile was created.\n• The portrait you choose to upload, if any (resized by the app, at most 1 MB).\n• Your app preferences (language, appearance, accessibility, gameplay, alerts, dice mode), so you find them on every device.\nOn your device only: navigation, vibration, sounds, roll history, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Storage, Hosting). Google may keep technical logs (for example the IP address) to run the service. Data location: European Union — profile and username in Firestore region eur3 (Europe), portraits in Cloud Storage region europe-west1 (Belgium).\n\nWhy we use it\nTo let you sign in and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. You can delete it from Settings > Account: your profile, username, preferences and portrait are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.';
 
   @override
   String get commonContinue => 'Continue';

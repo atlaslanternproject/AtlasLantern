@@ -21,6 +21,7 @@ Avviso di spesa: **FATTO il 01/12/2026** — budget "AtlasLantern - Sicurezza co
 | Cambio pagina | 0 letture |
 | Login (email o Google) | 0 letture in più (il login con username è stato tolto) |
 | Creazione username | 2 letture (controlli in anticipo) + 1 scrittura in batch con 2 documenti |
+| Preferenze sull'account (A7, 04/12/2026) | **1 lettura** di `players/{uid}/settings/preferences` a ogni accesso/avvio con accesso + **1 scrittura** per gruppo di modifiche (attesa di 2 s: dieci tocchi di fila = 1 scrittura). Nessun ascolto in tempo reale. Eliminazione account: 1 cancellazione in più |
 
 Stima oggi: poche letture per utente al giorno → **≈ 0 €**.
 

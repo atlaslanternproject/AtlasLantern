@@ -706,3 +706,10 @@ Report Normative: `docs/audit/NORMATIVE-2026-12-04.md`. Play Store: `docs/decisi
 - Valutazione: nuova preferenza `feedback.v1` (feedback_settings.dart + feedback_provider.dart, solo dispositivo) al posto di `GameplaySettings.vibration` (tolto; la vecchia scelta si riprende e si salva una volta); schemi UNICI in `core/feedback/atlas_haptics.dart` (nessuna libreria); UNA pagina `feedback_settings_page.dart` per Vibrazione e Suoni. `rollDice` usa i tipi (critico, fallimento, pulsanti). Test: nuovo `feedback_test.dart`.
 - Suoni: niente file audio né libreria (da decidere: licenza dei file) → "Prova" in arrivo, scelte già salvate. Tipi futuri in arrivo: Il tuo turno, Livello su.
 - Controlli: analyze ok, 154 test ok, IT/EN 465 = 465, diff --check ok.
+
+
+### 04/12 A7 — Preferenze sull'account (v0.40.0)
+- Valutazione: nessun modulo esistente sincronizzava le preferenze; riusati i `toMap/fromMap` già presenti. Nuovi moduli: `domain/account_preferences.dart` (cosa va nel documento) e `data/account_preferences_sync.dart` (1 lettura all'accesso, 1 scrittura 2 s dopo l'ultima modifica). Regole V2 già pronte (`settings/preferences`, solo il proprietario, max 40 voci): nessuna modifica alle regole. Test: nuovo `account_preferences_test.dart`; `widget_test` senza accesso.
+- Sull'account: aspetto (senza navigazione), lingua, unità/data, gameplay, avvisi, modalità dei dadi. Sul dispositivo: navigazione, vibrazione, suoni, cache, storico dei tiri. Account già salvato → vince l'account; prima volta → si caricano le scelte del dispositivo; lettura fallita → nessuna scrittura in quella sessione.
+- Eliminazione account: il documento era già cancellato da `deleteProfile`. Testi aggiornati: Cosa salviamo, Su questo dispositivo, FAQ 6 e nuova FAQ 14, informativa privacy (ancora da approvare). COSTI.md aggiornato.
+- Controlli: analyze ok, 159 test ok, IT/EN 467 = 467, diff --check ok.

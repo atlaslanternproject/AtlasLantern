@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.40.0",
+      "date": "2026-12-04",
+      "it": [
+        "Le tue preferenze (lingua, aspetto, accessibilità, gameplay, avvisi e modalità dei dadi) si salvano sul tuo account: le ritrovi su ogni dispositivo.",
+        "Navigazione, vibrazione, suoni e storico dei tiri restano su ogni dispositivo.",
+        "Dati e privacy e Domande frequenti spiegano cosa si salva e dove."
+      ],
+      "en": [
+        "Your preferences (language, appearance, accessibility, gameplay, alerts and dice mode) are saved to your account: you find them on every device.",
+        "Navigation, vibration, sounds and roll history stay on each device.",
+        "Data and privacy and the FAQ explain what is saved and where."
+      ]
+    },
+    {
       "version": "0.39.0",
       "date": "2026-12-04",
       "it": [

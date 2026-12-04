@@ -7,6 +7,7 @@ import '../core/theme/atlas_typography.dart';
 import '../core/widgets/brand/atlas_brand.dart';
 import '../core/widgets/layout/atlas_texture.dart';
 import '../core/widgets/layout/dev_grid_overlay.dart';
+import '../features/settings/data/account_preferences_sync.dart';
 import '../features/settings/provider/appearance_provider.dart';
 import '../features/settings/provider/dev_mode_provider.dart';
 import '../features/settings/provider/language_provider.dart';
@@ -18,6 +19,8 @@ class AtlasLanternApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Preferenze salvate sull'account (A7, 04/12/2026): attivo solo con un accesso.
+    ref.watch(accountPreferencesSyncProvider);
     final appearance = ref.watch(appearanceProvider);
     final font = appearance.dyslexiaFont ? atlasDyslexiaFont : null;
     ThemeData theme({bool light = false, bool contrast = false}) => buildAppTheme(
@@ -41,7 +44,7 @@ class AtlasLanternApp extends ConsumerWidget {
         'system' => ThemeMode.system,
         _ => ThemeMode.dark,
       },
-      // Lingua scelta in Impostazioni > Lingua (salvata sul dispositivo).
+      // Lingua scelta in Impostazioni > Lingua (sul dispositivo e sull'account).
       locale: ref.watch(languageProvider),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,

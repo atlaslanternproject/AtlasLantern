@@ -742,7 +742,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get dataWhatWeStoreSubtitle => 'In parole semplici';
 
   @override
-  String get dataWhatWeStoreBody => 'Sul server (Google Firebase, nell\'Unione Europea):\n• email e modo di accesso (password o Google);\n• username, data di creazione del profilo e ritratto, se lo carichi.\n\nSolo su questo dispositivo:\n• lingua, aspetto, accessibilità, gameplay e notifiche;\n• storico dei tiri e \"Rimani connesso\".\n\nNiente pubblicità, niente vendita dei dati, niente intelligenza artificiale.';
+  String get dataWhatWeStoreBody => 'Sul server (Google Firebase, nell\'Unione Europea):\n• email e modo di accesso (password, Google o Discord);\n• username, data di creazione del profilo e ritratto, se lo carichi;\n• le tue preferenze: lingua, aspetto, accessibilità, gameplay, avvisi e modalità dei dadi (così le ritrovi su ogni dispositivo).\n\nSolo su questo dispositivo:\n• navigazione, vibrazione e suoni;\n• storico dei tiri, immagini in memoria e \"Rimani connesso\".\n\nNiente pubblicità, niente vendita dei dati, niente intelligenza artificiale.';
 
   @override
   String get dataExport => 'Esporta i miei dati';
@@ -787,7 +787,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get dataDeviceBody => 'Preferenze e storico dei tiri occupano poco spazio. \"Svuota cache\" libera le immagini già caricate (come i ritratti): le tue scelte e i tuoi dati restano.';
+  String get dataDeviceBody => 'Preferenze e storico dei tiri occupano poco spazio; le preferenze hanno anche una copia sul tuo account. \"Svuota cache\" libera le immagini già caricate (come i ritratti): le tue scelte e i tuoi dati restano.';
 
   @override
   String get dataOnline => 'Connesso: i dati sono aggiornati';
@@ -1131,7 +1131,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ6 => 'Dove sono salvati i miei dati?';
 
   @override
-  String get faqA6 => 'Account e profilo su Google Firebase, nell\'Unione Europea; le scelte dell\'app solo su questo dispositivo. Trovi il riepilogo in Dati e privacy, dove puoi anche esportarli.';
+  String get faqA6 => 'Account, profilo e preferenze su Google Firebase, nell\'Unione Europea; navigazione, vibrazione, suoni e storico dei tiri solo su questo dispositivo. Trovi il riepilogo in Dati e privacy, dove puoi anche esportarli.';
 
   @override
   String get faqQ7 => 'Funziona senza internet?';
@@ -1176,6 +1176,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA13 => 'Impostazioni > Notifiche > Vibrazione: un interruttore per tutte e uno per ogni tipo (critico, fallimento, danni, pulsanti), con «Prova» per sentirle. Lo stesso per i Suoni, spenti di base.';
 
   @override
+  String get faqQ14 => 'Perché su un altro dispositivo ritrovo il mio tema?';
+
+  @override
+  String get faqA14 => 'Lingua, aspetto, accessibilità, gameplay, avvisi e modalità dei dadi si salvano sul tuo account: quando accedi da un altro dispositivo le ritrovi. Navigazione, vibrazione, suoni e storico dei tiri restano invece su ogni dispositivo, perché dipendono dallo schermo o dal telefono.';
+
+  @override
   String whatsNewTitle(String version) {
     return 'Novità della versione $version';
   }
@@ -1184,7 +1190,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get whatsNewClose => 'Avanti, avventuriero!';
 
   @override
-  String get privacyPolicyBody => 'Informativa privacy di AtlasLantern (2 dicembre 2026)\n\nChi siamo\nAtlasLantern è un\'app gratuita per gruppi di gioco, gestita da Tommaso Dal Santo (AtlasLantern), titolare del trattamento. Contatto: atlaslanternproject@gmail.com.\n\nQuali dati raccogliamo\n• Il tuo indirizzo email e come accedi (email e password, oppure Google).\n• Il tuo username e la data di creazione del profilo.\n• Il ritratto che scegli di caricare, se lo carichi (ridotto dall\'app, al massimo 1 MB).\nSolo sul tuo dispositivo: lingua, scelte di aspetto, modalità dei dadi, \"Rimani connesso\" e l\'ultima versione di cui hai visto le novità.\n\nCosa non facciamo mai\nNiente pubblicità, niente profilazione, niente vendita dei dati, niente intelligenza artificiale.\n\nDove stanno i dati\nSui servizi Google Firebase (Authentication, Firestore, Storage, Hosting). Google può conservare registri tecnici (per esempio l\'indirizzo IP) per far funzionare il servizio. Zona dei dati: Unione Europea — profilo e username nella zona Firestore eur3 (Europa), ritratti nella zona Cloud Storage europe-west1 (Belgio).\n\nPerché li usiamo\nPer farti accedere e per mostrare il tuo username agli altri giocatori. Base giuridica: fornirti il servizio che chiedi.\n\nChi li vede\nGli altri giocatori vedono il tuo username. Email e profilo li vedi solo tu (e il titolare, quando chiedi assistenza).\n\nPer quanto li teniamo\nFinché hai l\'account. Puoi eliminarlo da Impostazioni > Account: profilo, username e ritratto vengono cancellati.\n\nI tuoi diritti\nPuoi chiedere di vedere, correggere, cancellare o ricevere una copia dei tuoi dati, e opporti al loro uso, scrivendo all\'indirizzo di contatto. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.\n\nEmail all\'assistenza\nSe ci scrivi, riceviamo il tuo indirizzo email e quello che scrivi; l\'app aggiunge solo versione, lingua e piattaforma.';
+  String get privacyPolicyBody => 'Informativa privacy di AtlasLantern (2 dicembre 2026)\n\nChi siamo\nAtlasLantern è un\'app gratuita per gruppi di gioco, gestita da Tommaso Dal Santo (AtlasLantern), titolare del trattamento. Contatto: atlaslanternproject@gmail.com.\n\nQuali dati raccogliamo\n• Il tuo indirizzo email e come accedi (email e password, oppure Google).\n• Il tuo username e la data di creazione del profilo.\n• Il ritratto che scegli di caricare, se lo carichi (ridotto dall\'app, al massimo 1 MB).\n• Le tue preferenze dell\'app (lingua, aspetto, accessibilità, gameplay, avvisi, modalità dei dadi), per ritrovarle su ogni dispositivo.\nSolo sul tuo dispositivo: navigazione, vibrazione, suoni, storico dei tiri, \"Rimani connesso\" e l\'ultima versione di cui hai visto le novità.\n\nCosa non facciamo mai\nNiente pubblicità, niente profilazione, niente vendita dei dati, niente intelligenza artificiale.\n\nDove stanno i dati\nSui servizi Google Firebase (Authentication, Firestore, Storage, Hosting). Google può conservare registri tecnici (per esempio l\'indirizzo IP) per far funzionare il servizio. Zona dei dati: Unione Europea — profilo e username nella zona Firestore eur3 (Europa), ritratti nella zona Cloud Storage europe-west1 (Belgio).\n\nPerché li usiamo\nPer farti accedere e per mostrare il tuo username agli altri giocatori. Base giuridica: fornirti il servizio che chiedi.\n\nChi li vede\nGli altri giocatori vedono il tuo username. Email e profilo li vedi solo tu (e il titolare, quando chiedi assistenza).\n\nPer quanto li teniamo\nFinché hai l\'account. Puoi eliminarlo da Impostazioni > Account: profilo, username, preferenze e ritratto vengono cancellati.\n\nI tuoi diritti\nPuoi chiedere di vedere, correggere, cancellare o ricevere una copia dei tuoi dati, e opporti al loro uso, scrivendo all\'indirizzo di contatto. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.\n\nEmail all\'assistenza\nSe ci scrivi, riceviamo il tuo indirizzo email e quello che scrivi; l\'app aggiunge solo versione, lingua e piattaforma.';
 
   @override
   String get commonContinue => 'Continua';
