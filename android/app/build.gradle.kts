@@ -1,3 +1,14 @@
+// Build Android. Firma per il Play Store (04/12/2026): se esiste android/key.properties
+// (MAI nel repository: è in android/.gitignore) si firma con la chiave di caricamento
+// del proprietario; altrimenti con la chiave di prova (build locali e prove).
+// applicationId: resta com.example... finché il proprietario non sceglie quello definitivo.
+import java.util.Properties
+
+val keyProperties = Properties().apply {
+    val file = rootProject.file("key.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
 plugins {
     id("com.android.application")
     // START: FlutterFire Configuration
@@ -25,11 +36,24 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
+    signingConfigs {
+        if (keyProperties.isNotEmpty()) {
+            create("upload") {
+                storeFile = file(keyProperties.getProperty("storeFile"))
+                storePassword = keyProperties.getProperty("storePassword")
+                keyAlias = keyProperties.getProperty("keyAlias")
+                keyPassword = keyProperties.getProperty("keyPassword")
+            }
+        }
+    }
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Chiave di caricamento se c'è key.properties, altrimenti chiave di prova.
+            signingConfig = if (keyProperties.isNotEmpty()) {
+                signingConfigs.getByName("upload")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }

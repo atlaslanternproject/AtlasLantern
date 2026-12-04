@@ -666,3 +666,9 @@ Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefon
 ### 6b-11 — Modalità sviluppatore (v0.36.0)
 - Valutazione: funzione server `devModeCheck` già pronta (non pubblicata) → nuovo client. Nuovi: `dev_mode_provider.dart` (solo in memoria), `widgets/information/dev_mode_tap.dart` (7 tocchi sul LOGO, come chiesto il 04/12), `developer_page.dart` (info tecniche, griglia, prove Novità/critico/fallimento, spegni), `core/widgets/layout/dev_grid_overlay.dart` (griglia 8/48 px in app.dart). Decide SEMPRE il server: finché `serverFunctionsPublished` è false compare "in arrivo". Test: nuovo `dev_mode_test.dart`.
 - Controlli: analyze ok, 147 test ok, diff --check ok.
+
+
+### 9 + C — Android pronto al test interno, logo Λ (v0.36.1)
+- Valutazione: AtlasBrand è l'unico punto che scrive ATLAS (avvio web = solo simbolo) → nuovo `atlas_wordmark.dart` + `atlas_wordmark_path.dart` (forme di Cinzel-400 generate con lo script `risorse/grafica/Logo/genera_scritta_atlas.mjs`, barra della A tolta); vettoriale in `risorse/grafica/Logo/atlas_scritta_lambda.svg`. Testi Cinzel normali invariati. Test: `wordmark_test.dart`.
+- Android: `build.gradle.kts` firma con `key.properties` se presente (altrimenti chiave di prova); firebase_auth 6.5.6 → 6.7.1 (non compilava con firebase_core 4.15.2); `.kotlin/` escluso da Git. AAB 67 MB ok. Windows: manca Visual Studio C++ (proprietario). Guida: `docs/decisioni/PLAY-STORE-TEST-INTERNO.md`.
+- Controlli: analyze ok, test ok, diff --check ok.

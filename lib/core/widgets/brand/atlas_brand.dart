@@ -1,6 +1,6 @@
 // Marchio di Atlas (logo approvato il 03/12/2026):
 // - AtlasEmblem: solo il simbolo (bussola + lanterna), colori dal tema;
-// - AtlasBrand: simbolo + scritta "ATLAS" in Cinzel (NON quella disegnata nel file)
+// - AtlasBrand: simbolo + scritta "ATLAS" (Cinzel con la A senza barra, AtlasWordmark)
 //   e, se richiesto, il motto (file di traduzione, appMotto).
 // Usati in: barra laterale, Home, Informazioni, schermata di avvio.
 // [horizontal] = simbolo e scritta sulla stessa riga (barra laterale del computer).
@@ -9,6 +9,7 @@ import '../../l10n/l10n_extension.dart';
 import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_spacing.dart';
 import '../../theme/atlas_typography.dart';
+import 'atlas_wordmark.dart';
 import 'atlas_emblem_painter.dart';
 
 /// Nome breve dell'app visibile all'utente (decisione del 03/12/2026).
@@ -53,17 +54,8 @@ class AtlasBrand extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Grandezza della scritta: [nameSize] è l'altezza delle lettere (FittedBox).
-    final name = SizedBox(
-      height: nameSize,
-      child: FittedBox(
-        child: Text(
-          atlasShortName.toUpperCase(),
-          style: AtlasText.brandName
-              .withTitleFont(context)
-              .copyWith(color: context.atlas.textPrimary),
-        ),
-      ),
-    );
+    // Scritta "ATLAS" con la A senza barra (Λ): forme disegnate, non testo.
+    final name = FittedBox(fit: BoxFit.scaleDown, child: AtlasWordmark(height: nameSize));
     final emblem = AtlasEmblem(size: emblemSize);
     return Semantics(
       label: atlasShortName,

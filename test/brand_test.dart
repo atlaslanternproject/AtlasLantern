@@ -4,6 +4,7 @@
 import 'dart:io';
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
 import 'package:atlaslantern_flutter/core/widgets/brand/atlas_brand.dart';
+import 'package:atlaslantern_flutter/core/widgets/brand/atlas_wordmark.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,7 +18,8 @@ void main() {
       supportedLocales: AppLocalizations.supportedLocales,
       home: const Scaffold(body: Center(child: AtlasBrand(showMotto: true))),
     ));
-    expect(find.text('ATLAS'), findsOneWidget);
+    // Dal 04/12/2026 la scritta ATLAS è disegnata (Λ senza barra): AtlasWordmark.
+    expect(find.byType(AtlasWordmark), findsOneWidget);
     expect(find.text("Accendi la lanterna: l'avventura ti aspetta."), findsOneWidget);
     // I lettori di schermo leggono "Atlas" (e il motto), non le lettere spaziate.
     expect(find.bySemanticsLabel(RegExp('^Atlas')), findsOneWidget);

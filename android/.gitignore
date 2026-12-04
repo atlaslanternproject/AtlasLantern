@@ -12,3 +12,6 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# Cache di Kotlin creata dalla build Android (04/12/2026): non va nel repository.
+.kotlin/

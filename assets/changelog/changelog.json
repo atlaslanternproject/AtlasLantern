@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.36.1",
+      "date": "2026-12-04",
+      "it": [
+        "Logo: nella scritta ATLAS la A è senza barra (Λ), come nel marchio.",
+        "Android: corretta una libreria di accesso che impediva di creare il pacchetto per il Play Store."
+      ],
+      "en": [
+        "Logo: in the ATLAS wordmark the A has no crossbar (Λ), as in the brand mark.",
+        "Android: fixed a sign-in library that prevented building the Play Store package."
+      ]
+    },
+    {
       "version": "0.36.0",
       "date": "2026-12-04",
       "it": [
