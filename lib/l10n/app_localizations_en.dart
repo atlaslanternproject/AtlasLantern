@@ -576,10 +576,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gameplaySoundsSubtitle => 'Dice and table sounds';
 
   @override
-  String get gameplayVibration => 'Vibration';
+  String get feedbackVibrationSubtitle => 'A different pattern for each moment of play';
 
   @override
-  String get gameplayVibrationSubtitle => 'The phone vibrates on a roll, stronger on crits and fumbles';
+  String get feedbackSoundsSubtitle => 'Off by default: choose which ones to hear';
+
+  @override
+  String get feedbackAllVibrations => 'All vibrations';
+
+  @override
+  String get feedbackAllSounds => 'All sounds';
+
+  @override
+  String get feedbackOn => 'On';
+
+  @override
+  String get feedbackOff => 'Off';
+
+  @override
+  String get feedbackCritical => 'Critical hit';
+
+  @override
+  String get feedbackCriticalPattern => 'Two strong pulses';
+
+  @override
+  String get feedbackFumble => 'Critical failure';
+
+  @override
+  String get feedbackFumblePattern => 'One long buzz';
+
+  @override
+  String get feedbackDamage => 'Damage taken';
+
+  @override
+  String get feedbackDamagePattern => 'Three medium pulses';
+
+  @override
+  String get feedbackTap => 'Confirmations and buttons';
+
+  @override
+  String get feedbackTapPattern => 'One light tap';
+
+  @override
+  String get feedbackSoundPattern => 'Dedicated sound';
+
+  @override
+  String feedbackTry(String name) {
+    return 'Try: $name';
+  }
+
+  @override
+  String get feedbackFutureTurn => 'Your turn';
+
+  @override
+  String get feedbackFutureLevelUp => 'Level up';
+
+  @override
+  String get feedbackFutureSubtitle => 'Coming with campaigns and characters';
+
+  @override
+  String get feedbackVibrationUnavailable => 'This device can\'t vibrate (computer, Windows app, iPhone from the website). Your choices stay saved for when you use your phone.';
+
+  @override
+  String get feedbackSoundsLater => 'Sounds will arrive once the files are chosen: meanwhile you can already decide which ones you want.';
+
+  @override
+  String get gameplayVibration => 'Vibration';
 
   @override
   String get gameplayBeginnerMode => 'Beginner mode';
@@ -1106,6 +1168,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA12 => 'Check the address shown on the verification page and look in your spam folder. If the address is wrong press «Change it»; otherwise «Resend email». If an error appears, the code in the box helps us understand.';
+
+  @override
+  String get faqQ13 => 'How do I turn off vibration, or only some vibrations?';
+
+  @override
+  String get faqA13 => 'Settings > Notifications > Vibration: one switch for all and one for each type (critical, failure, damage, buttons), with «Try» to feel them. The same for Sounds, off by default.';
 
   @override
   String whatsNewTitle(String version) {

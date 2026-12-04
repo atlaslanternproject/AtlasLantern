@@ -13,6 +13,7 @@ import '../features/settings/presentation/pages/information_settings_page.dart';
 import '../features/settings/presentation/pages/language_settings_page.dart';
 import '../features/settings/presentation/pages/legal_text_page.dart';
 import '../features/settings/presentation/pages/news_settings_page.dart';
+import '../features/settings/presentation/pages/feedback_settings_page.dart';
 import '../features/settings/presentation/pages/notification_settings_page.dart';
 import '../features/settings/presentation/pages/permissions_settings_page.dart';
 import '../features/settings/presentation/pages/privacy_policy_page.dart';
@@ -47,6 +48,14 @@ final List<GoRoute> settingsRoutes = [
   GoRoute(
     path: AppRoutes.notificationSettings,
     builder: (context, state) => const NotificationSettingsPage(),
+  ),
+  GoRoute(
+    path: AppRoutes.vibrationSettings,
+    builder: (context, state) => const FeedbackSettingsPage(sound: false),
+  ),
+  GoRoute(
+    path: AppRoutes.soundSettings,
+    builder: (context, state) => const FeedbackSettingsPage(sound: true),
   ),
   GoRoute(
     path: AppRoutes.dataPrivacySettings,

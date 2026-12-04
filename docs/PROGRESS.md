@@ -700,3 +700,9 @@ Report Normative: `docs/audit/NORMATIVE-2026-12-04.md`. Play Store: `docs/decisi
 - Corretti: barra in basso su tablet/computer anche nelle sottopagine; Rimani connesso (sul sito persistenza Firebase LOCAL/SESSION); errori dell'invio della verifica con codice; email di Firebase nella lingua dell'app; lingua al primo avvio dal dispositivo (it/en, altrimenti en).
 - Texture: costanti `_Ink` in atlas_texture.dart, ×1,5 nel tema chiaro.
 - Controlli: analyze ok, 151 test ok, IT/EN 443 = 443, diff --check ok.
+
+
+### 04/12 B — Vibrazione e Suoni in Notifiche (v0.39.0)
+- Valutazione: nuova preferenza `feedback.v1` (feedback_settings.dart + feedback_provider.dart, solo dispositivo) al posto di `GameplaySettings.vibration` (tolto; la vecchia scelta si riprende e si salva una volta); schemi UNICI in `core/feedback/atlas_haptics.dart` (nessuna libreria); UNA pagina `feedback_settings_page.dart` per Vibrazione e Suoni. `rollDice` usa i tipi (critico, fallimento, pulsanti). Test: nuovo `feedback_test.dart`.
+- Suoni: niente file audio né libreria (da decidere: licenza dei file) → "Prova" in arrivo, scelte già salvate. Tipi futuri in arrivo: Il tuo turno, Livello su.
+- Controlli: analyze ok, 154 test ok, IT/EN 465 = 465, diff --check ok.

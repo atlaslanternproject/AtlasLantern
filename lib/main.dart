@@ -14,6 +14,7 @@ import 'features/settings/provider/appearance_provider.dart';
 import 'features/settings/provider/gameplay_provider.dart';
 import 'features/settings/provider/notification_provider.dart';
 import 'features/settings/provider/language_provider.dart';
+import 'features/settings/provider/feedback_provider.dart';
 import 'features/settings/provider/regional_provider.dart';
 import 'firebase_options.dart';
 import 'features/auth/data/google_redirect_startup.dart';
@@ -44,6 +45,7 @@ void main() async {
   final regional = await loadSavedRegional(storage);
   final gameplay = await loadSavedGameplay(storage);
   final notifications = await loadSavedNotifications(storage);
+  final feedback = await loadSavedFeedback(storage);
   runApp(
     ProviderScope(
       overrides: [
@@ -52,6 +54,7 @@ void main() async {
         initialRegionalProvider.overrideWithValue(regional),
         initialGameplayProvider.overrideWithValue(gameplay),
         initialNotificationProvider.overrideWithValue(notifications),
+        initialFeedbackProvider.overrideWithValue(feedback),
       ],
       child: const AtlasLanternApp(),
     ),

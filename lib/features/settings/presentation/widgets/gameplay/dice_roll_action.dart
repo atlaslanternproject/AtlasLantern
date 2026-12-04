@@ -3,18 +3,20 @@
 // - [physical] scelto nel tiro (pulsante "Dado fisico"); se null vale la modalità
 //   di Gameplay (manuale = dado fisico, automatico = tira l'app);
 // - dado fisico: il giocatore scrive il numero (manual_roll_popup.dart);
-// - vibrazione se attiva (più forte su critico e fallimento critico);
+// - vibrazione secondo Notifiche > Vibrazione (04/12/2026): schema "critico",
+//   "fallimento critico" o "conferme e pulsanti" (core/feedback/atlas_haptics.dart);
 // - il tiro va nello storico sul dispositivo (roll_history_provider.dart).
 // Restituisce la voce del tiro, o null se il giocatore annulla.
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/dice/dice_mode.dart';
 import '../../../../../core/dice/dice_provider.dart';
 import '../../../../../core/dice/dice_roll_result.dart';
 import '../../../../../core/dice/dice_type.dart';
 import '../../../domain/roll_history_entry.dart';
-import '../../../provider/gameplay_provider.dart';
+import '../../../../../core/feedback/atlas_haptics.dart';
+import '../../../domain/feedback_settings.dart';
+import '../../../provider/feedback_provider.dart';
 import '../../../provider/roll_history_provider.dart';
 import '../../../provider/settings_provider.dart';
 import 'manual_roll_popup.dart';
@@ -41,10 +43,12 @@ Future<RollHistoryEntry?> rollDice(
   } else {
     result = ref.read(diceServiceProvider).roll(dice, modifier: modifier);
   }
-  if (ref.read(gameplayProvider).vibration) {
-    final strong = result.isCritical || result.isCriticalFailure;
-    await (strong ? HapticFeedback.heavyImpact() : HapticFeedback.lightImpact());
-  }
+  final type = result.isCritical
+      ? FeedbackSettings.typeCritical
+      : result.isCriticalFailure
+          ? FeedbackSettings.typeFumble
+          : FeedbackSettings.typeTap;
+  if (ref.read(feedbackProvider).vibrates(type)) await playHaptic(type);
   final entry = RollHistoryEntry(result: result, physical: usePhysical, at: DateTime.now());
   await ref.read(rollHistoryProvider.notifier).add(entry);
   return entry;

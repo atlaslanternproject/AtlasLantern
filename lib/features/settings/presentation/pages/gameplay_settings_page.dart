@@ -1,17 +1,16 @@
 // Sottopagina Impostazioni > Gameplay (03/12/2026; riordinata il 04/12/2026).
 // In alto la modalità di lancio, la scelta del dado e la prova del tiro
 // (GameplayModule, modulo dadi approvato).
-// Sotto: animazione dei dadi (3D o 2D veloce), vibrazione, storico dei tiri,
+// Sotto: animazione dei dadi (3D o 2D veloce), storico dei tiri,
 // Distanze e Pesi (spostati da Lingua), compendio offline e modalità principiante
 // "in arrivo".
 // Tolti il 04/12/2026 (annotato in docs/PROGRESS.md): "Conferma prima di applicare"
 // (ora sempre attiva) e "Regole opzionali" (andranno nelle impostazioni della
-// campagna); Suoni va in Notifiche.
+// campagna); Vibrazione e Suoni sono in Notifiche.
 // Le scelte si salvano sul dispositivo (gameplay_provider.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
@@ -66,17 +65,6 @@ class _GameplaySettingsPageState extends ConsumerState<GameplaySettingsPage> {
                 ),
               ),
           ],
-        ),
-        AtlasSettingsCard(
-          iconAsset: AtlasIcons.setVibration,
-          title: l10n.gameplayVibration,
-          subtitle: l10n.gameplayVibrationSubtitle,
-          onTap: () => _save(g.copyWith(vibration: !g.vibration)),
-          trailing: Switch(
-            value: g.vibration,
-            activeThumbColor: context.atlas.primary,
-            onChanged: (on) => _save(g.copyWith(vibration: on)),
-          ),
         ),
         const RollHistoryCard(),
         const RegionalSettingsSection(kinds: RegionalSettingsSection.unitKinds),

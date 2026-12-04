@@ -5,10 +5,13 @@
 // - Email di sicurezza: solo informazione (verifica dell'email, password
 //   dimenticata, cambio email arrivano sempre: modelli di Firebase).
 // Le scelte si salvano sul dispositivo (notification_provider.dart).
-// 04/12/2026: tolto "Leggi tutte le novità" (c'è già in Informazioni > Versione).
+// 04/12/2026: tolto "Leggi tutte le novità" (c'è già in Informazioni > Versione);
+// arrivano qui Vibrazione e Suoni, come sottopagine (feedback_settings_page.dart).
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../app/app_routes.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/widgets/icons/atlas_icon.dart';
@@ -50,6 +53,18 @@ class NotificationSettingsPage extends ConsumerWidget {
             onTap: () => save(n.copyWith(updateNotice: !n.updateNotice)),
             trailing: toggle(n.updateNotice, (on) => n.copyWith(updateNotice: on)),
           ),
+        AtlasSettingsCard(
+          iconAsset: AtlasIcons.setVibration,
+          title: l10n.gameplayVibration,
+          subtitle: l10n.feedbackVibrationSubtitle,
+          onTap: () => context.push(AppRoutes.vibrationSettings),
+        ),
+        AtlasSettingsCard(
+          icon: Icons.volume_up_outlined, // icona "suoni": manca tra quelle del proprietario
+          title: l10n.gameplaySounds,
+          subtitle: l10n.feedbackSoundsSubtitle,
+          onTap: () => context.push(AppRoutes.soundSettings),
+        ),
         AtlasSettingsCard(
           iconAsset: AtlasIcons.setNotifications,
           title: l10n.notifyPush,

@@ -1193,17 +1193,137 @@ abstract class AppLocalizations {
   /// **'Dice and table sounds'**
   String get gameplaySoundsSubtitle;
 
+  /// No description provided for @feedbackVibrationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A different pattern for each moment of play'**
+  String get feedbackVibrationSubtitle;
+
+  /// No description provided for @feedbackSoundsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default: choose which ones to hear'**
+  String get feedbackSoundsSubtitle;
+
+  /// No description provided for @feedbackAllVibrations.
+  ///
+  /// In en, this message translates to:
+  /// **'All vibrations'**
+  String get feedbackAllVibrations;
+
+  /// No description provided for @feedbackAllSounds.
+  ///
+  /// In en, this message translates to:
+  /// **'All sounds'**
+  String get feedbackAllSounds;
+
+  /// No description provided for @feedbackOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get feedbackOn;
+
+  /// No description provided for @feedbackOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get feedbackOff;
+
+  /// No description provided for @feedbackCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical hit'**
+  String get feedbackCritical;
+
+  /// No description provided for @feedbackCriticalPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Two strong pulses'**
+  String get feedbackCriticalPattern;
+
+  /// No description provided for @feedbackFumble.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical failure'**
+  String get feedbackFumble;
+
+  /// No description provided for @feedbackFumblePattern.
+  ///
+  /// In en, this message translates to:
+  /// **'One long buzz'**
+  String get feedbackFumblePattern;
+
+  /// No description provided for @feedbackDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage taken'**
+  String get feedbackDamage;
+
+  /// No description provided for @feedbackDamagePattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Three medium pulses'**
+  String get feedbackDamagePattern;
+
+  /// No description provided for @feedbackTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmations and buttons'**
+  String get feedbackTap;
+
+  /// No description provided for @feedbackTapPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'One light tap'**
+  String get feedbackTapPattern;
+
+  /// No description provided for @feedbackSoundPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Dedicated sound'**
+  String get feedbackSoundPattern;
+
+  /// No description provided for @feedbackTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try: {name}'**
+  String feedbackTry(String name);
+
+  /// No description provided for @feedbackFutureTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn'**
+  String get feedbackFutureTurn;
+
+  /// No description provided for @feedbackFutureLevelUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up'**
+  String get feedbackFutureLevelUp;
+
+  /// No description provided for @feedbackFutureSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming with campaigns and characters'**
+  String get feedbackFutureSubtitle;
+
+  /// No description provided for @feedbackVibrationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This device can\'t vibrate (computer, Windows app, iPhone from the website). Your choices stay saved for when you use your phone.'**
+  String get feedbackVibrationUnavailable;
+
+  /// No description provided for @feedbackSoundsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds will arrive once the files are chosen: meanwhile you can already decide which ones you want.'**
+  String get feedbackSoundsLater;
+
   /// No description provided for @gameplayVibration.
   ///
   /// In en, this message translates to:
   /// **'Vibration'**
   String get gameplayVibration;
-
-  /// No description provided for @gameplayVibrationSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The phone vibrates on a roll, stronger on crits and fumbles'**
-  String get gameplayVibrationSubtitle;
 
   /// No description provided for @gameplayBeginnerMode.
   ///
@@ -2206,6 +2326,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check the address shown on the verification page and look in your spam folder. If the address is wrong press «Change it»; otherwise «Resend email». If an error appears, the code in the box helps us understand.'**
   String get faqA12;
+
+  /// No description provided for @faqQ13.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I turn off vibration, or only some vibrations?'**
+  String get faqQ13;
+
+  /// No description provided for @faqA13.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings > Notifications > Vibration: one switch for all and one for each type (critical, failure, damage, buttons), with «Try» to feel them. The same for Sounds, off by default.'**
+  String get faqA13;
 
   /// No description provided for @whatsNewTitle.
   ///

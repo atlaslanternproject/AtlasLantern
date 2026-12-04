@@ -28,9 +28,8 @@ void main() {
   test('scelte di Gameplay: predefiniti e valori non validi', () {
     const g = GameplaySettings();
     expect(g.diceAnimation, GameplaySettings.animationFast2d);
-    expect(g.vibration, isTrue);
-    expect(GameplaySettings.fromMap({'diceAnimation': 'boh', 'vibration': 'x'}), g);
-    final custom = g.copyWith(diceAnimation: '3d', vibration: false);
+    expect(GameplaySettings.fromMap({'diceAnimation': 'boh'}), g);
+    final custom = g.copyWith(diceAnimation: '3d');
     // Il vecchio "confirmApply" salvato si ignora (conferma sempre attiva dal 04/12/2026).
     expect(GameplaySettings.fromMap({...custom.toMap(), 'confirmApply': false}), custom);
     expect(GameplaySettings.fromMap(custom.toMap()), custom);

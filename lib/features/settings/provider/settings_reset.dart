@@ -8,10 +8,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import '../../../core/dice/dice_mode.dart';
 import '../domain/appearance_settings.dart';
+import '../domain/feedback_settings.dart';
 import '../domain/gameplay_settings.dart';
 import '../domain/notification_settings.dart';
 import '../domain/regional_settings.dart';
 import 'appearance_provider.dart';
+import 'feedback_provider.dart';
 import 'gameplay_provider.dart';
 import 'notification_provider.dart';
 import 'regional_provider.dart';
@@ -37,4 +39,5 @@ Future<void> _resetAll(ProviderReader read) async {
   // Animazione, vibrazione e conferma; lo storico dei tiri NON si cancella qui.
   await read(gameplayProvider.notifier).update(const GameplaySettings());
   await read(notificationProvider.notifier).update(const NotificationSettings());
+  await read(feedbackProvider.notifier).update(const FeedbackSettings());
 }

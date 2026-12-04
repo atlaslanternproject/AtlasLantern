@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.39.0",
+      "date": "2026-12-04",
+      "it": [
+        "Notifiche: nuove pagine Vibrazione e Suoni, con un interruttore per ogni tipo (critico, fallimento critico, danni subiti, pulsanti) e il pulsante «Prova».",
+        "Ogni tipo ha una vibrazione riconoscibile; su computer la pagina dice se la vibrazione non è disponibile.",
+        "Suoni spenti di base: le scelte si salvano già, i suoni arriveranno con i file audio."
+      ],
+      "en": [
+        "Notifications: new Vibration and Sounds pages, with a switch for each type (critical, critical failure, damage taken, buttons) and a «Try» button.",
+        "Each type has a recognizable vibration; on computers the page tells you if vibration is not available.",
+        "Sounds off by default: choices are already saved, sounds will come with the audio files."
+      ]
+    },
+    {
       "version": "0.38.0",
       "date": "2026-12-04",
       "it": [
