@@ -3,7 +3,8 @@
 // Crediti (SRD 5.2, dadi, caratteri, "non affiliato con Wizards of the Coast");
 // Licenze (pagina di Flutter + dadi e caratteri); Contatti; Segnala un problema,
 // Suggerisci un'idea, Segnala un problema di sicurezza (modulo comune
-// support_form.dart che prepara l'email).
+// support_form.dart che prepara l'email). 7 tocchi sul logo
+// = modalità sviluppatore (decide il server); la sua voce compare qui.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -17,8 +18,10 @@ import '../../../../core/widgets/brand/atlas_brand.dart';
 import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../../support/support_email.dart';
+import '../../provider/dev_mode_provider.dart';
 import '../../provider/regional_provider.dart';
 import '../widgets/information/support_form.dart';
+import '../widgets/information/dev_mode_tap.dart';
 import '../widgets/settings_subpage.dart';
 
 class InformationSettingsPage extends ConsumerStatefulWidget {
@@ -54,9 +57,12 @@ class _InformationSettingsPageState
       subtitle: l10n.settingsInformationSubtitle,
       children: [
         // Logo e motto (decisione del 03/12/2026).
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: AtlasSpacing.md),
-          child: AtlasBrand(emblemSize: 96, nameSize: 28, showMotto: true),
+        // 7 tocchi sul logo = richiesta della modalità sviluppatore (dev_mode_tap.dart).
+        const DevModeTap(
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: AtlasSpacing.md),
+            child: AtlasBrand(emblemSize: 96, nameSize: 28, showMotto: true),
+          ),
         ),
         AtlasSettingsCard(
           iconAsset: AtlasIcons.setNews,
@@ -114,6 +120,13 @@ class _InformationSettingsPageState
           subtitle: l10n.supportIdeaSubtitle,
           onTap: () => form(SupportKind.idea),
         ),
+        if (ref.watch(devModeProvider).enabled)
+          AtlasSettingsCard(
+            icon: Icons.developer_mode,
+            title: l10n.devMode,
+            subtitle: l10n.devModeSubtitle,
+            onTap: () => context.push(AppRoutes.developer),
+          ),
         AtlasSettingsCard(
           icon: Icons.shield_outlined,
           title: l10n.supportSecurity,

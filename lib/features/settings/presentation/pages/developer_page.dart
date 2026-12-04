@@ -1,0 +1,108 @@
+// Pagina della modalità sviluppatore (03/12/2026), solo dopo il controllo del
+// server (team_tap_target.dart). Contiene:
+// - informazioni tecniche (versione, piattaforma, schermo, lingua, interruttori);
+// - pulsanti di prova (Novità, risultato critico/fallimento, messaggio);
+// - griglia di controllo sopra l'app (dev_grid_overlay.dart);
+// - "Spegni modalità sviluppatore".
+// Se si apre senza modalità attiva mostra solo un messaggio (nessun dato).
+import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform;
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../core/changelog/changelog.dart';
+import '../../../../core/changelog/whats_new.dart';
+import '../../../../core/config/feature_flags.dart';
+import '../../../../core/dice/dice_roll_result.dart';
+import '../../../../core/dice/dice_type.dart';
+import '../../../../core/dice/widgets/dice_roll_result_view.dart';
+import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../core/theme/atlas_palette.dart';
+import '../../../../core/utils/app_info.dart';
+import '../../../../core/widgets/feedback/atlas_popup.dart';
+import '../../../../core/widgets/settings/atlas_settings_card.dart';
+import '../../provider/dev_mode_provider.dart';
+import '../widgets/settings_subpage.dart';
+
+class DeveloperPage extends ConsumerWidget {
+  const DeveloperPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final dev = ref.watch(devModeProvider);
+    if (!dev.enabled) {
+      return SettingsSubpage(title: l10n.devMode, subtitle: l10n.devModeOff, children: const []);
+    }
+    final info = ref.watch(packageInfoProvider).value;
+    final media = MediaQuery.of(context);
+    final tech = [
+      'AtlasLantern ${info?.version} (${info?.buildNumber})',
+      '${kIsWeb ? 'web' : defaultTargetPlatform.name} · ${Localizations.localeOf(context)}',
+      '${media.size.width.round()}×${media.size.height.round()} · dpr ${media.devicePixelRatio}',
+      'serverFunctions ${FeatureFlags.serverFunctionsPublished} · rulesV2 ${FeatureFlags.accountRulesV2Published} · terms ${FeatureFlags.termsApproved}',
+    ].join('\n');
+    Future<void> showRoll(int natural) => showAtlasPopup<void>(
+          context,
+          (c) => AtlasPopup(
+            content: DiceRollResultView(
+              result: DiceRollResult(
+                  diceType: DiceType.d20, naturalRoll: natural, modifier: 3, total: natural + 3),
+            ),
+            actions: [AtlasPopupButton(text: c.l10n.commonUnderstood, onPressed: () => Navigator.pop(c))],
+          ),
+        );
+    return SettingsSubpage(
+      title: l10n.devMode,
+      subtitle: l10n.devModeSubtitle,
+      children: [
+        AtlasSettingsCard(
+          icon: Icons.memory,
+          title: l10n.devTechInfo,
+          subtitle: l10n.devTechInfoSubtitle,
+          expanded: true,
+          children: [SelectableText(tech, style: TextStyle(color: context.atlas.textSecondary))],
+        ),
+        AtlasSettingsCard(
+          icon: Icons.grid_4x4,
+          title: l10n.devGrid,
+          subtitle: l10n.devGridSubtitle,
+          onTap: () => ref.read(devModeProvider.notifier).setGrid(!dev.grid),
+          trailing: Switch(
+            value: dev.grid,
+            activeThumbColor: context.atlas.primary,
+            onChanged: ref.read(devModeProvider.notifier).setGrid,
+          ),
+        ),
+        AtlasSettingsCard(
+          icon: Icons.new_releases_outlined,
+          title: l10n.devTestWhatsNew,
+          subtitle: l10n.devTestSubtitle,
+          onTap: () async {
+            final entries = await ref.read(changelogProvider.future);
+            if (entries.isNotEmpty && context.mounted) await showWhatsNewDialog(context, entries.first);
+          },
+        ),
+        AtlasSettingsCard(
+          icon: Icons.auto_awesome,
+          title: l10n.devTestCritical,
+          subtitle: l10n.devTestSubtitle,
+          onTap: () => showRoll(20),
+        ),
+        AtlasSettingsCard(
+          icon: Icons.heart_broken_outlined,
+          title: l10n.devTestFumble,
+          subtitle: l10n.devTestSubtitle,
+          onTap: () => showRoll(1),
+        ),
+        AtlasSettingsCard(
+          icon: Icons.power_settings_new,
+          title: l10n.devModeTurnOff,
+          subtitle: l10n.devModeTurnOffSubtitle,
+          onTap: () {
+            ref.read(devModeProvider.notifier).disable();
+            Navigator.of(context).maybePop();
+          },
+        ),
+      ],
+    );
+  }
+}

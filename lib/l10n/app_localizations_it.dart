@@ -983,6 +983,51 @@ class AppLocalizationsIt extends AppLocalizations {
   String get supportPrepareEmail => 'Prepara l\'email';
 
   @override
+  String get devMode => 'Modalità sviluppatore';
+
+  @override
+  String get devModeSubtitle => 'Strumenti di controllo per chi sviluppa l\'app';
+
+  @override
+  String get devModeOff => 'La modalità sviluppatore è spenta.';
+
+  @override
+  String get devModeComingSoon => 'La modalità sviluppatore arriverà quando sarà attivo il controllo sul server.';
+
+  @override
+  String get devModeDenied => 'La modalità sviluppatore è riservata al team.';
+
+  @override
+  String get devTechInfo => 'Informazioni tecniche';
+
+  @override
+  String get devTechInfoSubtitle => 'Versione, piattaforma, schermo e interruttori';
+
+  @override
+  String get devGrid => 'Griglia del layout';
+
+  @override
+  String get devGridSubtitle => 'Linee ogni 8 px, più marcate ogni 48 px (aree toccabili)';
+
+  @override
+  String get devTestWhatsNew => 'Prova: Novità';
+
+  @override
+  String get devTestCritical => 'Prova: tiro critico';
+
+  @override
+  String get devTestFumble => 'Prova: fallimento critico';
+
+  @override
+  String get devTestSubtitle => 'Mostra l\'elemento senza cambiare dati';
+
+  @override
+  String get devModeTurnOff => 'Spegni modalità sviluppatore';
+
+  @override
+  String get devModeTurnOffSubtitle => 'Si spegne anche al riavvio dell\'app';
+
+  @override
   String get faqQ1 => 'Cos\'è AtlasLantern?';
 
   @override

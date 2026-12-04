@@ -983,6 +983,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supportPrepareEmail => 'Prepare the email';
 
   @override
+  String get devMode => 'Developer mode';
+
+  @override
+  String get devModeSubtitle => 'Check tools for the app developer';
+
+  @override
+  String get devModeOff => 'Developer mode is off.';
+
+  @override
+  String get devModeComingSoon => 'Developer mode will come once the server check is active.';
+
+  @override
+  String get devModeDenied => 'Developer mode is reserved for the team.';
+
+  @override
+  String get devTechInfo => 'Technical information';
+
+  @override
+  String get devTechInfoSubtitle => 'Version, platform, screen and switches';
+
+  @override
+  String get devGrid => 'Layout grid';
+
+  @override
+  String get devGridSubtitle => 'Lines every 8 px, stronger every 48 px (touch targets)';
+
+  @override
+  String get devTestWhatsNew => 'Test: What\'s new';
+
+  @override
+  String get devTestCritical => 'Test: critical roll';
+
+  @override
+  String get devTestFumble => 'Test: critical failure';
+
+  @override
+  String get devTestSubtitle => 'Shows the element without changing data';
+
+  @override
+  String get devModeTurnOff => 'Turn off developer mode';
+
+  @override
+  String get devModeTurnOffSubtitle => 'It also turns off when the app restarts';
+
+  @override
   String get faqQ1 => 'What is AtlasLantern?';
 
   @override

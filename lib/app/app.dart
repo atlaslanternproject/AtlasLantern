@@ -6,7 +6,9 @@ import '../core/theme/app_theme.dart';
 import '../core/theme/atlas_typography.dart';
 import '../core/widgets/brand/atlas_brand.dart';
 import '../core/widgets/layout/atlas_texture.dart';
+import '../core/widgets/layout/dev_grid_overlay.dart';
 import '../features/settings/provider/appearance_provider.dart';
+import '../features/settings/provider/dev_mode_provider.dart';
 import '../features/settings/provider/language_provider.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
@@ -55,7 +57,11 @@ class AtlasLanternApp extends ConsumerWidget {
             disableAnimations: device.disableAnimations || appearance.reduceMotion,
           ),
           // Texture dello sfondo scelta in Aspetto (AtlasBackground la legge da qui).
-          child: AtlasTextureScope(kind: appearance.texture, child: child!),
+          // Griglia di controllo della modalità sviluppatore (spenta di base).
+          child: AtlasTextureScope(
+            kind: appearance.texture,
+            child: DevGridOverlay(enabled: ref.watch(devModeProvider).grid, child: child!),
+          ),
         );
       },
     );

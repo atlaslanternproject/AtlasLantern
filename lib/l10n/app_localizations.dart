@@ -1961,6 +1961,96 @@ abstract class AppLocalizations {
   /// **'Prepare the email'**
   String get supportPrepareEmail;
 
+  /// No description provided for @devMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer mode'**
+  String get devMode;
+
+  /// No description provided for @devModeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check tools for the app developer'**
+  String get devModeSubtitle;
+
+  /// No description provided for @devModeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer mode is off.'**
+  String get devModeOff;
+
+  /// No description provided for @devModeComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer mode will come once the server check is active.'**
+  String get devModeComingSoon;
+
+  /// No description provided for @devModeDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer mode is reserved for the team.'**
+  String get devModeDenied;
+
+  /// No description provided for @devTechInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical information'**
+  String get devTechInfo;
+
+  /// No description provided for @devTechInfoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Version, platform, screen and switches'**
+  String get devTechInfoSubtitle;
+
+  /// No description provided for @devGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout grid'**
+  String get devGrid;
+
+  /// No description provided for @devGridSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines every 8 px, stronger every 48 px (touch targets)'**
+  String get devGridSubtitle;
+
+  /// No description provided for @devTestWhatsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Test: What\'s new'**
+  String get devTestWhatsNew;
+
+  /// No description provided for @devTestCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Test: critical roll'**
+  String get devTestCritical;
+
+  /// No description provided for @devTestFumble.
+  ///
+  /// In en, this message translates to:
+  /// **'Test: critical failure'**
+  String get devTestFumble;
+
+  /// No description provided for @devTestSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the element without changing data'**
+  String get devTestSubtitle;
+
+  /// No description provided for @devModeTurnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off developer mode'**
+  String get devModeTurnOff;
+
+  /// No description provided for @devModeTurnOffSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It also turns off when the app restarts'**
+  String get devModeTurnOffSubtitle;
+
   /// No description provided for @faqQ1.
   ///
   /// In en, this message translates to:

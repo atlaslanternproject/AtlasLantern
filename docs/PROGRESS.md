@@ -660,3 +660,8 @@ Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefon
 - Valutazione: pagina esistente → modificata. Nuovi: `widgets/information/support_form.dart` (modulo UNICO per problema/idea/sicurezza, prepara l'email; sicurezza con avviso "niente password"), `faq_page.dart` (10 domande IT/EN), rotta `/settings/faq`, `SupportKind.security`. Crediti: SRD 5.2 CC-BY-4.0, "non affiliata con Wizards of the Coast", caratteri OFL, "Team AtlasLantern" (servirà per la modalità sviluppatore). Regola FAQ aggiunta in CLAUDE.md. Test: nuovo `faq_credits_test.dart`.
 - Corretto: lo script di chiusura scriveva sempre la data 02/12 nelle Novità → ora usa la data del giorno; sistemate le 19 voci dalla 0.24.0 (03/12/2026).
 - Controlli: analyze ok, 146 test ok, diff --check ok.
+
+
+### 6b-11 — Modalità sviluppatore (v0.36.0)
+- Valutazione: funzione server `devModeCheck` già pronta (non pubblicata) → nuovo client. Nuovi: `dev_mode_provider.dart` (solo in memoria), `widgets/information/dev_mode_tap.dart` (7 tocchi sul LOGO, come chiesto il 04/12), `developer_page.dart` (info tecniche, griglia, prove Novità/critico/fallimento, spegni), `core/widgets/layout/dev_grid_overlay.dart` (griglia 8/48 px in app.dart). Decide SEMPRE il server: finché `serverFunctionsPublished` è false compare "in arrivo". Test: nuovo `dev_mode_test.dart`.
+- Controlli: analyze ok, 147 test ok, diff --check ok.
