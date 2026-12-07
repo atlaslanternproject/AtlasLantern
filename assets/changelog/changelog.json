@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.43.0",
+      "date": "2026-12-07",
+      "it": [
+        "Modalità sviluppatore: prototipo di dadi 3D disegnati che rotolano su tutto lo schermo e si fermano sul risultato (d6 e d20). Il lancio normale non cambia."
+      ],
+      "en": [
+        "Developer mode: prototype of drawn 3D dice that roll across the whole screen and stop on the result (d6 and d20). The normal roll does not change."
+      ]
+    },
+    {
       "version": "0.42.0",
       "date": "2026-12-07",
       "it": [

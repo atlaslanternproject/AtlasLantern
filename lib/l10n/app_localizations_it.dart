@@ -1092,6 +1092,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get devTestSubtitle => 'Mostra l\'elemento senza cambiare dati';
 
   @override
+  String get devDice3d => 'Prototipo: dadi 3D disegnati';
+
+  @override
+  String get devDice3dSubtitle => 'Lancio su tutto lo schermo, con il risultato sulla faccia. Il lancio normale non cambia.';
+
+  @override
+  String devDice3dResult(String dice, int value) {
+    return '$dice: $value';
+  }
+
+  @override
+  String get devDice3dClose => 'Tocca per chiudere';
+
+  @override
   String get devModeTurnOff => 'Spegni modalità sviluppatore';
 
   @override

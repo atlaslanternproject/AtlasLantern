@@ -19,6 +19,9 @@ import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/utils/app_info.dart';
 import '../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../core/widgets/icons/atlas_icon.dart';
+import '../../../../core/dice/dice_service.dart';
+import '../../../../core/dice/prototype/dice_roll_overlay.dart';
+import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../provider/dev_mode_provider.dart';
 import '../widgets/settings_subpage.dart';
@@ -93,6 +96,26 @@ class DeveloperPage extends ConsumerWidget {
           title: l10n.devTestFumble,
           subtitle: l10n.devTestSubtitle,
           onTap: () => showRoll(1),
+        ),
+        // Prototipo dadi 3D disegnati nel codice (07/12/2026): il tiro vero lo fa
+        // DiceService, il prototipo mostra solo l'animazione.
+        AtlasSettingsCard(
+          iconAsset: AtlasIcons.setDice,
+          title: l10n.devDice3d,
+          subtitle: l10n.devDice3dSubtitle,
+          expanded: true,
+          children: [
+            Wrap(spacing: AtlasSpacing.sm, runSpacing: AtlasSpacing.sm, children: [
+              for (final type in [DiceType.d6, DiceType.d20])
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
+                  icon: AtlasIcon(AtlasIcons.setDice, color: context.atlas.primary, size: 20),
+                  label: Text(l10n.diceTestRoll(type.name)),
+                  onPressed: () => showDicePrototypeRoll(
+                      context, type, DiceService().roll(type).naturalRoll),
+                ),
+            ]),
+          ],
         ),
         AtlasSettingsCard(
           icon: Icons.power_settings_new,

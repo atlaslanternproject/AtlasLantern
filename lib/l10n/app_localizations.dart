@@ -2171,6 +2171,30 @@ abstract class AppLocalizations {
   /// **'Shows the element without changing data'**
   String get devTestSubtitle;
 
+  /// No description provided for @devDice3d.
+  ///
+  /// In en, this message translates to:
+  /// **'Prototype: drawn 3D dice'**
+  String get devDice3d;
+
+  /// No description provided for @devDice3dSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll across the whole screen, with the result on the face. The normal roll does not change.'**
+  String get devDice3dSubtitle;
+
+  /// No description provided for @devDice3dResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{dice}: {value}'**
+  String devDice3dResult(String dice, int value);
+
+  /// No description provided for @devDice3dClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to close'**
+  String get devDice3dClose;
+
   /// No description provided for @devModeTurnOff.
   ///
   /// In en, this message translates to:

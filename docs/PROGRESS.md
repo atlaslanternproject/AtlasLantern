@@ -738,3 +738,11 @@ Report Normative: `docs/audit/NORMATIVE-2026-12-04.md`. Play Store: `docs/decisi
 - Informativa aggiornata (Discord, reCAPTCHA/App Check, funzioni europe-west1): da rileggere (DA-CONFERMARE.md n. 3). FAQ 17.
 - Pacchetto .aab: firma fallita 2 volte (password di key.properties non corrisponde alla chiave). Annotato in DA-CONFERMARE.md n. 1; si riprova dopo la correzione del proprietario.
 - Controlli: analyze ok, 166 test ok, IT/EN 474 = 474, diff --check ok.
+
+
+### 07/12 notte — Prototipo dadi 3D disegnati (v0.43.0)
+- Valutazione: il lancio 3D di oggi (`model_viewer` + .glb) non può fermarsi su una faccia né rimbalzare; nuovo modulo separato `lib/core/dice/prototype/` (matematica, forme d6/d20, fisica, disegno, schermata), nessuna libreria nuova; il risultato resta di `DiceService`. Solo in Modalità sviluppatore (card nuova); il lancio normale NON cambia. Test: nuovo `dice_prototype_test.dart` (forme, 40 lanci per dado sempre sul risultato e dentro lo schermo, Riduci animazioni).
+- Confronto (a) .glb + fisica vs (b) disegnati, con consiglio (b): `docs/decisioni/DADI-3D.md`.
+- Corretto durante i test: il ticker creato solo alla chiusura con "Riduci animazioni" (errore); numeri delle facce con lo stile del tema (regola tipografia).
+- FAQ: nessuna nuova (funzione visibile solo al proprietario).
+- Controlli: analyze ok, 172 test ok, IT/EN 478 = 478, diff --check ok.

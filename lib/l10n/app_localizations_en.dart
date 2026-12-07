@@ -1092,6 +1092,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devTestSubtitle => 'Shows the element without changing data';
 
   @override
+  String get devDice3d => 'Prototype: drawn 3D dice';
+
+  @override
+  String get devDice3dSubtitle => 'Roll across the whole screen, with the result on the face. The normal roll does not change.';
+
+  @override
+  String devDice3dResult(String dice, int value) {
+    return '$dice: $value';
+  }
+
+  @override
+  String get devDice3dClose => 'Tap to close';
+
+  @override
   String get devModeTurnOff => 'Turn off developer mode';
 
   @override
