@@ -26,6 +26,8 @@ class AtlasBrandLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Opacity(
         opacity: dimmed ? 0.55 : 1, // cambiare qui se il logo spento si vede poco
-        child: Image.asset(asset, width: size, height: size, fit: BoxFit.contain),
+        // Decorativo: il nome del servizio è sempre scritto accanto (lettori di schermo).
+        child: Image.asset(asset,
+            width: size, height: size, fit: BoxFit.contain, excludeFromSemantics: true),
       );
 }

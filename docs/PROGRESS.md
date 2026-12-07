@@ -746,3 +746,10 @@ Report Normative: `docs/audit/NORMATIVE-2026-12-04.md`. Play Store: `docs/decisi
 - Corretto durante i test: il ticker creato solo alla chiusura con "Riduci animazioni" (errore); numeri delle facce con lo stile del tema (regola tipografia).
 - FAQ: nessuna nuova (funzione visibile solo al proprietario).
 - Controlli: analyze ok, 172 test ok, IT/EN 478 = 478, diff --check ok.
+
+
+### 08/12 notte — Documenti e controllo accessibilità (v0.43.1)
+- a) `docs/manuale/` aggiornati a v0.43.0: MANUALE, STATO-DEL-PROGETTO, GUIDA-STILE (adaptScheme, loghi ufficiali, anteprima con Conferma, testi generati, dati delle scelte, prototipi).
+- b) Contrasti misurati (WCAG) nei due temi: testi principali e secondari 8–18 ok; sotto 4,5: testo bianco sui pulsanti blu nello scuro (2,78) e 5 colori del tema chiaro (3,6–4,3). Cambiano moduli approvati → tabella con le proposte in DA-CONFERMARE.md n. 5, NON applicata. Nomi per i lettori di schermo: ritratto = "Ritratto"; loghi e immagine della pagina d'accesso decorativi. Gli elementi toccabili hanno tutti un testo accanto; gli IconButton hanno il tooltip (test già esistente).
+- Test: nuovo `accessibility_audit_test.dart`.
+- Controlli: analyze ok, 178 test ok, IT/EN 478 = 478, diff --check ok.

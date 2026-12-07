@@ -39,3 +39,27 @@ reversibile. Il proprietario conferma o cambia; poi la riga si sposta nelle deci
 - Pro: si legge senza account e senza scaricare l'app, va bene per Play Console e per
   i motori di ricerca. Contro: è un file in più (generato, mai scritto a mano).
 - Reversibile: basta togliere `web/privacy/` e la riga in `firebase.json`.
+
+### 5. Contrasti (controllo accessibilità della notte) — PREPARATO, NON APPLICATO
+Misurati con la formula WCAG (minimo 4,5 per il testo normale). Cambiano l'aspetto di
+moduli approvati, quindi serve il tuo ok su questa tabella (regola 4). Sono una riga
+ciascuno in `atlas_palette.dart`, reversibili.
+
+| Tema | Token | Oggi | Proposta | Contrasto oggi → dopo |
+|---|---|---|---|---|
+| scuro | `onPrimary` (testo dei pulsanti blu) | #FFFFFF | #071321 (blu notte dello sfondo) | 2,78 → 6,73 |
+| chiaro | `textMuted` | #5D6F82 | #596A7C | 4,23 → 4,55 |
+| chiaro | `primary` (link, pulsanti) | #1E6FB8 | #1D6BB1 | 4,27 → 4,53 |
+| chiaro | `success` | #2E7D4F | #2B764A | 4,13 → 4,53 |
+| chiaro | `warning` | #A86B00 | #915C00 | 3,60 → 4,60 |
+| chiaro | `gold` | #8C6A10 | #83630F | 4,10 → 4,57 |
+
+- Il problema vero è il primo: nel tema scuro il testo bianco sui pulsanti azzurri
+  ("Accedi", "Conferma") si legge poco. Alternativa: blu del pulsante più scuro
+  (#1478D3) con testo bianco (4,51), ma allora serve un token a parte solo per i
+  pulsanti. **Consiglio: testo blu notte** (stesso pulsante, contrasto 6,73).
+- Le altre del tema chiaro sono ritocchi quasi invisibili (valori misurati sul punto
+  più scuro della sfumatura dello sfondo).
+- Già a posto: tutti i testi principali e secondari (8–18), errori, tema scuro.
+  `textFaint` è basso (1,6–2,1) ma serve solo per la griglia di ritaglio (decorativa).
+- Nel frattempo chi ne ha bisogno ha già **Alto contrasto** in Accessibilità.

@@ -31,6 +31,7 @@ class AtlasHero extends StatelessWidget {
       width: narrower ? maxImageWidth : size.width,
       height: height,
       fit: BoxFit.cover,
+      excludeFromSemantics: true, // decorativa (08/12/2026, controllo accessibilità)
       // Un po' verso il basso: il viandante è nella parte bassa dell'immagine.
       alignment: const Alignment(0, .3),
     );
