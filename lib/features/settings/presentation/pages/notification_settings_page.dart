@@ -45,9 +45,8 @@ class NotificationSettingsPage extends ConsumerWidget {
           trailing: toggle(n.whatsNew, (on) => n.copyWith(whatsNew: on)),
         ),
         if (kIsWeb)
-          // Icona "nuova versione": manca tra quelle del proprietario (per ora Flutter).
           AtlasSettingsCard(
-            icon: Icons.system_update_alt,
+            iconAsset: AtlasIcons.setNewVersion,
             title: l10n.notifyUpdate,
             subtitle: l10n.notifyUpdateSubtitle,
             onTap: () => save(n.copyWith(updateNotice: !n.updateNotice)),

@@ -39,6 +39,40 @@ AtlasPalette adaptPalette(
   return p;
 }
 
+/// Colori dei componenti Material (campi, interruttori, pulsanti, focus) ricavati
+/// dalla palette. Senza scelte di accessibilità: ESATTAMENTE quelli di prima.
+/// Prima del 07/12/2026 non seguivano le scelte: errori dei campi sempre rossi,
+/// pulsanti e interruttori colorati anche con l'acromatopsia, bordi invariati.
+ColorScheme adaptScheme(
+  AtlasPalette p, {
+  required Brightness brightness,
+  String colorVision = colorVisionNone,
+  bool highContrast = false,
+}) {
+  var scheme = ColorScheme.fromSeed(
+    seedColor: p.primary,
+    brightness: brightness,
+    // Acromatopsia: schema senza colore (altrimenti Material ne aggiunge uno).
+    dynamicSchemeVariant: colorVision == colorVisionAchromatopsia
+        ? DynamicSchemeVariant.monochrome
+        : DynamicSchemeVariant.tonalSpot,
+  );
+  if (colorVision != colorVisionNone) {
+    scheme = scheme.copyWith(error: p.error, onError: _onColor(p.error));
+  }
+  if (highContrast) {
+    scheme = scheme.copyWith(
+      outline: p.border,
+      outlineVariant: p.border,
+      onSurfaceVariant: p.textSecondary,
+    );
+  }
+  return scheme;
+}
+
+/// Testo leggibile sopra [c]: nero sui colori chiari, bianco sugli scuri.
+Color _onColor(Color c) => c.computeLuminance() > 0.4 ? Colors.black : Colors.white;
+
 /// Rosso/verde poco distinti: "riuscito" diventa blu, "errore" arancione.
 AtlasPalette _redGreen(AtlasPalette p, bool light) {
   final ok = light ? const Color(0xFF1A5FA8) : const Color(0xFF64B5FF);
@@ -64,7 +98,7 @@ AtlasPalette _grayscale(AtlasPalette p) {
   final primary = _gray(p.primary);
   return p.copyWith(
     primary: primary,
-    onPrimary: primary.computeLuminance() > 0.4 ? Colors.black : Colors.white,
+    onPrimary: _onColor(primary),
     success: _gray(p.success),
     error: _gray(p.error),
     errorBase: _gray(p.errorBase),

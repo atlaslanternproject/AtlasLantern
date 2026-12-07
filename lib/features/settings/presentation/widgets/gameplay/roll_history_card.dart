@@ -55,7 +55,7 @@ class _RollHistoryCardState extends ConsumerState<RollHistoryCard> {
           for (final e in history) _HistoryRow(entry: e),
           const SizedBox(height: AtlasSpacing.sm),
           OutlinedButton.icon(
-            icon: const Icon(Icons.delete_outline),
+            icon: AtlasIcon(AtlasIcons.setTrash, color: context.atlas.primary, size: 20),
             label: Text(l10n.rollHistoryClear),
             onPressed: _clear,
           ),

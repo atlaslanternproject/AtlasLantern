@@ -4,7 +4,7 @@
 // - Su questo dispositivo: connessione, spazio usato, Svuota cache;
 // - Informativa privacy (approvata) e Termini d'uso ("in arrivo" finché il
 //   proprietario non approva la bozza: FeatureFlags.termsApproved);
-// - "in arrivo": cestino (30 giorni), backup e importa (icone: mancano, per ora Flutter).
+// - "in arrivo": cestino (30 giorni), backup e importa (icone del proprietario, 07/12/2026).
 // 04/12/2026: compendio offline spostato in Gameplay; icone del proprietario.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -31,8 +31,8 @@ class _DataPrivacySettingsPageState extends State<DataPrivacySettingsPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    AtlasSettingsCard soon(IconData icon, String title, String subtitle) =>
-        AtlasSettingsCard(icon: icon, title: title, subtitle: subtitle, comingSoon: true);
+    AtlasSettingsCard soon(String iconAsset, String title, String subtitle) =>
+        AtlasSettingsCard(iconAsset: iconAsset, title: title, subtitle: subtitle, comingSoon: true);
     return SettingsSubpage(
       title: l10n.settingsDataPrivacy,
       subtitle: l10n.settingsDataPrivacySubtitle,
@@ -57,16 +57,16 @@ class _DataPrivacySettingsPageState extends State<DataPrivacySettingsPage> {
           onTap: () => context.push(AppRoutes.privacyPolicy),
         ),
         AtlasSettingsCard(
-          icon: Icons.gavel_outlined, // icona "termini": manca tra quelle del proprietario
+          iconAsset: AtlasIcons.setTerms,
           title: l10n.dataTerms,
           subtitle: l10n.dataTermsSubtitle,
           // "In arrivo" finché il proprietario non approva la bozza.
           comingSoon: !FeatureFlags.termsApproved,
           onTap: () => context.push(AppRoutes.terms),
         ),
-        soon(Icons.delete_sweep_outlined, l10n.dataTrash, l10n.dataTrashSubtitle),
-        soon(Icons.backup_outlined, l10n.dataBackup, l10n.dataBackupSubtitle),
-        soon(Icons.upload_file_outlined, l10n.dataImport, l10n.dataImportSubtitle),
+        soon(AtlasIcons.setTrash, l10n.dataTrash, l10n.dataTrashSubtitle),
+        soon(AtlasIcons.setBackup, l10n.dataBackup, l10n.dataBackupSubtitle),
+        soon(AtlasIcons.setImport, l10n.dataImport, l10n.dataImportSubtitle),
       ],
     );
   }

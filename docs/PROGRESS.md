@@ -713,3 +713,13 @@ Report Normative: `docs/audit/NORMATIVE-2026-12-04.md`. Play Store: `docs/decisi
 - Sull'account: aspetto (senza navigazione), lingua, unità/data, gameplay, avvisi, modalità dei dadi. Sul dispositivo: navigazione, vibrazione, suoni, cache, storico dei tiri. Account già salvato → vince l'account; prima volta → si caricano le scelte del dispositivo; lettura fallita → nessuna scrittura in quella sessione.
 - Eliminazione account: il documento era già cancellato da `deleteProfile`. Testi aggiornati: Cosa salviamo, Su questo dispositivo, FAQ 6 e nuova FAQ 14, informativa privacy (ancora da approvare). COSTI.md aggiornato.
 - Controlli: analyze ok, 159 test ok, IT/EN 467 = 467, diff --check ok.
+
+
+### 07/12 — Verifica dei punti del 04/12, daltonismo, icone, App Check (v0.40.1)
+- Valutazione: correzione in un solo punto (`adaptScheme` in atlas_palette_adapt.dart, usato da buildAppTheme); loghi in un modulo unico (`atlas_brand_logos.dart`, mai ricolorati); App Check in `core/firebase/app_check_startup.dart` (nuova dipendenza firebase_app_check, ok del proprietario). Test: nuovo `accessibility_theme_test.dart`.
+- Causa del daltonismo "che non cambia": la tavolozza Atlas cambiava, ma i componenti Material (campi, interruttori, pulsanti, focus) usavano uno schema generato dal colore di base: errori sempre rossi, acromatopsia ancora colorata (saturazione 0,42), bordi dell'alto contrasto invariati. Ora lo schema segue le scelte; senza scelte resta identico (test).
+- Verificati e già fatti: sezioni ripetute (nessuna), telefono/computer (stesse schede e misure, cambia solo la navigazione), verifica email (indirizzo + Cambialo + set_verifica_email; l'arrivo dell'email lo prova il proprietario), +/− 48 px con il vero meno, nota sulle immagini sotto il daltonismo.
+- Icone del proprietario: 8 nuove in assets/icons/ui. Loghi ufficiali: Google (kit "Sign in with Google", icona quadrata neutra), Discord (simbolo bianco sui pulsanti, blurple nelle schede).
+- App Check: codice pronto, SPENTO (`FeatureFlags.appCheckEnabled=false`, chiave del sito vuota) finché il proprietario non registra il sito in console.
+- Da decidere: Home e pagine segnaposto senza texture; icone simili tra "Su questo dispositivo" e "Cestino".
+- Controlli: analyze ok, 164 test ok, IT/EN 469 = 469, diff --check ok.

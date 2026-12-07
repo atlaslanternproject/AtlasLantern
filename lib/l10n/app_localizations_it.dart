@@ -1182,6 +1182,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA14 => 'Lingua, aspetto, accessibilità, gameplay, avvisi e modalità dei dadi si salvano sul tuo account: quando accedi da un altro dispositivo le ritrovi. Navigazione, vibrazione, suoni e storico dei tiri restano invece su ogni dispositivo, perché dipendono dallo schermo o dal telefono.';
 
   @override
+  String get faqQ15 => 'Cosa cambia con il daltonismo o l\'alto contrasto?';
+
+  @override
+  String get faqA15 => 'Il daltonismo cambia i colori che hanno un significato (riuscito, errore, avviso) e quelli di pulsanti, interruttori e campi; l\'acromatopsia toglie tutti i colori. L\'alto contrasto rende più marcati testi secondari e bordi. Accanto ai colori restano sempre i simboli. Le immagini caricate da fuori (mappe, ritratti) non vengono modificate.';
+
+  @override
   String whatsNewTitle(String version) {
     return 'Novità della versione $version';
   }

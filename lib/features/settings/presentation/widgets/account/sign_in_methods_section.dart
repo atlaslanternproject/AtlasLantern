@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
+import '../../../../../core/widgets/icons/atlas_brand_logos.dart';
 import '../../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../auth/data/discord_oauth.dart';
@@ -122,7 +123,7 @@ class _SignInMethodsSectionState extends ConsumerState<SignInMethodsSection> {
         if (_addingPassword && !hasPassword)
           AddPasswordForm(onDone: () => setState(() => _addingPassword = false)),
         SignInMethodRow(
-          icon: Icons.g_mobiledata,
+          logoAsset: AtlasBrandLogos.google,
           name: l10n.accountLinkedGoogle,
           linked: hasGoogle,
           canRemove: canRemove,
@@ -131,7 +132,7 @@ class _SignInMethodsSectionState extends ConsumerState<SignInMethodsSection> {
         ),
         // Discord: serve la funzione sul server (functions/), poi si attiva.
         SignInMethodRow(
-          icon: Icons.forum_outlined,
+          logoAsset: AtlasBrandLogos.discordBlurple,
           name: l10n.accountLinkedDiscord,
           linked: discordLinked,
           canRemove: canRemove,

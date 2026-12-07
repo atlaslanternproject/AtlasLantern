@@ -30,4 +30,8 @@ class FeatureFlags {
   /// Termini d'uso: bozza da approvare (docs/decisioni/TERMINI-BOZZA.md, testo
   /// in termsBody). true dopo l'ok del proprietario sul testo.
   static const bool termsApproved = false;
+
+  /// App Check (ok del proprietario del 07/12/2026, core/firebase/app_check_startup.dart).
+  /// true quando il sito è registrato in console e c'è la chiave del sito.
+  static const bool appCheckEnabled = false;
 }

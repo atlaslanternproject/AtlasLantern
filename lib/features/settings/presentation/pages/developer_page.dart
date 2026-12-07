@@ -18,6 +18,7 @@ import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/utils/app_info.dart';
 import '../../../../core/widgets/feedback/atlas_popup.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../provider/dev_mode_provider.dart';
 import '../widgets/settings_subpage.dart';
@@ -73,7 +74,7 @@ class DeveloperPage extends ConsumerWidget {
           ),
         ),
         AtlasSettingsCard(
-          icon: Icons.new_releases_outlined,
+          iconAsset: AtlasIcons.setNewVersion,
           title: l10n.devTestWhatsNew,
           subtitle: l10n.devTestSubtitle,
           onTap: () async {

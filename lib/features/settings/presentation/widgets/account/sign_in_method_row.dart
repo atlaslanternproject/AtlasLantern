@@ -1,17 +1,21 @@
 // Una riga di "Metodi di accesso": icona, nome, stato e un pulsante
 // (Aggiungi / Rimuovi; "in arrivo" per i metodi non ancora pronti).
 // Rimuovi è spento se è l'ultimo metodo. Pulsanti alti almeno 48 px.
+// [logoAsset]: logo ufficiale del servizio (Google, Discord: atlas_brand_logos.dart),
+// mai ricolorato (regole dei loro kit del marchio); se non collegato è attenuato.
 import 'package:flutter/material.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_layout.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/widgets/feedback/coming_soon.dart';
+import '../../../../../core/widgets/icons/atlas_brand_logos.dart';
 
 class SignInMethodRow extends StatelessWidget {
   const SignInMethodRow({
     super.key,
-    required this.icon,
+    this.icon,
+    this.logoAsset,
     required this.name,
     required this.linked,
     required this.canRemove,
@@ -20,7 +24,8 @@ class SignInMethodRow extends StatelessWidget {
     this.comingSoon = false,
   });
 
-  final IconData icon;
+  final IconData? icon;
+  final String? logoAsset;
   final String name;
   final bool linked;
   final bool canRemove;
@@ -41,7 +46,10 @@ class SignInMethodRow extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget),
       child: Row(
         children: [
-          Icon(icon, color: linked ? context.atlas.primary : context.atlas.textMuted),
+          if (logoAsset case final logo?)
+            AtlasBrandLogo(logo, dimmed: !linked)
+          else
+            Icon(icon, color: linked ? context.atlas.primary : context.atlas.textMuted),
           const SizedBox(width: AtlasSpacing.sm),
           Expanded(
             child: Column(

@@ -6,6 +6,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app/app.dart';
+import 'core/firebase/app_check_startup.dart';
 import 'core/licenses/app_licenses.dart';
 import 'features/auth/data/auth_language.dart';
 import 'features/auth/data/remember_me_startup.dart';
@@ -29,6 +30,8 @@ void main() async {
     // Sul sito da telefono il dominio di accesso è quello del sito (google_web_mode.dart).
     options: withSiteAuthDomain(DefaultFirebaseOptions.currentPlatform),
   );
+  // App Check: spento finché non c'è la chiave del sito (app_check_startup.dart).
+  await startAppCheck();
   // Prima il ritorno da Google (sito da telefono), poi "Rimani connesso":
   // chi torna adesso da Google non va fatto uscire (google_redirect_startup.dart).
   // Stesso per il ritorno da Discord (discord_redirect_startup.dart).

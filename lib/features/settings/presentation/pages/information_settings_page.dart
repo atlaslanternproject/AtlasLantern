@@ -115,7 +115,7 @@ class _InformationSettingsPageState
           onTap: () => form(SupportKind.bug),
         ),
         AtlasSettingsCard(
-          icon: Icons.lightbulb_outline, // icona "idea": manca tra quelle del proprietario
+          iconAsset: AtlasIcons.setIdea,
           title: l10n.supportIdea,
           subtitle: l10n.supportIdeaSubtitle,
           onTap: () => form(SupportKind.idea),

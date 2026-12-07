@@ -70,6 +70,15 @@ class AtlasIcons {
   static const setTexture = '$_dir/set_texture.png';
   static const setVerifyEmail = '$_dir/set_verifica_email.png';
   static const setVibration = '$_dir/set_vibrazione.png';
+  // Aggiunte il 07/12/2026.
+  static const setDeleteAccount = '$_dir/set_elimina_account.png';
+  static const setBeginner = '$_dir/set_principiante.png';
+  static const setTerms = '$_dir/set_termini.png';
+  static const setTrash = '$_dir/set_cestino.png';
+  static const setBackup = '$_dir/set_backup.png';
+  static const setImport = '$_dir/set_importa.png';
+  static const setNewVersion = '$_dir/set_nuova_versione.png';
+  static const setIdea = '$_dir/set_idea.png';
 
   /// Segno delle voci "in arrivo".
   static const comingSoon = '$_dir/set_in_arrivo.png';
@@ -86,7 +95,8 @@ class AtlasIcons {
     setOffline, setPassword, setPermissionDenied, setWeight, setLocation,
     setSearch, setReset, setPortrait, setReport, setSecurity,
     setHistory, setDeveloper, setTheme, setTexture, setVerifyEmail,
-    setVibration,
+    setVibration, setDeleteAccount, setBeginner, setTerms, setTrash,
+    setBackup, setImport, setNewVersion, setIdea,
   ];
 }
 

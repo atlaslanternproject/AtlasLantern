@@ -99,7 +99,7 @@ class _AccountSettingsPageState extends ConsumerState<AccountSettingsPage> {
         const SignOutAllCard(),
         // Icona "elimina account": manca tra quelle del proprietario (per ora Flutter).
         AtlasSettingsCard(
-          icon: Icons.delete_outline,
+          iconAsset: AtlasIcons.setDeleteAccount,
           title: l10n.accountDelete,
           subtitle: l10n.accountDeleteSubtitle,
           expanded: _open == 'delete',

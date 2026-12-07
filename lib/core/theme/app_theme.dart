@@ -38,10 +38,10 @@ ThemeData buildAppTheme({
     scaffoldBackgroundColor: palette.background,
     // Aree toccabili di almeno 48 px anche su computer e sito (regola di CLAUDE.md).
     materialTapTargetSize: MaterialTapTargetSize.padded,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: palette.primary,
-      brightness: brightness,
-    ),
+    // Colori dei componenti Material (campi, interruttori, pulsanti): seguono anche
+    // loro il daltonismo e l'alto contrasto (correzione del 07/12/2026).
+    colorScheme: adaptScheme(palette,
+        brightness: brightness, colorVision: colorVision, highContrast: highContrast),
     extensions: [palette],
   );
   return base.copyWith(textTheme: _withFigures(base.textTheme));

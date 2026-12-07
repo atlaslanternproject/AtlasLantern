@@ -74,9 +74,8 @@ class _GameplaySettingsPageState extends ConsumerState<GameplaySettingsPage> {
           subtitle: l10n.dataOfflineCompendiumSubtitle,
           comingSoon: true,
         ),
-        // Icona "modalità principiante": manca tra quelle del proprietario (per ora Flutter).
         AtlasSettingsCard(
-          icon: Icons.school_outlined,
+          iconAsset: AtlasIcons.setBeginner,
           title: l10n.gameplayBeginnerMode,
           subtitle: l10n.gameplayBeginnerModeSubtitle,
           comingSoon: true,

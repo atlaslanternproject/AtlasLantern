@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../feedback/coming_soon.dart';
+import '../icons/atlas_brand_logos.dart';
 import 'atlas_primary_button.dart';
 
 class AtlasDiscordButton extends StatelessWidget {
@@ -17,11 +18,7 @@ class AtlasDiscordButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return AtlasPrimaryButton(
       text: context.l10n.authWithDiscord,
-      icon: Image.asset(
-        'assets/icons/discord.png',
-        width: 22,
-        height: 22,
-      ),
+      icon: const AtlasBrandLogo(AtlasBrandLogos.discordWhite),
       onPressed: onPressed ??
           () => showComingSoon(context, message: context.l10n.accountDiscordComingSoon),
     );

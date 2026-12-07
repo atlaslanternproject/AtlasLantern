@@ -2351,6 +2351,18 @@ abstract class AppLocalizations {
   /// **'Language, appearance, accessibility, gameplay, alerts and dice mode are saved to your account: when you sign in on another device you find them there. Navigation, vibration, sounds and roll history stay on each device instead, because they depend on the screen or the phone.'**
   String get faqA14;
 
+  /// No description provided for @faqQ15.
+  ///
+  /// In en, this message translates to:
+  /// **'What changes with colour blindness or high contrast?'**
+  String get faqQ15;
+
+  /// No description provided for @faqA15.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour blindness changes the colours that carry a meaning (success, error, warning) and those of buttons, switches and fields; achromatopsia removes all colours. High contrast makes secondary texts and borders stronger. Symbols always stay next to the colours. Images uploaded from outside (maps, portraits) are not changed.'**
+  String get faqA15;
+
   /// No description provided for @whatsNewTitle.
   ///
   /// In en, this message translates to:

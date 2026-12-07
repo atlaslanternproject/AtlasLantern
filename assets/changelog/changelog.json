@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.40.1",
+      "date": "2026-12-07",
+      "it": [
+        "Daltonismo e alto contrasto ora cambiano anche pulsanti, interruttori, campi e messaggi di errore; l'acromatopsia toglie davvero tutti i colori.",
+        "Nuove icone per elimina account, modalità principiante, termini, cestino, backup, importa, aggiornamenti e suggerimenti.",
+        "Loghi ufficiali di Google e Discord nei pulsanti di accesso e in Metodi di accesso."
+      ],
+      "en": [
+        "Colour blindness and high contrast now also change buttons, switches, fields and error messages; achromatopsia really removes all colours.",
+        "New icons for delete account, beginner mode, terms, trash, backup, import, updates and suggestions.",
+        "Official Google and Discord logos in the sign-in buttons and in Sign-in methods."
+      ]
+    },
+    {
       "version": "0.40.0",
       "date": "2026-12-04",
       "it": [

@@ -409,6 +409,8 @@
   "faqA13": "Settings > Notifications > Vibration: one switch for all and one for each type (critical, failure, damage, buttons), with «Try» to feel them. The same for Sounds, off by default.",
   "faqQ14": "Why do I find my theme on another device?",
   "faqA14": "Language, appearance, accessibility, gameplay, alerts and dice mode are saved to your account: when you sign in on another device you find them there. Navigation, vibration, sounds and roll history stay on each device instead, because they depend on the screen or the phone.",
+  "faqQ15": "What changes with colour blindness or high contrast?",
+  "faqA15": "Colour blindness changes the colours that carry a meaning (success, error, warning) and those of buttons, switches and fields; achromatopsia removes all colours. High contrast makes secondary texts and borders stronger. Symbols always stay next to the colours. Images uploaded from outside (maps, portraits) are not changed.",
   "whatsNewTitle": "What's new in {version}",
   "@whatsNewTitle": { "placeholders": { "version": { "type": "String" } } },
   "whatsNewClose": "Onward!",
