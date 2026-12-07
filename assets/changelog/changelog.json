@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.42.0",
+      "date": "2026-12-07",
+      "it": [
+        "L'informativa privacy è pubblica su atlaslantern.web.app/privacy: si legge senza account, in italiano e in inglese.",
+        "Informativa aggiornata: accesso con Discord, protezione reCAPTCHA del sito e funzioni del server."
+      ],
+      "en": [
+        "The privacy notice is public at atlaslantern.web.app/privacy: readable without an account, in Italian and English.",
+        "Notice updated: Discord sign-in, reCAPTCHA protection of the website and server functions."
+      ]
+    },
+    {
       "version": "0.41.0",
       "date": "2026-12-07",
       "it": [

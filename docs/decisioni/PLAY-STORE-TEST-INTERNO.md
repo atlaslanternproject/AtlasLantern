@@ -60,3 +60,9 @@ Se perdi il file `.jks` o la password, serve una procedura di Google per cambiar
    va aggiunto anche quello in Firebase, altrimenti l'accesso con Google non funziona nell'app scaricata dallo store.
 
 Claude non carica nulla sullo store.
+
+## Informativa privacy pubblica (07/12/2026)
+- Indirizzo: **https://atlaslantern.web.app/privacy** (pagina statica, si legge senza account, italiano e inglese).
+- Play Console → Policy e programmi → Contenuti dell'app → **Norme sulla privacy** → incolla l'indirizzo → Salva.
+- Lo stesso indirizzo va in Play Console → Scheda dello Store → Dettagli (facoltativo) e nella sezione **Sicurezza dei dati**.
+- Impatto: la pagina è pubblica e indicizzabile; i testi vengono dai file di traduzione (`privacyPolicyBody`) e la rigenera `test/privacy_web_page_test.dart`. Nessun costo in più (Hosting statico).

@@ -2375,6 +2375,24 @@ abstract class AppLocalizations {
   /// **'It is used by Firebase App Check: it invisibly checks that requests really come from Atlas and not from copied programs. It never asks you to solve an \"I\'m not a robot\" test and has nothing to do with your game data.'**
   String get faqA16;
 
+  /// No description provided for @privacyWebOpenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open AtlasLantern'**
+  String get privacyWebOpenApp;
+
+  /// No description provided for @faqQ17.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I read the privacy notice without an account?'**
+  String get faqQ17;
+
+  /// No description provided for @faqA17.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes: it is public at atlaslantern.web.app/privacy, in Italian and English. It is the same one you find in Settings > Data and privacy.'**
+  String get faqA17;
+
   /// No description provided for @whatsNewTitle.
   ///
   /// In en, this message translates to:
@@ -2390,7 +2408,7 @@ abstract class AppLocalizations {
   /// Full privacy notice text. DRAFT to be approved by the owner.
   ///
   /// In en, this message translates to:
-  /// **'AtlasLantern privacy notice (2 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by Tommaso Dal Santo (AtlasLantern), the data controller. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, or Google).\n• Your username and the date your profile was created.\n• The portrait you choose to upload, if any (resized by the app, at most 1 MB).\n• Your app preferences (language, appearance, accessibility, gameplay, alerts, dice mode), so you find them on every device.\nOn your device only: navigation, vibration, sounds, roll history, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Storage, Hosting). Google may keep technical logs (for example the IP address) to run the service. Data location: European Union — profile and username in Firestore region eur3 (Europe), portraits in Cloud Storage region europe-west1 (Belgium).\n\nWhy we use it\nTo let you sign in and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. You can delete it from Settings > Account: your profile, username, preferences and portrait are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.'**
+  /// **'AtlasLantern privacy notice (updated 7 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by Tommaso Dal Santo (AtlasLantern), the data controller. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, Google or Discord). If you use Discord we only keep the link between your Discord ID and your account.\n• Your username and the date your profile was created.\n• The portrait you choose to upload, if any (resized by the app, at most 1 MB).\n• Your app preferences (language, appearance, accessibility, gameplay, alerts, dice mode), so you find them on every device.\nOn your device only: navigation, vibration, sounds, roll history, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Storage, Hosting and server functions in europe-west1, Belgium). On the website we use Google reCAPTCHA Enterprise (Firebase App Check) to block automated requests: Google receives technical data about the browser and device, with no \"I\'m not a robot\" test. Google may keep technical logs (for example the IP address) to run the service. Data location: European Union — profile and username in Firestore region eur3 (Europe), portraits in Cloud Storage region europe-west1 (Belgium).\n\nWhy we use it\nTo let you sign in, to protect the service from abuse and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. You can delete it from Settings > Account: your profile, username, preferences, portrait and Discord link are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.'**
   String get privacyPolicyBody;
 
   /// No description provided for @commonContinue.

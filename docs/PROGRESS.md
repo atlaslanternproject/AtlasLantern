@@ -731,3 +731,10 @@ Report Normative: `docs/audit/NORMATIVE-2026-12-04.md`. Play Store: `docs/decisi
 - Android: SHA-1 e SHA-256 della chiave di caricamento registrati in Firebase (CLI), `google-services.json` aggiornato (solo il client OAuth Android cambia). `key.properties` presente e ignorato da Git; nessuna chiave nel repository.
 - FAQ 16 (reCAPTCHA). COSTI.md e PLAY-STORE-TEST-INTERNO.md aggiornati.
 - Controlli: analyze ok, 164 test ok, IT/EN 471 = 471, diff --check ok.
+
+
+### 07/12 notte — Pagina pubblica /privacy (v0.42.0)
+- Valutazione: nessuna pagina pubblica esisteva; nuovo modulo `lib/core/legal/privacy_web_page.dart` che genera `web/privacy/index.html` dai testi (`privacyPolicyBody` IT/EN, unica fonte) con colori e misure dai token; `test/privacy_web_page_test.dart` la rigenera (PRIVACY_UPDATE=1) e fallisce se non coincide. `firebase.json`: rewrite `/privacy` prima di `**`. Impatto e passi Play Console in PLAY-STORE-TEST-INTERNO.md.
+- Informativa aggiornata (Discord, reCAPTCHA/App Check, funzioni europe-west1): da rileggere (DA-CONFERMARE.md n. 3). FAQ 17.
+- Pacchetto .aab: firma fallita 2 volte (password di key.properties non corrisponde alla chiave). Annotato in DA-CONFERMARE.md n. 1; si riprova dopo la correzione del proprietario.
+- Controlli: analyze ok, 166 test ok, IT/EN 474 = 474, diff --check ok.
