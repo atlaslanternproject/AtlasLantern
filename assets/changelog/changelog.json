@@ -2,6 +2,22 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.41.0",
+      "date": "2026-12-07",
+      "it": [
+        "Il sito è protetto da Firebase App Check: controlla in modo invisibile che le richieste arrivino da Atlas.",
+        "La texture dello sfondo ora c'è anche in Home, Personaggi, Campagne e Compendio.",
+        "Nuova icona per \"Su questo dispositivo\", diversa da quella del Cestino.",
+        "Accesso con Google pronto per l'app Android."
+      ],
+      "en": [
+        "The website is protected by Firebase App Check: it invisibly checks that requests come from Atlas.",
+        "The background texture is now also on Home, Characters, Campaigns and Compendium.",
+        "New icon for \"On this device\", different from the Trash one.",
+        "Google sign-in ready for the Android app."
+      ]
+    },
+    {
       "version": "0.40.1",
       "date": "2026-12-07",
       "it": [

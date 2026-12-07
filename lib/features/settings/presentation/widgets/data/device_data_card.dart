@@ -71,7 +71,7 @@ class _DeviceDataCardState extends ConsumerState<DeviceDataCard> {
           ]),
         );
     return AtlasSettingsCard(
-      iconAsset: AtlasIcons.setCache,
+      iconAsset: AtlasIcons.setDevice,
       title: l10n.dataDevice,
       subtitle: l10n.dataDeviceSpace(_kb(settings + history + images)),
       expanded: _open,

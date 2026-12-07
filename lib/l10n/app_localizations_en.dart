@@ -1188,6 +1188,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqA15 => 'Colour blindness changes the colours that carry a meaning (success, error, warning) and those of buttons, switches and fields; achromatopsia removes all colours. High contrast makes secondary texts and borders stronger. Symbols always stay next to the colours. Images uploaded from outside (maps, portraits) are not changed.';
 
   @override
+  String get faqQ16 => 'Why does the website use reCAPTCHA?';
+
+  @override
+  String get faqA16 => 'It is used by Firebase App Check: it invisibly checks that requests really come from Atlas and not from copied programs. It never asks you to solve an \"I\'m not a robot\" test and has nothing to do with your game data.';
+
+  @override
   String whatsNewTitle(String version) {
     return 'What\'s new in $version';
   }

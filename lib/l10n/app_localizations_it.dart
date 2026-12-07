@@ -1188,6 +1188,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA15 => 'Il daltonismo cambia i colori che hanno un significato (riuscito, errore, avviso) e quelli di pulsanti, interruttori e campi; l\'acromatopsia toglie tutti i colori. L\'alto contrasto rende più marcati testi secondari e bordi. Accanto ai colori restano sempre i simboli. Le immagini caricate da fuori (mappe, ritratti) non vengono modificate.';
 
   @override
+  String get faqQ16 => 'Perché il sito usa reCAPTCHA?';
+
+  @override
+  String get faqA16 => 'Serve a Firebase App Check: controlla in modo invisibile che le richieste arrivino davvero da Atlas e non da programmi copiati altrove. Non ti chiede mai di risolvere un \"non sono un robot\" e non riguarda i tuoi dati di gioco.';
+
+  @override
   String whatsNewTitle(String version) {
     return 'Novità della versione $version';
   }

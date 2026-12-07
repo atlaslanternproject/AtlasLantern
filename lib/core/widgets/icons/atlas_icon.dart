@@ -79,6 +79,7 @@ class AtlasIcons {
   static const setImport = '$_dir/set_importa.png';
   static const setNewVersion = '$_dir/set_nuova_versione.png';
   static const setIdea = '$_dir/set_idea.png';
+  static const setDevice = '$_dir/set_dispositivo.png';
 
   /// Segno delle voci "in arrivo".
   static const comingSoon = '$_dir/set_in_arrivo.png';
@@ -96,7 +97,7 @@ class AtlasIcons {
     setSearch, setReset, setPortrait, setReport, setSecurity,
     setHistory, setDeveloper, setTheme, setTexture, setVerifyEmail,
     setVibration, setDeleteAccount, setBeginner, setTerms, setTrash,
-    setBackup, setImport, setNewVersion, setIdea,
+    setBackup, setImport, setNewVersion, setIdea, setDevice,
   ];
 }
 

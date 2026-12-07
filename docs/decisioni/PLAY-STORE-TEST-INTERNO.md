@@ -38,6 +38,7 @@ Git ignora già `key.properties`, `*.jks` e `*.keystore` (`android/.gitignore`),
    keytool -list -v -keystore $env:USERPROFILE\AtlasLantern-chiavi\atlaslantern-upload.jks -alias upload
    ```
    Copia la riga `SHA1: AA:BB:...`. Claude la aggiunge all'app in Firebase e aggiorna `google-services.json`.
+   **Fatto il 07/12/2026**: chiave creata dal proprietario (alias `upload`), SHA-1 e SHA-256 registrati nell'app Android `com.atlaslantern.app` in Firebase, `google-services.json` aggiornato (client OAuth Android). Manca solo lo SHA-1 di "Firma dell'app" dopo il primo caricamento.
 
 ## 2. Copia di sicurezza della chiave
 Se perdi il file `.jks` o la password, serve una procedura di Google per cambiarli (giorni di attesa).

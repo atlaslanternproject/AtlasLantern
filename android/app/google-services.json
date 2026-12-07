@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "960894262813-g6ac5mj5acol762r8oqlv3gtfn5ma94g.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.atlaslantern.app",
+            "certificate_hash": "008774eed26af0b988fe4359b0f97453a22d89fe"
+          }
+        },
+        {
           "client_id": "960894262813-mqm7r51pqau6ka3s92ti8ouig9fg935t.apps.googleusercontent.com",
           "client_type": 3
         }

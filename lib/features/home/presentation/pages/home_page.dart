@@ -11,6 +11,7 @@ import '../../../../core/changelog/whats_new.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/brand/atlas_brand.dart';
+import '../../../../core/widgets/layout/atlas_background.dart';
 import '../../../settings/presentation/pages/settings_page.dart';
 import '../../../settings/provider/notification_provider.dart';
 
@@ -22,16 +23,16 @@ class HomePage extends ConsumerWidget {
     final l10n = context.l10n;
     final index = ref.watch(navIndexProvider);
     // Segnaposto (in maiuscolo come prima) finché le pagine non esistono.
+    // Sfondo con la texture di Aspetto anche qui (ok del proprietario, 07/12/2026).
+    Widget page(Widget child) => AtlasBackground(child: Center(child: child));
     final pages = [
-      const Center(
-        child: Padding(
-          padding: EdgeInsets.all(AtlasSpacing.lg),
-          child: AtlasBrand(emblemSize: 160, nameSize: 40, showMotto: true),
-        ),
-      ),
-      Center(child: Text(l10n.navCharacters.toUpperCase())),
-      Center(child: Text(l10n.navCampaigns.toUpperCase())),
-      Center(child: Text(l10n.navCompendium.toUpperCase())),
+      page(const Padding(
+        padding: EdgeInsets.all(AtlasSpacing.lg),
+        child: AtlasBrand(emblemSize: 160, nameSize: 40, showMotto: true),
+      )),
+      page(Text(l10n.navCharacters.toUpperCase())),
+      page(Text(l10n.navCampaigns.toUpperCase())),
+      page(Text(l10n.navCompendium.toUpperCase())),
       const SettingsPage(),
     ];
     // Dopo un aggiornamento mostra una volta le Novità (whats_new.dart).

@@ -33,5 +33,8 @@ class FeatureFlags {
 
   /// App Check (ok del proprietario del 07/12/2026, core/firebase/app_check_startup.dart).
   /// true quando il sito è registrato in console e c'è la chiave del sito.
-  static const bool appCheckEnabled = false;
+  static const bool appCheckEnabled = true; // sito registrato il 07/12/2026; enforcement ancora spento
+
+  /// App Check su Android (Play Integrity): true dopo la registrazione in console.
+  static const bool appCheckAndroidRegistered = false;
 }

@@ -723,3 +723,11 @@ Report Normative: `docs/audit/NORMATIVE-2026-12-04.md`. Play Store: `docs/decisi
 - App Check: codice pronto, SPENTO (`FeatureFlags.appCheckEnabled=false`, chiave del sito vuota) finché il proprietario non registra il sito in console.
 - Da decidere: Home e pagine segnaposto senza texture; icone simili tra "Su questo dispositivo" e "Cestino".
 - Controlli: analyze ok, 164 test ok, IT/EN 469 = 469, diff --check ok.
+
+
+### 07/12 — App Check acceso sul sito, texture nelle pagine principali, Android firmato (v0.41.0)
+- Valutazione: nessun modulo nuovo; riusati AtlasBackground (Home e 3 segnaposto), app_check_startup.dart (chiave del sito + `appCheckEnabled=true`, nuovo `appCheckAndroidRegistered=false`), AtlasIcons.setDevice. Test esistenti.
+- App Check: solo controllo (enforcement SPENTO, si accende insieme dopo le metriche). Android escluso finché non è registrato con Play Integrity.
+- Android: SHA-1 e SHA-256 della chiave di caricamento registrati in Firebase (CLI), `google-services.json` aggiornato (solo il client OAuth Android cambia). `key.properties` presente e ignorato da Git; nessuna chiave nel repository.
+- FAQ 16 (reCAPTCHA). COSTI.md e PLAY-STORE-TEST-INTERNO.md aggiornati.
+- Controlli: analyze ok, 164 test ok, IT/EN 471 = 471, diff --check ok.
