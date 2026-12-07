@@ -753,3 +753,10 @@ Report Normative: `docs/audit/NORMATIVE-2026-12-04.md`. Play Store: `docs/decisi
 - b) Contrasti misurati (WCAG) nei due temi: testi principali e secondari 8–18 ok; sotto 4,5: testo bianco sui pulsanti blu nello scuro (2,78) e 5 colori del tema chiaro (3,6–4,3). Cambiano moduli approvati → tabella con le proposte in DA-CONFERMARE.md n. 5, NON applicata. Nomi per i lettori di schermo: ritratto = "Ritratto"; loghi e immagine della pagina d'accesso decorativi. Gli elementi toccabili hanno tutti un testo accanto; gli IconButton hanno il tooltip (test già esistente).
 - Test: nuovo `accessibility_audit_test.dart`.
 - Controlli: analyze ok, 178 test ok, IT/EN 478 = 478, diff --check ok.
+
+
+## v0.43.2 — test di base + due proposte (08/12/2026, notte)
+- Valutazione: test nuovi in un file dedicato (`test/core_basics_test.dart`), nessun codice dell'app toccato; le proposte sono solo documenti.
+- Fatto: 5 test (RememberMeStorage, modalità dadi, DiceService su d3–d100, provider del tipo di dado); `docs/decisioni/PROPOSTA-DATABASE.md`; `docs/decisioni/PIANO-MOTORE-BASE.md`.
+- Controlli: analyze ok, 183 test ok, diff --check ok, IT/EN 478 = 478.
+- Da decidere (proprietario): le domande in fondo ai due documenti.
