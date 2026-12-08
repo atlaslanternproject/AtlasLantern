@@ -12,6 +12,7 @@ import '../../theme/atlas_style.dart';
 import 'atlas_texture.dart';
 import 'style_scenes/scenes_a.dart';
 import 'style_scenes/scenes_b.dart';
+import 'style_scenes/scenes_c.dart';
 import 'style_scenes/scenes_base.dart';
 import 'style_scenes/style_scene.dart';
 
@@ -27,6 +28,10 @@ final Map<String, StyleScene> _scenes = {
   styleRogue: RogueScene(),
   styleWizard: WizardScene(),
   styleMonk: const MonkScene(),
+  stylePaladin: PaladinScene(),
+  styleRanger: RangerScene(),
+  styleSorcerer: SorcererScene(),
+  styleWarlock: WarlockScene(),
 };
 
 /// false = scene sempre ferme. Solo per le prove automatiche (test/flutter_test_config.dart):

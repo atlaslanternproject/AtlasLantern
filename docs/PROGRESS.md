@@ -893,3 +893,9 @@ Piano dei sotto-passi:
 - Verifica SRD 5.2: Percezione passiva = 10 + bonus della prova; trucchetti con il livello del personaggio; talenti di classe a 4/8/12/16; sottoclasse al 3°; Warlock 5 prepara 6 incantesimi.
 - `test/regression/lucien_test.dart` riscritto con i dati veri (solo numeri e codici: il repository è pubblico). Sezione C = risultati attesi; sezioni B/D = avvisi. DA-CONFERMARE n. 12 (Percezione passiva 16).
 - Test: anche `test/rules/bonuses_checks_test.dart`. Controlli: analyze ok, test ok, IT/EN ok, diff --check ok.
+
+
+### v0.54.0 — Stili per classe, passo 4: Paladino, Ranger, Stregone, Warlock
+- Valutazione: dati + `style_scenes/scenes_c.dart`, stesso sistema. Scaglie dello Stregone raggruppate in 6 disegni per luminosità (prima migliaia di archi a fotogramma: pesante su computer).
+- 12 classi complete. Contrasti tutti ≥ 4,5: tabella in `risorse/stili_classe_08-12/contrasti.md`, foto scuro/chiaro per stile nella stessa cartella. FAQ 19 (stili).
+- Controlli: analyze ok, test ok, IT/EN 557 = 557, diff --check ok.

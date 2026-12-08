@@ -1513,6 +1513,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqA18 => 'The compendium is being prepared: it already contains the 336 spells and 15 conditions of the SRD 5.2, but each entry is checked by hand before it appears. Entries will arrive little by little, even offline. Italian texts are written by us: until they are ready you will see the official English text.';
 
   @override
+  String get faqQ19 => 'Can I give the app the style of my class?';
+
+  @override
+  String get faqA19 => 'Yes: Settings > Appearance > Style. Besides Stone and Parchment there are styles for the 12 classes, each with its own animated background and colour, in dark and light theme. The style applies to the whole app and follows your account; it never changes by itself with your character. With \"Reduce motion\" the background stays still, and colour-vision and high-contrast settings always come first.';
+
+  @override
   String whatsNewTitle(String version) {
     return 'What\'s new in $version';
   }

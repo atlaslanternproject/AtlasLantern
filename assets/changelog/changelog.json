@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.54.0",
+      "date": "2026-12-08",
+      "it": [
+        "Ultimi stili in Aspetto: Paladino (aura e scudo), Ranger (vento, bussola e frecce), Stregone (scaglie e magia selvaggia) e Warlock (fuochi fatui e occhio). Ora ci sono tutte e 12 le classi."
+      ],
+      "en": [
+        "Last styles in Appearance: Paladin (aura and shield), Ranger (wind, compass and arrows), Sorcerer (scales and wild magic) and Warlock (will-o'-wisps and eye). All 12 classes are now available."
+      ]
+    },
+    {
       "version": "0.53.0",
       "date": "2026-12-08",
       "it": [

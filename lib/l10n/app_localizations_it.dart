@@ -1513,6 +1513,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA18 => 'Il compendio è in preparazione: contiene già i 336 incantesimi e le 15 condizioni dell\'SRD 5.2, ma ogni voce viene controllata a mano prima di comparire. Le voci arriveranno poco alla volta, anche senza connessione. I testi in italiano vengono scritti da noi: finché mancano vedrai il testo inglese ufficiale.';
 
   @override
+  String get faqQ19 => 'Posso cambiare lo stile dell\'app con quello della mia classe?';
+
+  @override
+  String get faqA19 => 'Sì: Impostazioni > Aspetto > Stile. Oltre a Pietra e Pergamena ci sono gli stili delle 12 classi, con sfondo animato e colore proprio, nel tema scuro e chiaro. Lo stile vale in tutta l\'app e segue il tuo account; non cambia da solo con il personaggio. Con \"Riduci animazioni\" lo sfondo resta fermo, e daltonismo e alto contrasto hanno sempre la precedenza.';
+
+  @override
   String whatsNewTitle(String version) {
     return 'Novità della versione $version';
   }

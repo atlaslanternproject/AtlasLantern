@@ -82,6 +82,24 @@ const List<AtlasStyle> atlasStyles = [
       accent: Color(0xFFFFB067),
       dark: [Color(0xFF2C1E10), Color(0xFF110B05)],
       light: [Color(0xFFF8EEE2), Color(0xFFEEDBC2)]),
+  AtlasStyle(stylePaladin,
+      accent: Color(0xFFDCE6FF),
+      dark: [Color(0xFF1E2638), Color(0xFF0A0D15)],
+      light: [Color(0xFFF1F4FB), Color(0xFFDCE3F2)]),
+  AtlasStyle(styleRanger,
+      accent: Color(0xFFB5D47E),
+      dark: [Color(0xFF1C2614), Color(0xFF0A0F07)],
+      light: [Color(0xFFEEF3E4), Color(0xFFDAE6C8)]),
+  AtlasStyle(styleSorcerer,
+      accent: Color(0xFFFF7F5C),
+      dark: [Color(0xFF2E120C), Color(0xFF110605)],
+      light: [Color(0xFFF8E7E1), Color(0xFFEECDC2)],
+      // scintille di magia selvaggia
+      extra: [Color(0xFFFF7F5C), Color(0xFFFFD27A), Color(0xFFC18BFF), Color(0xFF8FE3FF)]),
+  AtlasStyle(styleWarlock,
+      accent: Color(0xFFB88CFF),
+      dark: [Color(0xFF1E1236), Color(0xFF0A0614)],
+      light: [Color(0xFFEFE8FA), Color(0xFFDCCFF2)]),
 ];
 
 /// Stile da un codice salvato; se sconosciuto → Pergamena (il predefinito).
