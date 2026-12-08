@@ -3,6 +3,7 @@
 // lo schermo, "Riduci animazioni" lo mostra subito fermo.
 // Se fallisce: lib/core/dice/prototype/ (dice_mesh, dice_physics, dice_roll_overlay).
 import 'dart:math' as math;
+import 'package:atlaslantern_flutter/core/dice/dice_service.dart';
 import 'package:atlaslantern_flutter/core/dice/dice_type.dart';
 import 'package:atlaslantern_flutter/core/dice/prototype/dice_math.dart';
 import 'package:atlaslantern_flutter/core/dice/prototype/dice_mesh.dart';
@@ -44,7 +45,14 @@ void main() {
         final front = mesh.faces.reduce((a, b) =>
             p.orientation.rotate(mesh.normal(a)).z > p.orientation.rotate(mesh.normal(b)).z ? a : b);
         expect(front.value, result, reason: 'seed $seed');
-        expect(p.orientation.rotate(mesh.normal(front)).z, greaterThan(0.9)); // inclinato apposta
+        expect(p.orientation.rotate(mesh.normal(front)).z, greaterThan(0.75)); // inclinato apposta
+        // Si ferma al centro (08/12/2026), non dove capita.
+        expect((p.position - const Offset(195, 400)).distance, lessThan(0.01));
+        if (faces == 6) {
+          // Cubo: 3 facce in vista (risultato + sopra + lato), non un rombo piatto.
+          final seen = mesh.faces.where((f) => p.orientation.rotate(mesh.normal(f)).z > 0.25);
+          expect(seen.length, 3, reason: 'seed $seed');
+        }
       }
     });
   }
@@ -57,18 +65,24 @@ void main() {
   });
 
   testWidgets('Riduci animazioni: dado già fermo, risultato annunciato', (tester) async {
+    final semantics = tester.ensureSemantics();
     await tester.pumpWidget(MaterialApp(
       theme: appTheme,
       locale: const Locale('it'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const MediaQuery(
-        data: MediaQueryData(disableAnimations: true, size: Size(400, 800)),
-        child: DiceRollOverlay(type: DiceType.d20, result: 17),
+      home: MediaQuery(
+        data: const MediaQueryData(disableAnimations: true, size: Size(400, 800)),
+        child: DiceRollOverlay(result: DiceService.fromDice(DiceType.d20, [17], modifier: 5)),
       ),
     ));
     await tester.pump();
-    expect(find.text('d20: 17'), findsOneWidget);
+    await tester.pump();
+    // Riquadro unico del risultato (totale + dettaglio) e chiusura piccola.
+    expect(find.text('22'), findsOneWidget);
+    expect(find.textContaining('17 + 5 = 22'), findsOneWidget);
     expect(find.text('Tocca per chiudere'), findsOneWidget);
+    expect(find.bySemanticsLabel('d20: 17'), findsOneWidget);
+    semantics.dispose();
   });
 }

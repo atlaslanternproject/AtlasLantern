@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.49.5",
+      "date": "2026-12-08",
+      "it": [
+        "Prototipo dei dadi 3D (modalità sviluppatore): il d6 ora è un cubo con i numeri su tutte le facce, il dado si ferma al centro e il risultato compare nel riquadro del tiro, con \"Tocca per chiudere\" piccolo e discreto."
+      ],
+      "en": [
+        "3D dice prototype (developer mode): the d6 is now a cube with numbers on every face, the die stops in the centre and the result appears in the roll box, with a small \"Tap to close\" hint."
+      ]
+    },
+    {
       "version": "0.49.4",
       "date": "2026-12-08",
       "it": [

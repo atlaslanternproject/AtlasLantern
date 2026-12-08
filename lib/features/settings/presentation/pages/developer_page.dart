@@ -68,7 +68,7 @@ class DeveloperPage extends ConsumerWidget {
           children: [SelectableText(tech, style: TextStyle(color: context.atlas.textSecondary))],
         ),
         AtlasSettingsCard(
-          icon: Icons.grid_4x4,
+          iconAsset: AtlasIcons.setNavigation, // icona del layout (08/12: prima non si vedeva)
           title: l10n.devGrid,
           subtitle: l10n.devGridSubtitle,
           onTap: () => ref.read(devModeProvider.notifier).setGrid(!dev.grid),
@@ -129,8 +129,7 @@ class DeveloperPage extends ConsumerWidget {
                   style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
                   icon: AtlasIcon(AtlasIcons.setDice, color: context.atlas.primary, size: 20),
                   label: Text(l10n.diceTestRoll(type.name)),
-                  onPressed: () => showDicePrototypeRoll(
-                      context, type, DiceService().roll(type).naturalRoll),
+                  onPressed: () => showDicePrototypeRoll(context, DiceService().roll(type)),
                 ),
             ]),
           ],

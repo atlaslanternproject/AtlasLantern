@@ -858,3 +858,11 @@ Piano dei sotto-passi:
 - Valutazione: nomi cambiati SOLO nella sorgente `tool/compendium/source/spells.json` e pacchetto rigenerato dallo script (spells versione 2, 2 voci cambiate). 7 e 8 confermati, 9 in attesa del PDF (non c'è in `risorse/database/`).
 - 10: sorgenti private generate dalle 55 righe "Solo manuale" in `risorse/compendio_privato/` (fuori dal repository), pacchetto privato costruito lì. Corretto il controllo "dentro il repository" dello script: con `../risorse` dava un falso allarme (ora risolve i `..`; `./build/x` e `../app/assets` restano rifiutati, provato).
 - Controlli: analyze ok, test ok, diff --check ok.
+
+
+### v0.49.5 — Prototipo dadi 3D: correzioni dalle prove del proprietario
+- Valutazione: stessi file del prototipo (`lib/core/dice/prototype/`), nessun modulo nuovo; il risultato usa il riquadro UNICO `DiceRollResultView` (senza la sua animazione: il dado l'ha già fatta).
+- "Tocca per chiudere" enorme e sottolineato = mancava il `Material` sopra il testo → ora stile del tema, piccolo. Risultato in un riquadro sotto il dado, spazio tenuto fin dall'inizio: il dado non ci passa sopra e si ferma al centro dell'area (`DicePhysics.rest`).
+- d6: posa finale con 3 facce in vista (sopra + lato), numero del risultato dritto, numeri "stampati" su ogni faccia visibile anche mentre rotola (`_numberOnFace`). d20 invariato (approvato).
+- "Griglia del layout": icona del proprietario (quella della navigazione).
+- Test: `test/dice_prototype_test.dart` (centro, 3 facce, riquadro). Controlli: analyze ok, test ok, diff --check ok.

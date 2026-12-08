@@ -6,7 +6,8 @@ import 'dice_math.dart';
 
 class DiceFace {
   const DiceFace(this.vertices, this.value);
-  final List<int> vertices; // indici in DiceMesh.points, in senso antiorario da fuori
+  final List<int>
+  vertices; // indici in DiceMesh.points, in senso antiorario da fuori
   final int value;
 }
 
@@ -25,7 +26,9 @@ class DiceMesh {
 
   /// Normale esterna della faccia (direzione in cui "guarda").
   Vec3 normal(DiceFace f) {
-    final a = points[f.vertices[0]], b = points[f.vertices[1]], c = points[f.vertices[2]];
+    final a = points[f.vertices[0]],
+        b = points[f.vertices[1]],
+        c = points[f.vertices[2]];
     return (b - a).cross(c - a).normalized;
   }
 
@@ -56,7 +59,11 @@ class DiceMesh {
     final g = (1 + math.sqrt(5)) / 2, k = 1 / math.sqrt(1 + g * g);
     final p = <Vec3>[
       for (final a in [-1.0, 1.0])
-        for (final b in [-g, g]) ...[Vec3(0, a, b), Vec3(a, b, 0), Vec3(b, 0, a)],
+        for (final b in [-g, g]) ...[
+          Vec3(0, a, b),
+          Vec3(a, b, 0),
+          Vec3(b, 0, a),
+        ],
     ].map((v) => v * k).toList();
     // Facce: terne di vertici tutti a distanza "lato" fra loro.
     final edge = 2 * k;
@@ -68,7 +75,9 @@ class DiceMesh {
           if (near(i, j) && near(j, l) && near(i, l)) {
             final n = (p[j] - p[i]).cross(p[l] - p[i]);
             final c = p[i] + p[j] + p[l];
-            tri.add(n.dot(c) > 0 ? [i, j, l] : [i, l, j]); // senso antiorario da fuori
+            tri.add(
+              n.dot(c) > 0 ? [i, j, l] : [i, l, j],
+            ); // senso antiorario da fuori
           }
         }
       }
@@ -79,12 +88,16 @@ class DiceMesh {
     var next = 1;
     for (var i = 0; i < tri.length; i++) {
       if (values[i] != 0) continue;
-      final opposite =
-          List.generate(tri.length, (j) => j).firstWhere((j) => c(tri[j]).dot(c(tri[i])) < -0.999);
+      final opposite = List.generate(
+        tri.length,
+        (j) => j,
+      ).firstWhere((j) => c(tri[j]).dot(c(tri[i])) < -0.999);
       values[i] = next;
       values[opposite] = 21 - next;
       next++;
     }
-    return DiceMesh._(p, [for (var i = 0; i < tri.length; i++) DiceFace(tri[i], values[i])]);
+    return DiceMesh._(p, [
+      for (var i = 0; i < tri.length; i++) DiceFace(tri[i], values[i]),
+    ]);
   }
 }

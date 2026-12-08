@@ -11,7 +11,8 @@ class Vec3 {
   Vec3 operator -(Vec3 o) => Vec3(x - o.x, y - o.y, z - o.z);
   Vec3 operator *(double k) => Vec3(x * k, y * k, z * k);
   double dot(Vec3 o) => x * o.x + y * o.y + z * o.z;
-  Vec3 cross(Vec3 o) => Vec3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x);
+  Vec3 cross(Vec3 o) =>
+      Vec3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x);
   double get length => math.sqrt(dot(this));
   Vec3 get normalized {
     final l = length;
@@ -47,11 +48,11 @@ class Quat {
   }
 
   Quat operator *(Quat o) => Quat(
-        w * o.w - x * o.x - y * o.y - z * o.z,
-        w * o.x + x * o.w + y * o.z - z * o.y,
-        w * o.y - x * o.z + y * o.w + z * o.x,
-        w * o.z + x * o.y - y * o.x + z * o.w,
-      );
+    w * o.w - x * o.x - y * o.y - z * o.z,
+    w * o.x + x * o.w + y * o.z - z * o.y,
+    w * o.y - x * o.z + y * o.w + z * o.x,
+    w * o.z + x * o.y - y * o.x + z * o.w,
+  );
 
   Quat get normalized {
     final l = math.sqrt(w * w + x * x + y * y + z * z);
@@ -72,12 +73,20 @@ class Quat {
       e = Quat(-b.w, -b.x, -b.y, -b.z);
     }
     if (d > 0.9995) {
-      return Quat(a.w + (e.w - a.w) * t, a.x + (e.x - a.x) * t, a.y + (e.y - a.y) * t,
-              a.z + (e.z - a.z) * t)
-          .normalized;
+      return Quat(
+        a.w + (e.w - a.w) * t,
+        a.x + (e.x - a.x) * t,
+        a.y + (e.y - a.y) * t,
+        a.z + (e.z - a.z) * t,
+      ).normalized;
     }
     final th = math.acos(d), s = math.sin(th);
     final ka = math.sin((1 - t) * th) / s, kb = math.sin(t * th) / s;
-    return Quat(a.w * ka + e.w * kb, a.x * ka + e.x * kb, a.y * ka + e.y * kb, a.z * ka + e.z * kb);
+    return Quat(
+      a.w * ka + e.w * kb,
+      a.x * ka + e.x * kb,
+      a.y * ka + e.y * kb,
+      a.z * ka + e.z * kb,
+    );
   }
 }
