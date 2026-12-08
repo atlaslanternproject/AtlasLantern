@@ -834,3 +834,9 @@ Piano dei sotto-passi:
 - Lo script rifiuta `--out` dentro il repository (provato).
 - Test: `test/compendium/private_pack_test.dart`, `functions/test/group_logic.test.js` (11/11 funzioni), emulatore.
 - Controlli: analyze ok, 257 test ok, IT/EN ok, diff --check ok.
+
+
+### v0.49.1 — /privacy in stile Atlas
+- Valutazione: stessa pagina generata dai testi (mai a mano); aspetto spostato in `lib/core/legal/privacy_web_style.dart`: logo (icona dell'app), scritta ATLAS in Cinzel, testo in Alegreya (caratteri serviti dal nostro sito), texture pergamena come rumore SVG nel colore `textureInk`, card con bordo e angoli del tema, titoletti in oro, tema scuro/chiaro dal dispositivo, margini ridotti sotto 720 px. Rigenerata con `PRIVACY_UPDATE=1`.
+- Screenshot (telefono/computer, scuro/chiaro): cartella s08 della scratchpad.
+- Controlli: analyze ok, test ok, diff --check ok.

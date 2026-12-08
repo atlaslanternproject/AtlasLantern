@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.49.1",
+      "date": "2026-12-08",
+      "it": [
+        "La pagina pubblica dell'informativa privacy ora ha lo stile di Atlas: logo, caratteri, texture, tema scuro e chiaro, comoda anche sul telefono."
+      ],
+      "en": [
+        "The public privacy policy page now has the Atlas look: logo, fonts, texture, dark and light theme, easy to read on phones too."
+      ]
+    },
+    {
       "version": "0.49.0",
       "date": "2026-12-08",
       "it": [

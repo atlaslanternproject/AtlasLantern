@@ -5,12 +5,8 @@
 // HTML NON si modifica a mano: lo rigenera test/privacy_web_page_test.dart
 //   PRIVACY_UPDATE=1 flutter test test/privacy_web_page_test.dart
 // e lo stesso test fallisce se testi e pagina non coincidono più.
-// Colori dai token del tema (AtlasPalette scuro e chiaro, scelto dal dispositivo),
-// misure da AtlasSpacing/AtlasLayout. Se la pagina si vede male: _css qui sotto.
-import 'package:flutter/painting.dart';
-import '../theme/atlas_layout.dart';
-import '../theme/atlas_palette.dart';
-import '../theme/atlas_spacing.dart';
+// Aspetto in stile Atlas (logo, caratteri, texture, card): privacy_web_style.dart.
+import 'privacy_web_style.dart';
 
 /// Testi di una lingua (dai file di traduzione).
 class PrivacyWebTexts {
@@ -26,6 +22,9 @@ class PrivacyWebTexts {
   final String openApp;
 }
 
+/// Nome del marchio nell'intestazione (come la scritta del logo nell'app).
+const String brandName = 'ATLAS';
+
 String buildPrivacyWebPage(PrivacyWebTexts it, PrivacyWebTexts en) {
   final title = _esc(it.body.split('\n').first);
   return '''<!DOCTYPE html>
@@ -35,13 +34,14 @@ String buildPrivacyWebPage(PrivacyWebTexts it, PrivacyWebTexts en) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title</title>
 <meta name="description" content="${_esc(en.body.split('\n').first)}">
-<style>${_css()}</style>
+<link rel="icon" href="/favicon.png">
+<style>${privacyWebCss()}</style>
 </head>
 <body>
 <main>
+<header><img src="/icons/Icon-192.png" alt=""><span class="brand">${_esc(brandName)}</span></header>
 <nav><a href="#it" lang="it">${_esc(it.languageName)}</a> · <a href="#en" lang="en">${_esc(en.languageName)}</a></nav>
 ${_article(it)}
-<hr>
 ${_article(en)}
 <p class="app"><a href="/">${_esc(it.openApp)}</a> · <a href="/" lang="en">${_esc(en.openApp)}</a></p>
 </main>
@@ -83,30 +83,3 @@ String _esc(String s) => s
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
-
-String _hex(Color c) {
-  String two(double v) => (v * 255).round().toRadixString(16).padLeft(2, '0');
-  return '#${two(c.r)}${two(c.g)}${two(c.b)}${c.a < 1 ? two(c.a) : ''}';
-}
-
-String _vars(AtlasPalette p) => '--bg:${_hex(p.background)};--bg2:${_hex(p.backgroundSecondary)};'
-    '--text:${_hex(p.textPrimary)};--muted:${_hex(p.textSecondary)};'
-    '--line:${_hex(p.border)};--link:${_hex(p.primary)};';
-
-String _css() {
-  const s = AtlasSpacing.md, l = AtlasSpacing.lg, x = AtlasSpacing.xl;
-  final w = AtlasLayout.listMaxWidth(AtlasLayout.tabletMinWidth); // come le pagine (720)
-  return '@font-face{font-family:Alegreya;src:url(/assets/assets/fonts/alegreya/Alegreya-400.ttf)}'
-      ':root{${_vars(AtlasPalette.dark)}}'
-      '@media (prefers-color-scheme: light){:root{${_vars(AtlasPalette.light)}}}'
-      'body{margin:0;background:linear-gradient(var(--bg),var(--bg2),var(--bg));'
-      'color:var(--text);font:18px/1.6 Alegreya,Georgia,serif}'
-      'main{max-width:${w.toInt()}px;margin:0 auto;padding:${x}px ${s}px}'
-      'h1{font-size:1.6em;line-height:1.25;margin:0 0 ${l}px}'
-      'h2{font-size:1.15em;margin:${l}px 0 ${AtlasSpacing.sm}px}'
-      'p,li{color:var(--muted);margin:0 0 ${AtlasSpacing.sm}px}'
-      'hr{border:0;border-top:1px solid var(--line);margin:${x}px 0}'
-      'a{color:var(--link);display:inline-block;min-height:${AtlasLayout.minTouchTarget.toInt()}px;'
-      'line-height:${AtlasLayout.minTouchTarget.toInt()}px}'
-      'nav{margin-bottom:${s}px}.app{margin-top:${x}px}';
-}
