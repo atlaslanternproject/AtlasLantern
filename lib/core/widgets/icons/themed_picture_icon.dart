@@ -1,0 +1,32 @@
+// Icona-immagine con due versioni (08/12/2026 sera): quella disegnata per il tema scuro
+// (bianco + colori pastello) e quella per il tema chiaro (blu notte + colori scuriti,
+// creata da tool/make_light_icons.dart, stesso nome di file). Sceglie da sola in base
+// al tema. Se manca il file chiaro usa quello scuro; se manca anche quello, uno spazio
+// vuoto della stessa misura (la pagina non si rompe).
+// Usata da SpellIcon e ItemIcon. Le immagini hanno già i loro colori: NON si colorano
+// dal tema (a differenza di AtlasIcon).
+import 'package:flutter/material.dart';
+
+class ThemedPictureIcon extends StatelessWidget {
+  const ThemedPictureIcon({
+    super.key,
+    required this.darkAsset,
+    required this.lightAsset,
+    required this.size,
+    this.semanticLabel,
+  });
+
+  final String darkAsset;
+  final String lightAsset;
+  final double size;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget empty(BuildContext c, Object e, StackTrace? s) => SizedBox.square(dimension: size);
+    Image image(String asset, ImageErrorWidgetBuilder onError) => Image.asset(asset,
+        width: size, height: size, semanticLabel: semanticLabel, errorBuilder: onError);
+    final light = Theme.of(context).brightness == Brightness.light;
+    return light ? image(lightAsset, (c, e, s) => image(darkAsset, empty)) : image(darkAsset, empty);
+  }
+}

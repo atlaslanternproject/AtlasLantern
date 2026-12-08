@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.55.0",
+      "date": "2026-12-08",
+      "it": [
+        "Nel tema chiaro le icone degli incantesimi e degli oggetti hanno una versione più scura, che si legge bene su tutti gli stili.",
+        "Modalità sviluppatore: nuova pagina \"Prova icone e contrasti\" per controllare card, colori e icone con lo stile scelto."
+      ],
+      "en": [
+        "In the light theme, spell and item icons have a darker version that reads well on every style.",
+        "Developer mode: new \"Icon and contrast check\" page to check cards, colours and icons with the chosen style."
+      ]
+    },
+    {
       "version": "0.54.1",
       "date": "2026-12-08",
       "it": [

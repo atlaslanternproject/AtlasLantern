@@ -919,3 +919,21 @@ Piano dei sotto-passi:
 - Card del tema scuro piene al 91 % (il valore più basso che passa per tutti gli stili): la scena si vede tra le card, non sotto il testo. Tinta della scelta attiva: dal 25 % scende finché titolo e descrizione arrivano a 4,5 sul caso peggiore (tinta + scena al massimo); la descrizione usa il testo secondario. Voce attiva della barra laterale: stessa regola (prima 4,05 nel chiaro).
 - Tema chiaro: successo #256740, errore #AF251D, avviso #805100, oro #73570D (ok del proprietario): ≥ 4,5 su tutte le tinte. Daltonismo: 3 casi sotto 4,5 in attesa (DA-CONFERMARE n. 13).
 - Foto prima/dopo (Chierico, Paladino, Stregone): `risorse/verifica_08-12/card_prima_dopo/`.
+
+### v0.55.0 — Icone per il tema chiaro + "Prova icone e contrasti"
+- Valutazione: SpellIcon esisteva, l'icona degli elementi no → MODULO CONDIVISO `core/widgets/icons/themed_picture_icon.dart` (sceglie la cartella dal tema, se manca il file chiaro usa lo scuro) usato da `spell_icon.dart` e dal nuovo `item_icon.dart`. Test: `light_icons_test.dart`, `themed_icons_test.dart`.
+- `tool/make_light_icons.dart` (Dart, dal prototipo della chat): bianco → blu notte #16263A, colori scuriti fino a 3,2 sulla tinta chiara più scura; legge le tinte da `atlas_style.dart` e `atlas_palette.dart`. Create `assets/icons/spells_light/` (391) e `assets/models/items_light/` (348).
+- Controllo: per ogni icona e ogni fondo di ogni stile ≥ 60 % dei pixel visibili a contrasto ≥ 3 (scure sul tema scuro, chiare sul chiaro), anche in grigio (luminanza vera). Peggiore: 62 % (incantesimi chiari), 65 % (elementi chiari).
+- Modalità sviluppatore > "Prova icone e contrasti" (`dev_contrast_page.dart`): card normale e selezionata, 4 colori con un significato su fondo e card, campione di icone.
+- Peso: ≈ +10,4 MB nell'app (DA-CONFERMARE n. 14); sul sito le icone si scaricano solo quando compaiono. FAQ 20.
+- Foto e tabella: `risorse/stili_classe_08-12/` (`<stile>_<tema>.png`, `<stile>_<tema>_prova.png`, `contrasti.md`).
+
+### Prove da fare (contrasti e icone, v0.54.1–v0.55.0)
+1. Gameplay con lo stile Chierico, scuro: la scelta "Manuale" si legge bene, la descrizione compresa.
+2. Stessa pagina con Paladino e Stregone, scuro e chiaro: i raggi, lo scudo e le squame non passano sotto il testo delle card, ma si vedono tra una card e l'altra.
+3. Barra laterale del computer nel tema chiaro: la voce attiva si legge bene.
+4. Modalità sviluppatore > Prova icone e contrasti: cambia stile in Aspetto e torna; Successo, Errore, Avviso e Oro si leggono su fondo e card.
+5. Stessa pagina nel tema chiaro: le icone degli incantesimi e degli oggetti sono blu notte con i colori più scuri; nel tema scuro restano quelle di prima.
+6. Stessa pagina con Accessibilità > Acromatopsia: le icone si distinguono ancora dal fondo.
+7. Impostazioni > Domande frequenti: c'è la nuova domanda sulle icone del tema chiaro.
+8. Dimmi se approvi i valori del daltonismo (DA-CONFERMARE n. 13) e le icone degli elementi nell'app (n. 14).

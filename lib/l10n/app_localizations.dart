@@ -2435,6 +2435,90 @@ abstract class AppLocalizations {
   /// **'Available once we publish together the Firestore and Storage rules and the server function (DA-CONFERMARE no. 10).'**
   String get devGroupListComingSoon;
 
+  /// No description provided for @devContrast.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon and contrast check'**
+  String get devContrast;
+
+  /// No description provided for @devContrastSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards, meaning colours and icons with the current style and theme'**
+  String get devContrastSubtitle;
+
+  /// No description provided for @devContrastCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get devContrastCards;
+
+  /// No description provided for @devContrastCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal card'**
+  String get devContrastCardTitle;
+
+  /// No description provided for @devContrastCardSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected card'**
+  String get devContrastCardSelected;
+
+  /// No description provided for @devContrastCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Description: it must stay readable over the animated background too.'**
+  String get devContrastCardBody;
+
+  /// No description provided for @devContrastMeanings.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning colours'**
+  String get devContrastMeanings;
+
+  /// No description provided for @devContrastSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get devContrastSuccess;
+
+  /// No description provided for @devContrastError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get devContrastError;
+
+  /// No description provided for @devContrastWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get devContrastWarning;
+
+  /// No description provided for @devContrastGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get devContrastGold;
+
+  /// No description provided for @devContrastSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell icons'**
+  String get devContrastSpells;
+
+  /// No description provided for @devContrastItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Game element icons'**
+  String get devContrastItems;
+
+  /// No description provided for @devContrastUi.
+  ///
+  /// In en, this message translates to:
+  /// **'Interface icons'**
+  String get devContrastUi;
+
   /// No description provided for @groupAddHint.
   ///
   /// In en, this message translates to:
@@ -2890,6 +2974,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yes: Settings > Appearance > Style. Besides Stone and Parchment there are styles for the 12 classes, each with its own animated background and colour, in dark and light theme. The style applies to the whole app and follows your account; it never changes by itself with your character. With \"Reduce motion\" the background stays still, and colour-vision and high-contrast settings always come first.'**
   String get faqA19;
+
+  /// No description provided for @faqQ20.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are spell icons dark blue in the light theme?'**
+  String get faqQ20;
+
+  /// No description provided for @faqA20.
+  ///
+  /// In en, this message translates to:
+  /// **'The icons are drawn light for the dark theme: on a light background they would be hard to see. In the light theme the app uses a second version of the same icon, with the white parts in night blue and slightly darker colours. The drawing and its meaning stay the same.'**
+  String get faqA20;
 
   /// No description provided for @whatsNewTitle.
   ///

@@ -160,3 +160,14 @@ pubblicazione (punto 1 qui sotto).
   il grigio dell'errore si schiarisce solo nel tema scuro) e si tolgono gli `skip`.
 - Nota: l'errore del tema scuro sul Druido vale 4,4996 (arrotondato 4,5): la prova lo accetta
   con una tolleranza di 0,005.
+
+### 14. Icone degli elementi di gioco registrate nell'app (08/12/2026 sera)
+- Prima `assets/models/items/` era nel repository ma NON nell'app ("si aggiungono con il
+  compendio"). Per far funzionare ItemIcon, la versione chiara e la pagina "Prova icone e
+  contrasti" ora sono registrate in `pubspec.yaml` sia `items/` sia `items_light/`.
+- Peso: +5,0 MB (items) +2,9 MB (items_light) +2,5 MB (spells_light) ≈ **+10,4 MB** nell'app
+  Android. Sul sito ogni icona si scarica solo quando compare (il primo caricamento non
+  cambia); su Hosting occupano 10,4 MB in più (gratis fino a 10 GB).
+- Reversibile: togliere le due righe `assets/models/items...` da `pubspec.yaml`.
+- Script delle icone chiare in Dart (`tool/make_light_icons.dart`, usa `package:image`, già
+  tra le dipendenze): sul computer non c'è Python.

@@ -1249,6 +1249,48 @@ class AppLocalizationsIt extends AppLocalizations {
   String get devGroupListComingSoon => 'Arriva quando pubblichiamo insieme le regole di Firestore e Storage e la funzione sul server (DA-CONFERMARE n. 10).';
 
   @override
+  String get devContrast => 'Prova icone e contrasti';
+
+  @override
+  String get devContrastSubtitle => 'Card, colori con un significato e icone con lo stile e il tema attuali';
+
+  @override
+  String get devContrastCards => 'Card';
+
+  @override
+  String get devContrastCardTitle => 'Card normale';
+
+  @override
+  String get devContrastCardSelected => 'Card selezionata';
+
+  @override
+  String get devContrastCardBody => 'Descrizione: deve leggersi bene anche sopra lo sfondo animato.';
+
+  @override
+  String get devContrastMeanings => 'Colori con un significato';
+
+  @override
+  String get devContrastSuccess => 'Successo';
+
+  @override
+  String get devContrastError => 'Errore';
+
+  @override
+  String get devContrastWarning => 'Avviso';
+
+  @override
+  String get devContrastGold => 'Oro';
+
+  @override
+  String get devContrastSpells => 'Icone degli incantesimi';
+
+  @override
+  String get devContrastItems => 'Icone degli elementi di gioco';
+
+  @override
+  String get devContrastUi => 'Icone dell\'interfaccia';
+
+  @override
   String get groupAddHint => 'Username da aggiungere';
 
   @override
@@ -1517,6 +1559,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA19 => 'Sì: Impostazioni > Aspetto > Stile. Oltre a Pietra e Pergamena ci sono gli stili delle 12 classi, con sfondo animato e colore proprio, nel tema scuro e chiaro. Lo stile vale in tutta l\'app e segue il tuo account; non cambia da solo con il personaggio. Con \"Riduci animazioni\" lo sfondo resta fermo, e daltonismo e alto contrasto hanno sempre la precedenza.';
+
+  @override
+  String get faqQ20 => 'Perché nel tema chiaro le icone degli incantesimi sono blu scuro?';
+
+  @override
+  String get faqA20 => 'Le icone sono disegnate chiare per il tema scuro: sul fondo chiaro si leggerebbero male. Nel tema chiaro l\'app usa una seconda versione della stessa icona, con le parti bianche in blu notte e i colori un po\' più scuri. Il disegno e il significato non cambiano.';
 
   @override
   String whatsNewTitle(String version) {

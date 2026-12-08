@@ -1249,6 +1249,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devGroupListComingSoon => 'Available once we publish together the Firestore and Storage rules and the server function (DA-CONFERMARE no. 10).';
 
   @override
+  String get devContrast => 'Icon and contrast check';
+
+  @override
+  String get devContrastSubtitle => 'Cards, meaning colours and icons with the current style and theme';
+
+  @override
+  String get devContrastCards => 'Cards';
+
+  @override
+  String get devContrastCardTitle => 'Normal card';
+
+  @override
+  String get devContrastCardSelected => 'Selected card';
+
+  @override
+  String get devContrastCardBody => 'Description: it must stay readable over the animated background too.';
+
+  @override
+  String get devContrastMeanings => 'Meaning colours';
+
+  @override
+  String get devContrastSuccess => 'Success';
+
+  @override
+  String get devContrastError => 'Error';
+
+  @override
+  String get devContrastWarning => 'Warning';
+
+  @override
+  String get devContrastGold => 'Gold';
+
+  @override
+  String get devContrastSpells => 'Spell icons';
+
+  @override
+  String get devContrastItems => 'Game element icons';
+
+  @override
+  String get devContrastUi => 'Interface icons';
+
+  @override
   String get groupAddHint => 'Username to add';
 
   @override
@@ -1517,6 +1559,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA19 => 'Yes: Settings > Appearance > Style. Besides Stone and Parchment there are styles for the 12 classes, each with its own animated background and colour, in dark and light theme. The style applies to the whole app and follows your account; it never changes by itself with your character. With \"Reduce motion\" the background stays still, and colour-vision and high-contrast settings always come first.';
+
+  @override
+  String get faqQ20 => 'Why are spell icons dark blue in the light theme?';
+
+  @override
+  String get faqA20 => 'The icons are drawn light for the dark theme: on a light background they would be hard to see. In the light theme the app uses a second version of the same icon, with the white parts in night blue and slightly darker colours. The drawing and its meaning stay the same.';
 
   @override
   String whatsNewTitle(String version) {

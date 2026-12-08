@@ -3,6 +3,7 @@
 // - informazioni tecniche (versione, piattaforma, schermo, lingua, interruttori);
 // - pulsanti di prova (Novità, risultato critico/fallimento, messaggio);
 // - griglia di controllo sopra l'app (dev_grid_overlay.dart);
+// - "Prova icone e contrasti" (dev_contrast_page.dart);
 // - "Spegni modalità sviluppatore".
 // Se si apre senza modalità attiva mostra solo un messaggio (nessun dato).
 import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform;
@@ -77,6 +78,13 @@ class DeveloperPage extends ConsumerWidget {
             activeThumbColor: context.atlas.primary,
             onChanged: ref.read(devModeProvider.notifier).setGrid,
           ),
+        ),
+        // Prova icone e contrasti (08/12/2026 sera): controllo a occhio degli stili.
+        AtlasSettingsCard(
+          iconAsset: AtlasIcons.setAppearance,
+          title: l10n.devContrast,
+          subtitle: l10n.devContrastSubtitle,
+          onTap: () => context.push(AppRoutes.devContrast),
         ),
         // Revisione del compendio (08/12/2026): bozze una alla volta.
         AtlasSettingsCard(
