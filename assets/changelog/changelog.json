@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.43.3",
+      "date": "2026-12-08",
+      "it": [
+        "Registrate le decisioni sul compendio, sul motore delle regole e sull'identità di Atlas."
+      ],
+      "en": [
+        "Recorded the decisions on the compendium, the rules engine and Atlas's identity."
+      ]
+    },
+    {
       "version": "0.43.2",
       "date": "2026-12-08",
       "it": [

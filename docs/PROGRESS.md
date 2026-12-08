@@ -760,3 +760,23 @@ Report Normative: `docs/audit/NORMATIVE-2026-12-04.md`. Play Store: `docs/decisi
 - Fatto: 5 test (RememberMeStorage, modalità dadi, DiceService su d3–d100, provider del tipo di dado); `docs/decisioni/PROPOSTA-DATABASE.md`; `docs/decisioni/PIANO-MOTORE-BASE.md`.
 - Controlli: analyze ok, 183 test ok, diff --check ok, IT/EN 478 = 478.
 - Da decidere (proprietario): le domande in fondo ai due documenti.
+
+
+# TAPPA DATABASE + MOTORE DI BASE (08/12/2026) — branch `feat/database-motore`
+Branch nuovo (staccato da `feat/lotto-2026-12-03`, non ancora in main): tappa grande e separata, si può provare e unire a parte.
+
+Piano dei sotto-passi:
+1. v0.43.3 decisioni (Q9, Q10, CLAUDE.md);
+2. Motore 1: caratteristiche, prova d20, vantaggio/svantaggio, successo/fallimento, CD nascosta → `rollDice` (solo modalità sviluppatore) + prova Lucien;
+3. Motore 2: danni, resistenze, PF; riposi;
+4. Compendio: modello, script, pacchetti SRD (336 incantesimi bozza, 15 condizioni), caricamento, ricerca, test;
+5. Revisione compendio (modalità sviluppatore);
+6. Condizioni nel motore; aggiornamenti da Hosting;
+7. Pacchetto privato + lista del gruppo (regole preparate, NON pubblicate);
+8. /privacy in stile Atlas; screenshot contrasti.
+
+### v0.43.3 — decisioni registrate
+- Valutazione: solo documenti. Nuovi `docs/decisioni/QUESTIONARIO-9.md` e `QUESTIONARIO-10.md`; CLAUDE.md: frase guida, regola contenuti/licenze, fase v1, errori, prova Lucien.
+- Icone condizioni: le 15 `CND001–015.png` seguono l'**ordine alfabetico italiano** del database originale (`tblCondizioni.csv`), non quello inglese della bozza: controllate a occhio una per una, tutte corrispondono (001 occhio barrato = Accecato … 015 corde = Trattenuto). Nessuna icona senza condizione.
+- Tappe successive annotate (non da fare ora): v1 ricerca rapida ovunque, etichetta "cambiato rispetto al 2014", PDF scheda, scelte consigliate, "?" nella creazione, condizioni sui ritratti; v2 personaggi pronti, registro tiri DM, homebrew con automazioni, diario campagna, sessione offline con sincronizzazione, Stato del servizio, "la tua prima sessione", "Perché Atlas".
+- Controlli: analyze ok, test ok, diff --check ok.
