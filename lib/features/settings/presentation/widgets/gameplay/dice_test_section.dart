@@ -5,9 +5,12 @@
 //   per scrivere il numero (tolto il pulsante "Questa volta…", 04/12/2026);
 // - il tiro passa dal motore unico (dice_roll_action.dart) e il risultato dal
 //   riquadro unico (core/dice/widgets/dice_roll_result_view.dart).
+// - in modalità sviluppatore e con il d20: vantaggio/svantaggio e CD del Motore di
+//   base (roll_engine_dev_options.dart, 08/12/2026).
 // Colori, spazi e testi dai token del tema e dalle traduzioni.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../../core/dice/dice_type.dart';
 import '../../../../../core/dice/dice_type_provider.dart';
 import '../../../../../core/dice/widgets/dice_roll_result_view.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
@@ -16,8 +19,10 @@ import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/theme/atlas_typography.dart';
 import '../../../domain/roll_history_entry.dart';
+import '../../../provider/dev_mode_provider.dart';
 import '../../../provider/gameplay_provider.dart';
 import 'dice_roll_action.dart';
+import 'roll_engine_dev_options.dart';
 
 /// Limiti del modificatore di prova.
 const int _minModifier = -10;
@@ -33,10 +38,17 @@ class DiceTestSection extends ConsumerStatefulWidget {
 class _DiceTestSectionState extends ConsumerState<DiceTestSection> {
   RollHistoryEntry? _last;
   int _modifier = 0;
+  RollEngineOptions _engine = const RollEngineOptions();
+
+  /// Opzioni del Motore attive solo in modalità sviluppatore e con il d20.
+  bool get _engineOn =>
+      ref.read(devModeProvider).enabled && ref.read(diceTypeProvider) == DiceType.d20;
 
   Future<void> _roll() async {
     final dice = ref.read(diceTypeProvider);
-    final entry = await rollDice(context, ref, dice, modifier: _modifier);
+    final o = _engineOn ? _engine : const RollEngineOptions();
+    final entry = await rollDice(context, ref, dice,
+        modifier: _modifier, mode: o.mode, dc: o.dc, dcHidden: o.dcHidden);
     if (entry != null && mounted) setState(() => _last = entry);
   }
 
@@ -78,6 +90,10 @@ class _DiceTestSectionState extends ConsumerState<DiceTestSection> {
                 _modifier < _maxModifier ? () => setState(() => _modifier++) : null),
           ],
         ),
+        if (ref.watch(devModeProvider).enabled && dice == DiceType.d20) ...[
+          const SizedBox(height: AtlasSpacing.md),
+          RollEngineDevOptions(value: _engine, onChanged: (v) => setState(() => _engine = v)),
+        ],
         const SizedBox(height: AtlasSpacing.sm),
         ElevatedButton.icon(
           icon: const Icon(Icons.casino),

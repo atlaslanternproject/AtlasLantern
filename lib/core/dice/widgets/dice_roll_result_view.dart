@@ -4,7 +4,8 @@
 //    tiro è di un dado fisico: il dado è già stato tirato al tavolo);
 // 2. totale grande + dettaglio sempre visibile ("14 + 5 = 19");
 // 3. critico / fallimento critico con icona e scritta (non solo colore) ed effetto
-//    (dice_roll_effects.dart).
+//    (dice_roll_effects.dart);
+// 4. vantaggio/svantaggio ed esito contro la CD (dice_roll_outcome_line.dart).
 // Ogni tiro nuovo va passato con una chiave nuova (es. ValueKey dell'ora del tiro).
 import 'dart:async';
 import 'dart:math';
@@ -19,6 +20,7 @@ import '../dice_roll_format.dart';
 import '../dice_roll_result.dart';
 import '../dice_type.dart';
 import 'dice_roll_effects.dart';
+import 'dice_roll_outcome_line.dart';
 
 /// Durata dell'animazione del lancio (se è troppo lunga: cambiare qui).
 const Duration diceRollAnimation = Duration(milliseconds: 700);
@@ -104,13 +106,15 @@ class _DiceRollResultViewState extends State<DiceRollResultView> {
         border: color,
         child: Semantics(
           liveRegion: true,
-          label: l10n.rollSemantic(r.diceType.name, r.detail, label ?? ''),
+          label: l10n.rollSemantic(r.diceType.name, r.detail,
+              [label, rollModeText(l10n, r), rollOutcomeText(l10n, r)].nonNulls.join('. ')),
           excludeSemantics: true,
           child: Column(
             children: [
               Text('${r.total}', style: AtlasText.rollResult.copyWith(color: context.atlas.textPrimary)),
               Text('${r.diceType.name}: ${r.detail}',
                   style: AtlasText.lead.copyWith(color: context.atlas.textSecondary)),
+              DiceRollOutcomeLine(result: r),
               if (widget.physical)
                 Text(l10n.rollPhysical, style: TextStyle(color: context.atlas.textMuted)),
               if (icon != null) ...[

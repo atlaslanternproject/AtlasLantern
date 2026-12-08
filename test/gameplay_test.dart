@@ -3,6 +3,8 @@
 // (massimo 50, Cancella storico), scelte salvate con i predefiniti.
 import 'package:atlaslantern_flutter/core/dice/dice_roll_format.dart';
 import 'package:atlaslantern_flutter/core/dice/dice_roll_result.dart';
+import 'package:atlaslantern_flutter/core/dice/dice_service.dart';
+import 'package:atlaslantern_flutter/rules/advantage.dart';
 import 'package:atlaslantern_flutter/core/dice/dice_type.dart';
 import 'package:atlaslantern_flutter/core/dice/widgets/dice_roll_result_view.dart';
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
@@ -87,5 +89,22 @@ void main() {
     await pumpView(tester, _r(DiceType.d20, 1, 3));
     expect(find.text('Fallimento critico'), findsOneWidget);
     expect(find.byIcon(Icons.heart_broken_outlined), findsOneWidget);
+  });
+
+  // Motore di base (08/12/2026): vantaggio, CD visibile e CD nascosta.
+  testWidgets('vantaggio e CD: "Contro CD 15: Successo" con icona', (tester) async {
+    await pumpView(tester, DiceService.fromDice(DiceType.d20, [4, 12],
+        modifier: 3, mode: RollMode.advantage, dc: 15));
+    expect(find.text('d20: [4, 12] → 12 + 3 = 15'), findsOneWidget);
+    expect(find.text('Con vantaggio'), findsOneWidget);
+    expect(find.text('Contro CD 15: Successo'), findsOneWidget);
+    expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
+  });
+
+  testWidgets('CD nascosta: solo "Fallimento", senza il numero', (tester) async {
+    await pumpView(tester, DiceService.fromDice(DiceType.d20, [5], dc: 15, dcHidden: true));
+    expect(find.text('Fallimento'), findsOneWidget);
+    expect(find.textContaining('15'), findsNothing);
+    expect(find.byIcon(Icons.cancel_outlined), findsOneWidget);
   });
 }

@@ -1415,6 +1415,96 @@ abstract class AppLocalizations {
   /// **'Critical failure'**
   String get rollFumble;
 
+  /// No description provided for @rollModeAdvantage.
+  ///
+  /// In en, this message translates to:
+  /// **'With advantage'**
+  String get rollModeAdvantage;
+
+  /// No description provided for @rollModeDisadvantage.
+  ///
+  /// In en, this message translates to:
+  /// **'With disadvantage'**
+  String get rollModeDisadvantage;
+
+  /// No description provided for @rollSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get rollSuccess;
+
+  /// No description provided for @rollFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Failure'**
+  String get rollFailure;
+
+  /// No description provided for @rollOutcomeVsDc.
+  ///
+  /// In en, this message translates to:
+  /// **'Against DC {dc}: {outcome}'**
+  String rollOutcomeVsDc(int dc, String outcome);
+
+  /// No description provided for @rollDevTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine test (developer)'**
+  String get rollDevTitle;
+
+  /// No description provided for @rollModeNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get rollModeNormal;
+
+  /// No description provided for @rollModeAdvantageShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Advantage'**
+  String get rollModeAdvantageShort;
+
+  /// No description provided for @rollModeDisadvantageShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Disadvantage'**
+  String get rollModeDisadvantageShort;
+
+  /// No description provided for @rollDc.
+  ///
+  /// In en, this message translates to:
+  /// **'DC'**
+  String get rollDc;
+
+  /// No description provided for @rollDcNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get rollDcNone;
+
+  /// No description provided for @rollDcDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower the DC'**
+  String get rollDcDown;
+
+  /// No description provided for @rollDcUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise the DC'**
+  String get rollDcUp;
+
+  /// No description provided for @rollDcHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden DC (as the DM may choose)'**
+  String get rollDcHidden;
+
+  /// No description provided for @rollDcHiddenSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The result shows only Success or Failure'**
+  String get rollDcHiddenSubtitle;
+
   /// No description provided for @rollSemantic.
   ///
   /// In en, this message translates to:

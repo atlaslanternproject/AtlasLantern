@@ -1,13 +1,15 @@
 // Dettaglio di un tiro sempre visibile (Gameplay, 03/12/2026): "14 + 5 = 19",
 // "14 − 2 = 12", oppure solo "14" senza modificatore. Solo cifre e segni: uguale
 // in tutte le lingue. Lo usano il risultato del tiro e lo storico.
+// Con vantaggio/svantaggio (08/12/2026) prima i due dadi: "[14, 7] → 14 + 5 = 19".
 import 'dice_roll_result.dart';
 
 extension DiceRollDetail on DiceRollResult {
   String get detail {
-    if (modifier == 0) return '$naturalRoll';
+    final pair = allDice.length > 1 ? '[${allDice.join(', ')}] → ' : '';
+    if (modifier == 0) return '$pair$naturalRoll';
     final sign = modifier > 0 ? '+' : '−'; // segno meno tipografico
-    return '$naturalRoll $sign ${modifier.abs()} = $total';
+    return '$pair$naturalRoll $sign ${modifier.abs()} = $total';
   }
 }
 

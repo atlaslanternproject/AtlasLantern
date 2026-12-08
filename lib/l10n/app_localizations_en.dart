@@ -689,6 +689,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rollFumble => 'Critical failure';
 
   @override
+  String get rollModeAdvantage => 'With advantage';
+
+  @override
+  String get rollModeDisadvantage => 'With disadvantage';
+
+  @override
+  String get rollSuccess => 'Success';
+
+  @override
+  String get rollFailure => 'Failure';
+
+  @override
+  String rollOutcomeVsDc(int dc, String outcome) {
+    return 'Against DC $dc: $outcome';
+  }
+
+  @override
+  String get rollDevTitle => 'Engine test (developer)';
+
+  @override
+  String get rollModeNormal => 'Normal';
+
+  @override
+  String get rollModeAdvantageShort => 'Advantage';
+
+  @override
+  String get rollModeDisadvantageShort => 'Disadvantage';
+
+  @override
+  String get rollDc => 'DC';
+
+  @override
+  String get rollDcNone => 'none';
+
+  @override
+  String get rollDcDown => 'Lower the DC';
+
+  @override
+  String get rollDcUp => 'Raise the DC';
+
+  @override
+  String get rollDcHidden => 'Hidden DC (as the DM may choose)';
+
+  @override
+  String get rollDcHiddenSubtitle => 'The result shows only Success or Failure';
+
+  @override
   String rollSemantic(String dice, String detail, String tag) {
     return '$dice roll: $detail. $tag';
   }
