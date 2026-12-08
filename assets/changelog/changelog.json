@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.47.0",
+      "date": "2026-12-08",
+      "it": [
+        "Revisione del compendio (per ora solo per il proprietario): ogni voce si controlla una alla volta, con Approva o Da correggere e una nota. Nella scheda, finché manca il testo italiano, compare quello inglese ufficiale.",
+        "Nuova domanda frequente: dove trovo incantesimi e condizioni."
+      ],
+      "en": [
+        "Compendium review (owner only for now): each entry is checked one at a time, with Approve or To fix plus a note. Until the Italian text is ready, the card shows the official English one.",
+        "New FAQ: where to find spells and conditions."
+      ]
+    },
+    {
       "version": "0.46.0",
       "date": "2026-12-08",
       "it": [

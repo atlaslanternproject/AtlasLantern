@@ -31,6 +31,20 @@ Map<String, String> readReviews(File f) {
   return {for (final MapEntry(:key, :value) in r.entries) key as String: (value as Map)['status'] as String};
 }
 
+/// Unisce le revisioni copiate dall'app ([incoming]) in reviews.json ([target]).
+/// Restituisce quante voci sono state aggiunte o cambiate.
+int mergeReviews(File incoming, File target) {
+  final add = (jsonDecode(incoming.readAsStringSync()) as Map)['reviews'] as Map;
+  final base = target.existsSync()
+      ? jsonDecode(target.readAsStringSync()) as Map<String, Object?>
+      : <String, Object?>{'reviews': {}};
+  final merged = {...(base['reviews'] as Map), ...add};
+  final ids = merged.keys.map((k) => k as String).toList()..sort();
+  base['reviews'] = {for (final id in ids) id: merged[id]};
+  target.writeAsStringSync('${const JsonEncoder.withIndent(' ').convert(base)}\n');
+  return add.length;
+}
+
 /// Contenuto di una voce senza stato e versione (per capire se è cambiata).
 String _content(CompendiumEntry e) {
   final j = e.toJson()..remove('status')..remove('version');

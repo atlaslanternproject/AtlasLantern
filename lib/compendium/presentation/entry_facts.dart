@@ -1,0 +1,56 @@
+// COMPENDIO — dati di regola di una voce, come righe "etichetta: valore"
+// (08/12/2026). Incantesimi: livello, scuola, classi, tempo di lancio, gittata (in
+// metri o piedi da AtlasFormats), componenti, durata, concentrazione, rituale.
+// Condizioni: codici degli effetti (per ora visibili solo in modalità sviluppatore).
+// Valori ancora in inglese nei dati (es. durata "1 minute"): si traducono quando si
+// scrivono i testi italiani.
+import 'package:flutter/material.dart';
+import '../../features/settings/provider/regional_provider.dart';
+import '../../l10n/app_localizations.dart';
+import '../domain/compendium_entry.dart';
+
+/// Righe (etichetta, valore) dei dati di una voce.
+List<(String, String)> entryFacts(AppLocalizations l10n, CompendiumEntry e, AtlasFormats formats) {
+  final d = e.data;
+  if (e.type == 'condition') {
+    return [(l10n.compEffects, ((d['effects'] as List?) ?? const []).join(', '))];
+  }
+  if (e.type != 'spell') return const [];
+  final level = d['level'] as int? ?? 0;
+  final range = (d['range'] as Map?) ?? const {};
+  final rangeText = switch (range['kind']) {
+    'self' => l10n.compRangeSelf,
+    'touch' => l10n.compRangeTouch,
+    'special' => l10n.compRangeSpecial,
+    _ => range['feet'] is int ? formats.length((range['feet'] as int).toDouble()) : '—',
+  };
+  final cast = switch (d['castingTime']) {
+    'action' => l10n.compActionAction,
+    'bonusAction' => l10n.compActionBonus,
+    'reaction' => l10n.compActionReaction,
+    final other => '$other',
+  };
+  final trigger = d['castingTrigger'];
+  final comps = ((d['components'] as List?) ?? const []).map((c) => '$c'.toUpperCase()).join(', ');
+  final material = d['material'];
+  return [
+    (l10n.compLevel, level == 0 ? l10n.compCantrip : '$level'),
+    (l10n.compSchool, l10n.compSchoolName('${d['school']}')),
+    (l10n.compClasses, ((d['classes'] as List?) ?? const []).map((c) => l10n.compClassName('$c')).join(', ')),
+    (l10n.compCastingTime, trigger == null ? cast : '$cast, $trigger'),
+    (l10n.compRange, rangeText),
+    (l10n.compComponents, material == null ? comps : '$comps ($material)'),
+    (l10n.compDuration, '${d['duration']}'),
+    (l10n.compConcentration, d['concentration'] == true ? l10n.compYes : l10n.compNo),
+    (l10n.compRitual, d['ritual'] == true ? l10n.compYes : l10n.compNo),
+  ];
+}
+
+/// Testo con **grassetto** (formato delle sorgenti SRD) come spazi di testo.
+List<TextSpan> boldSpans(String text, TextStyle bold) {
+  final parts = text.split('**');
+  return [
+    for (var i = 0; i < parts.length; i++)
+      if (parts[i].isNotEmpty) TextSpan(text: parts[i], style: i.isOdd ? bold : null),
+  ];
+}

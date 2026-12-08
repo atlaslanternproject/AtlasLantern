@@ -2,6 +2,8 @@
 // Le usa router.dart; il controllo di accesso resta quello unico di access_rules.dart.
 // Per aggiungere una sottopagina: percorso in app_routes.dart + una riga qui.
 import 'package:go_router/go_router.dart';
+import '../compendium/presentation/review/compendium_review_page.dart';
+import '../compendium/presentation/review/review_entry_page.dart';
 import '../features/settings/presentation/pages/accessibility_settings_page.dart';
 import '../features/settings/presentation/pages/account_settings_page.dart';
 import '../features/settings/presentation/pages/appearance_settings_page.dart';
@@ -76,6 +78,14 @@ final List<GoRoute> settingsRoutes = [
   GoRoute(
     path: AppRoutes.developer,
     builder: (context, state) => const DeveloperPage(),
+  ),
+  GoRoute(
+    path: AppRoutes.compendiumReview,
+    builder: (context, state) => const CompendiumReviewPage(),
+  ),
+  GoRoute(
+    path: '${AppRoutes.compendiumReview}/:id',
+    builder: (context, state) => ReviewEntryPage(id: state.pathParameters['id']!),
   ),
   GoRoute(
     path: AppRoutes.faq,

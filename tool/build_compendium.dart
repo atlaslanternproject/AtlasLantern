@@ -3,6 +3,8 @@
 //
 //   dart run tool/build_compendium.dart                 → pacchetti pubblici (SRD)
 //   dart run tool/build_compendium.dart --check         → solo controllo (niente scritture)
+//   dart run tool/build_compendium.dart --reviews-in <file>
+//        → unisce le revisioni copiate dalla Revisione compendio, poi rigenera
 //   dart run tool/build_compendium.dart --private <cartella sorgenti> --out <cartella>
 //        → pacchetto PRIVATO, solo FUORI dal repository (lo script rifiuta il contrario)
 //
@@ -32,6 +34,11 @@ Future<void> main(List<String> args) async {
   if (isPrivate && _insideRepo(out)) {
     stderr.writeln('STOP: il pacchetto privato non può stare nel repository ($out).');
     exit(2);
+  }
+  final inIdx = args.indexOf('--reviews-in');
+  if (inIdx >= 0) {
+    final n = mergeReviews(File(args[inIdx + 1]), File(_reviews));
+    stdout.writeln('Revisioni unite: $n.');
   }
   final reviews = readReviews(File(_reviews));
   final sources = Directory(src).listSync().whereType<File>().where((f) => f.path.endsWith('.json')).toList()

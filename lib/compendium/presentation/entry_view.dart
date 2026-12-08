@@ -1,0 +1,91 @@
+// COMPENDIO — scheda di una voce (08/12/2026), UNICA per la revisione e, dopo, per
+// il compendio di tutti:
+// - icona (incantesimi), nome nella lingua scelta + nome inglese, codice e versione;
+// - dati di regola (entry_facts.dart);
+// - testo: italiano se c'è; altrimenti "Testo italiano in arrivo" + testo inglese
+//   SRD 5.2 (Questionario 9); "Ai livelli superiori" se presente.
+// Colori, spazi e caratteri dai token del tema.
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/l10n/l10n_extension.dart';
+import '../../core/theme/atlas_palette.dart';
+import '../../core/theme/atlas_spacing.dart';
+import '../../core/theme/atlas_typography.dart';
+import '../../core/widgets/cards/atlas_card.dart';
+import '../../core/widgets/icons/spell_icon.dart';
+import '../../features/settings/provider/regional_provider.dart';
+import '../domain/compendium_entry.dart';
+import 'entry_facts.dart';
+
+/// Dimensione dell'icona nella scheda (se troppo grande: cambiare qui).
+const double _iconSize = 64;
+
+class EntryView extends ConsumerWidget {
+  const EntryView({super.key, required this.entry});
+
+  final CompendiumEntry entry;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final lang = Localizations.localeOf(context).languageCode;
+    final e = entry;
+    final muted = AtlasText.body.copyWith(color: context.atlas.textMuted);
+    final body = AtlasText.body.copyWith(color: context.atlas.textPrimary);
+    final bold = body.copyWith(fontWeight: FontWeight.bold);
+    final itName = e.name['it'] ?? '';
+    final text = e.textIn(lang);
+    final english = e.textIn('en');
+    final higher = e.higherLevels[lang]?.isNotEmpty == true ? e.higherLevels[lang] : e.higherLevels['en'];
+    Widget rich(String t) => Text.rich(TextSpan(style: body, children: boldSpans(t, bold)));
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      AtlasCard(
+        child: Row(children: [
+          if (e.type == 'spell') ...[
+            SpellIcon(spellId: e.id, size: _iconSize),
+            const SizedBox(width: AtlasSpacing.md),
+          ],
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(e.displayName(lang), style: AtlasText.sectionTitle.copyWith(color: context.atlas.textPrimary)),
+              if (itName.isEmpty) Text(l10n.compItalianNameMissing, style: muted.copyWith(color: context.atlas.warning)),
+              if (lang != 'en') Text(e.name['en'] ?? '', style: muted),
+              Text(l10n.compVersion(e.id, e.version), style: muted),
+            ]),
+          ),
+        ]),
+      ),
+      const SizedBox(height: AtlasSpacing.md),
+      AtlasCard(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          for (final (label, value) in entryFacts(l10n, e, ref.watch(atlasFormatsProvider)))
+            Padding(
+              padding: const EdgeInsets.only(bottom: AtlasSpacing.xs),
+              child: Text.rich(TextSpan(style: body, children: [
+                TextSpan(text: l10n.compFactLabel(label), style: bold),
+                TextSpan(text: value),
+              ])),
+            ),
+        ]),
+      ),
+      const SizedBox(height: AtlasSpacing.md),
+      AtlasCard(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (text != null)
+            rich(text)
+          else if (english != null) ...[
+            Text(l10n.compItalianComing, style: muted.copyWith(fontStyle: FontStyle.italic)),
+            const SizedBox(height: AtlasSpacing.sm),
+            rich(english),
+          ] else
+            Text(l10n.compTextComing, style: muted),
+          if (higher != null && higher.isNotEmpty) ...[
+            const SizedBox(height: AtlasSpacing.md),
+            Text(l10n.compHigherLevels, style: bold),
+            rich(higher),
+          ],
+        ]),
+      ),
+    ]);
+  }
+}

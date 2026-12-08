@@ -1,0 +1,107 @@
+// REVISIONE COMPENDIO — scheda di una voce con le azioni (modalità sviluppatore,
+// 08/12/2026): scheda unica (entry_view.dart) + Approva / Da correggere (con nota) /
+// Togli la mia revisione. Dopo Approva o Da correggere si apre da sola la prossima
+// voce da rivedere ("una voce alla volta"); se non ce ne sono si torna all'elenco.
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../../app/app_routes.dart';
+import '../../../core/l10n/l10n_extension.dart';
+import '../../../core/theme/atlas_layout.dart';
+import '../../../core/theme/atlas_palette.dart';
+import '../../../core/theme/atlas_spacing.dart';
+import '../../../core/widgets/feedback/atlas_popup.dart';
+import '../../../features/settings/presentation/widgets/settings_subpage.dart';
+import '../../../features/settings/provider/dev_mode_provider.dart';
+import '../../data/review_store.dart';
+import '../../providers/compendium_providers.dart';
+import '../entry_view.dart';
+import 'review_logic.dart';
+
+class ReviewEntryPage extends ConsumerWidget {
+  const ReviewEntryPage({super.key, required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final entry = ref.watch(compendiumProvider).value?.byId[id];
+    if (!ref.watch(devModeProvider).enabled || entry == null) {
+      return SettingsSubpage(title: l10n.devCompendiumReview, subtitle: l10n.reviewEmpty, children: const []);
+    }
+    final local = ref.watch(compendiumReviewsProvider);
+    final mine = local[id];
+    final reviews = ref.read(compendiumReviewsProvider.notifier);
+    Future<void> decide(String status, {String? note}) async {
+      await reviews.set(id, status, note: note);
+      if (!context.mounted) return;
+      final all = sortedEntries(ref.read(compendiumProvider).value!.byId.values);
+      final next = nextToReview(all, ref.read(compendiumReviewsProvider), id);
+      if (next == null) {
+        context.pop();
+      } else {
+        context.pushReplacement(AppRoutes.compendiumReviewEntry(next));
+      }
+    }
+
+    const tall = Size(0, AtlasLayout.minTouchTarget);
+    return SettingsSubpage(
+      title: entry.displayName(Localizations.localeOf(context).languageCode),
+      subtitle: l10n.devCompendiumReview,
+      children: [
+        EntryView(entry: entry),
+        if (mine?.note case final note? when note.isNotEmpty)
+          Text(l10n.reviewNoteLabel(note), style: TextStyle(color: context.atlas.warning)),
+        Wrap(spacing: AtlasSpacing.sm, runSpacing: AtlasSpacing.sm, children: [
+          ElevatedButton.icon(
+            style: ElevatedButton.styleFrom(minimumSize: tall),
+            icon: const Icon(Icons.check),
+            label: Text(l10n.reviewApprove),
+            onPressed: () => decide(reviewApproved),
+          ),
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(minimumSize: tall),
+            icon: const Icon(Icons.build_outlined),
+            label: Text(l10n.reviewToFix),
+            onPressed: () async {
+              final note = await _askNote(context, mine?.note);
+              if (note != null) await decide(reviewToFix, note: note);
+            },
+          ),
+          if (mine != null)
+            TextButton(
+              style: TextButton.styleFrom(minimumSize: tall),
+              onPressed: () => reviews.remove(id),
+              child: Text(l10n.reviewUndo),
+            ),
+        ]),
+      ],
+    );
+  }
+}
+
+/// Nota per "Da correggere"; null se si annulla.
+Future<String?> _askNote(BuildContext context, String? initial) {
+  final controller = TextEditingController(text: initial);
+  return showAtlasPopup<String>(
+    context,
+    (popup) => AtlasPopup(
+      title: popup.l10n.reviewNoteTitle,
+      content: TextField(
+        controller: controller,
+        autofocus: true,
+        maxLines: 4,
+        minLines: 2,
+        decoration: InputDecoration(hintText: popup.l10n.reviewNoteHint),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(popup), child: Text(popup.l10n.commonCancel)),
+        AtlasPopupButton(
+          text: popup.l10n.reviewToFix,
+          onPressed: () => Navigator.pop(popup, controller.text.trim()),
+        ),
+      ],
+    ),
+  );
+}

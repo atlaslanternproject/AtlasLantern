@@ -2285,6 +2285,294 @@ abstract class AppLocalizations {
   /// **'Tap to close'**
   String get devDice3dClose;
 
+  /// No description provided for @devCompendiumReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Compendium review'**
+  String get devCompendiumReview;
+
+  /// No description provided for @devCompendiumReviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check drafts one by one: everyone sees only what you approve'**
+  String get devCompendiumReviewSubtitle;
+
+  /// No description provided for @reviewFilterToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'To review'**
+  String get reviewFilterToReview;
+
+  /// No description provided for @reviewFilterApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get reviewFilterApproved;
+
+  /// No description provided for @reviewFilterToFix.
+  ///
+  /// In en, this message translates to:
+  /// **'To fix'**
+  String get reviewFilterToFix;
+
+  /// No description provided for @reviewSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in Italian or English, also by code'**
+  String get reviewSearchHint;
+
+  /// No description provided for @reviewEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries in this list.'**
+  String get reviewEmpty;
+
+  /// No description provided for @reviewCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 entry} other{{count} entries}}'**
+  String reviewCount(int count);
+
+  /// No description provided for @reviewApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get reviewApprove;
+
+  /// No description provided for @reviewToFix.
+  ///
+  /// In en, this message translates to:
+  /// **'To fix'**
+  String get reviewToFix;
+
+  /// No description provided for @reviewUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove my review'**
+  String get reviewUndo;
+
+  /// No description provided for @reviewNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs fixing?'**
+  String get reviewNoteTitle;
+
+  /// No description provided for @reviewNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a note for the fix'**
+  String get reviewNoteHint;
+
+  /// No description provided for @reviewNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {note}'**
+  String reviewNoteLabel(String note);
+
+  /// No description provided for @reviewExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the reviews'**
+  String get reviewExport;
+
+  /// No description provided for @reviewExportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No reviews on this device} =1{1 review to publish} other{{count} reviews to publish}}'**
+  String reviewExportSubtitle(int count);
+
+  /// No description provided for @reviewExportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews copied. Paste them to Claude: they are published with the compendium script.'**
+  String get reviewExportDone;
+
+  /// No description provided for @reviewStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get reviewStatusDraft;
+
+  /// No description provided for @reviewStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get reviewStatusApproved;
+
+  /// No description provided for @reviewStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{status} (to publish)'**
+  String reviewStatusPending(String status);
+
+  /// No description provided for @reviewLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The compendium did not load: a pack is damaged. The rest of the app works; run the compendium script again and republish.'**
+  String get reviewLoadError;
+
+  /// No description provided for @compItalianComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Italian text coming soon. Meanwhile, here is the SRD 5.2 English text:'**
+  String get compItalianComing;
+
+  /// No description provided for @compTextComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Text coming soon.'**
+  String get compTextComing;
+
+  /// No description provided for @compItalianNameMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Italian name missing'**
+  String get compItalianNameMissing;
+
+  /// No description provided for @compLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get compLevel;
+
+  /// No description provided for @compCantrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrip'**
+  String get compCantrip;
+
+  /// No description provided for @compSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School'**
+  String get compSchool;
+
+  /// No description provided for @compClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get compClasses;
+
+  /// No description provided for @compCastingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Casting time'**
+  String get compCastingTime;
+
+  /// No description provided for @compRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Range'**
+  String get compRange;
+
+  /// No description provided for @compComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'Components'**
+  String get compComponents;
+
+  /// No description provided for @compDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get compDuration;
+
+  /// No description provided for @compConcentration.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentration'**
+  String get compConcentration;
+
+  /// No description provided for @compRitual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ritual'**
+  String get compRitual;
+
+  /// No description provided for @compHigherLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'At higher levels'**
+  String get compHigherLevels;
+
+  /// No description provided for @compEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule effects'**
+  String get compEffects;
+
+  /// No description provided for @compYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get compYes;
+
+  /// No description provided for @compNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get compNo;
+
+  /// No description provided for @compRangeSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Self'**
+  String get compRangeSelf;
+
+  /// No description provided for @compRangeTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch'**
+  String get compRangeTouch;
+
+  /// No description provided for @compRangeSpecial.
+  ///
+  /// In en, this message translates to:
+  /// **'Special'**
+  String get compRangeSpecial;
+
+  /// No description provided for @compActionAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Action'**
+  String get compActionAction;
+
+  /// No description provided for @compActionBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus action'**
+  String get compActionBonus;
+
+  /// No description provided for @compActionReaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reaction'**
+  String get compActionReaction;
+
+  /// No description provided for @compVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'{id} · version {version}'**
+  String compVersion(String id, int version);
+
+  /// No description provided for @compFactLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: '**
+  String compFactLabel(String label);
+
+  /// No description provided for @compSchoolName.
+  ///
+  /// In en, this message translates to:
+  /// **'{school, select, abjuration{Abjuration} conjuration{Conjuration} divination{Divination} enchantment{Enchantment} evocation{Evocation} illusion{Illusion} necromancy{Necromancy} transmutation{Transmutation} other{{school}}}'**
+  String compSchoolName(String school);
+
+  /// No description provided for @compClassName.
+  ///
+  /// In en, this message translates to:
+  /// **'{cls, select, bard{Bard} cleric{Cleric} druid{Druid} paladin{Paladin} ranger{Ranger} sorcerer{Sorcerer} warlock{Warlock} wizard{Wizard} other{{cls}}}'**
+  String compClassName(String cls);
+
   /// No description provided for @devModeTurnOff.
   ///
   /// In en, this message translates to:
@@ -2506,6 +2794,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yes: it is public at atlaslantern.web.app/privacy, in Italian and English. It is the same one you find in Settings > Data and privacy.'**
   String get faqA17;
+
+  /// No description provided for @faqQ18.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do I find spells and conditions?'**
+  String get faqQ18;
+
+  /// No description provided for @faqA18.
+  ///
+  /// In en, this message translates to:
+  /// **'The compendium is being prepared: it already contains the 336 spells and 15 conditions of the SRD 5.2, but each entry is checked by hand before it appears. Entries will arrive little by little, even offline. Italian texts are written by us: until they are ready you will see the official English text.'**
+  String get faqA18;
 
   /// No description provided for @whatsNewTitle.
   ///

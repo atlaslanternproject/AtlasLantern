@@ -1153,6 +1153,207 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devDice3dClose => 'Tap to close';
 
   @override
+  String get devCompendiumReview => 'Compendium review';
+
+  @override
+  String get devCompendiumReviewSubtitle => 'Check drafts one by one: everyone sees only what you approve';
+
+  @override
+  String get reviewFilterToReview => 'To review';
+
+  @override
+  String get reviewFilterApproved => 'Approved';
+
+  @override
+  String get reviewFilterToFix => 'To fix';
+
+  @override
+  String get reviewSearchHint => 'Search in Italian or English, also by code';
+
+  @override
+  String get reviewEmpty => 'No entries in this list.';
+
+  @override
+  String reviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewApprove => 'Approve';
+
+  @override
+  String get reviewToFix => 'To fix';
+
+  @override
+  String get reviewUndo => 'Remove my review';
+
+  @override
+  String get reviewNoteTitle => 'What needs fixing?';
+
+  @override
+  String get reviewNoteHint => 'Write a note for the fix';
+
+  @override
+  String reviewNoteLabel(String note) {
+    return 'Note: $note';
+  }
+
+  @override
+  String get reviewExport => 'Copy the reviews';
+
+  @override
+  String reviewExportSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews to publish',
+      one: '1 review to publish',
+      zero: 'No reviews on this device',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewExportDone => 'Reviews copied. Paste them to Claude: they are published with the compendium script.';
+
+  @override
+  String get reviewStatusDraft => 'Draft';
+
+  @override
+  String get reviewStatusApproved => 'Approved';
+
+  @override
+  String reviewStatusPending(String status) {
+    return '$status (to publish)';
+  }
+
+  @override
+  String get reviewLoadError => 'The compendium did not load: a pack is damaged. The rest of the app works; run the compendium script again and republish.';
+
+  @override
+  String get compItalianComing => 'Italian text coming soon. Meanwhile, here is the SRD 5.2 English text:';
+
+  @override
+  String get compTextComing => 'Text coming soon.';
+
+  @override
+  String get compItalianNameMissing => 'Italian name missing';
+
+  @override
+  String get compLevel => 'Level';
+
+  @override
+  String get compCantrip => 'Cantrip';
+
+  @override
+  String get compSchool => 'School';
+
+  @override
+  String get compClasses => 'Classes';
+
+  @override
+  String get compCastingTime => 'Casting time';
+
+  @override
+  String get compRange => 'Range';
+
+  @override
+  String get compComponents => 'Components';
+
+  @override
+  String get compDuration => 'Duration';
+
+  @override
+  String get compConcentration => 'Concentration';
+
+  @override
+  String get compRitual => 'Ritual';
+
+  @override
+  String get compHigherLevels => 'At higher levels';
+
+  @override
+  String get compEffects => 'Rule effects';
+
+  @override
+  String get compYes => 'Yes';
+
+  @override
+  String get compNo => 'No';
+
+  @override
+  String get compRangeSelf => 'Self';
+
+  @override
+  String get compRangeTouch => 'Touch';
+
+  @override
+  String get compRangeSpecial => 'Special';
+
+  @override
+  String get compActionAction => 'Action';
+
+  @override
+  String get compActionBonus => 'Bonus action';
+
+  @override
+  String get compActionReaction => 'Reaction';
+
+  @override
+  String compVersion(String id, int version) {
+    return '$id · version $version';
+  }
+
+  @override
+  String compFactLabel(String label) {
+    return '$label: ';
+  }
+
+  @override
+  String compSchoolName(String school) {
+    String _temp0 = intl.Intl.selectLogic(
+      school,
+      {
+        'abjuration': 'Abjuration',
+        'conjuration': 'Conjuration',
+        'divination': 'Divination',
+        'enchantment': 'Enchantment',
+        'evocation': 'Evocation',
+        'illusion': 'Illusion',
+        'necromancy': 'Necromancy',
+        'transmutation': 'Transmutation',
+        'other': '$school',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compClassName(String cls) {
+    String _temp0 = intl.Intl.selectLogic(
+      cls,
+      {
+        'bard': 'Bard',
+        'cleric': 'Cleric',
+        'druid': 'Druid',
+        'paladin': 'Paladin',
+        'ranger': 'Ranger',
+        'sorcerer': 'Sorcerer',
+        'warlock': 'Warlock',
+        'wizard': 'Wizard',
+        'other': '$cls',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get devModeTurnOff => 'Turn off developer mode';
 
   @override
@@ -1262,6 +1463,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA17 => 'Yes: it is public at atlaslantern.web.app/privacy, in Italian and English. It is the same one you find in Settings > Data and privacy.';
+
+  @override
+  String get faqQ18 => 'Where do I find spells and conditions?';
+
+  @override
+  String get faqA18 => 'The compendium is being prepared: it already contains the 336 spells and 15 conditions of the SRD 5.2, but each entry is checked by hand before it appears. Entries will arrive little by little, even offline. Italian texts are written by us: until they are ready you will see the official English text.';
 
   @override
   String whatsNewTitle(String version) {

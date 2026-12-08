@@ -25,6 +25,8 @@ import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../provider/dev_mode_provider.dart';
 import '../widgets/settings_subpage.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../app/app_routes.dart';
 
 class DeveloperPage extends ConsumerWidget {
   const DeveloperPage({super.key});
@@ -75,6 +77,13 @@ class DeveloperPage extends ConsumerWidget {
             activeThumbColor: context.atlas.primary,
             onChanged: ref.read(devModeProvider.notifier).setGrid,
           ),
+        ),
+        // Revisione del compendio (08/12/2026): bozze una alla volta.
+        AtlasSettingsCard(
+          icon: Icons.menu_book_outlined,
+          title: l10n.devCompendiumReview,
+          subtitle: l10n.devCompendiumReviewSubtitle,
+          onTap: () => context.push(AppRoutes.compendiumReview),
         ),
         AtlasSettingsCard(
           iconAsset: AtlasIcons.setNewVersion,

@@ -807,3 +807,12 @@ Piano dei sotto-passi:
 - Librerie: `crypto` e `http` da indirette a dirette (nessun download nuovo). COSTI.md aggiornato.
 - Test: `test/compendium/packs_test.dart`, `search_instance_test.dart`, `private_guard_test.dart`.
 - Controlli: analyze ok, test ok, diff --check ok.
+
+
+### v0.47.0 — Revisione compendio (modalità sviluppatore)
+- Valutazione: nessuna schermata del compendio esisteva. Scheda UNICA `lib/compendium/presentation/entry_view.dart` (+ `entry_facts.dart`: dati di regola, gittata in metri/piedi da AtlasFormats, scuole e classi tradotte), riusabile poi per tutti. Revisione in `lib/compendium/presentation/review/`: elenco con filtri Da rivedere/Approvate/Da correggere e ricerca (`compendium_review_page.dart`, `review_entry_tile.dart`), scheda con Approva / Da correggere (nota) / Togli (`review_entry_page.dart`), dopo ogni scelta si apre la prossima bozza (`review_logic.dart`). Card in Modalità sviluppatore; rotte `/settings/developer/compendium[/:id]`.
+- **Dove si salvano le approvazioni** (proposta semplice, niente regole Firestore nuove): sul dispositivo (`review_store.dart`); "Copia le revisioni" → JSON negli appunti → si incolla a Claude → `dart run tool/build_compendium.dart --reviews-in <file>` le unisce in `tool/compendium/reviews.json` e rigenera i pacchetti → con la pubblicazione del sito le voci approvate si vedono. Le revisioni restano nel repository (storia in Git).
+- Icone delle condizioni (`assets/models/items/`, 5,6 MB) non ancora registrate negli asset: per ora un'icona generica (si aggiungono con il compendio visibile a tutti).
+- FAQ 18 (dove trovo incantesimi e condizioni).
+- Test: `test/compendium/review_test.dart` (filtri, prossima voce, esporta + unione nello script, scheda con testo inglese, metri, Approva → voce successiva).
+- Controlli: analyze ok, 241 test ok, IT/EN ok, diff --check ok.
