@@ -6,6 +6,7 @@
 // Superfici: una sola "in rilievo" (raisedSurface: barra di navigazione, pop-up,
 // riquadri) + il palco dei dadi (diceStage). Unificate nella tappa Uniformità
 // (approvato il 02/12/2026: #1B1F2A nello scuro).
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'atlas_colors.dart';
 
@@ -69,7 +70,7 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
     surface: AtlasColors.card,
     border: AtlasColors.border,
     primary: AtlasColors.primary,
-    onPrimary: Colors.white,
+    onPrimary: AtlasColors.background, // blu notte: 6,7 sul pulsante azzurro (era bianco 2,8; ok del 08/12/2026)
     textPrimary: Colors.white,
     textSecondary: Colors.white70,
     textMuted: Colors.white54,
@@ -97,18 +98,18 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
     backgroundSecondary: Color(0xFFDDEAF6),
     surface: Color(0xFFFFFFFF),
     border: Color(0xFFC7D5E3),
-    primary: Color(0xFF1E6FB8),
+    primary: Color(0xFF1D6BB1), // 4,5 sullo sfondo (ok del 08/12/2026)
     onPrimary: Color(0xFFFFFFFF),
     textPrimary: Color(0xFF0B1B2E),
     textSecondary: Color(0xFF34475C),
-    textMuted: Color(0xFF5D6F82),
+    textMuted: Color(0xFF596A7C), // 4,5 (ok del 08/12/2026)
     textFaint: Color(0xFFB8C6D4),
     error: Color(0xFFB3261E),
     errorBase: Color(0xFFB3261E),
     errorStrong: Color(0xFFB3261E),
-    success: Color(0xFF2E7D4F),
-    gold: Color(0xFF8C6A10), // contrasto 5,0 sul bianco
-    warning: Color(0xFFA86B00),
+    success: Color(0xFF2B764A), // 4,5 (ok del 08/12/2026)
+    gold: Color(0xFF83630F), // 4,6 sul punto più scuro dello sfondo (ok del 08/12/2026)
+    warning: Color(0xFF915C00), // 4,6 (ok del 08/12/2026)
     raisedSurface: Color(0xFFFFFFFF),
     navActive: Color(0xFF1E6FB8),
     diceStage: Color(0xFFE8F0F8),
@@ -183,4 +184,18 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
 extension AtlasPaletteContext on BuildContext {
   AtlasPalette get atlas =>
       Theme.of(this).extension<AtlasPalette>() ?? AtlasPalette.dark;
+}
+
+/// Testo leggibile sopra un fondo qualunque (08/12/2026): tra i due testi del tema
+/// (textPrimary e onPrimary, uno chiaro e uno scuro) sceglie quello con più contrasto.
+/// Serve sui fondi che non sono il blu dei pulsanti: pulsanti rossi, facce dei dadi.
+extension AtlasReadableOn on AtlasPalette {
+  Color readableOn(Color background) {
+    double contrast(Color a) {
+      final la = a.computeLuminance(), lb = background.computeLuminance();
+      return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
+    }
+
+    return contrast(textPrimary) >= contrast(onPrimary) ? textPrimary : onPrimary;
+  }
 }

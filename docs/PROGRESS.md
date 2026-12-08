@@ -847,3 +847,8 @@ Piano dei sotto-passi:
 - G6 era a metà (preferenze lette dall'account solo all'accesso): ora `account_preferences_sync.dart` ascolta il documento dal vivo (`PreferencesRemote.changes`); le proprie scritture non tornano indietro, una modifica locale in attesa vince. Costo in COSTI.md.
 - GP1: la FAQ 5 parlava ancora di "Questa volta uso il dado fisico" → corretta (IT/EN). D2: spazio usato con il separatore della lingua (0,5 KB).
 - Test: 2 nuovi in `test/account_preferences_test.dart`. Controlli: analyze ok, 259 test ok, IT/EN ok, diff --check ok.
+
+
+### v0.49.3 — Contrasti applicati (DA-CONFERMARE n. 5, ok del 08/12)
+- Valutazione: una riga per colore in `atlas_palette.dart` (tabella del n. 5). Il blu notte va bene sul pulsante azzurro ma non sui pulsanti rossi né sulle facce scure del dado: nuovo aiuto unico `readableOn` (stesso file) che sceglie tra i due testi del tema il più leggibile; usato dal pulsante rosso del pop-up, da "Elimina account" e dai numeri del dado.
+- /privacy rigenerata (usa i colori della palette). Test: un caso nuovo in `test/palette_test.dart`. Controlli: analyze ok, 260 test ok, diff --check ok.

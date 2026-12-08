@@ -110,7 +110,7 @@ class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
         ElevatedButton(
           style: ElevatedButton.styleFrom(
             backgroundColor: context.atlas.errorStrong,
-            foregroundColor: context.atlas.onPrimary,
+            foregroundColor: context.atlas.readableOn(context.atlas.errorStrong),
           ),
           onPressed: _deleting ? null : _delete,
           child: Text(l10n.accountDeleteButton),

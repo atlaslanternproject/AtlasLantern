@@ -98,7 +98,9 @@ class AtlasPopupButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         backgroundColor:
             destructive ? context.atlas.errorStrong : context.atlas.primary,
-        foregroundColor: context.atlas.onPrimary,
+        foregroundColor: destructive
+            ? context.atlas.readableOn(context.atlas.errorStrong)
+            : context.atlas.onPrimary,
       ),
       onPressed: onPressed,
       child: Text(text),

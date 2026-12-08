@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.49.3",
+      "date": "2026-12-08",
+      "it": [
+        "Pulsanti più leggibili: nel tema scuro il testo dei pulsanti azzurri è ora blu notte; nel tema chiaro alcuni colori (testi tenui, link, successo, avviso, oro) sono un filo più scuri."
+      ],
+      "en": [
+        "More readable buttons: in the dark theme blue buttons now have night-blue text; in the light theme some colours (muted text, links, success, warning, gold) are a touch darker."
+      ]
+    },
+    {
       "version": "0.49.2",
       "date": "2026-12-08",
       "it": [

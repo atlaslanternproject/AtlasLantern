@@ -1,6 +1,7 @@
 // PROTOTIPO dadi 3D: disegna il dado (facce, luce, numeri) da DicePhysics.
 // Colori SOLO dai token del tema (AtlasPalette): corpo = primary sfumato verso lo
-// sfondo con la luce, bordi = border, numeri = onPrimary.
+// sfondo con la luce, bordi = border, numeri = il testo del tema più leggibile sulla
+// faccia (readableOn, 08/12/2026: con il testo blu notte dei pulsanti si perdevano).
 // Se il dado sembra piatto: _light e _ambient; se è troppo "schiacciato": _focal.
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -45,20 +46,21 @@ class DicePainter extends CustomPainter {
       final n = q.rotate(mesh.normal(f));
       final shade = (_ambient + (1 - _ambient) * math.max(0.0, n.dot(light))).clamp(0.0, 1.0);
       final path = Path()..addPolygon([for (final i in f.vertices) project(pts[i])], true);
-      canvas.drawPath(path, Paint()..color = Color.lerp(palette.background, palette.primary, shade)!);
+      final face = Color.lerp(palette.background, palette.primary, shade)!;
+      canvas.drawPath(path, Paint()..color = face);
       canvas.drawPath(path, edge);
-      if (n.z > 0.3) _number(canvas, f, project(q.rotate(mesh.center(f))), n.z);
+      if (n.z > 0.3) _number(canvas, f, project(q.rotate(mesh.center(f))), n.z, face);
     }
   }
 
-  void _number(Canvas canvas, DiceFace f, Offset at, double facing) {
+  void _number(Canvas canvas, DiceFace f, Offset at, double facing, Color face) {
     final big = physics.mesh.faces.length <= 6;
     final tp = TextPainter(
       text: TextSpan(
         text: '${f.value}',
         // Stile del risultato del tiro (tema), scalato sulla grandezza del dado.
         style: AtlasText.rollResult
-            .copyWith(color: palette.onPrimary.withValues(alpha: facing.clamp(0.0, 1.0))),
+            .copyWith(color: palette.readableOn(face).withValues(alpha: facing.clamp(0.0, 1.0))),
       ),
       textScaler: TextScaler.linear(
           physics.radius * (big ? 0.5 : 0.3) * facing / AtlasText.rollResult.fontSize!),

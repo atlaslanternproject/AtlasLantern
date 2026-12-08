@@ -40,7 +40,7 @@ reversibile. Il proprietario conferma o cambia; poi la riga si sposta nelle deci
   i motori di ricerca. Contro: è un file in più (generato, mai scritto a mano).
 - Reversibile: basta togliere `web/privacy/` e la riga in `firebase.json`.
 
-### 5. Contrasti (controllo accessibilità della notte) — PREPARATO, NON APPLICATO
+### 5. Contrasti (controllo accessibilità della notte) — APPLICATI il 08/12/2026 (ok del proprietario, v0.49.3)
 Misurati con la formula WCAG (minimo 4,5 per il testo normale). Cambiano l'aspetto di
 moduli approvati, quindi serve il tuo ok su questa tabella (regola 4). Sono una riga
 ciascuno in `atlas_palette.dart`, reversibili.

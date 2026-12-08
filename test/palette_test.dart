@@ -43,6 +43,23 @@ void main() {
     }
   });
 
+  test('contrasti del 08/12/2026: pulsanti scuri, ritocchi del chiaro, testo su rosso', () {
+    const d = AtlasPalette.dark, l = AtlasPalette.light;
+    expect(_contrast(d.onPrimary, d.primary), greaterThanOrEqualTo(4.5), reason: 'pulsante scuro');
+    for (final pair in {
+      'successo chiaro': [l.success, l.background],
+      'avviso chiaro': [l.warning, l.background],
+      'tenue su sfondo': [l.textMuted, l.background],
+    }.entries) {
+      expect(_contrast(pair.value[0], pair.value[1]), greaterThanOrEqualTo(4.5), reason: pair.key);
+    }
+    // Sui pulsanti rossi readableOn sceglie il testo chiaro, che si legge meglio.
+    for (final p in [d, l]) {
+      final on = p.readableOn(p.errorStrong);
+      expect(_contrast(on, p.errorStrong), greaterThanOrEqualTo(4.5));
+    }
+  });
+
   test('nessun colore scritto a mano fuori dal tema', () {
     // Eccezioni: il tema stesso e i testi generati.
     const allowed = [
