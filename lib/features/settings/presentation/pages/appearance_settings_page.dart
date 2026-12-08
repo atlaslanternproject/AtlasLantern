@@ -2,7 +2,9 @@
 // 04/12/2026: anteprima con "Conferma"/"Annulla" (appearance_draft.dart): le scelte
 // cambiano prima solo l'anteprima, l'app cambia con Conferma. Icone del proprietario
 // su ogni riga; voci chiuse all'apertura (una aperta alla volta).
-// Righe: Tema, Texture, Navigazione (solo tablet e computer), Dimensione del testo,
+// 08/12/2026: "Texture" diventa "Stile" (Pietra, Pergamena, Nessuno + 12 classi:
+// core/theme/atlas_style.dart); l'anteprima mostra lo stile animato.
+// Righe: Tema, Stile, Navigazione (solo tablet e computer), Dimensione del testo,
 // Riduci animazioni, Formato della data (spostato da Lingua; vale subito, non è
 // nell'anteprima). La vista del compendio NON è qui: andrà nei filtri del compendio.
 // Il carattere per la dislessia (Lexend) è in Accessibilità.
@@ -12,6 +14,7 @@ import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_layout.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
+import '../../../../core/theme/atlas_style.dart';
 import '../../../../core/theme/atlas_texture_kinds.dart';
 import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
@@ -72,10 +75,12 @@ class _AppearanceSettingsPageState extends ConsumerState<AppearanceSettingsPage>
           'system' => l10n.appearanceThemeSystem,
           _ => l10n.appearanceThemeDark,
         };
+    // Stili delle classi: stesso nome della classe del compendio (compClassName).
     String textureName(String kind) => switch (kind) {
           textureStone => l10n.appearanceTextureStone,
           textureNone => l10n.appearanceTextureNone,
-          _ => l10n.appearanceTextureParchment,
+          textureParchment => l10n.appearanceTextureParchment,
+          _ => l10n.compClassName(kind),
         };
     String navigationName(String nav) => nav == AppearanceSettings.navigationBottom
         ? l10n.appearanceNavigationBottom
@@ -103,7 +108,7 @@ class _AppearanceSettingsPageState extends ConsumerState<AppearanceSettingsPage>
           icon: AtlasIcons.setTexture,
           title: l10n.appearanceTexture,
           subtitle: textureName(a.texture),
-          options: textureKinds,
+          options: atlasStyleIds,
           label: textureName,
           selected: a.texture,
           apply: (k) => a.copyWith(texture: k),

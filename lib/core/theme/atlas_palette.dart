@@ -190,12 +190,15 @@ extension AtlasPaletteContext on BuildContext {
 /// (textPrimary e onPrimary, uno chiaro e uno scuro) sceglie quello con più contrasto.
 /// Serve sui fondi che non sono il blu dei pulsanti: pulsanti rossi, facce dei dadi.
 extension AtlasReadableOn on AtlasPalette {
-  Color readableOn(Color background) {
-    double contrast(Color a) {
-      final la = a.computeLuminance(), lb = background.computeLuminance();
-      return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
-    }
+  Color readableOn(Color background) =>
+      contrastRatio(textPrimary, background) >= contrastRatio(onPrimary, background)
+          ? textPrimary
+          : onPrimary;
+}
 
-    return contrast(textPrimary) >= contrast(onPrimary) ? textPrimary : onPrimary;
-  }
+/// Contrasto tra un testo [a] e il fondo [b] (formula WCAG: 4,5 = minimo per il testo
+/// normale). Un testo trasparente (es. bianco al 54 %) si misura come appare sul fondo.
+double contrastRatio(Color a, Color b) {
+  final la = Color.alphaBlend(a, b).computeLuminance(), lb = b.computeLuminance();
+  return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
 }

@@ -543,7 +543,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceReduceMotionSubtitle => 'Fewer moving effects';
 
   @override
-  String get appearanceTexture => 'Background texture';
+  String get appearanceTexture => 'Style';
 
   @override
   String get appearanceTextureParchment => 'Parchment';
@@ -1377,11 +1377,15 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       cls,
       {
+        'barbarian': 'Barbarian',
         'bard': 'Bard',
         'cleric': 'Cleric',
         'druid': 'Druid',
+        'fighter': 'Fighter',
+        'monk': 'Monk',
         'paladin': 'Paladin',
         'ranger': 'Ranger',
+        'rogue': 'Rogue',
         'sorcerer': 'Sorcerer',
         'warlock': 'Warlock',
         'wizard': 'Wizard',

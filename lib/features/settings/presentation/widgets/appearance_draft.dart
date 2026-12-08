@@ -3,7 +3,7 @@
 // subito, ma l'app cambia solo con Conferma. Annulla (o uscire dalla pagina) la scarta.
 // - AppearanceDraftMixin: la bozza nella pagina (draft, setDraft, confirm, cancel);
 // - AppearanceDraftPreview: anteprima disegnata con la bozza (tema, carattere,
-//   dimensione del testo, texture, daltonismo, alto contrasto);
+//   dimensione del testo, stile animato, riduci animazioni, daltonismo, alto contrasto);
 // - AppearanceDraftActions: i due pulsanti, attivi solo se c'è una modifica.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -54,9 +54,16 @@ class AppearanceDraftPreview extends StatelessWidget {
         light: light,
         colorVision: draft.colorVision,
         highContrast: draft.highContrast,
+        style: draft.texture,
       ),
       child: MediaQuery(
-        data: device.copyWith(textScaler: TextScaler.linear(draft.textScale / 100)),
+        data: device.copyWith(
+          textScaler: TextScaler.linear(draft.textScale / 100),
+          // "Riduci animazioni" della bozza (o del dispositivo): lo stile animato
+          // dell'anteprima resta fermo.
+          disableAnimations:
+              MediaQueryData.fromView(View.of(context)).disableAnimations || draft.reduceMotion,
+        ),
         child: AtlasTextureScope(
           kind: draft.texture,
           child: Column(

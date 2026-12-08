@@ -3,11 +3,14 @@
 // (barra laterale o in basso, decisione del 03/12/2026) e "Riduci animazioni"
 // (vale anche se è attivo sul dispositivo: app.dart) e la texture dello sfondo
 // (pergamena predefinita, pietra o nessuna: core/widgets/layout/atlas_texture.dart).
+// Dal 08/12/2026 "texture" contiene lo STILE (anche le 12 classi: core/theme/atlas_style.dart);
+// il nome del campo resta uguale per non perdere le scelte salvate.
 // Da Accessibilità: visione dei colori e alto contrasto (atlas_palette_adapt.dart).
 // Solo scelte di visualizzazione, salvate sul dispositivo.
 // Valori ammessi qui sotto: se un valore salvato non è valido si usa quello predefinito.
 
 import '../../../core/theme/atlas_palette_adapt.dart';
+import '../../../core/theme/atlas_style.dart';
 import '../../../core/theme/atlas_texture_kinds.dart';
 
 class AppearanceSettings {
@@ -102,7 +105,7 @@ class AppearanceSettings {
           themeModes.contains(theme) ? theme as String : defaults.themeMode,
       navigation: navigations.contains(nav) ? nav as String : defaults.navigation,
       reduceMotion: map['reduceMotion'] == true,
-      texture: textureKinds.contains(map['texture'])
+      texture: atlasStyleIds.contains(map['texture'])
           ? map['texture'] as String
           : defaults.texture,
       colorVision: colorVisionModes.contains(map['colorVision'])

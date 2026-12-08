@@ -1130,7 +1130,7 @@ abstract class AppLocalizations {
   /// No description provided for @appearanceTexture.
   ///
   /// In en, this message translates to:
-  /// **'Background texture'**
+  /// **'Style'**
   String get appearanceTexture;
 
   /// No description provided for @appearanceTextureParchment.
@@ -2642,7 +2642,7 @@ abstract class AppLocalizations {
   /// No description provided for @compClassName.
   ///
   /// In en, this message translates to:
-  /// **'{cls, select, bard{Bard} cleric{Cleric} druid{Druid} paladin{Paladin} ranger{Ranger} sorcerer{Sorcerer} warlock{Warlock} wizard{Wizard} other{{cls}}}'**
+  /// **'{cls, select, barbarian{Barbarian} bard{Bard} cleric{Cleric} druid{Druid} fighter{Fighter} monk{Monk} paladin{Paladin} ranger{Ranger} rogue{Rogue} sorcerer{Sorcerer} warlock{Warlock} wizard{Wizard} other{{cls}}}'**
   String compClassName(String cls);
 
   /// No description provided for @devModeTurnOff.

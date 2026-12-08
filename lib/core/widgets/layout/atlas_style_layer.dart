@@ -1,0 +1,114 @@
+// Strato dello STILE dietro ai contenuti (Aspetto > Stile, 08/12/2026): segni fissi
+// (pietra/pergamena, atlas_texture.dart) + scena animata dello stile (style_scenes/).
+// - Leggero: un solo ticker, ridisegno al massimo 30 volte al secondo, solo di questo
+//   strato (RepaintBoundary); fermo quando la pagina non si vede (TickerMode).
+// - "Riduci animazioni" (Aspetto o dispositivo): scena disegnata una volta, ferma.
+// - Mai tocchi: IgnorePointer.
+// Per aggiungere uno stile: la scena nella mappa _scenes qui sotto.
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import '../../theme/atlas_palette.dart';
+import '../../theme/atlas_style.dart';
+import 'atlas_texture.dart';
+import 'style_scenes/scenes_base.dart';
+import 'style_scenes/style_scene.dart';
+
+/// Scena di ogni stile (creata una volta sola).
+final Map<String, StyleScene> _scenes = {
+  textureParchment: ParchmentScene(),
+  textureStone: StoneScene(),
+};
+
+/// false = scene sempre ferme. Solo per le prove automatiche (test/flutter_test_config.dart):
+/// una scena che si muove per sempre non lascerebbe mai "finire" le animazioni.
+bool atlasSceneAnimation = true;
+
+/// Intervallo minimo tra due disegni (30 al secondo bastano per uno sfondo lento).
+const Duration _frameGap = Duration(milliseconds: 33);
+
+class AtlasStyleLayer extends StatelessWidget {
+  const AtlasStyleLayer({super.key, required this.style});
+  final String style;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = atlasStyleOf(style);
+    final scene = _scenes[s.id];
+    return IgnorePointer(
+      child: Stack(fit: StackFit.expand, children: [
+        AtlasTextureLayer(kind: s.texture),
+        if (scene != null) _SceneView(scene: scene),
+      ]),
+    );
+  }
+}
+
+class _SceneView extends StatefulWidget {
+  const _SceneView({required this.scene});
+  final StyleScene scene;
+
+  @override
+  State<_SceneView> createState() => _SceneViewState();
+}
+
+class _SceneViewState extends State<_SceneView> with SingleTickerProviderStateMixin {
+  late final Ticker _ticker = createTicker(_tick);
+  final _time = ValueNotifier<double>(sceneStillTime);
+  Duration _last = Duration.zero;
+
+  void _tick(Duration now) {
+    if (now - _last < _frameGap) return;
+    _last = now;
+    _time.value = sceneStillTime + now.inMicroseconds / 1000;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final still = MediaQuery.disableAnimationsOf(context) || !atlasSceneAnimation;
+    if (still && _ticker.isActive) {
+      _ticker.stop();
+      _time.value = sceneStillTime;
+    } else if (!still && !_ticker.isActive) {
+      _ticker.start();
+    }
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    _time.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => RepaintBoundary(
+        child: CustomPaint(
+          painter: _ScenePainter(
+            scene: widget.scene,
+            ink: context.atlas.textureInk,
+            light: Theme.of(context).brightness == Brightness.light,
+            time: _time,
+          ),
+        ),
+      );
+}
+
+class _ScenePainter extends CustomPainter {
+  _ScenePainter({required this.scene, required this.ink, required this.light, required this.time})
+      : super(repaint: time);
+  final StyleScene scene;
+  final Color ink;
+  final bool light;
+  final ValueNotifier<double> time;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.clipRect(Offset.zero & size);
+    scene.paint(canvas, size, time.value, ink, light);
+  }
+
+  @override
+  bool shouldRepaint(_ScenePainter old) =>
+      old.scene != scene || old.ink != ink || old.light != light;
+}

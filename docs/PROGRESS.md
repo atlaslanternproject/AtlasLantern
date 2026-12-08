@@ -866,3 +866,11 @@ Piano dei sotto-passi:
 - d6: posa finale con 3 facce in vista (sopra + lato), numero del risultato dritto, numeri "stampati" su ogni faccia visibile anche mentre rotola (`_numberOnFace`). d20 invariato (approvato).
 - "Griglia del layout": icona del proprietario (quella della navigazione).
 - Test: `test/dice_prototype_test.dart` (centro, 3 facce, riquadro). Controlli: analyze ok, test ok, diff --check ok.
+
+
+### v0.50.0 — Stili per classe, passo 1: struttura "Stile" + Pietra/Pergamena
+- Valutazione: esisteva la "texture" (pergamena/pietra/nessuna) con `AtlasTextureScope` e `AtlasBackground`: ESTESA, non duplicata. Stesso campo salvato (`texture`), ora contiene lo stile. Nuovi: dati `lib/core/theme/atlas_style.dart`, colori `atlas_style_palette.dart` (applicati prima di daltonismo/alto contrasto, che vincono), strato `lib/core/widgets/layout/atlas_style_layer.dart` (texture fissa + scena animata), scene in `style_scenes/` (dipendono solo dal tempo: niente scatti, ferme con "Riduci animazioni"; max 30 disegni/s, solo dello strato).
+- Leggibilità calcolata: accento e testi tenui si scuriscono/schiariscono finché il contrasto è ≥ 4,5 (`ensureContrast`); `contrastRatio` ora misura anche i testi trasparenti come appaiono.
+- Le prove automatiche fermano le scene (`test/flutter_test_config.dart`), altrimenti `pumpAndSettle` non finisce mai.
+- Nomi delle classi: stessa lista del compendio (`compClassName`, aggiunte le 4 classi senza incantesimi). Decisione prudente su Pietra/Pergamena: DA-CONFERMARE n. 11.
+- Test: `test/style_test.dart` (contrasti di ogni stile, colori con significato invariati, precedenza dell'accessibilità, scelte salvate). Controlli: analyze ok, test ok, IT/EN ok, diff --check ok.

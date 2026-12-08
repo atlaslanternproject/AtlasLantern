@@ -543,7 +543,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appearanceReduceMotionSubtitle => 'Meno effetti in movimento';
 
   @override
-  String get appearanceTexture => 'Texture dello sfondo';
+  String get appearanceTexture => 'Stile';
 
   @override
   String get appearanceTextureParchment => 'Pergamena';
@@ -552,7 +552,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appearanceTextureStone => 'Pietra';
 
   @override
-  String get appearanceTextureNone => 'Nessuna';
+  String get appearanceTextureNone => 'Nessuno';
 
   @override
   String get previewLabel => 'Anteprima delle scelte attuali';
@@ -1377,11 +1377,15 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       cls,
       {
+        'barbarian': 'Barbaro',
         'bard': 'Bardo',
         'cleric': 'Chierico',
         'druid': 'Druido',
+        'fighter': 'Guerriero',
+        'monk': 'Monaco',
         'paladin': 'Paladino',
         'ranger': 'Ranger',
+        'rogue': 'Ladro',
         'sorcerer': 'Stregone',
         'warlock': 'Warlock',
         'wizard': 'Mago',

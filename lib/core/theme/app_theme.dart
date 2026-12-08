@@ -7,9 +7,13 @@
 // Numeri: cifre "allineate" (lnum) ovunque, perché Alegreya di serie usa cifre
 // all'antica, meno leggibili in punteggi e dadi. Se un numero sembra strano: _figures.
 // [colorVision] e [highContrast]: tavolozze di Accessibilità (atlas_palette_adapt.dart).
+// [style]: stile di Aspetto (Pietra, Pergamena, classi: atlas_style_palette.dart).
 import 'package:flutter/material.dart';
 import 'atlas_palette.dart';
 import 'atlas_palette_adapt.dart';
+import 'atlas_style.dart';
+import 'atlas_style_palette.dart';
+import 'atlas_texture_kinds.dart';
 import 'atlas_typography.dart';
 
 /// Cifre allineate e della stessa larghezza (colonne di numeri ordinate).
@@ -23,9 +27,11 @@ ThemeData buildAppTheme({
   bool light = false,
   String colorVision = colorVisionNone,
   bool highContrast = false,
+  String style = textureParchment,
 }) {
+  // Stile (Aspetto) prima, poi daltonismo e alto contrasto: questi vincono sempre.
   final palette = adaptPalette(
-    light ? AtlasPalette.light : AtlasPalette.dark,
+    styledPalette(light ? AtlasPalette.light : AtlasPalette.dark, atlasStyleOf(style), light: light),
     light: light,
     colorVision: colorVision,
     highContrast: highContrast,

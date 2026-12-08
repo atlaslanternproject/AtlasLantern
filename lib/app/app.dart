@@ -28,6 +28,7 @@ class AtlasLanternApp extends ConsumerWidget {
           light: light,
           colorVision: appearance.colorVision,
           highContrast: contrast || appearance.highContrast,
+          style: appearance.texture,
         );
     return MaterialApp.router(
       title: atlasShortName,
@@ -59,7 +60,8 @@ class AtlasLanternApp extends ConsumerWidget {
             textScaler: TextScaler.linear(appearance.textScale / 100),
             disableAnimations: device.disableAnimations || appearance.reduceMotion,
           ),
-          // Texture dello sfondo scelta in Aspetto (AtlasBackground la legge da qui).
+          // Stile scelto in Aspetto (sfondo, segni e scena animata: AtlasBackground lo
+          // legge da qui; i colori sono già nel tema).
           // Griglia di controllo della modalità sviluppatore (spenta di base).
           child: AtlasTextureScope(
             kind: appearance.texture,
