@@ -1,7 +1,7 @@
 {
  "pack": "spells",
  "source": "srd52",
- "version": 1,
+ "version": 2,
  "attribution": "This work includes material from the System Reference Document 5.2 (\"SRD 5.2\") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -2094,9 +2094,9 @@
    "type": "spell",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
-    "it": "Disco fluttante",
+    "it": "Disco fluttuante",
     "en": "Floating Disk"
    },
    "aliases": {
@@ -6809,9 +6809,9 @@
    "type": "spell",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
-    "it": "Capanna",
+    "it": "Piccolo rifugio",
     "en": "Tiny Hut"
    },
    "aliases": {

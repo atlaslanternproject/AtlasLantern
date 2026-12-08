@@ -2004,7 +2004,7 @@
    "type": "spell",
    "source": "srd52",
    "name": {
-    "it": "Disco fluttante",
+    "it": "Disco fluttuante",
     "en": "Floating Disk"
    },
    "aliases": {
@@ -6521,7 +6521,7 @@
    "type": "spell",
    "source": "srd52",
    "name": {
-    "it": "Capanna",
+    "it": "Piccolo rifugio",
     "en": "Tiny Hut"
    },
    "aliases": {

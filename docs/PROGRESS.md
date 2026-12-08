@@ -852,3 +852,9 @@ Piano dei sotto-passi:
 ### v0.49.3 — Contrasti applicati (DA-CONFERMARE n. 5, ok del 08/12)
 - Valutazione: una riga per colore in `atlas_palette.dart` (tabella del n. 5). Il blu notte va bene sul pulsante azzurro ma non sui pulsanti rossi né sulle facce scure del dado: nuovo aiuto unico `readableOn` (stesso file) che sceglie tra i due testi del tema il più leggibile; usato dal pulsante rosso del pop-up, da "Elimina account" e dai numeri del dado.
 - /privacy rigenerata (usa i colori della palette). Test: un caso nuovo in `test/palette_test.dart`. Controlli: analyze ok, 260 test ok, diff --check ok.
+
+
+### v0.49.4 — Decisioni del 08/12 sera sul compendio (DA-CONFERMARE 6–10)
+- Valutazione: nomi cambiati SOLO nella sorgente `tool/compendium/source/spells.json` e pacchetto rigenerato dallo script (spells versione 2, 2 voci cambiate). 7 e 8 confermati, 9 in attesa del PDF (non c'è in `risorse/database/`).
+- 10: sorgenti private generate dalle 55 righe "Solo manuale" in `risorse/compendio_privato/` (fuori dal repository), pacchetto privato costruito lì. Corretto il controllo "dentro il repository" dello script: con `../risorse` dava un falso allarme (ora risolve i `..`; `./build/x` e `../app/assets` restano rifiutati, provato).
+- Controlli: analyze ok, test ok, diff --check ok.

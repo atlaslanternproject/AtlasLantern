@@ -82,6 +82,13 @@ Future<void> main(List<String> args) async {
 
 bool _insideRepo(String path) {
   final repo = Directory.current.absolute.path.replaceAll('\\', '/').toLowerCase();
-  final target = Directory(path).absolute.path.replaceAll('\\', '/').toLowerCase();
-  return target.startsWith(repo);
+  // normalizePath risolve "../": prima "../risorse" sembrava dentro il repository.
+  final target = Directory(path)
+      .absolute
+      .uri
+      .normalizePath()
+      .toFilePath()
+      .replaceAll('\\', '/')
+      .toLowerCase();
+  return target.startsWith('$repo/') || '$target/'.startsWith('$repo/');
 }

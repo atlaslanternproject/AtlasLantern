@@ -66,7 +66,7 @@ ciascuno in `atlas_palette.dart`, reversibili.
 
 ## 08/12/2026 — Tappa Database + Motore
 
-### 6. Nomi italiani senza i maghi famosi (licenza)
+### 6. Nomi italiani senza i maghi famosi (licenza) — CONFERMATO 08/12 sera, con "Disco fluttuante" e "Piccolo rifugio" (v0.49.4)
 - 14 incantesimi della bozza avevano nel nome italiano un mago che **non è nell'SRD**
   (es. "Disco fluttante di Tenser"). Il pacchetto pubblico non può contenerli: ora
   sono "Disco fluttante", "Risata incontenibile", "Freccia acida", "Capanna",
@@ -77,24 +77,31 @@ ciascuno in `atlas_palette.dart`, reversibili.
 - Da decidere: i nomi esatti (es. "Capanna" per *Tiny Hut*). Si cambiano in
   `tool/compendium/source/spells.json` e si rilancia lo script.
 
-### 7. Sorgente dei dati = JSON nel repository (non l'Excel)
+### 7. Sorgente dei dati = JSON nel repository (non l'Excel) — CONFERMATO 08/12 sera: l'Excel resta solo archivio
 - Lo script legge `tool/compendium/source/*.json`, creati dalla bozza e confrontati
   con `incantesimi_dnd_2024_SRD.xlsx`: 336 voci SRD, stessi ID, livelli e nomi
   (tranne i 14 sopra). Le 55 voci "Solo manuale" NON sono nel repository.
 - Perché: leggere l'Excel in Dart richiede una libreria nuova; il JSON si controlla
   riga per riga con Git. Reversibile: si può aggiungere un convertitore Excel → JSON.
 
-### 8. Pacchetti scaricati salvati in SharedPreferences
+### 8. Pacchetti scaricati salvati in SharedPreferences — CONFERMATO per ora (08/12 sera)
 - Unica memoria già presente nell'app (niente librerie nuove). Va bene fino a
   qualche MB; quando il compendio crescerà (oggetti, mostri) conviene passare a file
   veri (`path_provider`): basta una classe nuova, il resto non cambia.
 
-### 9. Testi delle condizioni vuoti
+### 9. Testi delle condizioni vuoti — IN ATTESA del PDF SRD 5.2 in `risorse/database/` (08/12 sera: non c'è ancora)
 - Le 15 condizioni hanno codici ed effetti verificati sull'SRD 5.2 ma **testo vuoto**
   (IT ed EN): il testo SRD inglese esatto va copiato dal PDF ufficiale (la fonte letta
   stanotte non permetteva di copiarlo parola per parola). A schermo: "testo in arrivo".
 
-### 10. Lista del gruppo e pacchetto privato — REGOLE PRONTE, NON PUBBLICATE (serve il tuo ok)
+### 10. Lista del gruppo e pacchetto privato — OK DEL PROPRIETARIO (08/12 sera); pubblicazione SOLO insieme
+**08/12 sera**: sorgenti private generate dalle 55 righe "Solo manuale" di
+`incantesimi_dnd_2024_SRD.xlsx` in `risorse/compendio_privato/sorgenti/spells.json` (fuori dal
+repository; stessi campi delle sorgenti SRD; testi vuoti = "testo in arrivo"; componente
+materiale in italiano, come nell'Excel). Pacchetto costruito in `risorse/compendio_privato/pacchetti/`
+(`spells_privato.json` + `manifest.json`). Prossimo passo, insieme: prova sull'emulatore e
+pubblicazione (punto 1 qui sotto).
+
 **Come funziona** (scelta più semplice e sicura):
 - **Firestore** `groupMembers/{uid}` = `{ username, addedAt }`: chi c'è può scaricare i
   contenuti fuori SRD. Nessuna email né altro dato.
@@ -129,8 +136,9 @@ ciascuno in `atlas_palette.dart`, reversibili.
 1. `firebase deploy --only firestore:rules,storage,functions:groupMembers,functions:cleanupDeletedUser`.
 2. Genera il pacchetto privato fuori dal repository:
    `dart run tool/build_compendium.dart --private <sorgenti in risorse> --out <cartella in risorse>`.
-   Le sorgenti private hanno bisogno degli stessi campi di quelle SRD: la bozza
-   `spells_privato.json` per ora ha solo nomi, livello, scuola e classi.
+   FATTO il 08/12 sera (vedi sopra). Per rigenerarle: `risorse/compendio_privato/xlsx_rows.mjs`
+   (legge il foglio dell'Excel estratto) + `mk_private.cjs`
+   → poi lo script qui sopra.
 3. Carica `manifest.json` e i pacchetti in Storage, in `compendium/privato/`.
 4. Metti `FeatureFlags.groupListPublished = true` e aggiungi gli username dalla
    Modalità sviluppatore > Lista del gruppo.

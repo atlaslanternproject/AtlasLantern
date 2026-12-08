@@ -8,8 +8,8 @@
   },
   "spells": {
    "file": "spells_srd.json",
-   "version": 1,
-   "sha256": "38591a4e5680704b9af6587c17664390a8b080b235708b4d7be6c2171810e151",
+   "version": 2,
+   "sha256": "73f6b35df7ca0e12e6806fbae012d345f4cdd3b807824e2ec841f9b244b8fbd2",
    "entries": 336
   }
  }
