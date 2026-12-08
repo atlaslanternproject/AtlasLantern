@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.53.0",
+      "date": "2026-12-08",
+      "it": [
+        "Motore delle regole: tiri salvezza, attacchi con le armi, Percezione passiva e crescita dei trucchetti, sempre spiegati. Nuovi avvisi \"secondo le regole 2024…\" che non cambiano mai la scheda: il DM e il giocatore hanno l'ultima parola. La prova fissa usa ora la scheda vera di Lucien."
+      ],
+      "en": [
+        "Rules engine: saving throws, weapon attacks, passive Perception and cantrip scaling, always explained. New \"according to the 2024 rules…\" notices that never change the sheet: the DM and the player have the final say. The fixed regression test now uses Lucien’s real sheet."
+      ]
+    },
+    {
       "version": "0.52.0",
       "date": "2026-12-08",
       "it": [

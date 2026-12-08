@@ -886,3 +886,10 @@ Piano dei sotto-passi:
 - Valutazione: dati + `style_scenes/scenes_b.dart`. Scintille e luccichio hanno colori propri: nuovo campo `AtlasStyle.extra` (nel tema, mai colori a mano nei widget). Rune del Mago disegnate a linee: i caratteri runici sul sito avrebbero fatto scaricare un font da Google (decisione del 04/12: niente richieste a Google).
 - Contrasti tutti ≥ 4,5 (test). Foto in `risorse/stili_classe_08-12/`.
 - Controlli: analyze ok, test ok, IT/EN ok, diff --check ok.
+
+
+### v0.53.0 — Prova Lucien con la scheda vera + avvisi delle regole
+- Valutazione: mancavano nel Motore i bonus della scheda e un modo per segnalare le differenze senza toccare i valori. Nuovi (un file per concetto): `lib/rules/bonuses.dart` (tiro salvezza, attacco con arma, Percezione passiva, crescita dei trucchetti 5/11/17) e `lib/rules/sheet_checks.dart` (`RuleNotice`: codice, tipo suggestion/choice, valore della scheda e delle regole; i controlli non modificano mai nulla).
+- Verifica SRD 5.2: Percezione passiva = 10 + bonus della prova; trucchetti con il livello del personaggio; talenti di classe a 4/8/12/16; sottoclasse al 3°; Warlock 5 prepara 6 incantesimi.
+- `test/regression/lucien_test.dart` riscritto con i dati veri (solo numeri e codici: il repository è pubblico). Sezione C = risultati attesi; sezioni B/D = avvisi. DA-CONFERMARE n. 12 (Percezione passiva 16).
+- Test: anche `test/rules/bonuses_checks_test.dart`. Controlli: analyze ok, test ok, IT/EN ok, diff --check ok.

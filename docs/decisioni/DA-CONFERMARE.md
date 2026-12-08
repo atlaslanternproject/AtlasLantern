@@ -153,3 +153,14 @@ pubblicazione (punto 1 qui sotto).
 - Il campo salvato resta `texture` (stesso nome di prima): le scelte già salvate valgono.
 - Reversibile: per dare a Pietra/Pergamena i colori dell'anteprima basta mettere
   `accent`, `dark` e `light` nelle loro righe di `lib/core/theme/atlas_style.dart`.
+
+### 12. Prova Lucien: Percezione passiva 16 (non 15) e nessun nome fuori SRD (08/12/2026 sera)
+- La prova usa i dati veri di `risorse/database/lucien_scheda.md` (sezioni A–D). La scheda
+  resta quella del giocatore: dove le regole 2024 danno altro, la prova controlla che
+  Atlas dia l'**avviso** (valore della scheda + valore delle regole), mai che lo cambi.
+- Percezione passiva: l'SRD 5.2 la definisce "10 + bonus della prova di Saggezza
+  (Percezione)", quindi conta anche la collana (+1 alle prove) se è in sintonia →
+  **16** (la sezione B diceva "15, 16 se la collana vale anche qui"). Se il DM decide
+  che la collana non conta: basta togliere `itemCheckBonus` nella prova.
+- Il repository è pubblico: nella prova ci sono solo numeri e codici; niente nome del
+  giocatore, niente nomi di patrono o incantesimi fuori SRD.
