@@ -10,6 +10,10 @@
 import 'package:atlaslantern_flutter/rules/ability.dart';
 import 'package:atlaslantern_flutter/rules/advantage.dart';
 import 'package:atlaslantern_flutter/rules/d20_test.dart';
+import 'package:atlaslantern_flutter/rules/damage.dart';
+import 'package:atlaslantern_flutter/rules/hit_points.dart';
+import 'package:atlaslantern_flutter/rules/resistance.dart';
+import 'package:atlaslantern_flutter/rules/rest.dart';
 import 'package:atlaslantern_flutter/rules/explain.dart';
 import 'package:atlaslantern_flutter/rules/outcome.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,6 +26,9 @@ class _Lucien {
   };
   static const level = 5; // es. Warlock 3 + Mago 2 (provvisorio)
   static const saveProficiencies = {Ability.wis, Ability.cha}; // dalla prima classe (Warlock)
+  static const maxHp = 32; // provvisorio
+  // Tiefling (eredità infernale): resistenza al fuoco.
+  static const defenses = DamageDefenses(resistances: {DamageType.fire});
 }
 
 int _mod(Ability a) => abilityModifier(_Lucien.scores[a]!);
@@ -55,6 +62,18 @@ void main() {
       final o = resolveOutcome(
           kind: D20TestKind.save, natural: roll.kept, total: roll.total.value, target: 15);
       expect(o.isSuccess, isTrue);
+    });
+
+    test('palla di fuoco da 23: resistenza, PF, concentrazione, riposo lungo', () {
+      final dmg = applyDefenses(23, DamageType.fire, _Lucien.defenses).value;
+      expect(dmg, 11);
+      final hit = const HitPoints(current: _Lucien.maxHp, max: _Lucien.maxHp).takeDamage(dmg);
+      expect(hit.hp.current, 21);
+      expect(hit.instantDeath, isFalse);
+      expect(concentrationDc(dmg), 10);
+      final rested = RestState(hp: hit.hp, hitDiceLeft: 2, hitDiceMax: _Lucien.level).longRest();
+      expect(rested.hp.current, _Lucien.maxHp);
+      expect(rested.hitDiceLeft, _Lucien.level);
     });
   });
 }

@@ -788,3 +788,12 @@ Piano dei sotto-passi:
 - Prova fissa "Lucien": `test/regression/lucien_test.dart` con valori PROVVISORI (sostituire con la scheda vera).
 - Test: `test/rules/ability_test.dart`, `d20_outcome_test.dart`, `roll_engine_link_test.dart`, 2 nuovi in `gameplay_test.dart`.
 - Controlli: analyze ok, test ok, IT/EN ok, diff --check ok.
+
+
+### v0.45.0 — Motore di base 2 (danni, resistenze, PF, tiri contro la morte, riposi)
+- Valutazione: nuovi file in `lib/rules/` dalla bozza, corretti dove l'SRD 5.2 dice altro: `damage.dart` (critico = dadi doppi, minimo 0, lettura "2d6+3"), `resistance.dart` (spiegato passo passo), `hit_points.dart` (temporanei, morte istantanea, concentrazione max 30), `death_saves.dart` (nuovo: separato dai PF, un concetto per file), `rest.dart` (Dado Vita minimo 1 — la bozza diceva 0 —; attesa 16 ore — la bozza diceva 24 —; riposo breve solo con almeno 1 PF).
+- Nessuna schermata: il Motore 2 si vede con la scheda del personaggio (prima in modalità sviluppatore).
+- DA VERIFICARE sul PDF SRD 5.2 ufficiale: ordine modifiche→resistenza→vulnerabilità; PF temporanei che non si sommano e che finiscono con il riposo lungo.
+- Prova Lucien: aggiunto il caso "palla di fuoco 23 con resistenza al fuoco del Tiefling".
+- Test: `test/rules/damage_hp_rest_test.dart`.
+- Controlli: analyze ok, test ok, diff --check ok.
