@@ -2,7 +2,7 @@
 // Personaggi, Campagne, Compendio, Impostazioni). La navigazione (barra in basso
 // o laterale) è nella cornice comune app/main_shell.dart; la voce scelta è in
 // navIndexProvider.
-// Le prime quattro pagine sono segnaposto (testi nei file di traduzione, nav…);
+// Compendio: CompendiumHomePage (Q11-3). Personaggi e Campagne sono ancora segnaposto (testi nei file di traduzione, nav…);
 // la Home per ora mostra il marchio di Atlas con il motto (atlas_brand.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +12,7 @@ import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/brand/atlas_brand.dart';
 import '../../../../core/widgets/layout/atlas_background.dart';
+import '../../../../compendium/presentation/browse/compendium_home_page.dart';
 import '../../../mascot/presentation/lucien_guide_gate.dart';
 import '../../../settings/presentation/pages/settings_page.dart';
 import '../../../settings/provider/notification_provider.dart';
@@ -33,7 +34,7 @@ class HomePage extends ConsumerWidget {
       )),
       page(Text(l10n.navCharacters.toUpperCase())),
       page(Text(l10n.navCampaigns.toUpperCase())),
-      page(Text(l10n.navCompendium.toUpperCase())),
+      const CompendiumHomePage(), // Q11-3: la Biblioteca
       const SettingsPage(),
     ];
     // Dopo un aggiornamento mostra una volta le Novità (whats_new.dart).

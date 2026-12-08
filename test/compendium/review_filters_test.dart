@@ -54,17 +54,17 @@ void main() {
   test('filtri', () async {
     final data = await CompendiumRepository(loadAsset: (p) => File(p).readAsString(), store: MemoryPackStore()).load();
     final all = sortedEntries(data.byId.values);
-    int count(ReviewFilters f) => all.where(f.matches).length;
-    expect(count(const ReviewFilters()), all.length);
-    expect(count(const ReviewFilters(source: EntrySource.privato)), 0); // il pacchetto privato non è nel repository
+    int count(EntryFilters f) => all.where(f.matches).length;
+    expect(count(const EntryFilters()), all.length);
+    expect(count(const EntryFilters(source: EntrySource.privato)), 0); // il pacchetto privato non è nel repository
     final cantrips = all.where((e) => e.data['level'] == 0).length;
-    expect(count(const ReviewFilters(level: 0)), cantrips);
+    expect(count(const EntryFilters(level: 0)), cantrips);
     expect(cantrips, greaterThan(0));
-    final wiz = count(const ReviewFilters(cls: 'wizard', school: 'evocation'));
+    final wiz = count(const EntryFilters(cls: 'wizard', school: 'evocation'));
     expect(wiz, greaterThan(0));
-    expect(all.where(const ReviewFilters(cls: 'wizard', school: 'evocation').matches).every(
+    expect(all.where(const EntryFilters(cls: 'wizard', school: 'evocation').matches).every(
         (e) => e.data['school'] == 'evocation' && (e.data['classes'] as List).contains('wizard')), isTrue);
-    expect(count(const ReviewFilters(missingItalian: true)), all.where((e) => (e.text['it'] ?? '').isEmpty).length);
+    expect(count(const EntryFilters(missingItalian: true)), all.where((e) => (e.text['it'] ?? '').isEmpty).length);
     expect(valuesOf<String>(all, (e) => [if (e.data['school'] case final String s) s]), contains('evocation'));
   });
 }

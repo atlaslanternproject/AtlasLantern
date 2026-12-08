@@ -14,6 +14,7 @@ import '../features/auth/presentation/pages/verify_email_page.dart';
 import '../features/auth/providers/access_provider.dart';
 import '../features/home/presentation/pages/home_page.dart';
 import 'app_routes.dart';
+import 'compendium_routes.dart';
 import 'main_shell.dart';
 import 'settings_routes.dart';
 
@@ -64,6 +65,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           // Sottopagine delle impostazioni: settings_routes.dart.
           ...settingsRoutes,
+          // Categorie del compendio: compendium_routes.dart (Q11-3).
+          ...compendiumRoutes,
         ],
       ),
     ],

@@ -1,7 +1,7 @@
 // REVISIONE COMPENDIO — elenco (modalità sviluppatore, 08/12/2026):
 // - "Copia le revisioni": il JSON da incollare a Claude (review_store.dart);
 // - filtri Da rivedere / Approvate / Da correggere, ricerca IT/EN/codice, e in più
-//   fonte, livello, scuola, classe, testo italiano mancante (review_filters_bar.dart);
+//   fonte, livello, scuola, classe, testo italiano mancante (browse/entry_filters_bar.dart, la stessa barra del compendio);
 // - "Approva tutti quelli filtrati" con conferma e "Annulla l'ultima approvazione multipla";
 // - tocco su una voce → scheda con Approva / Da correggere.
 // Fuori dalla modalità sviluppatore la pagina è vuota (come la pagina sviluppatore).
@@ -23,7 +23,7 @@ import '../../domain/search_index.dart';
 import '../../providers/compendium_providers.dart';
 import '../../domain/compendium_entry.dart';
 import 'review_entry_tile.dart';
-import 'review_filters_bar.dart';
+import '../browse/entry_filters_bar.dart';
 import 'review_logic.dart';
 
 class CompendiumReviewPage extends ConsumerStatefulWidget {
@@ -35,7 +35,7 @@ class CompendiumReviewPage extends ConsumerStatefulWidget {
 
 class _CompendiumReviewPageState extends ConsumerState<CompendiumReviewPage> {
   ReviewFilter _filter = ReviewFilter.toReview;
-  ReviewFilters _more = const ReviewFilters();
+  EntryFilters _more = const EntryFilters();
   String _query = '';
   List<CompendiumEntry> _shown = const [];
   List<CompendiumEntry> _all = const [];
@@ -118,7 +118,7 @@ class _CompendiumReviewPageState extends ConsumerState<CompendiumReviewPage> {
           selected: {_filter},
           onSelectionChanged: (s) => setState(() => _filter = s.first),
         ),
-        ReviewFiltersBar(all: _all, filters: _more, onChanged: (f) => setState(() => _more = f)),
+        EntryFiltersBar(all: _all, filters: _more, review: true, onChanged: (f) => setState(() => _more = f)),
         if (_shown.isNotEmpty && _filter != ReviewFilter.approved)
           AtlasSettingsCard(
             icon: Icons.done_all,

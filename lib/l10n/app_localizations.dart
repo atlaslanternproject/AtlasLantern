@@ -2801,6 +2801,210 @@ abstract class AppLocalizations {
   /// **'{cls, select, barbarian{Barbarian} bard{Bard} cleric{Cleric} druid{Druid} fighter{Fighter} monk{Monk} paladin{Paladin} ranger{Ranger} rogue{Rogue} sorcerer{Sorcerer} warlock{Warlock} wizard{Wizard} other{{cls}}}'**
   String compClassName(String cls);
 
+  /// No description provided for @compHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get compHomeTitle;
+
+  /// No description provided for @compHomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The 2024 rules compendium'**
+  String get compHomeSubtitle;
+
+  /// No description provided for @compSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the whole compendium (IT / EN)'**
+  String get compSearchHint;
+
+  /// No description provided for @compSearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No entry found. Try the English name or fewer letters.'**
+  String get compSearchEmpty;
+
+  /// No description provided for @compLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The compendium didn\'t load: a pack is damaged or missing. Close and reopen the app; if it stays like this, report it from Information.'**
+  String get compLoadError;
+
+  /// No description provided for @compRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently opened'**
+  String get compRecent;
+
+  /// No description provided for @compCategoryName.
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, spells{Spells} items{Items} conditions{Conditions} classes{Classes} species{Species} backgrounds{Backgrounds} feats{Feats} monsters{Monsters} rules{Rules} other{{category}}}'**
+  String compCategoryName(String category);
+
+  /// No description provided for @compEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 entry} other{{count} entries}}'**
+  String compEntries(int count);
+
+  /// No description provided for @compCategoryCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 entry} other{{count} entries}} · sorted by {sort}'**
+  String compCategoryCount(int count, String sort);
+
+  /// No description provided for @compLevelShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Lv. {level}'**
+  String compLevelShort(int level);
+
+  /// No description provided for @compNew.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW'**
+  String get compNew;
+
+  /// No description provided for @compFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourite'**
+  String get compFavorite;
+
+  /// No description provided for @compFavoriteOn.
+  ///
+  /// In en, this message translates to:
+  /// **'My pick'**
+  String get compFavoriteOn;
+
+  /// No description provided for @compMoreFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'More filters'**
+  String get compMoreFilters;
+
+  /// No description provided for @compMoreFiltersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'More filters ({count})'**
+  String compMoreFiltersCount(int count);
+
+  /// No description provided for @compClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get compClearFilters;
+
+  /// No description provided for @compDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get compDone;
+
+  /// No description provided for @compSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get compSort;
+
+  /// No description provided for @compSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'{sort, select, name{name} level{level} school{school} recent{recently opened} favoritesFirst{favourites first} other{{sort}}}'**
+  String compSortName(String sort);
+
+  /// No description provided for @compViewList.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to list'**
+  String get compViewList;
+
+  /// No description provided for @compViewGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to cards'**
+  String get compViewGrid;
+
+  /// No description provided for @compTabRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get compTabRecommended;
+
+  /// No description provided for @compTabRecommendedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended for {cls}'**
+  String compTabRecommendedFor(String cls);
+
+  /// No description provided for @compTabMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My picks'**
+  String get compTabMine;
+
+  /// No description provided for @compTabAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get compTabAll;
+
+  /// No description provided for @compEmptyChooseClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a class with the Class filter: the spells recommended for it appear here.'**
+  String get compEmptyChooseClass;
+
+  /// No description provided for @compEmptyFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'No favourites yet: open a card and tap Favourite.'**
+  String get compEmptyFavorites;
+
+  /// No description provided for @compEmptyFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'No entry matches these filters.'**
+  String get compEmptyFilters;
+
+  /// No description provided for @compAddToCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to character'**
+  String get compAddToCharacter;
+
+  /// No description provided for @compAddToCharacterSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding to a character will come with characters: the scribes are working on it.'**
+  String get compAddToCharacterSoon;
+
+  /// No description provided for @compPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous entry'**
+  String get compPrevious;
+
+  /// No description provided for @compNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next entry'**
+  String get compNext;
+
+  /// No description provided for @compCloseSwipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Close · {current} of {total}'**
+  String compCloseSwipe(int current, int total);
+
+  /// No description provided for @compChanged2014.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed from 2014'**
+  String get compChanged2014;
+
   /// No description provided for @devModeTurnOff.
   ///
   /// In en, this message translates to:
@@ -3100,6 +3304,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lucien is Atlas\'s mascot: he welcomes you with a short guide the first time you open the app and now and then leaves a tip, only once. He doesn\'t play for you and doesn\'t write anything of his own: his texts are fixed. You can turn tips off in Settings > Gameplay and see the guide again in Settings > Information.'**
   String get faqA23;
+
+  /// No description provided for @faqQ24.
+  ///
+  /// In en, this message translates to:
+  /// **'How does the compendium work?'**
+  String get faqQ24;
+
+  /// No description provided for @faqA24.
+  ///
+  /// In en, this message translates to:
+  /// **'From the Library you search the whole compendium (in English too) or open a category. Cards have the colour of their school and its name written on them; you can filter, sort and switch to a list. Tap a card to open it and swipe for the next one. With Favourite you\'ll find it in \"My picks\"; your choices follow you on your other devices. NEW marks new or changed entries you haven\'t opened yet. Entries appear once they\'ve been checked: the others are \"coming soon\".'**
+  String get faqA24;
 
   /// No description provided for @mascotName.
   ///

@@ -17,6 +17,7 @@ import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../compendium/providers/compendium_choices_providers.dart';
 import '../../../core/config/feature_flags.dart';
 import '../../auth/data/auth_language.dart';
 import '../../auth/providers/access_provider.dart';
@@ -87,6 +88,7 @@ final accountPreferencesSyncProvider = Provider<void>((ref) {
         gameplay: ref.read(gameplayProvider),
         notifications: ref.read(notificationProvider),
         diceMode: ref.read(settingsControllerProvider),
+        compendium: ref.read(compendiumChoicesProvider),
       );
 
   Future<void> upload() async {
@@ -108,7 +110,20 @@ final accountPreferencesSyncProvider = Provider<void>((ref) {
   }
 
   Future<void> apply(AccountPreferences p) async {
-    lastSynced = jsonEncode(p.toMap());
+    // Documento senza scelte del compendio: restano le locali, e contano come "già
+    // sincronizzate" (così ciò che arriva dall'account non si riscrive subito).
+    final merged = p.compendium != null
+        ? p
+        : AccountPreferences(
+            appearance: p.appearance,
+            language: p.language,
+            regional: p.regional,
+            gameplay: p.gameplay,
+            notifications: p.notifications,
+            diceMode: p.diceMode,
+            compendium: ref.read(compendiumChoicesProvider),
+          );
+    lastSynced = jsonEncode(merged.toMap());
     await ref.read(appearanceProvider.notifier).update(p.appearance);
     if (p.language.isNotEmpty) {
       await ref.read(languageProvider.notifier).setLanguage(p.language);
@@ -118,6 +133,9 @@ final accountPreferencesSyncProvider = Provider<void>((ref) {
     await ref.read(gameplayProvider.notifier).update(p.gameplay);
     await ref.read(notificationProvider.notifier).update(p.notifications);
     await ref.read(settingsControllerProvider.notifier).setDiceMode(p.diceMode);
+    // Q11-3: le scelte del compendio solo se il documento le ha (altrimenti restano le
+    // locali e alla prossima scrittura vanno sull'account).
+    if (p.compendium != null) await ref.read(compendiumChoicesProvider.notifier).update(p.compendium!);
   }
 
   /// Cambio arrivato da un altro dispositivo.
@@ -163,6 +181,7 @@ final accountPreferencesSyncProvider = Provider<void>((ref) {
   ref.listen(gameplayProvider, (_, _) => changed());
   ref.listen(notificationProvider, (_, _) => changed());
   ref.listen(settingsControllerProvider, (_, _) => changed());
+  ref.listen(compendiumChoicesProvider, (_, _) => changed());
   ref.onDispose(() {
     disposed = true;
     timer?.cancel();

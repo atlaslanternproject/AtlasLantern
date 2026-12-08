@@ -1,0 +1,33 @@
+// COMPENDIO — categorie dell'ingresso (Q11-3, mockup Compendio): ognuna raccoglie uno o
+// più tipi di voce e ha un'icona già presente nell'app (incantesimi o elementi di
+// gioco). Il numero di voci si conta dai pacchetti: con 0 voci la categoria è
+// "in arrivo". Per aggiungere una categoria: una riga qui + il nome nelle traduzioni
+// (compCategoryName). Solo Dart puro.
+import 'compendium_entry.dart';
+
+enum CompendiumCategory {
+  spells(['spell'], 'SPL162'),
+  items(['item', 'weapon', 'armor', 'tool', 'gear', 'magicItem'], 'OBJ001'),
+  conditions(['condition'], 'CND001'),
+  classes(['class', 'subclass'], 'CLS001'),
+  species(['species'], 'SPC001'),
+  backgrounds(['background'], 'BCK001'),
+  feats(['feat'], 'TLN001'),
+  monsters(['monster'], null),
+  rules(['rule'], 'AST002');
+
+  const CompendiumCategory(this.types, this.iconId);
+
+  /// Tipi di voce ('spell', 'condition'…) della categoria.
+  final List<String> types;
+
+  /// Codice dell'icona (SPL… = incantesimi, altrimenti elementi di gioco); null = icona
+  /// dell'interfaccia.
+  final String? iconId;
+
+  bool contains(CompendiumEntry e) => types.contains(e.type);
+
+  /// Categoria di una voce (null se il tipo non è in nessuna).
+  static CompendiumCategory? of(CompendiumEntry e) =>
+      CompendiumCategory.values.where((c) => c.contains(e)).firstOrNull;
+}

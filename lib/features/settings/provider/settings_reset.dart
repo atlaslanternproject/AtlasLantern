@@ -14,6 +14,8 @@ import '../domain/gameplay_settings.dart';
 import '../domain/notification_settings.dart';
 import '../domain/regional_settings.dart';
 import 'appearance_provider.dart';
+import '../../../compendium/domain/compendium_choices.dart';
+import '../../../compendium/providers/compendium_choices_providers.dart';
 import '../../mascot/provider/mascot_provider.dart';
 import 'feedback_provider.dart';
 import 'gameplay_provider.dart';
@@ -33,6 +35,9 @@ Future<void> clearDeviceDataAfterDeletion(ProviderContainer container) async {
   await _resetAll(container.read);
   await container.read(rollHistoryProvider.notifier).clear();
   await container.read(mascotProvider.notifier).reset();
+  // Compendio: preferiti, scelte e cronologia (Q11-3).
+  await container.read(compendiumChoicesProvider.notifier).update(const CompendiumChoices());
+  await container.read(compendiumHistoryProvider.notifier).clear();
 }
 
 Future<void> _resetAll(ProviderReader read) async {

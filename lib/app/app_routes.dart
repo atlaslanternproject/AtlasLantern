@@ -11,6 +11,9 @@ class AppRoutes {
   static const String verifyEmail = '/verify-email';
   static const String createUsername = '/create-username';
   static const String home = '/home';
+  // Compendio (Q11-3): l'ingresso è una scheda della Home; le categorie sono pagine.
+  static const String compendium = '/compendium';
+  static String compendiumCategory(String category) => '$compendium/$category';
   // Sottopagine delle impostazioni (menu a card come AmaterasuTrip).
   static const String accountSettings = '/settings/account';
   static const String profileSettings = '/settings/profile';

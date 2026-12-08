@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.59.0",
+      "date": "2026-12-08",
+      "it": [
+        "Nuovo Compendio: la Biblioteca con la ricerca su tutto e le categorie; gli incantesimi come carte colorate per scuola (o in elenco), con filtri, ordine, preferiti e il segno NEW sulle voci mai aperte.",
+        "Tocca una carta per girarla e leggerla a schermo intero; scorri di lato per passare alla voce successiva."
+      ],
+      "en": [
+        "New Compendium: the Library with search across everything and categories; spells as cards coloured by school (or as a list), with filters, sorting, favourites and a NEW mark on entries you have never opened.",
+        "Tap a card to flip it and read it full screen; swipe sideways to move to the next entry."
+      ]
+    },
+    {
       "version": "0.58.0",
       "date": "2026-12-08",
       "it": [

@@ -218,3 +218,16 @@ pubblicazione (punto 1 qui sotto).
   spente dietro l'interruttore sviluppatore. Si possono togliere del tutto se vuoi.
 - Le immagini di Lucien sono generate con AI: prima di una pubblicazione sugli store servono
   immagini con diritti chiari (nota anche nella scaletta di STATO-DEL-PROGETTO).
+
+### 19. Q11-3: schede, preferiti e bozze del compendio (08/12/2026 notte) — SCELTA PRUDENTE, DA CONFERMARE
+- **Consigliati** = incantesimi della classe scelta con il filtro Classe (senza classe: invito a sceglierla).
+  Quando ci saranno i personaggi, la classe verrà dal personaggio. Il filtro Classe vale solo lì:
+  in "Tutti" e "Scelti da me" non restringe.
+- **Preferiti e scelte sull'account in un solo campo** delle preferenze (`compendium`): le regole di oggi
+  (massimo 40 chiavi) bastano, niente regole nuove da pubblicare. Massimo 500 preferiti.
+  "NEW" e "aperti di recente" restano solo sul dispositivo.
+- **Bozze**: tutte le 351 voci dei pacchetti sono bozze, quindi gli utenti normali vedono "In arrivo"
+  finché non le approvi in Revisione. Non ho cambiato questa regola.
+- Testi italiani: senza i PDF dell'SRD 5.2.1 in italiano resta "Testo italiano in arrivo" con il testo inglese.
+- Con il testo al 200 % il titolo "Incantesimi" va a capo a metà parola: è l'intestazione comune
+  (modulo approvato), non l'ho toccata. Se vuoi, si può rimpicciolire il titolo quando non sta.

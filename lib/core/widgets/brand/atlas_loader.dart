@@ -36,9 +36,9 @@ class AtlasLoader extends StatefulWidget {
 }
 
 class _AtlasLoaderState extends State<AtlasLoader> with SingleTickerProviderStateMixin {
-  late final Ticker _ticker = createTicker((elapsed) {
-    setState(() => _seconds = elapsed.inMicroseconds / 1e6);
-  });
+  // Creato solo quando il caricatore compare (08/12/2026: se spariva prima del ritardo,
+  // chiudendo si creava qui e dava errore).
+  Ticker? _ticker;
   Timer? _timer;
   bool _visible = false;
   double _seconds = 0;
@@ -56,13 +56,15 @@ class _AtlasLoaderState extends State<AtlasLoader> with SingleTickerProviderStat
   void _show() {
     if (!mounted) return;
     setState(() => _visible = true);
-    _ticker.start();
+    _ticker = createTicker((elapsed) {
+      setState(() => _seconds = elapsed.inMicroseconds / 1e6);
+    })..start();
   }
 
   @override
   void dispose() {
     _timer?.cancel();
-    _ticker.dispose();
+    _ticker?.dispose();
     super.dispose();
   }
 

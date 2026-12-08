@@ -21,6 +21,7 @@ import 'firebase_options.dart';
 import 'features/auth/data/google_redirect_startup.dart';
 import 'features/auth/data/google_web_mode.dart';
 import 'features/auth/data/discord_redirect_startup.dart';
+import 'compendium/providers/compendium_choices_providers.dart';
 import 'features/mascot/provider/mascot_provider.dart';
 
 void main() async {
@@ -51,6 +52,8 @@ void main() async {
   final notifications = await loadSavedNotifications(storage);
   final feedback = await loadSavedFeedback(storage);
   final mascot = await loadSavedMascot(storage);
+  final compendiumChoices = await loadSavedCompendiumChoices(storage);
+  final compendiumHistory = await loadSavedCompendiumHistory(storage);
   runApp(
     ProviderScope(
       overrides: [
@@ -61,6 +64,8 @@ void main() async {
         initialNotificationProvider.overrideWithValue(notifications),
         initialFeedbackProvider.overrideWithValue(feedback),
         initialMascotProvider.overrideWithValue(mascot),
+        initialCompendiumChoicesProvider.overrideWithValue(compendiumChoices),
+        initialCompendiumHistoryProvider.overrideWithValue(compendiumHistory),
       ],
       child: const AtlasLanternApp(),
     ),

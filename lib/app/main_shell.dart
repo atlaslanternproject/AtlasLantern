@@ -14,6 +14,9 @@ import 'app_routes.dart';
 /// Posizione di "Impostazioni" nella navigazione (atlas_nav_destinations.dart).
 const int settingsNavIndex = 4;
 
+/// Posizione di "Compendio" (Q11-3: le sue pagine restano evidenziate lì).
+const int compendiumNavIndex = 3;
+
 /// Voce scelta nella navigazione principale. Si azzera quando la cornice si
 /// chiude (es. uscita dall'account): al prossimo accesso si riparte dalla Home.
 final navIndexProvider = NotifierProvider.autoDispose<NavIndexController, int>(
@@ -38,8 +41,11 @@ class MainShell extends ConsumerWidget {
 
   /// Nelle sottopagine delle impostazioni resta evidenziata "Impostazioni"
   /// (anche se la pagina si apre direttamente dall'indirizzo, sul sito).
-  int _activeIndex(int chosen) =>
-      location.startsWith('/settings') ? settingsNavIndex : chosen;
+  int _activeIndex(int chosen) => location.startsWith('/settings')
+      ? settingsNavIndex
+      : location.startsWith(AppRoutes.compendium)
+      ? compendiumNavIndex
+      : chosen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

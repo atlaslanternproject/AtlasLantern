@@ -1,0 +1,51 @@
+// COMPENDIO — scritte di una voce per carte, righe dell'elenco e carta aperta (Q11-3):
+// nome nella lingua scelta, livello breve ("Trucchetto", "Liv. 3") e lungo, scuola,
+// componenti ("V, S, M") e la frase per i lettori di schermo. UNICO punto: carta,
+// riga e carta aperta usano queste, così dicono sempre la stessa cosa.
+// Le voci che non sono incantesimi mostrano il nome della categoria al posto del livello.
+import 'package:flutter/widgets.dart';
+import '../../../core/l10n/l10n_extension.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../domain/compendium_category.dart';
+import '../../domain/compendium_entry.dart';
+
+class EntryLabels {
+  EntryLabels._(this._l10n, this.name, this.levelShort, this.levelLong, this.school, this.components);
+
+  factory EntryLabels.of(BuildContext context, CompendiumEntry e) {
+    final l10n = context.l10n;
+    final lang = Localizations.localeOf(context).languageCode;
+    final d = e.data;
+    final spell = e.type == 'spell';
+    final level = (d['level'] as num?)?.toInt() ?? 0;
+    final category = CompendiumCategory.of(e);
+    final kind = category == null ? '' : l10n.compCategoryName(category.name);
+    return EntryLabels._(
+      l10n,
+      e.displayName(lang),
+      !spell ? kind : (level == 0 ? l10n.compCantrip : l10n.compLevelShort(level)),
+      !spell ? kind : (level == 0 ? l10n.compCantrip : '${l10n.compLevel} $level'),
+      d['school'] is String ? l10n.compSchoolName(d['school'] as String) : '',
+      ((d['components'] as List?) ?? const []).map((c) => '$c'.toUpperCase()).join(', '),
+    );
+  }
+
+  final AppLocalizations _l10n;
+  final String name;
+  final String levelShort;
+  final String levelLong;
+  final String school;
+  final String components;
+
+  /// Riga sotto il nome nell'elenco: "Liv. 3 · Invocazione".
+  String get subtitle => school.isEmpty ? levelShort : '$levelShort · $school';
+
+  /// Frase per i lettori di schermo.
+  String spoken({required bool favorite, required bool isNew}) => [
+    name,
+    levelLong,
+    if (school.isNotEmpty) school,
+    if (favorite) _l10n.compFavoriteOn,
+    if (isNew) _l10n.compNew,
+  ].join(', ');
+}

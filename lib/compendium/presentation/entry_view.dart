@@ -3,7 +3,9 @@
 // - icona (incantesimi), nome nella lingua scelta + nome inglese, codice e versione;
 // - dati di regola (entry_facts.dart);
 // - testo: italiano se c'è; altrimenti "Testo italiano in arrivo" + testo inglese
-//   SRD 5.2 (Questionario 9); "Ai livelli superiori" se presente.
+//   SRD 5.2 (Questionario 9); "Ai livelli superiori" se presente;
+// - Q11-3: riga "Cambiato rispetto al 2014" se i dati la hanno (data.changed2014,
+//   testo per lingua o testo unico).
 // Colori, spazi e caratteri dai token del tema.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -37,6 +39,11 @@ class EntryView extends ConsumerWidget {
     final text = e.textIn(lang);
     final english = e.textIn('en');
     final higher = e.higherLevels[lang]?.isNotEmpty == true ? e.higherLevels[lang] : e.higherLevels['en'];
+    final changed = switch (e.data['changed2014']) {
+      final Map m => (m[lang] ?? m['en'])?.toString(),
+      final String t => t,
+      _ => null,
+    };
     Widget rich(String t) => Text.rich(TextSpan(style: body, children: boldSpans(t, bold)));
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       AtlasCard(
@@ -64,6 +71,11 @@ class EntryView extends ConsumerWidget {
                 TextSpan(text: value),
               ])),
             ),
+          if (changed != null && changed.isNotEmpty)
+            Text.rich(TextSpan(style: body, children: [
+              TextSpan(text: l10n.compFactLabel(l10n.compChanged2014), style: bold.copyWith(color: context.atlas.primary)),
+              TextSpan(text: changed),
+            ])),
         ]),
       ),
       const SizedBox(height: AtlasSpacing.md),

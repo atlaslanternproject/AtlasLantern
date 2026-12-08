@@ -1,0 +1,121 @@
+// COMPENDIO — carta di una voce nella griglia (Q11-3, mockup Incantesimi):
+// cornice del colore della SCUOLA (atlas_school_colors.dart; le altre voci hanno il
+// bordo del tema), livello o "Trucchetto" e sotto il nome della scuola (sempre scritto),
+// icona al centro, nome, componenti in basso; ★ se preferito, NEW finché non si apre.
+// Al tocco si rimpicciolisce appena (come il mockup), fermo con "Riduci animazioni".
+// Misure: se la carta è troppo stretta o alta cambiare entryCardExtent/entryCardHeight.
+import 'package:flutter/material.dart';
+import '../../../core/l10n/l10n_extension.dart';
+import '../../../core/theme/atlas_palette.dart';
+import '../../../core/theme/atlas_radius.dart';
+import '../../../core/theme/atlas_school_colors.dart';
+import '../../../core/theme/atlas_spacing.dart';
+import '../../../core/theme/atlas_typography.dart';
+import '../../domain/compendium_entry.dart';
+import '../entry_icon.dart';
+import 'entry_labels.dart';
+
+/// Larghezza massima di una carta e altezza (prima dell'ingrandimento del testo).
+const double entryCardExtent = 172;
+const double entryCardHeight = 226;
+
+class EntryCard extends StatelessWidget {
+  const EntryCard({
+    super.key,
+    required this.entry,
+    required this.favorite,
+    required this.isNew,
+    required this.onTap,
+  });
+
+  final CompendiumEntry entry;
+  final bool favorite;
+  final bool isNew;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.atlas;
+    final l10n = context.l10n;
+    final light = Theme.of(context).brightness == Brightness.light;
+    final frame = schoolColor(entry.data['school'], light: light) ?? p.border;
+    final small = AtlasText.subtitle.copyWith(color: p.textSecondary);
+    final labels = EntryLabels.of(context, entry);
+    return Semantics(
+      button: true,
+      label: labels.spoken(favorite: favorite, isNew: isNew),
+      child: ExcludeSemantics(
+        child: Material(
+          color: p.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AtlasRadius.md),
+            side: BorderSide(color: frame, width: 2.5),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(AtlasSpacing.sm),
+              child: Stack(
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // Livello e scuola su due righe (a 3 colonne non stanno su una);
+                      // con il testo grande si accorciano (…), non escono.
+                      Text(
+                        labels.levelShort,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: small.copyWith(fontWeight: FontWeight.bold),
+                      ),
+                      Text(labels.school, maxLines: 1, style: small, overflow: TextOverflow.ellipsis),
+                      const SizedBox(height: AtlasSpacing.xs),
+                      Expanded(
+                        child: Center(child: EntryIcon(entry: entry, size: 64)),
+                      ),
+                      Text(
+                        labels.name,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AtlasText.body.copyWith(
+                          color: p.textPrimary,
+                          fontWeight: FontWeight.bold,
+                          height: 1.2,
+                        ),
+                      ),
+                      Text(labels.components, textAlign: TextAlign.center, style: small),
+                    ],
+                  ),
+                  if (favorite)
+                    Positioned(
+                      right: 0,
+                      top: AtlasSpacing.xxl, // sotto livello e scuola, accanto all'icona
+                      child: Icon(Icons.star, size: 18, color: p.gold),
+                    ),
+                  if (isNew)
+                    Positioned(
+                      left: 0,
+                      top: AtlasSpacing.xxl,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.xs),
+                        decoration: BoxDecoration(
+                          color: p.primary,
+                          borderRadius: BorderRadius.circular(AtlasRadius.sm),
+                        ),
+                        child: Text(
+                          l10n.compNew,
+                          style: small.copyWith(color: p.onPrimary, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

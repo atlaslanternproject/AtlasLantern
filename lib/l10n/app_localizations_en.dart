@@ -1493,6 +1493,162 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get compHomeTitle => 'Library';
+
+  @override
+  String get compHomeSubtitle => 'The 2024 rules compendium';
+
+  @override
+  String get compSearchHint => 'Search the whole compendium (IT / EN)';
+
+  @override
+  String get compSearchEmpty => 'No entry found. Try the English name or fewer letters.';
+
+  @override
+  String get compLoadError => 'The compendium didn\'t load: a pack is damaged or missing. Close and reopen the app; if it stays like this, report it from Information.';
+
+  @override
+  String get compRecent => 'Recently opened';
+
+  @override
+  String compCategoryName(String category) {
+    String _temp0 = intl.Intl.selectLogic(
+      category,
+      {
+        'spells': 'Spells',
+        'items': 'Items',
+        'conditions': 'Conditions',
+        'classes': 'Classes',
+        'species': 'Species',
+        'backgrounds': 'Backgrounds',
+        'feats': 'Feats',
+        'monsters': 'Monsters',
+        'rules': 'Rules',
+        'other': '$category',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compEntries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compCategoryCount(int count, String sort) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return '$_temp0 · sorted by $sort';
+  }
+
+  @override
+  String compLevelShort(int level) {
+    return 'Lv. $level';
+  }
+
+  @override
+  String get compNew => 'NEW';
+
+  @override
+  String get compFavorite => 'Favourite';
+
+  @override
+  String get compFavoriteOn => 'My pick';
+
+  @override
+  String get compMoreFilters => 'More filters';
+
+  @override
+  String compMoreFiltersCount(int count) {
+    return 'More filters ($count)';
+  }
+
+  @override
+  String get compClearFilters => 'Clear filters';
+
+  @override
+  String get compDone => 'Done';
+
+  @override
+  String get compSort => 'Sort';
+
+  @override
+  String compSortName(String sort) {
+    String _temp0 = intl.Intl.selectLogic(
+      sort,
+      {
+        'name': 'name',
+        'level': 'level',
+        'school': 'school',
+        'recent': 'recently opened',
+        'favoritesFirst': 'favourites first',
+        'other': '$sort',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compViewList => 'Switch to list';
+
+  @override
+  String get compViewGrid => 'Switch to cards';
+
+  @override
+  String get compTabRecommended => 'Recommended';
+
+  @override
+  String compTabRecommendedFor(String cls) {
+    return 'Recommended for $cls';
+  }
+
+  @override
+  String get compTabMine => 'My picks';
+
+  @override
+  String get compTabAll => 'All';
+
+  @override
+  String get compEmptyChooseClass => 'Choose a class with the Class filter: the spells recommended for it appear here.';
+
+  @override
+  String get compEmptyFavorites => 'No favourites yet: open a card and tap Favourite.';
+
+  @override
+  String get compEmptyFilters => 'No entry matches these filters.';
+
+  @override
+  String get compAddToCharacter => 'Add to character';
+
+  @override
+  String get compAddToCharacterSoon => 'Adding to a character will come with characters: the scribes are working on it.';
+
+  @override
+  String get compPrevious => 'Previous entry';
+
+  @override
+  String get compNext => 'Next entry';
+
+  @override
+  String compCloseSwipe(int current, int total) {
+    return 'Close · $current of $total';
+  }
+
+  @override
+  String get compChanged2014 => 'Changed from 2014';
+
+  @override
   String get devModeTurnOff => 'Turn off developer mode';
 
   @override
@@ -1641,6 +1797,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA23 => 'Lucien is Atlas\'s mascot: he welcomes you with a short guide the first time you open the app and now and then leaves a tip, only once. He doesn\'t play for you and doesn\'t write anything of his own: his texts are fixed. You can turn tips off in Settings > Gameplay and see the guide again in Settings > Information.';
+
+  @override
+  String get faqQ24 => 'How does the compendium work?';
+
+  @override
+  String get faqA24 => 'From the Library you search the whole compendium (in English too) or open a category. Cards have the colour of their school and its name written on them; you can filter, sort and switch to a list. Tap a card to open it and swipe for the next one. With Favourite you\'ll find it in \"My picks\"; your choices follow you on your other devices. NEW marks new or changed entries you haven\'t opened yet. Entries appear once they\'ve been checked: the others are \"coming soon\".';
 
   @override
   String get mascotName => 'Lucien';

@@ -993,3 +993,23 @@ Piano dei sotto-passi:
 4. Impostazioni > Gameplay: suggerimento sui dadi; spegni "Suggerimenti di Lucien" e poi "Ripristina i suggerimenti": tornano.
 5. Aspetto > Riduci animazioni: Lucien resta fermo (niente respiro), la guida funziona uguale.
 6. Sviluppatore > Prova Lucien: tocca le 15 espressioni, il cambio è in dissolvenza e gli effetti si muovono.
+
+### v0.59.0 — Q11-3 Compendio: Biblioteca, carte, filtri, carta aperta
+- Valutazione: esistevano il visore delle voci (`entry_view.dart`) e la Revisione con i suoi filtri. I filtri sono stati **estratti in un MODULO CONDIVISO** (`domain/entry_filters.dart` + `browse/entry_filters_bar.dart`): la Revisione usa gli stessi (`review_filters_bar.dart` tolto). Nuovi: dominio (`compendium_category/choices/browse`, `entry_sort`), pagine in `presentation/browse/`, colori delle scuole in `core/theme/atlas_school_colors.dart`. Toccati: router, barra di navigazione (Compendio), preferenze dell'account, ripristina, AtlasLoader (errore vecchio alla chiusura sistemato). Test: `browse_test`, `category_page_test`, `school_colors_test`, filtri della Revisione.
+- **Biblioteca** (Compendio nella barra): ricerca su tutto (IT, EN, alias), riquadri per categoria con il numero di voci ("In arrivo" se non ci sono), aperti di recente.
+- **Elenco di categoria**: carte (cornice del colore della scuola, nome scritto sempre) o elenco compatto; filtri a icone (scuola, livello, classe, fonte, "Altri filtri"); ordine (nome, livello, scuola, recenti, preferiti prima); schede Consigliati / Scelti da me / Tutti; NEW finché non apri la voce (per voce e versione, sul dispositivo). Con il testo grande le carte si allargano (2 per riga al 200 %).
+- **Carta aperta**: si gira in 340 ms; ‹ › e scorrimento tra le voci; Preferito; "Aggiungi al personaggio" (in arrivo); riga "Cambiato dal 2014" quando c'è.
+- Scelte (vista, ordine, scheda, filtri, preferiti) salvate sull'account in **un solo campo** delle preferenze: nessuna regola nuova (n. 19 in DA-CONFERMARE).
+- 8 colori delle scuole distinguibili anche con il daltonismo (ΔE ≥ 8 in 4 visioni, contrasto ≥ 3 sulle card di tutti gli stili: `test/school_colors_test.dart`).
+- **Attenzione**: tutte le voci dei pacchetti sono "bozze": un utente normale vede "In arrivo" finché non le approvi in Revisione; in modalità sviluppatore si vedono (336 incantesimi, 15 condizioni).
+- Fluidità: 60 fps; con CPU ×4 51–54 al primo passaggio (caricamento delle icone), 60 dopo. Tabella `risorse/verifica_q11/q11-3/fluidita.md`. Foto in `risorse/verifica_q11/q11-3/`. FAQ 24.
+
+### Prove da fare (Q11-3)
+1. Compendio (barra in basso): Biblioteca con i riquadri; cerca "fireball" e "palla di fuoco": stessa voce.
+2. Incantesimi: carte con la cornice della scuola; tocca la vista per passare all'elenco compatto e ritorno.
+3. Filtri: Scuola = Invocazione, poi Livello = 3; "Altri filtri" > Concentrazione; la X li toglie tutti.
+4. Ordina per scuola e per nome; esci e rientra: ordine e vista restano.
+5. Apri una carta: si gira; ‹ › e scorrimento laterale; Preferito; "Aggiungi al personaggio" dice "in arrivo".
+6. Scheda "Scelti da me": c'è il preferito appena messo. "Consigliati": scegli una classe (es. Warlock).
+7. NEW: le voci mai aperte hanno NEW; dopo averne aperta una, il NEW sparisce solo su quella.
+8. Aspetto > testo al 200 %: le carte diventano 2 per riga e niente esce dai bordi.

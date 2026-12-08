@@ -1493,6 +1493,162 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get compHomeTitle => 'Biblioteca';
+
+  @override
+  String get compHomeSubtitle => 'Il compendio delle regole 2024';
+
+  @override
+  String get compSearchHint => 'Cerca in tutto il compendio (IT / EN)';
+
+  @override
+  String get compSearchEmpty => 'Nessuna voce trovata. Prova con il nome inglese o con meno lettere.';
+
+  @override
+  String get compLoadError => 'Il compendio non si è caricato: un pacchetto è rovinato o manca. Chiudi e riapri l\'app; se resta così, segnalalo da Informazioni.';
+
+  @override
+  String get compRecent => 'Aperti di recente';
+
+  @override
+  String compCategoryName(String category) {
+    String _temp0 = intl.Intl.selectLogic(
+      category,
+      {
+        'spells': 'Incantesimi',
+        'items': 'Oggetti',
+        'conditions': 'Condizioni',
+        'classes': 'Classi',
+        'species': 'Specie',
+        'backgrounds': 'Background',
+        'feats': 'Talenti',
+        'monsters': 'Mostri',
+        'rules': 'Regole',
+        'other': '$category',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compEntries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count voci',
+      one: '1 voce',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compCategoryCount(int count, String sort) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count voci',
+      one: '1 voce',
+    );
+    return '$_temp0 · ordinate per $sort';
+  }
+
+  @override
+  String compLevelShort(int level) {
+    return 'Liv. $level';
+  }
+
+  @override
+  String get compNew => 'NEW';
+
+  @override
+  String get compFavorite => 'Preferito';
+
+  @override
+  String get compFavoriteOn => 'Scelto da me';
+
+  @override
+  String get compMoreFilters => 'Altri filtri';
+
+  @override
+  String compMoreFiltersCount(int count) {
+    return 'Altri filtri ($count)';
+  }
+
+  @override
+  String get compClearFilters => 'Togli i filtri';
+
+  @override
+  String get compDone => 'Fatto';
+
+  @override
+  String get compSort => 'Ordina';
+
+  @override
+  String compSortName(String sort) {
+    String _temp0 = intl.Intl.selectLogic(
+      sort,
+      {
+        'name': 'nome',
+        'level': 'livello',
+        'school': 'scuola',
+        'recent': 'ultimi aperti',
+        'favoritesFirst': 'preferiti prima',
+        'other': '$sort',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compViewList => 'Passa all\'elenco';
+
+  @override
+  String get compViewGrid => 'Passa alle carte';
+
+  @override
+  String get compTabRecommended => 'Consigliati';
+
+  @override
+  String compTabRecommendedFor(String cls) {
+    return 'Consigliati per $cls';
+  }
+
+  @override
+  String get compTabMine => 'Scelti da me';
+
+  @override
+  String get compTabAll => 'Tutti';
+
+  @override
+  String get compEmptyChooseClass => 'Scegli una classe con il filtro Classe: qui compaiono gli incantesimi consigliati per lei.';
+
+  @override
+  String get compEmptyFavorites => 'Nessun preferito: apri una carta e tocca Preferito.';
+
+  @override
+  String get compEmptyFilters => 'Nessuna voce con questi filtri.';
+
+  @override
+  String get compAddToCharacter => 'Aggiungi al personaggio';
+
+  @override
+  String get compAddToCharacterSoon => 'Aggiungere al personaggio arriverà con i personaggi: gli scribi ci stanno lavorando.';
+
+  @override
+  String get compPrevious => 'Voce precedente';
+
+  @override
+  String get compNext => 'Voce successiva';
+
+  @override
+  String compCloseSwipe(int current, int total) {
+    return 'Chiudi · $current di $total';
+  }
+
+  @override
+  String get compChanged2014 => 'Cambiato rispetto al 2014';
+
+  @override
   String get devModeTurnOff => 'Spegni modalità sviluppatore';
 
   @override
@@ -1641,6 +1797,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA23 => 'Lucien è la mascotte di Atlas: ti accoglie con una breve guida alla prima apertura e ogni tanto lascia un suggerimento, una volta sola. Non gioca al posto tuo e non scrive niente di suo: i suoi testi sono fissi. Puoi spegnere i suggerimenti in Impostazioni > Gameplay e rivedere la guida in Impostazioni > Informazioni.';
+
+  @override
+  String get faqQ24 => 'Come funziona il compendio?';
+
+  @override
+  String get faqA24 => 'Dalla Biblioteca cerchi in tutto il compendio (anche in inglese) o apri una categoria. Le carte hanno il colore della scuola e il suo nome scritto; puoi filtrarle, ordinarle e passare all\'elenco. Tocca una carta per aprirla e scorri per la prossima. Con Preferito la trovi in \"Scelti da me\"; le tue scelte restano anche sugli altri dispositivi. NEW indica le voci nuove o cambiate che non hai ancora aperto. Le voci compaiono quando sono state controllate: le altre sono \"in arrivo\".';
 
   @override
   String get mascotName => 'Lucien';
