@@ -11,6 +11,7 @@ import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_style.dart';
 import 'atlas_texture.dart';
 import 'style_scenes/scenes_a.dart';
+import 'style_scenes/scenes_b.dart';
 import 'style_scenes/scenes_base.dart';
 import 'style_scenes/style_scene.dart';
 
@@ -22,6 +23,10 @@ final Map<String, StyleScene> _scenes = {
   styleBard: BardScene(),
   styleCleric: ClericScene(),
   styleDruid: DruidScene(),
+  styleFighter: FighterScene(),
+  styleRogue: RogueScene(),
+  styleWizard: WizardScene(),
+  styleMonk: const MonkScene(),
 };
 
 /// false = scene sempre ferme. Solo per le prove automatiche (test/flutter_test_config.dart):
@@ -42,15 +47,16 @@ class AtlasStyleLayer extends StatelessWidget {
     return IgnorePointer(
       child: Stack(fit: StackFit.expand, children: [
         AtlasTextureLayer(kind: s.texture),
-        if (scene != null) _SceneView(scene: scene),
+        if (scene != null) _SceneView(scene: scene, extra: s.extra),
       ]),
     );
   }
 }
 
 class _SceneView extends StatefulWidget {
-  const _SceneView({required this.scene});
+  const _SceneView({required this.scene, required this.extra});
   final StyleScene scene;
+  final List<Color> extra;
 
   @override
   State<_SceneView> createState() => _SceneViewState();
@@ -91,6 +97,7 @@ class _SceneViewState extends State<_SceneView> with SingleTickerProviderStateMi
         child: CustomPaint(
           painter: _ScenePainter(
             scene: widget.scene,
+            extra: widget.extra,
             ink: context.atlas.textureInk,
             light: Theme.of(context).brightness == Brightness.light,
             time: _time,
@@ -100,9 +107,11 @@ class _SceneViewState extends State<_SceneView> with SingleTickerProviderStateMi
 }
 
 class _ScenePainter extends CustomPainter {
-  _ScenePainter({required this.scene, required this.ink, required this.light, required this.time})
+  _ScenePainter(
+      {required this.scene, required this.extra, required this.ink, required this.light, required this.time})
       : super(repaint: time);
   final StyleScene scene;
+  final List<Color> extra;
   final Color ink;
   final bool light;
   final ValueNotifier<double> time;
@@ -110,7 +119,7 @@ class _ScenePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.clipRect(Offset.zero & size);
-    scene.paint(canvas, size, time.value, ink, light);
+    scene.paint(canvas, size, time.value, ink, light, extra);
   }
 
   @override

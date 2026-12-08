@@ -880,3 +880,9 @@ Piano dei sotto-passi:
 - Valutazione: solo dati (`atlas_style.dart`) + scene (`style_scenes/scenes_a.dart`) sul sistema del passo 1, nessun modulo nuovo. Colori e movimenti dall'anteprima approvata, riscritti in funzione del tempo.
 - Contrasti (tutti ≥ 4,5, tabella da `STYLE_TABLE=1 flutter test test/style_test.dart`) e foto scuro/chiaro in `risorse/stili_classe_08-12/`.
 - Controlli: analyze ok, test ok, IT/EN ok, diff --check ok.
+
+
+### v0.52.0 — Stili per classe, passo 3: Guerriero, Ladro, Mago, Monaco
+- Valutazione: dati + `style_scenes/scenes_b.dart`. Scintille e luccichio hanno colori propri: nuovo campo `AtlasStyle.extra` (nel tema, mai colori a mano nei widget). Rune del Mago disegnate a linee: i caratteri runici sul sito avrebbero fatto scaricare un font da Google (decisione del 04/12: niente richieste a Google).
+- Contrasti tutti ≥ 4,5 (test). Foto in `risorse/stili_classe_08-12/`.
+- Controlli: analyze ok, test ok, IT/EN ok, diff --check ok.

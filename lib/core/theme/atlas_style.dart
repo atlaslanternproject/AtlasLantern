@@ -5,7 +5,8 @@
 //   fino a leggersi bene (atlas_style_palette.dart);
 //   null = resta la palette di Atlas (Pietra, Pergamena e Nessuno: aspetto approvato);
 // - dark / light: le due tinte della sfumatura dello sfondo (null = sfondo di Atlas);
-// - texture: segni fissi della pietra o della pergamena (atlas_texture.dart).
+// - texture: segni fissi della pietra o della pergamena (atlas_texture.dart);
+// - extra: colori in più della scena (es. scintille del Guerriero), solo decorativi.
 // La scena animata ha lo STESSO codice dello stile (style_scenes/).
 // I codici sono salvati nelle preferenze (campo "texture"): non cambiarli.
 // Se un colore non va: cambiarlo qui; i test controllano i contrasti di tutti gli stili.
@@ -13,13 +14,17 @@ import 'package:flutter/painting.dart';
 import 'atlas_texture_kinds.dart';
 
 class AtlasStyle {
-  const AtlasStyle(this.id, {this.accent, this.dark, this.light, this.texture = textureNone});
+  const AtlasStyle(this.id,
+      {this.accent, this.dark, this.light, this.texture = textureNone, this.extra = const []});
 
   final String id;
   final Color? accent;
   final List<Color>? dark;
   final List<Color>? light;
   final String texture;
+
+  /// Colori in più della scena (scintille, riflessi), solo decorativi.
+  final List<Color> extra;
 
   bool get isClass => accent != null;
 }
@@ -59,6 +64,24 @@ const List<AtlasStyle> atlasStyles = [
       accent: Color(0xFF8FE08A),
       dark: [Color(0xFF12301A), Color(0xFF07120A)],
       light: [Color(0xFFE9F5E6), Color(0xFFD3EACD)]),
+  AtlasStyle(styleFighter,
+      accent: Color(0xFFC3D0DC),
+      dark: [Color(0xFF1F2730), Color(0xFF0B0E12)],
+      light: [Color(0xFFEEF1F4), Color(0xFFD7DDE3)],
+      extra: [Color(0xFFFFD9A0)]), // scintille
+  AtlasStyle(styleRogue,
+      accent: Color(0xFF7FC4B4),
+      dark: [Color(0xFF132524), Color(0xFF060C0C)],
+      light: [Color(0xFFE5F1EE), Color(0xFFCCE2DD)],
+      extra: [Color(0xFFFFFFFF)]), // luccichio della lama
+  AtlasStyle(styleWizard,
+      accent: Color(0xFF8FCBFF),
+      dark: [Color(0xFF14284A), Color(0xFF070F1E)],
+      light: [Color(0xFFE8F1FB), Color(0xFFCFE0F3)]),
+  AtlasStyle(styleMonk,
+      accent: Color(0xFFFFB067),
+      dark: [Color(0xFF2C1E10), Color(0xFF110B05)],
+      light: [Color(0xFFF8EEE2), Color(0xFFEEDBC2)]),
 ];
 
 /// Stile da un codice salvato; se sconosciuto → Pergamena (il predefinito).

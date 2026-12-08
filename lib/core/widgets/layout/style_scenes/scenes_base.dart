@@ -11,7 +11,7 @@ class StoneScene extends StyleScene {
   final _dust = SceneDots(11, 40, 4); // x, y, velocità, raggio
 
   @override
-  void paint(Canvas canvas, Size size, double t, Color ink, bool light) {
+  void paint(Canvas canvas, Size size, double t, Color ink, bool light, List<Color> extra) {
     for (final d in _dust.rows) {
       final v = lerpRange(3, 12, d[2]); // px/s
       final y = frac(d[1] + v * t / 1000 / size.height) * size.height;
@@ -28,7 +28,7 @@ class ParchmentScene extends StyleScene {
   final _blots = SceneDots(13, 12, 4); // x, y, raggio, fase
 
   @override
-  void paint(Canvas canvas, Size size, double t, Color ink, bool light) {
+  void paint(Canvas canvas, Size size, double t, Color ink, bool light, List<Color> extra) {
     final line = stroke(sceneInk(ink, light ? 0.35 : 0.2), 1);
     for (var i = 0; i < _lines.rows.length; i++) {
       final base = 20 + i * size.height / _lines.rows.length;

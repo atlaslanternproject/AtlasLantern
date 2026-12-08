@@ -3,7 +3,8 @@
 // che cresce, quindi niente scatti né memoria che si accumula; con "Riduci
 // animazioni" si disegna una volta sola, ferma (t = sceneStillTime).
 // Posizioni "a caso" ma sempre uguali: SceneDots, con un seme fisso.
-// Colore: l'inchiostro dello stile (textureInk: l'accento per le classi).
+// Colore: l'inchiostro dello stile (textureInk: l'accento per le classi) e, per
+// scintille e riflessi, i colori in più dello stile (AtlasStyle.extra, nel tema).
 // Forza di tutte le scene: sceneStrength (più basso = più tenue dietro i testi).
 import 'dart:math' as math;
 import 'dart:ui';
@@ -17,8 +18,9 @@ const double sceneStillTime = 4000;
 abstract class StyleScene {
   const StyleScene();
 
-  /// Disegna la scena all'istante [t] (ms) con l'inchiostro [ink].
-  void paint(Canvas canvas, Size size, double t, Color ink, bool light);
+  /// Disegna la scena all'istante [t] (ms) con l'inchiostro [ink] e i colori in più
+  /// dello stile [extra] (scintille, riflessi: AtlasStyle.extra).
+  void paint(Canvas canvas, Size size, double t, Color ink, bool light, List<Color> extra);
 }
 
 /// [c] con opacità [a] × sceneStrength.

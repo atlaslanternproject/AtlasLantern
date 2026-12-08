@@ -14,7 +14,7 @@ class BarbarianScene extends StyleScene {
   final _embers = SceneDots(21, 55, 5); // x, y, velocità, raggio, fase
 
   @override
-  void paint(Canvas canvas, Size size, double t, Color ink, bool light) {
+  void paint(Canvas canvas, Size size, double t, Color ink, bool light, List<Color> extra) {
     final w = size.width, h = size.height;
     canvas.drawRect(
         Offset.zero & size,
@@ -40,7 +40,7 @@ class BardScene extends StyleScene {
   final _notes = SceneDots(22, 9, 4); // x, y, velocità, rotazione
 
   @override
-  void paint(Canvas canvas, Size size, double t, Color ink, bool light) {
+  void paint(Canvas canvas, Size size, double t, Color ink, bool light, List<Color> extra) {
     final w = size.width, h = size.height;
     for (var k = 0; k < 5; k++) {
       final path = Path();
@@ -78,7 +78,7 @@ class ClericScene extends StyleScene {
   final _motes = SceneDots(23, 40, 4); // x, y, velocità, raggio
 
   @override
-  void paint(Canvas canvas, Size size, double t, Color ink, bool light) {
+  void paint(Canvas canvas, Size size, double t, Color ink, bool light, List<Color> extra) {
     final w = size.width, h = size.height;
     final origin = Offset(w * 0.5, -20);
     for (var i = 0; i < 9; i++) {
@@ -109,7 +109,7 @@ class DruidScene extends StyleScene {
   final _leaves = SceneDots(24, 14, 4); // x, y, velocità, grandezza
 
   @override
-  void paint(Canvas canvas, Size size, double t, Color ink, bool light) {
+  void paint(Canvas canvas, Size size, double t, Color ink, bool light, List<Color> extra) {
     final w = size.width, h = size.height;
     final vine = stroke(sceneInk(ink, light ? 0.4 : 0.25), 2);
     for (var k = 0; k < 3; k++) {
