@@ -797,3 +797,13 @@ Piano dei sotto-passi:
 - Prova Lucien: aggiunto il caso "palla di fuoco 23 con resistenza al fuoco del Tiefling".
 - Test: `test/rules/damage_hp_rest_test.dart`.
 - Controlli: analyze ok, test ok, diff --check ok.
+
+
+### v0.46.0 — Compendio: modello, script, pacchetti SRD, caricamento, ricerca
+- Valutazione: `lib/compendium/` non esisteva; bozza adattata. Dominio: `compendium_entry.dart` (+ testo/nome con ripiego, toJson), `entry_instance.dart` (ref + overrides + conflitti: mai sovrascritto in silenzio), `compendium_pack.dart` (+ attribuzione CC-BY), `pack_validator.dart` (controlli UNICI per script, app e test, errori con voce e motivo), `search_index.dart` (IT+EN+alias+ID, accenti, 1–2 errori di battitura). Dati: `pack_store.dart`, `pack_updater.dart` (manifest max 1/giorno, sha256 + controlli, se fallisce resta il vecchio; non sul sito), `compendium_repository.dart` (asset → aggiornamenti → privato; pacchetto rovinato saltato). Provider: solo approvate, bozze in modalità sviluppatore.
+- Script `tool/build_compendium.dart` (+ `tool/compendium/pack_builder.dart`): sorgenti `tool/compendium/source/` → `assets/compendium/` + `manifest.json`; `--check`; `--private` solo fuori dal repository. Versioni per voce automatiche. `.gitattributes`: pacchetti senza conversione degli a-capo (impronte stabili).
+- Dati: 336 incantesimi SRD (confrontati con l'Excel: stessi ID/livelli/nomi) tutti `bozza`; 14 nomi IT senza i maghi non SRD (DA-CONFERMARE n. 6); 15 condizioni con ID = icone (ordine alfabetico italiano) ed effetti verificati sull'SRD 5.2, testo vuoto (n. 9).
+- Guardia del privato: `.gitignore` (`*_privato.json`, `**/privato/`) + `test/compendium/private_guard_test.dart`.
+- Librerie: `crypto` e `http` da indirette a dirette (nessun download nuovo). COSTI.md aggiornato.
+- Test: `test/compendium/packs_test.dart`, `search_instance_test.dart`, `private_guard_test.dart`.
+- Controlli: analyze ok, test ok, diff --check ok.

@@ -11,6 +11,7 @@ Avviso di spesa: **FATTO il 01/12/2026** — budget "AtlasLantern - Sicurezza co
 | Google Sign-In | accesso con Google (telefono: google_sign_in; web: finestra di Firebase) | gratuito |
 | Firebase Hosting | sito https://atlaslantern.web.app (dal 01/12/2026) | quota gratuita (valori attuali DA VERIFICARE); sito di pochi MB. Dal 04/12/2026 anche il motore grafico (CanvasKit, ~7 MB alla prima visita, poi in cache) è servito da qui (`--no-web-resources-cdn`): niente richieste a `gstatic.com` |
 | Firebase Hosting: controllo `version.json` (dal 03/12/2026) | avviso "Nuova versione disponibile" sul sito: 1 lettura di un file di ~100 byte quando si torna sulla scheda, **al massimo ogni 30 minuti** (mai in cicli); spegnibile in Impostazioni > Notifiche | ≈ 0 € (traffico trascurabile dentro la quota di Hosting) |
+| Firebase Hosting: aggiornamenti del compendio (dal 08/12/2026) | solo nell'app installata (non sul sito): `manifest.json` (~400 byte) **al massimo una volta al giorno**, poi solo i pacchetti davvero più nuovi (incantesimi ~500 KB, condizioni ~8 KB) | ≈ 0 €: 100 dispositivi × 1 controllo/giorno ≈ 1 MB/mese; un aggiornamento completo 100 × 0,5 MB = 50 MB, dentro i 10 GB/mese gratuiti di Hosting |
 | Emulatore Firestore (Firebase CLI) | prove delle regole sul computer (`test/firestore_rules/`) | gratuito, tutto in locale, nessuna chiamata a Firebase |
 | Nessun altro servizio (niente AI, niente API a pagamento) | | |
 

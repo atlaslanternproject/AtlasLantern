@@ -1,0 +1,43 @@
+// COMPENDIO — provider (08/12/2026):
+// - compendiumProvider: carica i pacchetti una volta (asset + salvati sul dispositivo)
+//   e poi, solo nell'app installata, controlla gli aggiornamenti (max 1 al giorno);
+// - visibleCompendiumProvider: voci approvate; in modalità sviluppatore anche le bozze;
+// - compendiumSearchProvider: indice di ricerca IT + EN + alias + ID.
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
+import '../../features/settings/provider/dev_mode_provider.dart';
+import '../data/compendium_repository.dart';
+import '../data/pack_store.dart';
+import '../data/pack_updater.dart';
+import '../domain/compendium_entry.dart';
+import '../domain/search_index.dart';
+
+final packStoreProvider = Provider<PackStore>((ref) => PrefsPackStore());
+
+final compendiumProvider = FutureProvider<CompendiumData>((ref) async {
+  final store = ref.watch(packStoreProvider);
+  final data = await CompendiumRepository(loadAsset: rootBundle.loadString, store: store).load();
+  if (!kIsWeb) {
+    // Non blocca: i pacchetti nuovi si usano dal prossimo avvio.
+    PackUpdater(store: store, fetch: _fetch).check(data.versions);
+  }
+  return data;
+});
+
+Future<List<int>> _fetch(Uri url) async {
+  final r = await http.get(url).timeout(const Duration(seconds: 20));
+  if (r.statusCode != 200) throw Exception('HTTP ${r.statusCode}');
+  return r.bodyBytes;
+}
+
+final visibleCompendiumProvider = Provider<AsyncValue<List<CompendiumEntry>>>((ref) {
+  final drafts = ref.watch(devModeProvider).enabled;
+  return ref.watch(compendiumProvider).whenData((d) => d.visible(includeDrafts: drafts));
+});
+
+final compendiumSearchProvider = Provider<SearchIndex?>((ref) {
+  final entries = ref.watch(visibleCompendiumProvider).value;
+  return entries == null ? null : SearchIndex(entries);
+});

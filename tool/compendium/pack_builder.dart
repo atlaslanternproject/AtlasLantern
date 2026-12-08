@@ -1,0 +1,80 @@
+// SCRIPT DEL COMPENDIO — costruzione di un pacchetto (usato da build_compendium.dart).
+// - stato dalle revisioni del proprietario (reviews.json): solo "approvata" rende
+//   visibile una voce a tutti; "da_correggere" resta bozza con la nota;
+// - versione della voce +1 se il contenuto cambia rispetto al pacchetto precedente;
+// - versione del pacchetto +1 se cambia qualcosa (anche solo uno stato);
+// - JSON stabile (stesso contenuto = stessi byte = stesso sha256).
+import 'dart:convert';
+import 'dart:io';
+import 'package:atlaslantern_flutter/compendium/domain/compendium_entry.dart';
+import 'package:atlaslantern_flutter/compendium/domain/compendium_pack.dart';
+import 'package:crypto/crypto.dart';
+
+class BuiltPack {
+  BuiltPack(this.pack, this.file, this.changed)
+      : json = '${const JsonEncoder.withIndent(' ').convert(pack.toJson())}\n';
+
+  final CompendiumPack pack;
+  final String file;
+  final int changed;
+  final String json;
+
+  int get approved => pack.entries.where((e) => e.isApproved).length;
+  String get sha256Hex => sha256.convert(utf8.encode(json)).toString();
+}
+
+/// Revisioni: {ID: stato} con stato 'approvata' o 'da_correggere'.
+Map<String, String> readReviews(File f) {
+  if (!f.existsSync()) return const {};
+  final j = jsonDecode(f.readAsStringSync()) as Map<String, Object?>;
+  final r = (j['reviews'] as Map? ?? const {});
+  return {for (final MapEntry(:key, :value) in r.entries) key as String: (value as Map)['status'] as String};
+}
+
+/// Contenuto di una voce senza stato e versione (per capire se è cambiata).
+String _content(CompendiumEntry e) {
+  final j = e.toJson()..remove('status')..remove('version');
+  return jsonEncode(j);
+}
+
+BuiltPack buildPack(Map<String, Object?> source, CompendiumPack? previous, Map<String, String> reviews,
+    {required String file}) {
+  final prev = {for (final e in previous?.entries ?? const <CompendiumEntry>[]) e.id: e};
+  var changed = 0;
+  var statusChanged = false;
+  final entries = <CompendiumEntry>[];
+  for (final raw in source['entries']! as List) {
+    final base = CompendiumEntry.fromJson(Map<String, Object?>.from(raw as Map));
+    final old = prev[base.id];
+    final status = reviews[base.id] == 'approvata' ? EntryStatus.approvata : EntryStatus.bozza;
+    var version = 1;
+    if (old != null) {
+      final same = _content(old) == _content(base);
+      version = same ? old.version : old.version + 1;
+      if (!same) changed++;
+      if (old.status != status) statusChanged = true;
+    } else {
+      changed++;
+    }
+    entries.add(base.copyWith(status: status, version: version));
+  }
+  final removed = prev.keys.toSet().difference(entries.map((e) => e.id).toSet()).isNotEmpty;
+  final touched = changed > 0 || statusChanged || removed;
+  final source0 = EntrySource.values.byName(source['source']! as String);
+  final pack = CompendiumPack(
+    pack: source['pack']! as String,
+    source: source0,
+    version: previous == null ? 1 : previous.version + (touched ? 1 : 0),
+    attribution: source0 == EntrySource.srd52 ? srd52Attribution : null,
+    entries: entries,
+  );
+  return BuiltPack(pack, file, previous == null ? entries.length : changed);
+}
+
+/// Manifest per gli aggiornamenti: versione e sha256 di ogni pacchetto.
+String manifestJson(List<BuiltPack> packs) => '${const JsonEncoder.withIndent(' ').convert({
+      'packs': {
+        for (final p in packs)
+          p.pack.pack: {'file': p.file, 'version': p.pack.version, 'sha256': p.sha256Hex, 'entries': p.pack.entries.length},
+      },
+    })}\n';

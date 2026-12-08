@@ -1,0 +1,118 @@
+// Test del compendio: ricerca IT/EN/alias/ID con errori di battitura, istanze con
+// conflitti, caricamento (pacchetto rovinato saltato), aggiornamenti da Hosting.
+import 'dart:convert';
+import 'dart:io';
+import 'package:atlaslantern_flutter/compendium/data/compendium_repository.dart';
+import 'package:atlaslantern_flutter/compendium/data/pack_store.dart';
+import 'package:atlaslantern_flutter/compendium/data/pack_updater.dart';
+import 'package:atlaslantern_flutter/compendium/domain/compendium_entry.dart';
+import 'package:atlaslantern_flutter/compendium/domain/compendium_pack.dart';
+import 'package:atlaslantern_flutter/compendium/domain/entry_instance.dart';
+import 'package:atlaslantern_flutter/compendium/domain/search_index.dart';
+import 'package:crypto/crypto.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+Future<String> _asset(String path) async => File(path).readAsString();
+
+void main() {
+  late CompendiumData data;
+  setUpAll(() async {
+    data = await CompendiumRepository(loadAsset: _asset, store: MemoryPackStore()).load();
+  });
+
+  group('ricerca', () {
+    late SearchIndex idx;
+    setUpAll(() => idx = SearchIndex(data.visible(includeDrafts: true)));
+
+    test('italiano, inglese, ID, accenti', () {
+      expect(idx.search('palla di fuoco').first.name['en'], 'Fireball');
+      expect(idx.search('fireball').first.name['it'], 'Palla di fuoco');
+      expect(idx.search('cnd012').first.name['it'], 'Prono');
+      expect(idx.search('privo di sensi').first.id, 'CND011');
+    });
+
+    test('errori di battitura', () {
+      expect(idx.search('pala di fuoco').map((e) => e.name['en']), contains('Fireball'));
+      expect(idx.search('firebal').map((e) => e.name['en']), contains('Fireball'));
+      expect(idx.search('paralizato').map((e) => e.id), contains('CND009'));
+    });
+
+    test('alias scritti a mano', () {
+      const e = CompendiumEntry(
+          id: 'SPL999', slug: 'spell.x', type: 'spell', source: EntrySource.srd52,
+          status: EntryStatus.approvata, version: 1, name: {'it': 'Palla', 'en': 'Ball'},
+          aliases: {'it': ['pdf']});
+      expect(SearchIndex([e]).search('pdf').single.id, 'SPL999');
+    });
+  });
+
+  test('l\'app normale vede solo le approvate', () {
+    expect(data.visible(includeDrafts: false), isEmpty); // oggi tutte bozze
+    expect(data.visible(includeDrafts: true).length, 351);
+  });
+
+  group('istanze', () {
+    CompendiumEntry spell(int v, int feet) => CompendiumEntry(
+        id: 'SPL162', slug: 'spell.fireball', type: 'spell', source: EntrySource.srd52,
+        status: EntryStatus.approvata, version: v, name: const {'it': 'Palla di fuoco', 'en': 'Fireball'},
+        data: {'level': 3, 'range': {'feet': feet}});
+
+    test('correzione del catalogo senza conflitti arriva da sola', () {
+      const i = EntryInstance(ref: 'SPL162', refVersion: 1, overrides: {'name.it': 'La mia palla'}, baseValues: {'name.it': 'Palla di fuoco'});
+      expect(i.conflictsWith(spell(2, 160)), isEmpty);
+      final next = i.acceptUpdate(spell(2, 160));
+      expect(next.refVersion, 2);
+      expect(next.valueOf(spell(2, 160), 'data.range.feet'), 160);
+      expect(next.valueOf(spell(2, 160), 'name.it'), 'La mia palla');
+    });
+
+    test('se tocca un campo cambiato a mano chiede (mai in silenzio)', () {
+      const i = EntryInstance(ref: 'SPL162', refVersion: 1, overrides: {'data.range.feet': 120}, baseValues: {'data.range.feet': 150});
+      expect(i.conflictsWith(spell(2, 160)), ['data.range.feet']);
+      expect(i.acceptUpdate(spell(2, 160), keepMine: {'data.range.feet'}).overrides['data.range.feet'], 120);
+      expect(i.acceptUpdate(spell(2, 160)).overrides, isEmpty); // tenuto il catalogo
+    });
+  });
+
+  group('caricamento e aggiornamenti', () {
+    test('pacchetto salvato rovinato: si usa quello dell\'app', () async {
+      final store = MemoryPackStore()..packs['spells'] = '{rotto';
+      final d = await CompendiumRepository(loadAsset: _asset, store: store).load();
+      expect(d.byId.length, 351);
+    });
+
+    test('aggiornamento: solo se sha256 giusto e al massimo una volta al giorno', () async {
+      final pack = jsonDecode(File('assets/compendium/conditions_srd.json').readAsStringSync()) as Map<String, Object?>;
+      final newer = CompendiumPack.fromJson({...pack, 'version': 2});
+      final bytes = utf8.encode(jsonEncode(newer.toJson()));
+      String sha = sha256.convert(bytes).toString();
+      var calls = 0;
+      Future<List<int>> fetch(Uri u) async {
+        calls++;
+        if (u.path.endsWith('manifest.json')) {
+          return utf8.encode(jsonEncode({'packs': {'conditions': {'file': 'c.json', 'version': 2, 'sha256': sha}}}));
+        }
+        return bytes;
+      }
+      final store = MemoryPackStore();
+      final now = DateTime(2026, 12, 8, 10);
+      sha = 'sbagliato';
+      final u = PackUpdater(store: store, fetch: fetch);
+      expect(await u.check({'conditions': 1}, now: now), UpdateResult.upToDate);
+      expect(store.packs, isEmpty); // impronta sbagliata: scartato
+      expect(await u.check({'conditions': 1}, now: now.add(const Duration(hours: 2))), UpdateResult.skippedRecently);
+      sha = sha256.convert(bytes).toString();
+      expect(await u.check({'conditions': 1}, now: now.add(const Duration(days: 1))), UpdateResult.updated);
+      expect(calls, 4);
+      final d = await CompendiumRepository(loadAsset: _asset, store: store).load();
+      expect(d.versions['conditions'], 2);
+    });
+
+    test('rete assente: resta il pacchetto di prima', () async {
+      final store = MemoryPackStore();
+      final u = PackUpdater(store: store, fetch: (_) async => throw const SocketException('offline'));
+      expect(await u.check({'spells': 1}), UpdateResult.failed);
+      expect(store.packs, isEmpty);
+    });
+  });
+}

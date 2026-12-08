@@ -1,0 +1,79 @@
+// COMPENDIO — controlli dei pacchetti, UNICI per script, app e test (08/12/2026).
+// Ogni problema dice QUALE voce e PERCHÉ (regola degli errori, Questionario 10).
+// Controlli:
+// - ID unico e nel formato giusto per il tipo (SPL###, CAN###, CND###, …);
+// - slug unico, nel formato "tipo.nome";
+// - nomi IT ed EN presenti (IT può mancare solo nelle bozze);
+// - pacchetto pubblico: solo voci con source = srd52 (le altre vanno nel privato);
+// - niente nomi fuori licenza (maghi famosi: Tenser, Mordenkainen… non sono SRD);
+// - campi obbligatori per tipo; collegamenti [[ID]] esistenti; unità in piedi.
+// Se serve un tipo nuovo: aggiungere prefisso e campi obbligatori qui sotto.
+// Solo Dart puro.
+import 'compendium_entry.dart';
+import 'compendium_pack.dart';
+
+/// Prefissi dell'ID per tipo (uguali ai nomi delle icone in assets/models/items).
+const Map<String, List<String>> idPrefixes = {
+  'spell': ['SPL', 'CAN'],
+  'condition': ['CND'],
+};
+
+/// Campi obbligatori in `data` per tipo.
+const Map<String, List<String>> requiredData = {
+  'spell': ['level', 'school', 'classes', 'castingTime', 'range', 'components', 'duration', 'concentration', 'ritual'],
+  'condition': ['code', 'effects'],
+};
+
+/// Nomi propri fuori dall'SRD (product identity): vietati nei pacchetti pubblici.
+final RegExp nonSrdNames = RegExp(
+    r'\b(Tenser|Tasha|Melf|Leomund|Mordenkainen|Bigby|Otiluke|Rary|Drawmij|Evard|Nystul|Otto|Snilloc|Aganazzar|Maximilian|Abi-Dalzim)\b');
+
+final RegExp _link = RegExp(r'\[\[([A-Z]{3}\d{3})\]\]');
+
+/// Elenco dei problemi (vuoto = pacchetto valido). [knownIds] = ID di tutti i
+/// pacchetti, per controllare i collegamenti tra pacchetti diversi.
+List<String> validatePack(CompendiumPack p, {required bool public, Set<String> knownIds = const {}}) {
+  final problems = <String>[];
+  final ids = <String>{};
+  final slugs = <String>{};
+  final all = {...knownIds, ...p.entries.map((e) => e.id)};
+  if (public && p.source != EntrySource.srd52) problems.add('${p.pack}: pacchetto pubblico con source ${p.source.name}');
+  if (public && (p.attribution ?? '').isEmpty) problems.add('${p.pack}: manca l\'attribuzione CC-BY-4.0');
+  for (final e in p.entries) {
+    String bad(String why) => '${e.id} (${e.name['en'] ?? '?'}): $why';
+    final prefixes = idPrefixes[e.type];
+    if (prefixes == null) {
+      problems.add(bad('tipo "${e.type}" sconosciuto: aggiungerlo in pack_validator.dart'));
+      continue;
+    }
+    if (!RegExp(r'^[A-Z]{3}\d{3}$').hasMatch(e.id) || !prefixes.contains(e.id.substring(0, 3))) {
+      problems.add(bad('ID non valido per il tipo ${e.type} (atteso ${prefixes.join('/')}###)'));
+    }
+    if (!ids.add(e.id)) problems.add(bad('ID ripetuto'));
+    if (!RegExp('^${e.type}\\.[a-z0-9_]+\$').hasMatch(e.slug)) problems.add(bad('slug "${e.slug}" non nel formato ${e.type}.nome'));
+    if (!slugs.add(e.slug)) problems.add(bad('slug ripetuto'));
+    if ((e.name['en'] ?? '').isEmpty) problems.add(bad('manca il nome inglese'));
+    if ((e.name['it'] ?? '').isEmpty && e.isApproved) problems.add(bad('approvata senza nome italiano'));
+    if (public && e.source != EntrySource.srd52) problems.add(bad('source ${e.source.name} in un pacchetto pubblico: va nel privato'));
+    if (public) {
+      for (final t in [...e.name.values, ...e.text.values, ...e.higherLevels.values]) {
+        final m = nonSrdNames.firstMatch(t);
+        if (m != null) problems.add(bad('"${m[0]}" non è nell\'SRD: togliere il nome'));
+      }
+    }
+    for (final f in requiredData[e.type]!) {
+      if (!e.data.containsKey(f)) problems.add(bad('manca data.$f'));
+    }
+    final range = e.data['range'];
+    if (range is Map && range['feet'] != null && range['feet'] is! int) problems.add(bad('gittata non in piedi interi'));
+    for (final t in [...e.text.values, ...e.higherLevels.values]) {
+      for (final m in _link.allMatches(t)) {
+        if (!all.contains(m[1])) problems.add(bad('collegamento [[${m[1]}]] a una voce che non esiste'));
+      }
+    }
+    for (final l in e.links) {
+      if (!all.contains(l)) problems.add(bad('voce collegata $l inesistente'));
+    }
+  }
+  return problems;
+}

@@ -52,3 +52,8 @@ test/firestore_rules/node_modules/
 
 # Funzioni sul server: librerie scaricate con npm install (non vanno nel repository)
 functions/node_modules/
+
+# PACCHETTO PRIVATO del compendio (contenuti fuori SRD): MAI nel repository
+# (Questionario 9). Si genera fuori, in risorse/, e va solo su Firebase Storage.
+*_privato.json
+**/privato/

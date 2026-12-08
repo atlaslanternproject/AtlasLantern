@@ -1,0 +1,16 @@
+{
+ "packs": {
+  "conditions": {
+   "file": "conditions_srd.json",
+   "version": 1,
+   "sha256": "ecdca609b4c371d0c1f06448c49feb1338463c6b524d1917a1d4d4ff16668d21",
+   "entries": 15
+  },
+  "spells": {
+   "file": "spells_srd.json",
+   "version": 1,
+   "sha256": "38591a4e5680704b9af6587c17664390a8b080b235708b4d7be6c2171810e151",
+   "entries": 336
+  }
+ }
+}

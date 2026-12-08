@@ -17,7 +17,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
 # Regola delle versioni in CLAUDE.md (MAGGIORE.MINORE.CORREZIONE+BUILD). Unica fonte della versione.
-version: 0.45.0+59
+version: 0.46.0+60
 
 environment:
   sdk: ^3.12.2
@@ -54,6 +54,10 @@ dependencies:
   image: ^4.13.1
   cloud_functions: ^6.5.1
   firebase_app_check: ^0.4.9
+  # Compendio (08/12/2026): impronta sha256 dei pacchetti e scaricamento degli
+  # aggiornamenti. Erano già presenti come librerie indirette (nessun download nuovo).
+  crypto: ^3.0.7
+  http: ^1.6.0
 
 dev_dependencies:
   flutter_launcher_icons: ^0.13.1
@@ -80,6 +84,8 @@ flutter:
   assets:
     # Novità per versione (IT/EN): si aggiunge una voce a ogni sotto-passo completato.
     - assets/changelog/
+    # Compendio pubblico SRD 5.2 (generato da tool/build_compendium.dart, mai a mano)
+    - assets/compendium/
     - assets/icons/
     # Icone dell'interfaccia del proprietario (bianche, colorate dal tema: AtlasIcon).
     - assets/icons/ui/

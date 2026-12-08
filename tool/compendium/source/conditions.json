@@ -1,0 +1,443 @@
+{
+ "pack": "conditions",
+ "source": "srd52",
+ "entries": [
+  {
+   "id": "CND001",
+   "slug": "condition.blinded",
+   "type": "condition",
+   "source": "srd52",
+   "name": {
+    "it": "Accecato",
+    "en": "Blinded"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "blinded",
+    "effects": [
+     "sense.cannot_see",
+     "fail.check.sight",
+     "advantage.attacked",
+     "disadvantage.attack"
+    ]
+   },
+   "text": {
+    "it": "",
+    "en": ""
+   },
+   "links": []
+  },
+  {
+   "id": "CND002",
+   "slug": "condition.charmed",
+   "type": "condition",
+   "source": "srd52",
+   "name": {
+    "it": "Affascinato",
+    "en": "Charmed"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "charmed",
+    "effects": [
+     "no.attack.charmer",
+     "charmer.advantage.social"
+    ]
+   },
+   "text": {
+    "it": "",
+    "en": ""
+   },
+   "links": []
+  },
+  {
+   "id": "CND003",
+   "slug": "condition.grappled",
+   "type": "condition",
+   "source": "srd52",
+   "name": {
+    "it": "Afferrato",
+    "en": "Grappled"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "grappled",
+    "effects": [
+     "speed.zero",
+     "disadvantage.attack.not_grappler",
+     "movable.by_grappler"
+    ]
+   },
+   "text": {
+    "it": "",
+    "en": ""
+   },
+   "links": []
+  },
+  {
+   "id": "CND004",
+   "slug": "condition.deafened",
+   "type": "condition",
+   "source": "srd52",
+   "name": {
+    "it": "Assordato",
+    "en": "Deafened"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "deafened",
+    "effects": [
+     "sense.cannot_hear",
+     "fail.check.hearing"
+    ]
+   },
+   "text": {
+    "it": "",
+    "en": ""
+   },
+   "links": []
+  },
+  {
+   "id": "CND005",
+   "slug": "condition.poisoned",
+   "type": "condition",
+   "source": "srd52",
+   "name": {
+    "it": "Avvelenato",
+    "en": "Poisoned"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "poisoned",
+    "effects": [
+     "disadvantage.attack",
+     "disadvantage.check"
+    ]
+   },
+   "text": {
+    "it": "",
+    "en": ""
+   },
+   "links": []
+  },
+  {
+   "id": "CND006",
+   "slug": "condition.incapacitated",
+   "type": "condition",
+   "source": "srd52",
+   "name": {
+    "it": "Incapacitato",
+    "en": "Incapacitated"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "incapacitated",
+    "effects": [
+     "no.actions",
+     "no.bonus_actions",
+     "no.reactions",
+     "ends.concentration",
+     "no.speech",
+     "disadvantage.initiative"
+    ]
+   },
+   "text": {
+    "it": "",
+    "en": ""
+   },
+   "links": []
+  },
+  {
+   "id": "CND007",
+   "slug": "condition.exhaustion",
+   "type": "condition",
+   "source": "srd52",
+   "name": {
+    "it": "Indebolimento",
+    "en": "Exhaustion"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "exhaustion",
+    "effects": [
+     "levels.1_6",
+     "d20.minus2_per_level",
+     "speed.minus5ft_per_level",
+     "death.at_level6",
+     "long_rest.minus1"
+    ]
+   },
+   "text": {
+    "it": "",
+    "en": ""
+   },
+   "links": []
+  },
+  {
+   "id": "CND008",
+   "slug": "condition.invisible",
+   "type": "condition",
+   "source": "srd52",
+   "name": {
+    "it": "Invisibile",
+    "en": "Invisible"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "invisible",
+    "effects": [
+     "advantage.initiative",
+     "concealed",
+     "disadvantage.attacked",
+     "advantage.attack"
+    ]
+   },
+   "text": {
+    "it": "",
+    "en": ""
+   },
+   "links": []
+  },
+  {
+   "id": "CND009",
+   "slug": "condition.paralyzed",
+   "type": "condition",
+   "source": "srd52",
+   "name": {
+    "it": "Paralizzato",
+    "en": "Paralyzed"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "paralyzed",
+    "effects": [
+     "includes.incapacitated",
+     "speed.zero",
+     "fail.save.str",
+     "fail.save.dex",
+     "advantage.attacked",
+     "crit.within5ft"
+    ]
+   },
+   "text": {
+    "it": "",
+    "en": ""
+   },
+   "links": [
+    "CND006"
+   ]
+  },
+  {
+   "id": "CND010",
+   "slug": "condition.petrified",
+   "type": "condition",
+   "source": "srd52",
+   "name": {
+    "it": "Pietrificato",
+    "en": "Petrified"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "petrified",
+    "effects": [
+     "includes.incapacitated",
+     "speed.zero",
+     "advantage.attacked",
+     "fail.save.str",
+     "fail.save.dex",
+     "resistance.all",
+     "immune.poisoned",
+     "weight.x10",
+     "no.aging"
+    ]
+   },
+   "text": {
+    "it": "",
+    "en": ""
+   },
+   "links": [
+    "CND006"
+   ]
+  },
+  {
+   "id": "CND011",
+   "slug": "condition.unconscious",
+   "type": "condition",
+   "source": "srd52",
+   "name": {
+    "it": "Privo di sensi",
+    "en": "Unconscious"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "unconscious",
+    "effects": [
+     "includes.incapacitated",
+     "includes.prone",
+     "drops.held",
+     "speed.zero",
+     "advantage.attacked",
+     "fail.save.str",
+     "fail.save.dex",
+     "crit.within5ft",
+     "unaware"
+    ]
+   },
+   "text": {
+    "it": "",
+    "en": ""
+   },
+   "links": [
+    "CND006",
+    "CND012"
+   ]
+  },
+  {
+   "id": "CND012",
+   "slug": "condition.prone",
+   "type": "condition",
+   "source": "srd52",
+   "name": {
+    "it": "Prono",
+    "en": "Prone"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "prone",
+    "effects": [
+     "crawl.only",
+     "stand.half_speed",
+     "disadvantage.attack",
+     "advantage.attacked.within5ft",
+     "disadvantage.attacked.beyond5ft"
+    ]
+   },
+   "text": {
+    "it": "",
+    "en": ""
+   },
+   "links": []
+  },
+  {
+   "id": "CND013",
+   "slug": "condition.frightened",
+   "type": "condition",
+   "source": "srd52",
+   "name": {
+    "it": "Spaventato",
+    "en": "Frightened"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "frightened",
+    "effects": [
+     "disadvantage.check.source_visible",
+     "disadvantage.attack.source_visible",
+     "no.move.closer_source"
+    ]
+   },
+   "text": {
+    "it": "",
+    "en": ""
+   },
+   "links": []
+  },
+  {
+   "id": "CND014",
+   "slug": "condition.stunned",
+   "type": "condition",
+   "source": "srd52",
+   "name": {
+    "it": "Stordito",
+    "en": "Stunned"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "stunned",
+    "effects": [
+     "includes.incapacitated",
+     "fail.save.str",
+     "fail.save.dex",
+     "advantage.attacked"
+    ]
+   },
+   "text": {
+    "it": "",
+    "en": ""
+   },
+   "links": [
+    "CND006"
+   ]
+  },
+  {
+   "id": "CND015",
+   "slug": "condition.restrained",
+   "type": "condition",
+   "source": "srd52",
+   "name": {
+    "it": "Trattenuto",
+    "en": "Restrained"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "restrained",
+    "effects": [
+     "speed.zero",
+     "advantage.attacked",
+     "disadvantage.attack",
+     "disadvantage.save.dex"
+    ]
+   },
+   "text": {
+    "it": "",
+    "en": ""
+   },
+   "links": []
+  }
+ ]
+}
