@@ -1,10 +1,9 @@
 // Scene delle classi, gruppo 3 (08/12/2026), dall'anteprima approvata, in funzione del tempo:
 // - Paladino: aura che pulsa dietro uno scudo con la croce + scintille di luce che salgono;
 // - Ranger: raffiche di vento, bussola che oscilla, una freccia ogni qualche secondo;
-// - Stregone: scaglie di drago che brillano a onde + scintille di magia selvaggia;
+// - Stregone: in scene_sorcerer.dart;
 // - Warlock: fuochi fatui che vagano + un occhio che si apre e si chiude.
-// Scaglie raggruppate per luminosità (pochi disegni invece di migliaia: leggero anche
-// su computer). Colori delle scintille dello Stregone: AtlasStyle.extra.
+
 import 'dart:math' as math;
 import 'dart:ui';
 import 'style_scene.dart';
@@ -79,42 +78,6 @@ class RangerScene extends StyleScene {
     final y = lerpRange(h * 0.2, h * 0.6, math.Random(n).nextDouble());
     final x = -40 + k * (w + 80);
     canvas.drawLine(Offset(x - 30, y + 6), Offset(x, y), stroke(sceneInk(ink, 0.8), 2));
-  }
-}
-
-class SorcererScene extends StyleScene {
-  SorcererScene();
-  final _sparks = SceneDots(43, 30, 5); // x, y, vx, vy, colore
-  static const _levels = 6; // gradini di luminosità delle scaglie
-
-  @override
-  void paint(Canvas canvas, Size size, double t, Color ink, bool light, List<Color> extra) {
-    final w = size.width, h = size.height;
-    final paths = List.generate(_levels, (_) => Path());
-    for (var y = 0.0; y < h + 20; y += 18) {
-      for (var x = (y / 18).round().isOdd ? 9.0 : 0.0; x < w + 20; x += 18) {
-        final k = 0.5 + 0.5 * math.sin(t / 800 + x / 40 + y / 30);
-        paths[(k * (_levels - 1)).round()]
-            .addArc(Rect.fromCircle(center: Offset(x, y), radius: 9), 0, math.pi);
-      }
-    }
-    for (var i = 0; i < _levels; i++) {
-      final k = i / (_levels - 1);
-      canvas.drawPath(paths[i], stroke(sceneInk(ink, (light ? 0.18 : 0.08) + 0.18 * k), 1));
-    }
-    if (extra.isEmpty) return;
-    for (final e in _sparks.rows) {
-      // Rimbalzano sui bordi (onda a triangolo) con un piccolo tremolio.
-      double bounce(double start, double v, double span) {
-        final p = (start * span + v * t / 1000) % (2 * span);
-        return p < span ? p : 2 * span - p;
-      }
-
-      final x = bounce(e[0], lerpRange(-36, 36, e[2]).abs() + 6, w) + math.sin(t / 300 + e[1] * 9) * 4;
-      final y = bounce(e[1], lerpRange(-36, 36, e[3]).abs() + 6, h) + math.cos(t / 300 + e[0] * 9) * 4;
-      final color = extra[(e[4] * extra.length).floor().clamp(0, extra.length - 1)];
-      canvas.drawCircle(Offset(x, y), 1.8, fill(sceneInk(color, 0.7)));
-    }
   }
 }
 

@@ -7,7 +7,7 @@ import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_radius.dart';
 import '../../../core/theme/atlas_spacing.dart';
-import '../../../core/widgets/icons/spell_icon.dart';
+import '../entry_icon.dart';
 import '../../data/review_store.dart';
 import '../../domain/compendium_entry.dart';
 
@@ -42,9 +42,7 @@ class ReviewEntryTile extends StatelessWidget {
       child: ListTile(
         minTileHeight: AtlasLayout.minTouchTarget,
         contentPadding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.md),
-        leading: e.type == 'spell'
-            ? SpellIcon(spellId: e.id, size: _iconSize)
-            : Icon(Icons.shield_outlined, color: context.atlas.primary),
+        leading: EntryIcon(entry: e, size: _iconSize),
         title: Text(e.displayName(lang), style: TextStyle(color: context.atlas.textPrimary)),
         // Stato come parola nel sottotitolo (va a capo sul telefono) + icona a destra.
         subtitle: Text.rich(TextSpan(children: [

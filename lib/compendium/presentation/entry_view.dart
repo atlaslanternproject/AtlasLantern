@@ -12,7 +12,7 @@ import '../../core/theme/atlas_palette.dart';
 import '../../core/theme/atlas_spacing.dart';
 import '../../core/theme/atlas_typography.dart';
 import '../../core/widgets/cards/atlas_card.dart';
-import '../../core/widgets/icons/spell_icon.dart';
+import 'entry_icon.dart';
 import '../../features/settings/provider/regional_provider.dart';
 import '../domain/compendium_entry.dart';
 import 'entry_facts.dart';
@@ -41,10 +41,8 @@ class EntryView extends ConsumerWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       AtlasCard(
         child: Row(children: [
-          if (e.type == 'spell') ...[
-            SpellIcon(spellId: e.id, size: _iconSize),
-            const SizedBox(width: AtlasSpacing.md),
-          ],
+          EntryIcon(entry: e, size: _iconSize),
+          const SizedBox(width: AtlasSpacing.md),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(e.displayName(lang), style: AtlasText.sectionTitle.copyWith(color: context.atlas.textPrimary)),

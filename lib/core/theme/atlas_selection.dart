@@ -102,3 +102,30 @@ AtlasSelection _compute(AtlasPalette p) {
   final readable = p.readableOn(mid);
   return AtlasSelection(tint: selectionTintMin, title: readable, body: readable, icon: readable);
 }
+
+/// Opacità di riferimento di un segno "tipico" delle scene (prima di sceneStrength),
+/// usata per misurare quanto si vede la scena (test/scene_visibility_test.dart).
+const double sceneRefAlpha = 0.4;
+
+/// Contrasto minimo dei segni della scena sul fondo (temi scuro e chiaro).
+const double sceneMinContrast = 1.6;
+
+/// Contrasto di un segno tipico della scena sul fondo in cui si vede meno.
+double sceneMarkContrast(AtlasPalette p) => [p.background, p.backgroundSecondary]
+    .map((bg) => contrastRatio(p.textureInk.withValues(alpha: sceneRefAlpha * sceneStrength), bg))
+    .reduce((a, b) => a < b ? a : b);
+
+/// Inchiostro della scena nel tema chiaro (08/12/2026): gli accenti chiari (es.
+/// Paladino) sul fondo chiaro quasi non si vedevano. Si scurisce a passi del 2 %
+/// finché il segno tipico arriva a sceneMinContrast. Il testo resta sulle card piene.
+Color visibleSceneInk(AtlasPalette p) {
+  var out = p;
+  for (var i = 1; i <= 50 && sceneMarkContrast(out) < sceneMinContrast; i++) {
+    out = p.copyWith(textureInk: Color.lerp(p.textureInk, const Color(0xFF000000), i * 0.02));
+  }
+  return out.textureInk;
+}
+
+/// Maschera delle scene (non un colore che si vede): bianco pieno per disegnare una
+/// forma una volta sola e poi colorarla con l'inchiostro (scena dello Stregone).
+const Color sceneMask = Color(0xFFFFFFFF);

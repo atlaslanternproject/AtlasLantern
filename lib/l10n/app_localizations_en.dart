@@ -1171,6 +1171,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewFilterToFix => 'To fix';
 
   @override
+  String get reviewFilterAll => 'all';
+
+  @override
+  String get reviewFilterSource => 'Source';
+
+  @override
+  String reviewSourceName(String source) {
+    String _temp0 = intl.Intl.selectLogic(
+      source,
+      {
+        'srd52': 'SRD 5.2',
+        'privato': 'Private',
+        'homebrew': 'Homebrew',
+        'other': '$source',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewFilterClass => 'Class';
+
+  @override
+  String get reviewFilterMissingIt => 'Italian text missing';
+
+  @override
+  String reviewApproveAll(int count) {
+    return 'Approve all filtered ($count)';
+  }
+
+  @override
+  String get reviewApproveAllSubtitle => 'Only on this device, then \"Copy reviews\"';
+
+  @override
+  String reviewApproveAllTitle(int count) {
+    return 'Approve $count entries?';
+  }
+
+  @override
+  String reviewApproveAllMessage(int count) {
+    return 'The $count entries in the filtered list become approved. You can undo right after with \"Undo last multiple approval\".';
+  }
+
+  @override
+  String reviewUndoBatch(int count) {
+    return 'Undo last multiple approval ($count)';
+  }
+
+  @override
+  String get reviewUndoBatchSubtitle => 'The entries go back to how they were';
+
+  @override
   String get reviewSearchHint => 'Search in Italian or English, also by code';
 
   @override
@@ -1286,6 +1338,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devContrastItems => 'Game element icons';
+
+  @override
+  String get devContrastConditions => 'Condition icons';
 
   @override
   String get devContrastUi => 'Interface icons';
@@ -1543,6 +1598,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyWebOpenApp => 'Open AtlasLantern';
 
   @override
+  String get legalOpenPublic => 'Open the public version';
+
+  @override
   String get faqQ17 => 'Can I read the privacy notice without an account?';
 
   @override
@@ -1565,6 +1623,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA20 => 'The icons are drawn light for the dark theme: on a light background they would be hard to see. In the light theme the app uses a second version of the same icon, with the white parts in night blue and slightly darker colours. The drawing and its meaning stay the same.';
+
+  @override
+  String get faqQ21 => 'Does the animated background slow down my phone?';
+
+  @override
+  String get faqA21 => 'No: the scenes are light and redraw at most 30 times per second. If the phone struggles, the scene simplifies itself and moves less often, but the app stays smooth. With \"Reduce motion\" the background stays still.';
 
   @override
   String whatsNewTitle(String version) {
@@ -1680,6 +1744,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authErrorFillAll => 'Some fields are empty: fill in username, email and both passwords.';
+
+  @override
+  String get authErrorFieldEmpty => 'Fill in this field.';
 
   @override
   String get authErrorPasswordsMismatch => 'The two passwords are different: type the same one twice.';

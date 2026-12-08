@@ -90,6 +90,7 @@ ciascuno in `atlas_palette.dart`, reversibili.
   veri (`path_provider`): basta una classe nuova, il resto non cambia.
 
 ### 9. Testi delle condizioni vuoti — IN ATTESA del PDF SRD 5.2 in `risorse/database/` (08/12 sera: non c'è ancora)
+- 08/12 notte: ancora nessun PDF. Servono quelli dell'SRD 5.2.1 in inglese e in italiano (dndbeyond.com/srd, CC-BY 4.0): testi IT dal PDF italiano, EN dall'inglese, nostro nome + nome SRD tra gli alias, Crediti con le due attribuzioni.
 - Le 15 condizioni hanno codici ed effetti verificati sull'SRD 5.2 ma **testo vuoto**
   (IT ed EN): il testo SRD inglese esatto va copiato dal PDF ufficiale (la fonte letta
   stanotte non permetteva di copiarlo parola per parola). A schermo: "testo in arrivo".
@@ -188,3 +189,13 @@ pubblicazione (punto 1 qui sotto).
 - Alternative: protanopia scuro avviso #FFEFAE; tritanopia chiaro errore #460F0C (60 % più
   scuro). Nel tritanopia l'errore è quello normale (#FF5252 / #AF251D): nello scuro
   schiarirlo non basta mai, per questo la proposta cambia l'avviso.
+
+### 16. Unione in main e pacchetto .aab (08/12/2026 notte) — SERVE IL PROPRIETARIO
+- **Unione in main**: il prompt delle correzioni dava l'ok, ma il permesso del computer ha
+  bloccato il comando (`git merge` + `git push origin main`). Non l'ho aggirato. Il lavoro
+  continua su `feat/correzioni-prove-0812`, nato da `feat/database-motore` (che contiene
+  tutto fino alla v0.55.1). Per unire: dare il permesso a Claude, oppure da VS Code
+  unire `feat/database-motore` (o il branch più recente) in `main`.
+- **.aab**: `flutter build appbundle --release` dà ancora "keystore password was incorrect".
+  `android/key.properties` non è cambiato dal 07/12 alle 23:35: va scritta lì la password
+  giusta (storePassword e keyPassword), poi "riprova l'aab".

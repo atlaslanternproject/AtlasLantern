@@ -2,6 +2,22 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.56.0",
+      "date": "2026-12-08",
+      "it": [
+        "Registrazione: ogni errore compare sotto il suo campo e la password accetta qualunque carattere.",
+        "L'informativa privacy nell'app ha lo stesso aspetto della pagina pubblica, con il pulsante per aprirla.",
+        "Nel tema chiaro le scene degli stili si vedono meglio; le scene restano fluide anche sui telefoni meno potenti.",
+        "Le condizioni del compendio hanno le loro icone."
+      ],
+      "en": [
+        "Sign-up: each error appears under its own field and the password accepts any character.",
+        "The privacy notice in the app looks like the public page, with a button to open it.",
+        "In the light theme the style scenes are easier to see; the scenes stay smooth on less powerful phones too.",
+        "Compendium conditions have their own icons."
+      ]
+    },
+    {
       "version": "0.55.1",
       "date": "2026-12-08",
       "it": [

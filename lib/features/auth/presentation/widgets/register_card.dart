@@ -1,181 +1,175 @@
 // Riquadro di registrazione: username, email, password e conferma.
-// L'username si controlla con UsernameRules prima di creare l'account.
-// "Rimani connesso" (stesso componente del login) si salva prima di email e Google.
-// Dopo la registrazione naviga il router (verso la verifica dell'email).
+// Ogni errore compare SOTTO il suo campo (08/12/2026: prima un riquadro comune in
+// fondo faceva sembrare che l'errore dell'username venisse dalla password).
+// Controllo dei campi in domain/register_form_check.dart; la password accetta
+// qualunque carattere. Gli errori di Firebase vanno sotto il campo giusto (email
+// già usata → email, password debole → password); gli altri nel riquadro comune.
+// Suggerimenti di autocompletamento (username nuovo, email, password nuova) dentro
+// un AutofillGroup: il browser non mette la password nel campo sbagliato.
+// "Rimani connesso" si salva prima della registrazione. Dopo naviga il router.
 // Parte bassa (Google, Discord, "Hai già un account?") in register_social_footer.dart.
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import '../../../../core/theme/atlas_spacing.dart';
-import '../../../../core/theme/atlas_typography.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:atlaslantern_flutter/features/auth/providers/auth_controller.dart';
-import 'package:atlaslantern_flutter/features/profile/domain/username_rules.dart';
-import 'package:atlaslantern_flutter/features/profile/presentation/username_error_text.dart';
-import '../../data/remember_me_choice.dart';
-import 'register_social_footer.dart';
-import 'remember_me_checkbox.dart';
+import '../../../../core/theme/atlas_spacing.dart';
+import '../../../../core/theme/atlas_typography.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
 import '../../../../core/widgets/cards/atlas_card.dart';
 import '../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../../core/widgets/inputs/atlas_password_field.dart';
 import '../../../../core/widgets/inputs/atlas_text_field.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../profile/presentation/username_error_text.dart';
+import '../../data/remember_me_choice.dart';
+import '../../domain/register_form_check.dart';
+import '../../providers/auth_controller.dart';
+import 'register_social_footer.dart';
+import 'remember_me_checkbox.dart';
+
 class RegisterCard extends ConsumerStatefulWidget {
-  const RegisterCard({
-    super.key,
-  });
+  const RegisterCard({super.key});
+
   @override
   ConsumerState<RegisterCard> createState() => _RegisterCardState();
 }
+
 class _RegisterCardState extends ConsumerState<RegisterCard> {
-  final usernameController = TextEditingController();
-  final emailController = TextEditingController();
-  final passwordController = TextEditingController();
-  final confirmPasswordController = TextEditingController();
-  String? registerError;
-  String? registerErrorCode; // codice tecnico mostrato nel riquadro di errore
-  bool rememberMe = false;
+  final _c = {for (final f in RegisterField.values) f: TextEditingController()};
+  Map<RegisterField, String> _fieldErrors = {};
+  String? _error; // errori senza un campo (rete, server)
+  String? _errorCode; // codice tecnico mostrato nel riquadro di errore
+  bool _rememberMe = false;
+
   @override
   void dispose() {
-    usernameController.dispose();
-    emailController.dispose();
-    passwordController.dispose();
-    confirmPasswordController.dispose();
+    for (final c in _c.values) {
+      c.dispose();
+    }
     super.dispose();
   }
+
+  String _text(AppLocalizations l10n, RegisterProblem p) => switch (p) {
+        RegisterEmpty() => l10n.authErrorFieldEmpty,
+        RegisterMismatch() => l10n.authErrorPasswordsMismatch,
+        RegisterUsername(:final error) => usernameErrorText(l10n, error),
+      };
+
+  /// Toglie l'errore del campo appena si scrive.
+  void _edited(RegisterField f) {
+    if (_fieldErrors.containsKey(f) || _error != null) {
+      setState(() {
+        _fieldErrors = {..._fieldErrors}..remove(f);
+        _error = null;
+      });
+    }
+  }
+
+  Future<void> _submit() async {
+    final l10n = context.l10n;
+    final problems = checkRegisterForm(
+      username: _c[RegisterField.username]!.text,
+      email: _c[RegisterField.email]!.text,
+      password: _c[RegisterField.password]!.text,
+      confirm: _c[RegisterField.confirm]!.text,
+    );
+    setState(() {
+      _fieldErrors = {for (final e in problems.entries) e.key: _text(l10n, e.value)};
+      _error = null;
+      _errorCode = null;
+    });
+    if (problems.isNotEmpty) return;
+    try {
+      await saveRememberMeChoice(_rememberMe);
+      await ref.read(authControllerProvider).register(
+            username: _c[RegisterField.username]!.text,
+            email: _c[RegisterField.email]!.text,
+            password: _c[RegisterField.password]!.text,
+          );
+    } on FirebaseAuthException catch (e) {
+      debugPrint('ERRORE REGISTER: ${e.code}'); // solo il codice, mai i dati
+      if (!mounted) return;
+      final (field, text) = switch (e.code) {
+        'email-already-in-use' => (RegisterField.email, l10n.authErrorEmailInUse),
+        'invalid-email' => (RegisterField.email, l10n.authErrorRavenLost),
+        'weak-password' => (RegisterField.password, l10n.authErrorWeakPassword),
+        _ => (null, l10n.authErrorRegisterFailed),
+      };
+      setState(() {
+        if (field != null) {
+          _fieldErrors = {field: text};
+        } else {
+          _error = text;
+          _errorCode = 'auth/${e.code}';
+        }
+      });
+    } catch (e) {
+      // Errori non di Firebase Auth (es. rete): solo il tipo nel log.
+      debugPrint('ERRORE REGISTER: ${e.runtimeType}');
+      if (!mounted) return;
+      setState(() {
+        _error = l10n.authErrorRegisterFailed;
+        _errorCode = e.runtimeType.toString();
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    const gap = SizedBox(height: AtlasSpacing.md);
     return AtlasCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            context.l10n.authCreateAccount,
-            style: AtlasText.cardTitle.withTitleFont(context).copyWith(
-              color: context.atlas.textPrimary,
-            ),
-          ),
+      child: AutofillGroup(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text(l10n.authCreateAccount,
+              style: AtlasText.cardTitle.withTitleFont(context).copyWith(color: context.atlas.textPrimary)),
           const SizedBox(height: AtlasSpacing.lg),
           AtlasTextField(
-            hintText: context.l10n.authUsername,
-            controller: usernameController,
+            key: const ValueKey('register-username'),
+            hintText: l10n.authUsername,
+            controller: _c[RegisterField.username],
             prefixIcon: Icons.person_outline,
-            onChanged: (_) {
-              setState(() {
-                registerError = null;
-              });
-            },
+            autofillHints: const [AutofillHints.newUsername],
+            errorText: _fieldErrors[RegisterField.username],
+            onChanged: (_) => _edited(RegisterField.username),
           ),
-          const SizedBox(height: AtlasSpacing.md),
+          gap,
           AtlasTextField(
-            hintText: context.l10n.authEmail,
-            controller: emailController,
+            key: const ValueKey('register-email'),
+            hintText: l10n.authEmail,
+            controller: _c[RegisterField.email],
             keyboardType: TextInputType.emailAddress,
             prefixIcon: Icons.email_outlined,
-            onChanged: (_) {
-              setState(() {
-                registerError = null;
-              });
-            },
+            autofillHints: const [AutofillHints.email],
+            errorText: _fieldErrors[RegisterField.email],
+            onChanged: (_) => _edited(RegisterField.email),
           ),
-          const SizedBox(height: AtlasSpacing.md),
+          gap,
           AtlasPasswordField(
-            hintText: context.l10n.authPassword,
-            controller: passwordController,
+            key: const ValueKey('register-password'),
+            hintText: l10n.authPassword,
+            controller: _c[RegisterField.password],
+            autofillHints: const [AutofillHints.newPassword],
+            errorText: _fieldErrors[RegisterField.password],
+            onChanged: (_) => _edited(RegisterField.password),
           ),
-          const SizedBox(height: AtlasSpacing.md),
+          gap,
           AtlasPasswordField(
-           hintText: context.l10n.authConfirmPassword,
-            controller: confirmPasswordController,
+            key: const ValueKey('register-confirm'),
+            hintText: l10n.authConfirmPassword,
+            controller: _c[RegisterField.confirm],
+            autofillHints: const [AutofillHints.newPassword],
+            errorText: _fieldErrors[RegisterField.confirm],
+            onChanged: (_) => _edited(RegisterField.confirm),
           ),
-          RememberMeCheckbox(
-            value: rememberMe,
-            onChanged: (value) => setState(() => rememberMe = value),
-          ),
+          RememberMeCheckbox(value: _rememberMe, onChanged: (v) => setState(() => _rememberMe = v)),
           const SizedBox(height: AtlasSpacing.sm),
-          if (registerError != null) ...[
-            AtlasErrorBox(message: registerError!, code: registerErrorCode),
-            const SizedBox(height: AtlasSpacing.md),
-          ],
-          AtlasPrimaryButton(
-            text: context.l10n.authSignUp,
-            onPressed: () async {
-              setState(() {
-                registerError = null;
-                registerErrorCode = null;
-              });
-              if (usernameController.text.trim().isEmpty ||
-                  emailController.text.trim().isEmpty ||
-                  passwordController.text.isEmpty ||
-                  confirmPasswordController.text.isEmpty) {
-                setState(() {
-                  registerError =
-                      context.l10n.authErrorFillAll;
-                });
-                return;
-              }
-              if (passwordController.text !=
-                  confirmPasswordController.text) {
-                setState(() {
-                  registerError =
-                      context.l10n.authErrorPasswordsMismatch;
-                });
-                return;
-              }
-              // Username controllato PRIMA di creare l'account.
-              final usernameProblem =
-                  UsernameRules.check(usernameController.text);
-              if (usernameProblem != null) {
-                setState(() {
-                  registerError =
-                      usernameErrorText(context.l10n, usernameProblem);
-                });
-                return;
-              }
-              try {
-                await saveRememberMeChoice(rememberMe);
-                // Dopo la registrazione il router porta alla verifica dell'email.
-                await ref
-                    .read(authControllerProvider)
-                    .register(
-                      username: usernameController.text,
-                      email: emailController.text,
-                      password: passwordController.text,
-                    );
-              } on FirebaseAuthException catch (e) {
-                debugPrint(
-                  "ERRORE REGISTER: ${e.code}",
-                );
-                if (!context.mounted) return;
-                setState(() {
-                  registerErrorCode = 'auth/${e.code}';
-                  registerError = switch (e.code) {
-                    'email-already-in-use' =>
-                      context.l10n.authErrorEmailInUse,
-                    'weak-password' =>
-                      context.l10n.authErrorWeakPassword,
-                    'invalid-email' =>
-                      context.l10n.authErrorRavenLost,
-                    _ =>
-                      context.l10n.authErrorRegisterFailed,
-                  };
-                });
-              } catch (e) {
-                // Errori non di Firebase Auth (es. rete): solo il tipo nel log.
-                debugPrint("ERRORE REGISTER: ${e.runtimeType}");
-                if (!context.mounted) return;
-                setState(() {
-                  registerError =
-                      context.l10n.authErrorRegisterFailed;
-                  registerErrorCode = e.runtimeType.toString();
-                });
-              }
-            },
-          ),
+          if (_error != null) ...[AtlasErrorBox(message: _error!, code: _errorCode), gap],
+          AtlasPrimaryButton(text: l10n.authSignUp, onPressed: _submit),
           // Google, Discord e "Hai già un account?": register_social_footer.dart.
-          RegisterSocialFooter(rememberMe: rememberMe),
-        ],
+          RegisterSocialFooter(rememberMe: _rememberMe),
+        ]),
       ),
     );
   }

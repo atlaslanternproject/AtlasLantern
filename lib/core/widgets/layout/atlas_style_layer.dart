@@ -2,6 +2,7 @@
 // (pietra/pergamena, atlas_texture.dart) + scena animata dello stile (style_scenes/).
 // - Leggero: un solo ticker, ridisegno al massimo 30 volte al secondo, solo di questo
 //   strato (RepaintBoundary); fermo quando la pagina non si vede (TickerMode).
+// - Se il dispositivo fatica la scena si ridisegna meno spesso (scene_governor.dart).
 // - "Riduci animazioni" (Aspetto o dispositivo): scena disegnata una volta, ferma.
 // - Mai tocchi: IgnorePointer.
 // Per aggiungere uno stile: la scena nella mappa _scenes qui sotto.
@@ -13,6 +14,8 @@ import 'atlas_texture.dart';
 import 'style_scenes/scenes_a.dart';
 import 'style_scenes/scenes_b.dart';
 import 'style_scenes/scenes_c.dart';
+import 'style_scenes/scene_governor.dart';
+import 'style_scenes/scene_sorcerer.dart';
 import 'style_scenes/scenes_base.dart';
 import 'style_scenes/style_scene.dart';
 
@@ -38,8 +41,6 @@ final Map<String, StyleScene> _scenes = {
 /// una scena che si muove per sempre non lascerebbe mai "finire" le animazioni.
 bool atlasSceneAnimation = true;
 
-/// Intervallo minimo tra due disegni (30 al secondo bastano per uno sfondo lento).
-const Duration _frameGap = Duration(milliseconds: 33);
 
 class AtlasStyleLayer extends StatelessWidget {
   const AtlasStyleLayer({super.key, required this.style});
@@ -73,7 +74,11 @@ class _SceneViewState extends State<_SceneView> with SingleTickerProviderStateMi
   Duration _last = Duration.zero;
 
   void _tick(Duration now) {
-    if (now - _last < _frameGap) return;
+    // Intervallo dal regolatore: si allunga da solo se il dispositivo fatica.
+    final gap = SceneGovernor.instance.gapMs > widget.scene.frameGapMs
+        ? SceneGovernor.instance.gapMs
+        : widget.scene.frameGapMs;
+    if ((now - _last).inMilliseconds < gap) return;
     _last = now;
     _time.value = sceneStillTime + now.inMicroseconds / 1000;
   }
@@ -86,6 +91,7 @@ class _SceneViewState extends State<_SceneView> with SingleTickerProviderStateMi
       _ticker.stop();
       _time.value = sceneStillTime;
     } else if (!still && !_ticker.isActive) {
+      SceneGovernor.instance.ensureListening();
       _ticker.start();
     }
   }

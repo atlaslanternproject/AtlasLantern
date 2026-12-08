@@ -6,6 +6,7 @@
 //   PRIVACY_UPDATE=1 flutter test test/privacy_web_page_test.dart
 // e lo stesso test fallisce se testi e pagina non coincidono più.
 // Aspetto in stile Atlas (logo, caratteri, texture, card): privacy_web_style.dart.
+import 'legal_sections.dart';
 import 'privacy_web_style.dart';
 
 /// Testi di una lingua (dai file di traduzione).
@@ -50,27 +51,20 @@ ${_article(en)}
 ''';
 }
 
-/// Testo con righe e paragrafi → HTML. Prima riga = titolo; un blocco che inizia con
-/// una riga breve senza punto finale = titoletto; righe con "•" = elenco.
+/// Testo → HTML, con la stessa divisione in sezioni della pagina nell'app
+/// (legal_sections.dart).
 String _article(PrivacyWebTexts t) {
-  final blocks = t.body.split('\n\n');
+  final doc = parseLegalText(t.body);
   final out = StringBuffer('<article id="${t.lang}" lang="${t.lang}">\n');
-  for (var i = 0; i < blocks.length; i++) {
-    final lines = blocks[i].split('\n');
-    if (i == 0) {
-      out.writeln('<h1>${_esc(lines.first)}</h1>');
-      lines.removeAt(0);
-    } else if (lines.length > 1 && !lines.first.trimRight().endsWith('.')) {
-      out.writeln('<h2>${_esc(lines.first)}</h2>');
-      lines.removeAt(0);
-    }
+  out.writeln('<h1>${_esc(doc.title)}</h1>');
+  for (final s in doc.sections) {
+    if (s.heading != null) out.writeln('<h2>${_esc(s.heading!)}</h2>');
     var inList = false;
-    for (final line in lines) {
-      final item = line.startsWith('• ');
-      if (item && !inList) out.writeln('<ul>');
-      if (!item && inList) out.writeln('</ul>');
-      inList = item;
-      out.writeln(item ? '<li>${_esc(line.substring(2))}</li>' : '<p>${_esc(line)}</p>');
+    for (final line in s.lines) {
+      if (line.bullet && !inList) out.writeln('<ul>');
+      if (!line.bullet && inList) out.writeln('</ul>');
+      inList = line.bullet;
+      out.writeln(line.bullet ? '<li>${_esc(line.text)}</li>' : '<p>${_esc(line.text)}</p>');
     }
     if (inList) out.writeln('</ul>');
   }
@@ -83,3 +77,6 @@ String _esc(String s) => s
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
+
+/// Indirizzo della pagina pubblica (pulsante "Apri la versione pubblica" nell'app).
+const String privacyPublicUrl = 'https://atlaslantern.web.app/privacy';

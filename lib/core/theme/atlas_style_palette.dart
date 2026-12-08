@@ -32,7 +32,8 @@ Color ensureContrast(Color c, List<Color> on, {required bool darken}) {
 /// la scena non passa sotto il testo, atlas_selection.dart).
 AtlasPalette styledPalette(AtlasPalette base, AtlasStyle style, {required bool light}) {
   final p = _tinted(base, style, light: light);
-  return p.copyWith(surface: coveredSurface(p));
+  // Nel chiaro l'inchiostro della scena si scurisce finché la scena si vede.
+  return p.copyWith(surface: coveredSurface(p), textureInk: light ? visibleSceneInk(p) : null);
 }
 
 AtlasPalette _tinted(AtlasPalette base, AtlasStyle style, {required bool light}) {

@@ -5,6 +5,7 @@
 // Nomi dal compendio nella lingua scelta; chip da 48 px; colori dal tema.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../../compendium/presentation/entry_icon.dart';
 import '../../../../../compendium/providers/compendium_providers.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_palette.dart';
@@ -32,6 +33,7 @@ class RollConditionsDev extends ConsumerWidget {
           if (Condition.values.where((c) => c.name == e.data['code']).firstOrNull case final c?)
             FilterChip(
               materialTapTargetSize: MaterialTapTargetSize.padded, // area da 48 px
+              avatar: EntryIcon(entry: e, size: 24),
               label: Text(e.displayName(lang)),
               selected: selected.contains(c),
               onSelected: (on) => onChanged(on ? {...selected, c} : ({...selected}..remove(c))),

@@ -21,6 +21,10 @@ abstract class StyleScene {
   /// Disegna la scena all'istante [t] (ms) con l'inchiostro [ink] e i colori in più
   /// dello stile [extra] (scintille, riflessi: AtlasStyle.extra).
   void paint(Canvas canvas, Size size, double t, Color ink, bool light, List<Color> extra);
+
+  /// Intervallo minimo tra due disegni di QUESTA scena (ms). Le scene lente e pesanti
+  /// possono disegnarsi meno spesso (es. Stregone: 66 = 15 al secondo).
+  int get frameGapMs => 33;
 }
 
 /// [c] con opacità [a] × sceneStrength.

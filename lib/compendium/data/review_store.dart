@@ -42,9 +42,14 @@ class EntryReview {
 const String _key = 'compendium.reviews';
 
 class ReviewsController extends Notifier<Map<String, EntryReview>> {
+  /// Caricamento dal dispositivo: OGNI modifica lo aspetta (08/12/2026). Prima una
+  /// revisione fatta subito dopo l'apertura veniva salvata da sola (cancellando le
+  /// altre) e poi sovrascritta dal caricamento: l'approvata "spariva".
+  late Future<void> _ready;
+
   @override
   Map<String, EntryReview> build() {
-    _load();
+    _ready = _load();
     return const {};
   }
 
@@ -53,18 +58,43 @@ class ReviewsController extends Notifier<Map<String, EntryReview>> {
     if (raw == null) return;
     try {
       final m = jsonDecode(raw) as Map;
+      // Le modifiche fatte nel frattempo (se ce ne sono) vincono su quelle salvate.
       state = {
         for (final MapEntry(:key, :value) in m.entries) key as String: ?EntryReview.fromJson(value),
+        ...state,
       };
     } catch (_) {
       // dati rovinati: si riparte da zero senza bloccare la pagina
     }
   }
 
-  Future<void> set(String id, String status, {String? note, DateTime? now}) =>
-      _save({...state, id: EntryReview(status: status, note: note, at: now ?? DateTime.now())});
+  Future<void> set(String id, String status, {String? note, DateTime? now}) async {
+    await _ready;
+    await _save({...state, id: EntryReview(status: status, note: note, at: now ?? DateTime.now())});
+  }
 
-  Future<void> remove(String id) => _save({...state}..remove(id));
+  /// Stesso stato a più voci insieme (Approva tutti i filtrati). Restituisce lo stato
+  /// di prima di ogni voce (null = nessuna revisione) per poter annullare.
+  Future<Map<String, EntryReview?>> setMany(Iterable<String> ids, String status, {DateTime? now}) async {
+    await _ready;
+    final before = {for (final id in ids) id: state[id]};
+    final at = now ?? DateTime.now();
+    await _save({...state, for (final id in ids) id: EntryReview(status: status, at: at)});
+    return before;
+  }
+
+  /// Rimette le voci com'erano (annulla l'ultima approvazione multipla).
+  Future<void> restore(Map<String, EntryReview?> before) async {
+    await _ready;
+    final next = {...state};
+    before.forEach((id, r) => r == null ? next.remove(id) : next[id] = r);
+    await _save(next);
+  }
+
+  Future<void> remove(String id) async {
+    await _ready;
+    await _save({...state}..remove(id));
+  }
 
   Future<void> _save(Map<String, EntryReview> next) async {
     state = next;

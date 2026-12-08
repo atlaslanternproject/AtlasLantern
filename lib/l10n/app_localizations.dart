@@ -2321,6 +2321,72 @@ abstract class AppLocalizations {
   /// **'To fix'**
   String get reviewFilterToFix;
 
+  /// No description provided for @reviewFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'all'**
+  String get reviewFilterAll;
+
+  /// No description provided for @reviewFilterSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get reviewFilterSource;
+
+  /// No description provided for @reviewSourceName.
+  ///
+  /// In en, this message translates to:
+  /// **'{source, select, srd52{SRD 5.2} privato{Private} homebrew{Homebrew} other{{source}}}'**
+  String reviewSourceName(String source);
+
+  /// No description provided for @reviewFilterClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get reviewFilterClass;
+
+  /// No description provided for @reviewFilterMissingIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Italian text missing'**
+  String get reviewFilterMissingIt;
+
+  /// No description provided for @reviewApproveAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve all filtered ({count})'**
+  String reviewApproveAll(int count);
+
+  /// No description provided for @reviewApproveAllSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on this device, then \"Copy reviews\"'**
+  String get reviewApproveAllSubtitle;
+
+  /// No description provided for @reviewApproveAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve {count} entries?'**
+  String reviewApproveAllTitle(int count);
+
+  /// No description provided for @reviewApproveAllMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The {count} entries in the filtered list become approved. You can undo right after with \"Undo last multiple approval\".'**
+  String reviewApproveAllMessage(int count);
+
+  /// No description provided for @reviewUndoBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo last multiple approval ({count})'**
+  String reviewUndoBatch(int count);
+
+  /// No description provided for @reviewUndoBatchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The entries go back to how they were'**
+  String get reviewUndoBatchSubtitle;
+
   /// No description provided for @reviewSearchHint.
   ///
   /// In en, this message translates to:
@@ -2512,6 +2578,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Game element icons'**
   String get devContrastItems;
+
+  /// No description provided for @devContrastConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition icons'**
+  String get devContrastConditions;
 
   /// No description provided for @devContrastUi.
   ///
@@ -2939,6 +3011,12 @@ abstract class AppLocalizations {
   /// **'Open AtlasLantern'**
   String get privacyWebOpenApp;
 
+  /// No description provided for @legalOpenPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the public version'**
+  String get legalOpenPublic;
+
   /// No description provided for @faqQ17.
   ///
   /// In en, this message translates to:
@@ -2986,6 +3064,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The icons are drawn light for the dark theme: on a light background they would be hard to see. In the light theme the app uses a second version of the same icon, with the white parts in night blue and slightly darker colours. The drawing and its meaning stay the same.'**
   String get faqA20;
+
+  /// No description provided for @faqQ21.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the animated background slow down my phone?'**
+  String get faqQ21;
+
+  /// No description provided for @faqA21.
+  ///
+  /// In en, this message translates to:
+  /// **'No: the scenes are light and redraw at most 30 times per second. If the phone struggles, the scene simplifies itself and moves less often, but the app stays smooth. With \"Reduce motion\" the background stays still.'**
+  String get faqA21;
 
   /// No description provided for @whatsNewTitle.
   ///
@@ -3208,6 +3298,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some fields are empty: fill in username, email and both passwords.'**
   String get authErrorFillAll;
+
+  /// No description provided for @authErrorFieldEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in this field.'**
+  String get authErrorFieldEmpty;
 
   /// No description provided for @authErrorPasswordsMismatch.
   ///

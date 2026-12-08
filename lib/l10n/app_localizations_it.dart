@@ -1171,6 +1171,58 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reviewFilterToFix => 'Da correggere';
 
   @override
+  String get reviewFilterAll => 'tutti';
+
+  @override
+  String get reviewFilterSource => 'Fonte';
+
+  @override
+  String reviewSourceName(String source) {
+    String _temp0 = intl.Intl.selectLogic(
+      source,
+      {
+        'srd52': 'SRD 5.2',
+        'privato': 'Privato',
+        'homebrew': 'Homebrew',
+        'other': '$source',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewFilterClass => 'Classe';
+
+  @override
+  String get reviewFilterMissingIt => 'Testo italiano mancante';
+
+  @override
+  String reviewApproveAll(int count) {
+    return 'Approva tutti quelli filtrati ($count)';
+  }
+
+  @override
+  String get reviewApproveAllSubtitle => 'Solo su questo dispositivo, poi \"Copia le revisioni\"';
+
+  @override
+  String reviewApproveAllTitle(int count) {
+    return 'Approvare $count voci?';
+  }
+
+  @override
+  String reviewApproveAllMessage(int count) {
+    return 'Le $count voci dell\'elenco filtrato diventano approvate. Puoi annullare subito dopo con \"Annulla l\'ultima approvazione multipla\".';
+  }
+
+  @override
+  String reviewUndoBatch(int count) {
+    return 'Annulla l\'ultima approvazione multipla ($count)';
+  }
+
+  @override
+  String get reviewUndoBatchSubtitle => 'Le voci tornano com\'erano prima';
+
+  @override
   String get reviewSearchHint => 'Cerca in italiano o in inglese, anche per codice';
 
   @override
@@ -1286,6 +1338,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get devContrastItems => 'Icone degli elementi di gioco';
+
+  @override
+  String get devContrastConditions => 'Icone delle condizioni';
 
   @override
   String get devContrastUi => 'Icone dell\'interfaccia';
@@ -1543,6 +1598,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get privacyWebOpenApp => 'Apri AtlasLantern';
 
   @override
+  String get legalOpenPublic => 'Apri la versione pubblica';
+
+  @override
   String get faqQ17 => 'Posso leggere l\'informativa privacy senza account?';
 
   @override
@@ -1565,6 +1623,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA20 => 'Le icone sono disegnate chiare per il tema scuro: sul fondo chiaro si leggerebbero male. Nel tema chiaro l\'app usa una seconda versione della stessa icona, con le parti bianche in blu notte e i colori un po\' più scuri. Il disegno e il significato non cambiano.';
+
+  @override
+  String get faqQ21 => 'Lo sfondo animato rallenta il telefono?';
+
+  @override
+  String get faqA21 => 'No: le scene sono leggere e si ridisegnano al massimo 30 volte al secondo. Se il telefono fatica, la scena si semplifica da sola e si muove meno spesso, ma l\'app resta fluida. Con \"Riduci animazioni\" lo sfondo resta fermo.';
 
   @override
   String whatsNewTitle(String version) {
@@ -1680,6 +1744,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get authErrorFillAll => 'Mancano dei campi: compila username, email e le due password.';
+
+  @override
+  String get authErrorFieldEmpty => 'Compila questo campo.';
 
   @override
   String get authErrorPasswordsMismatch => 'Le due password sono diverse: riscrivile uguali.';

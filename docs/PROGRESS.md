@@ -941,3 +941,23 @@ Piano dei sotto-passi:
 ### v0.55.1 — Daltonismo: valori approvati (n. 13) + controllo ΔE
 - Protanopia/deuteranopia chiaro: successo #195BA1, errore #5E0B16, avviso #6B5800; acromatopsia scuro: errore #8F8F8F. Prove riattivate. Icone degli oggetti nell'app: confermato (n. 14).
 - Nuovo `test/color_vision_delta_test.dart` (simulazione Machado 2009, ΔE CIEDE2000 ≥ 20): 4 casi errore–avviso in attesa (DA-CONFERMARE n. 15, prove saltate).
+
+### v0.56.0 — Correzioni dalle prove del 08/12 (branch feat/correzioni-prove-0812)
+- Valutazione: tutto esisteva; moduli condivisi nuovi solo dove servivano (errore sotto il campo `atlas_field_error.dart`, testo legale diviso in sezioni `core/legal/legal_sections.dart`, icona della voce `compendium/presentation/entry_icon.dart`, regolatore delle scene `style_scenes/scene_governor.dart`).
+- Registrazione: il controllo guardava già solo l'username, ma l'errore compariva nel riquadro comune in fondo e mancavano i suggerimenti di autocompletamento (il browser poteva mettere la password altrove). Ora ogni errore è sotto il suo campo, la password accetta qualunque carattere, `AutofillGroup` con username/email/password nuova. Test: `register_form_test.dart`.
+- Icone delle condizioni: `EntryIcon` (icona = ID della voce) nella revisione, nella scheda, nel tiro di prova e nella pagina di prova. Test: `compendium/entry_icons_test.dart`.
+- Informativa nell'app con titolo e data, sezioni in card, "Apri la versione pubblica"; stessa divisione della pagina pubblica; test `privacy_in_app_test.dart`.
+- Scene nel tema chiaro: inchiostro scurito finché il segno tipico arriva a 1,6 (prima 1,00–1,57; nello scuro 1,67–2,35). Foto in `risorse/verifica_08-12/scene_chiaro/`. Test `scene_visibility_test.dart`.
+- Fluidità: regola in CLAUDE.md; regolatore che rallenta la scena se i fotogrammi sono lenti; Stregone disegnato da un'immagine (prima 53–56 fps con la CPU ×4, ora 60). Tabella: `risorse/verifica_08-12/fluidita.md`.
+- Revisione compendio: bug dell'approvata che spariva (revisione salvata prima del caricamento → sovrascritta); filtri fonte/livello/scuola/classe/testo italiano mancante; "Approva tutti quelli filtrati" con conferma e annulla. Test `compendium/review_filters_test.dart`.
+- Non fatti: unione in main (bloccata dal permesso del computer) e .aab (password ancora sbagliata in key.properties): DA-CONFERMARE n. 16. PDF SRD 5.2.1 non presenti (n. 9). FAQ 21.
+
+### Prove da rifare (correzioni del 08/12)
+1. Registrazione con una password con simboli (es. "!", "?", spazio): nessun errore sull'username, poi arriva l'email di verifica.
+2. Registrazione con un username sbagliato: l'errore compare sotto il campo Username.
+3. Modalità sviluppatore > Prova icone e contrasti: le condizioni hanno le loro icone (anche in Revisione compendio e nel tiro di prova).
+4. Impostazioni > Dati e privacy > Informativa: titolo con la data, sezioni in card, "Apri la versione pubblica" apre /privacy.
+5. Tema chiaro con lo stile Paladino: la scena (scudo, scintille) si vede tra le card.
+6. Stile Stregone sul telefono: le scaglie si muovono fluide.
+7. Revisione compendio: approva una voce, chiudi e riapri: resta tra le approvate.
+8. Revisione compendio: filtra (es. Livello 1 + Mago), "Approva tutti quelli filtrati", poi "Annulla".
