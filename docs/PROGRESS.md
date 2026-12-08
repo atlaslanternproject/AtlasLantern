@@ -874,3 +874,9 @@ Piano dei sotto-passi:
 - Le prove automatiche fermano le scene (`test/flutter_test_config.dart`), altrimenti `pumpAndSettle` non finisce mai.
 - Nomi delle classi: stessa lista del compendio (`compClassName`, aggiunte le 4 classi senza incantesimi). Decisione prudente su Pietra/Pergamena: DA-CONFERMARE n. 11.
 - Test: `test/style_test.dart` (contrasti di ogni stile, colori con significato invariati, precedenza dell'accessibilità, scelte salvate). Controlli: analyze ok, test ok, IT/EN ok, diff --check ok.
+
+
+### v0.51.0 — Stili per classe, passo 2: Barbaro, Bardo, Chierico, Druido
+- Valutazione: solo dati (`atlas_style.dart`) + scene (`style_scenes/scenes_a.dart`) sul sistema del passo 1, nessun modulo nuovo. Colori e movimenti dall'anteprima approvata, riscritti in funzione del tempo.
+- Contrasti (tutti ≥ 4,5, tabella da `STYLE_TABLE=1 flutter test test/style_test.dart`) e foto scuro/chiaro in `risorse/stili_classe_08-12/`.
+- Controlli: analyze ok, test ok, IT/EN ok, diff --check ok.

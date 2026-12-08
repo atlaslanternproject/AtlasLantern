@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.51.0",
+      "date": "2026-12-08",
+      "it": [
+        "Nuovi stili in Aspetto: Barbaro (braci e graffi), Bardo (onde e note), Chierico (raggi di luce) e Druido (rami e foglie). Ognuno cambia sfondo animato e colore d'accento, nel tema scuro e chiaro."
+      ],
+      "en": [
+        "New styles in Appearance: Barbarian (embers and claw marks), Bard (waves and notes), Cleric (rays of light) and Druid (vines and leaves). Each changes the animated background and accent colour, in dark and light theme."
+      ]
+    },
+    {
       "version": "0.50.0",
       "date": "2026-12-08",
       "it": [

@@ -10,6 +10,7 @@ import 'package:flutter/scheduler.dart';
 import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_style.dart';
 import 'atlas_texture.dart';
+import 'style_scenes/scenes_a.dart';
 import 'style_scenes/scenes_base.dart';
 import 'style_scenes/style_scene.dart';
 
@@ -17,6 +18,10 @@ import 'style_scenes/style_scene.dart';
 final Map<String, StyleScene> _scenes = {
   textureParchment: ParchmentScene(),
   textureStone: StoneScene(),
+  styleBarbarian: BarbarianScene(),
+  styleBard: BardScene(),
+  styleCleric: ClericScene(),
+  styleDruid: DruidScene(),
 };
 
 /// false = scene sempre ferme. Solo per le prove automatiche (test/flutter_test_config.dart):

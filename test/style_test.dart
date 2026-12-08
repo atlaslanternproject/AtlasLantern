@@ -72,6 +72,7 @@ void main() {
   });
 
   tearDownAll(() {
-    if (Platform.environment['STYLE_TABLE'] == '1') stdout.write(table);
+    // ignore: avoid_print
+    if (Platform.environment['STYLE_TABLE'] == '1') print(table);
   });
 }

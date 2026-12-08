@@ -43,6 +43,22 @@ const List<AtlasStyle> atlasStyles = [
   AtlasStyle(textureParchment, texture: textureParchment),
   AtlasStyle(textureStone, texture: textureStone),
   AtlasStyle(textureNone),
+  AtlasStyle(styleBarbarian,
+      accent: Color(0xFFFF7A3D),
+      dark: [Color(0xFF2E140C), Color(0xFF120806)],
+      light: [Color(0xFFF6E6DD), Color(0xFFEBCDBE)]),
+  AtlasStyle(styleBard,
+      accent: Color(0xFFF08BD8),
+      dark: [Color(0xFF2A1430), Color(0xFF110814)],
+      light: [Color(0xFFF6E7F3), Color(0xFFEBCFE5)]),
+  AtlasStyle(styleCleric,
+      accent: Color(0xFFF3E6B8),
+      dark: [Color(0xFF26231A), Color(0xFF0F0E0A)],
+      light: [Color(0xFFFAF6E8), Color(0xFFEEE5C8)]),
+  AtlasStyle(styleDruid,
+      accent: Color(0xFF8FE08A),
+      dark: [Color(0xFF12301A), Color(0xFF07120A)],
+      light: [Color(0xFFE9F5E6), Color(0xFFD3EACD)]),
 ];
 
 /// Stile da un codice salvato; se sconosciuto → Pergamena (il predefinito).

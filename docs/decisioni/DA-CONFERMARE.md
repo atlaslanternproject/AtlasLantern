@@ -142,3 +142,14 @@ pubblicazione (punto 1 qui sotto).
 3. Carica `manifest.json` e i pacchetti in Storage, in `compendium/privato/`.
 4. Metti `FeatureFlags.groupListPublished = true` e aggiungi gli username dalla
    Modalità sviluppatore > Lista del gruppo.
+
+### 11. Stili per classe: Pietra e Pergamena tengono i colori di Atlas (08/12/2026 sera)
+- Nell'anteprima approvata Pietra ha l'accento #8FCBFF e Pergamena #C9A86A (oro chiaro)
+  e uno sfondo un po' diverso. Scelta più prudente: Pietra, Pergamena e Nessuno
+  **tengono la palette approvata** (blu Atlas, sfondo notte) e ricevono solo la scena
+  animata dell'anteprima (polvere / righe che ondeggiano). Motivi: il loro aspetto è già
+  approvato e "l'oro resta solo per le cose rare". Le 12 classi usano invece accento e
+  sfondo dell'anteprima.
+- Il campo salvato resta `texture` (stesso nome di prima): le scelte già salvate valgono.
+- Reversibile: per dare a Pietra/Pergamena i colori dell'anteprima basta mettere
+  `accent`, `dark` e `light` nelle loro righe di `lib/core/theme/atlas_style.dart`.
