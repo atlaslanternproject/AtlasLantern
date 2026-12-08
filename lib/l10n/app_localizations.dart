@@ -2417,6 +2417,72 @@ abstract class AppLocalizations {
   /// **'The compendium did not load: a pack is damaged. The rest of the app works; run the compendium script again and republish.'**
   String get reviewLoadError;
 
+  /// No description provided for @devGroupList.
+  ///
+  /// In en, this message translates to:
+  /// **'Group list'**
+  String get devGroupList;
+
+  /// No description provided for @devGroupListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can download the private compendium content (non-SRD)'**
+  String get devGroupListSubtitle;
+
+  /// No description provided for @devGroupListComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Available once we publish together the Firestore and Storage rules and the server function (DA-CONFERMARE no. 10).'**
+  String get devGroupListComingSoon;
+
+  /// No description provided for @groupAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Username to add'**
+  String get groupAddHint;
+
+  /// No description provided for @groupAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get groupAdd;
+
+  /// No description provided for @groupRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from the list'**
+  String groupRemove(String name);
+
+  /// No description provided for @groupEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody on the list: add your group\'s usernames.'**
+  String get groupEmpty;
+
+  /// No description provided for @groupErrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This username does not exist: check the spelling (without @) and try again.'**
+  String get groupErrNotFound;
+
+  /// No description provided for @groupErrBadUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid username: 3 to 20 characters, only letters, numbers and _.'**
+  String get groupErrBadUsername;
+
+  /// No description provided for @groupErrNotOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner can change the list: turn developer mode on again with your account.'**
+  String get groupErrNotOwner;
+
+  /// No description provided for @groupErrGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'The list was not updated, maybe because of the connection: check the internet and try again.'**
+  String get groupErrGeneric;
+
   /// No description provided for @compItalianComing.
   ///
   /// In en, this message translates to:

@@ -1240,6 +1240,41 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reviewLoadError => 'Il compendio non si è caricato: un pacchetto è rovinato. Il resto dell\'app funziona; rilancia lo script del compendio e pubblica di nuovo.';
 
   @override
+  String get devGroupList => 'Lista del gruppo';
+
+  @override
+  String get devGroupListSubtitle => 'Chi può scaricare i contenuti privati del compendio (fuori SRD)';
+
+  @override
+  String get devGroupListComingSoon => 'Arriva quando pubblichiamo insieme le regole di Firestore e Storage e la funzione sul server (DA-CONFERMARE n. 10).';
+
+  @override
+  String get groupAddHint => 'Username da aggiungere';
+
+  @override
+  String get groupAdd => 'Aggiungi';
+
+  @override
+  String groupRemove(String name) {
+    return 'Togli $name dalla lista';
+  }
+
+  @override
+  String get groupEmpty => 'Nessuno nella lista: aggiungi gli username del tuo gruppo.';
+
+  @override
+  String get groupErrNotFound => 'Questo username non esiste: controlla come è scritto (senza @) e riprova.';
+
+  @override
+  String get groupErrBadUsername => 'Username non valido: da 3 a 20 caratteri, solo lettere, numeri e _.';
+
+  @override
+  String get groupErrNotOwner => 'Solo il proprietario può cambiare la lista: riattiva la modalità sviluppatore con il tuo account.';
+
+  @override
+  String get groupErrGeneric => 'La lista non si è aggiornata, forse per la connessione: controlla internet e riprova.';
+
+  @override
   String get compItalianComing => 'Testo italiano in arrivo. Intanto ecco il testo inglese dell\'SRD 5.2:';
 
   @override

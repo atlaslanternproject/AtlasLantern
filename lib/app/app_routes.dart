@@ -31,5 +31,6 @@ class AppRoutes {
   // Revisione compendio (modalità sviluppatore, 08/12/2026).
   static const String compendiumReview = '/settings/developer/compendium';
   static String compendiumReviewEntry(String id) => '$compendiumReview/$id';
+  static const String groupList = '/settings/developer/group';
   static const String permissionsSettings = '/settings/permissions';
 }

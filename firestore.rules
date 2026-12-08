@@ -103,6 +103,16 @@ service cloud.firestore {
       allow update: if false;
     }
 
+    // LISTA DEL GRUPPO (Questionario 9, 08/12/2026 — DA PUBBLICARE solo con ok):
+    // chi c'è può scaricare il pacchetto privato del compendio (storage.rules).
+    // Ognuno legge SOLO il proprio documento (per sapere se è nel gruppo);
+    // nessuno scrive dall'app: aggiunte e rimozioni solo dal server (funzioni
+    // groupAdd/groupRemove, solo per il proprietario).
+    match /groupMembers/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
     // Tutto il resto: chiuso
     match /{document=**} {
       allow read, write: if false;

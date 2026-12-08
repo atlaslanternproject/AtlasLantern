@@ -3,10 +3,12 @@
 // Se una prova fallisce: controllare ../../storage.rules.
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
 import { ref, uploadBytes, getBytes, deleteObject } from 'firebase/storage';
+import { doc, setDoc } from 'firebase/firestore';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const rulesPath = fileURLToPath(new URL('../../storage.rules', import.meta.url));
+const fsRulesPath = fileURLToPath(new URL('../../firestore.rules', import.meta.url));
 const results = [];
 async function check(name, expectOk, fn) {
   try {
@@ -20,6 +22,8 @@ async function check(name, expectOk, fn) {
 const env = await initializeTestEnvironment({
   projectId: 'demo-atlas',
   storage: { host: '127.0.0.1', port: 9199, rules: readFileSync(rulesPath, 'utf8') },
+  // Firestore serve alle regole del pacchetto privato (lista del gruppo).
+  firestore: { host: '127.0.0.1', port: 8085, rules: readFileSync(fsRulesPath, 'utf8') },
 });
 const st = (uid) => env.authenticatedContext(uid).storage();
 const anon = env.unauthenticatedContext().storage();
@@ -49,6 +53,24 @@ await check('S10. cancello il ritratto di un altro', false,
   () => deleteObject(avatar(st('u2'), 'u1')));
 await check('S11. cancello il mio ritratto', true,
   () => deleteObject(avatar(st('u1'), 'u1')));
+// --- Pacchetto privato del compendio (08/12/2026): solo la lista del gruppo ---
+const priv = (s) => ref(s, 'compendium/privato/spells_privato.json');
+await env.withSecurityRulesDisabled(async (ctx) => {
+  await setDoc(doc(ctx.firestore(), 'groupMembers', 'g1'), { username: 'amico', addedAt: 1 });
+  await uploadBytes(priv(ctx.storage()), new TextEncoder().encode('{}'), { contentType: 'application/json' });
+});
+await check('S12. chi è nella lista del gruppo scarica il pacchetto privato', true,
+  () => getBytes(priv(st('g1'))));
+await check('S13. chi NON è nella lista non lo scarica', false,
+  () => getBytes(priv(st('u2'))));
+await check('S14. senza accesso non lo scarica', false,
+  () => getBytes(priv(anon)));
+await check('S15. nemmeno chi è nella lista può caricarlo o cambiarlo', false,
+  () => uploadBytes(priv(st('g1')), new TextEncoder().encode('{}'), { contentType: 'application/json' }));
+await check("S16. nessuno lo cancella dall'app", false,
+  () => deleteObject(priv(st('g1'))));
+await check('S17. altri file in compendium/ restano chiusi', false,
+  () => getBytes(ref(st('g1'), 'compendium/altro.json')));
 await env.cleanup();
 
 for (const [state, name] of results) console.log(state, name);

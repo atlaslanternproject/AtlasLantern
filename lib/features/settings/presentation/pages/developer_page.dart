@@ -85,6 +85,15 @@ class DeveloperPage extends ConsumerWidget {
           subtitle: l10n.devCompendiumReviewSubtitle,
           onTap: () => context.push(AppRoutes.compendiumReview),
         ),
+        // Lista del gruppo (08/12/2026): spenta finché regole e funzione non sono pubblicate.
+        AtlasSettingsCard(
+          icon: Icons.groups_outlined,
+          title: l10n.devGroupList,
+          subtitle: l10n.devGroupListSubtitle,
+          comingSoon: !FeatureFlags.groupListPublished,
+          comingSoonMessage: l10n.devGroupListComingSoon,
+          onTap: () => context.push(AppRoutes.groupList),
+        ),
         AtlasSettingsCard(
           iconAsset: AtlasIcons.setNewVersion,
           title: l10n.devTestWhatsNew,

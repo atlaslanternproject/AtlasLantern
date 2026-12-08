@@ -1,16 +1,20 @@
 // COMPENDIO — provider (08/12/2026):
 // - compendiumProvider: carica i pacchetti una volta (asset + salvati sul dispositivo)
 //   e poi, solo nell'app installata, controlla gli aggiornamenti (max 1 al giorno);
+//   con un accesso e la lista del gruppo pubblicata, anche il pacchetto privato;
 // - visibleCompendiumProvider: voci approvate; in modalità sviluppatore anche le bozze;
 // - compendiumSearchProvider: indice di ricerca IT + EN + alias + ID.
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
+import '../../core/config/feature_flags.dart';
+import '../../features/settings/data/account_preferences_sync.dart';
 import '../../features/settings/provider/dev_mode_provider.dart';
 import '../data/compendium_repository.dart';
 import '../data/pack_store.dart';
 import '../data/pack_updater.dart';
+import '../data/private_pack.dart';
 import '../domain/compendium_entry.dart';
 import '../domain/search_index.dart';
 
@@ -18,10 +22,14 @@ final packStoreProvider = Provider<PackStore>((ref) => PrefsPackStore());
 
 final compendiumProvider = FutureProvider<CompendiumData>((ref) async {
   final store = ref.watch(packStoreProvider);
+  final uid = ref.watch(preferencesUidProvider);
   final data = await CompendiumRepository(loadAsset: rootBundle.loadString, store: store).load();
   if (!kIsWeb) {
     // Non blocca: i pacchetti nuovi si usano dal prossimo avvio.
     PackUpdater(store: store, fetch: _fetch).check(data.versions);
+  }
+  if (FeatureFlags.groupListPublished && uid != null) {
+    PrivatePackSync(store: store, source: FirebasePrivateSource()).check(uid);
   }
   return data;
 });

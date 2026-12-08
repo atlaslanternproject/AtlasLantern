@@ -93,3 +93,44 @@ ciascuno in `atlas_palette.dart`, reversibili.
 - Le 15 condizioni hanno codici ed effetti verificati sull'SRD 5.2 ma **testo vuoto**
   (IT ed EN): il testo SRD inglese esatto va copiato dal PDF ufficiale (la fonte letta
   stanotte non permetteva di copiarlo parola per parola). A schermo: "testo in arrivo".
+
+### 10. Lista del gruppo e pacchetto privato — REGOLE PRONTE, NON PUBBLICATE (serve il tuo ok)
+**Come funziona** (scelta più semplice e sicura):
+- **Firestore** `groupMembers/{uid}` = `{ username, addedAt }`: chi c'è può scaricare i
+  contenuti fuori SRD. Nessuna email né altro dato.
+- **Chi scrive la lista**: solo il server, con la funzione `groupMembers` (elenco,
+  aggiungi per username, togli). La funzione risponde solo al proprietario, con lo
+  stesso controllo della modalità sviluppatore. Dall'app nessuno può aggiungersi.
+- **Storage** `compendium/privato/*`: lo scarica solo chi ha il documento nella lista.
+  Nessuno carica dall'app: i file li carichi tu dalla console di Firebase.
+- **App**: dopo l'accesso controlla al massimo una volta al giorno e salva i pacchetti
+  sul dispositivo (offline). Chi viene tolto dalla lista perde anche la copia.
+- **Eliminazione dell'account**: `cleanupDeletedUser` toglie anche il posto in lista.
+
+**Impatto delle regole** (file `firestore.rules` e `storage.rules`):
+- Firestore: si aggiunge SOLO il blocco `groupMembers`. Ognuno legge solo il proprio
+  documento; elenco e scrittura sono chiusi a tutti. Nient'altro cambia.
+- Storage: si aggiunge SOLO il blocco `compendium/privato/`. Il ritratto e il resto
+  non cambiano. La regola legge Firestore: al primo `firebase deploy --only storage`
+  Firebase chiede di dare a Storage il permesso di leggere Firestore. Rispondi sì,
+  altrimenti nessuno scarica.
+- Prove sull'emulatore: **Firestore 65/65, Storage 17/17** come atteso. 6 prove nuove
+  per la lista (leggo il mio sì; quello di un altro, l'elenco, aggiungermi e togliermi
+  no) e 6 per il pacchetto (membro sì; non membro, senza accesso, scrivere, cancellare
+  e altri file no).
+
+**Costi**:
+- una lettura Firestore per controllo al giorno per persona;
+- una lettura Firestore per ogni download (fatta dalla regola);
+- Storage in europe-west1 per pochi MB: centesimi.
+- Dettagli in COSTI.md.
+
+**Per accenderla (insieme, con il tuo ok)**:
+1. `firebase deploy --only firestore:rules,storage,functions:groupMembers,functions:cleanupDeletedUser`.
+2. Genera il pacchetto privato fuori dal repository:
+   `dart run tool/build_compendium.dart --private <sorgenti in risorse> --out <cartella in risorse>`.
+   Le sorgenti private hanno bisogno degli stessi campi di quelle SRD: la bozza
+   `spells_privato.json` per ora ha solo nomi, livello, scuola e classi.
+3. Carica `manifest.json` e i pacchetti in Storage, in `compendium/privato/`.
+4. Metti `FeatureFlags.groupListPublished = true` e aggiungi gli username dalla
+   Modalità sviluppatore > Lista del gruppo.

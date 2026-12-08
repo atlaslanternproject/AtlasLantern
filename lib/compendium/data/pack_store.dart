@@ -11,9 +11,12 @@ abstract class PackStore {
   Future<void> write(String pack, String json);
   Future<void> remove(String pack);
 
-  /// Ultimo controllo degli aggiornamenti (null = mai).
-  Future<DateTime?> lastCheck();
-  Future<void> setLastCheck(DateTime at);
+  /// Nomi dei pacchetti salvati (es. 'spells', 'privato.spells').
+  Future<List<String>> names();
+
+  /// Ultimo controllo degli aggiornamenti (null = mai). [scope]: 'public' o 'privato'.
+  Future<DateTime?> lastCheck({String scope = 'public'});
+  Future<void> setLastCheck(DateTime at, {String scope = 'public'});
 }
 
 class PrefsPackStore implements PackStore {
@@ -34,20 +37,29 @@ class PrefsPackStore implements PackStore {
       (await SharedPreferences.getInstance()).remove('$_prefix$pack');
 
   @override
-  Future<DateTime?> lastCheck() async {
-    final ms = (await SharedPreferences.getInstance()).getInt(_lastCheck);
+  Future<List<String>> names() async => [
+        for (final k in (await SharedPreferences.getInstance()).getKeys())
+          if (k.startsWith(_prefix)) k.substring(_prefix.length),
+      ];
+
+  // 'public' usa la chiave storica senza suffisso.
+  static String _checkKey(String scope) => scope == 'public' ? _lastCheck : '$_lastCheck.$scope';
+
+  @override
+  Future<DateTime?> lastCheck({String scope = 'public'}) async {
+    final ms = (await SharedPreferences.getInstance()).getInt(_checkKey(scope));
     return ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
   }
 
   @override
-  Future<void> setLastCheck(DateTime at) async =>
-      (await SharedPreferences.getInstance()).setInt(_lastCheck, at.millisecondsSinceEpoch);
+  Future<void> setLastCheck(DateTime at, {String scope = 'public'}) async =>
+      (await SharedPreferences.getInstance()).setInt(_checkKey(scope), at.millisecondsSinceEpoch);
 }
 
 /// Memoria finta per i test.
 class MemoryPackStore implements PackStore {
   final Map<String, String> packs = {};
-  DateTime? last;
+  final Map<String, DateTime> checks = {};
 
   @override
   Future<String?> read(String pack) async => packs[pack];
@@ -56,7 +68,9 @@ class MemoryPackStore implements PackStore {
   @override
   Future<void> remove(String pack) async => packs.remove(pack);
   @override
-  Future<DateTime?> lastCheck() async => last;
+  Future<List<String>> names() async => packs.keys.toList();
   @override
-  Future<void> setLastCheck(DateTime at) async => last = at;
+  Future<DateTime?> lastCheck({String scope = 'public'}) async => checks[scope];
+  @override
+  Future<void> setLastCheck(DateTime at, {String scope = 'public'}) async => checks[scope] = at;
 }

@@ -1240,6 +1240,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewLoadError => 'The compendium did not load: a pack is damaged. The rest of the app works; run the compendium script again and republish.';
 
   @override
+  String get devGroupList => 'Group list';
+
+  @override
+  String get devGroupListSubtitle => 'Who can download the private compendium content (non-SRD)';
+
+  @override
+  String get devGroupListComingSoon => 'Available once we publish together the Firestore and Storage rules and the server function (DA-CONFERMARE no. 10).';
+
+  @override
+  String get groupAddHint => 'Username to add';
+
+  @override
+  String get groupAdd => 'Add';
+
+  @override
+  String groupRemove(String name) {
+    return 'Remove $name from the list';
+  }
+
+  @override
+  String get groupEmpty => 'Nobody on the list: add your group\'s usernames.';
+
+  @override
+  String get groupErrNotFound => 'This username does not exist: check the spelling (without @) and try again.';
+
+  @override
+  String get groupErrBadUsername => 'Invalid username: 3 to 20 characters, only letters, numbers and _.';
+
+  @override
+  String get groupErrNotOwner => 'Only the owner can change the list: turn developer mode on again with your account.';
+
+  @override
+  String get groupErrGeneric => 'The list was not updated, maybe because of the connection: check the internet and try again.';
+
+  @override
   String get compItalianComing => 'Italian text coming soon. Meanwhile, here is the SRD 5.2 English text:';
 
   @override

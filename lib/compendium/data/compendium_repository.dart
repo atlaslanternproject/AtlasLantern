@@ -13,8 +13,8 @@ import 'pack_store.dart';
 /// Pacchetti pubblici inclusi nell'app (se se ne aggiunge uno: scriverlo qui).
 const List<String> bundledPacks = ['conditions', 'spells'];
 
-/// Nome del pacchetto privato salvato sul dispositivo.
-const String privatePackKey = 'privato';
+/// Prefisso dei pacchetti privati salvati sul dispositivo ('privato.spells', …).
+const String privatePackPrefix = 'privato.';
 
 /// Legge un asset come testo (rootBundle nell'app, finto nei test).
 typedef LoadAsset = Future<String> Function(String path);
@@ -52,8 +52,11 @@ class CompendiumRepository {
       if (saved != null && (best == null || saved.version > best.version)) best = saved;
       if (best != null) packs.add(best);
     }
-    final priv = await _parse(() async => (await store.read(privatePackKey)) ?? '');
-    if (priv != null && priv.source == EntrySource.privato) packs.add(priv);
+    for (final name in await store.names()) {
+      if (!name.startsWith(privatePackPrefix)) continue;
+      final priv = await _parse(() async => (await store.read(name)) ?? '');
+      if (priv != null && priv.source == EntrySource.privato) packs.add(priv);
+    }
     return CompendiumData(packs);
   }
 

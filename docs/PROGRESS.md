@@ -824,3 +824,13 @@ Piano dei sotto-passi:
 - Prova Lucien: avvelenato + Indebolimento 1.
 - Test: `test/rules/conditions_test.dart` (un caso per condizione), `conditions_link_test.dart`.
 - Controlli: analyze ok, 254 test ok, IT/EN ok, diff --check ok.
+
+
+### v0.49.0 — Lista del gruppo + pacchetto privato (PRONTI, SPENTI)
+- Valutazione: nessuna lista esisteva. Scelta: documento `groupMembers/{uid}` scritto SOLO dal server (funzione `groupMembers`, solo il proprietario: `functions/src/group.js` + `group_logic.js`), regola Storage che legge Firestore. Pulizia all'eliminazione dell'account (`cleanup.js`).
+- Regole preparate in `firestore.rules` e `storage.rules`, provate sull'emulatore: Firestore 65/65, Storage 17/17. **NON pubblicate** (DA-CONFERMARE.md n. 10 con impatto, costi e passi).
+- App: `lib/compendium/data/private_pack.dart` (membro? → manifest + pacchetti con sha256 e controlli, max 1/giorno; chi esce perde la copia), `PackStore` con più ambiti e l'elenco dei pacchetti, caricamento di tutti i `privato.*`. Pagina `lib/compendium/presentation/group/group_list_page.dart` (aggiungi per username, togli; errori nel riquadro unico con perché e cosa fare). Tutto spento con `FeatureFlags.groupListPublished = false` (card "in arrivo").
+- Errore della revisione ora nel riquadro unico `AtlasErrorBox`.
+- Lo script rifiuta `--out` dentro il repository (provato).
+- Test: `test/compendium/private_pack_test.dart`, `functions/test/group_logic.test.js` (11/11 funzioni), emulatore.
+- Controlli: analyze ok, 257 test ok, IT/EN ok, diff --check ok.

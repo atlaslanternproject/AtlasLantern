@@ -28,6 +28,17 @@ class ServerFunctions {
   /// "Esci da tutti i dispositivi".
   Future<void> revokeSessions() => _functions.httpsCallable('revokeSessions').call();
 
+  /// Lista del gruppo (solo il proprietario): azione 'list' | 'add' (username) |
+  /// 'remove' (uid). Restituisce la lista aggiornata: [(uid, username)].
+  Future<List<(String, String)>> groupMembers(String action, {String? username, String? uid}) async {
+    final result = await _functions.httpsCallable('groupMembers').call<Map<String, dynamic>>(
+        {'action': action, 'username': ?username, 'uid': ?uid});
+    return [
+      for (final m in (result.data['members'] as List? ?? const []))
+        ('${(m as Map)['uid']}', '${m['username']}'),
+    ];
+  }
+
   /// Modalità sviluppatore: true solo per il proprietario (controllo sul server).
   Future<bool> devModeAllowed() async {
     final result =

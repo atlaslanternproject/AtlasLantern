@@ -182,6 +182,21 @@ const tooMany = Object.fromEntries(Array.from({ length: 41 }, (_, i) => [`k${i}`
 await check('53. V2 troppe voci (41)', false, () => setDoc(prefs('u10'), tooMany));
 await check('54. V2 cancello le mie impostazioni (eliminazione account)', true,
   () => deleteDoc(prefs('u10')));
+// --- Lista del gruppo (08/12/2026): solo il server scrive, ognuno legge il proprio ---
+await env.withSecurityRulesDisabled((ctx) =>
+  setDoc(doc(ctx.firestore(), 'groupMembers', 'u10'), { username: 'abc', addedAt: 1 }));
+await check('55. G leggo il MIO documento della lista del gruppo', true,
+  () => getDoc(doc(user('u10'), 'groupMembers', 'u10')));
+await check('56. G leggo quello di un altro', false,
+  () => getDoc(doc(user('u1'), 'groupMembers', 'u10')));
+await check('57. G elenco tutta la lista', false,
+  () => getDocs(collection(user('u10'), 'groupMembers')));
+await check('58. G mi aggiungo da solo alla lista', false,
+  () => setDoc(doc(user('u1'), 'groupMembers', 'u1'), { username: 'x' }));
+await check('59. G mi tolgo / cambio il mio documento', false,
+  () => deleteDoc(doc(user('u10'), 'groupMembers', 'u10')));
+await check('60. G senza accesso non leggo nulla', false,
+  () => getDoc(doc(anon, 'groupMembers', 'u10')));
 await env.cleanup();
 
 // --- Risultato ---

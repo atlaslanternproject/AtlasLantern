@@ -11,6 +11,7 @@ import '../../../app/app_routes.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_palette.dart';
+import '../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../../features/settings/presentation/widgets/settings_subpage.dart';
@@ -42,7 +43,7 @@ class _CompendiumReviewPageState extends ConsumerState<CompendiumReviewPage> {
     final data = ref.watch(compendiumProvider);
     final List<Widget> list = data.when(
       loading: () => const [Center(child: CircularProgressIndicator())],
-      error: (_, _) => [Text(l10n.reviewLoadError, style: TextStyle(color: context.atlas.error))],
+      error: (_, _) => [AtlasErrorBox(message: l10n.reviewLoadError)],
       data: (d) {
         final all = sortedEntries(d.byId.values);
         final found = _query.trim().isEmpty ? all : sortedEntries(SearchIndex(all).search(_query, limit: 400));

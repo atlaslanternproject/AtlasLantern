@@ -37,4 +37,9 @@ class FeatureFlags {
 
   /// App Check su Android (Play Integrity): true dopo la registrazione in console.
   static const bool appCheckAndroidRegistered = false;
+
+  /// Lista del gruppo e pacchetto privato del compendio (Questionario 9, 08/12/2026):
+  /// true SOLO dopo l'ok del proprietario e la pubblicazione di regole Firestore e
+  /// Storage + funzione groupMembers (docs/decisioni/DA-CONFERMARE.md n. 10).
+  static const bool groupListPublished = false;
 }
