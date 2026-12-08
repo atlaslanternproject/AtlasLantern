@@ -4,6 +4,7 @@
 // - pulsanti di prova (Novità, risultato critico/fallimento, messaggio);
 // - griglia di controllo sopra l'app (dev_grid_overlay.dart);
 // - "Prova icone e contrasti" (dev_contrast_page.dart);
+// - "Prova Lucien" (dev_mascot_page.dart);
 // - "Spegni modalità sviluppatore".
 // Se si apre senza modalità attiva mostra solo un messaggio (nessun dato).
 import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform;
@@ -85,6 +86,13 @@ class DeveloperPage extends ConsumerWidget {
           title: l10n.devContrast,
           subtitle: l10n.devContrastSubtitle,
           onTap: () => context.push(AppRoutes.devContrast),
+        ),
+        // Prova Lucien (Q11-2): espressioni, fumetto, palpebre e bocca sperimentali.
+        AtlasSettingsCard(
+          icon: Icons.face_retouching_natural,
+          title: l10n.devMascot,
+          subtitle: l10n.devMascotSubtitle,
+          onTap: () => context.push(AppRoutes.devMascot),
         ),
         // Revisione del compendio (08/12/2026): bozze una alla volta.
         AtlasSettingsCard(

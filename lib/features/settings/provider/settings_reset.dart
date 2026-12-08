@@ -1,5 +1,6 @@
 // "Ripristina impostazioni predefinite" (UNICO punto, decisione del 03/12/2026):
-// Aspetto, Accessibilità, Gameplay, unità e formato della data tornano come all'inizio.
+// Aspetto, Accessibilità, Gameplay, unità, formato della data e suggerimenti di Lucien
+// tornano come all'inizio.
 // NON si toccano: lingua, account, profilo e dati personali.
 // Quando si aggiunge una preferenza nuova: rimetterla al predefinito anche qui.
 // clearDeviceDataAfterDeletion (04/12/2026): dopo l'eliminazione dell'account si
@@ -13,6 +14,7 @@ import '../domain/gameplay_settings.dart';
 import '../domain/notification_settings.dart';
 import '../domain/regional_settings.dart';
 import 'appearance_provider.dart';
+import '../../mascot/provider/mascot_provider.dart';
 import 'feedback_provider.dart';
 import 'gameplay_provider.dart';
 import 'notification_provider.dart';
@@ -30,6 +32,7 @@ Future<void> resetAllSettings(WidgetRef ref) => _resetAll(ref.read);
 Future<void> clearDeviceDataAfterDeletion(ProviderContainer container) async {
   await _resetAll(container.read);
   await container.read(rollHistoryProvider.notifier).clear();
+  await container.read(mascotProvider.notifier).reset();
 }
 
 Future<void> _resetAll(ProviderReader read) async {
@@ -40,4 +43,6 @@ Future<void> _resetAll(ProviderReader read) async {
   await read(gameplayProvider.notifier).update(const GameplaySettings());
   await read(notificationProvider.notifier).update(const NotificationSettings());
   await read(feedbackProvider.notifier).update(const FeedbackSettings());
+  // Lucien: suggerimenti accesi e di nuovo da mostrare (la guida resta vista).
+  await read(mascotProvider.notifier).resetTips();
 }

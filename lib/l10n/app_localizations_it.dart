@@ -1637,6 +1637,92 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA22 => 'Per leggere meglio: i testi principali hanno almeno il contrasto più alto consigliato (AAA, 7:1) in tutti gli stili, nel tema scuro e chiaro. Lo sfondo animato resta visibile tra una card e l\'altra.';
 
   @override
+  String get faqQ23 => 'Chi è Lucien?';
+
+  @override
+  String get faqA23 => 'Lucien è la mascotte di Atlas: ti accoglie con una breve guida alla prima apertura e ogni tanto lascia un suggerimento, una volta sola. Non gioca al posto tuo e non scrive niente di suo: i suoi testi sono fissi. Puoi spegnere i suggerimenti in Impostazioni > Gameplay e rivedere la guida in Impostazioni > Informazioni.';
+
+  @override
+  String get mascotName => 'Lucien';
+
+  @override
+  String get mascotLabel => 'Lucien, la mascotte di Atlas';
+
+  @override
+  String get guideStep1 => 'Benvenuto ad Atlas. Sono Lucien Vael, warlock di professione e, da oggi, la tua guida.';
+
+  @override
+  String get guideStep2 => 'Le voci in basso (o di lato, sugli schermi grandi) sono i luoghi dell\'app: Personaggi, Campagne, Compendio e Impostazioni. Niente fretta, non scappano.';
+
+  @override
+  String get guideStep3 => 'Nel Compendio trovi le regole del 2024. Nelle Impostazioni scegli aspetto, lingua e come tirare i dadi.';
+
+  @override
+  String get guideStep4 => 'Io torno quando servo. Se vuoi rivedere questa guida: Impostazioni > Informazioni.';
+
+  @override
+  String guideStepOf(int step, int total) {
+    return 'Passo $step di $total';
+  }
+
+  @override
+  String get guideSkip => 'Salta la guida';
+
+  @override
+  String get guideNext => 'Avanti';
+
+  @override
+  String get guideStart => 'Iniziamo';
+
+  @override
+  String get tipGotIt => 'Ho capito';
+
+  @override
+  String get tipSettings => 'Qui sistemi tutto: aspetto, lingua, dadi e account. Cerca una voce con il campo in alto.';
+
+  @override
+  String get tipDice => 'Prova un tiro qui sotto: puoi tirare tu i dadi veri e scrivere il risultato, oppure lasciare tirare l\'app.';
+
+  @override
+  String get lucienTips => 'Suggerimenti di Lucien';
+
+  @override
+  String get lucienTipsSubtitle => 'Piccoli fumetti di aiuto, ognuno una volta sola';
+
+  @override
+  String get lucienTipsReset => 'Ripristina i suggerimenti';
+
+  @override
+  String get lucienTipsResetSubtitle => 'Fa tornare tutti i suggerimenti già chiusi';
+
+  @override
+  String get lucienTipsResetDone => 'Fatto: i suggerimenti di Lucien torneranno, una volta ciascuno.';
+
+  @override
+  String get infoLucienGuide => 'Guida di Lucien';
+
+  @override
+  String get infoLucienGuideSubtitle => 'Rivedi la breve guida della prima apertura';
+
+  @override
+  String get devMascot => 'Prova Lucien';
+
+  @override
+  String get devMascotSubtitle => 'Le 15 espressioni, il fumetto e gli effetti';
+
+  @override
+  String get devMascotLive => 'Palpebre e bocca (sperimentale)';
+
+  @override
+  String get devMascotLiveSubtitle => 'Disegnate sopra l\'immagine; solo su alcune espressioni';
+
+  @override
+  String get devMascotTalk => 'Parla';
+
+  @override
+  String get devMascotTalkSubtitle => 'Muove la bocca sperimentale';
+
+  @override
   String whatsNewTitle(String version) {
     return 'Novità della versione $version';
   }

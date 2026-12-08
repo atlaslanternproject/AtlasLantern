@@ -976,3 +976,20 @@ Piano dei sotto-passi:
 3. Gameplay: la scelta "Manuale" selezionata si legge bene in tutti gli stili.
 4. Un errore (es. registrazione con un campo vuoto) nel tema scuro: il rosso è un po' più chiaro e si legge sulla card.
 5. Accessibilità > Alto contrasto con uno stile di classe: tutto resta leggibile.
+
+### v0.58.0 — Q11-2 Lucien, mascotte di Atlas
+- Valutazione: non esisteva niente di simile (nessuna mascotte, nessun fumetto, nessuna guida). Creati moduli NUOVI e condivisi: `core/widgets/mascot/` (AtlasMascot, AtlasSpeechBubble, effetti, palpebre sperimentali) e `features/mascot/` (preferenze, guida, suggerimenti). Toccati solo per agganciarli: Home, Impostazioni (pagina principale, Gameplay, Informazioni, Sviluppatore), ripristina, main.dart. Test: `mascot_test.dart` + menu delle impostazioni.
+- Immagini: 15 espressioni in `assets/mascot/lucien_<espressione>.webp` (512 px, fondo trasparente, 676 KB in tutto); "occhi chiusi" lasciata fuori (solo riferimento). **Generate con AI, del proprietario**: per una pubblicazione futura servono immagini con diritti chiari (anche nella scaletta). Crediti invariati.
+- AtlasMascot: respiro 4 s, dissolvenza 180 ms, effetti disegnati (scintille, !, ?, puntini, groviglio, goccia, aura); fermo con "Riduci animazioni".
+- Guida alla prima apertura: 4 passi, una volta per account (salvato solo sul dispositivo, con l'identificativo dell'account), si rivede da Informazioni > "Guida di Lucien". Testi adatti alla Home di oggi: con la mappa (Q11-4) i passi 2-4 parleranno dei luoghi.
+- Suggerimenti una volta sola (Impostazioni, Gameplay); interruttore "Suggerimenti di Lucien" e "Ripristina i suggerimenti" in Gameplay; anche "Ripristina impostazioni" li rimette.
+- Palpebre e bocca: provate (Sviluppatore > Prova Lucien) ma **non convincono** (le palpebre coprono le ciocche sopra gli occhi): restano spente. Foto `risorse/verifica_q11/q11-2/palpebre_aperte_meta_chiuse.png`.
+- Foto: `risorse/verifica_q11/q11-2/` (guida, suggerimento, prova; 412 e 1440 px, scuro e chiaro; guida anche a 320 px con testo al 130 %). FAQ 23.
+
+### Prove da fare (Q11-2)
+1. Accedi con un account: compare Lucien con la guida (4 passi); "Iniziamo" la chiude e non torna più riaprendo l'app.
+2. Impostazioni > Informazioni > "Guida di Lucien": la guida si riapre sulla Home; "Salta la guida" la chiude.
+3. Impostazioni: in alto il suggerimento di Lucien; "Ho capito" lo chiude per sempre.
+4. Impostazioni > Gameplay: suggerimento sui dadi; spegni "Suggerimenti di Lucien" e poi "Ripristina i suggerimenti": tornano.
+5. Aspetto > Riduci animazioni: Lucien resta fermo (niente respiro), la guida funziona uguale.
+6. Sviluppatore > Prova Lucien: tocca le 15 espressioni, il cambio è in dissolvenza e gli effetti si muovono.

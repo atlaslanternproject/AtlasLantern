@@ -206,3 +206,15 @@ pubblicazione (punto 1 qui sotto).
   la prova è "saltata" in test/style_test.dart finché non decidi.
 - Tutto il resto delle tavolozze per il daltonismo e l'alto contrasto passa i minimi AAA
   (testi 7 sulle card e sugli sfondi, colori con un significato 4,5).
+
+### 18. Q11-2: dove si ricorda "guida già vista" e testi della guida (08/12/2026 notte) — SCELTA PRUDENTE, DA CONFERMARE
+- "Una volta per account": salvato **solo sul dispositivo** (chiave `mascot.v1`, con l'identificativo
+  dell'account, mai l'email). Così niente dati nuovi su Firestore e nessuna regola da pubblicare.
+  Effetto: su un telefono nuovo la guida ricompare una volta. Se la vuoi legata all'account
+  ovunque, serve un campo nelle preferenze dell'account (e le regole: con il tuo ok).
+- I testi dei passi 2-4 parlano della barra di navigazione di oggi; con la Home a mappa (Q11-4)
+  si aggiornano per i luoghi del mockup.
+- Palpebre e bocca sperimentali: non convincono (foto in `risorse/verifica_q11/q11-2/`), restano
+  spente dietro l'interruttore sviluppatore. Si possono togliere del tutto se vuoi.
+- Le immagini di Lucien sono generate con AI: prima di una pubblicazione sugli store servono
+  immagini con diritti chiari (nota anche nella scaletta di STATO-DEL-PROGETTO).

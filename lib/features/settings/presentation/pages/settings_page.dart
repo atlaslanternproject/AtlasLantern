@@ -16,6 +16,7 @@ import '../../../../core/widgets/layout/atlas_fixed_header_page.dart';
 import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/layout/atlas_page_list.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
+import '../../../mascot/presentation/lucien_tip.dart';
 import '../../provider/settings_provider.dart';
 import '../widgets/account/logout_button.dart';
 import '../widgets/reset_settings_button.dart';
@@ -84,7 +85,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 // Margini, larghezza massima e distanza tra le card: AtlasPageList.
                 ? AtlasPageList(
                     footer: const [ResetSettingsButton(), LogoutButton()],
-                    children: cards,
+                    children: [LucienTip(id: LucienTips.settings, text: l10n.tipSettings), ...cards],
                   )
                 : SettingsSearchResults(query: _query),
           ),

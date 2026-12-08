@@ -3089,6 +3089,174 @@ abstract class AppLocalizations {
   /// **'For easier reading: main texts reach at least the highest recommended contrast (AAA, 7:1) in every style, in dark and light theme. The animated background stays visible between cards.'**
   String get faqA22;
 
+  /// No description provided for @faqQ23.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is Lucien?'**
+  String get faqQ23;
+
+  /// No description provided for @faqA23.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucien is Atlas\'s mascot: he welcomes you with a short guide the first time you open the app and now and then leaves a tip, only once. He doesn\'t play for you and doesn\'t write anything of his own: his texts are fixed. You can turn tips off in Settings > Gameplay and see the guide again in Settings > Information.'**
+  String get faqA23;
+
+  /// No description provided for @mascotName.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucien'**
+  String get mascotName;
+
+  /// No description provided for @mascotLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucien, Atlas\'s mascot'**
+  String get mascotLabel;
+
+  /// No description provided for @guideStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Atlas. I\'m Lucien Vael, warlock by trade and, from today, your guide.'**
+  String get guideStep1;
+
+  /// No description provided for @guideStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'The items at the bottom (or on the side, on large screens) are the places of the app: Characters, Campaigns, Compendium and Settings. No rush, they won\'t run away.'**
+  String get guideStep2;
+
+  /// No description provided for @guideStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'The Compendium holds the 2024 rules. In Settings you choose the look, the language and how to roll the dice.'**
+  String get guideStep3;
+
+  /// No description provided for @guideStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll come back when needed. To see this guide again: Settings > Information.'**
+  String get guideStep4;
+
+  /// No description provided for @guideStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String guideStepOf(int step, int total);
+
+  /// No description provided for @guideSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip the guide'**
+  String get guideSkip;
+
+  /// No description provided for @guideNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get guideNext;
+
+  /// No description provided for @guideStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s start'**
+  String get guideStart;
+
+  /// No description provided for @tipGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get tipGotIt;
+
+  /// No description provided for @tipSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Here you set everything up: look, language, dice and account. Search for an item with the field at the top.'**
+  String get tipSettings;
+
+  /// No description provided for @tipDice.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a roll below: you can roll your real dice and type the result, or let the app roll.'**
+  String get tipDice;
+
+  /// No description provided for @lucienTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucien\'s tips'**
+  String get lucienTips;
+
+  /// No description provided for @lucienTipsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Small help bubbles, each shown only once'**
+  String get lucienTipsSubtitle;
+
+  /// No description provided for @lucienTipsReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore tips'**
+  String get lucienTipsReset;
+
+  /// No description provided for @lucienTipsResetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Brings back all the tips you already closed'**
+  String get lucienTipsResetSubtitle;
+
+  /// No description provided for @lucienTipsResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done: Lucien\'s tips will come back, once each.'**
+  String get lucienTipsResetDone;
+
+  /// No description provided for @infoLucienGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucien\'s guide'**
+  String get infoLucienGuide;
+
+  /// No description provided for @infoLucienGuideSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See the short first-launch guide again'**
+  String get infoLucienGuideSubtitle;
+
+  /// No description provided for @devMascot.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucien test'**
+  String get devMascot;
+
+  /// No description provided for @devMascotSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The 15 expressions, the speech bubble and the effects'**
+  String get devMascotSubtitle;
+
+  /// No description provided for @devMascotLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Eyelids and mouth (experimental)'**
+  String get devMascotLive;
+
+  /// No description provided for @devMascotLiveSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawn over the image; only on some expressions'**
+  String get devMascotLiveSubtitle;
+
+  /// No description provided for @devMascotTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk'**
+  String get devMascotTalk;
+
+  /// No description provided for @devMascotTalkSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves the experimental mouth'**
+  String get devMascotTalkSubtitle;
+
   /// No description provided for @whatsNewTitle.
   ///
   /// In en, this message translates to:

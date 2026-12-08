@@ -4,6 +4,8 @@
 import 'package:atlaslantern_flutter/app/settings_routes.dart';
 import 'package:atlaslantern_flutter/features/settings/presentation/pages/settings_page.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
+import 'package:atlaslantern_flutter/features/mascot/domain/mascot_settings.dart';
+import 'package:atlaslantern_flutter/features/mascot/provider/mascot_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,6 +23,8 @@ Future<void> _pumpSettings(WidgetTester tester) async {
     ...settingsRoutes,
   ]);
   await tester.pumpWidget(ProviderScope(
+    // Suggerimenti di Lucien spenti: qui si prova il menu (Lucien: mascot_test.dart).
+    overrides: [initialMascotProvider.overrideWithValue(const MascotSettings(tips: false))],
     child: MaterialApp.router(
       locale: const Locale('it'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -87,7 +91,9 @@ void main() {
     await tester.tap(find.text('Ripristina'));
     await tester.pumpAndSettle();
     expect(find.text('Impostazioni ripristinate.'), findsOneWidget);
-    await tester.tap(find.text('Ho capito'));
+    // Ripristina rimette anche i suggerimenti di Lucien: il suo "Ho capito" è sotto il pop-up.
+    expect(find.byKey(const Key('tip-ok-settings_intro')), findsOneWidget);
+    await tester.tap(find.text('Ho capito').last);
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Accessibilità'));

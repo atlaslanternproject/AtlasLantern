@@ -12,6 +12,7 @@ import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/brand/atlas_brand.dart';
 import '../../../../core/widgets/layout/atlas_background.dart';
+import '../../../mascot/presentation/lucien_guide_gate.dart';
 import '../../../settings/presentation/pages/settings_page.dart';
 import '../../../settings/provider/notification_provider.dart';
 
@@ -38,10 +39,15 @@ class HomePage extends ConsumerWidget {
     // Dopo un aggiornamento mostra una volta le Novità (whats_new.dart).
     // Le scelte di Impostazioni > Notifiche decidono quali avvisi mostrare.
     final notices = ref.watch(notificationProvider);
-    return WhatsNewGate(
-      showWhatsNew: notices.whatsNew,
-      showUpdates: notices.updateNotice,
-      child: pages[index],
+    // Q11-2: la guida di Lucien (prima apertura dell'account) sta sopra la Home;
+    // mentre c'è, le Novità non compaiono (lucien_guide_gate.dart).
+    final guide = ref.watch(guideVisibleProvider);
+    return LucienGuideGate(
+      child: WhatsNewGate(
+        showWhatsNew: notices.whatsNew && !guide,
+        showUpdates: notices.updateNotice,
+        child: pages[index],
+      ),
     );
   }
 }

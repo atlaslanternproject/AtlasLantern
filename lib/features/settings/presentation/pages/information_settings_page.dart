@@ -17,6 +17,7 @@ import '../../../../core/utils/app_info.dart';
 import '../../../../core/widgets/brand/atlas_brand.dart';
 import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
+import '../../../mascot/provider/mascot_provider.dart';
 import '../../../support/support_email.dart';
 import '../../provider/dev_mode_provider.dart';
 import '../../provider/regional_provider.dart';
@@ -75,6 +76,16 @@ class _InformationSettingsPageState
           title: l10n.infoFaq,
           subtitle: l10n.infoFaqSubtitle,
           onTap: () => context.push(AppRoutes.faq),
+        ),
+        // Q11-2: rivedere la guida di Lucien (si apre sopra la Home).
+        AtlasSettingsCard(
+          icon: Icons.school_outlined,
+          title: l10n.infoLucienGuide,
+          subtitle: l10n.infoLucienGuideSubtitle,
+          onTap: () {
+            ref.read(guideRequestProvider.notifier).open();
+            context.go(AppRoutes.home);
+          },
         ),
         AtlasSettingsCard(
           iconAsset: AtlasIcons.setCredits,

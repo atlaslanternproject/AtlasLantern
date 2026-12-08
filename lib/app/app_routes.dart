@@ -34,5 +34,6 @@ class AppRoutes {
   static const String groupList = '/settings/developer/group';
   // Prova icone e contrasti (modalità sviluppatore, 08/12/2026 sera).
   static const String devContrast = '/settings/developer/contrast';
+  static const String devMascot = '/settings/developer/mascot';
   static const String permissionsSettings = '/settings/permissions';
 }

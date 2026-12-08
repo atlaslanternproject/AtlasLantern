@@ -21,6 +21,7 @@ import 'firebase_options.dart';
 import 'features/auth/data/google_redirect_startup.dart';
 import 'features/auth/data/google_web_mode.dart';
 import 'features/auth/data/discord_redirect_startup.dart';
+import 'features/mascot/provider/mascot_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -49,6 +50,7 @@ void main() async {
   final gameplay = await loadSavedGameplay(storage);
   final notifications = await loadSavedNotifications(storage);
   final feedback = await loadSavedFeedback(storage);
+  final mascot = await loadSavedMascot(storage);
   runApp(
     ProviderScope(
       overrides: [
@@ -58,6 +60,7 @@ void main() async {
         initialGameplayProvider.overrideWithValue(gameplay),
         initialNotificationProvider.overrideWithValue(notifications),
         initialFeedbackProvider.overrideWithValue(feedback),
+        initialMascotProvider.overrideWithValue(mascot),
       ],
       child: const AtlasLanternApp(),
     ),

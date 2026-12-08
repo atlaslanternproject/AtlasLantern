@@ -1,6 +1,8 @@
 // Sottopagina Impostazioni > Gameplay (03/12/2026; riordinata il 04/12/2026).
 // In alto la modalità di lancio, la scelta del dado e la prova del tiro
 // (GameplayModule, modulo dadi approvato).
+// Q11-2: in alto un suggerimento di Lucien (una volta); sotto i dadi la card "Lucien"
+// (suggerimenti acceso/spento e "Ripristina i suggerimenti").
 // Sotto: animazione dei dadi (3D o 2D veloce), storico dei tiri,
 // Distanze e Pesi (spostati da Lingua), compendio offline e modalità principiante
 // "in arrivo".
@@ -16,6 +18,9 @@ import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../domain/gameplay_settings.dart';
 import '../../provider/gameplay_provider.dart';
+import '../../../../core/widgets/mascot/lucien_mood.dart';
+import '../../../mascot/presentation/lucien_settings_card.dart';
+import '../../../mascot/presentation/lucien_tip.dart';
 import '../widgets/gameplay/gameplay_module.dart';
 import '../widgets/gameplay/roll_history_card.dart';
 import '../widgets/regional_settings_section.dart';
@@ -44,7 +49,9 @@ class _GameplaySettingsPageState extends ConsumerState<GameplaySettingsPage> {
       title: l10n.settingsGameplay,
       subtitle: l10n.settingsGameplaySubtitle,
       children: [
+        LucienTip(id: LucienTips.dice, text: l10n.tipDice, mood: LucienMood.ghigno),
         const GameplayModule(),
+        const LucienSettingsCard(),
         AtlasSettingsCard(
           iconAsset: AtlasIcons.setDice,
           title: l10n.gameplayAnimation,

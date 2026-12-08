@@ -1637,6 +1637,92 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqA22 => 'For easier reading: main texts reach at least the highest recommended contrast (AAA, 7:1) in every style, in dark and light theme. The animated background stays visible between cards.';
 
   @override
+  String get faqQ23 => 'Who is Lucien?';
+
+  @override
+  String get faqA23 => 'Lucien is Atlas\'s mascot: he welcomes you with a short guide the first time you open the app and now and then leaves a tip, only once. He doesn\'t play for you and doesn\'t write anything of his own: his texts are fixed. You can turn tips off in Settings > Gameplay and see the guide again in Settings > Information.';
+
+  @override
+  String get mascotName => 'Lucien';
+
+  @override
+  String get mascotLabel => 'Lucien, Atlas\'s mascot';
+
+  @override
+  String get guideStep1 => 'Welcome to Atlas. I\'m Lucien Vael, warlock by trade and, from today, your guide.';
+
+  @override
+  String get guideStep2 => 'The items at the bottom (or on the side, on large screens) are the places of the app: Characters, Campaigns, Compendium and Settings. No rush, they won\'t run away.';
+
+  @override
+  String get guideStep3 => 'The Compendium holds the 2024 rules. In Settings you choose the look, the language and how to roll the dice.';
+
+  @override
+  String get guideStep4 => 'I\'ll come back when needed. To see this guide again: Settings > Information.';
+
+  @override
+  String guideStepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get guideSkip => 'Skip the guide';
+
+  @override
+  String get guideNext => 'Next';
+
+  @override
+  String get guideStart => 'Let\'s start';
+
+  @override
+  String get tipGotIt => 'Got it';
+
+  @override
+  String get tipSettings => 'Here you set everything up: look, language, dice and account. Search for an item with the field at the top.';
+
+  @override
+  String get tipDice => 'Try a roll below: you can roll your real dice and type the result, or let the app roll.';
+
+  @override
+  String get lucienTips => 'Lucien\'s tips';
+
+  @override
+  String get lucienTipsSubtitle => 'Small help bubbles, each shown only once';
+
+  @override
+  String get lucienTipsReset => 'Restore tips';
+
+  @override
+  String get lucienTipsResetSubtitle => 'Brings back all the tips you already closed';
+
+  @override
+  String get lucienTipsResetDone => 'Done: Lucien\'s tips will come back, once each.';
+
+  @override
+  String get infoLucienGuide => 'Lucien\'s guide';
+
+  @override
+  String get infoLucienGuideSubtitle => 'See the short first-launch guide again';
+
+  @override
+  String get devMascot => 'Lucien test';
+
+  @override
+  String get devMascotSubtitle => 'The 15 expressions, the speech bubble and the effects';
+
+  @override
+  String get devMascotLive => 'Eyelids and mouth (experimental)';
+
+  @override
+  String get devMascotLiveSubtitle => 'Drawn over the image; only on some expressions';
+
+  @override
+  String get devMascotTalk => 'Talk';
+
+  @override
+  String get devMascotTalkSubtitle => 'Moves the experimental mouth';
+
+  @override
   String whatsNewTitle(String version) {
     return 'What\'s new in $version';
   }

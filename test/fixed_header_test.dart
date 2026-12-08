@@ -2,6 +2,8 @@
 // Se fallisce: lib/core/widgets/layout/atlas_fixed_header_page.dart.
 import 'package:atlaslantern_flutter/features/settings/presentation/pages/settings_page.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
+import 'package:atlaslantern_flutter/features/mascot/domain/mascot_settings.dart';
+import 'package:atlaslantern_flutter/features/mascot/provider/mascot_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,7 +16,9 @@ void main() {
     tester.view.physicalSize = const Size(400, 500); // finestra piccola: si scorre
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(const ProviderScope(
+    await tester.pumpWidget(ProviderScope(
+    // Suggerimenti di Lucien spenti: qui si prova il menu (Lucien: mascot_test.dart).
+    overrides: [initialMascotProvider.overrideWithValue(const MascotSettings(tips: false))],
       child: MaterialApp(
         locale: Locale('it'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,

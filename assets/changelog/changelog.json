@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.58.0",
+      "date": "2026-12-08",
+      "it": [
+        "Arriva Lucien, la mascotte di Atlas: alla prima apertura ti accoglie con una breve guida (si rivede da Informazioni) e lascia qualche suggerimento, una volta sola.",
+        "In Impostazioni > Gameplay puoi spegnere i suggerimenti di Lucien o farli tornare."
+      ],
+      "en": [
+        "Meet Lucien, Atlas's mascot: the first time you open the app he welcomes you with a short guide (you can see it again from Information) and leaves a few tips, only once.",
+        "In Settings > Gameplay you can turn Lucien's tips off or bring them back."
+      ]
+    },
+    {
       "version": "0.57.0",
       "date": "2026-12-08",
       "it": [

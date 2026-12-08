@@ -14,6 +14,8 @@ Scelte prese di notte da confermare: `docs/decisioni/DA-CONFERMARE.md`.
 7. **Contenuti dal basso verso l'alto** — da fare.
 8. Poi **personaggi**.
 
+> Nota (Q11-2, 08/12/2026): le immagini di **Lucien** (mascotte) sono generate con AI e sono del proprietario. Prima di una pubblicazione sugli store servono immagini con diritti chiari.
+
 ## Fatto
 - Accesso email, Google, Discord; verifica email; Rimani connesso; esci da tutti i dispositivi.
 - Profilo con username, ritratto, biografia.
