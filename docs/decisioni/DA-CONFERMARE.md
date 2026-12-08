@@ -143,7 +143,7 @@ pubblicazione (punto 1 qui sotto).
 4. Metti `FeatureFlags.groupListPublished = true` e aggiungi gli username dalla
    Modalità sviluppatore > Lista del gruppo.
 
-### 13. Colori con un significato nelle tavolozze del daltonismo: sotto 4,5 su alcune tinte (08/12/2026 sera) — SERVE IL PROPRIETARIO
+### 13. Colori con un significato nelle tavolozze del daltonismo: sotto 4,5 su alcune tinte (08/12/2026 sera) — APPROVATO il 08/12 notte, con errore #5E0B16 (non #8F4700: simulando la protanopia si confondeva con l'avviso)
 - Il nuovo controllo (test/style_test.dart) misura successo, errore, avviso e oro su tutte le
   tinte di tutti gli stili, anche con le tavolozze di Accessibilità. Passano: normale, alto
   contrasto, tritanopia. **Non passano** (non cambiate, come chiesto: "dimmelo prima"):
@@ -161,7 +161,7 @@ pubblicazione (punto 1 qui sotto).
 - Nota: l'errore del tema scuro sul Druido vale 4,4996 (arrotondato 4,5): la prova lo accetta
   con una tolleranza di 0,005.
 
-### 14. Icone degli elementi di gioco registrate nell'app (08/12/2026 sera)
+### 14. Icone degli elementi di gioco registrate nell'app (08/12/2026 sera) — APPROVATO il 08/12 notte
 - Prima `assets/models/items/` era nel repository ma NON nell'app ("si aggiungono con il
   compendio"). Per far funzionare ItemIcon, la versione chiara e la pagina "Prova icone e
   contrasti" ora sono registrate in `pubspec.yaml` sia `items/` sia `items_light/`.
@@ -171,3 +171,20 @@ pubblicazione (punto 1 qui sotto).
 - Reversibile: togliere le due righe `assets/models/items...` da `pubspec.yaml`.
 - Script delle icone chiare in Dart (`tool/make_light_icons.dart`, usa `package:image`, già
   tra le dipendenze): sul computer non c'è Python.
+
+### 15. Daltonismo: errore e avviso poco distinti simulando la visione (08/12/2026 notte) — SERVE IL PROPRIETARIO
+- Nuovo test `test/color_vision_delta_test.dart`: simulando la visione della tavolozza
+  (Machado 2009; protanopia per protanopia/deuteranopia, tritanopia per tritanopia)
+  successo, errore e avviso devono avere ΔE (CIEDE2000) ≥ 20 tra loro.
+- Passano: protanopia/deuteranopia chiaro (con i valori del n. 13). **Non passano** (non
+  cambiati, prove "saltate" finché non decidi), sempre la coppia errore–avviso:
+
+| Tavolozza | ΔE oggi | Proposta (cambio più piccolo) | ΔE dopo | Contrasto peggiore |
+|---|---|---|---|---|
+| Protanopia/deuteranopia, scuro | 13,5 | errore #FF9F1C → **#DE8A18** (13 % più scuro) | 20,2 | 5,3 |
+| Tritanopia, scuro | 14,0 | avviso #FF6FCF → **#FF92DB** (24 % più chiaro) | 20,1 | 7,1 |
+| Tritanopia, chiaro | 12,2 | avviso #A3127A → **#630B4A** (39 % più scuro) | 20,1 | 8,3 |
+
+- Alternative: protanopia scuro avviso #FFEFAE; tritanopia chiaro errore #460F0C (60 % più
+  scuro). Nel tritanopia l'errore è quello normale (#FF5252 / #AF251D): nello scuro
+  schiarirlo non basta mai, per questo la proposta cambia l'avviso.

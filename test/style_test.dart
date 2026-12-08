@@ -59,18 +59,15 @@ void main() {
   // I colori con un significato si leggono su TUTTE le tinte di tutti gli stili e sulle
   // card (08/12/2026 sera), anche con le tavolozze del daltonismo e l'alto contrasto.
   // Tolleranza di arrotondamento: l'errore del tema scuro sul Druido vale 4,4996.
-  // In sospeso (DA-CONFERMARE n. 13, il proprietario decide prima di cambiarle):
-  // protanopia/deuteranopia nel chiaro e acromatopsia nello scuro.
-  const pending = 'in attesa del proprietario: DA-CONFERMARE n. 13';
-  for (final (vision, hc, skip) in [
-    (colorVisionNone, false, null),
-    (colorVisionNone, true, null),
-    (colorVisionProtanopia, false, pending),
-    (colorVisionDeuteranopia, false, pending),
-    (colorVisionTritanopia, false, null),
-    (colorVisionAchromatopsia, false, pending),
+  for (final (vision, hc) in [
+    (colorVisionNone, false),
+    (colorVisionNone, true),
+    (colorVisionProtanopia, false),
+    (colorVisionDeuteranopia, false),
+    (colorVisionTritanopia, false),
+    (colorVisionAchromatopsia, false),
   ]) {
-    test('colori con un significato ≥ 4,5 ovunque: $vision${hc ? ' + alto contrasto' : ''}', skip: skip, () {
+    test('colori con un significato ≥ 4,5 ovunque: $vision${hc ? ' + alto contrasto' : ''}', () {
       final fails = <String>[];
       for (final light in [false, true]) {
         for (final s in atlasStyles) {

@@ -937,3 +937,7 @@ Piano dei sotto-passi:
 6. Stessa pagina con Accessibilità > Acromatopsia: le icone si distinguono ancora dal fondo.
 7. Impostazioni > Domande frequenti: c'è la nuova domanda sulle icone del tema chiaro.
 8. Dimmi se approvi i valori del daltonismo (DA-CONFERMARE n. 13) e le icone degli elementi nell'app (n. 14).
+
+### v0.55.1 — Daltonismo: valori approvati (n. 13) + controllo ΔE
+- Protanopia/deuteranopia chiaro: successo #195BA1, errore #5E0B16, avviso #6B5800; acromatopsia scuro: errore #8F8F8F. Prove riattivate. Icone degli oggetti nell'app: confermato (n. 14).
+- Nuovo `test/color_vision_delta_test.dart` (simulazione Machado 2009, ΔE CIEDE2000 ≥ 20): 4 casi errore–avviso in attesa (DA-CONFERMARE n. 15, prove saltate).

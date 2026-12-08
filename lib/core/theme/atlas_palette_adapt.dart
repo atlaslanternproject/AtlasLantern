@@ -32,7 +32,7 @@ AtlasPalette adaptPalette(
   var p = switch (colorVision) {
     colorVisionProtanopia || colorVisionDeuteranopia => _redGreen(base, light),
     colorVisionTritanopia => _blueYellow(base, light),
-    colorVisionAchromatopsia => _grayscale(base),
+    colorVisionAchromatopsia => _grayscale(base, light),
     _ => base,
   };
   if (highContrast) p = _highContrast(p, light);
@@ -75,14 +75,16 @@ Color _onColor(Color c) => c.computeLuminance() > 0.4 ? Colors.black : Colors.wh
 
 /// Rosso/verde poco distinti: "riuscito" diventa blu, "errore" arancione.
 AtlasPalette _redGreen(AtlasPalette p, bool light) {
-  final ok = light ? const Color(0xFF1A5FA8) : const Color(0xFF64B5FF);
-  final bad = light ? const Color(0xFFB35900) : const Color(0xFFFF9F1C);
+  // Chiaro: valori del 08/12/2026 sera (DA-CONFERMARE n. 13): ≥ 4,5 su tutte le tinte
+  // degli stili; errore rosso scuro perché l'arancione si confondeva con l'avviso.
+  final ok = light ? const Color(0xFF195BA1) : const Color(0xFF64B5FF);
+  final bad = light ? const Color(0xFF5E0B16) : const Color(0xFFFF9F1C);
   return p.copyWith(
     success: ok,
     error: bad,
     errorBase: bad,
     errorStrong: light ? const Color(0xFF9A4D00) : const Color(0xFFD97A00),
-    warning: light ? const Color(0xFF7A6400) : const Color(0xFFFFE066),
+    warning: light ? const Color(0xFF6B5800) : const Color(0xFFFFE066),
   );
 }
 
@@ -94,13 +96,15 @@ AtlasPalette _blueYellow(AtlasPalette p, bool light) => p.copyWith(
     );
 
 /// Nessun colore: i colori con significato diventano grigi della stessa luminosità.
-AtlasPalette _grayscale(AtlasPalette p) {
+/// Errore del tema scuro: grigio più chiaro (#8F8F8F, DA-CONFERMARE n. 13), perché il
+/// grigio del rosso si leggeva poco sulle tinte degli stili.
+AtlasPalette _grayscale(AtlasPalette p, bool light) {
   final primary = _gray(p.primary);
   return p.copyWith(
     primary: primary,
     onPrimary: _onColor(primary),
     success: _gray(p.success),
-    error: _gray(p.error),
+    error: light ? _gray(p.error) : const Color(0xFF8F8F8F),
     errorBase: _gray(p.errorBase),
     errorStrong: _gray(p.errorStrong),
     warning: _gray(p.warning),
