@@ -13,16 +13,20 @@ import 'atlas_palette.dart';
 import 'atlas_selection.dart';
 import 'atlas_style.dart';
 
-/// Contrasto minimo del testo (WCAG AA).
+/// Contrasto minimo del testo tenue, dell'accento usato come testo e dei colori con un
+/// significato (WCAG AA).
 const double styleMinContrast = 4.5;
+
+/// Contrasto minimo del testo principale e secondario (WCAG AAA, Q11-1 del 08/12/2026).
+const double textStrongContrast = 7;
 
 const Color _black = Color(0xFF000000);
 const Color _white = Color(0xFFFFFFFF);
 
-/// [c] schiarito o scurito a passi del 2 % finché si legge su tutti i fondi [on].
-Color ensureContrast(Color c, List<Color> on, {required bool darken}) {
+/// [c] schiarito o scurito a passi del 2 % finché arriva a [min] su tutti i fondi [on].
+Color ensureContrast(Color c, List<Color> on, {required bool darken, double min = styleMinContrast}) {
   var out = c;
-  for (var i = 1; i <= 50 && on.any((b) => contrastRatio(out, b) < styleMinContrast); i++) {
+  for (var i = 1; i <= 50 && on.any((b) => contrastRatio(out, b) < min); i++) {
     out = Color.lerp(c, darken ? _black : _white, i * 0.02)!;
   }
   return out;
@@ -31,9 +35,30 @@ Color ensureContrast(Color c, List<Color> on, {required bool darken}) {
 /// Palette dello stile, con le card quasi piene nel tema scuro (tutti gli stili:
 /// la scena non passa sotto il testo, atlas_selection.dart).
 AtlasPalette styledPalette(AtlasPalette base, AtlasStyle style, {required bool light}) {
-  final p = _tinted(base, style, light: light);
+  var p = _tinted(base, style, light: light);
   // Nel chiaro l'inchiostro della scena si scurisce finché la scena si vede.
-  return p.copyWith(surface: coveredSurface(p), textureInk: light ? visibleSceneInk(p) : null);
+  p = p.copyWith(surface: coveredSurface(p), textureInk: light ? visibleSceneInk(p) : null);
+  return readablePalette(p, light: light);
+}
+
+/// Contrasto AAA (Q11-1, 08/12/2026) su sfondo E card, per TUTTI gli stili: testo
+/// principale e secondario ≥ 7, testo tenue e accento ≥ 4,5. I colori con un
+/// significato non si toccano qui (sono uguali in tutti gli stili: atlas_palette.dart).
+AtlasPalette readablePalette(AtlasPalette p, {required bool light}) {
+  final on = [p.background, p.backgroundSecondary, ...cardGrounds(p)];
+  final primary = ensureContrast(p.primary, on, darken: light);
+  final onPrimary = contrastRatio(p.onPrimary, primary) >= contrastRatio(p.textPrimary, primary)
+      ? p.onPrimary
+      : p.textPrimary;
+  return p.copyWith(
+    textPrimary: ensureContrast(p.textPrimary, on, darken: light, min: textStrongContrast),
+    textSecondary: ensureContrast(p.textSecondary, on, darken: light, min: textStrongContrast),
+    textMuted: ensureContrast(p.textMuted, on, darken: light),
+    primary: primary,
+    onPrimary: onPrimary,
+    navActive: ensureContrast(p.navActive, on, darken: light),
+    emblemLine: ensureContrast(p.emblemLine, on, darken: light),
+  );
 }
 
 AtlasPalette _tinted(AtlasPalette base, AtlasStyle style, {required bool light}) {

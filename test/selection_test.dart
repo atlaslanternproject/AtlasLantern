@@ -37,12 +37,14 @@ void main() {
           final p = _palette(s.id, light, vision: vision, hc: hc);
           final why = '${s.id} $vision hc=$hc';
           final card = cardGrounds(p);
-          final cardText = [p.textPrimary, p.textSecondary, p.textMuted].map((c) => _worst(c, card)).reduce((a, b) => a < b ? a : b);
-          expect(cardText, greaterThanOrEqualTo(4.5), reason: '$why card');
+          // Q11-1: testo principale e secondario 7, tenue 4,5.
+          final cardText = [p.textPrimary, p.textSecondary].map((c) => _worst(c, card)).reduce((a, b) => a < b ? a : b);
+          expect(cardText, greaterThanOrEqualTo(7), reason: '$why card');
+          expect(_worst(p.textMuted, card), greaterThanOrEqualTo(4.5), reason: '$why card tenue');
           final sel = p.selection;
           final g = AtlasSelection.grounds(p, sel.tint);
           final selText = _worst(sel.title, g) < _worst(sel.body, g) ? _worst(sel.title, g) : _worst(sel.body, g);
-          expect(selText, greaterThanOrEqualTo(4.5), reason: '$why selezionata');
+          expect(selText, greaterThanOrEqualTo(selectionTextMin), reason: '$why selezionata');
           expect(_worst(sel.icon, g), greaterThanOrEqualTo(3), reason: '$why spunta');
           expect(sel.tint, inInclusiveRange(selectionTintMin, selectionTintMax));
           if (vision == colorVisionNone && !hc) {

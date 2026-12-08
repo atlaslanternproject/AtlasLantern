@@ -1631,6 +1631,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA21 => 'No: le scene sono leggere e si ridisegnano al massimo 30 volte al secondo. Se il telefono fatica, la scena si semplifica da sola e si muove meno spesso, ma l\'app resta fluida. Con \"Riduci animazioni\" lo sfondo resta fermo.';
 
   @override
+  String get faqQ22 => 'Perché le card adesso hanno un fondo pieno?';
+
+  @override
+  String get faqA22 => 'Per leggere meglio: i testi principali hanno almeno il contrasto più alto consigliato (AAA, 7:1) in tutti gli stili, nel tema scuro e chiaro. Lo sfondo animato resta visibile tra una card e l\'altra.';
+
+  @override
   String whatsNewTitle(String version) {
     return 'Novità della versione $version';
   }

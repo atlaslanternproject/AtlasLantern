@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.57.0",
+      "date": "2026-12-08",
+      "it": [
+        "Testi più leggibili: in tutti gli stili i testi principali hanno il contrasto più alto consigliato (AAA). Le card hanno un fondo pieno e lo sfondo animato si vede tra una card e l'altra."
+      ],
+      "en": [
+        "More readable text: in every style the main texts have the highest recommended contrast (AAA). Cards have a solid background and the animated background shows between cards."
+      ]
+    },
+    {
       "version": "0.56.0",
       "date": "2026-12-08",
       "it": [

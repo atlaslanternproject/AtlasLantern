@@ -199,3 +199,10 @@ pubblicazione (punto 1 qui sotto).
 - **.aab**: `flutter build appbundle --release` dà ancora "keystore password was incorrect".
   `android/key.properties` non è cambiato dal 07/12 alle 23:35: va scritta lì la password
   giusta (storePassword e keyPassword), poi "riprova l'aab".
+
+### 17. Q11-1: acromatopsia, errore del tema scuro sotto 4,5 sulle card (08/12/2026 notte) — SERVE IL PROPRIETARIO
+- Con le card piene (Q11-1) l'errore grigio dell'acromatopsia nel tema scuro (#8F8F8F)
+  scende fino a 4,15 (Druido). Proposta: **#969696** (peggior caso 4,52). Non cambiato:
+  la prova è "saltata" in test/style_test.dart finché non decidi.
+- Tutto il resto delle tavolozze per il daltonismo e l'alto contrasto passa i minimi AAA
+  (testi 7 sulle card e sugli sfondi, colori con un significato 4,5).

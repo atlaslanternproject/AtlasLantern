@@ -961,3 +961,18 @@ Piano dei sotto-passi:
 6. Stile Stregone sul telefono: le scaglie si muovono fluide.
 7. Revisione compendio: approva una voce, chiudi e riapri: resta tra le approvate.
 8. Revisione compendio: filtra (es. Livello 1 + Mago), "Approva tutti quelli filtrati", poi "Annulla".
+
+## Questionario 11 (branch feat/q11-home-compendio, da feat/correzioni-prove-0812) — decisioni in docs/decisioni/QUESTIONARIO-11.md
+
+### v0.57.0 — Q11-1 Contrasto AAA
+- Valutazione: esisteva già tutto (ensureContrast, styledPalette, test): esteso con un minimo per ruolo (`textStrongContrast` 7 per testo principale e secondario; 4,5 per tenue, accento, colori con un significato) e un passaggio unico `readablePalette` che vale per TUTTI gli stili, sugli sfondi e sulle card.
+- Card piene (`cardCover` 1,0): con la scena dietro, al 91 % l'errore e il testo secondario non arrivavano ai minimi. Scelta attiva: titolo e descrizione ≥ 7.
+- Errore del tema scuro #FF6363 (era #FF5252), uguale in tutti gli stili. Acromatopsia scuro: proposta #969696 (DA-CONFERMARE n. 17), non cambiata.
+- Tabella: `risorse/verifica_q11/q11-1/contrasti.md` (anche in `stili_classe_08-12/`); foto prima/dopo di Pergamena, Chierico, Paladino, Warlock a 412 e 1440 px, scuro e chiaro. FAQ 22.
+
+### Prove da fare (Q11-1)
+1. Tema scuro, stile Warlock e Chierico: i testi delle card si leggono bene; lo sfondo animato si vede solo tra le card.
+2. Tema chiaro, stile Barbaro e Bardo: il testo secondario delle card è più scuro di prima.
+3. Gameplay: la scelta "Manuale" selezionata si legge bene in tutti gli stili.
+4. Un errore (es. registrazione con un campo vuoto) nel tema scuro: il rosso è un po' più chiaro e si legge sulla card.
+5. Accessibilità > Alto contrasto con uno stile di classe: tutto resta leggibile.

@@ -1631,6 +1631,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqA21 => 'No: the scenes are light and redraw at most 30 times per second. If the phone struggles, the scene simplifies itself and moves less often, but the app stays smooth. With \"Reduce motion\" the background stays still.';
 
   @override
+  String get faqQ22 => 'Why do cards now have a solid background?';
+
+  @override
+  String get faqA22 => 'For easier reading: main texts reach at least the highest recommended contrast (AAA, 7:1) in every style, in dark and light theme. The animated background stays visible between cards.';
+
+  @override
   String whatsNewTitle(String version) {
     return 'What\'s new in $version';
   }

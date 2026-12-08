@@ -16,9 +16,10 @@ import 'atlas_palette.dart';
 /// Forza delle scene animate (style_scenes/): opacità massima del loro inchiostro.
 const double sceneStrength = 0.75;
 
-/// Opacità del fondo delle card nel tema scuro (1 = piena). Valore più basso che fa
-/// leggere tutti i testi su tutte le card di tutti gli stili (test/selection_test.dart).
-const double cardCover = 0.91;
+/// Opacità del fondo delle card nel tema scuro (1 = piena). Q11-1 (contrasto AAA,
+/// 08/12/2026): card PIENE, la scena si vede solo tra le card (prima 0,91: con la scena
+/// dietro l'errore e il testo secondario non arrivavano ai nuovi minimi).
+const double cardCover = 1.0;
 
 /// Tinta dell'accento sulla scelta attiva: si parte da qui e si scende se serve.
 const double selectionTintMax = 0.25;
@@ -26,6 +27,9 @@ const double selectionTintMin = 0.10;
 
 /// Contrasto minimo del testo (icone e spunta usano il colore del titolo: oltre 3).
 const double _textMin = 4.5;
+
+/// Titolo e descrizione della scelta attiva: testo normale, quindi AAA (Q11-1).
+const double selectionTextMin = 7;
 
 /// Tinta massima della voce attiva della barra laterale (atlas_nav_item.dart).
 const double navHighlightTint = 0.18;
@@ -87,8 +91,8 @@ extension AtlasSelectionOf on AtlasPalette {
 AtlasSelection _compute(AtlasPalette p) {
   bool ok(double t) {
     final g = AtlasSelection.grounds(p, t);
-    return _worst(p.textPrimary, g) >= _textMin &&
-        _worst(p.textSecondary, g) >= _textMin;
+    return _worst(p.textPrimary, g) >= selectionTextMin &&
+        _worst(p.textSecondary, g) >= selectionTextMin;
   }
 
   // 1. la tinta scende a passi dell'1 % finché i testi del tema si leggono;

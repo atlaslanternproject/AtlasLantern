@@ -3077,6 +3077,18 @@ abstract class AppLocalizations {
   /// **'No: the scenes are light and redraw at most 30 times per second. If the phone struggles, the scene simplifies itself and moves less often, but the app stays smooth. With \"Reduce motion\" the background stays still.'**
   String get faqA21;
 
+  /// No description provided for @faqQ22.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do cards now have a solid background?'**
+  String get faqQ22;
+
+  /// No description provided for @faqA22.
+  ///
+  /// In en, this message translates to:
+  /// **'For easier reading: main texts reach at least the highest recommended contrast (AAA, 7:1) in every style, in dark and light theme. The animated background stays visible between cards.'**
+  String get faqA22;
+
   /// No description provided for @whatsNewTitle.
   ///
   /// In en, this message translates to:

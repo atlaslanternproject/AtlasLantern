@@ -75,7 +75,7 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
     textSecondary: Colors.white70,
     textMuted: Colors.white54,
     textFaint: Colors.white24,
-    error: Colors.redAccent,
+    error: Color(0xFFFF6363), // Q11-1 (08/12/2026): ≥ 4,5 anche sulle card di tutti gli stili (era redAccent #FF5252)
     errorBase: Colors.red,
     errorStrong: Color(0xFFD32F2F), // Colors.red.shade700
     success: AtlasColors.success,
