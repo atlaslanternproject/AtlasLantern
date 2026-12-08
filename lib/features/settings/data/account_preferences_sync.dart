@@ -5,6 +5,10 @@
 //   si caricano quelle del dispositivo (prima volta).
 // - Quando cambi una scelta: UNA scrittura dell'intero documento, 2 secondi dopo
 //   l'ultima modifica (più modifiche di fila = una sola scrittura). Costi: COSTI.md.
+// - Dal vivo (08/12/2026, punto G6): dopo la prima lettura ascolta lo stesso documento;
+//   se cambia da un altro dispositivo, le scelte arrivano qui in pochi secondi. Le proprie
+//   scritture non tornano indietro (hasPendingWrites) e una modifica locale in attesa
+//   vince. Costo: 1 lettura per ogni cambio fatto altrove (COSTI.md).
 // - Senza accesso o senza le regole V2: non fa nulla, restano le scelte locali.
 // Se le scelte non arrivano su un altro dispositivo: controllare le regole Firestore
 // (match /settings/{docId}) e i messaggi "Preferenze account" nella console.
@@ -31,6 +35,9 @@ const Duration preferencesWriteDelay = Duration(seconds: 2);
 abstract class PreferencesRemote {
   Future<Map<String, dynamic>?> read(String uid);
   Future<void> write(String uid, Map<String, Object> data);
+
+  /// Cambi fatti da altri dispositivi dopo la prima lettura (vuoto nelle prove).
+  Stream<Map<String, dynamic>> changes(String uid) => const Stream.empty();
 }
 
 class FirestorePreferencesRemote implements PreferencesRemote {
@@ -46,6 +53,13 @@ class FirestorePreferencesRemote implements PreferencesRemote {
   @override
   Future<void> write(String uid, Map<String, Object> data) =>
       _doc(uid).set({...data, 'updatedAt': FieldValue.serverTimestamp()});
+
+  @override
+  Stream<Map<String, dynamic>> changes(String uid) => _doc(uid)
+      .snapshots()
+      .skip(1) // la prima è uguale alla lettura iniziale
+      .where((s) => !s.metadata.hasPendingWrites && s.data() != null)
+      .map((s) => s.data()!);
 }
 
 final preferencesRemoteProvider =
@@ -64,6 +78,7 @@ final accountPreferencesSyncProvider = Provider<void>((ref) {
   var ready = false; // le modifiche si scrivono solo dopo la prima lettura
   var disposed = false;
   String? lastSynced; // ultimo documento letto o scritto (evita scritture inutili)
+  StreamSubscription<Map<String, dynamic>>? live;
 
   AccountPreferences current() => AccountPreferences(
         appearance: ref.read(appearanceProvider),
@@ -105,6 +120,22 @@ final accountPreferencesSyncProvider = Provider<void>((ref) {
     await ref.read(settingsControllerProvider.notifier).setDiceMode(p.diceMode);
   }
 
+  /// Cambio arrivato da un altro dispositivo.
+  Future<void> remoteChanged(Map<String, dynamic> data) async {
+    // Modifica locale in attesa di scrittura: vince quella (verrà caricata).
+    if (disposed || !ready || (timer?.isActive ?? false)) return;
+    final p = AccountPreferences.fromMap(data,
+        localNavigation: ref.read(appearanceProvider).navigation);
+    if (jsonEncode(p.toMap()) == lastSynced) return; // niente di nuovo
+    await apply(p);
+  }
+
+  void listenLive() {
+    if (disposed) return;
+    live = remote.changes(uid).listen(remoteChanged,
+        onError: (Object e) => debugPrint('Preferenze account dal vivo: ${e.runtimeType}'));
+  }
+
   Future<void> start() async {
     try {
       final saved = await remote.read(uid);
@@ -112,11 +143,13 @@ final accountPreferencesSyncProvider = Provider<void>((ref) {
       if (saved == null) {
         ready = true;
         await upload(); // prima volta: le scelte del dispositivo vanno sull'account
+        listenLive();
         return;
       }
       final local = ref.read(appearanceProvider).navigation;
       await apply(AccountPreferences.fromMap(saved, localNavigation: local));
       ready = true;
+      listenLive();
     } catch (e) {
       // Lettura fallita (es. offline): niente scritture in questa sessione, così le
       // scelte del dispositivo non sovrascrivono quelle dell'account.
@@ -133,6 +166,7 @@ final accountPreferencesSyncProvider = Provider<void>((ref) {
   ref.onDispose(() {
     disposed = true;
     timer?.cancel();
+    live?.cancel();
   });
   unawaited(start());
 });

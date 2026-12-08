@@ -5,6 +5,7 @@
 // - "Svuota cache": libera le immagini in memoria (ritratti) e le rilegge;
 //   NON tocca preferenze, storico, account o profilo.
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../../core/changelog/changelog.dart';
@@ -33,8 +34,9 @@ final localDataBytesProvider = FutureProvider.autoDispose<(int, int)>((ref) asyn
   return (settings, history);
 });
 
-/// "12,3 KB" (una cifra decimale).
-String _kb(int bytes) => (bytes / 1024).toStringAsFixed(1);
+/// "12,3 KB" (una cifra decimale, separatore della lingua: virgola in italiano).
+String _kb(int bytes, String locale) =>
+    NumberFormat('0.0', locale).format(bytes / 1024);
 
 class DeviceDataCard extends ConsumerStatefulWidget {
   const DeviceDataCard({super.key});
@@ -59,6 +61,7 @@ class _DeviceDataCardState extends ConsumerState<DeviceDataCard> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final locale = Localizations.localeOf(context).languageCode;
     final online = isOnline();
     final (settings, history) = ref.watch(localDataBytesProvider).value ?? (0, 0);
     final images = PaintingBinding.instance.imageCache.currentSizeBytes;
@@ -67,13 +70,13 @@ class _DeviceDataCardState extends ConsumerState<DeviceDataCard> {
           padding: const EdgeInsets.only(bottom: AtlasSpacing.xs),
           child: Row(children: [
             Expanded(child: Text(label, style: style)),
-            Text(l10n.dataSizeKb(_kb(bytes)), style: style),
+            Text(l10n.dataSizeKb(_kb(bytes, locale)), style: style),
           ]),
         );
     return AtlasSettingsCard(
       iconAsset: AtlasIcons.setDevice,
       title: l10n.dataDevice,
-      subtitle: l10n.dataDeviceSpace(_kb(settings + history + images)),
+      subtitle: l10n.dataDeviceSpace(_kb(settings + history + images, locale)),
       expanded: _open,
       onTap: () => setState(() => _open = !_open),
       children: [

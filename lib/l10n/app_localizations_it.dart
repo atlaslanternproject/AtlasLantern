@@ -1425,7 +1425,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ5 => 'Posso usare i miei dadi veri?';
 
   @override
-  String get faqA5 => 'Sì. In Gameplay scegli \"Manuale\" e scrivi il numero uscito; oppure, a ogni tiro, \"Questa volta uso il dado fisico\".';
+  String get faqA5 => 'Sì. In Gameplay scegli \"Manuale\": quando tocchi \"Lancia\" si apre il campo per scrivere il numero uscito.';
 
   @override
   String get faqQ6 => 'Dove sono salvati i miei dati?';

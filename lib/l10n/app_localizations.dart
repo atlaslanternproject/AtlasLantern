@@ -2714,7 +2714,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA5.
   ///
   /// In en, this message translates to:
-  /// **'Yes. In Gameplay choose \"Manual\" and type the number you rolled; or, on any roll, \"Use my physical die this time\".'**
+  /// **'Yes. In Gameplay choose \"Manual\": when you tap \"Roll\" a box opens where you type the number you rolled.'**
   String get faqA5;
 
   /// No description provided for @faqQ6.

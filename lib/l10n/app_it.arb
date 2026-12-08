@@ -445,7 +445,7 @@
   "faqQ4": "È un prodotto ufficiale di D&D?",
   "faqA4": "No. AtlasLantern usa il System Reference Document 5.2 (licenza CC-BY-4.0) e non è affiliata con Wizards of the Coast.",
   "faqQ5": "Posso usare i miei dadi veri?",
-  "faqA5": "Sì. In Gameplay scegli \"Manuale\" e scrivi il numero uscito; oppure, a ogni tiro, \"Questa volta uso il dado fisico\".",
+  "faqA5": "Sì. In Gameplay scegli \"Manuale\": quando tocchi \"Lancia\" si apre il campo per scrivere il numero uscito.",
   "faqQ6": "Dove sono salvati i miei dati?",
   "faqA6": "Account, profilo e preferenze su Google Firebase, nell'Unione Europea; navigazione, vibrazione, suoni e storico dei tiri solo su questo dispositivo. Trovi il riepilogo in Dati e privacy, dove puoi anche esportarli.",
   "faqQ7": "Funziona senza internet?",

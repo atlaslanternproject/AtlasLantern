@@ -840,3 +840,10 @@ Piano dei sotto-passi:
 - Valutazione: stessa pagina generata dai testi (mai a mano); aspetto spostato in `lib/core/legal/privacy_web_style.dart`: logo (icona dell'app), scritta ATLAS in Cinzel, testo in Alegreya (caratteri serviti dal nostro sito), texture pergamena come rumore SVG nel colore `textureInk`, card con bordo e angoli del tema, titoletti in oro, tema scuro/chiaro dal dispositivo, margini ridotti sotto 720 px. Rigenerata con `PRIVACY_UPDATE=1`.
 - Screenshot (telefono/computer, scuro/chiaro): cartella s08 della scratchpad.
 - Controlli: analyze ok, test ok, diff --check ok.
+
+
+### v0.49.2 — Verifica delle note del 04/12 (Parte 1 del messaggio del 08/12 sera)
+- Valutazione: controllate le 30 righe (G, A, P, L, AS, AC, GP, N, D, I, LG) nel codice e nella copia di prova (telefono 412 px, computer 1440 px, scuro/chiaro, barra in basso). Quasi tutto c'era già; sistemate 3 cose nei moduli esistenti, senza moduli nuovi.
+- G6 era a metà (preferenze lette dall'account solo all'accesso): ora `account_preferences_sync.dart` ascolta il documento dal vivo (`PreferencesRemote.changes`); le proprie scritture non tornano indietro, una modifica locale in attesa vince. Costo in COSTI.md.
+- GP1: la FAQ 5 parlava ancora di "Questa volta uso il dado fisico" → corretta (IT/EN). D2: spazio usato con il separatore della lingua (0,5 KB).
+- Test: 2 nuovi in `test/account_preferences_test.dart`. Controlli: analyze ok, 259 test ok, IT/EN ok, diff --check ok.

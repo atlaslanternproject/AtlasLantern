@@ -1,7 +1,9 @@
 // Preferenze sull'account (A7, 04/12/2026): cosa va nel documento (navigazione no),
 // prima volta = carica le scelte del dispositivo, account esistente = vince l'account,
-// più modifiche di fila = una scrittura, lettura fallita = nessuna scrittura.
+// più modifiche di fila = una scrittura, lettura fallita = nessuna scrittura,
+// cambio da un altro dispositivo = arriva subito e non si riscrive (G6, 08/12/2026).
 // Se fallisce: domain/account_preferences.dart, data/account_preferences_sync.dart.
+import 'dart:async';
 import 'package:atlaslantern_flutter/core/dice/dice_mode.dart';
 import 'package:atlaslantern_flutter/features/settings/data/account_preferences_sync.dart';
 import 'package:atlaslantern_flutter/features/settings/domain/account_preferences.dart';
@@ -21,6 +23,10 @@ class _FakeRemote implements PreferencesRemote {
   Map<String, dynamic>? saved;
   final bool fail;
   int writes = 0;
+  final live = StreamController<Map<String, dynamic>>.broadcast();
+
+  @override
+  Stream<Map<String, dynamic>> changes(String uid) => live.stream;
 
   @override
   Future<Map<String, dynamic>?> read(String uid) async {
@@ -103,6 +109,30 @@ void main() {
     expect(remote.writes, 0);
     await tester.pump(preferencesWriteDelay);
     expect(remote.writes, 1);
+    expect((remote.saved!['appearance'] as Map)['themeMode'], 'system');
+  });
+
+  testWidgets('cambio da un altro dispositivo: arriva qui e non si riscrive', (tester) async {
+    final remote = _FakeRemote({'appearance': {'themeMode': 'dark'}, 'language': 'it'});
+    final c = _start(remote);
+    await tester.pump();
+    expect(c.read(appearanceProvider).themeMode, 'dark');
+    remote.live.add({'appearance': {'themeMode': 'light'}, 'language': 'it'});
+    await tester.pump();
+    expect(c.read(appearanceProvider).themeMode, 'light');
+    await tester.pump(preferencesWriteDelay * 2);
+    expect(remote.writes, 0);
+  });
+
+  testWidgets('modifica locale in attesa: il cambio da fuori non la cancella', (tester) async {
+    final remote = _FakeRemote({'appearance': {'themeMode': 'dark'}, 'language': 'it'});
+    final c = _start(remote);
+    await tester.pump();
+    _setTheme(c, 'system');
+    remote.live.add({'appearance': {'themeMode': 'light'}, 'language': 'it'});
+    await tester.pump();
+    expect(c.read(appearanceProvider).themeMode, 'system');
+    await tester.pump(preferencesWriteDelay * 2);
     expect((remote.saved!['appearance'] as Map)['themeMode'], 'system');
   });
 

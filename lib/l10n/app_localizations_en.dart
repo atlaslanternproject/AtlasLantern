@@ -1425,7 +1425,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ5 => 'Can I use my real dice?';
 
   @override
-  String get faqA5 => 'Yes. In Gameplay choose \"Manual\" and type the number you rolled; or, on any roll, \"Use my physical die this time\".';
+  String get faqA5 => 'Yes. In Gameplay choose \"Manual\": when you tap \"Roll\" a box opens where you type the number you rolled.';
 
   @override
   String get faqQ6 => 'Where is my data stored?';

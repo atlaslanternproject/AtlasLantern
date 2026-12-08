@@ -480,7 +480,7 @@
   "faqQ4": "Is it an official D&D product?",
   "faqA4": "No. AtlasLantern uses the System Reference Document 5.2 (CC-BY-4.0 license) and is not affiliated with Wizards of the Coast.",
   "faqQ5": "Can I use my real dice?",
-  "faqA5": "Yes. In Gameplay choose \"Manual\" and type the number you rolled; or, on any roll, \"Use my physical die this time\".",
+  "faqA5": "Yes. In Gameplay choose \"Manual\": when you tap \"Roll\" a box opens where you type the number you rolled.",
   "faqQ6": "Where is my data stored?",
   "faqA6": "Account, profile and preferences on Google Firebase, in the European Union; navigation, vibration, sounds and roll history only on this device. You'll find a summary in Data and privacy, where you can also export them.",
   "faqQ7": "Does it work offline?",
