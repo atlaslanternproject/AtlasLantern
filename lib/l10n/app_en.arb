@@ -257,6 +257,7 @@
   "rollDcUp": "Raise the DC",
   "rollDcHidden": "Hidden DC (as the DM may choose)",
   "rollDcHiddenSubtitle": "The result shows only Success or Failure",
+  "rollDevConditions": "Conditions of the roller (ability check)",
   "rollSemantic": "{dice} roll: {detail}. {tag}",
   "@rollSemantic": {"placeholders":{"dice":{"type":"String"},"detail":{"type":"String"},"tag":{"type":"String"}}},
   "rollHistory": "Roll history",

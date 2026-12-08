@@ -3,7 +3,8 @@
 // lo vedono tutti"):
 // - Normale / Vantaggio / Svantaggio (lib/rules/advantage.dart);
 // - CD facoltativa con − e + (nessuna, 5–30: lib/rules/outcome.dart);
-// - CD nascosta, come la potrà scegliere il DM nella campagna (v2).
+// - CD nascosta, come la potrà scegliere il DM nella campagna (v2);
+// - condizioni di chi tira (roll_conditions_dev.dart), dal compendio.
 // Aree toccabili da 48 px, testi nelle traduzioni, colori dal tema.
 import 'package:flutter/material.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
@@ -12,20 +13,24 @@ import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/theme/atlas_typography.dart';
 import '../../../../../rules/advantage.dart';
+import '../../../../../rules/conditions.dart';
 import '../../../../../rules/outcome.dart';
+import 'roll_conditions_dev.dart';
 
 /// Opzioni scelte (immutabili).
 class RollEngineOptions {
-  const RollEngineOptions({this.mode = RollMode.normal, this.dc, this.dcHidden = false});
+  const RollEngineOptions({this.mode = RollMode.normal, this.dc, this.dcHidden = false, this.conditions = const {}});
   final RollMode mode;
   final int? dc;
   final bool dcHidden;
+  final Set<Condition> conditions;
 
-  RollEngineOptions copyWith({RollMode? mode, int? Function()? dc, bool? dcHidden}) =>
+  RollEngineOptions copyWith({RollMode? mode, int? Function()? dc, bool? dcHidden, Set<Condition>? conditions}) =>
       RollEngineOptions(
         mode: mode ?? this.mode,
         dc: dc != null ? dc() : this.dc,
         dcHidden: dcHidden ?? this.dcHidden,
+        conditions: conditions ?? this.conditions,
       );
 }
 
@@ -85,6 +90,10 @@ class RollEngineDevOptions extends StatelessWidget {
         subtitle: Text(l10n.rollDcHiddenSubtitle),
         value: value.dcHidden,
         onChanged: dc == null ? null : (v) => onChanged(value.copyWith(dcHidden: v)),
+      ),
+      RollConditionsDev(
+        selected: value.conditions,
+        onChanged: (c) => onChanged(value.copyWith(conditions: c)),
       ),
     ]);
   }

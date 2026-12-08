@@ -7,7 +7,12 @@
 // scheda vera e questi numeri si sostituiscono (riga per riga, qui sotto).
 // Ogni volta che il Motore cresce (danni, PF, condizioni, riposi) si aggiunge qui
 // un controllo sullo stesso personaggio.
+import 'dart:convert';
+import 'dart:io';
+import 'package:atlaslantern_flutter/compendium/domain/compendium_pack.dart';
+import 'package:atlaslantern_flutter/compendium/domain/condition_effects.dart';
 import 'package:atlaslantern_flutter/rules/ability.dart';
+import 'package:atlaslantern_flutter/rules/conditions.dart';
 import 'package:atlaslantern_flutter/rules/advantage.dart';
 import 'package:atlaslantern_flutter/rules/d20_test.dart';
 import 'package:atlaslantern_flutter/rules/damage.dart';
@@ -74,6 +79,18 @@ void main() {
       final rested = RestState(hp: hit.hp, hitDiceLeft: 2, hitDiceMax: _Lucien.level).longRest();
       expect(rested.hp.current, _Lucien.maxHp);
       expect(rested.hitDiceLeft, _Lucien.level);
+    });
+
+    test('avvelenato e indebolito (livello 1): prova di Intelligenza con svantaggio e −2', () {
+      final pack = CompendiumPack.fromJson(jsonDecode(
+          File('assets/compendium/conditions_srd.json').readAsStringSync()) as Map<String, Object?>);
+      final mode = modeWithConditions(RollMode.normal, {Condition.poisoned, Condition.exhaustion},
+          conditionEffectsFrom(pack.entries));
+      expect(mode, RollMode.disadvantage);
+      final roll = resolveD20Test(
+          D20TestInput(kind: D20TestKind.check, abilityMod: _mod(Ability.int_), mode: mode, exhaustionLevel: 1),
+          [15, 6]);
+      expect(formula(roll.total), '6 + 3 − 2 = 7');
     });
   });
 }

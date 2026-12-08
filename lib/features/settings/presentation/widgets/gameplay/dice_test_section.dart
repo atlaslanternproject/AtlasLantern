@@ -10,6 +10,8 @@
 // Colori, spazi e testi dai token del tema e dalle traduzioni.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../../compendium/domain/condition_effects.dart';
+import '../../../../../compendium/providers/compendium_providers.dart';
 import '../../../../../core/dice/dice_type.dart';
 import '../../../../../core/dice/dice_type_provider.dart';
 import '../../../../../core/dice/widgets/dice_roll_result_view.dart';
@@ -47,8 +49,13 @@ class _DiceTestSectionState extends ConsumerState<DiceTestSection> {
   Future<void> _roll() async {
     final dice = ref.read(diceTypeProvider);
     final o = _engineOn ? _engine : const RollEngineOptions();
+    // Condizioni (dal compendio) + modalità scelta → modalità finale della prova.
+    final mode = o.conditions.isEmpty
+        ? o.mode
+        : modeWithConditions(o.mode, o.conditions,
+            conditionEffectsFrom(ref.read(compendiumProvider).value?.byId.values ?? const []));
     final entry = await rollDice(context, ref, dice,
-        modifier: _modifier, mode: o.mode, dc: o.dc, dcHidden: o.dcHidden);
+        modifier: _modifier, mode: mode, dc: o.dc, dcHidden: o.dcHidden);
     if (entry != null && mounted) setState(() => _last = entry);
   }
 

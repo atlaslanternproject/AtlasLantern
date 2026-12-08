@@ -816,3 +816,11 @@ Piano dei sotto-passi:
 - FAQ 18 (dove trovo incantesimi e condizioni).
 - Test: `test/compendium/review_test.dart` (filtri, prossima voce, esporta + unione nello script, scheda con testo inglese, metri, Approva → voce successiva).
 - Controlli: analyze ok, 241 test ok, IT/EN ok, diff --check ok.
+
+
+### v0.48.0 — Motore di base 3: condizioni
+- Valutazione: nuovo `lib/rules/conditions.dart` che LEGGE i codici di effetto del pacchetto `conditions_srd.json` (dati e regole separati): effetti attivi con le condizioni incluse (Privo di sensi → Incapacitato + Prono), effetto sulle prove d20 (vantaggio/svantaggio/fallimento automatico), effetto su chi attacca (vicino/lontano, critico entro 1,5 m), velocità con Indebolimento. Collegamento `lib/compendium/domain/condition_effects.dart` (`modeWithConditions`). In modalità sviluppatore: scelta delle condizioni nel tiro di prova (`roll_conditions_dev.dart`; senza modalità sviluppatore il tiro non carica il compendio).
+- Verifica SRD 5.2: le 15 condizioni lette una per una (vedi v0.44.0 per la fonte); un test controlla che il pacchetto usi solo codici che il motore conosce.
+- Prova Lucien: avvelenato + Indebolimento 1.
+- Test: `test/rules/conditions_test.dart` (un caso per condizione), `conditions_link_test.dart`.
+- Controlli: analyze ok, 254 test ok, IT/EN ok, diff --check ok.

@@ -736,6 +736,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get rollDcHiddenSubtitle => 'Il risultato mostra solo Successo o Fallimento';
 
   @override
+  String get rollDevConditions => 'Condizioni di chi tira (prova di caratteristica)';
+
+  @override
   String rollSemantic(String dice, String detail, String tag) {
     return 'Tiro $dice: $detail. $tag';
   }

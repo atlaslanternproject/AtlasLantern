@@ -241,6 +241,7 @@
   "rollDcUp": "Alza la CD",
   "rollDcHidden": "CD nascosta (come la sceglie il DM)",
   "rollDcHiddenSubtitle": "Il risultato mostra solo Successo o Fallimento",
+  "rollDevConditions": "Condizioni di chi tira (prova di caratteristica)",
   "rollSemantic": "Tiro {dice}: {detail}. {tag}",
   "rollHistory": "Storico dei tiri",
   "rollHistoryCount": "{count, plural, =0{Nessun tiro salvato} =1{1 tiro, solo su questo dispositivo} other{{count} tiri, solo su questo dispositivo}}",

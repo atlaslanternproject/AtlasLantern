@@ -1505,6 +1505,12 @@ abstract class AppLocalizations {
   /// **'The result shows only Success or Failure'**
   String get rollDcHiddenSubtitle;
 
+  /// No description provided for @rollDevConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions of the roller (ability check)'**
+  String get rollDevConditions;
+
   /// No description provided for @rollSemantic.
   ///
   /// In en, this message translates to:
