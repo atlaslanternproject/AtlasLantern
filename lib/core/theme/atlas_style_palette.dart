@@ -3,12 +3,14 @@
 // app_theme.dart). Cambiano solo: sfondo (le due tinte), accento (primary, voce
 // attiva della barra, linee del logo), testo dei pulsanti e inchiostro dei segni.
 // NON cambiano i colori con un significato: successo, errore, avviso, oro, danni,
-// rarità, scuole. Pietra, Pergamena e Nessuno: palette di Atlas invariata.
+// rarità, scuole. Pietra, Pergamena e Nessuno: palette di Atlas invariata, tranne
+// le card (quasi piene nel tema scuro per TUTTI gli stili: atlas_selection.dart).
 // Leggibilità garantita dal calcolo: accento e testi tenui si scuriscono (tema chiaro)
 // o si schiariscono (scuro) a piccoli passi finché il contrasto arriva a 4,5.
 // Se un colore viene troppo spento: cambiare l'accento in atlas_style.dart.
 import 'package:flutter/painting.dart';
 import 'atlas_palette.dart';
+import 'atlas_selection.dart';
 import 'atlas_style.dart';
 
 /// Contrasto minimo del testo (WCAG AA).
@@ -26,7 +28,14 @@ Color ensureContrast(Color c, List<Color> on, {required bool darken}) {
   return out;
 }
 
+/// Palette dello stile, con le card quasi piene nel tema scuro (tutti gli stili:
+/// la scena non passa sotto il testo, atlas_selection.dart).
 AtlasPalette styledPalette(AtlasPalette base, AtlasStyle style, {required bool light}) {
+  final p = _tinted(base, style, light: light);
+  return p.copyWith(surface: coveredSurface(p));
+}
+
+AtlasPalette _tinted(AtlasPalette base, AtlasStyle style, {required bool light}) {
   final accent = style.accent;
   final tints = light ? style.light : style.dark;
   if (accent == null || tints == null) return base;

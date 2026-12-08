@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import '../../theme/atlas_layout.dart';
 import '../../theme/atlas_palette.dart';
+import '../../theme/atlas_selection.dart';
 import '../../theme/atlas_radius.dart';
 import '../../theme/atlas_spacing.dart';
 import '../../theme/atlas_typography.dart';
@@ -58,7 +59,7 @@ class AtlasNavItem extends StatelessWidget {
       button: true,
       child: Material(
         color: selected && highlight
-            ? context.atlas.primary.withValues(alpha: 0.18)
+            ? context.atlas.navHighlight
             : context.atlas.primary.withValues(alpha: 0),
         borderRadius: radius,
         child: InkWell(

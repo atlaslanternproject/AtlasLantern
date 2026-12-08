@@ -104,12 +104,12 @@ class AtlasPalette extends ThemeExtension<AtlasPalette> {
     textSecondary: Color(0xFF34475C),
     textMuted: Color(0xFF596A7C), // 4,5 (ok del 08/12/2026)
     textFaint: Color(0xFFB8C6D4),
-    error: Color(0xFFB3261E),
+    error: Color(0xFFAF251D), // ≥ 4,5 su tutte le tinte degli stili (ok del 08/12/2026 sera)
     errorBase: Color(0xFFB3261E),
     errorStrong: Color(0xFFB3261E),
-    success: Color(0xFF2B764A), // 4,5 (ok del 08/12/2026)
-    gold: Color(0xFF83630F), // 4,6 sul punto più scuro dello sfondo (ok del 08/12/2026)
-    warning: Color(0xFF915C00), // 4,6 (ok del 08/12/2026)
+    success: Color(0xFF256740), // ≥ 4,5 su tutte le tinte degli stili (ok del 08/12/2026 sera)
+    gold: Color(0xFF73570D), // ≥ 4,5 su tutte le tinte degli stili (ok del 08/12/2026 sera)
+    warning: Color(0xFF805100), // ≥ 4,5 su tutte le tinte degli stili (ok del 08/12/2026 sera)
     raisedSurface: Color(0xFFFFFFFF),
     navActive: Color(0xFF1E6FB8),
     diceStage: Color(0xFFE8F0F8),

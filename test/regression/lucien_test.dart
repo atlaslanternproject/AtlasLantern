@@ -117,7 +117,8 @@ void main() {
       expect([byCode['prepared.warlock']!.sheet, byCode['prepared.warlock']!.rules], [7, 6]);
       expect([byCode['class_feat.warlock']!.sheet, byCode['class_feat.warlock']!.rules], [0, 1]);
       // Percezione passiva: la scheda dice 14 e RESTA 14; le regole danno 16
-      // (10 + SAG 2 + competenza 3 + collana 1, se in sintonia).
+      // (10 + SAG 2 + competenza 3 + collana 1: +1 a tutte le prove). Il mantello
+      // non conta: vale solo per i tiri salvezza (decisione del proprietario, 08/12).
       final pp = byCode['passive_perception']!;
       expect([pp.kind, pp.sheet, pp.rules], [NoticeKind.suggestion, 14, 16]);
       expect(_Lucien.passivePerception, 14);

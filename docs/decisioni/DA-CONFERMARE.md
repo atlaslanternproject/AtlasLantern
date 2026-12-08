@@ -143,24 +143,20 @@ pubblicazione (punto 1 qui sotto).
 4. Metti `FeatureFlags.groupListPublished = true` e aggiungi gli username dalla
    Modalità sviluppatore > Lista del gruppo.
 
-### 11. Stili per classe: Pietra e Pergamena tengono i colori di Atlas (08/12/2026 sera)
-- Nell'anteprima approvata Pietra ha l'accento #8FCBFF e Pergamena #C9A86A (oro chiaro)
-  e uno sfondo un po' diverso. Scelta più prudente: Pietra, Pergamena e Nessuno
-  **tengono la palette approvata** (blu Atlas, sfondo notte) e ricevono solo la scena
-  animata dell'anteprima (polvere / righe che ondeggiano). Motivi: il loro aspetto è già
-  approvato e "l'oro resta solo per le cose rare". Le 12 classi usano invece accento e
-  sfondo dell'anteprima.
-- Il campo salvato resta `texture` (stesso nome di prima): le scelte già salvate valgono.
-- Reversibile: per dare a Pietra/Pergamena i colori dell'anteprima basta mettere
-  `accent`, `dark` e `light` nelle loro righe di `lib/core/theme/atlas_style.dart`.
+### 13. Colori con un significato nelle tavolozze del daltonismo: sotto 4,5 su alcune tinte (08/12/2026 sera) — SERVE IL PROPRIETARIO
+- Il nuovo controllo (test/style_test.dart) misura successo, errore, avviso e oro su tutte le
+  tinte di tutti gli stili, anche con le tavolozze di Accessibilità. Passano: normale, alto
+  contrasto, tritanopia. **Non passano** (non cambiate, come chiesto: "dimmelo prima"):
 
-### 12. Prova Lucien: Percezione passiva 16 (non 15) e nessun nome fuori SRD (08/12/2026 sera)
-- La prova usa i dati veri di `risorse/database/lucien_scheda.md` (sezioni A–D). La scheda
-  resta quella del giocatore: dove le regole 2024 danno altro, la prova controlla che
-  Atlas dia l'**avviso** (valore della scheda + valore delle regole), mai che lo cambi.
-- Percezione passiva: l'SRD 5.2 la definisce "10 + bonus della prova di Saggezza
-  (Percezione)", quindi conta anche la collana (+1 alle prove) se è in sintonia →
-  **16** (la sezione B diceva "15, 16 se la collana vale anche qui"). Se il DM decide
-  che la collana non conta: basta togliere `itemCheckBonus` nella prova.
-- Il repository è pubblico: nella prova ci sono solo numeri e codici; niente nome del
-  giocatore, niente nomi di patrono o incantesimi fuori SRD.
+| Tavolozza | Colore | Oggi | Peggior caso | Proposta (stessa tinta, scurita/schiarita) | Peggior caso dopo |
+|---|---|---|---|---|---|
+| Protanopia e deuteranopia, chiaro | successo | #1A5FA8 | 4,32 (Barbaro) | #195BA1 | 4,58 |
+| Protanopia e deuteranopia, chiaro | errore | #B35900 | 3,22 (Barbaro) | #8F4700 | 4,55 |
+| Protanopia e deuteranopia, chiaro | avviso | #7A6400 | 3,84 (Barbaro) | #6B5800 | 4,63 |
+| Acromatopsia, scuro | errore (grigio) | #777777 | 3,28 (Druido) | #8F8F8F | 4,57 |
+
+- Le tre prove sono "saltate" (non rotte) finché non decidi: `skip` in test/style_test.dart.
+- Se dici sì: i valori vanno in `lib/core/theme/atlas_palette_adapt.dart` (per l'acromatopsia
+  il grigio dell'errore si schiarisce solo nel tema scuro) e si tolgono gli `skip`.
+- Nota: l'errore del tema scuro sul Druido vale 4,4996 (arrotondato 4,5): la prova lo accetta
+  con una tolleranza di 0,005.

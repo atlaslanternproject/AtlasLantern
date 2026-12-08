@@ -5,12 +5,12 @@
 // Posizioni "a caso" ma sempre uguali: SceneDots, con un seme fisso.
 // Colore: l'inchiostro dello stile (textureInk: l'accento per le classi) e, per
 // scintille e riflessi, i colori in più dello stile (AtlasStyle.extra, nel tema).
-// Forza di tutte le scene: sceneStrength (più basso = più tenue dietro i testi).
+// Forza di tutte le scene: sceneStrength in core/theme/atlas_selection.dart (più basso =
+// più tenue; lo usano anche i controlli dei contrasti delle card).
 import 'dart:math' as math;
 import 'dart:ui';
+import '../../../theme/atlas_selection.dart' show sceneStrength;
 
-/// Opacità generale delle scene rispetto all'anteprima approvata (1 = uguale).
-const double sceneStrength = 0.75;
 
 /// Istante disegnato quando le animazioni sono ridotte (scena ferma).
 const double sceneStillTime = 4000;

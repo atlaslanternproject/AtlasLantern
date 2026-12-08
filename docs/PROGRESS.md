@@ -899,3 +899,23 @@ Piano dei sotto-passi:
 - Valutazione: dati + `style_scenes/scenes_c.dart`, stesso sistema. Scaglie dello Stregone raggruppate in 6 disegni per luminosità (prima migliaia di archi a fotogramma: pesante su computer).
 - 12 classi complete. Contrasti tutti ≥ 4,5: tabella in `risorse/stili_classe_08-12/contrasti.md`, foto scuro/chiaro per stile nella stessa cartella. FAQ 19 (stili).
 - Controlli: analyze ok, test ok, IT/EN 557 = 557, diff --check ok.
+
+### Prove da fare (08/12 sera, v0.49.2–v0.54.0)
+1. Cambia il tema sul computer: dopo pochi secondi deve cambiare anche sul telefono.
+2. Aspetto > Stile: scegli una classe, guarda l'anteprima e Conferma; poi attiva "Riduci animazioni" e controlla che lo sfondo si fermi.
+3. Usa uno stile di classe con Accessibilità > Acromatopsia: tutto deve diventare grigio.
+4. Nel tema scuro i pulsanti azzurri hanno il testo blu notte; "Elimina account" resta con il testo bianco.
+5. In modalità sviluppatore, nel prototipo dadi lancia d6 e d20: il cubo, il centro e il riquadro.
+6. Registra un account nuovo: arriva l'email di verifica? (riga A2)
+7. In Dati e privacy, "Su questo dispositivo" mostra lo spazio con la virgola.
+8. Sul telefono scorri una pagina lunga con lo stile Stregone o Chierico: deve restare fluida.
+
+### Decisioni del 08/12 sera (DA-CONFERMARE 11 e 12 chiuse)
+- 11: Pietra e Pergamena tengono i colori approvati, solo l'animazione. Confermato.
+- 12: Percezione passiva = 16 (10 + SAG 2 + competenza 3 + collana +1 a tutte le prove; il mantello no, vale solo per i tiri salvezza). La scheda resta 14 e la prova Lucien controlla l'avviso "secondo le regole 2024: 16".
+
+### v0.54.1 — Card piene e scelta attiva leggibile in tutti gli stili; colori con un significato più scuri nel chiaro
+- Valutazione: le scelte attive erano due copie (SettingsOptionTile, DiceModeTile) → MODULO UNICO `core/widgets/cards/atlas_choice_card.dart`; colori in `core/theme/atlas_selection.dart` (fondo delle card, tinta della scelta, voce attiva della barra laterale). Test: `test/selection_test.dart`, `test/style_test.dart`.
+- Card del tema scuro piene al 91 % (il valore più basso che passa per tutti gli stili): la scena si vede tra le card, non sotto il testo. Tinta della scelta attiva: dal 25 % scende finché titolo e descrizione arrivano a 4,5 sul caso peggiore (tinta + scena al massimo); la descrizione usa il testo secondario. Voce attiva della barra laterale: stessa regola (prima 4,05 nel chiaro).
+- Tema chiaro: successo #256740, errore #AF251D, avviso #805100, oro #73570D (ok del proprietario): ≥ 4,5 su tutte le tinte. Daltonismo: 3 casi sotto 4,5 in attesa (DA-CONFERMARE n. 13).
+- Foto prima/dopo (Chierico, Paladino, Stregone): `risorse/verifica_08-12/card_prima_dopo/`.

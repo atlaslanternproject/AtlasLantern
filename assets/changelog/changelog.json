@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.54.1",
+      "date": "2026-12-08",
+      "it": [
+        "Testi più leggibili in tutti gli stili: le card hanno un fondo più pieno (l'animazione resta visibile tra una card e l'altra) e la scelta attiva ha una tinta più leggera. Nel tema chiaro i colori di successo, errore, avviso e oro sono un po' più scuri."
+      ],
+      "en": [
+        "Easier-to-read text in every style: cards have a fuller background (the animation stays visible between cards) and the active choice has a lighter tint. In the light theme the success, error, warning and gold colours are slightly darker."
+      ]
+    },
+    {
       "version": "0.54.0",
       "date": "2026-12-08",
       "it": [
