@@ -296,3 +296,9 @@ pubblicazione (punto 1 qui sotto).
 - **Guida completata**: solo arrivando in fondo alla guida iniziale ("Iniziamo"), non con "Non mostrare più".
 - **Topo di biblioteca**: 50 voci DIVERSE aperte (contano anche quelle aperte prima di oggi).
 - Interruttore in Torre > Gameplay, sotto Lucien.
+
+### 26. Domande frequenti con Lucien (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
+- **Frasi d'apertura**: 4 frasi fisse ("Ah, una domanda sensata.", "Te lo spiego in breve.", "Bella domanda, avventuriero.", "Lo so, lo so. Ascolta."), una per domanda a turno (sempre la stessa per la stessa domanda). Cambiale pure nei file di traduzione.
+- **Battute**: al massimo ~220 caratteri, divise solo tra una frase e l'altra (mai a metà frase).
+- Espressione di Lucien: "sereno". Con il nuovo set (mascotte_v3) si potrà scegliere un'espressione per argomento.
+- Il pulsante dice "Avanti" tra le battute e "Ho capito" all'ultima; toccare fuori dal fumetto: prima mostra tutto, poi chiude.

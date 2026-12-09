@@ -3599,6 +3599,48 @@ abstract class AppLocalizations {
   /// **'Small memories of your games, with no rewards or deadlines: for example your first natural 20 or 50 compendium entries opened. You find them in Tower (Settings) > Profile > Achievements; when you earn one, Lucien announces it from the top. Notices can be turned off in Tower > Gameplay. They stay only on this device. The ones marked \"coming soon\" will be available when characters and campaigns arrive.'**
   String get faqA30;
 
+  /// No description provided for @faqLucienOpen1.
+  ///
+  /// In en, this message translates to:
+  /// **'Ah, a sensible question.'**
+  String get faqLucienOpen1;
+
+  /// No description provided for @faqLucienOpen2.
+  ///
+  /// In en, this message translates to:
+  /// **'Let me keep it short.'**
+  String get faqLucienOpen2;
+
+  /// No description provided for @faqLucienOpen3.
+  ///
+  /// In en, this message translates to:
+  /// **'Good question, adventurer.'**
+  String get faqLucienOpen3;
+
+  /// No description provided for @faqLucienOpen4.
+  ///
+  /// In en, this message translates to:
+  /// **'I know, I know. Listen.'**
+  String get faqLucienOpen4;
+
+  /// No description provided for @faqLucienPart.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total}'**
+  String faqLucienPart(int n, int total);
+
+  /// No description provided for @faqQ31.
+  ///
+  /// In en, this message translates to:
+  /// **'Why does Lucien give the answers?'**
+  String get faqQ31;
+
+  /// No description provided for @faqA31.
+  ///
+  /// In en, this message translates to:
+  /// **'To make them easier to read: the text appears a little at a time, as if he were speaking. Tap once to see it all and again to close; long answers are split into parts with \"Next\". The answers are always the ones we wrote. With \"Reduce animations\" the whole text appears at once.'**
+  String get faqA31;
+
   /// No description provided for @mascotName.
   ///
   /// In en, this message translates to:

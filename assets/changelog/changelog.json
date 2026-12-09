@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.67.0",
+      "date": "2026-12-09",
+      "it": [
+        "Domande frequenti: ora le risposte te le dice Lucien nel suo fumetto, un po' alla volta. Un tocco mostra tutto, un altro chiude; le risposte lunghe sono divise in pezzi."
+      ],
+      "en": [
+        "FAQ: Lucien now tells you the answers in his speech bubble, a little at a time. One tap shows everything, another closes; long answers are split into parts."
+      ]
+    },
+    {
       "version": "0.66.0",
       "date": "2026-12-09",
       "it": [

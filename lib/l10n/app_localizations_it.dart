@@ -1978,6 +1978,29 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA30 => 'Piccoli ricordi delle tue partite, senza premi né scadenze: per esempio il primo 20 naturale o 50 voci del compendio aperte. Li trovi in Torre (Impostazioni) > Profilo > Traguardi; quando ne ottieni uno Lucien te lo annuncia dall\'alto. Gli avvisi si spengono in Torre > Gameplay. Restano solo su questo dispositivo. Quelli segnati \"in arrivo\" si potranno ottenere quando arriveranno personaggi e campagne.';
 
   @override
+  String get faqLucienOpen1 => 'Ah, una domanda sensata.';
+
+  @override
+  String get faqLucienOpen2 => 'Te lo spiego in breve.';
+
+  @override
+  String get faqLucienOpen3 => 'Bella domanda, avventuriero.';
+
+  @override
+  String get faqLucienOpen4 => 'Lo so, lo so. Ascolta.';
+
+  @override
+  String faqLucienPart(int n, int total) {
+    return '$n di $total';
+  }
+
+  @override
+  String get faqQ31 => 'Perché le risposte le dà Lucien?';
+
+  @override
+  String get faqA31 => 'Per renderle più facili da leggere: il testo compare un po\' alla volta, come se parlasse. Tocca una volta per vederlo tutto e un\'altra per chiudere; le risposte lunghe sono divise in pezzi con \"Avanti\". Le risposte sono sempre quelle scritte da noi. Con \"Riduci animazioni\" il testo compare subito tutto.';
+
+  @override
   String get mascotName => 'Lucien';
 
   @override

@@ -4,6 +4,8 @@
 // La punta indica la mascotte: a sinistra (tailLeft) o in basso.
 // Colori dal tema: fondo raisedSurface, bordo primary, testo textPrimary.
 // Compare con un piccolo "pop" (scala da 0,6), fermo con "Riduci animazioni".
+// [visibleChars] (domande frequenti, 09/12/2026): mostra solo i primi caratteri, come se
+// Lucien parlasse; il resto c'è ma è trasparente, così il fumetto non cambia misura.
 // Se la punta è nel posto sbagliato: cambiare _tail o tailLeft.
 import 'package:flutter/material.dart';
 import '../../theme/atlas_palette.dart';
@@ -21,6 +23,7 @@ class AtlasSpeechBubble extends StatelessWidget {
     this.footer,
     this.actions = const [],
     this.tailLeft = true,
+    this.visibleChars,
   });
 
   final String speaker;
@@ -30,6 +33,9 @@ class AtlasSpeechBubble extends StatelessWidget {
 
   /// true = punta a sinistra (Lucien accanto); false = punta in basso (Lucien sotto).
   final bool tailLeft;
+
+  /// null = tutto il testo; altrimenti quanti caratteri si vedono (testo "che parla").
+  final int? visibleChars;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +58,7 @@ class AtlasSpeechBubble extends StatelessWidget {
             style: AtlasText.subtitle.copyWith(color: p.primary, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: AtlasSpacing.xs),
-          Text(text, style: AtlasText.body.copyWith(color: p.textPrimary)),
+          _text(p),
           if (footer != null) ...[const SizedBox(height: AtlasSpacing.sm), footer!],
           if (actions.isNotEmpty) ...[
             const SizedBox(height: AtlasSpacing.sm),
@@ -79,6 +85,23 @@ class AtlasSpeechBubble extends StatelessWidget {
         child: Opacity(opacity: ((s - 0.6) / 0.4).clamp(0.0, 1.0), child: child),
       ),
       child: bubble,
+    );
+  }
+}
+
+extension on AtlasSpeechBubble {
+  Widget _text(AtlasPalette p) {
+    final style = AtlasText.body.copyWith(color: p.textPrimary);
+    final n = visibleChars;
+    if (n == null || n >= text.length) return Text(text, style: style);
+    // Chi usa la lettura dello schermo sente sempre la frase intera.
+    return Semantics(
+      label: text,
+      excludeSemantics: true,
+      child: Text.rich(TextSpan(style: style, children: [
+        TextSpan(text: text.substring(0, n)),
+        TextSpan(text: text.substring(n), style: style.copyWith(color: p.textPrimary.withValues(alpha: 0))),
+      ])),
     );
   }
 }

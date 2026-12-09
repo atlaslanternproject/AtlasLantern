@@ -1978,6 +1978,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqA30 => 'Small memories of your games, with no rewards or deadlines: for example your first natural 20 or 50 compendium entries opened. You find them in Tower (Settings) > Profile > Achievements; when you earn one, Lucien announces it from the top. Notices can be turned off in Tower > Gameplay. They stay only on this device. The ones marked \"coming soon\" will be available when characters and campaigns arrive.';
 
   @override
+  String get faqLucienOpen1 => 'Ah, a sensible question.';
+
+  @override
+  String get faqLucienOpen2 => 'Let me keep it short.';
+
+  @override
+  String get faqLucienOpen3 => 'Good question, adventurer.';
+
+  @override
+  String get faqLucienOpen4 => 'I know, I know. Listen.';
+
+  @override
+  String faqLucienPart(int n, int total) {
+    return '$n of $total';
+  }
+
+  @override
+  String get faqQ31 => 'Why does Lucien give the answers?';
+
+  @override
+  String get faqA31 => 'To make them easier to read: the text appears a little at a time, as if he were speaking. Tap once to see it all and again to close; long answers are split into parts with \"Next\". The answers are always the ones we wrote. With \"Reduce animations\" the whole text appears at once.';
+
+  @override
   String get mascotName => 'Lucien';
 
   @override

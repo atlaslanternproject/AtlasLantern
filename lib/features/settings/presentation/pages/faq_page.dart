@@ -1,12 +1,12 @@
 // Impostazioni > Informazioni > Domande frequenti (03/12/2026): domande e risposte
-// fisse, scritte a mano, nei file di traduzione (faqQ1/faqA1, ...). Ogni domanda
-// si apre sul posto. REGOLA (CLAUDE.md): a ogni tappa si aggiungono qui le domande
+// fisse, scritte a mano, nei file di traduzione (faqQ1/faqA1, ...). Dal 09/12/2026
+// toccando una domanda la risposta la presenta Lucien (mascot/presentation/lucien_faq.dart). REGOLA (CLAUDE.md): a ogni tappa si aggiungono qui le domande
 // nuove (nuova coppia di testi IT/EN + una riga in _faq).
 import 'package:flutter/material.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../mascot/presentation/lucien_faq.dart';
 import '../widgets/settings_subpage.dart';
 
 /// Elenco delle domande, nell'ordine in cui si vedono.
@@ -41,17 +41,11 @@ List<(String, String)> _faq(AppLocalizations l) => [
       (l.faqQ28, l.faqA28),
       (l.faqQ29, l.faqA29),
       (l.faqQ30, l.faqA30),
+      (l.faqQ31, l.faqA31),
     ];
 
-class FaqPage extends StatefulWidget {
+class FaqPage extends StatelessWidget {
   const FaqPage({super.key});
-
-  @override
-  State<FaqPage> createState() => _FaqPageState();
-}
-
-class _FaqPageState extends State<FaqPage> {
-  int? _open;
 
   @override
   Widget build(BuildContext context) {
@@ -63,14 +57,11 @@ class _FaqPageState extends State<FaqPage> {
       children: [
         for (var i = 0; i < items.length; i++)
           AtlasSettingsCard(
+            key: Key('faq-$i'),
             icon: Icons.help_outline,
             title: items[i].$1,
             subtitle: l10n.faqTapToRead,
-            expanded: _open == i,
-            onTap: () => setState(() => _open = _open == i ? null : i),
-            children: [
-              Text(items[i].$2, style: TextStyle(color: context.atlas.textSecondary)),
-            ],
+            onTap: () => showLucienAnswer(context, answer: items[i].$2, index: i),
           ),
       ],
     );

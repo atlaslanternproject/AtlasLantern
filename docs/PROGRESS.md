@@ -1125,3 +1125,12 @@ Risposte a DA-CONFERMARE 21–22: Novità con Lucien sì; alias con i maghi sì 
 2. Torre > Gameplay, tira il d20 finché esce 20: Lucien scende dall'alto con "Primo 20 naturale"; in Traguardi c'è la data.
 3. Torre > Informazioni > "Guida di Lucien", arriva fino a "Iniziamo": traguardo "Guida completata".
 4. Spegni "Avvisi dei traguardi" in Gameplay: niente più avvisi; la pagina Traguardi lo dice.
+
+### v0.67.0 — Domande frequenti presentate da Lucien
+- Valutazione: la pagina FAQ esisteva (risposte a tendina). Riusati gli stessi componenti della guida: LucienScene e AtlasSpeechBubble (aggiunto solo `visibleChars`, il testo "che parla" senza che il fumetto cambi misura). Nuovi: `mascot/presentation/lucien_faq.dart` e `mascot/domain/battute.dart`. Test: `faq_lucien_test.dart`.
+- Toccando una domanda Lucien compare con la risposta, che scorre come se parlasse; un tocco mostra tutto, un altro chiude; risposte lunghe in battute ("1 di 3", "Avanti"). Con "Riduci animazioni" o la lettura dello schermo: tutto subito. FAQ 31. DA-CONFERMARE #26.
+
+### Prove da fare (v0.67.0)
+1. Torre > Informazioni > Domande frequenti: tocca una domanda, Lucien la dice un po' alla volta; tocca una volta (tutto il testo) e un'altra (chiude).
+2. Apri "Cosa sono i traguardi?": la risposta è divisa in pezzi con "Avanti".
+3. Con "Riduci animazioni" acceso il testo compare subito intero.
