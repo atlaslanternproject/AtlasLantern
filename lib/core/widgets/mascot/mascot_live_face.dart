@@ -12,13 +12,9 @@ import 'lucien_mood.dart';
 /// Occhio sinistro, occhio destro (centro, larghezza, altezza) e bocca (centro).
 typedef _Face = ({Rect left, Rect right, Offset mouth});
 
-const Map<LucienMood, _Face> _faces = {
-  LucienMood.neutro: (
-    left: Rect.fromLTWH(0.385, 0.600, 0.080, 0.058),
-    right: Rect.fromLTWH(0.570, 0.567, 0.080, 0.058),
-    mouth: Offset(0.505, 0.723),
-  ),
-};
+// Set mascotte_v3 (09/12/2026): le misure del set vecchio non valgono più; da rimisurare
+// sulle immagini nuove prima di riaccendere la prova (per ora nessuna espressione).
+const Map<LucienMood, _Face> _faces = {};
 
 /// true = l'espressione ha le misure per palpebre e bocca.
 bool hasLiveFace(LucienMood mood) => _faces.containsKey(mood);

@@ -1,10 +1,12 @@
-// Le 15 espressioni di Lucien, la mascotte (Q11-2, 08/12/2026).
+// Le 16 espressioni di Lucien, la mascotte (Q11-2; set "mascotte_v3" dal 09/12/2026).
 // Ogni espressione ha la sua immagine in assets/mascot/ (512 px, WebP, fondo
-// trasparente) e un effetto disegnato sopra (mascot_effects.dart).
+// trasparente, tutte allineate allo STESSO punto d'appoggio in basso: Lucien non si
+// sposta cambiando espressione) e un effetto disegnato sopra (mascot_effects.dart).
 // Le immagini sono state generate con AI e sono del proprietario: per una
 // pubblicazione futura serviranno immagini con diritti chiari (QUESTIONARIO-11).
-// L'immagine "occhi chiusi" della cartella risorse è solo un riferimento: non è qui.
+// Per rigenerarle: risorse/Lucien Vael/webp_v3.mjs (fuori dal repository) su mascotte_v3.
 // Per aggiungere un'espressione: immagine lucien_<nome>.webp + una riga qui sotto.
+// Quale espressione per quale argomento: LucienMoods qui sotto (un solo posto).
 
 /// Effetti disegnati sopra Lucien (come nel mockup LucienVettoriale).
 enum MascotEffect { none, spark, bang, quest, dots, scrib, drop, aura }
@@ -12,24 +14,44 @@ enum MascotEffect { none, spark, bang, quest, dots, scrib, drop, aura }
 enum LucienMood {
   saluta(MascotEffect.none),
   neutro(MascotEffect.none),
+  serio(MascotEffect.none),
   ghigno(MascotEffect.spark),
   compiaciuto(MascotEffect.spark),
   ride(MascotEffect.spark),
   sorpreso(MascotEffect.bang),
-  sbalordito(MascotEffect.bang),
-  pensieroso(MascotEffect.quest),
+  confuso(MascotEffect.quest),
   annoiato(MascotEffect.dots),
   scocciato(MascotEffect.scrib),
   imbarazzato(MascotEffect.drop),
-  sereno(MascotEffect.none),
   magia(MascotEffect.aura),
-  grimorio(MascotEffect.aura),
+  grimorioLegge(MascotEffect.none, 'grimorio_legge'),
+  grimorioStudia(MascotEffect.none, 'grimorio_studia'),
+  grimorioMagia(MascotEffect.aura, 'grimorio_magia'),
   indica(MascotEffect.none);
 
-  const LucienMood(this.effect);
+  const LucienMood(this.effect, [this._file]);
 
   final MascotEffect effect;
+  final String? _file;
 
   /// Percorso dell'immagine (nome stabile, non tradotto).
-  String get asset => 'assets/mascot/lucien_$name.webp';
+  String get asset => 'assets/mascot/lucien_${_file ?? name}.webp';
+}
+
+/// Abbinamenti argomento → espressione (richiesta del proprietario, 09/12/2026).
+abstract final class LucienMoods {
+  /// Ricerca senza risultati.
+  static const searchEmpty = LucienMood.confuso;
+
+  /// Avvisi importanti.
+  static const important = LucienMood.serio;
+
+  /// Biblioteca (presentazione).
+  static const library = LucienMood.grimorioLegge;
+
+  /// Biblioteca (riquadri da studiare) e regole cambiate nel 2024.
+  static const study = LucienMood.grimorioStudia;
+
+  /// Incantesimi.
+  static const spells = LucienMood.grimorioMagia;
 }

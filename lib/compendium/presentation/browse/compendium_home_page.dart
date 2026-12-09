@@ -7,10 +7,11 @@
 // Al primo avvio segna tutte le voci di oggi come già viste (niente NEW ovunque).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/widgets/mascot/atlas_mascot.dart';
+import '../../../core/widgets/mascot/atlas_speech_bubble.dart';
+import '../../../core/widgets/mascot/lucien_mood.dart';
 import '../../../core/l10n/l10n_extension.dart';
-import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_spacing.dart';
-import '../../../core/theme/atlas_typography.dart';
 import '../../../core/widgets/brand/atlas_loader.dart';
 import '../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../core/widgets/layout/atlas_fixed_header_page.dart';
@@ -38,7 +39,6 @@ class _CompendiumHomePageState extends ConsumerState<CompendiumHomePage> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final p = context.atlas;
     final data = ref.watch(compendiumProvider);
     final visible = ref.watch(visibleCompendiumProvider).value;
     final history = ref.watch(compendiumHistoryProvider);
@@ -60,7 +60,11 @@ class _CompendiumHomePageState extends ConsumerState<CompendiumHomePage> {
       body = results.isEmpty
           ? Padding(
               padding: const EdgeInsets.all(AtlasSpacing.lg),
-              child: Text(l10n.compSearchEmpty, style: AtlasText.body.copyWith(color: p.textSecondary)),
+              // Ricerca senza risultati: lo dice Lucien confuso (mascotte_v3, 09/12/2026).
+              child: Row(key: const Key('search-empty'), crossAxisAlignment: CrossAxisAlignment.end, children: [
+                const AtlasMascot(mood: LucienMoods.searchEmpty, size: 96),
+                Expanded(child: AtlasSpeechBubble(speaker: l10n.mascotName, text: l10n.compSearchEmpty)),
+              ]),
             )
           : Builder(
               builder: (context) {

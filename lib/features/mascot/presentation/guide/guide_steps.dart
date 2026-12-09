@@ -34,14 +34,14 @@ abstract final class GuideTargets {
 final List<GuideStep> startGuideSteps = [
   GuideStep(LucienMood.saluta, (l) => l.guideStep1),
   GuideStep(LucienMood.indica, (l) => l.guideStep2, target: GuideTargets.homeMap),
-  GuideStep(LucienMood.grimorio, (l) => l.guideStep3, target: GuideTargets.homeCards),
+  GuideStep(LucienMoods.library, (l) => l.guideStep3, target: GuideTargets.homeCards),
   GuideStep(LucienMood.ghigno, (l) => l.guideStep4),
 ];
 
 /// Guide delle pagine (per ora solo la Biblioteca; le altre arriveranno).
 final Map<String, List<GuideStep>> pageGuideSteps = {
   PageGuides.library: [
-    GuideStep(LucienMood.indica, (l) => l.libraryGuide1, target: GuideTargets.librarySearch),
-    GuideStep(LucienMood.grimorio, (l) => l.libraryGuide2, target: GuideTargets.libraryGrid),
+    GuideStep(LucienMoods.library, (l) => l.libraryGuide1, target: GuideTargets.librarySearch),
+    GuideStep(LucienMoods.study, (l) => l.libraryGuide2, target: GuideTargets.libraryGrid),
   ],
 };

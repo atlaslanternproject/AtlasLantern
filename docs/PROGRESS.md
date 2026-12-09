@@ -1134,3 +1134,12 @@ Risposte a DA-CONFERMARE 21–22: Novità con Lucien sì; alias con i maghi sì 
 1. Torre > Informazioni > Domande frequenti: tocca una domanda, Lucien la dice un po' alla volta; tocca una volta (tutto il testo) e un'altra (chiude).
 2. Apri "Cosa sono i traguardi?": la risposta è divisa in pezzi con "Avanti".
 3. Con "Riduci animazioni" acceso il testo compare subito intero.
+
+### v0.68.0 — Lucien fermo + set mascotte_v3
+- Valutazione: componenti esistenti (AtlasMascot, LucienScene, LucienMood) corretti, niente moduli nuovi. Cause dello spostamento: (1) la scena portava Lucien in alto quando l'elemento illuminato era in basso; (2) il cambio di espressione si ingrandiva dal centro; (3) immagini con margini diversi. Ora Lucien ha un solo posto, il cambio parte dal punto d'appoggio in basso e tutte le immagini sono allineate. Test: `lucien_position_test.dart` (ha trovato 3 immagini 2 px sopra il bordo, corrette).
+- 16 immagini nuove (WebP 512 px, 740 kB in tutto). Abbinamenti in `LucienMoods`; Lucien confuso nella ricerca senza risultati. DA-CONFERMARE #27.
+
+### Prove da fare (v0.68.0)
+1. Torre > Informazioni > "Guida di Lucien": in tutti e 4 i passi Lucien resta nello stesso punto in basso; al passo 2 sale solo il fumetto.
+2. Biblioteca, cerca "zzzz": Lucien confuso dice che non ha trovato niente.
+3. Prova Novità e domande frequenti su telefono e computer: Lucien sempre nello stesso posto, con il disegno nuovo.

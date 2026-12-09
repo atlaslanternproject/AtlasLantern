@@ -2,7 +2,7 @@
 // mostrarlo in tutta l'app: si sceglie l'espressione (LucienMood) e la misura.
 // Cosa fa da solo:
 // - respira (su e giù di 3 px in 4 s, come il mockup);
-// - cambia espressione in dissolvenza (180 ms);
+// - cambia espressione in dissolvenza (180 ms), sempre fermo sul punto d'appoggio in basso;
 // - disegna l'effetto dell'espressione (mascot_effects.dart);
 // - con "Riduci animazioni" resta fermo (effetto visibile ma immobile);
 // - palpebre e bocca SPERIMENTALI solo con l'interruttore sviluppatore.
@@ -108,7 +108,12 @@ class _AtlasMascotState extends ConsumerState<AtlasMascot> with TickerProviderSt
       duration: _still ? Duration.zero : _fade,
       transitionBuilder: (child, a) => FadeTransition(
         opacity: a,
-        child: ScaleTransition(scale: Tween(begin: 0.96, end: 1.0).animate(a), child: child),
+        // Ingrandimento dal punto d'appoggio in basso: Lucien non "salta" (09/12/2026).
+        child: ScaleTransition(
+          scale: Tween(begin: 0.96, end: 1.0).animate(a),
+          alignment: Alignment.bottomCenter,
+          child: child,
+        ),
       ),
       child: Image.asset(
         mood.asset,

@@ -83,55 +83,63 @@ class _GuideOverlayState extends State<GuideOverlay> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _measure());
     return LayoutBuilder(
       key: _area,
-      builder: (context, box) => Stack(
-        fit: StackFit.expand,
-        children: [
-          ExcludeSemantics(
-            child: CustomPaint(
-              painter: SpotlightPainter(
-                hole: _hole,
-                radius: AtlasRadius.md,
-                scrim: p.scrim,
-                glow: p.primary,
+      builder: (context, box) {
+        // Elemento nella metà bassa: il fumetto sale (Lucien resta sempre in basso).
+        final atTop = _hole != null && _hole!.center.dy > box.maxHeight / 2;
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            ExcludeSemantics(
+              child: CustomPaint(
+                painter: SpotlightPainter(hole: _hole, radius: AtlasRadius.md, scrim: p.scrim, glow: p.primary),
               ),
             ),
-          ),
-          LucienScene(
-            mood: step.mood,
-            dim: false,
-            atTop: _hole != null && _hole!.center.dy > box.maxHeight / 2,
-            bubble: AtlasSpeechBubble(
-              key: ValueKey(_step),
-              speaker: l10n.mascotName,
-              text: step.text(l10n),
-              footer: n > 1
-                  ? Text(l10n.guideStepOf(_step + 1, n), style: AtlasText.subtitle.copyWith(color: p.textSecondary))
-                  : null,
-              actions: [
-                Wrap(
-                  spacing: AtlasSpacing.xs,
-                  alignment: WrapAlignment.end,
-                  children: [
-                    TextButton(key: const Key('guide-skip'), onPressed: widget.onSkip, child: Text(l10n.pageGuideSkip)),
-                    TextButton(key: const Key('guide-never'), onPressed: widget.onNever, child: Text(l10n.pageGuideNever)),
-                    if (_step > 0)
+            LucienScene(
+              mood: step.mood,
+              dim: false,
+              atTop: atTop,
+              bubble: AtlasSpeechBubble(
+                key: ValueKey(_step),
+                tailLeft: !atTop,
+                speaker: l10n.mascotName,
+                text: step.text(l10n),
+                footer: n > 1
+                    ? Text(l10n.guideStepOf(_step + 1, n), style: AtlasText.subtitle.copyWith(color: p.textSecondary))
+                    : null,
+                actions: [
+                  Wrap(
+                    spacing: AtlasSpacing.xs,
+                    alignment: WrapAlignment.end,
+                    children: [
                       TextButton(
-                        key: const Key('guide-replay'),
-                        onPressed: () => _show(0),
-                        child: Text(l10n.pageGuideReplay),
+                        key: const Key('guide-skip'),
+                        onPressed: widget.onSkip,
+                        child: Text(l10n.pageGuideSkip),
                       ),
-                    AtlasPopupButton(
-                      key: const Key('guide-next'),
-                      text: last ? (widget.doneLabel ?? l10n.pageGuideDone) : l10n.guideNext,
-                      onPressed: last ? widget.onDone : () => _show(_step + 1),
-                    ),
-                  ],
-                ),
-              ],
+                      TextButton(
+                        key: const Key('guide-never'),
+                        onPressed: widget.onNever,
+                        child: Text(l10n.pageGuideNever),
+                      ),
+                      if (_step > 0)
+                        TextButton(
+                          key: const Key('guide-replay'),
+                          onPressed: () => _show(0),
+                          child: Text(l10n.pageGuideReplay),
+                        ),
+                      AtlasPopupButton(
+                        key: const Key('guide-next'),
+                        text: last ? (widget.doneLabel ?? l10n.pageGuideDone) : l10n.guideNext,
+                        onPressed: last ? widget.onDone : () => _show(_step + 1),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
+          ],
+        );
+      },
     );
   }
 }

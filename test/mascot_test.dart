@@ -50,8 +50,8 @@ Widget _app(Widget child, {bool still = true, List overrides = const []}) => Pro
 );
 
 void main() {
-  test('15 espressioni WebP, al massimo 512 px, niente "occhi chiusi", meno di 1 MB', () {
-    expect(LucienMood.values.length, 15);
+  test('16 espressioni WebP (set mascotte_v3), al massimo 512 px, niente "occhi chiusi", meno di 1 MB', () {
+    expect(LucienMood.values.length, 16);
     var total = 0;
     for (final m in LucienMood.values) {
       final f = File(m.asset);
@@ -63,7 +63,7 @@ void main() {
       final (w, h) = _webpSize(b);
       expect(w <= 512 && h <= 512 && w >= 256, isTrue, reason: '${m.asset}: $w×$h');
     }
-    expect(Directory('assets/mascot').listSync().length, 15);
+    expect(Directory('assets/mascot').listSync().length, 16);
     expect(Directory('assets/mascot').listSync().any((f) => f.path.contains('rif_')), isFalse);
     expect(total, lessThan(1024 * 1024));
   });

@@ -30,7 +30,7 @@ class LucienNews extends StatelessWidget {
       for (final line in lines) '• $line',
     ].join('\n\n');
     return LucienScene(
-      mood: LucienMood.grimorio,
+      mood: LucienMoods.library,
       bubble: AtlasSpeechBubble(
         speaker: l10n.mascotName,
         text: text,

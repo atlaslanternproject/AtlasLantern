@@ -300,5 +300,13 @@ pubblicazione (punto 1 qui sotto).
 ### 26. Domande frequenti con Lucien (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
 - **Frasi d'apertura**: 4 frasi fisse ("Ah, una domanda sensata.", "Te lo spiego in breve.", "Bella domanda, avventuriero.", "Lo so, lo so. Ascolta."), una per domanda a turno (sempre la stessa per la stessa domanda). Cambiale pure nei file di traduzione.
 - **Battute**: al massimo ~220 caratteri, divise solo tra una frase e l'altra (mai a metà frase).
-- Espressione di Lucien: "sereno". Con il nuovo set (mascotte_v3) si potrà scegliere un'espressione per argomento.
+- Espressione di Lucien: "neutro" (con il set mascotte_v3 "sereno" non c'è più).
 - Il pulsante dice "Avanti" tra le battute e "Ho capito" all'ultima; toccare fuori dal fumetto: prima mostra tutto, poi chiude.
+
+### 27. Lucien fermo + set mascotte_v3 (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
+- **Nomi dei file**: `lucien_<espressione>.webp` senza "busto_" (come il set di prima), es. `lucien_serio.webp`, `lucien_grimorio_legge.webp`.
+- **Espressioni tolte** (non ci sono nel set nuovo): pensieroso, sbalordito, sereno, grimorio. Dove si usavano: guida e Novità → grimorio_legge; riquadri della Biblioteca → grimorio_studia; domande frequenti → neutro.
+- **Abbinamenti** in un solo posto (`LucienMoods` in lucien_mood.dart). Già usati: confuso nella ricerca della Biblioteca senza risultati; grimorio_legge/studia nella guida della Biblioteca. **Ancora da collegare** (Lucien oggi non compare lì): serio → avvisi importanti; grimorio_magia → incantesimi; grimorio_studia → regole cambiate nel 2024. Dimmi in quali avvisi vuoi Lucien serio.
+- **Allineamento**: ogni immagine è spostata perché testa e corna coincidano con "neutro" (al massimo 32 px su 1024) e la base del busto tocchi il bordo in basso.
+- **Guida**: quando l'elemento illuminato è in basso sale solo il fumetto; Lucien resta in basso a sinistra (può coprire un angolo dell'elemento).
+- **Palpebre e bocca sperimentali** (modalità sviluppatore): spente, le misure del set vecchio non valgono più.

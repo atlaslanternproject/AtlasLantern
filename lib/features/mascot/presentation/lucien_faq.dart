@@ -103,7 +103,7 @@ class _LucienAnswerState extends State<LucienAnswer> with SingleTickerProviderSt
       // Primo tocco: tutto il testo; secondo tocco: chiude.
       onTap: _typing ? _showAll : _close,
       child: LucienScene(
-        mood: LucienMood.sereno,
+        mood: LucienMood.neutro,
         bubble: AtlasSpeechBubble(
           speaker: l.mascotName,
           text: _text,

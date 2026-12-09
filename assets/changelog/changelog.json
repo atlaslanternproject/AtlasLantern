@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.68.0",
+      "date": "2026-12-09",
+      "it": [
+        "Lucien ha un aspetto nuovo, con espressioni nuove (confuso, serio, con il grimorio).",
+        "Corretto: Lucien non si sposta più sullo schermo quando cambia espressione o fumetto; resta sempre in basso.",
+        "Se una ricerca nella Biblioteca non trova niente, te lo dice Lucien."
+      ],
+      "en": [
+        "Lucien has a new look, with new expressions (confused, serious, with his grimoire).",
+        "Fixed: Lucien no longer moves around the screen when his expression or speech bubble changes; he always stays at the bottom.",
+        "If a Library search finds nothing, Lucien tells you."
+      ]
+    },
+    {
       "version": "0.67.0",
       "date": "2026-12-09",
       "it": [
