@@ -15,10 +15,15 @@ import '../../domain/compendium_entry.dart';
 const double _iconSize = 40;
 
 class ReviewEntryTile extends StatelessWidget {
-  const ReviewEntryTile({super.key, required this.entry, required this.review, required this.onTap});
+  const ReviewEntryTile({super.key, required this.entry, required this.status, required this.pending, required this.onTap});
 
   final CompendiumEntry entry;
-  final EntryReview? review;
+
+  /// Stato attuale (review_logic.effectiveStatus): 'approvata', 'da_correggere' o null.
+  final String? status;
+
+  /// Decisione sul dispositivo non ancora riportata in reviews.json.
+  final bool pending;
   final VoidCallback onTap;
 
   @override
@@ -26,11 +31,10 @@ class ReviewEntryTile extends StatelessWidget {
     final l10n = context.l10n;
     final lang = Localizations.localeOf(context).languageCode;
     final e = entry;
-    final r = review;
-    final (IconData icon, String status, Color color) = switch (r?.status) {
-      reviewApproved => (Icons.check_circle_outline, l10n.reviewStatusPending(l10n.reviewStatusApproved), context.atlas.success),
-      reviewToFix => (Icons.build_outlined, l10n.reviewStatusPending(l10n.reviewFilterToFix), context.atlas.warning),
-      _ when e.isApproved => (Icons.verified_outlined, l10n.reviewStatusApproved, context.atlas.success),
+    String word(String w) => pending ? l10n.reviewStatusPending(w) : w;
+    final (IconData icon, String label, Color color) = switch (status) {
+      reviewApproved => (pending ? Icons.check_circle_outline : Icons.verified_outlined, word(l10n.reviewStatusApproved), context.atlas.success),
+      reviewToFix => (Icons.build_outlined, word(l10n.reviewFilterToFix), context.atlas.warning),
       _ => (Icons.edit_note, l10n.reviewStatusDraft, context.atlas.textMuted),
     };
     return Material(
@@ -47,9 +51,9 @@ class ReviewEntryTile extends StatelessWidget {
         // Stato come parola nel sottotitolo (va a capo sul telefono) + icona a destra.
         subtitle: Text.rich(TextSpan(children: [
           TextSpan(text: '${e.id} · ${e.name['en'] ?? ''} · ', style: TextStyle(color: context.atlas.textMuted)),
-          TextSpan(text: status, style: TextStyle(color: color)),
+          TextSpan(text: label, style: TextStyle(color: color)),
         ])),
-        trailing: Icon(icon, color: color, semanticLabel: status),
+        trailing: Icon(icon, color: color, semanticLabel: label),
         onTap: onTap,
       ),
     );

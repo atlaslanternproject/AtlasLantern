@@ -1,5 +1,8 @@
 // REVISIONE COMPENDIO — elenco (modalità sviluppatore, 08/12/2026):
-// - "Copia le revisioni": il JSON da incollare a Claude (review_store.dart);
+// - "Copia le revisioni": il JSON da incollare a Claude (review_store.dart), con quante
+//   decisioni sono ancora "da riportare" (F3: la revisione parte da reviews.json);
+// - UNICA per tutti i tipi (F3, 09/12/2026): filtro Tipo (incantesimi, condizioni,
+//   fondamenta, regole REG, oggetti…);
 // - filtri Da rivedere / Approvate / Da correggere, ricerca IT/EN/codice, e in più
 //   fonte, livello, scuola, classe, testo italiano mancante (browse/entry_filters_bar.dart, la stessa barra del compendio);
 // - "Approva tutti quelli filtrati" con conferma e "Annulla l'ultima approvazione multipla";
@@ -13,12 +16,14 @@ import '../../../app/app_routes.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_palette.dart';
+import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../../features/settings/presentation/widgets/settings_subpage.dart';
 import '../../../features/settings/provider/dev_mode_provider.dart';
 import '../../data/review_store.dart';
+import '../../data/shipped_reviews.dart';
 import '../../domain/search_index.dart';
 import '../../providers/compendium_providers.dart';
 import '../../domain/compendium_entry.dart';
@@ -37,6 +42,9 @@ class _CompendiumReviewPageState extends ConsumerState<CompendiumReviewPage> {
   ReviewFilter _filter = ReviewFilter.toReview;
   EntryFilters _more = const EntryFilters();
   String _query = '';
+
+  /// Tipi scelti nel filtro Tipo (vuoto = tutti).
+  Set<String> _types = const {};
   List<CompendiumEntry> _shown = const [];
   List<CompendiumEntry> _all = const [];
 
@@ -70,14 +78,21 @@ class _CompendiumReviewPageState extends ConsumerState<CompendiumReviewPage> {
       return SettingsSubpage(title: l10n.devCompendiumReview, subtitle: l10n.devModeOff, children: const []);
     }
     final local = ref.watch(compendiumReviewsProvider);
+    final shipped = ref.watch(shippedReviewsProvider).value ?? const <String, EntryReview>{};
     final data = ref.watch(compendiumProvider);
+    final present = {for (final e in data.value?.byId.values ?? const <CompendiumEntry>[]) e.type};
     final List<Widget> list = data.when(
       loading: () => const [Center(child: CircularProgressIndicator())],
       error: (_, _) => [AtlasErrorBox(message: l10n.reviewLoadError, lucien: true)],
       data: (d) {
         final all = sortedEntries(d.byId.values);
         final found = _query.trim().isEmpty ? all : sortedEntries(SearchIndex(all).search(_query, limit: 400));
-        final shown = found.where((e) => matchesFilter(e, local, _filter) && _more.matches(e)).toList();
+        final shown = found
+            .where((e) =>
+                matchesFilter(e, local, _filter, shipped) &&
+                _more.matches(e) &&
+                (_types.isEmpty || _types.contains(e.type)))
+            .toList();
         _shown = shown;
         _all = all;
         return [
@@ -86,7 +101,8 @@ class _CompendiumReviewPageState extends ConsumerState<CompendiumReviewPage> {
           for (final e in shown)
             ReviewEntryTile(
               entry: e,
-              review: local[e.id],
+              status: effectiveStatus(e, local, shipped),
+              pending: isPendingReport(e.id, local, shipped),
               onTap: () => context.push(AppRoutes.compendiumReviewEntry(e.id)),
             ),
         ];
@@ -99,7 +115,7 @@ class _CompendiumReviewPageState extends ConsumerState<CompendiumReviewPage> {
         AtlasSettingsCard(
           icon: Icons.content_copy,
           title: l10n.reviewExport,
-          subtitle: l10n.reviewExportSubtitle(local.length),
+          subtitle: l10n.reviewExportSubtitle(pendingReportCount(local, shipped)),
           onTap: local.isEmpty
               ? null
               : () async {
@@ -118,6 +134,17 @@ class _CompendiumReviewPageState extends ConsumerState<CompendiumReviewPage> {
           selected: {_filter},
           onSelectionChanged: (s) => setState(() => _filter = s.first),
         ),
+        Wrap(spacing: AtlasSpacing.sm, runSpacing: AtlasSpacing.xs, children: [
+          for (final t in reviewTypes)
+            if (present.contains(t))
+              FilterChip(
+                key: Key('review-type-$t'),
+                materialTapTargetSize: MaterialTapTargetSize.padded,
+                label: Text(l10n.compTypeName(t)),
+                selected: _types.contains(t),
+                onSelected: (on) => setState(() => _types = on ? {..._types, t} : ({..._types}..remove(t))),
+              ),
+        ]),
         EntryFiltersBar(all: _all, filters: _more, review: true, onChanged: (f) => setState(() => _more = f)),
         if (_shown.isNotEmpty && _filter != ReviewFilter.approved)
           AtlasSettingsCard(

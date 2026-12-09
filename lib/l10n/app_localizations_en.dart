@@ -1194,6 +1194,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewFilterMissingIt => 'Italian text missing';
 
   @override
+  String get reviewFilterType => 'Type';
+
+  @override
   String reviewApproveAll(int count) {
     return 'Approve all filtered ($count)';
   }
@@ -1264,9 +1267,9 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count reviews to publish',
-      one: '1 review to publish',
-      zero: 'No reviews on this device',
+      other: '$count decisions to report',
+      one: '1 decision to report',
+      zero: 'Nothing to report: everything is already in the pack',
     );
     return '$_temp0';
   }
@@ -1282,7 +1285,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String reviewStatusPending(String status) {
-    return '$status (to publish)';
+    return '$status (to report)';
   }
 
   @override
@@ -1418,11 +1421,14 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       type,
       {
+        'spell': 'Spell',
+        'condition': 'Condition',
         'ability': 'Ability',
         'skill': 'Skill',
         'damage_type': 'Damage type',
         'coin': 'Coin',
         'rule': 'Rule',
+        'item': 'Item',
         'other': '$type',
       },
     );
@@ -2097,6 +2103,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA33 => 'Every game rule has its own code (e.g. REG002 = ability modifier), its own file in the program and an automatic test that checks the SRD 5.2.1 example. In the Library, Rules section, every rule shows its formula, an example and the SRD page. Atlas warns but doesn\'t decide: the GM always has the final say.';
+
+  @override
+  String get faqQ34 => 'Why are some Library entries not visible yet?';
+
+  @override
+  String get faqA34 => 'Every new entry (rules, items…) starts as a draft: the owner checks it in the Review and approves it. Only after approval does it appear for everyone, with the next site update. Approvals already published are never lost, not even when changing device.';
 
   @override
   String get mascotName => 'Lucien';

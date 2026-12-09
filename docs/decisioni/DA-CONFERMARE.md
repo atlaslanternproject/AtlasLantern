@@ -434,3 +434,9 @@ test/rules/oggetti/obj003_acciarino_e_pietra_focaia_test.dart
 - **Luci (REG037)**: promemoria a 10 minuti dalla fine (si cambia in un punto solo).
 - **Testi inglesi delle 37 regole**: per ora solo il nome; la spiegazione inglese arriva dopo (regola "IT ora, EN dopo"). In inglese la scheda dice "testo in arrivo".
 - **Le regole non hanno ancora un'interfaccia** (manca la scheda personaggio, F5): sono pronte e provate.
+
+### 31. F3 Revisione unica (09/12/2026, v0.71.0) — SCELTA PRUDENTE, DA CONFERMARE
+- **Un solo componente**: la Revisione compendio di prima, con in più il filtro **Tipo** (Incantesimo, Condizione, Caratteristica, Abilità, Tipo di danno, Moneta, Regola; Oggetto quando arriva). Le regole mostrano fonte (pagina SRD), cartella, test collegato, regola ed esempio.
+- **Salvataggio**: lo script copia `tool/compendium/reviews.json` in `assets/compendium/reviews.json` (stesso contenuto, già pubblico nel repository, oggi senza note); la revisione parte da lì e il dispositivo aggiunge solo le decisioni nuove, segnate "(da riportare)" e contate in "Copia le revisioni". Una decisione uguale a quella già riportata non conta.
+- **Il bug che hai descritto**: le approvazioni stavano solo nella memoria del browser. Se il browser la perdeva (dati del sito cancellati, finestra anonima, altro dispositivo o altro indirizzo del sito) tutto tornava "da rivedere". Ora quelle già riportate non possono più sparire; quelle nuove restano sul dispositivo finché non le copi e le riporto io. Test: `test/compendium/review_saved_test.dart`.
+- Le regole Firestore non sono toccate (salvare le revisioni sull'account richiederebbe regole nuove: si può fare insieme alle prossime).

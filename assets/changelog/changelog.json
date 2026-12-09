@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.71.0",
+      "date": "2026-12-09",
+      "it": [
+        "Revisione unica per incantesimi, condizioni, fondamenta e regole, con il filtro per tipo.",
+        "Corretto: le approvazioni non tornano più \"da rivedere\" riaprendo l'app; quelle ancora da pubblicare sono contate a parte."
+      ],
+      "en": [
+        "One review for spells, conditions, foundations and rules, with a type filter.",
+        "Fixed: approvals no longer go back to \"to review\" when you reopen the app; those not yet published are counted separately."
+      ]
+    },
+    {
       "version": "0.70.0",
       "date": "2026-12-09",
       "it": [

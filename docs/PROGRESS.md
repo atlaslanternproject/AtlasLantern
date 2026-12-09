@@ -1166,3 +1166,12 @@ Proposta F0 approvata (DA-CONFERMARE #28). Q11 era già dentro il branch (nessun
 1. Modalità sviluppatore, Biblioteca > Regole: dopo le monete ci sono 37 regole (icona del libro, sigla REG001…).
 2. Apri "Acquisto a punti" (REG028): regola con i costi 8→0 … 15→9, esempio, "SRD 5.2.1, p. 22", cartella e test collegato.
 3. Torre > Gameplay, tira il d20 con vantaggio e una CD: risultati come prima (il motore è stato solo riordinato).
+
+### v0.71.0 — F3 Revisione unica
+- Valutazione: la Revisione compendio lavorava già su qualunque voce: estesa, non duplicata. Nuovi: `data/shipped_reviews.dart` (revisioni del pacchetto), filtro Tipo e "da riportare" in `review_logic.dart`; lo script scrive `assets/compendium/reviews.json`. Test `review_saved_test.dart` (bug delle approvazioni perse). FAQ 34. DA-CONFERMARE #31.
+
+### Prove da fare (v0.71.0)
+1. Modalità sviluppatore > Revisione compendio: "Copia le revisioni" dice "Niente da riportare"; i 354 incantesimi e condizioni sono tra le Approvate.
+2. Filtro Tipo = Regola: 37 voci; apri REG028 e premi Approva: si apre la prossima da rivedere.
+3. Chiudi e riapri il sito: REG028 è ancora approvata, con "(da riportare)"; "Copia le revisioni" ne conta 1.
+4. Approva tutte le fondamenta e le regole che ti convincono, poi "Copia le revisioni" e incollami il testo: le pubblico e compariranno a tutti.

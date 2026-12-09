@@ -14,6 +14,7 @@ import '../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../features/settings/presentation/widgets/settings_subpage.dart';
 import '../../../features/settings/provider/dev_mode_provider.dart';
 import '../../data/review_store.dart';
+import '../../data/shipped_reviews.dart';
 import '../../providers/compendium_providers.dart';
 import '../entry_view.dart';
 import 'review_logic.dart';
@@ -31,13 +32,15 @@ class ReviewEntryPage extends ConsumerWidget {
       return SettingsSubpage(title: l10n.devCompendiumReview, subtitle: l10n.reviewEmpty, children: const []);
     }
     final local = ref.watch(compendiumReviewsProvider);
+    final shipped = ref.watch(shippedReviewsProvider).value ?? const <String, EntryReview>{};
     final mine = local[id];
+    final note = effectiveNote(id, local, shipped);
     final reviews = ref.read(compendiumReviewsProvider.notifier);
     Future<void> decide(String status, {String? note}) async {
       await reviews.set(id, status, note: note);
       if (!context.mounted) return;
       final all = sortedEntries(ref.read(compendiumProvider).value!.byId.values);
-      final next = nextToReview(all, ref.read(compendiumReviewsProvider), id);
+      final next = nextToReview(all, ref.read(compendiumReviewsProvider), id, shipped);
       if (next == null) {
         // Niente da rivedere: torna indietro, o alla lista se la scheda era aperta da un link diretto.
         context.canPop() ? context.pop() : context.go(AppRoutes.compendiumReview);
@@ -52,7 +55,7 @@ class ReviewEntryPage extends ConsumerWidget {
       subtitle: l10n.devCompendiumReview,
       children: [
         EntryView(entry: entry),
-        if (mine?.note case final note? when note.isNotEmpty)
+        if (note != null && note.isNotEmpty)
           Text(l10n.reviewNoteLabel(note), style: TextStyle(color: context.atlas.warning)),
         Wrap(spacing: AtlasSpacing.sm, runSpacing: AtlasSpacing.sm, children: [
           ElevatedButton.icon(
@@ -66,8 +69,8 @@ class ReviewEntryPage extends ConsumerWidget {
             icon: const Icon(Icons.build_outlined),
             label: Text(l10n.reviewToFix),
             onPressed: () async {
-              final note = await _askNote(context, mine?.note);
-              if (note != null) await decide(reviewToFix, note: note);
+              final written = await _askNote(context, note);
+              if (written != null) await decide(reviewToFix, note: written);
             },
           ),
           if (mine != null)

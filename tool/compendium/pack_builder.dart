@@ -31,6 +31,15 @@ Map<String, String> readReviews(File f) {
   return {for (final MapEntry(:key, :value) in r.entries) key as String: (value as Map)['status'] as String};
 }
 
+/// Copia delle revisioni per l'app (assets/compendium/reviews.json, F3 09/12/2026): la
+/// Revisione compendio parte da qui, così le decisioni già riportate non si perdono mai.
+String shippedReviewsJson(File f) {
+  final r = f.existsSync() ? (jsonDecode(f.readAsStringSync()) as Map)['reviews'] as Map? ?? const {} : const {};
+  final ids = r.keys.map((k) => k as String).toList()..sort();
+  final body = const JsonEncoder.withIndent(' ').convert({'reviews': {for (final id in ids) id: r[id]}});
+  return '$body\n';
+}
+
 /// Unisce le revisioni copiate dall'app ([incoming]) in reviews.json ([target]).
 /// Restituisce quante voci sono state aggiunte o cambiate.
 int mergeReviews(File incoming, File target) {

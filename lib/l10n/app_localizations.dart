@@ -2345,6 +2345,12 @@ abstract class AppLocalizations {
   /// **'Italian text missing'**
   String get reviewFilterMissingIt;
 
+  /// No description provided for @reviewFilterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get reviewFilterType;
+
   /// No description provided for @reviewApproveAll.
   ///
   /// In en, this message translates to:
@@ -2444,7 +2450,7 @@ abstract class AppLocalizations {
   /// No description provided for @reviewExportSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No reviews on this device} =1{1 review to publish} other{{count} reviews to publish}}'**
+  /// **'{count, plural, =0{Nothing to report: everything is already in the pack} =1{1 decision to report} other{{count} decisions to report}}'**
   String reviewExportSubtitle(int count);
 
   /// No description provided for @reviewExportDone.
@@ -2468,7 +2474,7 @@ abstract class AppLocalizations {
   /// No description provided for @reviewStatusPending.
   ///
   /// In en, this message translates to:
-  /// **'{status} (to publish)'**
+  /// **'{status} (to report)'**
   String reviewStatusPending(String status);
 
   /// No description provided for @reviewLoadError.
@@ -2726,7 +2732,7 @@ abstract class AppLocalizations {
   /// No description provided for @compTypeName.
   ///
   /// In en, this message translates to:
-  /// **'{type, select, ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} other{{type}}}'**
+  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} other{{type}}}'**
   String compTypeName(String type);
 
   /// No description provided for @ruleAbilityName.
@@ -3724,6 +3730,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every game rule has its own code (e.g. REG002 = ability modifier), its own file in the program and an automatic test that checks the SRD 5.2.1 example. In the Library, Rules section, every rule shows its formula, an example and the SRD page. Atlas warns but doesn\'t decide: the GM always has the final say.'**
   String get faqA33;
+
+  /// No description provided for @faqQ34.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are some Library entries not visible yet?'**
+  String get faqQ34;
+
+  /// No description provided for @faqA34.
+  ///
+  /// In en, this message translates to:
+  /// **'Every new entry (rules, items…) starts as a draft: the owner checks it in the Review and approves it. Only after approval does it appear for everyone, with the next site update. Approvals already published are never lost, not even when changing device.'**
+  String get faqA34;
 
   /// No description provided for @mascotName.
   ///

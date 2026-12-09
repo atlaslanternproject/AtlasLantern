@@ -14,7 +14,8 @@
 // 3. versione: +1 per ogni voce cambiata rispetto al pacchetto precedente;
 // 4. controlli (lib/compendium/domain/pack_validator.dart): se uno fallisce si ferma e
 //    dice quale voce e perché;
-// 5. scrive assets/compendium/<pacchetto>.json + manifest.json (versione + sha256).
+// 5. scrive assets/compendium/<pacchetto>.json + manifest.json (versione + sha256);
+// 6. copia le revisioni in assets/compendium/reviews.json (la Revisione parte da lì).
 import 'dart:convert';
 import 'dart:io';
 import 'package:atlaslantern_flutter/compendium/domain/compendium_pack.dart';
@@ -77,6 +78,17 @@ Future<void> main(List<String> args) async {
   final manifest = manifestJson(packs);
   final mFile = File('$out/manifest.json');
   if (!check && (!mFile.existsSync() || mFile.readAsStringSync() != manifest)) mFile.writeAsStringSync(manifest);
+  if (!isPrivate) {
+    // Revisioni già riportate, lette dall'app (F3): stesso contenuto di reviews.json.
+    final shipped = shippedReviewsJson(File(_reviews));
+    final rFile = File('$out/reviews.json');
+    final same = rFile.existsSync() && rFile.readAsStringSync() == shipped;
+    if (check && !same) {
+      stderr.writeln('assets/compendium/reviews.json non aggiornato: lanciare lo script senza --check.');
+      exit(1);
+    }
+    if (!check && !same) rFile.writeAsStringSync(shipped);
+  }
   stdout.writeln(check ? 'Controllo superato.' : 'Pacchetti pronti in $out.');
 }
 

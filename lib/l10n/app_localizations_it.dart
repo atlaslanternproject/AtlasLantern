@@ -1194,6 +1194,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reviewFilterMissingIt => 'Testo italiano mancante';
 
   @override
+  String get reviewFilterType => 'Tipo';
+
+  @override
   String reviewApproveAll(int count) {
     return 'Approva tutti quelli filtrati ($count)';
   }
@@ -1264,9 +1267,9 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count revisioni da pubblicare',
-      one: '1 revisione da pubblicare',
-      zero: 'Nessuna revisione su questo dispositivo',
+      other: '$count decisioni da riportare',
+      one: '1 decisione da riportare',
+      zero: 'Niente da riportare: tutto è già nel pacchetto',
     );
     return '$_temp0';
   }
@@ -1282,7 +1285,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String reviewStatusPending(String status) {
-    return '$status (da pubblicare)';
+    return '$status (da riportare)';
   }
 
   @override
@@ -1418,11 +1421,14 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       type,
       {
+        'spell': 'Incantesimo',
+        'condition': 'Condizione',
         'ability': 'Caratteristica',
         'skill': 'Abilità',
         'damage_type': 'Tipo di danno',
         'coin': 'Moneta',
         'rule': 'Regola',
+        'item': 'Oggetto',
         'other': '$type',
       },
     );
@@ -2097,6 +2103,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA33 => 'Ogni regola del gioco ha un suo codice (es. REG002 = modificatore di caratteristica), un suo file nel programma e una prova automatica che controlla l\'esempio dell\'SRD 5.2.1. Nella Biblioteca, sezione Regole, ogni regola dice la formula, un esempio e la pagina dell\'SRD. Atlas avvisa ma non decide: il DM ha sempre l\'ultima parola.';
+
+  @override
+  String get faqQ34 => 'Perché alcune voci della Biblioteca non si vedono ancora?';
+
+  @override
+  String get faqA34 => 'Ogni voce nuova (regole, oggetti…) è prima una bozza: il proprietario la controlla nella Revisione e la approva. Solo dopo l\'approvazione compare a tutti, con il prossimo aggiornamento del sito. Le approvazioni già pubblicate non si perdono più, nemmeno cambiando dispositivo.';
 
   @override
   String get mascotName => 'Lucien';
