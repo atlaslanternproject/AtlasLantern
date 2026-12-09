@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../core/widgets/navigation/atlas_navigation.dart';
+import '../features/home/provider/last_page_provider.dart';
 import '../features/settings/domain/appearance_settings.dart';
 import '../features/settings/provider/appearance_provider.dart';
 import 'app_routes.dart';
@@ -51,12 +52,15 @@ class MainShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final chosen = ref.watch(navIndexProvider);
     final navigation = ref.watch(appearanceProvider.select((a) => a.navigation));
+    // Q11-4: "Continua da dove eri" ricorda l'ultima sottopagina aperta (last_page_provider.dart).
+    if (!_isMainPage) Future.microtask(() => ref.read(lastPageProvider.notifier).record(location));
     return AtlasNavigation(
       currentIndex: _activeIndex(chosen),
       mainPage: _isMainPage,
       preferSideBar: navigation == AppearanceSettings.navigationSide,
       onTap: (index) {
         ref.read(navIndexProvider.notifier).select(index);
+        if (index >= compendiumNavIndex) ref.read(lastPageProvider.notifier).record('$lastPageTab$index');
         // Da una sottopagina si torna alla pagina principale della voce scelta.
         if (!_isMainPage) context.go(AppRoutes.home);
       },

@@ -3,17 +3,17 @@
 // o laterale) è nella cornice comune app/main_shell.dart; la voce scelta è in
 // navIndexProvider.
 // Compendio: CompendiumHomePage (Q11-3). Personaggi e Campagne sono ancora segnaposto (testi nei file di traduzione, nav…);
-// la Home per ora mostra il marchio di Atlas con il motto (atlas_brand.dart).
+// Home: dal 09/12/2026 (Q11-4) la mappa con i cinque luoghi (home_dashboard.dart); prima
+// mostrava il marchio di Atlas con il motto (atlas_brand.dart, usato ancora altrove).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/main_shell.dart';
 import '../../../../core/changelog/whats_new.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/theme/atlas_spacing.dart';
-import '../../../../core/widgets/brand/atlas_brand.dart';
 import '../../../../core/widgets/layout/atlas_background.dart';
 import '../../../../compendium/presentation/browse/compendium_home_page.dart';
 import '../../../mascot/presentation/lucien_guide_gate.dart';
+import '../home_dashboard.dart';
 import '../../../settings/presentation/pages/settings_page.dart';
 import '../../../settings/provider/notification_provider.dart';
 
@@ -28,10 +28,7 @@ class HomePage extends ConsumerWidget {
     // Sfondo con la texture di Aspetto anche qui (ok del proprietario, 07/12/2026).
     Widget page(Widget child) => AtlasBackground(child: Center(child: child));
     final pages = [
-      page(const Padding(
-        padding: EdgeInsets.all(AtlasSpacing.lg),
-        child: AtlasBrand(emblemSize: 160, nameSize: 40, showMotto: true),
-      )),
+      const HomeDashboard(), // Q11-4: la mappa
       page(Text(l10n.navCharacters.toUpperCase())),
       page(Text(l10n.navCampaigns.toUpperCase())),
       const CompendiumHomePage(), // Q11-3: la Biblioteca

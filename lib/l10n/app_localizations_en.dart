@@ -1649,6 +1649,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compChanged2014 => 'Changed from 2014';
 
   @override
+  String homePlaceName(String place) {
+    String _temp0 = intl.Intl.selectLogic(
+      place,
+      {
+        'tower': 'Tower',
+        'library': 'Library',
+        'tavern': 'Tavern',
+        'table': 'Game table',
+        'forge': 'Forge',
+        'other': '$place',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homePlacePage(String place) {
+    String _temp0 = intl.Intl.selectLogic(
+      place,
+      {
+        'tower': 'Settings',
+        'library': 'Compendium',
+        'tavern': 'Characters',
+        'table': 'Campaigns',
+        'forge': 'Dice',
+        'other': '$place',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homePlaceSpoken(String name, String page) {
+    return '$name: open $page';
+  }
+
+  @override
+  String homeAvatarSpoken(String name) {
+    return '$name: open characters';
+  }
+
+  @override
+  String get homeNoCharacter => 'No active character';
+
+  @override
+  String get homeDmNotices => 'DM notices';
+
+  @override
+  String get homeDmNoticesSoon => 'DM notices will arrive together with campaigns.';
+
+  @override
+  String get homeNextSession => 'Next session';
+
+  @override
+  String get homeComingSoon => 'Coming soon';
+
+  @override
+  String get homeNextSessionSoon => 'Comes with campaigns';
+
+  @override
+  String get homeContinue => 'Continue';
+
+  @override
+  String get homeContinueNone => 'Nothing yet';
+
+  @override
+  String get homeCharactersSoon => 'The character sheet is coming soon: here you will see your active hero, with hit points and level.';
+
+  @override
   String get devModeTurnOff => 'Turn off developer mode';
 
   @override
@@ -1805,6 +1874,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqA24 => 'From the Library you search the whole compendium (in English too) or open a category. Cards have the colour of their school and its name written on them; you can filter, sort and switch to a list. Tap a card to open it and swipe for the next one. With Favourite you\'ll find it in \"My picks\"; your choices follow you on your other devices. NEW marks new or changed entries you haven\'t opened yet. Entries appear once they\'ve been checked: the others are \"coming soon\".';
 
   @override
+  String get faqQ25 => 'How do I use the Home map?';
+
+  @override
+  String get faqA25 => 'Each place opens a part of the app: the Tavern your characters, the Library the compendium, the Game table your campaigns, the Forge the dice and the Tower the settings. Tap the place or its name. At the top you find your portrait, the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Appearance > \"Home as a list\".';
+
+  @override
   String get mascotName => 'Lucien';
 
   @override
@@ -1814,10 +1889,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideStep1 => 'Welcome to Atlas. I\'m Lucien Vael, warlock by trade and, from today, your guide.';
 
   @override
-  String get guideStep2 => 'The items at the bottom (or on the side, on large screens) are the places of the app: Characters, Campaigns, Compendium and Settings. No rush, they won\'t run away.';
+  String get guideStep2 => 'This is the map of Atlas. The Tavern takes you to your characters, the Game table to your campaigns, the Forge to the dice. No rush, they won\'t run away.';
 
   @override
-  String get guideStep3 => 'The Compendium holds the 2024 rules. In Settings you choose the look, the language and how to roll the dice.';
+  String get guideStep3 => 'In the Library you\'ll find the 2024 rules. In the Tower you choose the look, the language and how to roll dice. At the top, \"Continue\" reopens the last page.';
 
   @override
   String get guideStep4 => 'I\'ll come back when needed. To see this guide again: Settings > Information.';
@@ -1906,6 +1981,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appearanceReduceMotionDevice => 'Already on in the device settings';
+
+  @override
+  String get appearanceHomeList => 'Home as a list';
+
+  @override
+  String get appearanceHomeListSubtitle => 'Home places as cards, without the map';
 
   @override
   String get commonExit => 'Leave';

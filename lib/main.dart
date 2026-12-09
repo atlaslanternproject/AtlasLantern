@@ -23,6 +23,7 @@ import 'features/auth/data/google_web_mode.dart';
 import 'features/auth/data/discord_redirect_startup.dart';
 import 'compendium/providers/compendium_choices_providers.dart';
 import 'features/mascot/provider/mascot_provider.dart';
+import 'features/home/provider/last_page_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -54,6 +55,7 @@ void main() async {
   final mascot = await loadSavedMascot(storage);
   final compendiumChoices = await loadSavedCompendiumChoices(storage);
   final compendiumHistory = await loadSavedCompendiumHistory(storage);
+  final lastPage = await loadSavedLastPage(storage);
   runApp(
     ProviderScope(
       overrides: [
@@ -66,6 +68,7 @@ void main() async {
         initialMascotProvider.overrideWithValue(mascot),
         initialCompendiumChoicesProvider.overrideWithValue(compendiumChoices),
         initialCompendiumHistoryProvider.overrideWithValue(compendiumHistory),
+        initialLastPageProvider.overrideWithValue(lastPage),
       ],
       child: const AtlasLanternApp(),
     ),

@@ -3005,6 +3005,84 @@ abstract class AppLocalizations {
   /// **'Changed from 2014'**
   String get compChanged2014;
 
+  /// No description provided for @homePlaceName.
+  ///
+  /// In en, this message translates to:
+  /// **'{place, select, tower{Tower} library{Library} tavern{Tavern} table{Game table} forge{Forge} other{{place}}}'**
+  String homePlaceName(String place);
+
+  /// No description provided for @homePlacePage.
+  ///
+  /// In en, this message translates to:
+  /// **'{place, select, tower{Settings} library{Compendium} tavern{Characters} table{Campaigns} forge{Dice} other{{place}}}'**
+  String homePlacePage(String place);
+
+  /// No description provided for @homePlaceSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: open {page}'**
+  String homePlaceSpoken(String name, String page);
+
+  /// No description provided for @homeAvatarSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: open characters'**
+  String homeAvatarSpoken(String name);
+
+  /// No description provided for @homeNoCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'No active character'**
+  String get homeNoCharacter;
+
+  /// No description provided for @homeDmNotices.
+  ///
+  /// In en, this message translates to:
+  /// **'DM notices'**
+  String get homeDmNotices;
+
+  /// No description provided for @homeDmNoticesSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'DM notices will arrive together with campaigns.'**
+  String get homeDmNoticesSoon;
+
+  /// No description provided for @homeNextSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Next session'**
+  String get homeNextSession;
+
+  /// No description provided for @homeComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get homeComingSoon;
+
+  /// No description provided for @homeNextSessionSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Comes with campaigns'**
+  String get homeNextSessionSoon;
+
+  /// No description provided for @homeContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get homeContinue;
+
+  /// No description provided for @homeContinueNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet'**
+  String get homeContinueNone;
+
+  /// No description provided for @homeCharactersSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'The character sheet is coming soon: here you will see your active hero, with hit points and level.'**
+  String get homeCharactersSoon;
+
   /// No description provided for @devModeTurnOff.
   ///
   /// In en, this message translates to:
@@ -3317,6 +3395,18 @@ abstract class AppLocalizations {
   /// **'From the Library you search the whole compendium (in English too) or open a category. Cards have the colour of their school and its name written on them; you can filter, sort and switch to a list. Tap a card to open it and swipe for the next one. With Favourite you\'ll find it in \"My picks\"; your choices follow you on your other devices. NEW marks new or changed entries you haven\'t opened yet. Entries appear once they\'ve been checked: the others are \"coming soon\".'**
   String get faqA24;
 
+  /// No description provided for @faqQ25.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I use the Home map?'**
+  String get faqQ25;
+
+  /// No description provided for @faqA25.
+  ///
+  /// In en, this message translates to:
+  /// **'Each place opens a part of the app: the Tavern your characters, the Library the compendium, the Game table your campaigns, the Forge the dice and the Tower the settings. Tap the place or its name. At the top you find your portrait, the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Appearance > \"Home as a list\".'**
+  String get faqA25;
+
   /// No description provided for @mascotName.
   ///
   /// In en, this message translates to:
@@ -3338,13 +3428,13 @@ abstract class AppLocalizations {
   /// No description provided for @guideStep2.
   ///
   /// In en, this message translates to:
-  /// **'The items at the bottom (or on the side, on large screens) are the places of the app: Characters, Campaigns, Compendium and Settings. No rush, they won\'t run away.'**
+  /// **'This is the map of Atlas. The Tavern takes you to your characters, the Game table to your campaigns, the Forge to the dice. No rush, they won\'t run away.'**
   String get guideStep2;
 
   /// No description provided for @guideStep3.
   ///
   /// In en, this message translates to:
-  /// **'The Compendium holds the 2024 rules. In Settings you choose the look, the language and how to roll the dice.'**
+  /// **'In the Library you\'ll find the 2024 rules. In the Tower you choose the look, the language and how to roll dice. At the top, \"Continue\" reopens the last page.'**
   String get guideStep3;
 
   /// No description provided for @guideStep4.
@@ -3514,6 +3604,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Already on in the device settings'**
   String get appearanceReduceMotionDevice;
+
+  /// No description provided for @appearanceHomeList.
+  ///
+  /// In en, this message translates to:
+  /// **'Home as a list'**
+  String get appearanceHomeList;
+
+  /// No description provided for @appearanceHomeListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home places as cards, without the map'**
+  String get appearanceHomeListSubtitle;
 
   /// No description provided for @commonExit.
   ///

@@ -1013,3 +1013,21 @@ Piano dei sotto-passi:
 6. Scheda "Scelti da me": c'è il preferito appena messo. "Consigliati": scegli una classe (es. Warlock).
 7. NEW: le voci mai aperte hanno NEW; dopo averne aperta una, il NEW sparisce solo su quella.
 8. Aspetto > testo al 200 %: le carte diventano 2 per riga e niente esce dai bordi.
+
+### v0.60.0 — Q11-4 Home a mappa
+- Valutazione: la Home mostrava solo il marchio di Atlas con il motto (**tolto dalla Home**; `AtlasBrand` resta per le altre pagine). "Continua da dove eri" in realtà non esisteva: creato. Nuovi moduli: `features/home/` (luoghi, mappa, card, elenco, "Continua") e il MODULO CONDIVISO `core/widgets/class_symbols/` (simbolo di ognuna delle 12 classi, da riusare in Q11-5). Riusati: motore delle scene (ticker, regolatore, Riduci animazioni), ProfileAvatar, AtlasSettingsCard, "Scegli il dado". Toccati: Home, cornice comune (ricorda l'ultima pagina), Aspetto (nuovo interruttore), preferenze di Aspetto, ripristina, main.dart, testi della guida di Lucien. Test: `home_map_test.dart` + testo grande.
+- **Mappa** disegnata (niente immagini): Taverna = Personaggi, Biblioteca = Compendio, Tavolo da gioco = Campagne, Fucina = Dadi, Torre = Impostazioni, strada dorata che scorre. Animazioni leggere: finestre che tremolano, fumo, scintille della Fucina, aloni che pulsano. Segue lo stile: colori dello stile e simbolo della classe (Warlock: occhio e tentacoli; Chierico: raggi).
+- Entrare in un luogo: il luogo si ingrandisce e si apre la pagina (300 ms); con Riduci animazioni dissolvenza di 150 ms.
+- In alto: ritratto e nome (finché non ci sono i personaggi: foto del profilo e "Nessun personaggio attivo"; il tocco apre Personaggi "in arrivo" con il ritratto che si allarga), avvisi del DM e Prossima sessione "in arrivo", **Continua** (ultima pagina aperta, salvata sul dispositivo).
+- Aspetto > **Home a elenco**: gli stessi cinque luoghi in card. Ogni luogo ha il nome per i lettori di schermo; al 200 % le etichette non escono e non si coprono (la pagina scorre).
+- Fluidità: 60 fps anche con CPU ×4 (`risorse/verifica_q11/q11-4/fluidita.md`). Foto in `risorse/verifica_q11/q11-4/`. FAQ 25.
+
+### Prove da fare (Q11-4)
+1. Apri l'app: la Home è la mappa con i cinque luoghi e la strada dorata che si muove.
+2. Tocca la Biblioteca (il disegno o il nome): si ingrandisce e si apre il Compendio. Prova anche Torre, Taverna, Tavolo e Fucina (si apre "Scegli il dado").
+3. Apri una categoria del compendio, torna alla Home: "Continua" mostra quella pagina e la riapre.
+4. Tocca il tuo ritratto: si allarga nella pagina Personaggi "in arrivo".
+5. Aspetto > Stile Warlock e poi Chierico: la mappa prende i colori, l'occhio e i tentacoli (Warlock), i raggi (Chierico).
+6. Aspetto > Riduci animazioni: la mappa sta ferma e i luoghi si aprono con una dissolvenza.
+7. Aspetto > "Home a elenco": al posto della mappa cinque card con gli stessi luoghi.
+8. Testo al 130 % (o 200 % del telefono): le etichette restano leggibili e non si coprono.

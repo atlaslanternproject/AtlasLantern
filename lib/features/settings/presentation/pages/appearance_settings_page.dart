@@ -5,7 +5,7 @@
 // 08/12/2026: "Texture" diventa "Stile" (Pietra, Pergamena, Nessuno + 12 classi:
 // core/theme/atlas_style.dart); l'anteprima mostra lo stile animato.
 // Righe: Tema, Stile, Navigazione (solo tablet e computer), Dimensione del testo,
-// Riduci animazioni, Formato della data (spostato da Lingua; vale subito, non è
+// Riduci animazioni, Home a elenco (Q11-4), Formato della data (spostato da Lingua; vale subito, non è
 // nell'anteprima). La vista del compendio NON è qui: andrà nei filtri del compendio.
 // Il carattere per la dislessia (Lexend) è in Accessibilità.
 import 'package:flutter/material.dart';
@@ -146,6 +146,19 @@ class _AppearanceSettingsPageState extends ConsumerState<AppearanceSettingsPage>
             value: a.reduceMotion,
             activeThumbColor: context.atlas.primary,
             onChanged: (on) => setDraft(a.copyWith(reduceMotion: on)),
+          ),
+        ),
+        // Q11-4: la Home come elenco di card invece della mappa.
+        AtlasSettingsCard(
+          key: const Key('appearance-home-list'),
+          iconAsset: AtlasIcons.navHome,
+          title: l10n.appearanceHomeList,
+          subtitle: l10n.appearanceHomeListSubtitle,
+          onTap: () => setDraft(a.copyWith(homeList: !a.homeList)),
+          trailing: Switch(
+            value: a.homeList,
+            activeThumbColor: context.atlas.primary,
+            onChanged: (on) => setDraft(a.copyWith(homeList: on)),
           ),
         ),
         const RegionalSettingsSection(kinds: RegionalSettingsSection.dateKinds),

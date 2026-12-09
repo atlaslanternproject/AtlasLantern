@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.60.0",
+      "date": "2026-12-09",
+      "it": [
+        "Nuova Home: la mappa di Atlas con la Taverna (personaggi), la Biblioteca (compendio), il Tavolo da gioco (campagne), la Fucina (dadi) e la Torre (impostazioni). Tocca un luogo per entrarci; la mappa prende i colori del tuo stile.",
+        "In alto trovi il tuo ritratto e \"Continua\", che riapre l'ultima pagina. Se preferisci, in Aspetto puoi scegliere la \"Home a elenco\"."
+      ],
+      "en": [
+        "New Home: the map of Atlas with the Tavern (characters), the Library (compendium), the Game table (campaigns), the Forge (dice) and the Tower (settings). Tap a place to enter it; the map takes the colours of your style.",
+        "At the top you find your portrait and \"Continue\", which reopens the last page. If you prefer, in Appearance you can choose \"Home as a list\"."
+      ]
+    },
+    {
       "version": "0.59.0",
       "date": "2026-12-08",
       "it": [

@@ -231,3 +231,13 @@ pubblicazione (punto 1 qui sotto).
 - Testi italiani: senza i PDF dell'SRD 5.2.1 in italiano resta "Testo italiano in arrivo" con il testo inglese.
 - Con il testo al 200 % il titolo "Incantesimi" va a capo a metà parola: è l'intestazione comune
   (modulo approvato), non l'ho toccata. Se vuoi, si può rimpicciolire il titolo quando non sta.
+
+### 20. Q11-4: Home a mappa (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
+- Senza personaggi la barra in alto mostra foto del profilo, nome utente e "Nessun personaggio attivo":
+  niente punti ferita né livello (il riquadro PF del mockup arriverà con i personaggi).
+- La riga dell'avviso del DM del mockup non c'è: c'è solo la campanella "in arrivo", per non mostrare
+  un avviso finto. Prossima sessione: "In arrivo".
+- "Continua" è salvato solo sul dispositivo (niente dati nuovi sull'account).
+- La Fucina apre "Scegli il dado" (come Impostazioni > Gameplay): non c'è ancora una pagina Dadi.
+- I simboli delle 12 classi sulla mappa sono semplici disegni a linee: in Q11-5 diventano il simbolo grande
+  animato degli stili (stesso modulo, si possono rifinire lì).

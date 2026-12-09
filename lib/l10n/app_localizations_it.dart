@@ -1649,6 +1649,75 @@ class AppLocalizationsIt extends AppLocalizations {
   String get compChanged2014 => 'Cambiato rispetto al 2014';
 
   @override
+  String homePlaceName(String place) {
+    String _temp0 = intl.Intl.selectLogic(
+      place,
+      {
+        'tower': 'Torre',
+        'library': 'Biblioteca',
+        'tavern': 'Taverna',
+        'table': 'Tavolo da gioco',
+        'forge': 'Fucina',
+        'other': '$place',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homePlacePage(String place) {
+    String _temp0 = intl.Intl.selectLogic(
+      place,
+      {
+        'tower': 'Impostazioni',
+        'library': 'Compendio',
+        'tavern': 'Personaggi',
+        'table': 'Campagne',
+        'forge': 'Dadi',
+        'other': '$place',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homePlaceSpoken(String name, String page) {
+    return '$name: apri $page';
+  }
+
+  @override
+  String homeAvatarSpoken(String name) {
+    return '$name: apri i personaggi';
+  }
+
+  @override
+  String get homeNoCharacter => 'Nessun personaggio attivo';
+
+  @override
+  String get homeDmNotices => 'Avvisi del DM';
+
+  @override
+  String get homeDmNoticesSoon => 'Gli avvisi del DM arriveranno insieme alle campagne.';
+
+  @override
+  String get homeNextSession => 'Prossima sessione';
+
+  @override
+  String get homeComingSoon => 'In arrivo';
+
+  @override
+  String get homeNextSessionSoon => 'Arriva con le campagne';
+
+  @override
+  String get homeContinue => 'Continua';
+
+  @override
+  String get homeContinueNone => 'Ancora niente';
+
+  @override
+  String get homeCharactersSoon => 'La scheda del personaggio è in arrivo: qui vedrai il tuo eroe attivo, con i punti ferita e il livello.';
+
+  @override
   String get devModeTurnOff => 'Spegni modalità sviluppatore';
 
   @override
@@ -1805,6 +1874,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA24 => 'Dalla Biblioteca cerchi in tutto il compendio (anche in inglese) o apri una categoria. Le carte hanno il colore della scuola e il suo nome scritto; puoi filtrarle, ordinarle e passare all\'elenco. Tocca una carta per aprirla e scorri per la prossima. Con Preferito la trovi in \"Scelti da me\"; le tue scelte restano anche sugli altri dispositivi. NEW indica le voci nuove o cambiate che non hai ancora aperto. Le voci compaiono quando sono state controllate: le altre sono \"in arrivo\".';
 
   @override
+  String get faqQ25 => 'Come si usa la mappa della Home?';
+
+  @override
+  String get faqA25 => 'Ogni luogo apre una parte dell\'app: la Taverna i personaggi, la Biblioteca il compendio, il Tavolo da gioco le campagne, la Fucina i dadi e la Torre le impostazioni. Tocca il luogo o il suo nome. In alto trovi il tuo ritratto, la prossima sessione e \"Continua\", che riapre l\'ultima pagina. Se preferisci un elenco, accendi Aspetto > \"Home a elenco\".';
+
+  @override
   String get mascotName => 'Lucien';
 
   @override
@@ -1814,10 +1889,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get guideStep1 => 'Benvenuto ad Atlas. Sono Lucien Vael, warlock di professione e, da oggi, la tua guida.';
 
   @override
-  String get guideStep2 => 'Le voci in basso (o di lato, sugli schermi grandi) sono i luoghi dell\'app: Personaggi, Campagne, Compendio e Impostazioni. Niente fretta, non scappano.';
+  String get guideStep2 => 'Questa è la mappa di Atlas. La Taverna ti porta ai personaggi, il Tavolo da gioco alle campagne, la Fucina ai dadi. Niente fretta, non scappano.';
 
   @override
-  String get guideStep3 => 'Nel Compendio trovi le regole del 2024. Nelle Impostazioni scegli aspetto, lingua e come tirare i dadi.';
+  String get guideStep3 => 'Nella Biblioteca trovi le regole del 2024. Nella Torre scegli aspetto, lingua e come tirare i dadi. In alto, \"Continua\" riapre l\'ultima pagina.';
 
   @override
   String get guideStep4 => 'Io torno quando servo. Se vuoi rivedere questa guida: Impostazioni > Informazioni.';
@@ -1906,6 +1981,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get appearanceReduceMotionDevice => 'Già attivo nelle impostazioni del dispositivo';
+
+  @override
+  String get appearanceHomeList => 'Home a elenco';
+
+  @override
+  String get appearanceHomeListSubtitle => 'I luoghi della Home in card, senza la mappa';
 
   @override
   String get commonExit => 'Esci';

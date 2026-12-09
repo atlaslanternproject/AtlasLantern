@@ -16,6 +16,7 @@ import '../domain/regional_settings.dart';
 import 'appearance_provider.dart';
 import '../../../compendium/domain/compendium_choices.dart';
 import '../../../compendium/providers/compendium_choices_providers.dart';
+import '../../home/provider/last_page_provider.dart';
 import '../../mascot/provider/mascot_provider.dart';
 import 'feedback_provider.dart';
 import 'gameplay_provider.dart';
@@ -38,6 +39,8 @@ Future<void> clearDeviceDataAfterDeletion(ProviderContainer container) async {
   // Compendio: preferiti, scelte e cronologia (Q11-3).
   await container.read(compendiumChoicesProvider.notifier).update(const CompendiumChoices());
   await container.read(compendiumHistoryProvider.notifier).clear();
+  // Home: "Continua da dove eri" (Q11-4).
+  await container.read(lastPageProvider.notifier).clear();
 }
 
 Future<void> _resetAll(ProviderReader read) async {
