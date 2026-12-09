@@ -8,9 +8,9 @@
   },
   "objects": {
    "file": "objects_srd.json",
-   "version": 5,
-   "sha256": "9ae7cafeeb6671bc145a85616e0a30d6fd77b6eae7708e227d849f52875657d6",
-   "entries": 73
+   "version": 6,
+   "sha256": "7b0d4d163b62b7091317f8e97cdd61a0dc0ac70947fed649fc8c3feb7d817ce1",
+   "entries": 87
   },
   "rules": {
    "file": "rules_srd.json",

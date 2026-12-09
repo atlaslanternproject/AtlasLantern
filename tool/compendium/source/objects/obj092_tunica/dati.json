@@ -1,0 +1,14 @@
+{
+ "id": "OBJ092",
+ "slug": "item.robe",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "camp",
+  "priceCp": 100,
+  "weightLb": 4,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

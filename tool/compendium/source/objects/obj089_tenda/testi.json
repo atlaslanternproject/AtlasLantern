@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Tenda",
+  "en": "Tent"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "In una tenda possono dormire un massimo di due creature di taglia Piccola o Media.",
+  "en": "A Tent sleeps up to two Small or Medium creatures."
+ }
+}

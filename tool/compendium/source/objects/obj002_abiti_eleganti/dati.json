@@ -1,0 +1,14 @@
+{
+ "id": "OBJ002",
+ "slug": "item.fine_clothes",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "camp",
+  "priceCp": 1500,
+  "weightLb": 6,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

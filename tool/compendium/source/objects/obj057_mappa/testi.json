@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Mappa",
+  "en": "Map"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Se il personaggio consulta una mappa accurata, ottiene un bonus di +5 alle prove di Saggezza (Sopravvivenza) effettuate per tracciare un percorso nel luogo che raffigura.",
+  "en": "If you consult an accurate Map, you gain a +5 bonus to Wisdom (Survival) checks you make to find your way in the place represented on it."
+ }
+}

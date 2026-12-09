@@ -1,0 +1,14 @@
+{
+ "id": "OBJ055",
+ "slug": "item.book",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "camp",
+  "priceCp": 2500,
+  "weightLb": 5,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

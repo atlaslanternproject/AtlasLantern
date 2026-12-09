@@ -1,0 +1,16 @@
+{
+ "name": {
+  "it": "Abiti eleganti",
+  "en": "Fine Clothes"
+ },
+ "aliases": {
+  "it": [],
+  "en": [
+   "Clothes, Fine"
+  ]
+ },
+ "text": {
+  "it": "Gli abiti eleganti sono realizzati con stoffe pregiate e decorati con dettagli raffinati. Alcuni eventi e luoghi consentono l'accesso solo a chi li indossa.",
+  "en": "Fine Clothes are made of expensive fabrics and adorned with expertly crafted details. Some events and locations admit only people wearing these clothes."
+ }
+}

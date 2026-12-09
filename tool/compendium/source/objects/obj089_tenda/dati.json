@@ -1,0 +1,14 @@
+{
+ "id": "OBJ089",
+ "slug": "item.tent",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "camp",
+  "priceCp": 200,
+  "weightLb": 20,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

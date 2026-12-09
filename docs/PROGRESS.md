@@ -1234,3 +1234,11 @@ Proposta F0 approvata (DA-CONFERMARE #28). Q11 era già dentro il branch (nessun
 1. Biblioteca > Oggetti, Categoria = Attrezzatura: 24 voci.
 2. Apri Borsa del guaritore: "Usi: 10", pulsante "Usa una carica" (in arrivo con la scheda).
 3. Filtro Peso = senza peso insieme a Categoria = Attrezzatura: solo gli oggetti senza peso.
+
+### v0.72.7 — F4 Oggetti: Vestiti e campo (14) — F4 completata
+- Solo dati: abiti da viaggiatore, abiti eleganti, costume, tunica, coperta, giaciglio, tenda, carta, pergamena, inchiostro, pennino, libro, mappa, profumo. La custodia per mappe ora si collega a carta e pergamena. In tutto 87 oggetti (16 + 7 + 14 + 12 + 24 + 14), tutti bozze da approvare in Revisione. Test in `objects_test.dart`.
+
+### Prove da fare (v0.72.7)
+1. Biblioteca > Oggetti: "87 voci"; filtro Categoria = Vestiti e campo: 14.
+2. Apri Tenda: 2 mo, 10 kg (o 20 lb con le libbre).
+3. Revisione compendio, filtro Tipo = Oggetto: 87 voci da rivedere.

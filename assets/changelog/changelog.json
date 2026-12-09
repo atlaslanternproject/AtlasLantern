@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.72.7",
+      "date": "2026-12-09",
+      "it": [
+        "Biblioteca > Oggetti: arrivano vestiti e campo (abiti, costume, tunica, coperta, giaciglio, tenda, carta, pergamena, inchiostro, pennino, libro, mappa, profumo). Ora gli oggetti SRD sono 87, in 6 categorie."
+      ],
+      "en": [
+        "Library > Items: clothes and camp arrive (clothes, costume, robe, blanket, bedroll, tent, paper, parchment, ink, ink pen, book, map, perfume). There are now 87 SRD items in 6 categories."
+      ]
+    },
+    {
       "version": "0.72.6",
       "date": "2026-12-09",
       "it": [

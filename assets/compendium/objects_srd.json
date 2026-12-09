@@ -1,9 +1,69 @@
 {
  "pack": "objects",
  "source": "srd52",
- "version": 5,
+ "version": 6,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
+  {
+   "id": "OBJ001",
+   "slug": "item.travelers_clothes",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Abiti da viaggiatore",
+    "en": "Traveler’s Clothes"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Clothes, Traveler’s"
+    ]
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 200,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Gli abiti da viaggiatore sono resistenti e progettati per sopportare svariati ambienti.",
+    "en": "Traveler’s Clothes are resilient garments designed for travel in various environments."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ002",
+   "slug": "item.fine_clothes",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Abiti eleganti",
+    "en": "Fine Clothes"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Clothes, Fine"
+    ]
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 1500,
+    "weightLb": 6,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Gli abiti eleganti sono realizzati con stoffe pregiate e decorati con dettagli raffinati. Alcuni eventi e luoghi consentono l'accesso solo a chi li indossa.",
+    "en": "Fine Clothes are made of expensive fabrics and adorned with expertly crafted details. Some events and locations admit only people wearing these clothes."
+   },
+   "links": []
+  },
   {
    "id": "OBJ003",
    "slug": "item.tinderbox",
@@ -557,6 +617,34 @@
    "links": []
   },
   {
+   "id": "OBJ021",
+   "slug": "item.paper",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Carta",
+    "en": "Paper"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 20,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Un foglio di carta può contenere circa 250 parole scritte a mano.",
+    "en": "One sheet of Paper can hold about 250 handwritten words."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ022",
    "slug": "item.chain",
    "type": "item",
@@ -617,6 +705,34 @@
    "links": []
   },
   {
+   "id": "OBJ024",
+   "slug": "item.blanket",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Coperta",
+    "en": "Blanket"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 50,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Finché il personaggio è avvolto dalla coperta, dispone di vantaggio ai tiri salvezza contro il freddo estremo (vedi \"Strumenti per le modalità di gioco\").",
+    "en": "While wrapped in a blanket, you have Advantage on saving throws against extreme cold (see “Gameplay Toolbox”)."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ025",
    "slug": "item.rope",
    "type": "item",
@@ -645,12 +761,40 @@
    "links": []
   },
   {
+   "id": "OBJ026",
+   "slug": "item.costume",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Costume",
+    "en": "Costume"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 500,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Quando il personaggio indossa un costume, dispone di vantaggio a qualsiasi prova di caratteristica effettuata per impersonare qualcuno o una specifica tipologia di persona.",
+    "en": "While wearing a Costume, you have Advantage on any ability check you make to impersonate the person or type of person it represents."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ027",
    "slug": "item.map_or_scroll_case",
    "type": "item",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Custodia per mappe o pergamene",
     "en": "Map or Scroll Case"
@@ -684,7 +828,10 @@
     "it": "Una custodia per mappe o pergamene può contenere fino a 10 fogli di carta o 5 di pergamena.",
     "en": "A Map or Scroll Case holds up to 10 sheets of paper or 5 sheets of parchment."
    },
-   "links": []
+   "links": [
+    "OBJ021",
+    "OBJ070"
+   ]
   },
   {
    "id": "OBJ028",
@@ -1149,6 +1296,62 @@
    "links": []
   },
   {
+   "id": "OBJ049",
+   "slug": "item.bedroll",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Giaciglio",
+    "en": "Bedroll"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 100,
+    "weightLb": 7,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Su un giaciglio può dormire una creatura di taglia Piccola o Media. Finché il personaggio si trova in un giaciglio, supera automaticamente i tiri salvezza contro il freddo estremo (vedi \"Strumenti per le modalità di gioco\").",
+    "en": "A Bedroll sleeps one Small or Medium creature. While in a Bedroll, you automatically succeed on saving throws against extreme cold (see “Gameplay Toolbox”)."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ050",
+   "slug": "item.ink",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Inchiostro",
+    "en": "Ink"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 1000,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "L'inchiostro è reperibile in boccette da 30 grammi ciascuna, con abbastanza materiale per scrivere circa 500 pagine.",
+    "en": "Ink comes in a 1-ounce bottle, which provides enough ink to write about 500 pages."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ051",
    "slug": "item.lamp",
    "type": "item",
@@ -1295,6 +1498,34 @@
    "links": []
   },
   {
+   "id": "OBJ055",
+   "slug": "item.book",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Libro",
+    "en": "Book"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 2500,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "I libri possono contenere sia opere di finzione che di carattere divulgativo. Se il personaggio ne consulta uno che tratta di un determinato argomento, ottiene un bonus di +5 alle prove di Intelligenza (Arcano, Storia, Natura o Religione) eseguite su tale argomento.",
+    "en": "A Book contains fiction or nonfiction. If you consult an accurate nonfiction Book about its topic, you gain a +5 bonus to Intelligence (Arcana, History, Nature, or Religion) checks you make about that topic."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ056",
    "slug": "item.manacles",
    "type": "item",
@@ -1319,6 +1550,34 @@
    "text": {
     "it": "Come azione di Utilizzo, se supera una prova di Destrezza (Rapidità di mano) con CD 13, il personaggio può usare le manette per bloccare una creatura non consenziente di taglia Piccola o Media entro 1,5 metri da sé che sia afferrata, incapacitata o trattenuta. Mentre è ammanettata, la creatura ha svantaggio ai tiri per colpire ed è trattenuta se le manette sono attaccate a una catena o un gancio fissi in posizione. Per liberarsi è necessario superare una prova di Destrezza (Rapidità di mano) con CD 20 con un'azione. Per romperle bisogna invece superare una prova di Forza (Atletica) con CD 25 con un'azione.\n\nOgni coppia di manette ha la sua chiave. Senza di essa, una creatura può scassinarne la serratura utilizzando gli arnesi da scasso e superando una prova di Destrezza (Rapidità di mano) con CD 15.",
     "en": "As a Utilize action, you can use Manacles to bind an unwilling Small or Medium creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Dexterity (Sleight of Hand) check. While bound, a creature has Disadvantage on attack rolls, and the creature is Restrained if the Manacles are attached to a chain or hook that is fixed in place. Escaping the Manacles requires a successful DC 20 Dexterity (Sleight of Hand) check as an action. Bursting them requires a successful DC 25 Strength (Athletics) check as an action.\n\nEach set of Manacles comes with a key. Without the key, a creature can use Thieves’ Tools to pick the Manacles’ lock with a successful DC 15 Dexterity (Sleight of Hand) check."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ057",
+   "slug": "item.map",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Mappa",
+    "en": "Map"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 100,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Se il personaggio consulta una mappa accurata, ottiene un bonus di +5 alle prove di Saggezza (Sopravvivenza) effettuate per tracciare un percorso nel luogo che raffigura.",
+    "en": "If you consult an accurate Map, you gain a +5 bonus to Wisdom (Survival) checks you make to find your way in the place represented on it."
    },
    "links": []
   },
@@ -1577,6 +1836,34 @@
    "links": []
   },
   {
+   "id": "OBJ066",
+   "slug": "item.ink_pen",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Pennino",
+    "en": "Ink Pen"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 2,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Usando pennino e inchiostro è possibile scrivere o disegnare.",
+    "en": "Using Ink, an Ink Pen is used to write or draw."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ067",
    "slug": "item.iron_pot",
    "type": "item",
@@ -1674,6 +1961,34 @@
    "links": []
   },
   {
+   "id": "OBJ070",
+   "slug": "item.parchment",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Pergamena",
+    "en": "Parchment"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 10,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Un foglio di pergamena può contenere circa 250 parole scritte a mano.",
+    "en": "One sheet of Parchment can hold about 250 handwritten words."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ071",
    "slug": "item.crowbar",
    "type": "item",
@@ -1729,6 +2044,34 @@
    "text": {
     "it": "Questa pozione è un oggetto magico. Come azione bonus, il personaggio può berne una o somministrarla a un'altra creatura entro 1,5 metri da sé. Chi beve il fluido magico rosso contenuto in questa fiala recupera 2d4 + 2 punti ferita.",
     "en": "This potion is a magic item. As a Bonus Action, you can drink it or administer it to another creature within 5 feet of yourself. The creature that drinks the magical red fluid in this vial regains 2d4 + 2 Hit Points."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ073",
+   "slug": "item.perfume",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Profumo",
+    "en": "Perfume"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 500,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "I profumi sono disponibili in ampolle con capacità di 120 millilitri. Dopo che il personaggio ha applicato su di sé il profumo, per 1 ora avrà vantaggio alle prove di Carisma (Persuasione) effettuate per influenzare un umanoide indifferente entro 1,5 metri da sé.",
+    "en": "Perfume comes in a 4-ounce vial. For 1 hour after applying Perfume to yourself, you have Advantage on Charisma (Persuasion) checks made to influence an Indifferent Humanoid within 5 feet of yourself."
    },
    "links": []
   },
@@ -2181,6 +2524,34 @@
    "links": []
   },
   {
+   "id": "OBJ089",
+   "slug": "item.tent",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Tenda",
+    "en": "Tent"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 200,
+    "weightLb": 20,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "In una tenda possono dormire un massimo di due creature di taglia Piccola o Media.",
+    "en": "A Tent sleeps up to two Small or Medium creatures."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ090",
    "slug": "item.torch",
    "type": "item",
@@ -2240,6 +2611,34 @@
    "text": {
     "it": "Come azione di Utilizzo, il personaggio può spargere triboli dalla sua borsa per coprire una superficie di 1,5 metri quadrati entro 1,5 metri da sé. Chiunque entri in quest'area per la prima volta in un turno deve superare un tiro salvezza su Destrezza con CD 15, altrimenti subirà 1 danno perforante e la sua velocità sarà ridotta a 0 fino all'inizio del proprio turno successivo. Per recuperare i triboli sono necessari 10 minuti.",
     "en": "As a Utilize action, you can spread Caltrops from their bag to cover a 5-foot-square area within 5 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 15 Dexterity saving throw or take 1 Piercing damage and have its Speed reduced to 0 until the start of its next turn. It takes 10 minutes to recover the Caltrops."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ092",
+   "slug": "item.robe",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Tunica",
+    "en": "Robe"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 100,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Una tunica può avere un significato cerimoniale o professionale. In alcuni luoghi ed eventi sono ammesse solo persone che indossano una tunica di un determinato colore e recante uno specifico simbolo.",
+    "en": "A Robe has vocational or ceremonial significance. Some events and locations admit only people wearing a Robe bearing certain colors or symbols."
    },
    "links": []
   },

@@ -1,0 +1,14 @@
+{
+ "id": "OBJ001",
+ "slug": "item.travelers_clothes",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "camp",
+  "priceCp": 200,
+  "weightLb": 4,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

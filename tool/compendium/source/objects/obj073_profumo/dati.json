@@ -1,0 +1,14 @@
+{
+ "id": "OBJ073",
+ "slug": "item.perfume",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "camp",
+  "priceCp": 500,
+  "weightLb": 0,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

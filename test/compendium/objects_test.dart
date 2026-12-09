@@ -129,4 +129,16 @@ void main() {
     expect(u['OBJ087']!.data['quantity'], 10); // spuntoni di ferro
     expect(u['OBJ025']!.text['en'], contains('DC 20 Strength')); // corda
   });
+
+  test('vestiti e campo: 14 voci; in tutto 87 oggetti in 6 categorie', () {
+    expect(items.where((e) => e.data['category'] == 'camp').length, 14);
+    expect(items.length, 87);
+    final byCat = <String, int>{};
+    for (final e in items) {
+      byCat.update(e.data['category'] as String, (n) => n + 1, ifAbsent: () => 1);
+    }
+    expect(byCat, {'container': 16, 'light': 7, 'consumable': 14, 'focus': 12, 'utility': 24, 'camp': 14});
+    final mapCase = items.firstWhere((e) => e.id == 'OBJ027'); // custodia per mappe o pergamene
+    expect(mapCase.links, containsAll(['OBJ021', 'OBJ070'])); // carta e pergamena
+  });
 }

@@ -1,0 +1,14 @@
+{
+ "id": "OBJ026",
+ "slug": "item.costume",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "camp",
+  "priceCp": 500,
+  "weightLb": 4,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}
