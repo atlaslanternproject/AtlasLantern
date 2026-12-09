@@ -92,4 +92,19 @@ void main() {
     }
     expect((lights['OBJ052']!.data['light'] as Map)['shape'], 'cone');
   });
+
+  test('consumabili: munizioni a lotti con il loro contenitore, pozione e pergamene magiche', () {
+    final c = {for (final e in items.where((e) => e.data['category'] == 'consumable')) e.id: e};
+    expect(c.length, 14);
+    expect(c.values.every((e) => e.data['consumable'] == true), isTrue);
+    expect(c['OBJ058']!.data['quantity'], 20); // frecce
+    expect(c['OBJ058']!.links, contains('OBJ036')); // nella faretra
+    expect(c['OBJ059']!.links, contains('OBJ028')); // quadrelli nella custodia
+    expect(c['OBJ062']!.data['quantity'], 50); // aghi
+    expect(c['OBJ072']!.data['rarity'], 'common'); // pozione di guarigione
+    expect(c['OBJ072']!.text['en'], contains('2d4 + 2'));
+    expect(c['OBJ068']!.data['spellLevel'], 1);
+    expect(c['OBJ069']!.data['spellLevel'], 0);
+    expect(c['OBJ069']!.text['en'], contains('DC is 13'));
+  });
 }

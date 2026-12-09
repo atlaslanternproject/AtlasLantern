@@ -1,0 +1,15 @@
+{
+ "id": "OBJ093",
+ "slug": "item.basic_poison",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "consumable",
+  "priceCp": 10000,
+  "weightLb": 0,
+  "consumable": true,
+  "attunement": false,
+  "use": "consume"
+ },
+ "links": []
+}

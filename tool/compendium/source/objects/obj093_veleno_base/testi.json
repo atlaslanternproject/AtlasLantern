@@ -1,0 +1,16 @@
+{
+ "name": {
+  "it": "Veleno base",
+  "en": "Basic Poison"
+ },
+ "aliases": {
+  "it": [],
+  "en": [
+   "Poison, Basic"
+  ]
+ },
+ "text": {
+  "it": "Come azione bonus, il personaggio può cospargere un'arma o fino a tre munizioni col contenuto di una fiala di veleno base. Una creatura che subisce danni perforanti o taglienti da armi o munizioni avvelenate subisce 1d4 danni da veleno extra. Una volta applicato, il veleno preserva le sue proprietà per 1 minuto o finché non vengono inflitti dei danni, a seconda dell'opzione che si verifica per prima.",
+  "en": "As a Bonus Action, you can use a vial of Basic Poison to coat one weapon or up to three pieces of ammunition. A creature that takes Piercing or Slashing damage from the poisoned weapon or ammunition takes an extra 1d4 Poison damage. Once applied, the poison retains potency for 1 minute or until its damage is dealt, whichever comes first."
+ }
+}

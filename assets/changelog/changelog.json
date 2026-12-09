@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.72.4",
+      "date": "2026-12-09",
+      "it": [
+        "Biblioteca > Oggetti: arrivano i consumabili (acido, acqua santa, antitossina, fuoco dell'alchimista, veleno base, razioni, pozione di guarigione, 2 pergamene magiche e 5 tipi di munizioni)."
+      ],
+      "en": [
+        "Library > Items: consumables arrive (acid, holy water, antitoxin, alchemist's fire, basic poison, rations, potion of healing, 2 spell scrolls and 5 kinds of ammunition)."
+      ]
+    },
+    {
       "version": "0.72.3",
       "date": "2026-12-09",
       "it": [

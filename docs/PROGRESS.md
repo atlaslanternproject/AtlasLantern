@@ -1210,3 +1210,11 @@ Proposta F0 approvata (DA-CONFERMARE #28). Q11 era già dentro il branch (nessun
 2. Telefono: le Novità stanno nello schermo, si leggono a pezzi con Avanti, Lucien accanto.
 3. Computer, guida della Mappa (Torre > Informazioni > Guida di Lucien): passo 2 illumina Taverna e Tavolo (mappa e barra), passo 3 Biblioteca, Torre e Continua; il fumetto non li copre.
 4. Telefono, passo 2: Lucien non copre la voce Taverna illuminata.
+
+### v0.72.4 — F4 Oggetti: Consumabili (14)
+- Solo dati (stesso generatore e stesse schede): acido, acqua santa, antitossina, fuoco dell'alchimista, veleno base, razioni, pozione di guarigione (comune, magica), pergamena magica trucchetto e livello 1, frecce, quadrelli, aghi, proiettili per fionda e per arma da fuoco. Munizioni a lotti (es. 20 frecce) collegate al loro contenitore (faretra, custodia, borsa). Test consumabili in `objects_test.dart`.
+
+### Prove da fare (v0.72.4)
+1. Modalità sviluppatore, Biblioteca > Oggetti, filtro Categoria = Consumabili: 14 voci.
+2. Apri Pozione di guarigione: rarità Comune, 50 mo, cornice del colore della rarità.
+3. Apri Frecce: quantità 20, 1 mo; Faretra e Frecce si collegano a vicenda.

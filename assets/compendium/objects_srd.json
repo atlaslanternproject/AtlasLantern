@@ -1,7 +1,7 @@
 {
  "pack": "objects",
  "source": "srd52",
- "version": 2,
+ "version": 3,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -35,6 +35,64 @@
    "links": []
   },
   {
+   "id": "OBJ004",
+   "slug": "item.acid",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Acido",
+    "en": "Acid"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 2500,
+    "weightLb": 1,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume"
+   },
+   "text": {
+    "it": "Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di una fiala di acido. Può prendere di mira una creatura o un oggetto che egli è in grado di vedere entro 6 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti subirà 2d6 danni da acido.",
+    "en": "When you take the Attack action, you can replace one of your attacks with throwing a vial of Acid. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d6 Acid damage."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ005",
+   "slug": "item.holy_water",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Acqua santa",
+    "en": "Holy Water"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 2500,
+    "weightLb": 1,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume"
+   },
+   "text": {
+    "it": "Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di una ampolla di acqua santa verso una creatura che egli è in grado di vedere entro un raggio di 6 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti subirà 2d8 danni radiosi se è un immondo o un non morto.",
+    "en": "When you take the Attack action, you can replace one of your attacks with throwing a flask of Holy Water. Target one creature you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d8 Radiant damage if it is a Fiend or an Undead."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ006",
    "slug": "item.flask",
    "type": "item",
@@ -62,6 +120,35 @@
    "text": {
     "it": "Un'ampolla ha una capacità di 0,5 litri.",
     "en": "A Flask holds up to 1 pint."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ007",
+   "slug": "item.antitoxin",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Antitossina",
+    "en": "Antitoxin"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 5000,
+    "weightLb": 0,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume"
+   },
+   "text": {
+    "it": "Come azione bonus, per evitare di essere avvelenato o interrompere tale condizione, il personaggio può bere una fiala di antitossina per ottenere vantaggio ai relativi tiri salvezza.",
+    "en": "As a Bonus Action, you can drink a vial of Antitoxin to gain Advantage on saving throws to avoid or end the Poisoned condition for 1 hour."
    },
    "links": []
   },
@@ -308,7 +395,7 @@
    "type": "item",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Custodia per quadrelli da balestra",
     "en": "Crossbow Bolt Case"
@@ -338,7 +425,9 @@
     "it": "Una custodia per quadrelli da balestra può contenerne fino a 20 unità.",
     "en": "A Crossbow Bolt Case holds up to 20 Bolts."
    },
-   "links": []
+   "links": [
+    "OBJ059"
+   ]
   },
   {
    "id": "OBJ036",
@@ -346,7 +435,7 @@
    "type": "item",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Faretra",
     "en": "Quiver"
@@ -374,7 +463,9 @@
     "it": "Una faretra può contenere fino a 20 frecce.",
     "en": "A Quiver holds up to 20 Arrows."
    },
-   "links": []
+   "links": [
+    "OBJ058"
+   ]
   },
   {
    "id": "OBJ037",
@@ -435,6 +526,37 @@
    "text": {
     "it": "Un forziere ha una capacità di 12 cubi con spigolo di 30 centimetri.",
     "en": "A Chest holds up to 12 cubic feet of contents."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ048",
+   "slug": "item.alchemists_fire",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Fuoco dell'alchimista",
+    "en": "Alchemist’s Fire"
+   },
+   "aliases": {
+    "it": [
+     "Fuoco da alchimista"
+    ],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 5000,
+    "weightLb": 1,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume"
+   },
+   "text": {
+    "it": "Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di una ampolla di fuoco dell'alchimista. Può prendere di mira una creatura o un oggetto che egli è in grado di vedere entro 6 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti subirà 1d4 danni da fuoco e sarà in fiamme (vedi \"Glossario delle regole\").",
+    "en": "When you take the Attack action, you can replace one of your attacks with throwing a flask of Alchemist’s Fire. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 1d4 Fire damage and start burning (see “Rules Glossary”)."
    },
    "links": []
   },
@@ -557,6 +679,171 @@
    ]
   },
   {
+   "id": "OBJ058",
+   "slug": "item.arrows",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Frecce",
+    "en": "Arrows"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 100,
+    "weightLb": 1,
+    "consumable": true,
+    "attunement": false,
+    "quantity": 20,
+    "storage": "OBJ036",
+    "ammo": "arrow"
+   },
+   "text": {
+    "it": "Se un'arma possiede la proprietà munizioni, richiederà l'uso di munizioni. La tipologia è specificata nella descrizione dell'arma. La tabella Munizioni elenca i diversi tipi di munizioni e la quantità ottenuta con ogni acquisto, oltre all'oggetto utilizzato per conservarle (da acquistare separatamente).",
+    "en": "Ammunition is required by a weapon that has the Ammunition property. A weapon’s description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately."
+   },
+   "links": [
+    "OBJ036"
+   ]
+  },
+  {
+   "id": "OBJ059",
+   "slug": "item.bolts",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Quadrelli",
+    "en": "Bolts"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 100,
+    "weightLb": 1.5,
+    "consumable": true,
+    "attunement": false,
+    "quantity": 20,
+    "storage": "OBJ028",
+    "ammo": "bolt"
+   },
+   "text": {
+    "it": "Se un'arma possiede la proprietà munizioni, richiederà l'uso di munizioni. La tipologia è specificata nella descrizione dell'arma. La tabella Munizioni elenca i diversi tipi di munizioni e la quantità ottenuta con ogni acquisto, oltre all'oggetto utilizzato per conservarle (da acquistare separatamente).",
+    "en": "Ammunition is required by a weapon that has the Ammunition property. A weapon’s description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately."
+   },
+   "links": [
+    "OBJ028"
+   ]
+  },
+  {
+   "id": "OBJ060",
+   "slug": "item.firearm_bullets",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Proiettili per arma da fuoco",
+    "en": "Firearm Bullets"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 300,
+    "weightLb": 2,
+    "consumable": true,
+    "attunement": false,
+    "quantity": 10,
+    "storage": "OBJ014",
+    "ammo": "firearmBullet"
+   },
+   "text": {
+    "it": "Se un'arma possiede la proprietà munizioni, richiederà l'uso di munizioni. La tipologia è specificata nella descrizione dell'arma. La tabella Munizioni elenca i diversi tipi di munizioni e la quantità ottenuta con ogni acquisto, oltre all'oggetto utilizzato per conservarle (da acquistare separatamente).",
+    "en": "Ammunition is required by a weapon that has the Ammunition property. A weapon’s description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately."
+   },
+   "links": [
+    "OBJ014"
+   ]
+  },
+  {
+   "id": "OBJ061",
+   "slug": "item.sling_bullets",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Proiettili per fionda",
+    "en": "Sling Bullets"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 4,
+    "weightLb": 1.5,
+    "consumable": true,
+    "attunement": false,
+    "quantity": 20,
+    "storage": "OBJ014",
+    "ammo": "slingBullet"
+   },
+   "text": {
+    "it": "Se un'arma possiede la proprietà munizioni, richiederà l'uso di munizioni. La tipologia è specificata nella descrizione dell'arma. La tabella Munizioni elenca i diversi tipi di munizioni e la quantità ottenuta con ogni acquisto, oltre all'oggetto utilizzato per conservarle (da acquistare separatamente).",
+    "en": "Ammunition is required by a weapon that has the Ammunition property. A weapon’s description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately."
+   },
+   "links": [
+    "OBJ014"
+   ]
+  },
+  {
+   "id": "OBJ062",
+   "slug": "item.needles",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Aghi",
+    "en": "Needles"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 100,
+    "weightLb": 1,
+    "consumable": true,
+    "attunement": false,
+    "quantity": 50,
+    "storage": "OBJ014",
+    "ammo": "needle"
+   },
+   "text": {
+    "it": "Se un'arma possiede la proprietà munizioni, richiederà l'uso di munizioni. La tipologia è specificata nella descrizione dell'arma. La tabella Munizioni elenca i diversi tipi di munizioni e la quantità ottenuta con ogni acquisto, oltre all'oggetto utilizzato per conservarle (da acquistare separatamente).",
+    "en": "Ammunition is required by a weapon that has the Ammunition property. A weapon’s description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately."
+   },
+   "links": [
+    "OBJ014"
+   ]
+  },
+  {
    "id": "OBJ063",
    "slug": "item.oil",
    "type": "item",
@@ -647,6 +934,130 @@
    "text": {
     "it": "Una pentola di ferro ha una capacità di 4 litri.",
     "en": "An Iron Pot holds up to 1 gallon."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ068",
+   "slug": "item.spell_scroll_level_1",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Pergamena magica (livello 1)",
+    "en": "Spell Scroll (Level 1)"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 5000,
+    "weightLb": 0,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume",
+    "magic": true,
+    "rarity": "common",
+    "spellLevel": 1
+   },
+   "text": {
+    "it": "Una pergamena magica (trucchetto) o una pergamena magica (livello 1) sono oggetti magici contenenti rispettivamente le parole di un trucchetto o un incantesimo di livello 1, che variano in base al volere del loro creatore. Se l'incantesimo è nella lista degli incantesimi della classe del personaggio, quest'ultimo può leggere la pergamena e lanciare l'incantesimo con il suo normale tempo di lancio e senza fornire componenti materiali.\n\nSe l'incantesimo richiede di effettuare un tiro salvezza o un tiro per colpire, la CD del tiro salvezza sull'incantesimo è 13, mentre il bonus di attacco è +5. Una volta terminato il lancio, la pergamena si disintegra.",
+    "en": "A Spell Scroll (Cantrip) or Spell Scroll (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll’s creator. If the spell is on your class’s spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.\n\nIf the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ069",
+   "slug": "item.spell_scroll_cantrip",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Pergamena magica (trucchetto)",
+    "en": "Spell Scroll (Cantrip)"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 3000,
+    "weightLb": 0,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume",
+    "magic": true,
+    "rarity": "common",
+    "spellLevel": 0
+   },
+   "text": {
+    "it": "Una pergamena magica (trucchetto) o una pergamena magica (livello 1) sono oggetti magici contenenti rispettivamente le parole di un trucchetto o un incantesimo di livello 1, che variano in base al volere del loro creatore. Se l'incantesimo è nella lista degli incantesimi della classe del personaggio, quest'ultimo può leggere la pergamena e lanciare l'incantesimo con il suo normale tempo di lancio e senza fornire componenti materiali.\n\nSe l'incantesimo richiede di effettuare un tiro salvezza o un tiro per colpire, la CD del tiro salvezza sull'incantesimo è 13, mentre il bonus di attacco è +5. Una volta terminato il lancio, la pergamena si disintegra.",
+    "en": "A Spell Scroll (Cantrip) or Spell Scroll (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll’s creator. If the spell is on your class’s spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.\n\nIf the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ072",
+   "slug": "item.potion_of_healing",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Pozione di guarigione",
+    "en": "Potion of Healing"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 5000,
+    "weightLb": 0.5,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume",
+    "magic": true,
+    "rarity": "common"
+   },
+   "text": {
+    "it": "Questa pozione è un oggetto magico. Come azione bonus, il personaggio può berne una o somministrarla a un'altra creatura entro 1,5 metri da sé. Chi beve il fluido magico rosso contenuto in questa fiala recupera 2d4 + 2 punti ferita.",
+    "en": "This potion is a magic item. As a Bonus Action, you can drink it or administer it to another creature within 5 feet of yourself. The creature that drinks the magical red fluid in this vial regains 2d4 + 2 Hit Points."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ075",
+   "slug": "item.rations",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Razioni",
+    "en": "Rations"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 50,
+    "weightLb": 2,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume"
+   },
+   "text": {
+    "it": "Le razioni sono composte da cibo da viaggio, come carne secca, frutta secca, gallette e noci. Per scoprire i rischi del digiuno, consulta la sezione \"Malnutrizione\" nel \"Glossario delle regole\".",
+    "en": "Rations consist of travel-ready food, including jerky, dried fruit, hardtack, and nuts. See “Malnutrition” in “Rules Glossary” for the risks of not eating."
    },
    "links": []
   },
@@ -745,6 +1156,37 @@
    "text": {
     "it": "Una torcia arde per 1 ora e proietta luce intensa in un raggio di 6 metri e luce fioca per ulteriori 6 metri. Quando il personaggio effettua l'azione di Attacco, può farlo con la torcia usandola come arma da mischia semplice. Se il colpo va a segno, il bersaglio subisce 1 danno da fuoco.",
     "en": "A Torch burns for 1 hour, casting Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. When you take the Attack action, you can attack with the Torch, using it as a Simple Melee weapon. On a hit, the target takes 1 Fire damage."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ093",
+   "slug": "item.basic_poison",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Veleno base",
+    "en": "Basic Poison"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Poison, Basic"
+    ]
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 10000,
+    "weightLb": 0,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume"
+   },
+   "text": {
+    "it": "Come azione bonus, il personaggio può cospargere un'arma o fino a tre munizioni col contenuto di una fiala di veleno base. Una creatura che subisce danni perforanti o taglienti da armi o munizioni avvelenate subisce 1d4 danni da veleno extra. Una volta applicato, il veleno preserva le sue proprietà per 1 minuto o finché non vengono inflitti dei danni, a seconda dell'opzione che si verifica per prima.",
+    "en": "As a Bonus Action, you can use a vial of Basic Poison to coat one weapon or up to three pieces of ammunition. A creature that takes Piercing or Slashing damage from the poisoned weapon or ammunition takes an extra 1d4 Poison damage. Once applied, the poison retains potency for 1 minute or until its damage is dealt, whichever comes first."
    },
    "links": []
   },
