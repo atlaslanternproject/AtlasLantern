@@ -1,0 +1,18 @@
+{
+ "id": "OBJ044",
+ "slug": "item.druidic_focus_yew_wand",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "focus",
+  "priceCp": 1000,
+  "weightLb": 1,
+  "consumable": false,
+  "attunement": false,
+  "focusFor": [
+   "druid",
+   "ranger"
+  ]
+ },
+ "links": []
+}

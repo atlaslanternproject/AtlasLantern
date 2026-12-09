@@ -1218,3 +1218,11 @@ Proposta F0 approvata (DA-CONFERMARE #28). Q11 era già dentro il branch (nessun
 1. Modalità sviluppatore, Biblioteca > Oggetti, filtro Categoria = Consumabili: 14 voci.
 2. Apri Pozione di guarigione: rarità Comune, 50 mo, cornice del colore della rarità.
 3. Apri Frecce: quantità 20, 1 mo; Faretra e Frecce si collegano a vicenda.
+
+### v0.72.5 — F4 Oggetti: Focus da incantatore (12)
+- Solo dati: focus arcani (cristallo, globo, bacchetta, verga, bastone), druidici (rametto di vischio, bacchetta in legno di tasso, bastone di legno), simboli sacri (amuleto, emblema, reliquiario) e borsa per componenti. Ognuno ha "Focus per" (classi); bastoni anche bastone ferrato. Test focus in `objects_test.dart`.
+
+### Prove da fare (v0.72.5)
+1. Biblioteca > Oggetti, Categoria = Focus da incantatore: 12 voci.
+2. Apri Focus arcano, bastone: "Focus per: Stregone, Warlock, Mago" e in fondo "Anche bastone ferrato".
+3. Apri Simbolo sacro, amuleto: Chierico, Paladino; "Indossato o tenuto in mano".

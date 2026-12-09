@@ -107,4 +107,16 @@ void main() {
     expect(c['OBJ069']!.data['spellLevel'], 0);
     expect(c['OBJ069']!.text['en'], contains('DC is 13'));
   });
+
+  test('focus: 12 voci, ognuno dice per quali classi vale', () {
+    final f = {for (final e in items.where((e) => e.data['category'] == 'focus')) e.id: e};
+    expect(f.length, 12);
+    for (final e in f.values) {
+      expect(e.data['focusFor'], isNotEmpty, reason: e.id);
+    }
+    expect(f['OBJ040']!.data['focusFor'], ['sorcerer', 'warlock', 'wizard']); // arcano, bastone
+    expect(f['OBJ040']!.data['alsoWeapon'], 'quarterstaff');
+    expect(f['OBJ082']!.data['focusFor'], ['cleric', 'paladin']); // simbolo sacro, amuleto
+    expect(f['OBJ013']!.data['focusFor'], hasLength(8)); // borsa per componenti
+  });
 }

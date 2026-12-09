@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.72.5",
+      "date": "2026-12-09",
+      "it": [
+        "Biblioteca > Oggetti: arrivano i focus da incantatore (5 arcani, 3 druidici, 3 simboli sacri e la borsa per componenti), ognuno con le classi che possono usarlo."
+      ],
+      "en": [
+        "Library > Items: spellcasting foci arrive (5 arcane, 3 druidic, 3 holy symbols and the component pouch), each with the classes that can use it."
+      ]
+    },
+    {
       "version": "0.72.4",
       "date": "2026-12-09",
       "it": [

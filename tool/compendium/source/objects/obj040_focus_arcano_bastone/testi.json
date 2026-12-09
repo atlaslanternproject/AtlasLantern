@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Focus arcano, bastone",
+  "en": "Arcane Focus, Staff"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Un focus arcano assume una delle forme elencate nella tabella Focus arcani, ed è adornato con gioielli o intagliato affinché possa incanalare l'energia arcana. Un mago, uno stregone o un warlock può usare questo oggetto come focus da incantatore.\n\n**Anche bastone ferrato.**",
+  "en": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus.\n\n**Also a Quarterstaff.**"
+ }
+}

@@ -1,7 +1,7 @@
 {
  "pack": "objects",
  "source": "srd52",
- "version": 3,
+ "version": 4,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -181,6 +181,44 @@
    "text": {
     "it": "Un barile può contenere fino a 16 litri di liquido o 4 cubi con spigolo di 30 centimetri di merci essiccate.",
     "en": "A Barrel holds up to 40 gallons of liquid or up to 4 cubic feet of dry goods."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ013",
+   "slug": "item.component_pouch",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Borsa per componenti",
+    "en": "Component Pouch"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 2500,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "bard",
+     "cleric",
+     "druid",
+     "paladin",
+     "ranger",
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ]
+   },
+   "text": {
+    "it": "Una borsa per componenti è impermeabile e piena di scompartimenti in cui sono conservate tutte le componenti materiali sfuse degli incantesimi del personaggio.",
+    "en": "A Component Pouch is watertight and filled with compartments that hold all the free Material components of your spells."
    },
    "links": []
   },
@@ -495,6 +533,269 @@
    "text": {
     "it": "Una fiala ha una capacità di 120 millilitri.",
     "en": "A Vial holds up to 4 ounces."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ039",
+   "slug": "item.arcane_focus_wand",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Focus arcano, bacchetta",
+    "en": "Arcane Focus, Wand"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 1000,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ]
+   },
+   "text": {
+    "it": "Un focus arcano assume una delle forme elencate nella tabella Focus arcani, ed è adornato con gioielli o intagliato affinché possa incanalare l'energia arcana. Un mago, uno stregone o un warlock può usare questo oggetto come focus da incantatore.",
+    "en": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ040",
+   "slug": "item.arcane_focus_staff",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Focus arcano, bastone",
+    "en": "Arcane Focus, Staff"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 500,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ],
+    "alsoWeapon": "quarterstaff"
+   },
+   "text": {
+    "it": "Un focus arcano assume una delle forme elencate nella tabella Focus arcani, ed è adornato con gioielli o intagliato affinché possa incanalare l'energia arcana. Un mago, uno stregone o un warlock può usare questo oggetto come focus da incantatore.\n\n**Anche bastone ferrato.**",
+    "en": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus.\n\n**Also a Quarterstaff.**"
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ041",
+   "slug": "item.arcane_focus_crystal",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Focus arcano, cristallo",
+    "en": "Arcane Focus, Crystal"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 1000,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ]
+   },
+   "text": {
+    "it": "Un focus arcano assume una delle forme elencate nella tabella Focus arcani, ed è adornato con gioielli o intagliato affinché possa incanalare l'energia arcana. Un mago, uno stregone o un warlock può usare questo oggetto come focus da incantatore.",
+    "en": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ042",
+   "slug": "item.arcane_focus_orb",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Focus arcano, globo",
+    "en": "Arcane Focus, Orb"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 2000,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ]
+   },
+   "text": {
+    "it": "Un focus arcano assume una delle forme elencate nella tabella Focus arcani, ed è adornato con gioielli o intagliato affinché possa incanalare l'energia arcana. Un mago, uno stregone o un warlock può usare questo oggetto come focus da incantatore.",
+    "en": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ043",
+   "slug": "item.arcane_focus_rod",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Focus arcano, verga",
+    "en": "Arcane Focus, Rod"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 1000,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ]
+   },
+   "text": {
+    "it": "Un focus arcano assume una delle forme elencate nella tabella Focus arcani, ed è adornato con gioielli o intagliato affinché possa incanalare l'energia arcana. Un mago, uno stregone o un warlock può usare questo oggetto come focus da incantatore.",
+    "en": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ044",
+   "slug": "item.druidic_focus_yew_wand",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Focus druidico, bacchetta in legno di tasso",
+    "en": "Druidic Focus, Yew Wand"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 1000,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "druid",
+     "ranger"
+    ]
+   },
+   "text": {
+    "it": "Un focus druidico assume una delle forme indicate nella tabella Focus druidici ed è intagliato, legato con del nastro o dipinto per incanalare la magia primordiale. Un oggetto del genere è utilizzabile come focus da incantatore da un druido o un ranger.",
+    "en": "A Druidic Focus takes one of the forms in the Druidic Focuses table and is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ045",
+   "slug": "item.druidic_focus_wooden_staff",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Focus druidico, bastone di legno",
+    "en": "Druidic Focus, Wooden Staff"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 500,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "druid",
+     "ranger"
+    ],
+    "alsoWeapon": "quarterstaff"
+   },
+   "text": {
+    "it": "Un focus druidico assume una delle forme indicate nella tabella Focus druidici ed è intagliato, legato con del nastro o dipinto per incanalare la magia primordiale. Un oggetto del genere è utilizzabile come focus da incantatore da un druido o un ranger.\n\n**Anche bastone ferrato.**",
+    "en": "A Druidic Focus takes one of the forms in the Druidic Focuses table and is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus.\n\n**Also a Quarterstaff.**"
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ046",
+   "slug": "item.druidic_focus_sprig_of_mistletoe",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Focus druidico, rametto di vischio",
+    "en": "Druidic Focus, Sprig of Mistletoe"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 100,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "druid",
+     "ranger"
+    ]
+   },
+   "text": {
+    "it": "Un focus druidico assume una delle forme indicate nella tabella Focus druidici ed è intagliato, legato con del nastro o dipinto per incanalare la magia primordiale. Un oggetto del genere è utilizzabile come focus da incantatore da un druido o un ranger.",
+    "en": "A Druidic Focus takes one of the forms in the Druidic Focuses table and is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus."
    },
    "links": []
   },
@@ -1121,6 +1422,105 @@
    "text": {
     "it": "Un secchio ha una capacità di 14 litri.",
     "en": "A Bucket holds up to half a cubic foot of contents."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ082",
+   "slug": "item.holy_symbol_amulet",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Simbolo sacro, amuleto",
+    "en": "Holy Symbol, Amulet"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 500,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "cleric",
+     "paladin"
+    ],
+    "carry": "wornOrHeld"
+   },
+   "text": {
+    "it": "Un simbolo sacro può assumere una delle forme elencate nella tabella Simbolo sacro ed è adornato o dipinto in modo che incanali l'energia divina. Un chierico o un paladino possono usare un simbolo sacro come focus da incantatore.\n\nLa tabella indica se il simbolo sacro deve essere tenuto in mano, indossato o portato su un tessuto (tabarro o striscione) o su uno scudo.\n\n**Indossato o tenuto in mano.**",
+    "en": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\n\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield.\n\n**Worn or held.**"
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ083",
+   "slug": "item.holy_symbol_emblem",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Simbolo sacro, emblema",
+    "en": "Holy Symbol, Emblem"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 500,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "cleric",
+     "paladin"
+    ],
+    "carry": "fabricOrShield"
+   },
+   "text": {
+    "it": "Un simbolo sacro può assumere una delle forme elencate nella tabella Simbolo sacro ed è adornato o dipinto in modo che incanali l'energia divina. Un chierico o un paladino possono usare un simbolo sacro come focus da incantatore.\n\nLa tabella indica se il simbolo sacro deve essere tenuto in mano, indossato o portato su un tessuto (tabarro o striscione) o su uno scudo.\n\n**Portato su un tessuto o uno scudo.**",
+    "en": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\n\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield.\n\n**Borne on fabric or a Shield.**"
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ084",
+   "slug": "item.holy_symbol_reliquary",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Simbolo sacro, reliquiario",
+    "en": "Holy Symbol, Reliquary"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 500,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "cleric",
+     "paladin"
+    ],
+    "carry": "held"
+   },
+   "text": {
+    "it": "Un simbolo sacro può assumere una delle forme elencate nella tabella Simbolo sacro ed è adornato o dipinto in modo che incanali l'energia divina. Un chierico o un paladino possono usare un simbolo sacro come focus da incantatore.\n\nLa tabella indica se il simbolo sacro deve essere tenuto in mano, indossato o portato su un tessuto (tabarro o striscione) o su uno scudo.\n\n**Tenuto in mano.**",
+    "en": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\n\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield.\n\n**Held.**"
    },
    "links": []
   },

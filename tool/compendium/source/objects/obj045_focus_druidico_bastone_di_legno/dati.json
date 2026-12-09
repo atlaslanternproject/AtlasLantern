@@ -1,0 +1,19 @@
+{
+ "id": "OBJ045",
+ "slug": "item.druidic_focus_wooden_staff",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "focus",
+  "priceCp": 500,
+  "weightLb": 4,
+  "consumable": false,
+  "attunement": false,
+  "focusFor": [
+   "druid",
+   "ranger"
+  ],
+  "alsoWeapon": "quarterstaff"
+ },
+ "links": []
+}

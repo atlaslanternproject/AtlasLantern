@@ -1,0 +1,19 @@
+{
+ "id": "OBJ043",
+ "slug": "item.arcane_focus_rod",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "focus",
+  "priceCp": 1000,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false,
+  "focusFor": [
+   "sorcerer",
+   "warlock",
+   "wizard"
+  ]
+ },
+ "links": []
+}

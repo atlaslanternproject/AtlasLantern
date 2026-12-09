@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Borsa per componenti",
+  "en": "Component Pouch"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Una borsa per componenti è impermeabile e piena di scompartimenti in cui sono conservate tutte le componenti materiali sfuse degli incantesimi del personaggio.",
+  "en": "A Component Pouch is watertight and filled with compartments that hold all the free Material components of your spells."
+ }
+}

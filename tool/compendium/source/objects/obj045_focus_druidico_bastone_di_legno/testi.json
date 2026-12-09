@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Focus druidico, bastone di legno",
+  "en": "Druidic Focus, Wooden Staff"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Un focus druidico assume una delle forme indicate nella tabella Focus druidici ed è intagliato, legato con del nastro o dipinto per incanalare la magia primordiale. Un oggetto del genere è utilizzabile come focus da incantatore da un druido o un ranger.\n\n**Anche bastone ferrato.**",
+  "en": "A Druidic Focus takes one of the forms in the Druidic Focuses table and is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus.\n\n**Also a Quarterstaff.**"
+ }
+}

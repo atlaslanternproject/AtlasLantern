@@ -1,0 +1,19 @@
+{
+ "id": "OBJ042",
+ "slug": "item.arcane_focus_orb",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "focus",
+  "priceCp": 2000,
+  "weightLb": 3,
+  "consumable": false,
+  "attunement": false,
+  "focusFor": [
+   "sorcerer",
+   "warlock",
+   "wizard"
+  ]
+ },
+ "links": []
+}
