@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Sfere metalliche",
+  "en": "Ball Bearings"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Con un'azione di Utilizzo, il personaggio può far cadere delle sfere metalliche dalla sua borsa. Queste si diffonderanno per coprire una superficie piana di 3 metri quadrati entro 3 metri da sé. Chiunque entri in quest'area per la prima volta in un turno deve superare un tiro salvezza su Destrezza con CD 10, altrimenti cadrà prono. Per recuperare le sfere metalliche sono necessari 10 minuti.",
+  "en": "As a Utilize action, you can spill Ball Bearings from their pouch. They spread to cover a level, 10-foot-square area within 10 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 10 Dexterity saving throw or have the Prone condition. It takes 10 minutes to recover the Ball Bearings."
+ }
+}

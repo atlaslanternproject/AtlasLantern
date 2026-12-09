@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Rete",
+  "en": "Net"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di una rete verso una creatura che egli è in grado di vedere entro un raggio di 4,5 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti sarà trattenuto finché non riuscirà a liberarsi. Se il bersaglio è di taglia Enorme o superiore, supera automaticamente la prova.\n\nPer fuggire, il bersaglio o una creatura entro 1,5 metri da lui deve effettuare un'azione per eseguire una prova di Forza (Atletica) con CD 10, liberando la creatura trattenuta in caso di successo. È possibile ottenere il medesimo risultato distruggendo la rete (CA 10; 5 PF; immunità a danni contundenti, da veleno e psichici).",
+  "en": "When you take the Attack action, you can replace one of your attacks with throwing a Net. Target a creature you can see within 15 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or have the Restrained condition until it escapes. The target succeeds automatically if it is Huge or larger.\n\nTo escape, the target or a creature within 5 feet of it must take an action to make a DC 10 Strength (Athletics) check, freeing the Restrained creature on a success. Destroying the Net (AC 10; 5 HP; Immunity to Bludgeoning, Poison, and Psychic damage) also frees the target, ending the effect."
+ }
+}

@@ -1,7 +1,7 @@
 {
  "pack": "objects",
  "source": "srd52",
- "version": 4,
+ "version": 5,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -153,6 +153,93 @@
    "links": []
   },
   {
+   "id": "OBJ008",
+   "slug": "item.portable_ram",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Ariete portatile",
+    "en": "Portable Ram"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Ram, Portable"
+    ]
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 400,
+    "weightLb": 35,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Un ariete portatile può essere usato per sfondare le porte e conferisce un bonus di +4 alla prova di Forza del personaggio. Un altro personaggio può aiutare il primo a usare l'ariete, nel qual caso quest'ultimo dispone di vantaggio alla prova.",
+    "en": "You can use a Portable Ram to break down doors. When doing so, you gain a +4 bonus to the Strength check. One other character can help you use the ram, giving you Advantage on this check."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ009",
+   "slug": "item.pole",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Asta",
+    "en": "Pole"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 5,
+    "weightLb": 7,
+    "consumable": false,
+    "attunement": false,
+    "lengthFt": 10
+   },
+   "text": {
+    "it": "Un'asta è lunga 3 metri. Il personaggio può usarla per toccare qualcosa a massimo 3 metri di distanza da sé. Se deve effettuare una prova di Forza (Atletica) come parte di un salto in alto o in lungo, può effettuarla con vantaggio sfruttando l'asta.",
+    "en": "A Pole is 10 feet long. You can use it to touch something up to 10 feet away. If you must make a Strength (Athletics) check as part of a High or Long Jump, you can use the Pole to vault, giving yourself Advantage on the check."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ010",
+   "slug": "item.climbers_kit",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Attrezzi da scalatore",
+    "en": "Climber’s Kit"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 2500,
+    "weightLb": 12,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Un kit da scalatore è composto da punte per stivali, guanti, chiodi da rocciatore e un'imbragatura. Come azione di Utilizzo, il personaggio può usare gli attrezzi da scalatore per ancorarsi; quando lo fa, non può cadere per più di 7,5 metri dal punto in cui si è ancorato e non può arrampicarsi per più di 7,5 metri dal quel punto senza disfare l'ancoraggio come azione bonus.",
+    "en": "A Climber’s Kit includes boot tips, gloves, pitons, and a harness. As a Utilize action, you can use the Climber’s Kit to anchor yourself; when you do, you can’t fall more than 25 feet from the anchor point, and you can’t move more than 25 feet from there without undoing the anchor as a Bonus Action."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ011",
    "slug": "item.barrel",
    "type": "item",
@@ -181,6 +268,36 @@
    "text": {
     "it": "Un barile può contenere fino a 16 litri di liquido o 4 cubi con spigolo di 30 centimetri di merci essiccate.",
     "en": "A Barrel holds up to 40 gallons of liquid or up to 4 cubic feet of dry goods."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ012",
+   "slug": "item.healers_kit",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Borsa del guaritore",
+    "en": "Healer’s Kit"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 500,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false,
+    "charges": 10,
+    "use": "charge"
+   },
+   "text": {
+    "it": "La borsa del guaritore è utilizzabile dieci volte. Come azione di Utilizzo, il personaggio può consumarne un uso per stabilizzare una creatura priva di sensi con 0 punti ferita senza dover effettuare una prova di Saggezza (Medicina).",
+    "en": "A Healer’s Kit has ten uses. As a Utilize action, you can expend one of its uses to stabilize an Unconscious creature that has 0 Hit Points without needing to make a Wisdom (Medicine) check."
    },
    "links": []
   },
@@ -319,6 +436,36 @@
    "links": []
   },
   {
+   "id": "OBJ017",
+   "slug": "item.bell",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Campana",
+    "en": "Bell"
+   },
+   "aliases": {
+    "it": [
+     "campanella"
+    ],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 100,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Come azione di Utilizzo, la campana può essere suonata affinché produca un suono udibile fino a 18 metri di distanza.",
+    "en": "When rung as a Utilize action, a Bell produces a sound that can be heard up to 60 feet away."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ018",
    "slug": "item.candle",
    "type": "item",
@@ -354,6 +501,90 @@
    "links": []
   },
   {
+   "id": "OBJ019",
+   "slug": "item.spyglass",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Cannocchiale",
+    "en": "Spyglass"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 100000,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Gli oggetti osservati attraverso un cannocchiale appaiono grandi il doppio della loro taglia.",
+    "en": "Objects viewed through a Spyglass are magnified to twice their size."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ020",
+   "slug": "item.block_and_tackle",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Carrucola e paranco",
+    "en": "Block and Tackle"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 100,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Carrucola e paranco consentono al personaggio di sollevare fino a quattro volte il peso massimo che solleverebbe normalmente.",
+    "en": "A Block and Tackle allows you to hoist up to four times the weight you can normally lift."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ022",
+   "slug": "item.chain",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Catena",
+    "en": "Chain"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 500,
+    "weightLb": 10,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Come azione di Utilizzo, se supera una prova di Forza (Atletica) con CD 13, il personaggio può avvolgere la catena attorno a una creatura non consenziente entro 1,5 metri da sé che sia afferrata, incapacitata o trattenuta. Se le vengono legate le gambe, sarà trattenuta finché non riuscirà a scappare. Per liberarsi dalla catena è necessario superare una prova di Destrezza (Acrobazia) con CD 18 con un'azione. Rompere la catena richiede il superamento di una prova di Forza (Atletica) con CD 20 con un'azione.",
+    "en": "As a Utilize action, you can wrap a Chain around an unwilling creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Strength (Athletics) check. If the creature’s legs are bound, the creature has the Restrained condition until it escapes. Escaping the Chain requires the creature to make a successful DC 18 Dexterity (Acrobatics) check as an action. Bursting the Chain requires a successful DC 20 Strength (Athletics) check as an action."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ023",
    "slug": "item.basket",
    "type": "item",
@@ -382,6 +613,34 @@
    "text": {
     "it": "Un cesto può contenere fino a 20 chilogrammi entro 2 cubi con spigolo di 30 centimetri.",
     "en": "A Basket holds up to 40 pounds within 2 cubic feet."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ025",
+   "slug": "item.rope",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Corda",
+    "en": "Rope"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 100,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Come azione di Utilizzo, il personaggio può stringere un nodo con la corda se supera una prova di Destrezza (Rapidità di mano) con CD 10. La corda può essere spezzata superando una prova di Forza (Atletica) con CD 20.\n\nIl personaggio può legare una creatura non consenziente con la corda solo se questa è afferrata, incapacitata o trattenuta. Se le vengono legate le gambe, sarà trattenuta finché non riuscirà a scappare. Per liberarsi dalla corda è necessario superare una prova di Destrezza (Acrobazia) con CD 15 con un'azione.",
+    "en": "As a Utilize action, you can tie a knot with Rope if you succeed on a DC 10 Dexterity (Sleight of Hand) check. The Rope can be burst with a successful DC 20 Strength (Athletics) check.\n\nYou can bind an unwilling creature with the Rope only if the creature has the Grappled, Incapacitated, or Restrained condition. If the creature’s legs are bound, the creature has the Restrained condition until it escapes. Escaping the Rope requires the creature to make a successful DC 15 Dexterity (Acrobatics) check as an action."
    },
    "links": []
   },
@@ -533,6 +792,34 @@
    "text": {
     "it": "Una fiala ha una capacità di 120 millilitri.",
     "en": "A Vial holds up to 4 ounces."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ038",
+   "slug": "item.signal_whistle",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Fischietto da richiamo",
+    "en": "Signal Whistle"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 5,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Se il personaggio soffia al suo interno con un'azione di Utilizzo, il fischietto da richiamo produce un suono udibile fino a 180 metri di distanza.",
+    "en": "When blown as a Utilize action, a Signal Whistle produces a sound that can be heard up to 600 feet away."
    },
    "links": []
   },
@@ -980,6 +1267,62 @@
    ]
   },
   {
+   "id": "OBJ054",
+   "slug": "item.magnifying_glass",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Lente d'ingrandimento",
+    "en": "Magnifying Glass"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 10000,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Una lente d'ingrandimento conferisce vantaggio a ogni prova di caratteristica effettuata per valutare o ispezionare un oggetto estremamente dettagliato. Per accendere un fuoco con la lente d'ingrandimento è necessaria una luce da concentrare intensa quanto quella del sole, dei rametti da accendere e circa 5 minuti affinché il fuoco attecchisca.",
+    "en": "A Magnifying Glass grants Advantage on any ability check made to appraise or inspect a highly detailed item. Lighting a fire with a Magnifying Glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ056",
+   "slug": "item.manacles",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Manette",
+    "en": "Manacles"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 200,
+    "weightLb": 6,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Come azione di Utilizzo, se supera una prova di Destrezza (Rapidità di mano) con CD 13, il personaggio può usare le manette per bloccare una creatura non consenziente di taglia Piccola o Media entro 1,5 metri da sé che sia afferrata, incapacitata o trattenuta. Mentre è ammanettata, la creatura ha svantaggio ai tiri per colpire ed è trattenuta se le manette sono attaccate a una catena o un gancio fissi in posizione. Per liberarsi è necessario superare una prova di Destrezza (Rapidità di mano) con CD 20 con un'azione. Per romperle bisogna invece superare una prova di Forza (Atletica) con CD 25 con un'azione.\n\nOgni coppia di manette ha la sua chiave. Senza di essa, una creatura può scassinarne la serratura utilizzando gli arnesi da scasso e superando una prova di Destrezza (Rapidità di mano) con CD 15.",
+    "en": "As a Utilize action, you can use Manacles to bind an unwilling Small or Medium creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Dexterity (Sleight of Hand) check. While bound, a creature has Disadvantage on attack rolls, and the creature is Restrained if the Manacles are attached to a chain or hook that is fixed in place. Escaping the Manacles requires a successful DC 20 Dexterity (Sleight of Hand) check as an action. Bursting them requires a successful DC 25 Strength (Athletics) check as an action.\n\nEach set of Manacles comes with a key. Without the key, a creature can use Thieves’ Tools to pick the Manacles’ lock with a successful DC 15 Dexterity (Sleight of Hand) check."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ058",
    "slug": "item.arrows",
    "type": "item",
@@ -1206,6 +1549,34 @@
    "links": []
   },
   {
+   "id": "OBJ065",
+   "slug": "item.shovel",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Pala",
+    "en": "Shovel"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 200,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Se il personaggio impiega 1 ora di lavoro, può usare la pala per scavare una buca nel terreno di 1,5 metri per lato.",
+    "en": "Working for 1 hour, you can use a Shovel to dig a hole that is 5 feet on each side in soil or similar material."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ067",
    "slug": "item.iron_pot",
    "type": "item",
@@ -1303,6 +1674,34 @@
    "links": []
   },
   {
+   "id": "OBJ071",
+   "slug": "item.crowbar",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Piede di porco",
+    "en": "Crowbar"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 200,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Utilizzando un piede di porco, il personaggio ottiene vantaggio alle prove di Forza in cui è possibile applicare la sua leva.",
+    "en": "Using a Crowbar gives you Advantage on Strength checks where the Crowbar’s leverage can be applied."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ072",
    "slug": "item.potion_of_healing",
    "type": "item",
@@ -1334,6 +1733,34 @@
    "links": []
   },
   {
+   "id": "OBJ074",
+   "slug": "item.grappling_hook",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Rampino",
+    "en": "Grappling Hook"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 200,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Come azione di Utilizzo, il personaggio può lanciare il rampino verso una ringhiera, una sporgenza o un altro appiglio entro 15 metri da sé. Per far sì che il gancio faccia presa è necessario superare una prova di Destrezza (Acrobazia) con CD 13. Se al gancio viene legata una corda, è possibile arrampicarsi.",
+    "en": "As a Utilize action, you can throw the Grappling Hook at a railing, a ledge, or another catch within 50 feet of yourself, and the hook catches on if you succeed on a DC 13 Dexterity (Acrobatics) check. If you tied a Rope to the hook, you can then climb it."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ075",
    "slug": "item.rations",
    "type": "item",
@@ -1359,6 +1786,34 @@
    "text": {
     "it": "Le razioni sono composte da cibo da viaggio, come carne secca, frutta secca, gallette e noci. Per scoprire i rischi del digiuno, consulta la sezione \"Malnutrizione\" nel \"Glossario delle regole\".",
     "en": "Rations consist of travel-ready food, including jerky, dried fruit, hardtack, and nuts. See “Malnutrition” in “Rules Glossary” for the risks of not eating."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ076",
+   "slug": "item.net",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Rete",
+    "en": "Net"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 100,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di una rete verso una creatura che egli è in grado di vedere entro un raggio di 4,5 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti sarà trattenuto finché non riuscirà a liberarsi. Se il bersaglio è di taglia Enorme o superiore, supera automaticamente la prova.\n\nPer fuggire, il bersaglio o una creatura entro 1,5 metri da lui deve effettuare un'azione per eseguire una prova di Forza (Atletica) con CD 10, liberando la creatura trattenuta in caso di successo. È possibile ottenere il medesimo risultato distruggendo la rete (CA 10; 5 PF; immunità a danni contundenti, da veleno e psichici).",
+    "en": "When you take the Attack action, you can replace one of your attacks with throwing a Net. Target a creature you can see within 15 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or have the Restrained condition until it escapes. The target succeeds automatically if it is Huge or larger.\n\nTo escape, the target or a creature within 5 feet of it must take an action to make a DC 10 Strength (Athletics) check, freeing the Restrained creature on a success. Destroying the Net (AC 10; 5 HP; Immunity to Bludgeoning, Poison, and Psychic damage) also frees the target, ending the effect."
    },
    "links": []
   },
@@ -1395,6 +1850,35 @@
    "links": []
   },
   {
+   "id": "OBJ078",
+   "slug": "item.ladder",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Scala a pioli",
+    "en": "Ladder"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 10,
+    "weightLb": 25,
+    "consumable": false,
+    "attunement": false,
+    "lengthFt": 10
+   },
+   "text": {
+    "it": "Una scala a pioli è alta 3 metri. Per scendere dalla scala o salirci è necessario arrampicarsi.",
+    "en": "A Ladder is 10 feet tall. You must climb to move up or down it."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ079",
    "slug": "item.bucket",
    "type": "item",
@@ -1422,6 +1906,62 @@
    "text": {
     "it": "Un secchio ha una capacità di 14 litri.",
     "en": "A Bucket holds up to half a cubic foot of contents."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ080",
+   "slug": "item.lock",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Serratura",
+    "en": "Lock"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 1000,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Ogni serratura è dotata della sua chiave. Senza tale chiave, una creatura può scassinarla utilizzando gli arnesi da scasso e superando una prova di Destrezza (Rapidità di mano) con CD 15.",
+    "en": "A Lock comes with a key. Without the key, a creature can use Thieves’ Tools to pick this Lock with a successful DC 15 Dexterity (Sleight of Hand) check."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ081",
+   "slug": "item.ball_bearings",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Sfere metalliche",
+    "en": "Ball Bearings"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 100,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Con un'azione di Utilizzo, il personaggio può far cadere delle sfere metalliche dalla sua borsa. Queste si diffonderanno per coprire una superficie piana di 3 metri quadrati entro 3 metri da sé. Chiunque entri in quest'area per la prima volta in un turno deve superare un tiro salvezza su Destrezza con CD 10, altrimenti cadrà prono. Per recuperare le sfere metalliche sono necessari 10 minuti.",
+    "en": "As a Utilize action, you can spill Ball Bearings from their pouch. They spread to cover a level, 10-foot-square area within 10 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 10 Dexterity saving throw or have the Prone condition. It takes 10 minutes to recover the Ball Bearings."
    },
    "links": []
   },
@@ -1525,6 +2065,122 @@
    "links": []
   },
   {
+   "id": "OBJ085",
+   "slug": "item.string",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Spago",
+    "en": "String"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 10,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false,
+    "lengthFt": 10
+   },
+   "text": {
+    "it": "Una matassa di spago è lunga 3 metri. Come azione di Utilizzo, il personaggio può utilizzarlo per stringere un nodo.",
+    "en": "String is 10 feet long. You can tie a knot in it as a Utilize action."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ086",
+   "slug": "item.mirror",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Specchio",
+    "en": "Mirror"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 500,
+    "weightLb": 0.5,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Uno specchio d'acciaio portatile è utile sia per la cura della persona che per sbirciare dietro gli angoli o riflettere la luce per mandare un segnale a qualcuno.",
+    "en": "A handheld steel Mirror is useful for personal cosmetics but also for peeking around corners and reflecting light as a signal."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ087",
+   "slug": "item.iron_spikes",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Spuntoni di ferro",
+    "en": "Iron Spikes"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Spikes, Iron"
+    ]
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 100,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false,
+    "quantity": 10
+   },
+   "text": {
+    "it": "Gli spuntoni di ferro sono ottenibili in gruppi di dieci. Come azione di Utilizzo, il personaggio può usare un oggetto contundente come un martello leggero per conficcare gli spuntoni nel legno, nel terreno o in altri materiali simili. Tale azione è utile per bloccare una porta o per avere un supporto a cui legare una corda o una catena.",
+    "en": "Iron Spikes come in bundles of ten. As a Utilize action, you can use a blunt object, such as a Light Hammer, to hammer a spike into wood, earth, or a similar material. You can do so to jam a door shut or to then tie a Rope or Chain to the Spike."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ088",
+   "slug": "item.hunting_trap",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Tagliola",
+    "en": "Hunting Trap"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 500,
+    "weightLb": 25,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Come azione di Utilizzo, il personaggio può piazzare una tagliola, ovvero un anello metallico dentellato che si chiude di scatto qualora una creatura calpesti la piastra a pressione collocata al centro. La trappola viene fissata a una pesante catena o a un oggetto immobile come un albero o un palo piantato a terra. Quando una creatura mette un piede sulla piastra, deve superare un tiro salvezza su Destrezza con CD 13, altrimenti subisce 1d4 danni perforanti e la sua velocità scende a 0 fino all'inizio del turno successivo. A quel punto, finché non si libera dalla trappola, il suo movimento è limitato dalla lunghezza della catena (solitamente 90 centimetri). Una creatura può usare la sua azione per effettuare una prova di Forza (Atletica) con CD 13 e liberare se stessa o qualcun altro a portata in caso di successo. Ogni prova fallita infligge 1 danno perforante alla creatura intrappolata.",
+    "en": "As a Utilize action, you can set a Hunting Trap, which is a sawtooth steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground. A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 Piercing damage and have its Speed reduced to 0 until the start of its next turn. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of the chain (typically 3 feet). A creature can use its action to make a DC 13 Strength (Athletics) check, freeing itself or another creature within its reach on a success. Each failed check deals 1 Piercing damage to the trapped creature."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ090",
    "slug": "item.torch",
    "type": "item",
@@ -1556,6 +2212,34 @@
    "text": {
     "it": "Una torcia arde per 1 ora e proietta luce intensa in un raggio di 6 metri e luce fioca per ulteriori 6 metri. Quando il personaggio effettua l'azione di Attacco, può farlo con la torcia usandola come arma da mischia semplice. Se il colpo va a segno, il bersaglio subisce 1 danno da fuoco.",
     "en": "A Torch burns for 1 hour, casting Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. When you take the Attack action, you can attack with the Torch, using it as a Simple Melee weapon. On a hit, the target takes 1 Fire damage."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ091",
+   "slug": "item.caltrops",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Triboli",
+    "en": "Caltrops"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 100,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Come azione di Utilizzo, il personaggio può spargere triboli dalla sua borsa per coprire una superficie di 1,5 metri quadrati entro 1,5 metri da sé. Chiunque entri in quest'area per la prima volta in un turno deve superare un tiro salvezza su Destrezza con CD 15, altrimenti subirà 1 danno perforante e la sua velocità sarà ridotta a 0 fino all'inizio del proprio turno successivo. Per recuperare i triboli sono necessari 10 minuti.",
+    "en": "As a Utilize action, you can spread Caltrops from their bag to cover a 5-foot-square area within 5 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 15 Dexterity saving throw or take 1 Piercing damage and have its Speed reduced to 0 until the start of its next turn. It takes 10 minutes to recover the Caltrops."
    },
    "links": []
   },

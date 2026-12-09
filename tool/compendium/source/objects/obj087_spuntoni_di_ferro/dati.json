@@ -1,0 +1,15 @@
+{
+ "id": "OBJ087",
+ "slug": "item.iron_spikes",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 100,
+  "weightLb": 5,
+  "consumable": false,
+  "attunement": false,
+  "quantity": 10
+ },
+ "links": []
+}

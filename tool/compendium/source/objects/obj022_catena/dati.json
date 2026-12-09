@@ -1,0 +1,14 @@
+{
+ "id": "OBJ022",
+ "slug": "item.chain",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 500,
+  "weightLb": 10,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

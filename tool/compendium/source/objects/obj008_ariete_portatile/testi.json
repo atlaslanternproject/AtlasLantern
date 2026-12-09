@@ -1,0 +1,16 @@
+{
+ "name": {
+  "it": "Ariete portatile",
+  "en": "Portable Ram"
+ },
+ "aliases": {
+  "it": [],
+  "en": [
+   "Ram, Portable"
+  ]
+ },
+ "text": {
+  "it": "Un ariete portatile può essere usato per sfondare le porte e conferisce un bonus di +4 alla prova di Forza del personaggio. Un altro personaggio può aiutare il primo a usare l'ariete, nel qual caso quest'ultimo dispone di vantaggio alla prova.",
+  "en": "You can use a Portable Ram to break down doors. When doing so, you gain a +4 bonus to the Strength check. One other character can help you use the ram, giving you Advantage on this check."
+ }
+}

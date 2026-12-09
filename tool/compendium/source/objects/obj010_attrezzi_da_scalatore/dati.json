@@ -1,0 +1,14 @@
+{
+ "id": "OBJ010",
+ "slug": "item.climbers_kit",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 2500,
+  "weightLb": 12,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

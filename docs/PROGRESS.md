@@ -1226,3 +1226,11 @@ Proposta F0 approvata (DA-CONFERMARE #28). Q11 era già dentro il branch (nessun
 1. Biblioteca > Oggetti, Categoria = Focus da incantatore: 12 voci.
 2. Apri Focus arcano, bastone: "Focus per: Stregone, Warlock, Mago" e in fondo "Anche bastone ferrato".
 3. Apri Simbolo sacro, amuleto: Chierico, Paladino; "Indossato o tenuto in mano".
+
+### v0.72.6 — F4 Oggetti: Attrezzatura (24)
+- Solo dati: ariete portatile, asta, attrezzi da scalatore, borsa del guaritore (10 usi), campana, cannocchiale, carrucola e paranco, catena, corda, fischietto, lente, manette, pala, piede di porco, rampino, rete, scala a pioli, serratura, sfere metalliche, spago, specchio, spuntoni di ferro (10), tagliola, triboli. Test in `objects_test.dart`.
+
+### Prove da fare (v0.72.6)
+1. Biblioteca > Oggetti, Categoria = Attrezzatura: 24 voci.
+2. Apri Borsa del guaritore: "Usi: 10", pulsante "Usa una carica" (in arrivo con la scheda).
+3. Filtro Peso = senza peso insieme a Categoria = Attrezzatura: solo gli oggetti senza peso.

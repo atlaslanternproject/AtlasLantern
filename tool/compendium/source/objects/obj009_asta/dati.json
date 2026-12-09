@@ -1,0 +1,15 @@
+{
+ "id": "OBJ009",
+ "slug": "item.pole",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 5,
+  "weightLb": 7,
+  "consumable": false,
+  "attunement": false,
+  "lengthFt": 10
+ },
+ "links": []
+}

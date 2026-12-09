@@ -1,0 +1,14 @@
+{
+ "id": "OBJ088",
+ "slug": "item.hunting_trap",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 500,
+  "weightLb": 25,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

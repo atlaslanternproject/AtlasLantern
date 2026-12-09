@@ -1,0 +1,16 @@
+{
+ "name": {
+  "it": "Campana",
+  "en": "Bell"
+ },
+ "aliases": {
+  "it": [
+   "campanella"
+  ],
+  "en": []
+ },
+ "text": {
+  "it": "Come azione di Utilizzo, la campana può essere suonata affinché produca un suono udibile fino a 18 metri di distanza.",
+  "en": "When rung as a Utilize action, a Bell produces a sound that can be heard up to 60 feet away."
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Scala a pioli",
+  "en": "Ladder"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Una scala a pioli è alta 3 metri. Per scendere dalla scala o salirci è necessario arrampicarsi.",
+  "en": "A Ladder is 10 feet tall. You must climb to move up or down it."
+ }
+}

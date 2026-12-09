@@ -1,0 +1,14 @@
+{
+ "id": "OBJ054",
+ "slug": "item.magnifying_glass",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 10000,
+  "weightLb": 0,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

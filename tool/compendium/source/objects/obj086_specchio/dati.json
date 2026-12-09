@@ -1,0 +1,14 @@
+{
+ "id": "OBJ086",
+ "slug": "item.mirror",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 500,
+  "weightLb": 0.5,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

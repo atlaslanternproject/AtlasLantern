@@ -1,0 +1,15 @@
+{
+ "id": "OBJ078",
+ "slug": "item.ladder",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 10,
+  "weightLb": 25,
+  "consumable": false,
+  "attunement": false,
+  "lengthFt": 10
+ },
+ "links": []
+}

@@ -1,0 +1,16 @@
+{
+ "id": "OBJ012",
+ "slug": "item.healers_kit",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 500,
+  "weightLb": 3,
+  "consumable": false,
+  "attunement": false,
+  "charges": 10,
+  "use": "charge"
+ },
+ "links": []
+}

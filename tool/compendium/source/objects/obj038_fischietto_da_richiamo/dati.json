@@ -1,0 +1,14 @@
+{
+ "id": "OBJ038",
+ "slug": "item.signal_whistle",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 5,
+  "weightLb": 0,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

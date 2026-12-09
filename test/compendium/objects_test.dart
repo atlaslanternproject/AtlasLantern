@@ -119,4 +119,14 @@ void main() {
     expect(f['OBJ082']!.data['focusFor'], ['cleric', 'paladin']); // simbolo sacro, amuleto
     expect(f['OBJ013']!.data['focusFor'], hasLength(8)); // borsa per componenti
   });
+
+  test('attrezzatura: 24 voci, cariche e lunghezze dalla tabella SRD', () {
+    final u = {for (final e in items.where((e) => e.data['category'] == 'utility')) e.id: e};
+    expect(u.length, 24);
+    expect(u['OBJ012']!.data['charges'], 10); // borsa del guaritore: 10 usi
+    expect(u['OBJ012']!.text['en'], contains('ten uses'));
+    expect(u['OBJ009']!.data['lengthFt'], 10); // asta
+    expect(u['OBJ087']!.data['quantity'], 10); // spuntoni di ferro
+    expect(u['OBJ025']!.text['en'], contains('DC 20 Strength')); // corda
+  });
 }

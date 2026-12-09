@@ -1,0 +1,14 @@
+{
+ "id": "OBJ020",
+ "slug": "item.block_and_tackle",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 100,
+  "weightLb": 5,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}
