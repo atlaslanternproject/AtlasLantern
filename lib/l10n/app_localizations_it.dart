@@ -1764,13 +1764,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ9 => 'Come elimino il mio account?';
 
   @override
-  String get faqA9 => 'Impostazioni > Account > Elimina account. Profilo, username e ritratto vengono cancellati.';
+  String get faqA9 => 'Torre (Impostazioni) > Account > Elimina account. Profilo, username e ritratto vengono cancellati.';
 
   @override
   String get faqQ10 => 'Come segnalo un problema?';
 
   @override
-  String get faqA10 => 'Impostazioni > Informazioni > Segnala un problema: scrivi cosa è successo e si prepara un\'email per noi.';
+  String get faqA10 => 'Torre (Impostazioni) > Informazioni > Segnala un problema: scrivi cosa è successo e si prepara un\'email per noi.';
 
   @override
   String get faqQ11 => 'Ho cambiato il tema ma l\'app è rimasta uguale: perché?';
@@ -1788,7 +1788,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ13 => 'Come spengo la vibrazione o solo alcune vibrazioni?';
 
   @override
-  String get faqA13 => 'Impostazioni > Notifiche > Vibrazione: un interruttore per tutte e uno per ogni tipo (critico, fallimento, danni, pulsanti), con «Prova» per sentirle. Lo stesso per i Suoni, spenti di base.';
+  String get faqA13 => 'Torre (Impostazioni) > Notifiche > Vibrazione: un interruttore per tutte e uno per ogni tipo (critico, fallimento, danni, pulsanti), con «Prova» per sentirle. Lo stesso per i Suoni, spenti di base.';
 
   @override
   String get faqQ14 => 'Perché su un altro dispositivo ritrovo il mio tema?';
@@ -1818,7 +1818,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ17 => 'Posso leggere l\'informativa privacy senza account?';
 
   @override
-  String get faqA17 => 'Sì: è pubblica su atlaslantern.web.app/privacy, in italiano e in inglese. È la stessa che trovi in Impostazioni > Dati e privacy.';
+  String get faqA17 => 'Sì: è pubblica su atlaslantern.web.app/privacy, in italiano e in inglese. È la stessa che trovi in Torre (Impostazioni) > Dati e privacy.';
 
   @override
   String get faqQ18 => 'Dove trovo incantesimi e condizioni?';
@@ -1830,7 +1830,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ19 => 'Posso cambiare lo stile dell\'app con quello della mia classe?';
 
   @override
-  String get faqA19 => 'Sì: Impostazioni > Aspetto > Stile. Oltre a Pietra e Pergamena ci sono gli stili delle 12 classi, con sfondo animato e colore proprio, nel tema scuro e chiaro. Lo stile vale in tutta l\'app e segue il tuo account; non cambia da solo con il personaggio. Con \"Riduci animazioni\" lo sfondo resta fermo, e daltonismo e alto contrasto hanno sempre la precedenza.';
+  String get faqA19 => 'Sì: Torre (Impostazioni) > Aspetto > Stile. Oltre a Pietra e Pergamena ci sono gli stili delle 12 classi, con sfondo animato e colore proprio, nel tema scuro e chiaro. Lo stile vale in tutta l\'app e segue il tuo account; non cambia da solo con il personaggio. Con \"Riduci animazioni\" lo sfondo resta fermo, e daltonismo e alto contrasto hanno sempre la precedenza.';
 
   @override
   String get faqQ20 => 'Perché nel tema chiaro le icone degli incantesimi sono blu scuro?';
@@ -1854,7 +1854,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ23 => 'Chi è Lucien?';
 
   @override
-  String get faqA23 => 'Lucien è la mascotte di Atlas: ti accoglie con una breve guida alla prima apertura e ogni tanto lascia un suggerimento, una volta sola. Non gioca al posto tuo e non scrive niente di suo: i suoi testi sono fissi. Puoi spegnere i suggerimenti in Impostazioni > Gameplay e rivedere la guida in Impostazioni > Informazioni.';
+  String get faqA23 => 'Lucien è la mascotte di Atlas: ti accoglie con una breve guida alla prima apertura e ogni tanto lascia un suggerimento, una volta sola. Non gioca al posto tuo e non scrive niente di suo: i suoi testi sono fissi. Puoi spegnere i suggerimenti in Torre (Impostazioni) > Gameplay e rivedere la guida in Torre > Informazioni.';
 
   @override
   String get faqQ24 => 'Come funziona il compendio?';
@@ -1866,7 +1866,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ25 => 'Come si usa la Mappa?';
 
   @override
-  String get faqA25 => 'La Mappa è la pagina principale. Ogni luogo apre una parte dell\'app: la Taverna i personaggi, il Tavolo le campagne, la Biblioteca il compendio e la Torre le impostazioni. Gli stessi luoghi sono nella barra di navigazione. Tocca il luogo o il suo nome. In alto trovi il tuo ritratto, la prossima sessione e \"Continua\", che riapre l\'ultima pagina. Se preferisci un elenco, accendi Aspetto > \"Mappa a elenco\".';
+  String get faqA25 => 'La Mappa è la pagina principale. Ogni luogo apre una parte dell\'app: la Taverna i personaggi, il Tavolo le campagne, la Biblioteca il compendio e la Torre le impostazioni. Gli stessi luoghi sono nella barra di navigazione. Tocca il luogo o il suo nome. In alto trovi il tuo ritratto, la prossima sessione e \"Continua\", che riapre l\'ultima pagina. Se preferisci un elenco, accendi Torre (Impostazioni) > Aspetto > \"Mappa a elenco\".';
 
   @override
   String get faqQ26 => 'Perché alcuni incantesimi si trovano anche con un altro nome?';
@@ -1967,6 +1967,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get whatsNewClose => 'Avanti, avventuriero!';
+
+  @override
+  String get newsIntro => 'Ho appena sfogliato il registro della bottega. Ecco cosa è cambiato:';
+
+  @override
+  String get newsSkip => 'Salta';
 
   @override
   String get privacyPolicyBody => 'Informativa privacy di AtlasLantern (aggiornata il 7 dicembre 2026)\n\nChi siamo\nAtlasLantern è un\'app gratuita per gruppi di gioco, gestita da Tommaso Dal Santo (AtlasLantern), titolare del trattamento. Contatto: atlaslanternproject@gmail.com.\n\nQuali dati raccogliamo\n• Il tuo indirizzo email e come accedi (email e password, Google o Discord). Se usi Discord salviamo solo il collegamento tra il tuo identificativo Discord e il tuo account.\n• Il tuo username e la data di creazione del profilo.\n• Il ritratto che scegli di caricare, se lo carichi (ridotto dall\'app, al massimo 1 MB).\n• Le tue preferenze dell\'app (lingua, aspetto, accessibilità, gameplay, avvisi, modalità dei dadi), per ritrovarle su ogni dispositivo.\nSolo sul tuo dispositivo: navigazione, vibrazione, suoni, storico dei tiri, \"Rimani connesso\" e l\'ultima versione di cui hai visto le novità.\n\nCosa non facciamo mai\nNiente pubblicità, niente profilazione, niente vendita dei dati, niente intelligenza artificiale.\n\nDove stanno i dati\nSui servizi Google Firebase (Authentication, Firestore, Storage, Hosting e funzioni del server in europe-west1, Belgio). Sul sito usiamo Google reCAPTCHA Enterprise (Firebase App Check) per bloccare le richieste automatiche: Google riceve dati tecnici del browser e del dispositivo, senza nessun \"non sono un robot\". Google può conservare registri tecnici (per esempio l\'indirizzo IP) per far funzionare il servizio. Zona dei dati: Unione Europea — profilo e username nella zona Firestore eur3 (Europa), ritratti nella zona Cloud Storage europe-west1 (Belgio).\n\nPerché li usiamo\nPer farti accedere, per proteggere il servizio dagli abusi e per mostrare il tuo username agli altri giocatori. Base giuridica: fornirti il servizio che chiedi.\n\nChi li vede\nGli altri giocatori vedono il tuo username. Email e profilo li vedi solo tu (e il titolare, quando chiedi assistenza).\n\nPer quanto li teniamo\nFinché hai l\'account. Puoi eliminarlo da Impostazioni > Account: profilo, username, preferenze, ritratto e collegamento Discord vengono cancellati.\n\nI tuoi diritti\nPuoi chiedere di vedere, correggere, cancellare o ricevere una copia dei tuoi dati, e opporti al loro uso, scrivendo all\'indirizzo di contatto. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.\n\nEmail all\'assistenza\nSe ci scrivi, riceviamo il tuo indirizzo email e quello che scrivi; l\'app aggiunge solo versione, lingua e piattaforma.';

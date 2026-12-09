@@ -20,7 +20,22 @@ const String privatePackPrefix = 'privato.';
 typedef LoadAsset = Future<String> Function(String path);
 
 class CompendiumData {
-  CompendiumData(this.packs) : byId = {for (final p in packs) for (final e in p.entries) e.id: e};
+  CompendiumData(this.packs) : byId = _withExtraAliases(packs);
+
+  // Voci di tutti i pacchetti + i nomi in più del pacchetto privato (solo per cercare).
+  static Map<String, CompendiumEntry> _withExtraAliases(List<CompendiumPack> packs) {
+    final byId = {for (final p in packs) for (final e in p.entries) e.id: e};
+    for (final p in packs) {
+      for (final MapEntry(key: id, value: extra) in p.extraAliases.entries) {
+        final e = byId[id];
+        if (e == null) continue;
+        byId[id] = e.copyWith(aliases: {
+          for (final lang in {...e.aliases.keys, ...extra.keys}) lang: [...?e.aliases[lang], ...?extra[lang]],
+        });
+      }
+    }
+    return byId;
+  }
 
   final List<CompendiumPack> packs;
   final Map<String, CompendiumEntry> byId;

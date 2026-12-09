@@ -116,7 +116,10 @@ class DeveloperPage extends ConsumerWidget {
           subtitle: l10n.devTestSubtitle,
           onTap: () async {
             final entries = await ref.read(changelogProvider.future);
-            if (entries.isNotEmpty && context.mounted) await showWhatsNewDialog(context, entries.first);
+            // Rivede il fumetto delle Novità di Lucien sulla Mappa (non segna niente).
+            if (entries.isEmpty || !context.mounted) return;
+            ref.read(whatsNewProvider.notifier).preview(entries.first);
+            context.go(AppRoutes.home);
           },
         ),
         AtlasSettingsCard(

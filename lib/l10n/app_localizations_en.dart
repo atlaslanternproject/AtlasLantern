@@ -1764,13 +1764,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ9 => 'How do I delete my account?';
 
   @override
-  String get faqA9 => 'Settings > Account > Delete account. Profile, username and portrait are deleted.';
+  String get faqA9 => 'Tower (Settings) > Account > Delete account. Profile, username and portrait are deleted.';
 
   @override
   String get faqQ10 => 'How do I report a problem?';
 
   @override
-  String get faqA10 => 'Settings > Information > Report a problem: write what happened and an email for us is prepared.';
+  String get faqA10 => 'Tower (Settings) > Information > Report a problem: write what happened and an email for us is prepared.';
 
   @override
   String get faqQ11 => 'I changed the theme but the app stayed the same: why?';
@@ -1788,7 +1788,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ13 => 'How do I turn off vibration, or only some vibrations?';
 
   @override
-  String get faqA13 => 'Settings > Notifications > Vibration: one switch for all and one for each type (critical, failure, damage, buttons), with «Try» to feel them. The same for Sounds, off by default.';
+  String get faqA13 => 'Tower (Settings) > Notifications > Vibration: one switch for all and one for each type (critical, failure, damage, buttons), with «Try» to feel them. The same for Sounds, off by default.';
 
   @override
   String get faqQ14 => 'Why do I find my theme on another device?';
@@ -1818,7 +1818,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ17 => 'Can I read the privacy notice without an account?';
 
   @override
-  String get faqA17 => 'Yes: it is public at atlaslantern.web.app/privacy, in Italian and English. It is the same one you find in Settings > Data and privacy.';
+  String get faqA17 => 'Yes: it is public at atlaslantern.web.app/privacy, in Italian and English. It is the same one you find in Tower (Settings) > Data and privacy.';
 
   @override
   String get faqQ18 => 'Where do I find spells and conditions?';
@@ -1830,7 +1830,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ19 => 'Can I give the app the style of my class?';
 
   @override
-  String get faqA19 => 'Yes: Settings > Appearance > Style. Besides Stone and Parchment there are styles for the 12 classes, each with its own animated background and colour, in dark and light theme. The style applies to the whole app and follows your account; it never changes by itself with your character. With \"Reduce motion\" the background stays still, and colour-vision and high-contrast settings always come first.';
+  String get faqA19 => 'Yes: Tower (Settings) > Appearance > Style. Besides Stone and Parchment there are styles for the 12 classes, each with its own animated background and colour, in dark and light theme. The style applies to the whole app and follows your account; it never changes by itself with your character. With \"Reduce motion\" the background stays still, and colour-vision and high-contrast settings always come first.';
 
   @override
   String get faqQ20 => 'Why are spell icons dark blue in the light theme?';
@@ -1854,7 +1854,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ23 => 'Who is Lucien?';
 
   @override
-  String get faqA23 => 'Lucien is Atlas\'s mascot: he welcomes you with a short guide the first time you open the app and now and then leaves a tip, only once. He doesn\'t play for you and doesn\'t write anything of his own: his texts are fixed. You can turn tips off in Settings > Gameplay and see the guide again in Settings > Information.';
+  String get faqA23 => 'Lucien is Atlas\'s mascot: he welcomes you with a short guide the first time you open the app and now and then leaves a tip, only once. He doesn\'t play for you and doesn\'t write anything of his own: his texts are fixed. You can turn tips off in Tower (Settings) > Gameplay and see the guide again in Tower > Information.';
 
   @override
   String get faqQ24 => 'How does the compendium work?';
@@ -1866,7 +1866,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ25 => 'How do I use the Map?';
 
   @override
-  String get faqA25 => 'The Map is the main page. Each place opens a part of the app: the Tavern your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The same places are in the navigation bar. Tap the place or its name. At the top you find your portrait, the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Appearance > \"Map as a list\".';
+  String get faqA25 => 'The Map is the main page. Each place opens a part of the app: the Tavern your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The same places are in the navigation bar. Tap the place or its name. At the top you find your portrait, the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Tower (Settings) > Appearance > \"Map as a list\".';
 
   @override
   String get faqQ26 => 'Why can some spells be found under another name too?';
@@ -1967,6 +1967,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatsNewClose => 'Onward!';
+
+  @override
+  String get newsIntro => 'I\'ve just leafed through the workshop ledger. Here\'s what changed:';
+
+  @override
+  String get newsSkip => 'Skip';
 
   @override
   String get privacyPolicyBody => 'AtlasLantern privacy notice (updated 7 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by Tommaso Dal Santo (AtlasLantern), the data controller. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, Google or Discord). If you use Discord we only keep the link between your Discord ID and your account.\n• Your username and the date your profile was created.\n• The portrait you choose to upload, if any (resized by the app, at most 1 MB).\n• Your app preferences (language, appearance, accessibility, gameplay, alerts, dice mode), so you find them on every device.\nOn your device only: navigation, vibration, sounds, roll history, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Storage, Hosting and server functions in europe-west1, Belgium). On the website we use Google reCAPTCHA Enterprise (Firebase App Check) to block automated requests: Google receives technical data about the browser and device, with no \"I\'m not a robot\" test. Google may keep technical logs (for example the IP address) to run the service. Data location: European Union — profile and username in Firestore region eur3 (Europe), portraits in Cloud Storage region europe-west1 (Belgium).\n\nWhy we use it\nTo let you sign in, to protect the service from abuse and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. You can delete it from Settings > Account: your profile, username, preferences, portrait and Discord link are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.';

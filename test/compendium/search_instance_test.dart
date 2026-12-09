@@ -8,6 +8,7 @@ import 'package:atlaslantern_flutter/compendium/data/pack_updater.dart';
 import 'package:atlaslantern_flutter/compendium/domain/compendium_entry.dart';
 import 'package:atlaslantern_flutter/compendium/domain/compendium_pack.dart';
 import 'package:atlaslantern_flutter/compendium/domain/entry_instance.dart';
+import 'package:atlaslantern_flutter/compendium/domain/pack_validator.dart';
 import 'package:atlaslantern_flutter/compendium/domain/search_index.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -56,6 +57,28 @@ void main() {
     // 09/12/2026: tutte le voci SRD sono approvate (decisione del proprietario).
     expect(data.visible(includeDrafts: false).length, 354);
     expect(data.visible(includeDrafts: true).length, 354);
+  });
+
+  test('nomi in più dal pacchetto privato: si cercano, la voce non cambia; mai nei pubblici', () {
+    final base = data.byId['SPL133']!;
+    final priv = CompendiumPack(
+      pack: 'spells_privato',
+      source: EntrySource.privato,
+      version: 1,
+      entries: const [],
+      extraAliases: const {
+        'SPL133': {'it': ['Nome privato di prova']},
+      },
+    );
+    final merged = CompendiumData([...data.packs, priv]);
+    expect(SearchIndex(merged.visible(includeDrafts: false)).search('nome privato di prova').first.id, 'SPL133');
+    expect(merged.byId['SPL133']!.name, base.name);
+    expect(merged.byId['SPL133']!.text, base.text);
+    expect(CompendiumPack.fromJson(priv.toJson()).extraAliases, priv.extraAliases);
+    final public = CompendiumPack(
+      pack: 'spells', source: EntrySource.srd52, version: 1, entries: const [],
+      attribution: srd52Attribution, extraAliases: priv.extraAliases);
+    expect(validatePack(public, public: true), contains(contains('extraAliases')));
   });
 
   group('istanze', () {

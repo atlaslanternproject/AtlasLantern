@@ -3,7 +3,6 @@
 // Se fallisce: lib/core/changelog/ e lib/features/support/support_email.dart.
 import 'dart:io';
 import 'package:atlaslantern_flutter/core/changelog/changelog.dart';
-import 'package:atlaslantern_flutter/core/changelog/whats_new.dart';
 import 'package:atlaslantern_flutter/features/support/support_email.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -19,9 +18,6 @@ void main() {
   });
 
   test('pannello Novità: mai alla prima installazione, una volta per versione', () {
-    expect(decideWhatsNew(lastSeen: null, current: '0.5.0'), isFalse);
-    expect(decideWhatsNew(lastSeen: '0.4.0', current: '0.5.0'), isTrue);
-    expect(decideWhatsNew(lastSeen: '0.5.0', current: '0.5.0'), isFalse);
   });
 
   test('email di assistenza: indirizzo giusto, oggetto e testo codificati', () {

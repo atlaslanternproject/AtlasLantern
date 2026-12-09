@@ -1073,3 +1073,18 @@ Piano dei sotto-passi:
 6. Con il lettore di schermo (TalkBack o l'Assistente vocale) una voce della barra si legge "Taverna, Personaggi".
 7. Biblioteca su computer: griglia centrata con riquadri quadrati; titolo e ricerca allineati al bordo della griglia; prova anche telefono e tablet.
 8. Home su computer: le due card in alto non vanno da un bordo all'altro; la mappa è al centro e più grande su uno schermo grande.
+
+**09/12/2026 — Le 8 prove di v0.61.0 (testi SRD) e le 8 di v0.62.0 (correzioni Home e Biblioteca) sono APPROVATE dal proprietario.**
+Risposte a DA-CONFERMARE 21–22: Novità con Lucien sì; alias con i maghi sì ma solo nel pacchetto privato; i 52 incantesimi privati li approva il proprietario in Revisione; nelle FAQ "Torre (Impostazioni) > …" la prima volta, poi "Torre".
+
+### v0.63.0 — Novità con Lucien, alias privati, percorsi nelle FAQ
+- Valutazione: le Novità c'erano già (pannello): ora le presenta Lucien con lo stesso schema della guida, estratto nel MODULO CONDIVISO `features/mascot/presentation/lucien_scene.dart` (servirà anche alle guide delle pagine). Gli alias privati usano il pacchetto privato esistente con un campo nuovo (`extraAliases`). Test: `whats_new_test.dart`, `search_instance_test.dart`.
+- **Novità**: una volta per versione, nel fumetto di Lucien, con "Salta" e "Avanti, avventuriero!"; dopo la guida e mai insieme. **Difetto corretto**: la versione si segna come vista solo quando l'utente chiude o salta il fumetto (prima si segnava al primo disegno della Home anche se le Novità non comparivano).
+- **Alias con i maghi** (17 incantesimi SRD, es. il nome con il mago di Piccolo rifugio): solo nella sorgente privata (`risorse/compendio_privato/sorgenti/spells.json`, campo `extraAliases`; script `risorse/database/estrazione_srd/alias_maghi.cjs`). Il pacchetto privato (versione 3) va ricaricato su Storage insieme al punto 10. I nomi italiani con il mago sono "nostro nome + di <mago>": DA VERIFICARE. Il controllo dei pacchetti rifiuta questi alias nei pacchetti pubblici.
+- **FAQ**: "Torre (Impostazioni) > …" la prima volta in ogni risposta, poi "Torre > …".
+
+### Prove da fare (v0.63.0)
+1. Modalità sviluppatore > "Prova Novità": si apre la Mappa e Lucien presenta le novità nel fumetto; "Salta" lo chiude.
+2. Dopo il prossimo aggiornamento del sito: alla prima apertura Lucien presenta le Novità una volta sola; riaprendo non tornano.
+3. Con un account nuovo: prima la guida di Lucien, poi (se c'è un aggiornamento) le Novità, mai insieme.
+4. Domande frequenti: le risposte dicono "Torre (Impostazioni) > …" e poi "Torre > …".

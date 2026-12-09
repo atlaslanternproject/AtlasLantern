@@ -1,12 +1,14 @@
 // Mostra la guida di Lucien sopra la Home (Q11-2): alla prima apertura di ogni
 // account e quando si chiede "Rivedi la guida" (guideRequestProvider).
 // Finita o saltata, l'account è segnato come "guida vista" (mascot_provider.dart).
-// [pending] dice alla Home se la guida sta per comparire: così le Novità non
-// compaiono insieme alla guida.
+// Dal 09/12/2026 mostra anche le Novità con Lucien (lucien_news.dart): solo quando la
+// guida NON c'è, quindi sempre dopo e mai insieme. [showNews] = Notifiche > Novità.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/changelog/whats_new.dart';
 import '../provider/mascot_provider.dart';
 import 'lucien_guide.dart';
+import 'lucien_news.dart';
 
 /// true = la guida è da mostrare adesso.
 final guideVisibleProvider = Provider<bool>((ref) {
@@ -16,13 +18,16 @@ final guideVisibleProvider = Provider<bool>((ref) {
 });
 
 class LucienGuideGate extends ConsumerWidget {
-  const LucienGuideGate({super.key, required this.child});
+  const LucienGuideGate({super.key, required this.child, this.showNews = true});
 
   final Widget child;
+  final bool showNews;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final visible = ref.watch(guideVisibleProvider);
+    // Novità ancora da vedere (null = niente, o non ancora lette dal dispositivo).
+    final news = showNews ? ref.watch(whatsNewProvider).value : null;
     void done() {
       ref.read(mascotProvider.notifier).markGuideSeen(ref.read(mascotAccountProvider));
       ref.read(guideRequestProvider.notifier).close();
@@ -32,7 +37,12 @@ class LucienGuideGate extends ConsumerWidget {
       fit: StackFit.expand,
       children: [
         child,
-        if (visible) Positioned.fill(child: LucienGuide(onDone: done)),
+        if (visible)
+          Positioned.fill(child: LucienGuide(onDone: done))
+        else if (news != null)
+          Positioned.fill(
+            child: LucienNews(entry: news, onDone: () => ref.read(whatsNewProvider.notifier).dismiss()),
+          ),
       ],
     );
   }

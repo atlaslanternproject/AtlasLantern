@@ -73,7 +73,10 @@ BuiltPack buildPack(Map<String, Object?> source, CompendiumPack? previous, Map<S
     entries.add(base.copyWith(status: status, version: version));
   }
   final removed = prev.keys.toSet().difference(entries.map((e) => e.id).toSet()).isNotEmpty;
-  final touched = changed > 0 || statusChanged || removed;
+  // Nomi in più (solo sorgente privata, campo "extraAliases"): letti come nel pacchetto.
+  final extra = CompendiumPack.fromJson({...source, 'version': 0, 'entries': const []}).extraAliases;
+  final aliasesChanged = jsonEncode(extra) != jsonEncode(previous?.extraAliases ?? const {});
+  final touched = changed > 0 || statusChanged || removed || aliasesChanged;
   final source0 = EntrySource.values.byName(source['source']! as String);
   final pack = CompendiumPack(
     pack: source['pack']! as String,
@@ -81,6 +84,7 @@ BuiltPack buildPack(Map<String, Object?> source, CompendiumPack? previous, Map<S
     version: previous == null ? 1 : previous.version + (touched ? 1 : 0),
     attribution: source0 == EntrySource.srd52 ? srd52Attribution : null,
     entries: entries,
+    extraAliases: extra,
   );
   return BuiltPack(pack, file, previous == null ? entries.length : changed);
 }

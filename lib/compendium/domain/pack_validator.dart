@@ -40,6 +40,8 @@ List<String> validatePack(CompendiumPack p, {required bool public, Set<String> k
   final all = {...knownIds, ...p.entries.map((e) => e.id)};
   if (public && p.source != EntrySource.srd52) problems.add('${p.pack}: pacchetto pubblico con source ${p.source.name}');
   if (public && (p.attribution ?? '').isEmpty) problems.add('${p.pack}: manca l\'attribuzione CC-BY-4.0');
+  // I nomi in più (es. con i maghi) possono stare solo nel pacchetto privato.
+  if (public && p.extraAliases.isNotEmpty) problems.add('${p.pack}: extraAliases in un pacchetto pubblico: vanno nel privato');
   for (final e in p.entries) {
     String bad(String why) => '${e.id} (${e.name['en'] ?? '?'}): $why';
     final prefixes = idPrefixes[e.type];

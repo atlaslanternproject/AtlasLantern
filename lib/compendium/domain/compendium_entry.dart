@@ -96,10 +96,10 @@ class CompendiumEntry {
         'links': links,
       };
 
-  CompendiumEntry copyWith({EntryStatus? status, int? version}) => CompendiumEntry(
+  CompendiumEntry copyWith({EntryStatus? status, int? version, Map<String, List<String>>? aliases}) => CompendiumEntry(
         id: id, slug: slug, type: type, source: source,
         status: status ?? this.status, version: version ?? this.version,
-        name: name, aliases: aliases, data: data, text: text,
+        name: name, aliases: aliases ?? this.aliases, data: data, text: text,
         higherLevels: higherLevels, links: links,
       );
 }

@@ -35,15 +35,13 @@ class HomePage extends ConsumerWidget {
       const CompendiumHomePage(), // Q11-3: la Biblioteca
       const SettingsPage(),
     ];
-    // Dopo un aggiornamento mostra una volta le Novità (whats_new.dart).
     // Le scelte di Impostazioni > Notifiche decidono quali avvisi mostrare.
     final notices = ref.watch(notificationProvider);
-    // Q11-2: la guida di Lucien (prima apertura dell'account) sta sopra la Home;
-    // mentre c'è, le Novità non compaiono (lucien_guide_gate.dart).
-    final guide = ref.watch(guideVisibleProvider);
+    // Q11-2: la guida di Lucien (prima apertura dell'account) sta sopra la Home; dopo,
+    // una volta per versione, Lucien presenta le Novità (lucien_guide_gate.dart).
     return LucienGuideGate(
+      showNews: notices.whatsNew,
       child: WhatsNewGate(
-        showWhatsNew: notices.whatsNew && !guide,
         showUpdates: notices.updateNotice,
         child: pages[index],
       ),

@@ -3182,7 +3182,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA9.
   ///
   /// In en, this message translates to:
-  /// **'Settings > Account > Delete account. Profile, username and portrait are deleted.'**
+  /// **'Tower (Settings) > Account > Delete account. Profile, username and portrait are deleted.'**
   String get faqA9;
 
   /// No description provided for @faqQ10.
@@ -3194,7 +3194,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA10.
   ///
   /// In en, this message translates to:
-  /// **'Settings > Information > Report a problem: write what happened and an email for us is prepared.'**
+  /// **'Tower (Settings) > Information > Report a problem: write what happened and an email for us is prepared.'**
   String get faqA10;
 
   /// No description provided for @faqQ11.
@@ -3230,7 +3230,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA13.
   ///
   /// In en, this message translates to:
-  /// **'Settings > Notifications > Vibration: one switch for all and one for each type (critical, failure, damage, buttons), with «Try» to feel them. The same for Sounds, off by default.'**
+  /// **'Tower (Settings) > Notifications > Vibration: one switch for all and one for each type (critical, failure, damage, buttons), with «Try» to feel them. The same for Sounds, off by default.'**
   String get faqA13;
 
   /// No description provided for @faqQ14.
@@ -3290,7 +3290,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA17.
   ///
   /// In en, this message translates to:
-  /// **'Yes: it is public at atlaslantern.web.app/privacy, in Italian and English. It is the same one you find in Settings > Data and privacy.'**
+  /// **'Yes: it is public at atlaslantern.web.app/privacy, in Italian and English. It is the same one you find in Tower (Settings) > Data and privacy.'**
   String get faqA17;
 
   /// No description provided for @faqQ18.
@@ -3314,7 +3314,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA19.
   ///
   /// In en, this message translates to:
-  /// **'Yes: Settings > Appearance > Style. Besides Stone and Parchment there are styles for the 12 classes, each with its own animated background and colour, in dark and light theme. The style applies to the whole app and follows your account; it never changes by itself with your character. With \"Reduce motion\" the background stays still, and colour-vision and high-contrast settings always come first.'**
+  /// **'Yes: Tower (Settings) > Appearance > Style. Besides Stone and Parchment there are styles for the 12 classes, each with its own animated background and colour, in dark and light theme. The style applies to the whole app and follows your account; it never changes by itself with your character. With \"Reduce motion\" the background stays still, and colour-vision and high-contrast settings always come first.'**
   String get faqA19;
 
   /// No description provided for @faqQ20.
@@ -3362,7 +3362,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA23.
   ///
   /// In en, this message translates to:
-  /// **'Lucien is Atlas\'s mascot: he welcomes you with a short guide the first time you open the app and now and then leaves a tip, only once. He doesn\'t play for you and doesn\'t write anything of his own: his texts are fixed. You can turn tips off in Settings > Gameplay and see the guide again in Settings > Information.'**
+  /// **'Lucien is Atlas\'s mascot: he welcomes you with a short guide the first time you open the app and now and then leaves a tip, only once. He doesn\'t play for you and doesn\'t write anything of his own: his texts are fixed. You can turn tips off in Tower (Settings) > Gameplay and see the guide again in Tower > Information.'**
   String get faqA23;
 
   /// No description provided for @faqQ24.
@@ -3386,7 +3386,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA25.
   ///
   /// In en, this message translates to:
-  /// **'The Map is the main page. Each place opens a part of the app: the Tavern your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The same places are in the navigation bar. Tap the place or its name. At the top you find your portrait, the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Appearance > \"Map as a list\".'**
+  /// **'The Map is the main page. Each place opens a part of the app: the Tavern your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The same places are in the navigation bar. Tap the place or its name. At the top you find your portrait, the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Tower (Settings) > Appearance > \"Map as a list\".'**
   String get faqA25;
 
   /// No description provided for @faqQ26.
@@ -3580,6 +3580,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Onward!'**
   String get whatsNewClose;
+
+  /// No description provided for @newsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve just leafed through the workshop ledger. Here\'s what changed:'**
+  String get newsIntro;
+
+  /// No description provided for @newsSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get newsSkip;
 
   /// Full privacy notice text. DRAFT to be approved by the owner.
   ///

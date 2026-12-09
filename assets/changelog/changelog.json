@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.63.0",
+      "date": "2026-12-09",
+      "it": [
+        "Le Novità le presenta Lucien, nel suo fumetto, una volta per versione: puoi saltarle. Arrivano dopo la guida, mai insieme.",
+        "Corretto: a volte le Novità non comparivano dopo un aggiornamento.",
+        "Domande frequenti: i percorsi partono dalla Torre (Impostazioni)."
+      ],
+      "en": [
+        "Lucien now presents the news in his speech bubble, once per version: you can skip it. It comes after the guide, never together.",
+        "Fixed: sometimes the news did not appear after an update.",
+        "FAQ: paths now start from the Tower (Settings)."
+      ]
+    },
+    {
       "version": "0.62.0",
       "date": "2026-12-09",
       "it": [
