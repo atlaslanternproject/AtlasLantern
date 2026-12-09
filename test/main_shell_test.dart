@@ -77,7 +77,7 @@ void main() {
     expect(find.byType(AtlasBottomBar), findsNothing);
     // Nella sottopagina delle impostazioni è evidenziata "Impostazioni".
     final selected = tester.widget<Semantics>(find.ancestor(
-      of: find.text('Impostazioni'),
+      of: find.text('Torre'),
       matching: find.byWidgetPredicate((w) => w is Semantics && w.properties.selected != null),
     ).first);
     expect(selected.properties.selected, isTrue);
@@ -108,7 +108,7 @@ void main() {
     await tester.pumpWidget(_app(const AppearanceSettings()));
     await tester.pumpAndSettle();
     await _openSubpage(tester);
-    await tester.tap(find.text('Home'));
+    await tester.tap(find.text('Mappa'));
     await tester.pumpAndSettle();
     expect(find.text('apri'), findsOneWidget);
   });

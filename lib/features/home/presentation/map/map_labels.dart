@@ -13,16 +13,12 @@ import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
 import '../../domain/home_place.dart';
 import 'home_map_layout.dart';
+import '../../../../core/widgets/common/atlas_hover.dart';
 
 const double _gap = AtlasSpacing.xs;
 
 class MapLabels extends StatelessWidget {
-  const MapLabels({
-    super.key,
-    required this.fit,
-    required this.onTap,
-    this.badges = const {},
-  });
+  const MapLabels({super.key, required this.fit, required this.onTap, this.badges = const {}});
   final HomeMapFit fit;
   final ValueChanged<HomePlace> onTap;
 
@@ -36,11 +32,7 @@ class MapLabels extends StatelessWidget {
       for (final p in homePlacesInOrder)
         LayoutId(
           id: p,
-          child: MapLabel(
-            place: p,
-            isNew: badges.contains(p),
-            onTap: () => onTap(p),
-          ),
+          child: MapLabel(place: p, isNew: badges.contains(p), onTap: () => onTap(p)),
         ),
     ],
   );
@@ -48,12 +40,7 @@ class MapLabels extends StatelessWidget {
 
 /// Un'etichetta (usata anche dalla prova al 200 %).
 class MapLabel extends StatelessWidget {
-  const MapLabel({
-    super.key,
-    required this.place,
-    required this.onTap,
-    this.isNew = false,
-  });
+  const MapLabel({super.key, required this.place, required this.onTap, this.isNew = false});
   final HomePlace place;
   final VoidCallback onTap;
   final bool isNew;
@@ -68,73 +55,61 @@ class MapLabel extends StatelessWidget {
       button: true,
       label: l10n.homePlaceSpoken(name, page),
       excludeSemantics: true,
-      child: Material(
-        key: Key('place-${place.name}'),
-        color: p.raisedSurface.withValues(alpha: 0.88),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AtlasRadius.sm),
-          side: BorderSide(color: p.primary.withValues(alpha: 0.6)),
-        ),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(AtlasRadius.sm),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minHeight: AtlasLayout.minTouchTarget,
-              minWidth: 104,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AtlasSpacing.sm,
-                vertical: AtlasSpacing.xs,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          name,
-                          textAlign: TextAlign.center,
-                          style: AtlasText.subtitle
-                              .copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: p.textPrimary,
-                              )
-                              .withTitleFont(context),
-                        ),
-                        Text(
-                          page,
-                          textAlign: TextAlign.center,
-                          style: AtlasText.subtitle.copyWith(
-                            color: p.textSecondary,
+      child: AtlasHover(
+        radius: AtlasRadius.sm,
+        scale: 1.05,
+        child: Material(
+          key: Key('place-${place.name}'),
+          color: p.raisedSurface.withValues(alpha: 0.88),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AtlasRadius.sm),
+            side: BorderSide(color: p.primary.withValues(alpha: 0.6)),
+          ),
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(AtlasRadius.sm),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget, minWidth: 104),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.sm, vertical: AtlasSpacing.xs),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            name,
+                            textAlign: TextAlign.center,
+                            style: AtlasText.subtitle
+                                .copyWith(fontWeight: FontWeight.w600, color: p.textPrimary)
+                                .withTitleFont(context),
                           ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (isNew) ...[
-                    const SizedBox(width: AtlasSpacing.xs),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AtlasSpacing.xs,
-                      ),
-                      decoration: BoxDecoration(
-                        color: p.errorStrong,
-                        borderRadius: BorderRadius.circular(AtlasRadius.sm),
-                      ),
-                      child: Text(
-                        l10n.compNew,
-                        style: AtlasText.subtitle.copyWith(
-                          color: p.onPrimary,
-                          fontWeight: FontWeight.bold,
-                        ),
+                          Text(
+                            page,
+                            textAlign: TextAlign.center,
+                            style: AtlasText.subtitle.copyWith(color: p.textSecondary),
+                          ),
+                        ],
                       ),
                     ),
+                    if (isNew) ...[
+                      const SizedBox(width: AtlasSpacing.xs),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.xs),
+                        decoration: BoxDecoration(
+                          color: p.errorStrong,
+                          borderRadius: BorderRadius.circular(AtlasRadius.sm),
+                        ),
+                        child: Text(
+                          l10n.compNew,
+                          style: AtlasText.subtitle.copyWith(color: p.onPrimary, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
@@ -151,20 +126,12 @@ class _LabelsLayout extends MultiChildLayoutDelegate {
   @override
   void performLayout(Size size) {
     final placed = <Rect>[];
-    for (final p
-        in homePlacesInOrder.toList()
-          ..sort((a, b) => a.at.dy.compareTo(b.at.dy))) {
+    for (final p in homePlacesInOrder.toList()..sort((a, b) => a.at.dy.compareTo(b.at.dy))) {
       if (!hasChild(p)) continue;
-      final s = layoutChild(
-        p,
-        BoxConstraints.loose(Size(size.width * 0.48, size.height)),
-      );
+      final s = layoutChild(p, BoxConstraints.loose(Size(size.width * 0.48, size.height)));
       final at = fit.labelAt(p);
       var r = Rect.fromLTWH(
-        (at.dx - s.width / 2).clamp(
-          0.0,
-          (size.width - s.width).clamp(0.0, double.infinity),
-        ),
+        (at.dx - s.width / 2).clamp(0.0, (size.width - s.width).clamp(0.0, double.infinity)),
         at.dy,
         s.width,
         s.height,
@@ -185,26 +152,20 @@ class _LabelsLayout extends MultiChildLayoutDelegate {
         c.right <= size.width + 0.5 &&
         c.bottom <= size.height + 0.5 &&
         !placed.any((o) => c.inflate(_gap - 0.01).overlaps(o));
-    final options =
-        [
-          r,
-          for (final o in placed) ...[
-            r.translate(0, o.bottom + _gap - r.top),
-            r.translate(0, o.top - _gap - r.bottom),
-            r.translate(o.right + _gap - r.left, 0),
-            r.translate(o.left - _gap - r.right, 0),
-          ],
-        ].where(ok).toList()..sort(
-          (x, y) => (x.topLeft - r.topLeft).distance.compareTo(
-            (y.topLeft - r.topLeft).distance,
-          ),
-        );
+    final options = [
+      r,
+      for (final o in placed) ...[
+        r.translate(0, o.bottom + _gap - r.top),
+        r.translate(0, o.top - _gap - r.bottom),
+        r.translate(o.right + _gap - r.left, 0),
+        r.translate(o.left - _gap - r.right, 0),
+      ],
+    ].where(ok).toList()..sort((x, y) => (x.topLeft - r.topLeft).distance.compareTo((y.topLeft - r.topLeft).distance));
     if (options.isNotEmpty) return options.first;
     final low = placed.fold<double>(0, (m, o) => o.bottom > m ? o.bottom : m);
     return r.translate(0, low + _gap - r.top);
   }
 
   @override
-  bool shouldRelayout(_LabelsLayout old) =>
-      old.fit.scale != fit.scale || old.fit.offset != fit.offset;
+  bool shouldRelayout(_LabelsLayout old) => old.fit.scale != fit.scale || old.fit.offset != fit.offset;
 }

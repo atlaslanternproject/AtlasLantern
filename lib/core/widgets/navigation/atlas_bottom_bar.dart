@@ -35,6 +35,7 @@ class AtlasBottomBar extends StatelessWidget {
               child: AtlasNavItem(
                 icon: destinations[i].icon,
                 label: destinations[i].label,
+                spoken: destinations[i].spoken,
                 selected: currentIndex == i,
                 onTap: () => onTap(i),
               ),

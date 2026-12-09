@@ -139,36 +139,5 @@ void paintPlace(Canvas k, HomePlace place, double t, MapInk ink) {
       ]) {
         k.drawCircle(o, 5, seat);
       }
-    case HomePlace.forge:
-      const base = Rect.fromLTRB(-26, 0, 26, 22);
-      const chimney = Rect.fromLTRB(10, -24, 20, 0);
-      k
-        ..drawRect(base, body)
-        ..drawRect(base, edge)
-        ..drawRect(chimney, body)
-        ..drawRect(chimney, edge);
-      k.drawPath(
-        Path()
-          ..moveTo(-16, 10)
-          ..lineTo(4, 10)
-          ..lineTo(0, 4)
-          ..lineTo(-12, 4)
-          ..close(),
-        _fill(mapFire.withValues(alpha: flicker(t, 200))),
-      );
-      // Tre scintille che salgono dal camino, sfasate.
-      for (final (dx, delay, color) in [
-        (15.0, 0.0, mapSpark),
-        (12.0, 600.0, mapFire),
-        (18.0, 1100.0, mapSpark),
-      ]) {
-        final s = ((t + delay) / 1600) % 1;
-        final a = s < 0.2 ? s / 0.2 : 1 - s;
-        k.drawCircle(
-          Offset(dx, -28 - 34 * s),
-          2.2,
-          _fill(color.withValues(alpha: a.clamp(0.0, 1.0))),
-        );
-      }
   }
 }

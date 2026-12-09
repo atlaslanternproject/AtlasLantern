@@ -1050,3 +1050,26 @@ Piano dei sotto-passi:
 6. Biblioteca > Condizioni > Prono: testo italiano dell'SRD.
 7. Impostazioni > Informazioni > Crediti: le due attribuzioni CC-BY (italiano e inglese).
 8. Domande frequenti: c'è la nuova domanda sui due nomi.
+
+### v0.62.0 — Correzioni Home e Biblioteca (prove del 09/12)
+- Valutazione: numeri dei riquadri già letti dai pacchetti (mancava solo l'approvazione, arrivata in v0.61.0) → test nuovo. Riscontro del mouse: MODULO CONDIVISO nuovo `core/widgets/common/atlas_hover.dart` (card, riquadri, voci della barra, luoghi della mappa) + `core/theme/atlas_interaction_theme.dart` (tutti i pulsanti Material). Icone dei luoghi: modulo condiviso `core/widgets/navigation/place_glyphs.dart`. Misure della Biblioteca in `atlas_layout.dart` (libraryGrid), colori delle categorie in `atlas_category_colors.dart`. Toccati: barra di navigazione, intestazione fissa (larghezza del contenuto, facoltativa), Biblioteca, Home, mappa, testi. Test: `correzioni_0912_test.dart`, `compendium/library_counts_test.dart`, `home_map_test.dart`.
+1. Riquadri della Biblioteca: 339 incantesimi e 15 condizioni, "In arrivo" solo dove non c'è niente (le voci private contano quando sono approvate).
+2. Sul computer ogni elemento cliccabile ha la mano, un alone del colore dello stile, un leggero ingrandimento e l'etichetta più chiara (150 ms); con Tab un contorno ben visibile.
+3. Mappa: tolta la Fucina; quattro luoghi a rombo con la strada ad anello. I dadi restano dove sono.
+4. Nomi dei luoghi ovunque: barra Mappa, Taverna, Tavolo, Biblioteca, Torre con le icone dei luoghi; titoli "Torre · Impostazioni", "Biblioteca · Compendio delle regole 2024", "Taverna · Personaggi", "Tavolo · Campagne" (presi dagli stessi testi della barra: non possono divergere); il lettore di schermo legge "Taverna, Personaggi". FAQ 25 aggiornata, FAQ 27 nuova, "Mappa a elenco" nella ricerca delle impostazioni.
+5. Biblioteca sul computer: contenuto centrato largo al massimo 1100, riquadri fissi da 180 con icona grande e alone del colore della categoria (mockup), titolo e ricerca allineati alla griglia. Corretto anche il margine che prima non veniva letto.
+6. Home sul computer: barra e card in alto larghe al massimo come gli elenchi e centrate; la mappa cresce in proporzione (fino a 2,4 volte).
+7. Novità: analisi e proposta in DA-CONFERMARE 22, niente cambiato.
+8. Stile del Bardo: non toccato.
+- Corretto anche: con il compendio vuoto la Biblioteca si ridisegnava senza fine.
+- Foto prima/dopo (1440, 820, 412 e tema chiaro): `risorse/verifica_q11/correzioni_0912/`.
+
+### Prove da fare (correzioni 09/12)
+1. Biblioteca: Incantesimi 339 e Condizioni 15; le altre "In arrivo".
+2. Computer: passa con il mouse su un riquadro, una card delle impostazioni, un luogo della mappa e una voce della barra: mano, alone e leggero ingrandimento.
+3. Computer: premi più volte Tab: l'elemento raggiunto ha un contorno ben visibile; Invio lo apre.
+4. Mappa: quattro luoghi a rombo (Torre in alto, Biblioteca a sinistra, Tavolo a destra, Taverna in basso), niente Fucina.
+5. Barra: Mappa, Taverna, Tavolo, Biblioteca, Torre con le icone dei luoghi; apri Torre e Biblioteca: il titolo comincia con lo stesso nome.
+6. Con il lettore di schermo (TalkBack o l'Assistente vocale) una voce della barra si legge "Taverna, Personaggi".
+7. Biblioteca su computer: griglia centrata con riquadri quadrati; titolo e ricerca allineati al bordo della griglia; prova anche telefono e tablet.
+8. Home su computer: le due card in alto non vanno da un bordo all'altro; la mappa è al centro e più grande su uno schermo grande.

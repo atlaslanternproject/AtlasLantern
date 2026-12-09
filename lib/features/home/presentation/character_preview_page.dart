@@ -43,7 +43,7 @@ class CharacterPreviewPage extends StatelessWidget {
     final p = context.atlas;
     final l10n = context.l10n;
     return AtlasFixedHeaderPage(
-      title: l10n.navCharacters,
+      title: l10n.navPageTitle(l10n.navCharacters, l10n.navCharactersPage),
       onBack: () => Navigator.of(context).pop(),
       body: Center(
         child: SingleChildScrollView(

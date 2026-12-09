@@ -6,6 +6,8 @@
 // [onBack] null = niente freccia (es. Impostazioni, che è una scheda della navigazione).
 // [backgroundColor]: tinta unita al posto della sfumatura Atlas (es. carosello dei dadi).
 // [fullWidth]: contenuto a tutta larghezza (dadi, ritaglio), senza il massimo degli elenchi.
+// [contentWidth]: larghezza del contenuto calcolata dalla pagina (es. griglia della
+// Biblioteca), centrata; titolo e contenuto restano allineati.
 import 'package:flutter/material.dart';
 import '../navigation/atlas_settings_header.dart';
 import 'atlas_background.dart';
@@ -20,6 +22,7 @@ class AtlasFixedHeaderPage extends StatelessWidget {
     this.onBack,
     this.backgroundColor,
     this.fullWidth = false,
+    this.contentWidth,
   });
 
   final String title;
@@ -31,13 +34,17 @@ class AtlasFixedHeaderPage extends StatelessWidget {
   final Color? backgroundColor;
   final bool fullWidth;
 
+  /// Larghezza del contenuto data la larghezza disponibile (null = misure degli elenchi).
+  final double Function(double available)? contentWidth;
+
   @override
   Widget build(BuildContext context) {
     final content = SafeArea(
       child: LayoutBuilder(
         builder: (context, constraints) => AtlasPageInset(
-          inset: AtlasPageInset.compute(context, constraints.maxWidth,
-              fullWidth: fullWidth),
+          inset: contentWidth == null
+              ? AtlasPageInset.compute(context, constraints.maxWidth, fullWidth: fullWidth)
+              : (constraints.maxWidth - contentWidth!(constraints.maxWidth)) / 2,
           child: Column(
             children: [
               AtlasSettingsHeader(title: title, subtitle: subtitle, onBack: onBack),

@@ -5,6 +5,8 @@
 // Animazioni leggere: un solo ticker, al massimo 30 disegni al secondo, meno se il
 // dispositivo fatica (scene_governor.dart), ferme quando la pagina non si vede o con
 // "Riduci animazioni" (come atlas_style_layer.dart). Il colore segue lo stile.
+// Sul computer (correzioni del 09/12/2026, punto 2): mano e alone più forte sul luogo
+// sotto il mouse; con Tab si raggiungono le etichette (map_labels.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import '../../../../core/theme/atlas_palette.dart';
@@ -52,6 +54,7 @@ class _HomeMapState extends State<HomeMap> with TickerProviderStateMixin {
   final _time = ValueNotifier<double>(sceneStillTime);
   Duration _last = Duration.zero;
   HomePlace? _pressed;
+  HomePlace? _hovered;
   bool _still = false;
 
   void _tick(Duration now) {
@@ -136,20 +139,31 @@ class _HomeMapState extends State<HomeMap> with TickerProviderStateMixin {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTapUp: (d) {
-                  final place = _hit(fit, d.localPosition);
-                  if (place != null) _go(place);
+              MouseRegion(
+                cursor: _hovered == null
+                    ? MouseCursor.defer
+                    : SystemMouseCursors.click,
+                onHover: (e) {
+                  final place = _hit(fit, e.localPosition);
+                  if (place != _hovered) setState(() => _hovered = place);
                 },
-                child: RepaintBoundary(
-                  child: CustomPaint(
-                    painter: HomeMapPainter(
-                      time: _time,
-                      ink: ink,
-                      style: widget.style,
-                      pressed: _pressed,
-                      room: room,
+                onExit: (_) => setState(() => _hovered = null),
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTapUp: (d) {
+                    final place = _hit(fit, d.localPosition);
+                    if (place != null) _go(place);
+                  },
+                  child: RepaintBoundary(
+                    child: CustomPaint(
+                      painter: HomeMapPainter(
+                        time: _time,
+                        ink: ink,
+                        style: widget.style,
+                        pressed: _pressed,
+                        hovered: _hovered,
+                        room: room,
+                      ),
                     ),
                   ),
                 ),

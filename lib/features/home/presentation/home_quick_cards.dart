@@ -13,6 +13,7 @@ import '../../../core/theme/atlas_typography.dart';
 import '../../../core/widgets/feedback/coming_soon.dart';
 import '../provider/last_page_provider.dart';
 import 'continue_target.dart';
+import '../../../core/widgets/common/atlas_hover.dart';
 
 const double _stackBelow = 150;
 
@@ -23,9 +24,7 @@ class HomeQuickCards extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final last = ref.watch(lastPageProvider);
-    final (title, section) = last == null
-        ? (l10n.homeContinueNone, '')
-        : continueLabel(l10n, last);
+    final (title, section) = last == null ? (l10n.homeContinueNone, '') : continueLabel(l10n, last);
     final cards = [
       _QuickCard(
         key: const Key('home-next-session'),
@@ -71,13 +70,7 @@ class HomeQuickCards extends ConsumerWidget {
 }
 
 class _QuickCard extends StatelessWidget {
-  const _QuickCard({
-    super.key,
-    required this.kicker,
-    required this.title,
-    required this.detail,
-    this.onTap,
-  });
+  const _QuickCard({super.key, required this.kicker, required this.title, required this.detail, this.onTap});
   final String kicker;
   final String title;
   final String detail;
@@ -90,50 +83,40 @@ class _QuickCard extends StatelessWidget {
       button: onTap != null,
       label: '$kicker: $title. $detail',
       excludeSemantics: true,
-      child: Material(
-        color: p.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AtlasRadius.md),
-          side: BorderSide(color: p.border),
-        ),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(AtlasRadius.md),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minHeight: AtlasLayout.minTouchTarget,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AtlasSpacing.sm2,
-                vertical: AtlasSpacing.sm,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    kicker.toUpperCase(),
-                    style: AtlasText.subtitle.copyWith(
-                      color: p.primary,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 1,
-                    ),
-                  ),
-                  Text(
-                    title,
-                    style: AtlasText.lead.copyWith(
-                      color: p.textPrimary,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  if (detail.isNotEmpty)
+      child: AtlasHover(
+        radius: AtlasRadius.md,
+        scale: 1.02,
+        child: Material(
+          color: p.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AtlasRadius.md),
+            side: BorderSide(color: p.border),
+          ),
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(AtlasRadius.md),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.sm2, vertical: AtlasSpacing.sm),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      detail,
+                      kicker.toUpperCase(),
                       style: AtlasText.subtitle.copyWith(
-                        color: p.textSecondary,
+                        color: p.primary,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1,
                       ),
                     ),
-                ],
+                    Text(
+                      title,
+                      style: AtlasText.lead.copyWith(color: p.textPrimary, fontWeight: FontWeight.bold),
+                    ),
+                    if (detail.isNotEmpty) Text(detail, style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
+                  ],
+                ),
               ),
             ),
           ),

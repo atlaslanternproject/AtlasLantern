@@ -24,9 +24,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonComingSoon => 'Coming in a future version: the scribes are still at work.';
 
   @override
-  String get settingsTitle => 'Settings';
-
-  @override
   String get settingsAccount => 'Account';
 
   @override
@@ -1493,12 +1490,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get compHomeTitle => 'Library';
-
-  @override
-  String get compHomeSubtitle => 'The 2024 rules compendium';
-
-  @override
   String get compSearchHint => 'Search the whole compendium (IT / EN)';
 
   @override
@@ -1656,8 +1647,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'tower': 'Tower',
         'library': 'Library',
         'tavern': 'Tavern',
-        'table': 'Game table',
-        'forge': 'Forge',
+        'table': 'Table',
         'other': '$place',
       },
     );
@@ -1673,7 +1663,6 @@ class AppLocalizationsEn extends AppLocalizations {
         'library': 'Compendium',
         'tavern': 'Characters',
         'table': 'Campaigns',
-        'forge': 'Dice',
         'other': '$place',
       },
     );
@@ -1874,16 +1863,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqA24 => 'From the Library you search the whole compendium (in English too) or open a category. Cards have the colour of their school and its name written on them; you can filter, sort and switch to a list. Tap a card to open it and swipe for the next one. With Favourite you\'ll find it in \"My picks\"; your choices follow you on your other devices. NEW marks new or changed entries you haven\'t opened yet. Entries appear once they\'ve been checked: the others are \"coming soon\".';
 
   @override
-  String get faqQ25 => 'How do I use the Home map?';
+  String get faqQ25 => 'How do I use the Map?';
 
   @override
-  String get faqA25 => 'Each place opens a part of the app: the Tavern your characters, the Library the compendium, the Game table your campaigns, the Forge the dice and the Tower the settings. Tap the place or its name. At the top you find your portrait, the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Appearance > \"Home as a list\".';
+  String get faqA25 => 'The Map is the main page. Each place opens a part of the app: the Tavern your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The same places are in the navigation bar. Tap the place or its name. At the top you find your portrait, the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Appearance > \"Map as a list\".';
 
   @override
   String get faqQ26 => 'Why can some spells be found under another name too?';
 
   @override
   String get faqA26 => 'We use our own Italian name, but the official SRD 5.2.1 text sometimes uses a different one (for example Piccolo rifugio, called \"Capanna\" in the Italian SRD). You can search with either name, and with the English one too: you always find the same entry.';
+
+  @override
+  String get faqQ27 => 'Why are the sections named after places (Tavern, Table, Library, Tower)?';
+
+  @override
+  String get faqA27 => 'They are the places on the Map of Atlas: the Tavern is your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The bar and the title of each page use the same name, with the function next to it (for example \"Tower · Settings\"). The screen reader always reads both names.';
 
   @override
   String get mascotName => 'Lucien';
@@ -1895,7 +1890,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideStep1 => 'Welcome to Atlas. I\'m Lucien Vael, warlock by trade and, from today, your guide.';
 
   @override
-  String get guideStep2 => 'This is the map of Atlas. The Tavern takes you to your characters, the Game table to your campaigns, the Forge to the dice. No rush, they won\'t run away.';
+  String get guideStep2 => 'This is the map of Atlas. The Tavern takes you to your characters, the Table to your campaigns. You\'ll find the same places in the bar. No rush, they won\'t run away.';
 
   @override
   String get guideStep3 => 'In the Library you\'ll find the 2024 rules. In the Tower you choose the look, the language and how to roll dice. At the top, \"Continue\" reopens the last page.';
@@ -1989,10 +1984,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceReduceMotionDevice => 'Already on in the device settings';
 
   @override
-  String get appearanceHomeList => 'Home as a list';
+  String get appearanceHomeList => 'Map as a list';
 
   @override
-  String get appearanceHomeListSubtitle => 'Home places as cards, without the map';
+  String get appearanceHomeListSubtitle => 'The Map places as cards, without the drawing';
 
   @override
   String get commonExit => 'Leave';
@@ -2006,19 +2001,44 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get navHome => 'Home';
+  String get navHome => 'Map';
 
   @override
-  String get navCharacters => 'Characters';
+  String get navCharacters => 'Tavern';
 
   @override
-  String get navCampaigns => 'Campaigns';
+  String get navCampaigns => 'Table';
 
   @override
-  String get navCompendium => 'Compendium';
+  String get navCompendium => 'Library';
 
   @override
-  String get navSettings => 'Settings';
+  String get navSettings => 'Tower';
+
+  @override
+  String get navHomePage => 'main page';
+
+  @override
+  String get navCharactersPage => 'Characters';
+
+  @override
+  String get navCampaignsPage => 'Campaigns';
+
+  @override
+  String get navCompendiumPage => '2024 rules compendium';
+
+  @override
+  String get navSettingsPage => 'Settings';
+
+  @override
+  String navSpoken(String place, String page) {
+    return '$place, $page';
+  }
+
+  @override
+  String navPageTitle(String place, String page) {
+    return '$place · $page';
+  }
 
   @override
   String get appMotto => 'Light the lantern: adventure awaits.';

@@ -254,3 +254,24 @@ pubblicazione (punto 1 qui sotto).
 - Le **schede statistiche** dentro gli incantesimi (es. creature evocate) non sono state importate: arriveranno con i mostri.
 - **Spruzzo prismatico**: il testo italiano dell'SRD ha una menzione di "1d8" in meno dell'inglese. È così nel PDF: non l'ho toccato.
 - Tabella dei nomi: `docs/decisioni/SRD-NOMI.md`.
+
+### 22. Correzioni Home e Biblioteca (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
+- **Novità (punto 7), solo analisi, NON ho cambiato niente.** Come funziona oggi: dopo un aggiornamento la Home
+  mostra una volta il pannello "Novità della versione" (non solo in Informazioni > Versione; la decisione N2 non
+  l'ha tolto). **Perché probabilmente non l'hai visto (DA VERIFICARE):** il controllo si fa una volta sola al primo
+  disegno della Home; in quell'istante l'account sta ancora caricando, l'app crede che debba partire la guida di
+  Lucien e spegne le Novità per quel controllo, ma segna comunque la versione come "vista". Così il pannello
+  non torna più.
+  **Proposta:** Lucien presenta le Novità una volta per versione con il suo fumetto (testo fisso del changelog,
+  pulsanti "Salta" e "Leggi tutto"), dopo la guida iniziale e mai insieme; la versione si segna come vista solo
+  quando il fumetto è stato davvero mostrato o saltato. Dimmi sì/no e lo faccio.
+- **Percorsi nei testi**: nelle FAQ e negli avvisi resta "Impostazioni > Aspetto" ecc. (il titolo della pagina è
+  "Torre · Impostazioni", quindi si ritrova). L'informativa privacy non l'ho toccata. Se vuoi "Torre > Aspetto"
+  ovunque, lo cambio.
+- **"Mappa a elenco"**: le card hanno ancora le icone di prima (funzione), non quelle dei luoghi, per non cambiare
+  la card comune delle impostazioni oltre al riscontro del mouse.
+- **Voci private** (52 incantesimi del gruppo): sono ancora bozze, quindi non si contano finché non le approvi in
+  Revisione. Se vuoi, le segno tutte approvate.
+- Sul telefono il titolo "Biblioteca · Compendio delle regole 2024" va su due righe.
+- Colori delle categorie della Biblioteca: quelli del mockup per il tema scuro; per il chiaro ho scelto versioni
+  più scure degli stessi colori (`atlas_category_colors.dart`).

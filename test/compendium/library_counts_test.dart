@@ -1,0 +1,80 @@
+// Biblioteca (correzioni del 09/12/2026, punto 1): i numeri sui riquadri vengono dai
+// pacchetti VERI dell'app (339 incantesimi e 15 condizioni SRD), "In arrivo" solo
+// dove la categoria è davvero vuota; le voci private approvate (membri del gruppo)
+// si sommano, le bozze no. Se fallisce dopo aver cambiato le sorgenti: aggiornare
+// i numeri qui sotto.
+import 'dart:convert';
+import 'dart:io';
+import 'package:atlaslantern_flutter/compendium/data/compendium_repository.dart';
+import 'package:atlaslantern_flutter/compendium/domain/compendium_browse.dart';
+import 'package:atlaslantern_flutter/compendium/domain/compendium_category.dart';
+import 'package:atlaslantern_flutter/compendium/domain/compendium_entry.dart';
+import 'package:atlaslantern_flutter/compendium/domain/compendium_pack.dart';
+import 'package:atlaslantern_flutter/compendium/presentation/browse/compendium_home_page.dart';
+import 'package:atlaslantern_flutter/compendium/providers/compendium_providers.dart';
+import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
+import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+List<CompendiumPack> _realPacks() {
+  final manifest = jsonDecode(File('assets/compendium/manifest.json').readAsStringSync())['packs'] as Map;
+  return [
+    for (final v in manifest.values)
+      CompendiumPack.fromJson(
+          jsonDecode(File('assets/compendium/${(v as Map)['file']}').readAsStringSync()) as Map<String, Object?>),
+  ];
+}
+
+CompendiumPack _private(EntryStatus status) => CompendiumPack(
+      pack: 'spells_privato',
+      source: EntrySource.privato,
+      version: 1,
+      entries: [
+        CompendiumEntry(
+            id: 'SPL900', slug: 'spell.prova', type: 'spell', source: EntrySource.privato,
+            status: status, version: 1, name: const {'it': 'Prova', 'en': 'Test'}),
+      ],
+    );
+
+void main() {
+  test('numeri dai pacchetti veri: 339 incantesimi, 15 condizioni, il resto vuoto', () {
+    final counts = countByCategory(CompendiumData(_realPacks()).visible(includeDrafts: false));
+    expect(counts[CompendiumCategory.spells], 339);
+    expect(counts[CompendiumCategory.conditions], 15);
+    for (final c in CompendiumCategory.values) {
+      if (c != CompendiumCategory.spells && c != CompendiumCategory.conditions) expect(counts[c], 0, reason: c.name);
+    }
+  });
+
+  test('voci private: le approvate si contano (membri del gruppo), le bozze no', () {
+    int spells(EntryStatus s) => countByCategory(
+        CompendiumData([..._realPacks(), _private(s)]).visible(includeDrafts: false))[CompendiumCategory.spells]!;
+    expect(spells(EntryStatus.approvata), 340);
+    expect(spells(EntryStatus.bozza), 339);
+  });
+
+  testWidgets('riquadri: 339 e 15 scritti, "In arrivo" solo sulle 7 categorie vuote', (t) async {
+    SharedPreferences.setMockInitialValues({});
+    t.view.physicalSize = const Size(412, 1400);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final data = CompendiumData(_realPacks());
+    await t.pumpWidget(ProviderScope(
+      overrides: [compendiumProvider.overrideWith((ref) async => data)],
+      child: MaterialApp(
+        theme: buildAppTheme(),
+        locale: const Locale('it'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const CompendiumHomePage(),
+      ),
+    ));
+    await t.pumpAndSettle();
+    expect(find.text('339'), findsOneWidget);
+    expect(find.text('15'), findsOneWidget);
+    expect(find.text('In arrivo'), findsNWidgets(CompendiumCategory.values.length - 2));
+  });
+}

@@ -8,8 +8,9 @@ import 'dart:math' as math;
 import 'dart:ui';
 import '../../domain/home_place.dart';
 
-/// Ingrandimento massimo della tavola (computer).
-const double _maxScale = 1.6;
+/// Ingrandimento massimo della tavola (schermi grandi): la mappa cresce in proporzione
+/// con lo spazio, fino a qui (correzioni del 09/12/2026, punto 6; prima 1,6).
+const double _maxScale = 2.4;
 
 /// Distanza dell'etichetta dal centro del luogo (unità della tavola, dal mockup).
 const Map<HomePlace, double> _labelDy = {
@@ -17,7 +18,6 @@ const Map<HomePlace, double> _labelDy = {
   HomePlace.library: 58,
   HomePlace.tavern: 56,
   HomePlace.table: 56,
-  HomePlace.forge: 36,
 };
 
 class HomeMapFit {

@@ -1,7 +1,7 @@
 // Pittore della mappa della Home (Q11-4, 09/12/2026, mockup Main): linee del terreno,
 // dettagli dello stile (simbolo della classe; tentacoli per il Warlock, raggi per il
 // Chierico, come nei mockup HomeWarlock/HomeChierico), strada dorata che scorre,
-// alone di ogni luogo che pulsa (più forte sul luogo toccato) e i cinque luoghi.
+// alone di ogni luogo che pulsa (più forte sul luogo toccato) e i quattro luoghi.
 // Tutto dipende solo dal tempo t (ms): niente stato che cresce. La tavola 390 × 564
 // è adattata allo spazio con [fit] (home_map_layout.dart).
 // Se la strada si vede troppo: abbassare _roadAlpha. Aloni: _glowAlpha.
@@ -22,7 +22,6 @@ const Map<HomePlace, double> _glowRadius = {
   HomePlace.library: 50,
   HomePlace.tavern: 50,
   HomePlace.table: 52,
-  HomePlace.forge: 46,
 };
 
 /// Pezzi della strada (trattini da 2 ogni 12), calcolati una volta sola.
@@ -34,6 +33,7 @@ class HomeMapPainter extends CustomPainter {
     required this.ink,
     required this.style,
     this.pressed,
+    this.hovered,
     this.room = 0,
   }) : super(repaint: time);
 
@@ -41,6 +41,9 @@ class HomeMapPainter extends CustomPainter {
   final MapInk ink;
   final String style;
   final HomePlace? pressed;
+
+  /// Luogo sotto il mouse: alone più forte e disegno un po' più grande.
+  final HomePlace? hovered;
 
   /// Spazio sotto la tavola per le etichette (come in home_map.dart).
   final double room;
@@ -59,6 +62,7 @@ class HomeMapPainter extends CustomPainter {
       canvas.save();
       canvas.translate(place.at.dx, place.at.dy);
       _glow(canvas, place, t);
+      if (place == hovered) canvas.scale(1.06);
       paintPlace(canvas, place, t, ink);
       canvas.restore();
     }
@@ -144,8 +148,9 @@ class HomeMapPainter extends CustomPainter {
   void _glow(Canvas k, HomePlace place, double t) {
     final wave = 0.5 + 0.5 * math.sin((t / 3200) * 2 * math.pi + place.index);
     final on = place == pressed;
-    final r = _glowRadius[place]! * (1 + 0.12 * wave) * (on ? 1.15 : 1);
-    final a = on ? 0.6 : _glowAlpha * (0.6 + 0.6 * wave);
+    final hover = place == hovered;
+    final r = _glowRadius[place]! * (1 + 0.12 * wave) * (on ? 1.15 : hover ? 1.1 : 1);
+    final a = on ? 0.6 : hover ? 0.5 : _glowAlpha * (0.6 + 0.6 * wave);
     k.drawCircle(
       Offset.zero,
       r,
@@ -157,6 +162,7 @@ class HomeMapPainter extends CustomPainter {
   bool shouldRepaint(HomeMapPainter old) =>
       old.style != style ||
       old.pressed != pressed ||
+      old.hovered != hovered ||
       old.ink.accent != ink.accent ||
       old.ink.fill != ink.fill ||
       old.ink.line != ink.line;

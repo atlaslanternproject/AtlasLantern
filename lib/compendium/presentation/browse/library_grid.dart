@@ -1,0 +1,111 @@
+// COMPENDIO — contenuto della Biblioteca senza ricerca (Q11-3; disposizione delle
+// correzioni del 09/12/2026, punto 5): riquadri delle categorie con il numero di voci
+// letto dai pacchetti e, sotto, gli aperti di recente. Misure della griglia SOLO da
+// AtlasLayout.libraryGrid (telefono: 3 colonne; tablet e computer: riquadri fissi da
+// 180, quante colonne ci stanno, contenuto centrato largo al massimo 1100).
+// Se i riquadri sono troppo bassi con il testo grande: cambiare _height.
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../../app/app_routes.dart';
+import '../../../core/l10n/l10n_extension.dart';
+import '../../../core/theme/atlas_layout.dart';
+import '../../../core/theme/atlas_palette.dart';
+import '../../../core/theme/atlas_spacing.dart';
+import '../../../core/theme/atlas_typography.dart';
+import '../../../core/widgets/cards/atlas_card.dart';
+import '../../../core/widgets/layout/atlas_page_inset.dart';
+import '../../domain/compendium_browse.dart';
+import '../../domain/compendium_category.dart';
+import '../../domain/compendium_entry.dart';
+import '../../providers/compendium_choices_providers.dart';
+import '../entry_icon.dart';
+import 'category_tile.dart';
+import 'entry_viewer.dart';
+
+/// Spazio tra i riquadri (uguale per griglia e larghezza della pagina).
+const double libraryGap = AtlasSpacing.sm2;
+
+/// Larghezza del contenuto della Biblioteca per AtlasFixedHeaderPage.contentWidth.
+double libraryContentWidth(BuildContext context, double available) =>
+    AtlasLayout.libraryGrid(available, screenWidth: MediaQuery.sizeOf(context).width, gap: libraryGap).width;
+
+class LibraryGrid extends ConsumerWidget {
+  const LibraryGrid({super.key, required this.visible});
+
+  final List<CompendiumEntry> visible;
+
+  // Altezza dei riquadri: quadrati su tablet e computer, un po' più alti al telefono
+  // (mockup), e crescono con il testo grande (fino al 160 %).
+  static double _height(BuildContext context, double tile, bool phone) =>
+      tile * (phone ? 1.07 : 1) * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.6);
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final p = context.atlas;
+    final history = ref.watch(compendiumHistoryProvider);
+    final inset = AtlasPageInset.of(context);
+    final screen = MediaQuery.sizeOf(context).width;
+    final phone = AtlasLayout.formFactor(screen) == AtlasFormFactor.phone;
+    final counts = countByCategory(visible);
+    final byId = {for (final e in visible) e.id: e};
+    final recent = [for (final id in history.recent) ?byId[id]];
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final grid = AtlasLayout.libraryGrid(constraints.maxWidth, screenWidth: screen, gap: libraryGap);
+        return ListView(
+          padding: EdgeInsets.fromLTRB(inset, AtlasSpacing.xs, inset, AtlasSpacing.lg),
+          children: [
+            GridView(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              clipBehavior: Clip.none, // l'alone del passaggio del mouse esce dal riquadro
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: grid.columns,
+                mainAxisSpacing: libraryGap,
+                crossAxisSpacing: libraryGap,
+                mainAxisExtent: _height(context, grid.tile, phone),
+              ),
+              children: [
+                for (final c in CompendiumCategory.values)
+                  CategoryTile(
+                    category: c,
+                    count: counts[c]!,
+                    big: !phone,
+                    hasNew: visible.any((e) => c.contains(e) && history.isNew(e)),
+                    onTap: () => context.push(AppRoutes.compendiumCategory(c.name)),
+                  ),
+              ],
+            ),
+            if (recent.isNotEmpty) ...[
+              const SizedBox(height: AtlasSpacing.md),
+              AtlasCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.compRecent, style: AtlasText.body.copyWith(color: p.primary, fontWeight: FontWeight.bold)),
+                    const SizedBox(height: AtlasSpacing.sm),
+                    Wrap(
+                      spacing: AtlasSpacing.sm,
+                      runSpacing: AtlasSpacing.xs,
+                      children: [
+                        for (final (i, e) in recent.indexed)
+                          ActionChip(
+                            materialTapTargetSize: MaterialTapTargetSize.padded,
+                            avatar: EntryIcon(entry: e, size: 20),
+                            label: Text(e.displayName(Localizations.localeOf(context).languageCode)),
+                            onPressed: () => openEntryViewer(context, recent, i),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ],
+        );
+      },
+    );
+  }
+}

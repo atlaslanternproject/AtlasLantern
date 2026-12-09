@@ -1,4 +1,4 @@
-// Home a mappa (Q11-4): i cinque luoghi sono pulsanti con il nome per i lettori di
+// Home a mappa (Q11-4): i luoghi (quattro dal 09/12/2026) sono pulsanti con il nome per i lettori di
 // schermo e aprono la loro voce; "Home a elenco" mostra le card; "Continua" riapre
 // l'ultima pagina; al 200 % le etichette non escono dallo schermo e non si coprono;
 // la tavola si adatta allo spazio; ogni classe ha il suo simbolo.
@@ -110,7 +110,7 @@ void main() {
     expect(rememberPage('/'), isFalse);
     expect(rememberPage('/settings/appearance'), isTrue);
     expect(continueLabel(l, '/settings/appearance').$1, 'Aspetto');
-    expect(continueLabel(l, 'tab:3').$1, 'Biblioteca');
+    expect(continueLabel(l, 'tab:3'), ('Compendio delle regole 2024', 'Biblioteca'));
   });
 
   for (final (name, size) in [
@@ -154,8 +154,8 @@ void main() {
   test('la tavola si adatta allo spazio, senza ingrandirsi troppo', () {
     final phone = HomeMapFit(const Size(412, 600));
     expect(phone.scale, closeTo(412 / 390, 0.001)); // decide la larghezza
-    expect(HomeMapFit(const Size(2000, 2000)).scale, 1.6);
-    final at = phone.placeAt(HomePlace.forge);
+    expect(HomeMapFit(const Size(2000, 2000)).scale, 2.4);
+    final at = phone.placeAt(HomePlace.tavern);
     expect(at.dx > 0 && at.dx < 412 && at.dy > 0 && at.dy < 600, isTrue);
   });
 
@@ -173,5 +173,25 @@ void main() {
       );
       rec.endRecording();
     }
+  });
+
+  test('correzioni 09/12: quattro luoghi a rombo, niente Fucina', () {
+    expect(HomePlace.values.length, 4);
+    final c = (HomePlace.library.at + HomePlace.table.at) / 2;
+    expect(HomePlace.tower.at.dx, c.dx); // Torre in alto al centro
+    expect(HomePlace.tavern.at.dx, c.dx); // Taverna in basso al centro
+    expect(HomePlace.library.at.dy, HomePlace.table.at.dy); // ai lati, alla stessa altezza
+    expect(c.dx - HomePlace.library.at.dx, HomePlace.table.at.dx - c.dx);
+    expect(HomePlace.tower.at.dy < c.dy && HomePlace.tavern.at.dy > c.dy, isTrue);
+  });
+
+  testWidgets('computer: barra e card in alto larghe al massimo come gli elenchi, centrate', (t) async {
+    await _pump(t, size: const Size(1440, 900));
+    final card = t.getRect(find.byKey(const Key('home-next-session')));
+    expect(card.left, greaterThanOrEqualTo((1440 - 840) / 2 - 1));
+    expect(card.width, greaterThan(400), reason: 'card larghe metà riga, non strette sul testo');
+    final map = t.getRect(find.byType(HomeMap));
+    final tower = t.getRect(find.byKey(const Key('place-tower')));
+    expect(tower.center.dx, closeTo(map.center.dx, 1), reason: 'mappa centrata');
   });
 }

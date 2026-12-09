@@ -125,12 +125,6 @@ abstract class AppLocalizations {
   /// **'Coming in a future version: the scribes are still at work.'**
   String get commonComingSoon;
 
-  /// No description provided for @settingsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get settingsTitle;
-
   /// No description provided for @settingsAccount.
   ///
   /// In en, this message translates to:
@@ -2801,18 +2795,6 @@ abstract class AppLocalizations {
   /// **'{cls, select, barbarian{Barbarian} bard{Bard} cleric{Cleric} druid{Druid} fighter{Fighter} monk{Monk} paladin{Paladin} ranger{Ranger} rogue{Rogue} sorcerer{Sorcerer} warlock{Warlock} wizard{Wizard} other{{cls}}}'**
   String compClassName(String cls);
 
-  /// No description provided for @compHomeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Library'**
-  String get compHomeTitle;
-
-  /// No description provided for @compHomeSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The 2024 rules compendium'**
-  String get compHomeSubtitle;
-
   /// No description provided for @compSearchHint.
   ///
   /// In en, this message translates to:
@@ -3008,13 +2990,13 @@ abstract class AppLocalizations {
   /// No description provided for @homePlaceName.
   ///
   /// In en, this message translates to:
-  /// **'{place, select, tower{Tower} library{Library} tavern{Tavern} table{Game table} forge{Forge} other{{place}}}'**
+  /// **'{place, select, tower{Tower} library{Library} tavern{Tavern} table{Table} other{{place}}}'**
   String homePlaceName(String place);
 
   /// No description provided for @homePlacePage.
   ///
   /// In en, this message translates to:
-  /// **'{place, select, tower{Settings} library{Compendium} tavern{Characters} table{Campaigns} forge{Dice} other{{place}}}'**
+  /// **'{place, select, tower{Settings} library{Compendium} tavern{Characters} table{Campaigns} other{{place}}}'**
   String homePlacePage(String place);
 
   /// No description provided for @homePlaceSpoken.
@@ -3398,13 +3380,13 @@ abstract class AppLocalizations {
   /// No description provided for @faqQ25.
   ///
   /// In en, this message translates to:
-  /// **'How do I use the Home map?'**
+  /// **'How do I use the Map?'**
   String get faqQ25;
 
   /// No description provided for @faqA25.
   ///
   /// In en, this message translates to:
-  /// **'Each place opens a part of the app: the Tavern your characters, the Library the compendium, the Game table your campaigns, the Forge the dice and the Tower the settings. Tap the place or its name. At the top you find your portrait, the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Appearance > \"Home as a list\".'**
+  /// **'The Map is the main page. Each place opens a part of the app: the Tavern your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The same places are in the navigation bar. Tap the place or its name. At the top you find your portrait, the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Appearance > \"Map as a list\".'**
   String get faqA25;
 
   /// No description provided for @faqQ26.
@@ -3418,6 +3400,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We use our own Italian name, but the official SRD 5.2.1 text sometimes uses a different one (for example Piccolo rifugio, called \"Capanna\" in the Italian SRD). You can search with either name, and with the English one too: you always find the same entry.'**
   String get faqA26;
+
+  /// No description provided for @faqQ27.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are the sections named after places (Tavern, Table, Library, Tower)?'**
+  String get faqQ27;
+
+  /// No description provided for @faqA27.
+  ///
+  /// In en, this message translates to:
+  /// **'They are the places on the Map of Atlas: the Tavern is your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The bar and the title of each page use the same name, with the function next to it (for example \"Tower · Settings\"). The screen reader always reads both names.'**
+  String get faqA27;
 
   /// No description provided for @mascotName.
   ///
@@ -3440,7 +3434,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideStep2.
   ///
   /// In en, this message translates to:
-  /// **'This is the map of Atlas. The Tavern takes you to your characters, the Game table to your campaigns, the Forge to the dice. No rush, they won\'t run away.'**
+  /// **'This is the map of Atlas. The Tavern takes you to your characters, the Table to your campaigns. You\'ll find the same places in the bar. No rush, they won\'t run away.'**
   String get guideStep2;
 
   /// No description provided for @guideStep3.
@@ -3620,13 +3614,13 @@ abstract class AppLocalizations {
   /// No description provided for @appearanceHomeList.
   ///
   /// In en, this message translates to:
-  /// **'Home as a list'**
+  /// **'Map as a list'**
   String get appearanceHomeList;
 
   /// No description provided for @appearanceHomeListSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Home places as cards, without the map'**
+  /// **'The Map places as cards, without the drawing'**
   String get appearanceHomeListSubtitle;
 
   /// No description provided for @commonExit.
@@ -3650,32 +3644,74 @@ abstract class AppLocalizations {
   /// No description provided for @navHome.
   ///
   /// In en, this message translates to:
-  /// **'Home'**
+  /// **'Map'**
   String get navHome;
 
   /// No description provided for @navCharacters.
   ///
   /// In en, this message translates to:
-  /// **'Characters'**
+  /// **'Tavern'**
   String get navCharacters;
 
   /// No description provided for @navCampaigns.
   ///
   /// In en, this message translates to:
-  /// **'Campaigns'**
+  /// **'Table'**
   String get navCampaigns;
 
   /// No description provided for @navCompendium.
   ///
   /// In en, this message translates to:
-  /// **'Compendium'**
+  /// **'Library'**
   String get navCompendium;
 
   /// No description provided for @navSettings.
   ///
   /// In en, this message translates to:
-  /// **'Settings'**
+  /// **'Tower'**
   String get navSettings;
+
+  /// No description provided for @navHomePage.
+  ///
+  /// In en, this message translates to:
+  /// **'main page'**
+  String get navHomePage;
+
+  /// No description provided for @navCharactersPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters'**
+  String get navCharactersPage;
+
+  /// No description provided for @navCampaignsPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaigns'**
+  String get navCampaignsPage;
+
+  /// No description provided for @navCompendiumPage.
+  ///
+  /// In en, this message translates to:
+  /// **'2024 rules compendium'**
+  String get navCompendiumPage;
+
+  /// No description provided for @navSettingsPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettingsPage;
+
+  /// No description provided for @navSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{place}, {page}'**
+  String navSpoken(String place, String page);
+
+  /// No description provided for @navPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} · {page}'**
+  String navPageTitle(String place, String page);
 
   /// No description provided for @appMotto.
   ///

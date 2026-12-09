@@ -2,6 +2,22 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.62.0",
+      "date": "2026-12-09",
+      "it": [
+        "Nomi dei luoghi ovunque: nella barra Mappa, Taverna, Tavolo, Biblioteca e Torre, con le loro icone; i titoli dicono anche la funzione (es. \"Torre · Impostazioni\").",
+        "Mappa con quattro luoghi a rombo (la Fucina non c'è più; i dadi restano dove sono).",
+        "Biblioteca più ordinata sul computer: riquadri quadrati con il colore della categoria, al centro della pagina; i numeri vengono dai pacchetti.",
+        "Sul computer ogni elemento cliccabile si illumina al passaggio del mouse e si vede bene quando lo raggiungi con il tasto Tab."
+      ],
+      "en": [
+        "Place names everywhere: Map, Tavern, Table, Library and Tower in the bar, with their icons; titles also say what the page is for (e.g. \"Tower · Settings\").",
+        "Map with four places in a diamond (the Forge is gone; the dice stay where they are).",
+        "Tidier Library on computer: square tiles in the category colour, centred on the page; the counts come from the packs.",
+        "On computer every clickable element lights up under the mouse and is clearly outlined when you reach it with the Tab key."
+      ]
+    },
+    {
       "version": "0.61.0",
       "date": "2026-12-09",
       "it": [

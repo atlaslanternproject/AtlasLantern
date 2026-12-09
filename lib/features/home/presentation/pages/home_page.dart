@@ -1,5 +1,6 @@
-// Home: mostra la pagina della voce scelta nella navigazione principale (Home,
-// Personaggi, Campagne, Compendio, Impostazioni). La navigazione (barra in basso
+// Home: mostra la pagina della voce scelta nella navigazione principale (dal 09/12/2026
+// i luoghi: Mappa, Taverna = Personaggi, Tavolo = Campagne, Biblioteca = Compendio,
+// Torre = Impostazioni; titoli "luogo · funzione" come la barra). La navigazione (barra in basso
 // o laterale) è nella cornice comune app/main_shell.dart; la voce scelta è in
 // navIndexProvider.
 // Compendio: CompendiumHomePage (Q11-3). Personaggi e Campagne sono ancora segnaposto (testi nei file di traduzione, nav…);
@@ -29,8 +30,8 @@ class HomePage extends ConsumerWidget {
     Widget page(Widget child) => AtlasBackground(child: Center(child: child));
     final pages = [
       const HomeDashboard(), // Q11-4: la mappa
-      page(Text(l10n.navCharacters.toUpperCase())),
-      page(Text(l10n.navCampaigns.toUpperCase())),
+      page(Text(l10n.navPageTitle(l10n.navCharacters, l10n.navCharactersPage).toUpperCase())),
+      page(Text(l10n.navPageTitle(l10n.navCampaigns, l10n.navCampaignsPage).toUpperCase())),
       const CompendiumHomePage(), // Q11-3: la Biblioteca
       const SettingsPage(),
     ];

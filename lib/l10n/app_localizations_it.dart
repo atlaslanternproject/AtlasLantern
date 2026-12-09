@@ -24,9 +24,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get commonComingSoon => 'Funzionalità in arrivo nelle prossime versioni: gli scribi ci stanno lavorando.';
 
   @override
-  String get settingsTitle => 'Impostazioni';
-
-  @override
   String get settingsAccount => 'Account';
 
   @override
@@ -1493,12 +1490,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get compHomeTitle => 'Biblioteca';
-
-  @override
-  String get compHomeSubtitle => 'Il compendio delle regole 2024';
-
-  @override
   String get compSearchHint => 'Cerca in tutto il compendio (IT / EN)';
 
   @override
@@ -1656,8 +1647,7 @@ class AppLocalizationsIt extends AppLocalizations {
         'tower': 'Torre',
         'library': 'Biblioteca',
         'tavern': 'Taverna',
-        'table': 'Tavolo da gioco',
-        'forge': 'Fucina',
+        'table': 'Tavolo',
         'other': '$place',
       },
     );
@@ -1673,7 +1663,6 @@ class AppLocalizationsIt extends AppLocalizations {
         'library': 'Compendio',
         'tavern': 'Personaggi',
         'table': 'Campagne',
-        'forge': 'Dadi',
         'other': '$place',
       },
     );
@@ -1874,16 +1863,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA24 => 'Dalla Biblioteca cerchi in tutto il compendio (anche in inglese) o apri una categoria. Le carte hanno il colore della scuola e il suo nome scritto; puoi filtrarle, ordinarle e passare all\'elenco. Tocca una carta per aprirla e scorri per la prossima. Con Preferito la trovi in \"Scelti da me\"; le tue scelte restano anche sugli altri dispositivi. NEW indica le voci nuove o cambiate che non hai ancora aperto. Le voci compaiono quando sono state controllate: le altre sono \"in arrivo\".';
 
   @override
-  String get faqQ25 => 'Come si usa la mappa della Home?';
+  String get faqQ25 => 'Come si usa la Mappa?';
 
   @override
-  String get faqA25 => 'Ogni luogo apre una parte dell\'app: la Taverna i personaggi, la Biblioteca il compendio, il Tavolo da gioco le campagne, la Fucina i dadi e la Torre le impostazioni. Tocca il luogo o il suo nome. In alto trovi il tuo ritratto, la prossima sessione e \"Continua\", che riapre l\'ultima pagina. Se preferisci un elenco, accendi Aspetto > \"Home a elenco\".';
+  String get faqA25 => 'La Mappa è la pagina principale. Ogni luogo apre una parte dell\'app: la Taverna i personaggi, il Tavolo le campagne, la Biblioteca il compendio e la Torre le impostazioni. Gli stessi luoghi sono nella barra di navigazione. Tocca il luogo o il suo nome. In alto trovi il tuo ritratto, la prossima sessione e \"Continua\", che riapre l\'ultima pagina. Se preferisci un elenco, accendi Aspetto > \"Mappa a elenco\".';
 
   @override
   String get faqQ26 => 'Perché alcuni incantesimi si trovano anche con un altro nome?';
 
   @override
   String get faqA26 => 'Usiamo il nostro nome italiano, ma il testo ufficiale dell\'SRD 5.2.1 a volte ne usa uno diverso (per esempio Piccolo rifugio, che nell\'SRD si chiama \"Capanna\"). Puoi cercare con tutti e due i nomi, e anche con il nome inglese: trovi sempre la stessa voce.';
+
+  @override
+  String get faqQ27 => 'Perché le sezioni hanno nomi di luoghi (Taverna, Tavolo, Biblioteca, Torre)?';
+
+  @override
+  String get faqA27 => 'Sono i luoghi della Mappa di Atlas: la Taverna sono i personaggi, il Tavolo le campagne, la Biblioteca il compendio e la Torre le impostazioni. La barra e il titolo di ogni pagina usano lo stesso nome, con accanto la funzione (per esempio \"Torre · Impostazioni\"). Il lettore di schermo legge sempre tutti e due i nomi.';
 
   @override
   String get mascotName => 'Lucien';
@@ -1895,7 +1890,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get guideStep1 => 'Benvenuto ad Atlas. Sono Lucien Vael, warlock di professione e, da oggi, la tua guida.';
 
   @override
-  String get guideStep2 => 'Questa è la mappa di Atlas. La Taverna ti porta ai personaggi, il Tavolo da gioco alle campagne, la Fucina ai dadi. Niente fretta, non scappano.';
+  String get guideStep2 => 'Questa è la mappa di Atlas. La Taverna ti porta ai personaggi, il Tavolo alle campagne. Gli stessi luoghi li trovi nella barra. Niente fretta, non scappano.';
 
   @override
   String get guideStep3 => 'Nella Biblioteca trovi le regole del 2024. Nella Torre scegli aspetto, lingua e come tirare i dadi. In alto, \"Continua\" riapre l\'ultima pagina.';
@@ -1989,10 +1984,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appearanceReduceMotionDevice => 'Già attivo nelle impostazioni del dispositivo';
 
   @override
-  String get appearanceHomeList => 'Home a elenco';
+  String get appearanceHomeList => 'Mappa a elenco';
 
   @override
-  String get appearanceHomeListSubtitle => 'I luoghi della Home in card, senza la mappa';
+  String get appearanceHomeListSubtitle => 'I luoghi della Mappa in card, senza il disegno';
 
   @override
   String get commonExit => 'Esci';
@@ -2006,19 +2001,44 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get navHome => 'Home';
+  String get navHome => 'Mappa';
 
   @override
-  String get navCharacters => 'Personaggi';
+  String get navCharacters => 'Taverna';
 
   @override
-  String get navCampaigns => 'Campagne';
+  String get navCampaigns => 'Tavolo';
 
   @override
-  String get navCompendium => 'Compendio';
+  String get navCompendium => 'Biblioteca';
 
   @override
-  String get navSettings => 'Impostazioni';
+  String get navSettings => 'Torre';
+
+  @override
+  String get navHomePage => 'pagina principale';
+
+  @override
+  String get navCharactersPage => 'Personaggi';
+
+  @override
+  String get navCampaignsPage => 'Campagne';
+
+  @override
+  String get navCompendiumPage => 'Compendio delle regole 2024';
+
+  @override
+  String get navSettingsPage => 'Impostazioni';
+
+  @override
+  String navSpoken(String place, String page) {
+    return '$place, $page';
+  }
+
+  @override
+  String navPageTitle(String place, String page) {
+    return '$place · $page';
+  }
 
   @override
   String get appMotto => 'Accendi la lanterna: l\'avventura ti aspetta.';

@@ -28,15 +28,15 @@ Map<String, String> _settingsNames(AppLocalizations l) => {
   if (location.startsWith(lastPageTab)) {
     final i = int.tryParse(location.substring(lastPageTab.length));
     return i == settingsNavIndex
-        ? (l.settingsTitle, l.navSettings)
-        : (l.compHomeTitle, l.navCompendium);
+        ? (l.navSettingsPage, l.navSettings)
+        : (l.navCompendiumPage, l.navCompendium);
   }
   if (location.startsWith('${AppRoutes.compendium}/')) {
     final cat = CompendiumCategory.values
         .where((c) => location.endsWith('/${c.name}'))
         .firstOrNull;
     return (
-      cat == null ? l.compHomeTitle : l.compCategoryName(cat.name),
+      cat == null ? l.navCompendiumPage : l.compCategoryName(cat.name),
       l.navCompendium,
     );
   }

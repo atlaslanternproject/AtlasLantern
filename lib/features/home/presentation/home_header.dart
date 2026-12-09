@@ -15,6 +15,7 @@ import '../../../core/widgets/profile/profile_avatar.dart';
 import '../../profile/providers/profile_photo_provider.dart';
 import '../../settings/provider/account_provider.dart';
 import 'character_preview_page.dart';
+import '../../../core/widgets/common/atlas_hover.dart';
 
 /// Misura dell'avatar nella barra.
 const double homeAvatarSize = 52;
@@ -35,47 +36,44 @@ class HomeHeader extends ConsumerWidget {
             button: true,
             label: l10n.homeAvatarSpoken(name),
             excludeSemantics: true,
-            child: InkWell(
-              key: const Key('home-avatar'),
-              borderRadius: BorderRadius.circular(homeAvatarSize),
-              onTap: () => openCharacterPreview(context, url: url, name: name),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: AtlasSpacing.xs),
-                child: Row(
-                  children: [
-                    Hero(
-                      tag: characterPortraitHero,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(color: p.primary, width: 2),
+            child: AtlasHover(
+              circle: true,
+              scale: 1.05,
+              child: InkWell(
+                key: const Key('home-avatar'),
+                borderRadius: BorderRadius.circular(homeAvatarSize),
+                onTap: () => openCharacterPreview(context, url: url, name: name),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: AtlasSpacing.xs),
+                  child: Row(
+                    children: [
+                      Hero(
+                        tag: characterPortraitHero,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: p.primary, width: 2),
+                          ),
+                          child: ProfileAvatar(url: url, size: homeAvatarSize),
                         ),
-                        child: ProfileAvatar(url: url, size: homeAvatarSize),
                       ),
-                    ),
-                    const SizedBox(width: AtlasSpacing.sm2),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AtlasText.optionTitle
-                                .copyWith(color: p.textPrimary)
-                                .withTitleFont(context),
-                          ),
-                          Text(
-                            l10n.homeNoCharacter,
-                            style: AtlasText.subtitle.copyWith(
-                              color: p.textSecondary,
+                      const SizedBox(width: AtlasSpacing.sm2),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AtlasText.optionTitle.copyWith(color: p.textPrimary).withTitleFont(context),
                             ),
-                          ),
-                        ],
+                            Text(l10n.homeNoCharacter, style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -92,8 +90,7 @@ class HomeHeader extends ConsumerWidget {
               backgroundColor: p.raisedSurface,
               side: BorderSide(color: p.border),
             ),
-            onPressed: () =>
-                showComingSoon(context, message: l10n.homeDmNoticesSoon),
+            onPressed: () => showComingSoon(context, message: l10n.homeDmNoticesSoon),
           ),
         ),
       ],

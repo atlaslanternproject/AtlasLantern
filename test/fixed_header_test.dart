@@ -27,13 +27,13 @@ void main() {
       ),
     ));
     await tester.pumpAndSettle();
-    final titleBefore = tester.getTopLeft(find.text('Impostazioni')).dy;
+    final titleBefore = tester.getTopLeft(find.text('Torre · Impostazioni')).dy;
     final cardBefore = tester.getTopLeft(find.text('Account')).dy;
 
     await tester.drag(find.byType(ListView), const Offset(0, -250));
     await tester.pumpAndSettle();
 
-    expect(tester.getTopLeft(find.text('Impostazioni')).dy, titleBefore,
+    expect(tester.getTopLeft(find.text('Torre · Impostazioni')).dy, titleBefore,
         reason: 'il titolo non si muove');
     expect(find.text('Account').hitTestable(), findsNothing,
         reason: 'le card invece scorrono via sotto il titolo');

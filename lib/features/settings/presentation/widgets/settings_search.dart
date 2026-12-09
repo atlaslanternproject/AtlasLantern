@@ -37,6 +37,7 @@ List<SettingsSearchEntry> settingsSearchIndex(BuildContext context) {
     e(l.appearanceTheme, l.settingsAppearance, AppRoutes.appearanceSettings),
     e(l.appearanceTextSize, l.settingsAppearance, AppRoutes.appearanceSettings),
     e(l.appearanceNavigation, l.settingsAppearance, AppRoutes.appearanceSettings),
+    e(l.appearanceHomeList, l.settingsAppearance, AppRoutes.appearanceSettings),
     e(l.appearanceReduceMotion, l.settingsAppearance, AppRoutes.appearanceSettings),
     e(l.appearanceTexture, l.settingsAppearance, AppRoutes.appearanceSettings),
     e(l.regionalDate, l.settingsAppearance, AppRoutes.appearanceSettings),

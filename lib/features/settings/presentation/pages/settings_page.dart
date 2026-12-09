@@ -75,7 +75,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     // Titolo fisso in alto (stesso componente delle sottopagine, senza freccia),
     // sotto il campo di ricerca fisso; scorre solo l'elenco.
     return AtlasFixedHeaderPage(
-      title: l10n.settingsTitle,
+      title: l10n.navPageTitle(l10n.navSettings, l10n.navSettingsPage), // come la barra
       body: Column(
         children: [
           SettingsSearchField(onChanged: (q) => setState(() => _query = q)),

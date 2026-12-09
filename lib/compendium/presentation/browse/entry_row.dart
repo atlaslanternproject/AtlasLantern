@@ -11,15 +11,10 @@ import '../../../core/theme/atlas_typography.dart';
 import '../../domain/compendium_entry.dart';
 import '../entry_icon.dart';
 import 'entry_labels.dart';
+import '../../../core/widgets/common/atlas_hover.dart';
 
 class EntryRow extends StatelessWidget {
-  const EntryRow({
-    super.key,
-    required this.entry,
-    required this.onTap,
-    this.favorite = false,
-    this.isNew = false,
-  });
+  const EntryRow({super.key, required this.entry, required this.onTap, this.favorite = false, this.isNew = false});
 
   final CompendiumEntry entry;
   final VoidCallback onTap;
@@ -36,58 +31,59 @@ class EntryRow extends StatelessWidget {
       button: true,
       label: labels.spoken(favorite: favorite, isNew: isNew),
       child: ExcludeSemantics(
-        child: Material(
-          color: p.surface,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AtlasRadius.md),
-            side: BorderSide(color: p.border),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onTap,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 56),
-              child: IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Container(width: 6, color: band),
-                    const SizedBox(width: AtlasSpacing.sm),
-                    Center(child: EntryIcon(entry: entry, size: 36)),
-                    const SizedBox(width: AtlasSpacing.sm2),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: AtlasSpacing.sm),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              labels.name,
-                              style: AtlasText.body.copyWith(
-                                color: p.textPrimary,
-                                fontWeight: FontWeight.bold,
+        child: AtlasHover(
+          radius: AtlasRadius.md,
+          scale: 1.01,
+          child: Material(
+            color: p.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AtlasRadius.md),
+              side: BorderSide(color: p.border),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onTap,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 56),
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Container(width: 6, color: band),
+                      const SizedBox(width: AtlasSpacing.sm),
+                      Center(child: EntryIcon(entry: entry, size: 36)),
+                      const SizedBox(width: AtlasSpacing.sm2),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: AtlasSpacing.sm),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                labels.name,
+                                style: AtlasText.body.copyWith(color: p.textPrimary, fontWeight: FontWeight.bold),
                               ),
-                            ),
-                            Text(labels.subtitle, style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
-                          ],
+                              Text(labels.subtitle, style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    if (isNew)
-                      Center(
-                        child: Text(
-                          context.l10n.compNew,
-                          style: AtlasText.subtitle.copyWith(color: p.primary, fontWeight: FontWeight.bold),
+                      if (isNew)
+                        Center(
+                          child: Text(
+                            context.l10n.compNew,
+                            style: AtlasText.subtitle.copyWith(color: p.primary, fontWeight: FontWeight.bold),
+                          ),
                         ),
-                      ),
-                    if (favorite)
-                      Padding(
-                        padding: const EdgeInsets.only(left: AtlasSpacing.sm),
-                        child: Icon(Icons.star, size: 20, color: p.gold),
-                      ),
-                    const SizedBox(width: AtlasSpacing.md),
-                  ],
+                      if (favorite)
+                        Padding(
+                          padding: const EdgeInsets.only(left: AtlasSpacing.sm),
+                          child: Icon(Icons.star, size: 20, color: p.gold),
+                        ),
+                      const SizedBox(width: AtlasSpacing.md),
+                    ],
+                  ),
                 ),
               ),
             ),

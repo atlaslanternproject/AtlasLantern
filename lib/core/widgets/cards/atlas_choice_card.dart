@@ -10,6 +10,7 @@ import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
 import '../../theme/atlas_selection.dart';
 import '../../theme/atlas_spacing.dart';
+import '../common/atlas_hover.dart';
 
 class AtlasChoiceCard extends StatelessWidget {
   const AtlasChoiceCard({
@@ -44,40 +45,51 @@ class AtlasChoiceCard extends StatelessWidget {
       selected: selected,
       label: description == null ? title : '$title. $description',
       excludeSemantics: true,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: radius,
-          child: Ink(
-            padding: const EdgeInsets.all(AtlasSpacing.md),
-            decoration: BoxDecoration(
-              // Scelta attiva: accento trasparente SOPRA la card (non al posto suo).
-              color: selected ? Color.alphaBlend(sel.fill(p), p.surface) : p.surface,
-              borderRadius: radius,
-              border: Border.all(color: selected ? p.primary : p.border, width: selected ? 2 : 1),
-              boxShadow: selected && glow > 0
-                  ? [BoxShadow(color: p.primary.withValues(alpha: glow), blurRadius: 18, spreadRadius: 2)]
-                  : null,
-            ),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget - 2 * AtlasSpacing.md),
-              child: Row(children: [
-                if (icon != null) ...[
-                  Icon(icon, color: titleColor, size: 30),
-                  const SizedBox(width: AtlasSpacing.md),
-                ],
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(title, style: text.titleMedium?.copyWith(color: titleColor, fontWeight: FontWeight.bold)),
-                    if (description != null) ...[
-                      const SizedBox(height: AtlasSpacing.xs),
-                      Text(description!, style: text.bodyMedium?.copyWith(color: bodyColor)),
+      child: AtlasHover(
+        radius: AtlasRadius.md,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: radius,
+            child: Ink(
+              padding: const EdgeInsets.all(AtlasSpacing.md),
+              decoration: BoxDecoration(
+                // Scelta attiva: accento trasparente SOPRA la card (non al posto suo).
+                color: selected ? Color.alphaBlend(sel.fill(p), p.surface) : p.surface,
+                borderRadius: radius,
+                border: Border.all(color: selected ? p.primary : p.border, width: selected ? 2 : 1),
+                boxShadow: selected && glow > 0
+                    ? [BoxShadow(color: p.primary.withValues(alpha: glow), blurRadius: 18, spreadRadius: 2)]
+                    : null,
+              ),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget - 2 * AtlasSpacing.md),
+                child: Row(
+                  children: [
+                    if (icon != null) ...[
+                      Icon(icon, color: titleColor, size: 30),
+                      const SizedBox(width: AtlasSpacing.md),
                     ],
-                  ]),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            title,
+                            style: text.titleMedium?.copyWith(color: titleColor, fontWeight: FontWeight.bold),
+                          ),
+                          if (description != null) ...[
+                            const SizedBox(height: AtlasSpacing.xs),
+                            Text(description!, style: text.bodyMedium?.copyWith(color: bodyColor)),
+                          ],
+                        ],
+                      ),
+                    ),
+                    if (selected) Icon(Icons.check_circle, color: sel.icon),
+                  ],
                 ),
-                if (selected) Icon(Icons.check_circle, color: sel.icon),
-              ]),
+              ),
             ),
           ),
         ),

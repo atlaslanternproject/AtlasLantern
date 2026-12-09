@@ -9,6 +9,7 @@
 // [colorVision] e [highContrast]: tavolozze di Accessibilità (atlas_palette_adapt.dart).
 // [style]: stile di Aspetto (Pietra, Pergamena, classi: atlas_style_palette.dart).
 import 'package:flutter/material.dart';
+import 'atlas_interaction_theme.dart';
 import 'atlas_palette.dart';
 import 'atlas_palette_adapt.dart';
 import 'atlas_style.dart';
@@ -50,7 +51,8 @@ ThemeData buildAppTheme({
         brightness: brightness, colorVision: colorVision, highContrast: highContrast),
     extensions: [palette],
   );
-  return base.copyWith(textTheme: _withFigures(base.textTheme));
+  // Pulsanti: mano, alone e contorno con Tab (atlas_interaction_theme.dart).
+  return withButtonFeedback(base.copyWith(textTheme: _withFigures(base.textTheme)), palette);
 }
 
 /// Stessi stili del tema, con le cifre allineate in tutti.
