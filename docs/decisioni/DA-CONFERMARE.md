@@ -281,3 +281,10 @@ pubblicazione (punto 1 qui sotto).
 - **"Rivedi la guida di questa pagina"** compare dal 2° passo (al 1° non serve) e c'è sempre il "?" accanto alla ricerca della Biblioteca. L'intestazione comune delle pagine non ha pulsanti: per le altre pagine decideremo dove mettere il "?".
 - La guida iniziale resta di 4 passi (testi approvati in Q11-2), anche se le guide delle pagine ne hanno al massimo 3.
 - Le guide delle pagine seguono l'interruttore "Suggerimenti di Lucien".
+
+### 24. Stili delle classi Q11-5 (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
+- **Bordi e texture fermi** (disegnati una volta sola): il movimento resta quello delle scene già approvate, così la fluidità non cambia (60 fotogrammi al secondo per tutti gli stili, anche col processore rallentato 4 volte). Se vuoi i bordi animati (braci che salgono, tentacoli che si muovono) si può fare dopo, uno stile alla volta.
+- **Bagliore al tocco dentro il pulsante**: Flutter taglia il disegno del tocco alla forma del pulsante, quindi l'alone parte dal bordo ed entra, invece di uscire come nel modello. Sui pulsanti pieni (già del colore della classe) il bagliore usa il colore del testo, altrimenti non si vedrebbe. Solo pulsanti principali (pieni, rialzati, con contorno), non pulsanti di testo e icone.
+- **Simbolo grande**: nelle pagine principali con l'intestazione comune (Biblioteca, Torre e le altre senza freccia indietro). La Home no: la mappa mostra già il simbolo della classe sulla torre.
+- **Bardo**: nessuna novità (texture, bordi, simbolo e bagliore restano come approvati). Pietra, Pergamena e Nessuno invariati.
+- I bordi stanno in una striscia di 12 px (telefono) o 20 px (tablet e computer), sempre fuori dal margine dove iniziano i testi.

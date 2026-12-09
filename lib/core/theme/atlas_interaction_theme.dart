@@ -6,14 +6,19 @@
 // - con il tasto Tab contorno ben visibile del colore dello stile.
 // Card, riquadri, luoghi e voci della barra usano invece AtlasHover (stesso aspetto).
 // Le scelte fatte nei singoli pulsanti (styleFrom) restano: qui solo quello che manca.
+// Stili delle classi (Q11-5, tranne il Bardo): al tocco di Elevated, Filled e Outlined
+// il bagliore della classe (class_glow_splash.dart).
 // Se l'alone è troppo forte: _glowElevation.
 import 'package:flutter/material.dart';
 import '../widgets/common/atlas_hover.dart';
 import 'atlas_palette.dart';
+import 'atlas_style.dart';
+import 'class_glow_splash.dart';
 
 const double _glowElevation = 6;
 
-ButtonStyle _style(AtlasPalette p) => ButtonStyle(
+ButtonStyle _style(AtlasPalette p, [InteractiveInkFeatureFactory? splash]) => ButtonStyle(
+      splashFactory: splash,
       animationDuration: AtlasHoverStyle.duration,
       mouseCursor: const WidgetStateMouseCursor.fromMap({
         WidgetState.disabled: SystemMouseCursors.basic,
@@ -31,12 +36,18 @@ ButtonStyle _style(AtlasPalette p) => ButtonStyle(
     );
 
 /// [base] con il riscontro dei pulsanti (colori da [p], la tavolozza dello stile).
-ThemeData withButtonFeedback(ThemeData base, AtlasPalette p) {
+/// [style] = stile scelto in Aspetto; [reduceMotion] = "Riduci animazioni".
+ThemeData withButtonFeedback(ThemeData base, AtlasPalette p, {String style = '', bool reduceMotion = false}) {
   final s = _style(p);
+  // Bagliore della classe: colore della classe sui pulsanti chiari, colore del testo
+  // sui pulsanti pieni (pieni = già del colore della classe, l'alone non si vedrebbe).
+  final glow = atlasStyleOf(style).isClass && style != styleBard;
+  ButtonStyle main(Color c) =>
+      glow ? _style(p, ClassGlowSplashFactory(glow: c, reduceMotion: reduceMotion)) : s;
   return base.copyWith(
-    elevatedButtonTheme: ElevatedButtonThemeData(style: s),
-    filledButtonTheme: FilledButtonThemeData(style: s),
-    outlinedButtonTheme: OutlinedButtonThemeData(style: s),
+    elevatedButtonTheme: ElevatedButtonThemeData(style: main(p.primary)),
+    filledButtonTheme: FilledButtonThemeData(style: main(base.colorScheme.onPrimary)),
+    outlinedButtonTheme: OutlinedButtonThemeData(style: main(p.primary)),
     textButtonTheme: TextButtonThemeData(style: s),
     iconButtonTheme: IconButtonThemeData(style: s),
   );

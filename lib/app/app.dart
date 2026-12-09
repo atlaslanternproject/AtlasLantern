@@ -29,6 +29,7 @@ class AtlasLanternApp extends ConsumerWidget {
           colorVision: appearance.colorVision,
           highContrast: contrast || appearance.highContrast,
           style: appearance.texture,
+          reduceMotion: appearance.reduceMotion,
         );
     return MaterialApp.router(
       title: atlasShortName,

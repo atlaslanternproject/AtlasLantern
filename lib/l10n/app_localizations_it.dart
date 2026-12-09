@@ -1887,6 +1887,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA28 => 'Sì. La prima volta che apri una pagina con una guida (per ora la Biblioteca), Lucien la spiega in pochi passi e illumina la parte di cui parla. \"Salta\" la chiude fino alla prossima apertura dell\'app, \"Non mostrare più\" la spegne. Per rivederla tocca il \"?\" in alto. Le guide non compaiono se spegni i suggerimenti in Torre (Impostazioni) > Gameplay, e tornano con \"Ripristina i suggerimenti\".';
 
   @override
+  String get faqQ29 => 'Cosa cambia quando scelgo lo stile di una classe?';
+
+  @override
+  String get faqA29 => 'Lo scegli in Torre (Impostazioni) > Aspetto > Stile. Ogni classe ha il suo fondo (per esempio velluto per il Warlock, metallo per il Guerriero), i bordi decorati ai lati della pagina, il suo simbolo grande in alto nelle pagine principali e un bagliore del suo colore quando tocchi i pulsanti principali. I testi restano sempre su card piene e ben leggibili. Con \"Riduci animazioni\" il simbolo resta fermo e il bagliore non compare. Il Bardo resta com\'era.';
+
+  @override
   String get mascotName => 'Lucien';
 
   @override

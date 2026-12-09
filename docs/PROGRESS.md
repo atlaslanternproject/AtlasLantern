@@ -1101,3 +1101,15 @@ Risposte a DA-CONFERMARE 21–22: Novità con Lucien sì; alias con i maghi sì 
 3. Tocca "Salta", poi il "?" accanto alla ricerca: la guida ricompare.
 4. "Non mostrare più": riaprendo la Biblioteca non compare più (torna con Torre > Gameplay > "Ripristina i suggerimenti").
 5. Torre > Informazioni > "Guida di Lucien": al passo 2 la mappa è illuminata, al passo 3 le card in alto.
+
+### v0.65.0 — Q11-5 Stili delle classi
+- Valutazione: gli stili delle classi esistevano già (colori, scena animata, simbolo della mappa). Aggiunti moduli nuovi in `core/widgets/layout/class_decor/` (texture `class_textures.dart`, bordi `class_borders.dart`, strato fermo `class_decor_layer.dart`), il simbolo grande `core/widgets/class_symbols/class_symbol_badge.dart` (riusa i disegni dei simboli della mappa) e il bagliore `core/theme/class_glow_splash.dart` (nel tema di tutti i pulsanti principali). Il Bardo non è toccato. Test: `class_style_test.dart`.
+- Ogni classe tranne il Bardo: texture propria (legno bruciato, marmo, corteccia, metallo spazzolato, cuoio, pergamena runica, carta di riso, metallo lucido, mappa, pietra vulcanica, velluto), bordi ai lati (braci, raggi, rami, rivetti e catene, fumo, rune, nuvole, aura, foglie e piume, scaglie, tentacoli), simbolo grande animato in alto a destra nelle pagine principali, bagliore della classe al tocco (500 ms).
+- Fluidità: 60 fps per tutti i 15 stili, anche col processore rallentato 4 volte (tabella nel resoconto). Contrasti: titoli ≥ 10 e sottotitoli ≥ 6,3 sopra la texture più forte (AAA). FAQ 29. Scelte prudenti in DA-CONFERMARE #24.
+
+### Prove da fare (v0.65.0)
+1. Torre > Aspetto > Stile Warlock: fondo a puntini di velluto, tentacoli ai lati, occhio in alto a destra che si apre, si chiude e guarda.
+2. Prova 2–3 altre classi in tema scuro e chiaro: ogni classe ha fondo, bordi e simbolo suoi; i testi si leggono bene.
+3. Stile Bardo: tutto come prima (niente simbolo in alto, niente bordi nuovi).
+4. Con uno stile di classe tocca un pulsante pieno (es. "Avanti" della guida): un bagliore breve parte dal bordo.
+5. Accendi "Riduci animazioni": il simbolo resta fermo e il bagliore non c'è più.

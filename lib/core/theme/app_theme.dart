@@ -29,6 +29,7 @@ ThemeData buildAppTheme({
   String colorVision = colorVisionNone,
   bool highContrast = false,
   String style = textureParchment,
+  bool reduceMotion = false,
 }) {
   // Stile (Aspetto) prima, poi daltonismo e alto contrasto: questi vincono sempre.
   final palette = adaptPalette(
@@ -52,7 +53,8 @@ ThemeData buildAppTheme({
     extensions: [palette],
   );
   // Pulsanti: mano, alone e contorno con Tab (atlas_interaction_theme.dart).
-  return withButtonFeedback(base.copyWith(textTheme: _withFigures(base.textTheme)), palette);
+  return withButtonFeedback(base.copyWith(textTheme: _withFigures(base.textTheme)), palette,
+      style: style, reduceMotion: reduceMotion);
 }
 
 /// Stessi stili del tema, con le cifre allineate in tutti.

@@ -5,12 +5,14 @@
 // - Se il dispositivo fatica la scena si ridisegna meno spesso (scene_governor.dart).
 // - "Riduci animazioni" (Aspetto o dispositivo): scena disegnata una volta, ferma.
 // - Mai tocchi: IgnorePointer.
+// Classi (Q11-5): texture propria e bordi ai lati in class_decor/ (fermi).
 // Per aggiungere uno stile: la scena nella mappa _scenes qui sotto.
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_style.dart';
 import 'atlas_texture.dart';
+import 'class_decor/class_decor_layer.dart';
 import 'style_scenes/scenes_a.dart';
 import 'style_scenes/scenes_b.dart';
 import 'style_scenes/scenes_c.dart';
@@ -53,6 +55,7 @@ class AtlasStyleLayer extends StatelessWidget {
     return IgnorePointer(
       child: Stack(fit: StackFit.expand, children: [
         AtlasTextureLayer(kind: s.texture),
+        ClassDecorLayer(style: s.id), // Q11-5: texture e bordi della classe
         if (scene != null) _SceneView(scene: scene, extra: s.extra),
       ]),
     );

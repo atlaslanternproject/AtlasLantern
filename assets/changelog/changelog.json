@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.65.0",
+      "date": "2026-12-09",
+      "it": [
+        "Gli stili delle classi hanno il loro fondo, i bordi decorati ai lati della pagina e il simbolo grande in alto, che si muove piano (es. l'occhio del Warlock).",
+        "Toccando i pulsanti principali compare un breve bagliore del colore della classe. Con \"Riduci animazioni\" il simbolo resta fermo e il bagliore non c'è.",
+        "Il Bardo resta com'era."
+      ],
+      "en": [
+        "Class styles now have their own background, decorated borders on the sides of the page and a big symbol at the top that moves slowly (e.g. the Warlock's eye).",
+        "Tapping the main buttons shows a short glow in the class colour. With \"Reduce animations\" the symbol stays still and there is no glow.",
+        "The Bard stays as it was."
+      ]
+    },
+    {
       "version": "0.64.0",
       "date": "2026-12-09",
       "it": [

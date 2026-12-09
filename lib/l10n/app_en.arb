@@ -616,6 +616,8 @@
   "faqA27": "They are the places on the Map of Atlas: the Tavern is your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The bar and the title of each page use the same name, with the function next to it (for example \"Tower · Settings\"). The screen reader always reads both names.",
   "faqQ28": "Does Lucien also explain single pages?",
   "faqA28": "Yes. The first time you open a page with a guide (for now the Library), Lucien explains it in a few steps and lights up the part he is talking about. \"Skip\" closes it until the next time you open the app, \"Don't show again\" turns it off. To see it again tap the \"?\" at the top. Guides don't appear if you turn tips off in Tower (Settings) > Gameplay, and they come back with \"Restore tips\".",
+  "faqQ29": "What changes when I pick a class style?",
+  "faqA29": "You pick it in Tower (Settings) > Appearance > Style. Each class has its own background (for example velvet for the Warlock, metal for the Fighter), decorated borders on the sides of the page, its big symbol at the top of the main pages and a glow in its colour when you tap the main buttons. Texts always stay on solid, easy-to-read cards. With \"Reduce animations\" the symbol stays still and the glow does not appear. The Bard stays as it was.",
   "mascotName": "Lucien",
   "mascotLabel": "Lucien, Atlas's mascot",
   "guideStep1": "Welcome to Atlas. I'm Lucien Vael, warlock by trade and, from today, your guide.",

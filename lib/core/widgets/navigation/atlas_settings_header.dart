@@ -1,4 +1,5 @@
 // Intestazione delle pagine (freccia indietro facoltativa, titolo, sottotitolo).
+// Pagine principali (senza freccia): a destra il simbolo della classe (Q11-5).
 // Resta fissa in alto perché la usa AtlasFixedHeaderPage (layout/atlas_fixed_header_page.dart).
 import 'package:flutter/material.dart';
 import '../../theme/atlas_typography.dart';
@@ -6,6 +7,7 @@ import '../../theme/atlas_palette.dart';
 import '../../l10n/l10n_extension.dart';
 import '../../theme/atlas_spacing.dart';
 import '../layout/atlas_page_inset.dart';
+import '../class_symbols/class_symbol_badge.dart';
 class AtlasSettingsHeader extends StatelessWidget {
   final String title;
   /// null = niente freccia indietro (pagine principali, es. Impostazioni).
@@ -69,6 +71,8 @@ class AtlasSettingsHeader extends StatelessWidget {
               ],
             ),
           ),
+          // Q11-5: simbolo grande della classe, solo nelle pagine principali.
+          if (onBack == null) const ClassSymbolBadge(),
         ],
       ),
     );
