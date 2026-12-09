@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Candela",
+  "en": "Candle"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Per 1 ora, una candela accesa proietta luce intensa entro un raggio di 1,5 metri e luce fioca per altri 1,5 metri.",
+  "en": "For 1 hour, a lit Candle sheds Bright Light in a 5-foot radius and Dim Light for an additional 5 feet."
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "OBJ052",
+ "slug": "item.bullseye_lantern",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "light",
+  "priceCp": 1000,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false,
+  "light": {
+   "minutes": 360,
+   "brightFt": 60,
+   "dimFt": 60,
+   "shape": "cone",
+   "fuel": "OBJ063"
+  },
+  "use": "light"
+ },
+ "links": [
+  "OBJ063"
+ ]
+}

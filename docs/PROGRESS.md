@@ -1185,3 +1185,11 @@ Proposta F0 approvata (DA-CONFERMARE #28). Q11 era già dentro il branch (nessun
 3. Filtro Peso "Oltre 5 kg": restano Barile e Forziere; aggiungi Prezzo "Fino a 1 mo": resta niente o solo quelli giusti; "Togli i filtri" li toglie tutti.
 4. Nella carta aperta: "Aggiungi all'inventario" dice che arriva con la scheda; il Preferito funziona.
 5. Revisione compendio, filtro Tipo = Oggetto: le 16 voci da approvare.
+
+### v0.72.1 — F4 Oggetti: Luce e fuoco (7)
+- Solo dati (stesso generatore e stesse schede): candela, torcia, lampada, 2 lanterne, olio, acciarino. Lampade e lanterne collegate all'olio (6 ore). Test luci in `objects_test.dart`.
+
+### Prove da fare (v0.72.1)
+1. Modalità sviluppatore, Biblioteca > Oggetti, filtro Categoria = Luce e fuoco: 7 voci con cornice gialla chiara.
+2. Apri Torcia > "Accendi": "Resta: 1 ora"; tocca 5 volte "Passano 10 minuti": compare "Sta per esaurirsi"; ancora una: "Si è spenta".
+3. Apri Lanterna a lente sporgente: durata 6 ore, luce in un cono di 18 m (o 60 ft con i piedi).

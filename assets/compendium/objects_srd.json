@@ -1,9 +1,39 @@
 {
  "pack": "objects",
  "source": "srd52",
- "version": 1,
+ "version": 2,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
+  {
+   "id": "OBJ003",
+   "slug": "item.tinderbox",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Acciarino e pietra focaia",
+    "en": "Tinderbox"
+   },
+   "aliases": {
+    "it": [
+     "Acciarino con pietra focaia"
+    ],
+    "en": []
+   },
+   "data": {
+    "category": "light",
+    "priceCp": 50,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Si tratta di un piccolo contenitore usato per accendere il fuoco, che contiene acciarino, pietra focaia e materiale combustibile (solitamente stracci essiccati e bagnati d'olio). Utilizzarlo per accendere una candela, una lampada, una lanterna, una torcia o qualunque altra cosa con sopra materiale infiammabile richiede un'azione bonus. Per accendere un fuoco di qualsiasi altro tipo è richiesto 1 minuto.",
+    "en": "A Tinderbox is a small container holding flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a Candle, Lamp, Lantern, or Torch—or anything else with exposed fuel—takes a Bonus Action. Lighting any other fire takes 1 minute."
+   },
+   "links": []
+  },
   {
    "id": "OBJ006",
    "slug": "item.flask",
@@ -160,6 +190,41 @@
    "text": {
     "it": "Una brocca ha una capacità di 4 litri.",
     "en": "A Jug holds up to 1 gallon."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ018",
+   "slug": "item.candle",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Candela",
+    "en": "Candle"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "light",
+    "priceCp": 1,
+    "weightLb": 0,
+    "consumable": true,
+    "attunement": false,
+    "light": {
+     "minutes": 60,
+     "brightFt": 5,
+     "dimFt": 5,
+     "shape": "radius"
+    },
+    "use": "light"
+   },
+   "text": {
+    "it": "Per 1 ora, una candela accesa proietta luce intensa entro un raggio di 1,5 metri e luce fioca per altri 1,5 metri.",
+    "en": "For 1 hour, a lit Candle sheds Bright Light in a 5-foot radius and Dim Light for an additional 5 feet."
    },
    "links": []
   },
@@ -374,6 +439,153 @@
    "links": []
   },
   {
+   "id": "OBJ051",
+   "slug": "item.lamp",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Lampada",
+    "en": "Lamp"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "light",
+    "priceCp": 50,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "light": {
+     "minutes": 360,
+     "brightFt": 15,
+     "dimFt": 30,
+     "shape": "radius",
+     "fuel": "OBJ063"
+    },
+    "use": "light"
+   },
+   "text": {
+    "it": "Una lampada brucia olio per proiettare luce intensa in un raggio di 4,5 metri e luce fioca per ulteriori 9 metri.",
+    "en": "A Lamp burns Oil as fuel to cast Bright Light in a 15-foot radius and Dim Light for an additional 30 feet."
+   },
+   "links": [
+    "OBJ063"
+   ]
+  },
+  {
+   "id": "OBJ052",
+   "slug": "item.bullseye_lantern",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Lanterna a lente sporgente",
+    "en": "Bullseye Lantern"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Lantern, Bullseye"
+    ]
+   },
+   "data": {
+    "category": "light",
+    "priceCp": 1000,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "light": {
+     "minutes": 360,
+     "brightFt": 60,
+     "dimFt": 60,
+     "shape": "cone",
+     "fuel": "OBJ063"
+    },
+    "use": "light"
+   },
+   "text": {
+    "it": "Una lanterna a lente sporgente sfrutta l'olio come combustibile per proiettare luce intensa in un cono di 18 metri e luce fioca per ulteriori 18 metri.",
+    "en": "A Bullseye Lantern burns Oil as fuel to cast Bright Light in a 60-foot Cone and Dim Light for an additional 60 feet."
+   },
+   "links": [
+    "OBJ063"
+   ]
+  },
+  {
+   "id": "OBJ053",
+   "slug": "item.hooded_lantern",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Lanterna schermabile",
+    "en": "Hooded Lantern"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Lantern, Hooded"
+    ]
+   },
+   "data": {
+    "category": "light",
+    "priceCp": 500,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "light": {
+     "minutes": 360,
+     "brightFt": 30,
+     "dimFt": 30,
+     "shape": "radius",
+     "fuel": "OBJ063"
+    },
+    "use": "light"
+   },
+   "text": {
+    "it": "Una lanterna schermabile brucia olio per proiettare luce intensa in un raggio di 9 metri e luce fioca per ulteriori 9 metri. Come azione bonus, un personaggio può schermare la lanterna, riducendo la luce proiettata a luce fioca in un raggio di 1,5 metri o riaprirla.",
+    "en": "A Hooded Lantern burns Oil as fuel to cast Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. As a Bonus Action, you can lower the hood, reducing the light to Dim Light in a 5-foot radius, or raise it again."
+   },
+   "links": [
+    "OBJ063"
+   ]
+  },
+  {
+   "id": "OBJ063",
+   "slug": "item.oil",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Olio",
+    "en": "Oil"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "light",
+    "priceCp": 10,
+    "weightLb": 1,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume"
+   },
+   "text": {
+    "it": "Il personaggio può gettare olio su una creatura, un oggetto o un'area. In alternativa, può usarlo come combustibile, come descritto sotto.\n\n**Gettare olio su una creatura o un oggetto.** Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di un'ampolla di olio verso una creatura o un oggetto entro 6 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti sarà coperto di olio. Se il bersaglio subisce danni da fuoco prima che l'olio si asciughi (dopo 1 minuto), subisce 5 danni da fuoco extra a causa dell'olio incendiato.\n\n**Gettare olio su una superficie.** Come azione di Utilizzo, il personaggio può versare un'ampolla di olio su una superficie piana per coprire una zona di 1,5 metri quadrati entro 1,5 metri da sé. Se incendiato, l'olio brucia per 2 round fino al termine del turno (o 12 secondi) e infligge 5 danni da fuoco a qualsiasi creatura entri in quell'area o finisca lì il suo turno. Una creatura può subire questi danni solo una volta per turno.\n\n**Combustibile.** L'olio è utilizzabile come combustibile per lampade e lanterne. Una volta versata un'ampolla di olio in una lampada o una lanterna, questo brucerà per 6 ore. Tale durata non deve necessariamente essere consecutiva: è possibile spegnere il fuoco (come azione di Utilizzo) e riaccenderlo finché la durata totale della combustione non raggiunge le 6 ore.",
+    "en": "You can douse a creature, object, or space with Oil or use it as fuel, as detailed below.\n\n**Dousing a Creature or an Object.** When you take the Attack action, you can replace one of your attacks with throwing an Oil flask. Target one creature or object within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or be covered in oil. If the target takes Fire damage before the oil dries (after 1 minute), the target takes an extra 5 Fire damage from burning oil.\n\n**Dousing a Space.** You can take the Utilize action to pour an Oil flask on level ground to cover a 5-foot-square area within 5 feet of yourself. If lit, the oil burns until the end of the turn 2 rounds from when the oil was lit (or 12 seconds) and deals 5 Fire damage to any creature that enters the area or ends its turn there. A creature can take this damage only once per turn.\n\n**Fuel.** Oil serves as fuel for Lamps and Lanterns. Once lit, a flask of Oil burns for 6 hours in a Lamp or Lantern. That duration doesn’t need to be consecutive; you can extinguish the burning Oil (as a Utilize action) and rekindle it again until it has burned for a total of 6 hours."
+   },
+   "links": []
+  },
+  {
    "id": "OBJ064",
    "slug": "item.waterskin",
    "type": "item",
@@ -498,6 +710,41 @@
    "text": {
     "it": "Un secchio ha una capacità di 14 litri.",
     "en": "A Bucket holds up to half a cubic foot of contents."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ090",
+   "slug": "item.torch",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Torcia",
+    "en": "Torch"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "light",
+    "priceCp": 1,
+    "weightLb": 1,
+    "consumable": true,
+    "attunement": false,
+    "light": {
+     "minutes": 60,
+     "brightFt": 20,
+     "dimFt": 20,
+     "shape": "radius"
+    },
+    "use": "light"
+   },
+   "text": {
+    "it": "Una torcia arde per 1 ora e proietta luce intensa in un raggio di 6 metri e luce fioca per ulteriori 6 metri. Quando il personaggio effettua l'azione di Attacco, può farlo con la torcia usandola come arma da mischia semplice. Se il colpo va a segno, il bersaglio subisce 1 danno da fuoco.",
+    "en": "A Torch burns for 1 hour, casting Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. When you take the Attack action, you can attack with the Torch, using it as a Simple Melee weapon. On a hit, the target takes 1 Fire damage."
    },
    "links": []
   },

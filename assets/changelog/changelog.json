@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.72.1",
+      "date": "2026-12-09",
+      "it": [
+        "Biblioteca > Oggetti: arrivano luce e fuoco (candela, torcia, lampada, lanterne, olio, acciarino). Le luci hanno durata e raggio; \"Accendi\" apre il contatore del tempo."
+      ],
+      "en": [
+        "Library > Items: light and fire arrive (candle, torch, lamp, lanterns, oil, tinderbox). Lights show duration and radius; \"Light it\" opens the time counter."
+      ]
+    },
+    {
       "version": "0.72.0",
       "date": "2026-12-09",
       "it": [

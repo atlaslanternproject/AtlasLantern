@@ -1,0 +1,21 @@
+{
+ "id": "OBJ018",
+ "slug": "item.candle",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "light",
+  "priceCp": 1,
+  "weightLb": 0,
+  "consumable": true,
+  "attunement": false,
+  "light": {
+   "minutes": 60,
+   "brightFt": 5,
+   "dimFt": 5,
+   "shape": "radius"
+  },
+  "use": "light"
+ },
+ "links": []
+}

@@ -1,0 +1,16 @@
+{
+ "name": {
+  "it": "Lanterna a lente sporgente",
+  "en": "Bullseye Lantern"
+ },
+ "aliases": {
+  "it": [],
+  "en": [
+   "Lantern, Bullseye"
+  ]
+ },
+ "text": {
+  "it": "Una lanterna a lente sporgente sfrutta l'olio come combustibile per proiettare luce intensa in un cono di 18 metri e luce fioca per ulteriori 18 metri.",
+  "en": "A Bullseye Lantern burns Oil as fuel to cast Bright Light in a 60-foot Cone and Dim Light for an additional 60 feet."
+ }
+}

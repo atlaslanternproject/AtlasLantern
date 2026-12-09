@@ -81,4 +81,15 @@ void main() {
     expect(EntryFilters.fromMap(f.toMap()), f);
     expect(EntryFilters.fromMap({'priceBand': 'rotto'}).priceBand, isNull);
   });
+
+  test("luci: durata dall'SRD, lampade e lanterne collegate all'olio", () {
+    final lights = {for (final e in items.where((e) => e.data['use'] == 'light')) e.id: e};
+    expect((lights['OBJ090']!.data['light'] as Map)['minutes'], 60); // torcia 1 ora
+    expect((lights['OBJ018']!.data['light'] as Map)['minutes'], 60); // candela 1 ora
+    for (final id in ['OBJ051', 'OBJ052', 'OBJ053']) {
+      expect((lights[id]!.data['light'] as Map)['minutes'], 360, reason: id); // 6 ore con un'ampolla
+      expect(lights[id]!.links, contains('OBJ063'), reason: id);
+    }
+    expect((lights['OBJ052']!.data['light'] as Map)['shape'], 'cone');
+  });
 }

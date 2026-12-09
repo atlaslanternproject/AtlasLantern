@@ -1,0 +1,16 @@
+{
+ "name": {
+  "it": "Acciarino e pietra focaia",
+  "en": "Tinderbox"
+ },
+ "aliases": {
+  "it": [
+   "Acciarino con pietra focaia"
+  ],
+  "en": []
+ },
+ "text": {
+  "it": "Si tratta di un piccolo contenitore usato per accendere il fuoco, che contiene acciarino, pietra focaia e materiale combustibile (solitamente stracci essiccati e bagnati d'olio). Utilizzarlo per accendere una candela, una lampada, una lanterna, una torcia o qualunque altra cosa con sopra materiale infiammabile richiede un'azione bonus. Per accendere un fuoco di qualsiasi altro tipo è richiesto 1 minuto.",
+  "en": "A Tinderbox is a small container holding flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a Candle, Lamp, Lantern, or Torch—or anything else with exposed fuel—takes a Bonus Action. Lighting any other fire takes 1 minute."
+ }
+}

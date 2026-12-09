@@ -1,0 +1,24 @@
+{
+ "id": "OBJ051",
+ "slug": "item.lamp",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "light",
+  "priceCp": 50,
+  "weightLb": 1,
+  "consumable": false,
+  "attunement": false,
+  "light": {
+   "minutes": 360,
+   "brightFt": 15,
+   "dimFt": 30,
+   "shape": "radius",
+   "fuel": "OBJ063"
+  },
+  "use": "light"
+ },
+ "links": [
+  "OBJ063"
+ ]
+}
