@@ -241,3 +241,16 @@ pubblicazione (punto 1 qui sotto).
 - La Fucina apre "Scegli il dado" (come Impostazioni > Gameplay): non c'è ancora una pagina Dadi.
 - I simboli delle 12 classi sulla mappa sono semplici disegni a linee: in Q11-5 diventano il simbolo grande
   animato degli stili (stesso modulo, si possono rifinire lì).
+
+### 21. Testi SRD 5.2.1 dai PDF (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
+- **Nomi con i maghi** (es. quelli inglesi con il nome del mago davanti a Mano arcana, Spada arcana, Capanna):
+  NON li ho messi come alias nel repository, perché non fanno parte dell'SRD e il repository è pubblico (Q9).
+  Proposta: metterli come alias nel **pacchetto privato** (solo per il gruppo). Dimmi se va bene.
+- **Tutte le 354 voci SRD sono "approvate"** in `tool/compendium/reviews.json`, come hai detto: ora anche gli
+  utenti normali vedono tutto il compendio SRD (non più "In arrivo").
+- **3 incantesimi spostati dal privato al pubblico** (stesso ID, nomi e testi SRD): Mano arcana, Spada arcana,
+  Aura magica dell'arcanista. Il pacchetto privato (ora 52 incantesimi) va ricaricato su Storage insieme al punto 10.
+- **Forma animale → Forme animali**: l'ho trattato come refuso (nome SRD); "Forma animale" resta cercabile.
+- Le **schede statistiche** dentro gli incantesimi (es. creature evocate) non sono state importate: arriveranno con i mostri.
+- **Spruzzo prismatico**: il testo italiano dell'SRD ha una menzione di "1d8" in meno dell'inglese. È così nel PDF: non l'ho toccato.
+- Tabella dei nomi: `docs/decisioni/SRD-NOMI.md`.

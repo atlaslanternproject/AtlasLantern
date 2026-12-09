@@ -39,7 +39,8 @@ class ReviewEntryPage extends ConsumerWidget {
       final all = sortedEntries(ref.read(compendiumProvider).value!.byId.values);
       final next = nextToReview(all, ref.read(compendiumReviewsProvider), id);
       if (next == null) {
-        context.pop();
+        // Niente da rivedere: torna indietro, o alla lista se la scheda era aperta da un link diretto.
+        context.canPop() ? context.pop() : context.go(AppRoutes.compendiumReview);
       } else {
         context.pushReplacement(AppRoutes.compendiumReviewEntry(next));
       }

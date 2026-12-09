@@ -1,4 +1,1067 @@
 {
  "note": "Revisioni del proprietario (schermata Revisione compendio, modalità sviluppatore). Le legge tool/build_compendium.dart.",
- "reviews": {}
+ "reviews": {
+  "CAN002": {
+   "status": "approvata"
+  },
+  "CAN003": {
+   "status": "approvata"
+  },
+  "CAN004": {
+   "status": "approvata"
+  },
+  "CAN005": {
+   "status": "approvata"
+  },
+  "CAN006": {
+   "status": "approvata"
+  },
+  "CAN007": {
+   "status": "approvata"
+  },
+  "CAN008": {
+   "status": "approvata"
+  },
+  "CAN009": {
+   "status": "approvata"
+  },
+  "CAN011": {
+   "status": "approvata"
+  },
+  "CAN012": {
+   "status": "approvata"
+  },
+  "CAN014": {
+   "status": "approvata"
+  },
+  "CAN015": {
+   "status": "approvata"
+  },
+  "CAN016": {
+   "status": "approvata"
+  },
+  "CAN017": {
+   "status": "approvata"
+  },
+  "CAN018": {
+   "status": "approvata"
+  },
+  "CAN020": {
+   "status": "approvata"
+  },
+  "CAN021": {
+   "status": "approvata"
+  },
+  "CAN022": {
+   "status": "approvata"
+  },
+  "CAN023": {
+   "status": "approvata"
+  },
+  "CAN024": {
+   "status": "approvata"
+  },
+  "CAN026": {
+   "status": "approvata"
+  },
+  "CAN028": {
+   "status": "approvata"
+  },
+  "CAN030": {
+   "status": "approvata"
+  },
+  "CAN031": {
+   "status": "approvata"
+  },
+  "CAN032": {
+   "status": "approvata"
+  },
+  "CAN033": {
+   "status": "approvata"
+  },
+  "CAN034": {
+   "status": "approvata"
+  },
+  "CND001": {
+   "status": "approvata"
+  },
+  "CND002": {
+   "status": "approvata"
+  },
+  "CND003": {
+   "status": "approvata"
+  },
+  "CND004": {
+   "status": "approvata"
+  },
+  "CND005": {
+   "status": "approvata"
+  },
+  "CND006": {
+   "status": "approvata"
+  },
+  "CND007": {
+   "status": "approvata"
+  },
+  "CND008": {
+   "status": "approvata"
+  },
+  "CND009": {
+   "status": "approvata"
+  },
+  "CND010": {
+   "status": "approvata"
+  },
+  "CND011": {
+   "status": "approvata"
+  },
+  "CND012": {
+   "status": "approvata"
+  },
+  "CND013": {
+   "status": "approvata"
+  },
+  "CND014": {
+   "status": "approvata"
+  },
+  "CND015": {
+   "status": "approvata"
+  },
+  "SPL001": {
+   "status": "approvata"
+  },
+  "SPL002": {
+   "status": "approvata"
+  },
+  "SPL003": {
+   "status": "approvata"
+  },
+  "SPL005": {
+   "status": "approvata"
+  },
+  "SPL006": {
+   "status": "approvata"
+  },
+  "SPL007": {
+   "status": "approvata"
+  },
+  "SPL009": {
+   "status": "approvata"
+  },
+  "SPL010": {
+   "status": "approvata"
+  },
+  "SPL011": {
+   "status": "approvata"
+  },
+  "SPL012": {
+   "status": "approvata"
+  },
+  "SPL013": {
+   "status": "approvata"
+  },
+  "SPL014": {
+   "status": "approvata"
+  },
+  "SPL015": {
+   "status": "approvata"
+  },
+  "SPL016": {
+   "status": "approvata"
+  },
+  "SPL017": {
+   "status": "approvata"
+  },
+  "SPL018": {
+   "status": "approvata"
+  },
+  "SPL020": {
+   "status": "approvata"
+  },
+  "SPL021": {
+   "status": "approvata"
+  },
+  "SPL023": {
+   "status": "approvata"
+  },
+  "SPL024": {
+   "status": "approvata"
+  },
+  "SPL025": {
+   "status": "approvata"
+  },
+  "SPL026": {
+   "status": "approvata"
+  },
+  "SPL027": {
+   "status": "approvata"
+  },
+  "SPL028": {
+   "status": "approvata"
+  },
+  "SPL029": {
+   "status": "approvata"
+  },
+  "SPL030": {
+   "status": "approvata"
+  },
+  "SPL031": {
+   "status": "approvata"
+  },
+  "SPL032": {
+   "status": "approvata"
+  },
+  "SPL033": {
+   "status": "approvata"
+  },
+  "SPL034": {
+   "status": "approvata"
+  },
+  "SPL035": {
+   "status": "approvata"
+  },
+  "SPL036": {
+   "status": "approvata"
+  },
+  "SPL037": {
+   "status": "approvata"
+  },
+  "SPL038": {
+   "status": "approvata"
+  },
+  "SPL039": {
+   "status": "approvata"
+  },
+  "SPL040": {
+   "status": "approvata"
+  },
+  "SPL041": {
+   "status": "approvata"
+  },
+  "SPL042": {
+   "status": "approvata"
+  },
+  "SPL044": {
+   "status": "approvata"
+  },
+  "SPL045": {
+   "status": "approvata"
+  },
+  "SPL047": {
+   "status": "approvata"
+  },
+  "SPL049": {
+   "status": "approvata"
+  },
+  "SPL050": {
+   "status": "approvata"
+  },
+  "SPL051": {
+   "status": "approvata"
+  },
+  "SPL052": {
+   "status": "approvata"
+  },
+  "SPL053": {
+   "status": "approvata"
+  },
+  "SPL054": {
+   "status": "approvata"
+  },
+  "SPL055": {
+   "status": "approvata"
+  },
+  "SPL056": {
+   "status": "approvata"
+  },
+  "SPL057": {
+   "status": "approvata"
+  },
+  "SPL058": {
+   "status": "approvata"
+  },
+  "SPL059": {
+   "status": "approvata"
+  },
+  "SPL060": {
+   "status": "approvata"
+  },
+  "SPL061": {
+   "status": "approvata"
+  },
+  "SPL062": {
+   "status": "approvata"
+  },
+  "SPL063": {
+   "status": "approvata"
+  },
+  "SPL064": {
+   "status": "approvata"
+  },
+  "SPL065": {
+   "status": "approvata"
+  },
+  "SPL066": {
+   "status": "approvata"
+  },
+  "SPL067": {
+   "status": "approvata"
+  },
+  "SPL068": {
+   "status": "approvata"
+  },
+  "SPL069": {
+   "status": "approvata"
+  },
+  "SPL070": {
+   "status": "approvata"
+  },
+  "SPL071": {
+   "status": "approvata"
+  },
+  "SPL072": {
+   "status": "approvata"
+  },
+  "SPL073": {
+   "status": "approvata"
+  },
+  "SPL074": {
+   "status": "approvata"
+  },
+  "SPL075": {
+   "status": "approvata"
+  },
+  "SPL076": {
+   "status": "approvata"
+  },
+  "SPL077": {
+   "status": "approvata"
+  },
+  "SPL078": {
+   "status": "approvata"
+  },
+  "SPL081": {
+   "status": "approvata"
+  },
+  "SPL082": {
+   "status": "approvata"
+  },
+  "SPL083": {
+   "status": "approvata"
+  },
+  "SPL084": {
+   "status": "approvata"
+  },
+  "SPL085": {
+   "status": "approvata"
+  },
+  "SPL086": {
+   "status": "approvata"
+  },
+  "SPL087": {
+   "status": "approvata"
+  },
+  "SPL088": {
+   "status": "approvata"
+  },
+  "SPL089": {
+   "status": "approvata"
+  },
+  "SPL090": {
+   "status": "approvata"
+  },
+  "SPL091": {
+   "status": "approvata"
+  },
+  "SPL092": {
+   "status": "approvata"
+  },
+  "SPL093": {
+   "status": "approvata"
+  },
+  "SPL094": {
+   "status": "approvata"
+  },
+  "SPL095": {
+   "status": "approvata"
+  },
+  "SPL097": {
+   "status": "approvata"
+  },
+  "SPL098": {
+   "status": "approvata"
+  },
+  "SPL099": {
+   "status": "approvata"
+  },
+  "SPL100": {
+   "status": "approvata"
+  },
+  "SPL102": {
+   "status": "approvata"
+  },
+  "SPL103": {
+   "status": "approvata"
+  },
+  "SPL104": {
+   "status": "approvata"
+  },
+  "SPL105": {
+   "status": "approvata"
+  },
+  "SPL106": {
+   "status": "approvata"
+  },
+  "SPL107": {
+   "status": "approvata"
+  },
+  "SPL108": {
+   "status": "approvata"
+  },
+  "SPL110": {
+   "status": "approvata"
+  },
+  "SPL111": {
+   "status": "approvata"
+  },
+  "SPL112": {
+   "status": "approvata"
+  },
+  "SPL113": {
+   "status": "approvata"
+  },
+  "SPL114": {
+   "status": "approvata"
+  },
+  "SPL115": {
+   "status": "approvata"
+  },
+  "SPL116": {
+   "status": "approvata"
+  },
+  "SPL117": {
+   "status": "approvata"
+  },
+  "SPL118": {
+   "status": "approvata"
+  },
+  "SPL119": {
+   "status": "approvata"
+  },
+  "SPL120": {
+   "status": "approvata"
+  },
+  "SPL121": {
+   "status": "approvata"
+  },
+  "SPL122": {
+   "status": "approvata"
+  },
+  "SPL123": {
+   "status": "approvata"
+  },
+  "SPL124": {
+   "status": "approvata"
+  },
+  "SPL126": {
+   "status": "approvata"
+  },
+  "SPL127": {
+   "status": "approvata"
+  },
+  "SPL128": {
+   "status": "approvata"
+  },
+  "SPL129": {
+   "status": "approvata"
+  },
+  "SPL132": {
+   "status": "approvata"
+  },
+  "SPL133": {
+   "status": "approvata"
+  },
+  "SPL134": {
+   "status": "approvata"
+  },
+  "SPL135": {
+   "status": "approvata"
+  },
+  "SPL136": {
+   "status": "approvata"
+  },
+  "SPL137": {
+   "status": "approvata"
+  },
+  "SPL138": {
+   "status": "approvata"
+  },
+  "SPL139": {
+   "status": "approvata"
+  },
+  "SPL140": {
+   "status": "approvata"
+  },
+  "SPL141": {
+   "status": "approvata"
+  },
+  "SPL144": {
+   "status": "approvata"
+  },
+  "SPL145": {
+   "status": "approvata"
+  },
+  "SPL146": {
+   "status": "approvata"
+  },
+  "SPL148": {
+   "status": "approvata"
+  },
+  "SPL149": {
+   "status": "approvata"
+  },
+  "SPL150": {
+   "status": "approvata"
+  },
+  "SPL151": {
+   "status": "approvata"
+  },
+  "SPL152": {
+   "status": "approvata"
+  },
+  "SPL153": {
+   "status": "approvata"
+  },
+  "SPL154": {
+   "status": "approvata"
+  },
+  "SPL155": {
+   "status": "approvata"
+  },
+  "SPL156": {
+   "status": "approvata"
+  },
+  "SPL157": {
+   "status": "approvata"
+  },
+  "SPL160": {
+   "status": "approvata"
+  },
+  "SPL161": {
+   "status": "approvata"
+  },
+  "SPL162": {
+   "status": "approvata"
+  },
+  "SPL163": {
+   "status": "approvata"
+  },
+  "SPL164": {
+   "status": "approvata"
+  },
+  "SPL165": {
+   "status": "approvata"
+  },
+  "SPL166": {
+   "status": "approvata"
+  },
+  "SPL167": {
+   "status": "approvata"
+  },
+  "SPL169": {
+   "status": "approvata"
+  },
+  "SPL172": {
+   "status": "approvata"
+  },
+  "SPL173": {
+   "status": "approvata"
+  },
+  "SPL174": {
+   "status": "approvata"
+  },
+  "SPL175": {
+   "status": "approvata"
+  },
+  "SPL176": {
+   "status": "approvata"
+  },
+  "SPL177": {
+   "status": "approvata"
+  },
+  "SPL178": {
+   "status": "approvata"
+  },
+  "SPL179": {
+   "status": "approvata"
+  },
+  "SPL180": {
+   "status": "approvata"
+  },
+  "SPL182": {
+   "status": "approvata"
+  },
+  "SPL183": {
+   "status": "approvata"
+  },
+  "SPL184": {
+   "status": "approvata"
+  },
+  "SPL185": {
+   "status": "approvata"
+  },
+  "SPL186": {
+   "status": "approvata"
+  },
+  "SPL187": {
+   "status": "approvata"
+  },
+  "SPL188": {
+   "status": "approvata"
+  },
+  "SPL189": {
+   "status": "approvata"
+  },
+  "SPL190": {
+   "status": "approvata"
+  },
+  "SPL191": {
+   "status": "approvata"
+  },
+  "SPL192": {
+   "status": "approvata"
+  },
+  "SPL194": {
+   "status": "approvata"
+  },
+  "SPL195": {
+   "status": "approvata"
+  },
+  "SPL196": {
+   "status": "approvata"
+  },
+  "SPL197": {
+   "status": "approvata"
+  },
+  "SPL198": {
+   "status": "approvata"
+  },
+  "SPL199": {
+   "status": "approvata"
+  },
+  "SPL200": {
+   "status": "approvata"
+  },
+  "SPL201": {
+   "status": "approvata"
+  },
+  "SPL202": {
+   "status": "approvata"
+  },
+  "SPL203": {
+   "status": "approvata"
+  },
+  "SPL204": {
+   "status": "approvata"
+  },
+  "SPL205": {
+   "status": "approvata"
+  },
+  "SPL211": {
+   "status": "approvata"
+  },
+  "SPL212": {
+   "status": "approvata"
+  },
+  "SPL213": {
+   "status": "approvata"
+  },
+  "SPL214": {
+   "status": "approvata"
+  },
+  "SPL215": {
+   "status": "approvata"
+  },
+  "SPL216": {
+   "status": "approvata"
+  },
+  "SPL217": {
+   "status": "approvata"
+  },
+  "SPL218": {
+   "status": "approvata"
+  },
+  "SPL219": {
+   "status": "approvata"
+  },
+  "SPL220": {
+   "status": "approvata"
+  },
+  "SPL221": {
+   "status": "approvata"
+  },
+  "SPL222": {
+   "status": "approvata"
+  },
+  "SPL224": {
+   "status": "approvata"
+  },
+  "SPL225": {
+   "status": "approvata"
+  },
+  "SPL226": {
+   "status": "approvata"
+  },
+  "SPL227": {
+   "status": "approvata"
+  },
+  "SPL228": {
+   "status": "approvata"
+  },
+  "SPL229": {
+   "status": "approvata"
+  },
+  "SPL230": {
+   "status": "approvata"
+  },
+  "SPL231": {
+   "status": "approvata"
+  },
+  "SPL232": {
+   "status": "approvata"
+  },
+  "SPL233": {
+   "status": "approvata"
+  },
+  "SPL234": {
+   "status": "approvata"
+  },
+  "SPL235": {
+   "status": "approvata"
+  },
+  "SPL236": {
+   "status": "approvata"
+  },
+  "SPL237": {
+   "status": "approvata"
+  },
+  "SPL240": {
+   "status": "approvata"
+  },
+  "SPL241": {
+   "status": "approvata"
+  },
+  "SPL242": {
+   "status": "approvata"
+  },
+  "SPL243": {
+   "status": "approvata"
+  },
+  "SPL244": {
+   "status": "approvata"
+  },
+  "SPL245": {
+   "status": "approvata"
+  },
+  "SPL246": {
+   "status": "approvata"
+  },
+  "SPL247": {
+   "status": "approvata"
+  },
+  "SPL248": {
+   "status": "approvata"
+  },
+  "SPL250": {
+   "status": "approvata"
+  },
+  "SPL251": {
+   "status": "approvata"
+  },
+  "SPL254": {
+   "status": "approvata"
+  },
+  "SPL255": {
+   "status": "approvata"
+  },
+  "SPL257": {
+   "status": "approvata"
+  },
+  "SPL258": {
+   "status": "approvata"
+  },
+  "SPL259": {
+   "status": "approvata"
+  },
+  "SPL260": {
+   "status": "approvata"
+  },
+  "SPL262": {
+   "status": "approvata"
+  },
+  "SPL263": {
+   "status": "approvata"
+  },
+  "SPL264": {
+   "status": "approvata"
+  },
+  "SPL265": {
+   "status": "approvata"
+  },
+  "SPL267": {
+   "status": "approvata"
+  },
+  "SPL269": {
+   "status": "approvata"
+  },
+  "SPL270": {
+   "status": "approvata"
+  },
+  "SPL271": {
+   "status": "approvata"
+  },
+  "SPL272": {
+   "status": "approvata"
+  },
+  "SPL274": {
+   "status": "approvata"
+  },
+  "SPL275": {
+   "status": "approvata"
+  },
+  "SPL276": {
+   "status": "approvata"
+  },
+  "SPL277": {
+   "status": "approvata"
+  },
+  "SPL278": {
+   "status": "approvata"
+  },
+  "SPL279": {
+   "status": "approvata"
+  },
+  "SPL280": {
+   "status": "approvata"
+  },
+  "SPL281": {
+   "status": "approvata"
+  },
+  "SPL282": {
+   "status": "approvata"
+  },
+  "SPL283": {
+   "status": "approvata"
+  },
+  "SPL284": {
+   "status": "approvata"
+  },
+  "SPL285": {
+   "status": "approvata"
+  },
+  "SPL286": {
+   "status": "approvata"
+  },
+  "SPL287": {
+   "status": "approvata"
+  },
+  "SPL288": {
+   "status": "approvata"
+  },
+  "SPL289": {
+   "status": "approvata"
+  },
+  "SPL290": {
+   "status": "approvata"
+  },
+  "SPL291": {
+   "status": "approvata"
+  },
+  "SPL292": {
+   "status": "approvata"
+  },
+  "SPL294": {
+   "status": "approvata"
+  },
+  "SPL296": {
+   "status": "approvata"
+  },
+  "SPL297": {
+   "status": "approvata"
+  },
+  "SPL298": {
+   "status": "approvata"
+  },
+  "SPL299": {
+   "status": "approvata"
+  },
+  "SPL300": {
+   "status": "approvata"
+  },
+  "SPL301": {
+   "status": "approvata"
+  },
+  "SPL302": {
+   "status": "approvata"
+  },
+  "SPL303": {
+   "status": "approvata"
+  },
+  "SPL304": {
+   "status": "approvata"
+  },
+  "SPL305": {
+   "status": "approvata"
+  },
+  "SPL306": {
+   "status": "approvata"
+  },
+  "SPL307": {
+   "status": "approvata"
+  },
+  "SPL308": {
+   "status": "approvata"
+  },
+  "SPL309": {
+   "status": "approvata"
+  },
+  "SPL310": {
+   "status": "approvata"
+  },
+  "SPL311": {
+   "status": "approvata"
+  },
+  "SPL313": {
+   "status": "approvata"
+  },
+  "SPL314": {
+   "status": "approvata"
+  },
+  "SPL315": {
+   "status": "approvata"
+  },
+  "SPL316": {
+   "status": "approvata"
+  },
+  "SPL317": {
+   "status": "approvata"
+  },
+  "SPL318": {
+   "status": "approvata"
+  },
+  "SPL319": {
+   "status": "approvata"
+  },
+  "SPL320": {
+   "status": "approvata"
+  },
+  "SPL321": {
+   "status": "approvata"
+  },
+  "SPL322": {
+   "status": "approvata"
+  },
+  "SPL323": {
+   "status": "approvata"
+  },
+  "SPL324": {
+   "status": "approvata"
+  },
+  "SPL325": {
+   "status": "approvata"
+  },
+  "SPL326": {
+   "status": "approvata"
+  },
+  "SPL327": {
+   "status": "approvata"
+  },
+  "SPL328": {
+   "status": "approvata"
+  },
+  "SPL329": {
+   "status": "approvata"
+  },
+  "SPL330": {
+   "status": "approvata"
+  },
+  "SPL331": {
+   "status": "approvata"
+  },
+  "SPL332": {
+   "status": "approvata"
+  },
+  "SPL333": {
+   "status": "approvata"
+  },
+  "SPL334": {
+   "status": "approvata"
+  },
+  "SPL335": {
+   "status": "approvata"
+  },
+  "SPL336": {
+   "status": "approvata"
+  },
+  "SPL337": {
+   "status": "approvata"
+  },
+  "SPL339": {
+   "status": "approvata"
+  },
+  "SPL340": {
+   "status": "approvata"
+  },
+  "SPL341": {
+   "status": "approvata"
+  },
+  "SPL342": {
+   "status": "approvata"
+  },
+  "SPL343": {
+   "status": "approvata"
+  },
+  "SPL344": {
+   "status": "approvata"
+  },
+  "SPL345": {
+   "status": "approvata"
+  },
+  "SPL346": {
+   "status": "approvata"
+  },
+  "SPL347": {
+   "status": "approvata"
+  },
+  "SPL348": {
+   "status": "approvata"
+  },
+  "SPL349": {
+   "status": "approvata"
+  },
+  "SPL350": {
+   "status": "approvata"
+  },
+  "SPL351": {
+   "status": "approvata"
+  },
+  "SPL352": {
+   "status": "approvata"
+  },
+  "SPL353": {
+   "status": "approvata"
+  },
+  "SPL354": {
+   "status": "approvata"
+  },
+  "SPL355": {
+   "status": "approvata"
+  },
+  "SPL356": {
+   "status": "approvata"
+  },
+  "SPL357": {
+   "status": "approvata"
+  }
+ }
 }

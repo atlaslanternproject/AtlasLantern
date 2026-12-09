@@ -1031,3 +1031,22 @@ Piano dei sotto-passi:
 6. Aspetto > Riduci animazioni: la mappa sta ferma e i luoghi si aprono con una dissolvenza.
 7. Aspetto > "Home a elenco": al posto della mappa cinque card con gli stessi luoghi.
 8. Testo al 130 % (o 200 % del telefono): le etichette restano leggibili e non si coprono.
+
+### v0.61.0 — Testi ufficiali SRD 5.2.1 (italiano e inglese)
+- Valutazione: i testi c'erano solo in inglese e in parte. Nessun modulo nuovo nell'app: cambiano i dati (sorgenti → `tool/build_compendium.dart` → pacchetti), l'attribuzione nei Crediti, il controllo dei nomi non SRD e un'uscita sicura dalla Revisione. Script di estrazione (fuori dal repository): `risorse/database/estrazione_srd/`.
+- **339 incantesimi e 15 condizioni** con testo italiano e inglese presi dai PDF ufficiali, senza tradurre nulla (grassetti, corsivi e tabelle compresi). Tutte le voci SRD approvate (come chiesto): gli utenti vedono tutto il compendio.
+- Nomi: il nostro nome italiano resta il principale, quello SRD diverso è un alias cercabile (Capanna, Salto); 4 refusi corretti; 3 incantesimi che sono nell'SRD spostati dal pacchetto privato al pubblico. Tabella: `docs/decisioni/SRD-NOMI.md`. Da confermare: DA-CONFERMARE 21.
+- Crediti: attribuzione CC-BY-4.0 italiana e inglese, esattamente come nei PDF.
+- Controllo dei pacchetti: i nomi dei maghi non passano; "Otto raggi" (otto = 8) sì.
+- Revisione: se non ci sono altre bozze e la scheda era aperta da un link diretto, torna alla lista invece di dare errore.
+- FAQ 18 aggiornata, FAQ 26 nuova (perché un incantesimo ha due nomi).
+
+### Prove da fare (testi SRD)
+1. Biblioteca > Incantesimi > Palla di fuoco: testo italiano completo, niente "Testo italiano in arrivo".
+2. Cambia lingua in inglese: lo stesso incantesimo ha il testo inglese ufficiale.
+3. Cerca "Capanna": esce Piccolo rifugio. Cerca "Tiny Hut": stesso risultato.
+4. Cerca "Mano arcana": c'è, anche senza essere nel gruppo.
+5. Apri un incantesimo con una tabella (es. Spruzzo prismatico): la tabella si legge bene.
+6. Biblioteca > Condizioni > Prono: testo italiano dell'SRD.
+7. Impostazioni > Informazioni > Crediti: le due attribuzioni CC-BY (italiano e inglese).
+8. Domande frequenti: c'è la nuova domanda sui due nomi.

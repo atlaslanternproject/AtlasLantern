@@ -43,9 +43,8 @@ class CompendiumPack {
       };
 }
 
-/// Attribuzione dell'SRD 5.2 (testo richiesto dalla licenza CC-BY-4.0, in inglese).
+/// Attribuzione dell'SRD 5.2.1 (testo richiesto dalla licenza CC-BY-4.0), copiata esattamente
+/// dalle "Legal Information" del PDF inglese (09/12/2026). Il nome resta srd52Attribution.
+/// La versione italiana è nei Crediti (infoCreditsBody).
 const String srd52Attribution =
-    'This work includes material from the System Reference Document 5.2 ("SRD 5.2") by '
-    'Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is '
-    'licensed under the Creative Commons Attribution 4.0 International License, available at '
-    'https://creativecommons.org/licenses/by/4.0/legalcode.';
+    'This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.';

@@ -2054,7 +2054,7 @@ abstract class AppLocalizations {
   /// No description provided for @infoCreditsBody.
   ///
   /// In en, this message translates to:
-  /// **'AtlasLantern is forged by a small company of players for their own table.\n\nIdea, design, logo and icons: Team AtlasLantern.\n\nRules: this work includes material from the System Reference Document 5.2 (\"SRD 5.2\") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/legalcode).\n\nAtlasLantern is not affiliated with or endorsed by Wizards of the Coast.\n\n3D dice: \"Dungeons and Dragons Dice Set\" by JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, CC Attribution 4.0 license (https://creativecommons.org/licenses/by/4.0/). Modified for AtlasLantern (colours and numbers).\n\nFonts: Alegreya, Cinzel and Lexend, SIL Open Font License 1.1.\n\nMade with Flutter and Firebase; the libraries used are listed in Licenses.'**
+  /// **'AtlasLantern is forged by a small company of players for their own table.\n\nIdea, design, logo and icons: Team AtlasLantern.\n\nRules (CC-BY-4.0):\nQuest\'opera include materiale tratto dal System Reference Document 5.2.1 (\"SRD 5.2.1\") di Wizards of the Coast LLC, disponibile all\'indirizzo https://www.dndbeyond.com/srd. Il SRD 5.2.1 è concesso in licenza ai sensi della licenza di attribuzione 4.0 Internazionale di Creative Commons, disponibile all\'indirizzo https://creativecommons.org/licenses/by/4.0/legalcode.\nThis work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.\n\nAtlasLantern is not affiliated with or endorsed by Wizards of the Coast.\n\n3D dice: \"Dungeons and Dragons Dice Set\" by JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, CC Attribution 4.0 license (https://creativecommons.org/licenses/by/4.0/). Modified for AtlasLantern (colours and numbers).\n\nFonts: Alegreya, Cinzel and Lexend, SIL Open Font License 1.1.\n\nMade with Flutter and Firebase; the libraries used are listed in Licenses.'**
   String get infoCreditsBody;
 
   /// No description provided for @infoLicenses.
@@ -2642,7 +2642,7 @@ abstract class AppLocalizations {
   /// No description provided for @compItalianComing.
   ///
   /// In en, this message translates to:
-  /// **'Italian text coming soon. Meanwhile, here is the SRD 5.2 English text:'**
+  /// **'Italian text coming soon. Meanwhile, here is the SRD 5.2.1 English text:'**
   String get compItalianComing;
 
   /// No description provided for @compTextComing.
@@ -3320,7 +3320,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA18.
   ///
   /// In en, this message translates to:
-  /// **'The compendium is being prepared: it already contains the 336 spells and 15 conditions of the SRD 5.2, but each entry is checked by hand before it appears. Entries will arrive little by little, even offline. Italian texts are written by us: until they are ready you will see the official English text.'**
+  /// **'The compendium holds the 339 spells and 15 conditions of the SRD 5.2.1, with the official Italian and English text, even offline. Search by our name, the SRD name or the English name.'**
   String get faqA18;
 
   /// No description provided for @faqQ19.
@@ -3406,6 +3406,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Each place opens a part of the app: the Tavern your characters, the Library the compendium, the Game table your campaigns, the Forge the dice and the Tower the settings. Tap the place or its name. At the top you find your portrait, the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Appearance > \"Home as a list\".'**
   String get faqA25;
+
+  /// No description provided for @faqQ26.
+  ///
+  /// In en, this message translates to:
+  /// **'Why can some spells be found under another name too?'**
+  String get faqQ26;
+
+  /// No description provided for @faqA26.
+  ///
+  /// In en, this message translates to:
+  /// **'We use our own Italian name, but the official SRD 5.2.1 text sometimes uses a different one (for example Piccolo rifugio, called \"Capanna\" in the Italian SRD). You can search with either name, and with the English one too: you always find the same entry.'**
+  String get faqA26;
 
   /// No description provided for @mascotName.
   ///

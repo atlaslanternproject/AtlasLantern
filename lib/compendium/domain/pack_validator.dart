@@ -25,8 +25,9 @@ const Map<String, List<String>> requiredData = {
 };
 
 /// Nomi propri fuori dall'SRD (product identity): vietati nei pacchetti pubblici.
+/// "Otto" solo come nome ("Otto's", "di Otto"): in italiano "Otto raggi" è il numero 8 (09/12/2026).
 final RegExp nonSrdNames = RegExp(
-    r'\b(Tenser|Tasha|Melf|Leomund|Mordenkainen|Bigby|Otiluke|Rary|Drawmij|Evard|Nystul|Otto|Snilloc|Aganazzar|Maximilian|Abi-Dalzim)\b');
+    r"\b(Tenser|Tasha|Melf|Leomund|Mordenkainen|Bigby|Otiluke|Rary|Drawmij|Evard|Nystul|Snilloc|Aganazzar|Maximilian|Abi-Dalzim)\b|\bOtto['’]s\b|\bdi Otto\b");
 
 final RegExp _link = RegExp(r'\[\[([A-Z]{3}\d{3})\]\]');
 

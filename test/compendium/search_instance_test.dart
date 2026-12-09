@@ -37,6 +37,12 @@ void main() {
       expect(idx.search('paralizato').map((e) => e.id), contains('CND009'));
     });
 
+    test('nomi SRD diversi dal nostro: alias cercabili (09/12/2026)', () {
+      expect(idx.search('capanna').first.id, 'SPL133'); // Piccolo rifugio
+      expect(idx.search('tiny hut').first.id, 'SPL133');
+      expect(idx.search('mano arcana').first.id, 'SPL244');
+    });
+
     test('alias scritti a mano', () {
       const e = CompendiumEntry(
           id: 'SPL999', slug: 'spell.x', type: 'spell', source: EntrySource.srd52,
@@ -47,8 +53,9 @@ void main() {
   });
 
   test('l\'app normale vede solo le approvate', () {
-    expect(data.visible(includeDrafts: false), isEmpty); // oggi tutte bozze
-    expect(data.visible(includeDrafts: true).length, 351);
+    // 09/12/2026: tutte le voci SRD sono approvate (decisione del proprietario).
+    expect(data.visible(includeDrafts: false).length, 354);
+    expect(data.visible(includeDrafts: true).length, 354);
   });
 
   group('istanze', () {
@@ -78,7 +85,7 @@ void main() {
     test('pacchetto salvato rovinato: si usa quello dell\'app', () async {
       final store = MemoryPackStore()..packs['spells'] = '{rotto';
       final d = await CompendiumRepository(loadAsset: _asset, store: store).load();
-      expect(d.byId.length, 351);
+      expect(d.byId.length, 354);
     });
 
     test('aggiornamento: solo se sha256 giusto e al massimo una volta al giorno', () async {

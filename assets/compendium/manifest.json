@@ -2,15 +2,15 @@
  "packs": {
   "conditions": {
    "file": "conditions_srd.json",
-   "version": 1,
-   "sha256": "ecdca609b4c371d0c1f06448c49feb1338463c6b524d1917a1d4d4ff16668d21",
+   "version": 2,
+   "sha256": "f7472fc6992c04ea9b3754ae380c832d491c0cfa492ccd9c26e54cf8d21c0b2c",
    "entries": 15
   },
   "spells": {
    "file": "spells_srd.json",
-   "version": 2,
-   "sha256": "73f6b35df7ca0e12e6806fbae012d345f4cdd3b807824e2ec841f9b244b8fbd2",
-   "entries": 336
+   "version": 3,
+   "sha256": "35a649685869c51d279376620786b7387dcb0b0a4af43117fee70e2e0b67e49a",
+   "entries": 339
   }
  }
 }

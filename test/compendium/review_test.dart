@@ -1,10 +1,11 @@
 // Test della Revisione compendio: stato effettivo, filtri, "prossima voce",
 // revisioni salvate ed esportate nel formato di reviews.json, unione nello script,
-// scheda con "testo italiano in arrivo" + testo inglese e pulsante Approva.
+// scheda con il testo italiano dell'SRD 5.2.1 e pulsante Approva.
 import 'dart:convert';
 import 'dart:io';
 import 'package:atlaslantern_flutter/app/app_routes.dart';
 import 'package:atlaslantern_flutter/compendium/data/compendium_repository.dart';
+import 'package:atlaslantern_flutter/compendium/domain/compendium_entry.dart';
 import 'package:atlaslantern_flutter/compendium/data/pack_store.dart';
 import 'package:atlaslantern_flutter/compendium/data/review_store.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/review/review_entry_page.dart';
@@ -30,7 +31,8 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   test('filtri e prossima voce da rivedere', () {
-    final all = sortedEntries(data.byId.values);
+    // Dal 09/12/2026 le voci SRD sono approvate: la revisione si prova su una copia in bozza.
+    final all = sortedEntries(data.byId.values.map((e) => e.copyWith(status: EntryStatus.bozza)));
     final a = all[0].id, b = all[1].id, c = all[2].id;
     final local = {
       a: EntryReview(status: reviewApproved, at: DateTime(2026, 12, 8)),
@@ -39,7 +41,7 @@ void main() {
     expect(effectiveStatus(all[0], local), reviewApproved);
     expect(effectiveStatus(all[2], local), isNull);
     expect(all.where((e) => matchesFilter(e, local, ReviewFilter.toFix)).single.id, b);
-    expect(all.where((e) => matchesFilter(e, local, ReviewFilter.toReview)).length, 349);
+    expect(all.where((e) => matchesFilter(e, local, ReviewFilter.toReview)).length, all.length - 2);
     expect(nextToReview(all, local, a), c);
     expect(nextToReview(all, local, all.last.id), all.firstWhere((e) => !local.containsKey(e.id)).id);
   });
@@ -60,7 +62,7 @@ void main() {
     dir.deleteSync(recursive: true);
   });
 
-  testWidgets('scheda: testo italiano in arrivo + inglese SRD, Approva salva', (tester) async {
+  testWidgets("scheda: testo italiano dell'SRD 5.2.1, Approva salva", (tester) async {
     tester.view.physicalSize = const Size(1200, 4000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -88,8 +90,8 @@ void main() {
     ));
     await tester.pumpAndSettle();
     expect(find.text('Palla di fuoco'), findsWidgets);
-    expect(find.textContaining('Testo italiano in arrivo'), findsOneWidget);
-    expect(find.textContaining('A bright streak flashes', findRichText: true), findsOneWidget);
+    expect(find.textContaining('Testo italiano in arrivo'), findsNothing);
+    expect(find.textContaining('Una scia di luce brillante', findRichText: true), findsOneWidget);
     expect(find.textContaining('Invocazione', findRichText: true), findsOneWidget); // scuola tradotta
     expect(find.textContaining('45 m', findRichText: true), findsOneWidget); // 150 ft in metri
     await tester.ensureVisible(find.text('Approva'));
@@ -97,8 +99,7 @@ void main() {
     await tester.pump();
     expect(c.read(compendiumReviewsProvider)['SPL162']?.status, reviewApproved);
     await tester.pumpAndSettle();
-    // "Una voce alla volta": si apre da sola la prossima bozza in ordine di codice.
-    final next = sortedEntries(data.byId.values).firstWhere((e) => e.id.compareTo('SPL162') > 0);
-    expect(find.text(next.name['it']!), findsWidgets);
+    // "Una voce alla volta" (prossima bozza) è provato sopra con nextToReview: dal 09/12/2026
+    // nei pacchetti veri non ci sono più bozze da aprire.
   });
 }

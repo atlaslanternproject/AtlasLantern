@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.61.0",
+      "date": "2026-12-09",
+      "it": [
+        "Compendio con i testi ufficiali dell'SRD 5.2.1: 339 incantesimi e 15 condizioni in italiano e in inglese.",
+        "Puoi cercare un incantesimo anche con il nome dell'SRD o con quello inglese (per esempio \"Capanna\" trova Piccolo rifugio).",
+        "Crediti: attribuzione CC-BY in italiano e in inglese."
+      ],
+      "en": [
+        "Compendium with the official SRD 5.2.1 texts: 339 spells and 15 conditions in Italian and English.",
+        "You can also search a spell by its SRD name or its English name (for example \"Capanna\" finds Piccolo rifugio).",
+        "Credits: CC-BY attribution in Italian and English."
+      ]
+    },
+    {
       "version": "0.60.0",
       "date": "2026-12-09",
       "it": [

@@ -1030,7 +1030,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get infoCreditsSubtitle => 'Chi ha forgiato AtlasLantern';
 
   @override
-  String get infoCreditsBody => 'AtlasLantern è forgiata da una piccola compagnia di giocatori per il proprio tavolo.\n\nIdea, progetto, logo e icone: Team AtlasLantern.\n\nRegole: questo lavoro include materiale dal System Reference Document 5.2 (\"SRD 5.2\") di Wizards of the Coast LLC, disponibile su https://www.dndbeyond.com/srd. L\'SRD 5.2 è concesso con licenza Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/legalcode).\n\nAtlasLantern non è affiliata con Wizards of the Coast né approvata da loro.\n\nDadi 3D: \"Dungeons and Dragons Dice Set\" di JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, licenza CC Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Modificati per AtlasLantern (colori e numeri).\n\nCaratteri: Alegreya, Cinzel e Lexend, licenza SIL Open Font License 1.1.\n\nRealizzata con Flutter e Firebase; le librerie usate sono elencate in Licenze.';
+  String get infoCreditsBody => 'AtlasLantern è forgiata da una piccola compagnia di giocatori per il proprio tavolo.\n\nIdea, progetto, logo e icone: Team AtlasLantern.\n\nRegole (CC-BY-4.0):\nQuest\'opera include materiale tratto dal System Reference Document 5.2.1 (\"SRD 5.2.1\") di Wizards of the Coast LLC, disponibile all\'indirizzo https://www.dndbeyond.com/srd. Il SRD 5.2.1 è concesso in licenza ai sensi della licenza di attribuzione 4.0 Internazionale di Creative Commons, disponibile all\'indirizzo https://creativecommons.org/licenses/by/4.0/legalcode.\nThis work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.\n\nAtlasLantern non è affiliata con Wizards of the Coast né approvata da loro.\n\nDadi 3D: \"Dungeons and Dragons Dice Set\" di JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, licenza CC Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Modificati per AtlasLantern (colori e numeri).\n\nCaratteri: Alegreya, Cinzel e Lexend, licenza SIL Open Font License 1.1.\n\nRealizzata con Flutter e Firebase; le librerie usate sono elencate in Licenze.';
 
   @override
   String get infoLicenses => 'Licenze';
@@ -1372,7 +1372,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get groupErrGeneric => 'La lista non si è aggiornata, forse per la connessione: controlla internet e riprova.';
 
   @override
-  String get compItalianComing => 'Testo italiano in arrivo. Intanto ecco il testo inglese dell\'SRD 5.2:';
+  String get compItalianComing => 'Testo italiano in arrivo. Intanto ecco il testo inglese dell\'SRD 5.2.1:';
 
   @override
   String get compTextComing => 'Testo in arrivo.';
@@ -1835,7 +1835,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ18 => 'Dove trovo incantesimi e condizioni?';
 
   @override
-  String get faqA18 => 'Il compendio è in preparazione: contiene già i 336 incantesimi e le 15 condizioni dell\'SRD 5.2, ma ogni voce viene controllata a mano prima di comparire. Le voci arriveranno poco alla volta, anche senza connessione. I testi in italiano vengono scritti da noi: finché mancano vedrai il testo inglese ufficiale.';
+  String get faqA18 => 'Nel compendio trovi i 339 incantesimi e le 15 condizioni dell\'SRD 5.2.1, con il testo ufficiale in italiano e in inglese, anche senza connessione. Cerca con il nostro nome, con il nome dell\'SRD o con quello inglese.';
 
   @override
   String get faqQ19 => 'Posso cambiare lo stile dell\'app con quello della mia classe?';
@@ -1878,6 +1878,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA25 => 'Ogni luogo apre una parte dell\'app: la Taverna i personaggi, la Biblioteca il compendio, il Tavolo da gioco le campagne, la Fucina i dadi e la Torre le impostazioni. Tocca il luogo o il suo nome. In alto trovi il tuo ritratto, la prossima sessione e \"Continua\", che riapre l\'ultima pagina. Se preferisci un elenco, accendi Aspetto > \"Home a elenco\".';
+
+  @override
+  String get faqQ26 => 'Perché alcuni incantesimi si trovano anche con un altro nome?';
+
+  @override
+  String get faqA26 => 'Usiamo il nostro nome italiano, ma il testo ufficiale dell\'SRD 5.2.1 a volte ne usa uno diverso (per esempio Piccolo rifugio, che nell\'SRD si chiama \"Capanna\"). Puoi cercare con tutti e due i nomi, e anche con il nome inglese: trovi sempre la stessa voce.';
 
   @override
   String get mascotName => 'Lucien';

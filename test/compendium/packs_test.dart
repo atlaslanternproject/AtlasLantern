@@ -47,8 +47,8 @@ void main() {
     }
   });
 
-  test('336 incantesimi SRD e 15 condizioni con ID = icone', () {
-    expect(_read('spells_srd.json').entries.length, 336);
+  test('339 incantesimi SRD e 15 condizioni con ID = icone', () {
+    expect(_read('spells_srd.json').entries.length, 339);
     final c = _read('conditions_srd.json').entries;
     expect(c.length, 15);
     for (final e in c) {
