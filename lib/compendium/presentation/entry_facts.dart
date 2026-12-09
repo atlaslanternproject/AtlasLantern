@@ -3,7 +3,7 @@
 // metri o piedi da AtlasFormats), componenti, durata, concentrazione, rituale.
 // Condizioni: codici degli effetti (per ora visibili solo in modalità sviluppatore).
 // Fondamenta (F1, 09/12/2026): sigla della caratteristica, caratteristica di un'abilità,
-// valore di una moneta in monete di rame.
+// valore di una moneta in monete di rame. Regole REG (F2): fonte, cartella, test collegato.
 // Valori ancora in inglese nei dati (es. durata "1 minute"): si traducono quando si
 // scrivono i testi italiani.
 import 'package:flutter/material.dart';
@@ -23,6 +23,12 @@ List<(String, String)> entryFacts(AppLocalizations l10n, CompendiumEntry e, Atla
     case 'skill':
       final a = '${d['ability']}';
       return [(l10n.compTypeName('ability'), '${l10n.ruleAbilityName(a)} (${l10n.ruleAbilityAbbr(a)})')];
+    case 'rule':
+      return [
+        (l10n.compRuleSource, l10n.compRuleSourcePage((d['page'] as num?)?.toInt() ?? 0)),
+        (l10n.compRuleFolder, '${d['folder']}'),
+        (l10n.compRuleTest, '${d['test']}'),
+      ];
     case 'coin':
       return [(l10n.compCoinValue, '${d['valueCp']} ${l10n.ruleCoinAbbr('MON001')}')];
   }

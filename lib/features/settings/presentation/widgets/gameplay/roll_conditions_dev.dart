@@ -10,7 +10,7 @@ import '../../../../../compendium/providers/compendium_providers.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
-import '../../../../../rules/conditions.dart';
+import '../../../../../rules/rules.dart';
 
 class RollConditionsDev extends ConsumerWidget {
   const RollConditionsDev({super.key, required this.selected, required this.onChanged});

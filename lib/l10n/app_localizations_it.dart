@@ -1486,6 +1486,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get compCoinValue => 'Valore';
 
   @override
+  String get compRuleSource => 'Fonte';
+
+  @override
+  String compRuleSourcePage(int page) {
+    return 'SRD 5.2.1, p. $page (inglese)';
+  }
+
+  @override
+  String get compRuleFolder => 'Cartella del motore';
+
+  @override
+  String get compRuleTest => 'Test collegato';
+
+  @override
   String get compYes => 'Sì';
 
   @override
@@ -2077,6 +2091,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA32 => 'Le basi del gioco prese dall\'SRD 5.2.1: le sei caratteristiche (con la sigla, es. FOR · Forza), le 18 abilità con la loro caratteristica, i 13 tipi di danno e le 5 monete con il loro valore. Ogni tipo di danno ha un colore e un simbolo suo, così si riconosce anche senza distinguere i colori. Compaiono quando il proprietario le ha approvate nella revisione.';
+
+  @override
+  String get faqQ33 => 'Come fa Atlas a fare i conti delle regole?';
+
+  @override
+  String get faqA33 => 'Ogni regola del gioco ha un suo codice (es. REG002 = modificatore di caratteristica), un suo file nel programma e una prova automatica che controlla l\'esempio dell\'SRD 5.2.1. Nella Biblioteca, sezione Regole, ogni regola dice la formula, un esempio e la pagina dell\'SRD. Atlas avvisa ma non decide: il DM ha sempre l\'ultima parola.';
 
   @override
   String get mascotName => 'Lucien';

@@ -1,11 +1,6 @@
 // Test del Motore di base 2: danni, resistenze, PF, tiri contro la morte, riposi
 // (lib/rules/damage.dart, resistance.dart, hit_points.dart, death_saves.dart, rest.dart).
-import 'package:atlaslantern_flutter/rules/damage.dart';
-import 'package:atlaslantern_flutter/rules/death_saves.dart';
-import 'package:atlaslantern_flutter/rules/explain.dart';
-import 'package:atlaslantern_flutter/rules/hit_points.dart';
-import 'package:atlaslantern_flutter/rules/resistance.dart';
-import 'package:atlaslantern_flutter/rules/rest.dart';
+import 'package:atlaslantern_flutter/rules/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

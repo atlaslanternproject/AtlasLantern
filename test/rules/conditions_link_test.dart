@@ -4,9 +4,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:atlaslantern_flutter/compendium/domain/compendium_pack.dart';
 import 'package:atlaslantern_flutter/compendium/domain/condition_effects.dart';
-import 'package:atlaslantern_flutter/rules/advantage.dart';
-import 'package:atlaslantern_flutter/rules/conditions.dart';
-import 'package:atlaslantern_flutter/rules/d20_test.dart';
+import 'package:atlaslantern_flutter/rules/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

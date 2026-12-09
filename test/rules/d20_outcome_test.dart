@@ -1,9 +1,6 @@
 // Test del Motore di base: vantaggio/svantaggio, prova d20, successo/fallimento,
 // passaggi spiegati (lib/rules/advantage.dart, d20_test.dart, outcome.dart, explain.dart).
-import 'package:atlaslantern_flutter/rules/advantage.dart';
-import 'package:atlaslantern_flutter/rules/d20_test.dart';
-import 'package:atlaslantern_flutter/rules/explain.dart';
-import 'package:atlaslantern_flutter/rules/outcome.dart';
+import 'package:atlaslantern_flutter/rules/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -6,7 +6,7 @@ import 'package:atlaslantern_flutter/core/dice/dice_roll_format.dart';
 import 'package:atlaslantern_flutter/core/dice/dice_service.dart';
 import 'package:atlaslantern_flutter/core/dice/dice_type.dart';
 import 'package:atlaslantern_flutter/features/settings/domain/roll_history_entry.dart';
-import 'package:atlaslantern_flutter/rules/advantage.dart';
+import 'package:atlaslantern_flutter/rules/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

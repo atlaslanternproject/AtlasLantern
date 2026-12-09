@@ -130,4 +130,3 @@ class CategoryTile extends StatelessWidget {
     );
   }
 }
-

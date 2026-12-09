@@ -2,9 +2,7 @@
 // Il motore (lib/rules/conditions.dart) conosce i codici; i dati di quali effetti
 // ha ogni condizione stanno nel compendio. Questo file li collega.
 // Solo Dart puro.
-import '../../rules/advantage.dart';
-import '../../rules/conditions.dart';
-import '../../rules/d20_test.dart';
+import '../../rules/rules.dart';
 import 'compendium_entry.dart';
 
 /// Effetti di ogni condizione dalle voci di tipo 'condition' (codici sconosciuti saltati).

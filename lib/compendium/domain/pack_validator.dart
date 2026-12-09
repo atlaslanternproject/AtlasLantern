@@ -21,6 +21,8 @@ const Map<String, List<String>> idPrefixes = {
   'skill': ['ABL'],
   'damage_type': ['DMG'],
   'coin': ['MON'],
+  // Regole del motore (F2): una voce per file regNNN_*.dart.
+  'rule': ['REG'],
 };
 
 /// Campi obbligatori in `data` per tipo.
@@ -31,6 +33,7 @@ const Map<String, List<String>> requiredData = {
   'skill': ['code', 'ability'],
   'damage_type': ['code'],
   'coin': ['code', 'valueCp'],
+  'rule': ['folder', 'file', 'page', 'test'],
 };
 
 /// Nomi propri fuori dall'SRD (product identity): vietati nei pacchetti pubblici.

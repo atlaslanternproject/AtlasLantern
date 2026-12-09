@@ -421,3 +421,16 @@ test/rules/oggetti/obj003_acciarino_e_pietra_focaia_test.dart
 - **Tipi di danno**: colore + simbolo (goccia acido, martello contundente, fiocco freddo, fiamma fuoco, scintille forza, fulmine, cuore spezzato necrotico, freccia perforante, provetta veleno, testa psichico, sole radioso, forbici tagliente, onde sonore tuono). Contrasto minimo 5,1 (richiesto 4,5) in tutti gli stili, tavolozze e alto contrasto.
 - **Nomi delle funzioni del motore**: restano quelli di oggi (abilityModifier…), per non toccare il resto dell'app; il codice REG sta nel nome del file e nella scheda della regola (F2).
 - **Lucien serio**: compare nei pop-up che chiedono conferma per cancellare (tutti quelli segnati come "distruttivi") e nei riquadri di errore di caricamento del compendio, della revisione, del salvataggio della biografia e quando il codice d'errore parla di rete. Sintonia e carico: quando ci sarà la scheda.
+
+### 30. F2 Regole un file per regola (09/12/2026, v0.70.0) — SCELTA PRUDENTE, DA CONFERMARE
+- **Cartelle e codici come approvati** (#28 A): 37 file `lib/rules/<cartella>/regNNN_nome.dart`, ognuno con il suo test `test/rules/<cartella>/regNNN_nome_test.dart`; `lib/rules/rules.dart` contiene solo `export`; elenco in `lib/rules/base/rule_catalog.dart`. I 12 file vecchi sono stati tolti; i loro test sono rimasti uguali e passano.
+- **Incantesimi (tappa 9)**: CD del TS, attacco con incantesimo, trucchetti e concentrazione sono in `lib/rules/incantesimi/`, **senza codice REG**, con la nota "da rivedere alla tappa 9". Codice invariato.
+- **Riposo lungo** (REG022) è un'estensione dello stato del riposo breve (REG021), così ogni regola ha il suo file senza cambiare come si usa.
+- **Prove passive**: l'SRD 2024 definisce solo la **Percezione passiva** (con +5 vantaggio / −5 svantaggio, novità 2024 rispetto al 2014). Per le altre abilità uso la stessa formula ("prova passiva" del 2014): segnato nel testo della regola.
+- **Carico (REG031)**: la regola 2024 per le altre taglie è **diversa** da Piccola/Media: Minuscola ×0,5, Grande ×2, Enorme ×4, Mastodontica ×8; trascinare/sollevare/spingere = il doppio. Oltre il carico: Velocità al massimo 1,5 m (5 piedi). Solo avviso, nessuna penalità automatica.
+- **Cambio monete (REG029)**: "Cambia in MO" trasforma tutto (anche mp e me) in mo, e il resto in ma e mr: il valore totale non cambia mai.
+- **Usi e cariche (REG033)**: una ricarica "riposo breve" vale anche con il riposo lungo; "alba" solo all'alba. Il tiro di 1d6 dei maghi (Charges, privilegio di classe) non c'entra.
+- **Contenitori (REG032)**: controllo solo il **peso**; la capacità in volume (es. "1 piede cubo") resta scritta nella descrizione.
+- **Luci (REG037)**: promemoria a 10 minuti dalla fine (si cambia in un punto solo).
+- **Testi inglesi delle 37 regole**: per ora solo il nome; la spiegazione inglese arriva dopo (regola "IT ora, EN dopo"). In inglese la scheda dice "testo in arrivo".
+- **Le regole non hanno ancora un'interfaccia** (manca la scheda personaggio, F5): sono pronte e provate.

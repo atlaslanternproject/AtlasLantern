@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.70.0",
+      "date": "2026-12-09",
+      "it": [
+        "Il motore delle regole è riordinato: ogni regola ha un suo codice (REG001–REG037), un suo file e una sua prova automatica. I risultati dei calcoli non cambiano.",
+        "Regole nuove pronte per la scheda: serie standard, 4d6, acquisto a punti, prove passive per tutte le abilità, cambio e peso delle monete, carico, contenitori, usi e cariche, consumabili, sintonia, oggetti non identificati, durata delle luci.",
+        "Biblioteca > Regole: ogni regola con spiegazione, esempio e pagina dell'SRD (dopo l'approvazione)."
+      ],
+      "en": [
+        "The rules engine has been reorganised: each rule has its own code (REG001–REG037), its own file and its own automatic test. Results don't change.",
+        "New rules ready for the character sheet: standard array, 4d6, point cost, passive checks for every skill, coin exchange and weight, carrying capacity, containers, uses and charges, consumables, attunement, unidentified items, light duration.",
+        "Library > Rules: every rule with explanation, example and SRD page (once approved)."
+      ]
+    },
+    {
       "version": "0.69.0",
       "date": "2026-12-09",
       "it": [

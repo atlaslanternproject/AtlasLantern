@@ -1,9 +1,7 @@
 // Risultato di un tiro: dado, numero naturale, modificatore, totale; critico e fallimento.
 // Dal Motore di base (08/12/2026): anche tutti i d20 tirati (vantaggio/svantaggio),
 // la CD facoltativa e se il DM l'ha nascosta. L'esito si calcola in lib/rules/.
-import '../../rules/advantage.dart';
-import '../../rules/d20_test.dart';
-import '../../rules/outcome.dart';
+import '../../rules/rules.dart';
 import 'dice_type.dart';
 
 class DiceRollResult {

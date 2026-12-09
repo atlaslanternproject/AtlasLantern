@@ -6,7 +6,7 @@
 // Se il calcolo non riesce la riga non compare e il tiro resta valido.
 import 'package:flutter/material.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../../rules/advantage.dart';
+import '../../../rules/rules.dart';
 import '../../l10n/l10n_extension.dart';
 import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_spacing.dart';

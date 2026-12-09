@@ -15,7 +15,7 @@ import '../../../../../core/dice/dice_mode.dart';
 import '../../../../../core/dice/dice_provider.dart';
 import '../../../../../core/dice/dice_roll_result.dart';
 import '../../../../../core/dice/dice_service.dart';
-import '../../../../../rules/advantage.dart';
+import '../../../../../rules/rules.dart';
 import '../../../../../core/dice/dice_type.dart';
 import '../../../domain/roll_history_entry.dart';
 import '../../../../../core/feedback/atlas_haptics.dart';

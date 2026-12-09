@@ -1158,3 +1158,11 @@ Proposta F0 approvata (DA-CONFERMARE #28). Q11 era già dentro il branch (nessun
 3. Tema chiaro e 2 tavolozze per il daltonismo: i simboli dei danni si leggono e si distinguono.
 4. Torre > Gameplay > cronologia dei tiri > cancella: nel pop-up c'è Lucien serio.
 5. Biblioteca: il NEW sui riquadri, sulle carte e nell'elenco è rosso come sulla mappa della Home.
+
+### v0.70.0 — F2 Regole, un file per regola
+- Valutazione: 12 file del motore con più regole ciascuno → 37 file REG nelle cartelle per argomento (stesso codice, generato e controllato), `rules.dart` solo raccolta, catalogo `base/rule_catalog.dart`, scheda `base/rule_info.dart`. Le 12 regole nuove (REG026–REG037) sono Dart puro con i loro test. Voci REG nel pacchetto `rules_srd.json` (spiegazione, esempio, pagina, test collegato). Test: 37 nuovi + `rule_catalog_test.dart`; i vecchi test e la prova Lucien passano uguali. FAQ 33. DA-CONFERMARE #30.
+
+### Prove da fare (v0.70.0)
+1. Modalità sviluppatore, Biblioteca > Regole: dopo le monete ci sono 37 regole (icona del libro, sigla REG001…).
+2. Apri "Acquisto a punti" (REG028): regola con i costi 8→0 … 15→9, esempio, "SRD 5.2.1, p. 22", cartella e test collegato.
+3. Torre > Gameplay, tira il d20 con vantaggio e una CD: risultati come prima (il motore è stato solo riordinato).

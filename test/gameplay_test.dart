@@ -4,7 +4,7 @@
 import 'package:atlaslantern_flutter/core/dice/dice_roll_format.dart';
 import 'package:atlaslantern_flutter/core/dice/dice_roll_result.dart';
 import 'package:atlaslantern_flutter/core/dice/dice_service.dart';
-import 'package:atlaslantern_flutter/rules/advantage.dart';
+import 'package:atlaslantern_flutter/rules/rules.dart';
 import 'package:atlaslantern_flutter/core/dice/dice_type.dart';
 import 'package:atlaslantern_flutter/core/dice/widgets/dice_roll_result_view.dart';
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';

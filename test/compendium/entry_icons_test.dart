@@ -16,7 +16,7 @@ void main() {
       expect(entries, isNotEmpty);
       for (final e in entries) {
         final id = e['id'] as String;
-        if (e['type'] == 'damage_type') continue; // simbolo disegnato (damage_symbol.dart)
+        if (e['type'] == 'damage_type' || e['type'] == 'rule') continue; // simbolo disegnato / icona del libro
         for (final light in [false, true]) {
           final path = e['type'] == 'spell' ? spellIconAsset(id, light: light) : itemIconAsset(id, light: light);
           expect(File(path).existsSync(), isTrue, reason: path);

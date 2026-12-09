@@ -12,18 +12,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:atlaslantern_flutter/compendium/domain/compendium_pack.dart';
 import 'package:atlaslantern_flutter/compendium/domain/condition_effects.dart';
-import 'package:atlaslantern_flutter/rules/ability.dart';
-import 'package:atlaslantern_flutter/rules/advantage.dart';
-import 'package:atlaslantern_flutter/rules/bonuses.dart';
-import 'package:atlaslantern_flutter/rules/conditions.dart';
-import 'package:atlaslantern_flutter/rules/d20_test.dart';
-import 'package:atlaslantern_flutter/rules/damage.dart';
-import 'package:atlaslantern_flutter/rules/explain.dart';
-import 'package:atlaslantern_flutter/rules/hit_points.dart';
-import 'package:atlaslantern_flutter/rules/outcome.dart';
-import 'package:atlaslantern_flutter/rules/resistance.dart';
-import 'package:atlaslantern_flutter/rules/rest.dart';
-import 'package:atlaslantern_flutter/rules/sheet_checks.dart';
+import 'package:atlaslantern_flutter/rules/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Scheda di Lucien (valori del giocatore, sezione A).

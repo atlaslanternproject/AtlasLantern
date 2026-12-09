@@ -3,7 +3,7 @@
 // tenuto dal Motore di base (lib/rules/advantage.dart): due d20, solo per il d20.
 // [random] fissabile nei test.
 import 'dart:math';
-import '../../rules/advantage.dart';
+import '../../rules/rules.dart';
 import 'dice_roll_result.dart';
 import 'dice_type.dart';
 

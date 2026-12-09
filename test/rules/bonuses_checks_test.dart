@@ -1,9 +1,7 @@
 // Bonus della scheda e avvisi delle regole (08/12/2026): tiri salvezza, attacchi,
 // Percezione passiva, crescita dei trucchetti (5/11/17), e controlli che NON cambiano
 // mai la scheda (solo avvisi). Se fallisce: lib/rules/bonuses.dart, sheet_checks.dart.
-import 'package:atlaslantern_flutter/rules/bonuses.dart';
-import 'package:atlaslantern_flutter/rules/explain.dart';
-import 'package:atlaslantern_flutter/rules/sheet_checks.dart';
+import 'package:atlaslantern_flutter/rules/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

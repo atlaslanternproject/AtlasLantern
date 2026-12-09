@@ -2759,6 +2759,30 @@ abstract class AppLocalizations {
   /// **'Value'**
   String get compCoinValue;
 
+  /// No description provided for @compRuleSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get compRuleSource;
+
+  /// No description provided for @compRuleSourcePage.
+  ///
+  /// In en, this message translates to:
+  /// **'SRD 5.2.1, p. {page}'**
+  String compRuleSourcePage(int page);
+
+  /// No description provided for @compRuleFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine folder'**
+  String get compRuleFolder;
+
+  /// No description provided for @compRuleTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked test'**
+  String get compRuleTest;
+
   /// No description provided for @compYes.
   ///
   /// In en, this message translates to:
@@ -3688,6 +3712,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The basics of the game from the SRD 5.2.1: the six abilities (with their abbreviation, e.g. STR · Strength), the 18 skills with their ability, the 13 damage types and the 5 coins with their value. Each damage type has its own colour and symbol, so you can tell them apart even without telling colours apart. They appear once the owner has approved them in the review.'**
   String get faqA32;
+
+  /// No description provided for @faqQ33.
+  ///
+  /// In en, this message translates to:
+  /// **'How does Atlas do the rules maths?'**
+  String get faqQ33;
+
+  /// No description provided for @faqA33.
+  ///
+  /// In en, this message translates to:
+  /// **'Every game rule has its own code (e.g. REG002 = ability modifier), its own file in the program and an automatic test that checks the SRD 5.2.1 example. In the Library, Rules section, every rule shows its formula, an example and the SRD page. Atlas warns but doesn\'t decide: the GM always has the final say.'**
+  String get faqA33;
 
   /// No description provided for @mascotName.
   ///

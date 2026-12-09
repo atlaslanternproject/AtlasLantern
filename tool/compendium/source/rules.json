@@ -1002,6 +1002,857 @@
     "it": "**Valore in mo.** 10.",
     "en": "**Value in GP.** 10."
    }
+  },
+  {
+   "id": "REG001",
+   "slug": "rule.limiti_punteggio",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Limiti del punteggio di caratteristica",
+    "en": "Ability score limits"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "caratteristiche",
+    "file": "reg001_limiti_punteggio",
+    "page": 6,
+    "test": "test/rules/caratteristiche/reg001_limiti_punteggio_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Un punteggio va da 1 a 30 (di solito 1–20 per un avventuriero).\n\n**Esempio.** 10 è valido; 0 e 31 no."
+   }
+  },
+  {
+   "id": "REG002",
+   "slug": "rule.modificatore",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Modificatore di caratteristica",
+    "en": "Ability modifier"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "caratteristiche",
+    "file": "reg002_modificatore",
+    "page": 6,
+    "test": "test/rules/caratteristiche/reg002_modificatore_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Modificatore = (punteggio − 10) / 2, per difetto.\n\n**Esempio.** 8 → −1 · 10 → 0 · 15 → +2 · 20 → +5 · 30 → +10."
+   }
+  },
+  {
+   "id": "REG003",
+   "slug": "rule.bonus_competenza",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Bonus di competenza",
+    "en": "Proficiency bonus"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "caratteristiche",
+    "file": "reg003_bonus_competenza",
+    "page": 7,
+    "test": "test/rules/caratteristiche/reg003_bonus_competenza_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** +2 ai livelli 1–4, poi +1 ogni 4 livelli fino a +6.\n\n**Esempio.** Livello 1 → +2 · 5 → +3 · 17 → +6."
+   }
+  },
+  {
+   "id": "REG004",
+   "slug": "rule.vantaggio_svantaggio",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Vantaggio e svantaggio",
+    "en": "Advantage and Disadvantage"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "tiri",
+    "file": "reg004_vantaggio_svantaggio",
+    "page": 177,
+    "test": "test/rules/tiri/reg004_vantaggio_svantaggio_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Vantaggio = due d20, si tiene il più alto; svantaggio = il più basso; più fonti dello stesso tipo non si sommano; vantaggio e svantaggio insieme si annullano.\n\n**Esempio.** 3 fonti di vantaggio + 1 di svantaggio → tiro normale."
+   }
+  },
+  {
+   "id": "REG005",
+   "slug": "rule.dado_tenuto",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Dado tenuto con vantaggio o svantaggio",
+    "en": "Kept die with Advantage or Disadvantage"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "tiri",
+    "file": "reg005_dado_tenuto",
+    "page": 177,
+    "test": "test/rules/tiri/reg005_dado_tenuto_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Con vantaggio si tiene il d20 più alto, con svantaggio il più basso; tutti i dadi si mostrano.\n\n**Esempio.** Vantaggio [4, 17] → 17 · svantaggio [4, 17] → 4."
+   }
+  },
+  {
+   "id": "REG006",
+   "slug": "rule.ispirazione_eroica",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Ispirazione eroica",
+    "en": "Heroic Inspiration"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "tiri",
+    "file": "reg006_ispirazione_eroica",
+    "page": 9,
+    "test": "test/rules/tiri/reg006_ispirazione_eroica_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Si ritira UN dado subito dopo il tiro e si usa il nuovo risultato, anche se peggiore; con vantaggio o svantaggio si ritira uno solo dei due.\n\n**Esempio.** [4, 17] ritirando il secondo con 2 → [4, 2]."
+   }
+  },
+  {
+   "id": "REG007",
+   "slug": "rule.test_d20",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Test d20 (prova, tiro salvezza, attacco)",
+    "en": "D20 Test (check, save, attack)"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "tiri",
+    "file": "reg007_test_d20",
+    "page": 181,
+    "test": "test/rules/tiri/reg007_test_d20_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Totale = d20 tenuto + modificatore + competenza (se competente) + bonus − 2 × Indebolimento.\n\n**Esempio.** D20 14, mod. +3, competenza +2 → 19."
+   }
+  },
+  {
+   "id": "REG008",
+   "slug": "rule.esito",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Esito: successo, fallimento, 20 e 1 naturali",
+    "en": "Outcome: success, failure, natural 20 and 1"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "tiri",
+    "file": "reg008_esito",
+    "page": 8,
+    "test": "test/rules/tiri/reg008_esito_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Successo se totale ≥ CD (o CA); solo negli attacchi il 20 naturale colpisce sempre (critico) e l'1 naturale manca sempre. La CD la sceglie il DM, che può nasconderla e ha l'ultima parola.\n\n**Esempio.** Prova 15 contro CD 15 → successo · attacco con 20 naturale contro CA 30 → colpo critico."
+   }
+  },
+  {
+   "id": "REG009",
+   "slug": "rule.cd_tipiche",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Classi Difficoltà tipiche",
+    "en": "Typical Difficulty Classes"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "tiri",
+    "file": "reg009_cd_tipiche",
+    "page": 7,
+    "test": "test/rules/tiri/reg009_cd_tipiche_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Molto facile 5, facile 10, media 15, difficile 20, molto difficile 25, quasi impossibile 30 (solo un aiuto: la CD la sceglie il DM).\n\n**Esempio.** Media → 15."
+   }
+  },
+  {
+   "id": "REG010",
+   "slug": "rule.bonus_tiro_salvezza",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Bonus del tiro salvezza",
+    "en": "Saving throw bonus"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "tiri",
+    "file": "reg010_bonus_tiro_salvezza",
+    "page": 188,
+    "test": "test/rules/tiri/reg010_bonus_tiro_salvezza_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Modificatore della caratteristica + competenza (se competente) + altri bonus (es. oggetti).\n\n**Esempio.** Destrezza 14 (AST002), competente, livello 5 → +2 + 3 = +5."
+   }
+  },
+  {
+   "id": "REG011",
+   "slug": "rule.bonus_attacco_arma",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Bonus di attacco con un'arma",
+    "en": "Weapon attack bonus"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "tiri",
+    "file": "reg011_bonus_attacco_arma",
+    "page": 178,
+    "test": "test/rules/tiri/reg011_bonus_attacco_arma_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Modificatore (Forza in mischia, Destrezza a distanza o con arma accurata) + competenza se competente con l'arma.\n\n**Esempio.** Destrezza +2, competente, livello 1 → +4."
+   }
+  },
+  {
+   "id": "REG012",
+   "slug": "rule.prove_passive",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Prove passive (Percezione passiva in evidenza)",
+    "en": "Passive checks (Passive Perception)"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "tiri",
+    "file": "reg012_prove_passive",
+    "page": 187,
+    "test": "test/rules/tiri/reg012_prove_passive_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** 10 + bonus della prova (compresi gli oggetti); +5 con vantaggio, −5 con svantaggio. L'SRD 2024 la definisce solo per la Percezione: per le altre abilità è la stessa formula (prova passiva).\n\n**Esempio.** Saggezza 15, competente in Percezione, livello 1 → 10 + 2 + 2 = 14."
+   }
+  },
+  {
+   "id": "REG013",
+   "slug": "rule.effetti_condizioni",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Effetti delle condizioni attive",
+    "en": "Active condition effects"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "condizioni",
+    "file": "reg013_effetti_condizioni",
+    "page": 180,
+    "test": "test/rules/condizioni/reg013_effetti_condizioni_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Ogni condizione è un elenco di effetti (codici nel compendio); gli effetti attivi sono l'unione, comprese le condizioni incluse (es. Privo di sensi → Incapacitato + Prono). Codici sconosciuti: si ignorano senza bloccare.\n\n**Esempio.** Privo di sensi → effetti di Privo di sensi + Incapacitato + Prono."
+   }
+  },
+  {
+   "id": "REG014",
+   "slug": "rule.condizioni_tiri_d20",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Condizioni sui tiri d20",
+    "en": "Conditions on D20 Tests"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "condizioni",
+    "file": "reg014_condizioni_tiri_d20",
+    "page": 180,
+    "test": "test/rules/condizioni/reg014_condizioni_tiri_d20_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Gli effetti attivi danno vantaggio, svantaggio o fallimento automatico ai tiri di chi le ha, e vantaggio o svantaggio a chi lo attacca. Gli effetti \"a giudizio\" (fonte della paura visibile, entro 1,5 m) li indica chi usa l'app.\n\n**Esempio.** Avvelenato → svantaggio agli attacchi e alle prove; Paralizzato → fallisce i TS di Forza e Destrezza."
+   }
+  },
+  {
+   "id": "REG015",
+   "slug": "rule.velocita_condizioni",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Velocità con le condizioni",
+    "en": "Speed with conditions"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "condizioni",
+    "file": "reg015_velocita_condizioni",
+    "page": 189,
+    "test": "test/rules/condizioni/reg015_velocita_condizioni_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Alcune condizioni portano la Velocità a 0; l'Indebolimento toglie 1,5 m (5 piedi) per livello; mai sotto 0.\n\n**Esempio.** 9 m (30 piedi) con Indebolimento 2 → 6 m (20 piedi)."
+   }
+  },
+  {
+   "id": "REG016",
+   "slug": "rule.indebolimento",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Indebolimento",
+    "en": "Exhaustion"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "condizioni",
+    "file": "reg016_indebolimento",
+    "page": 182,
+    "test": "test/rules/condizioni/reg016_indebolimento_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** −2 per livello a ogni tiro d20; al livello 6 si muore; un riposo lungo toglie un livello.\n\n**Esempio.** Livello 3 → −6 ai d20."
+   }
+  },
+  {
+   "id": "REG017",
+   "slug": "rule.dadi_danno",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Dadi di danno e colpo critico",
+    "en": "Damage dice and Critical Hits"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "danni",
+    "file": "reg017_dadi_danno",
+    "page": 180,
+    "test": "test/rules/danni/reg017_dadi_danno_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Danno = dadi + modificatore, del suo tipo; con il critico si tirano due volte tutti i dadi, il modificatore una volta; mai sotto 0.\n\n**Esempio.** 2d6 + 3 con dadi 4 e 5 → 12; critico: 4 dadi + 3."
+   }
+  },
+  {
+   "id": "REG018",
+   "slug": "rule.resistenze",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Resistenza, vulnerabilità, immunità",
+    "en": "Resistance, Vulnerability, Immunity"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "danni",
+    "file": "reg018_resistenze",
+    "page": 188,
+    "test": "test/rules/danni/reg018_resistenze_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Resistenza = metà per difetto; vulnerabilità = doppio; immunità = nessun danno; ciascuna una volta sola. Ordine: altre modifiche, poi resistenza, poi vulnerabilità.\n\n**Esempio.** 7 danni da fuoco con resistenza al fuoco → 3."
+   }
+  },
+  {
+   "id": "REG019",
+   "slug": "rule.punti_ferita",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Punti ferita: danni, cure, PF temporanei",
+    "en": "Hit Points: damage, healing, Temporary Hit Points"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "punti_ferita",
+    "file": "reg019_punti_ferita",
+    "page": 184,
+    "test": "test/rules/punti_ferita/reg019_punti_ferita_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** I danni tolgono prima i PF temporanei, poi i PF; morte istantanea se il danno rimasto dopo lo 0 è ≥ PF massimi; le cure non superano il massimo; i PF temporanei non si sommano (si tiene il valore più alto, o sceglie il giocatore).\n\n**Esempio.** PF 10/20 con 5 temporanei, 8 danni → 7/20, temporanei 0."
+   }
+  },
+  {
+   "id": "REG020",
+   "slug": "rule.tiri_contro_morte",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Tiri salvezza contro la morte",
+    "en": "Death Saving Throws"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "punti_ferita",
+    "file": "reg020_tiri_contro_morte",
+    "page": 182,
+    "test": "test/rules/punti_ferita/reg020_tiri_contro_morte_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** A 0 PF: d20 senza modificatori, 10 o più = successo; 3 successi = stabile, 3 fallimenti = morte; 20 naturale = 1 PF; 1 naturale = due fallimenti; danno a 0 PF = un fallimento (due con il critico).\n\n**Esempio.** 1 successo e 1 fallimento, poi 1 naturale → 3 fallimenti: morte."
+   }
+  },
+  {
+   "id": "REG021",
+   "slug": "rule.riposo_breve",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Riposo breve (Dadi Vita)",
+    "en": "Short Rest (Hit Point Dice)"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "riposo",
+    "file": "reg021_riposo_breve",
+    "page": 188,
+    "test": "test/rules/riposo/reg021_riposo_breve_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** 1 ora, serve almeno 1 PF; ogni Dado Vita speso cura dado + modificatore di Costituzione, minimo 1. Il DM decide se il riposo è possibile.\n\n**Esempio.** Dado Vita 1 con Costituzione −1 → cura 1 (minimo)."
+   }
+  },
+  {
+   "id": "REG022",
+   "slug": "rule.riposo_lungo",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Riposo lungo",
+    "en": "Long Rest"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "riposo",
+    "file": "reg022_riposo_lungo",
+    "page": 186,
+    "test": "test/rules/riposo/reg022_riposo_lungo_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Almeno 8 ore: tutti i PF e tutti i Dadi Vita, Indebolimento −1, i PF temporanei finiscono; poi almeno 16 ore prima del prossimo.\n\n**Esempio.** Finito alle 8:00 → il prossimo si può iniziare dalle 24:00."
+   }
+  },
+  {
+   "id": "REG023",
+   "slug": "rule.livelli_talenti",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Livelli dei talenti di classe",
+    "en": "Class feat levels"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "scheda",
+    "file": "reg023_livelli_talenti",
+    "page": 28,
+    "test": "test/rules/scheda/reg023_livelli_talenti_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Aumento dei punteggi o talento ai livelli di classe 4, 8, 12, 16 (al 19 il dono epico). Se sulla scheda ne mancano: solo un promemoria.\n\n**Esempio.** Livello 9 con 1 talento → promemoria \"2 secondo le regole\"."
+   }
+  },
+  {
+   "id": "REG024",
+   "slug": "rule.livello_sottoclasse",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Livello della sottoclasse",
+    "en": "Subclass level"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "scheda",
+    "file": "reg024_livello_sottoclasse",
+    "page": 28,
+    "test": "test/rules/scheda/reg024_livello_sottoclasse_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Tutte le classi 2024 scelgono la sottoclasse al 3° livello di classe.\n\n**Esempio.** Sottoclasse al livello 2 → avviso \"dal livello 3\"."
+   }
+  },
+  {
+   "id": "REG025",
+   "slug": "rule.controlli_scheda",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Controlli della scheda",
+    "en": "Character sheet checks"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "scheda",
+    "file": "reg025_controlli_scheda",
+    "page": 22,
+    "test": "test/rules/scheda/reg025_controlli_scheda_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** La scheda è del giocatore: Atlas non cambia mai un valore; se le regole danno un risultato diverso mostra un avviso con i due valori. \"Suggerimento\" = correzione sicura da confermare; \"scelta\" = promemoria.\n\n**Esempio.** Percezione passiva 13 sulla scheda, 14 per le regole → suggerimento (13 → 14)."
+   }
+  },
+  {
+   "id": "REG026",
+   "slug": "rule.serie_standard",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Serie standard (e metodi permessi dal DM)",
+    "en": "Standard Array (and methods allowed by the GM)"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "caratteristiche",
+    "file": "reg026_serie_standard",
+    "page": 22,
+    "test": "test/rules/caratteristiche/reg026_serie_standard_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Si assegnano i sei valori 15, 14, 13, 12, 10, 8, uno per caratteristica. I metodi sono tre (serie standard, acquisto a punti, casuale): il DM sceglie quali permettere.\n\n**Esempio.** FOR 15, DES 14, COS 13, INT 12, SAG 10, CAR 8 → valida; due 15 → non valida."
+   }
+  },
+  {
+   "id": "REG027",
+   "slug": "rule.quattro_d6",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Tiro casuale: 4d6 tenendo i 3 più alti",
+    "en": "Random generation: 4d6 drop the lowest"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "caratteristiche",
+    "file": "reg027_quattro_d6",
+    "page": 22,
+    "test": "test/rules/caratteristiche/reg027_quattro_d6_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Si tirano quattro d6 e si sommano i tre più alti; sei volte, un valore per caratteristica.\n\n**Esempio.** Dadi 6, 3, 1, 5 → 6 + 5 + 3 = 14 (si scarta l'1)."
+   }
+  },
+  {
+   "id": "REG028",
+   "slug": "rule.acquisto_punti",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Acquisto a punti",
+    "en": "Point Cost"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "caratteristiche",
+    "file": "reg028_acquisto_punti",
+    "page": 22,
+    "test": "test/rules/caratteristiche/reg028_acquisto_punti_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** 27 punti; ogni punteggio da 8 a 15 costa: 8→0, 9→1, 10→2, 11→3, 12→4, 13→5, 14→7, 15→9.\n\n**Esempio.** 15, 15, 15, 8, 8, 8 → 27 punti (validi); un 14 costa 7."
+   }
+  },
+  {
+   "id": "REG029",
+   "slug": "rule.cambio_monete",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Cambio monete",
+    "en": "Coin exchange"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "monete",
+    "file": "reg029_cambio_monete",
+    "page": 90,
+    "test": "test/rules/monete/reg029_cambio_monete_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** 1 mo = 100 mr = 10 ma = 2 me; 1 mp = 10 mo. La conversione si mostra sempre (es. \"= 12,5 mo\"); il cambio vero si fa solo su richiesta (\"Cambia in MO\", con conferma): tutto diventa mo, il resto in ma e mr.\n\n**Esempio.** 3 mp + 5 ma + 7 mr → 3.057 mr = 30,57 mo; cambiate: 30 mo, 5 ma, 7 mr."
+   }
+  },
+  {
+   "id": "REG030",
+   "slug": "rule.peso_monete",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Peso delle monete",
+    "en": "Coin weight"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "monete",
+    "file": "reg030_peso_monete",
+    "page": 90,
+    "test": "test/rules/monete/reg030_peso_monete_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** 50 monete pesano 1 libbra (0,5 kg). Il peso si calcola sempre, ma conta nel carico solo se il DM lo attiva nella campagna (spento di base).\n\n**Esempio.** 150 monete → 3 libbre (1,5 kg)."
+   }
+  },
+  {
+   "id": "REG031",
+   "slug": "rule.carico",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Carico (capacità di trasporto)",
+    "en": "Carrying Capacity"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "carico",
+    "file": "reg031_carico",
+    "page": 179,
+    "test": "test/rules/carico/reg031_carico_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Creature Piccole e Medie: Forza × 15 libbre (= Forza × 7,5 kg). Minuscola ×0,5, Grande ×2, Enorme ×4, Mastodontica ×8. Trascinare, sollevare o spingere: il doppio. Oltre il carico solo un avviso: puoi solo trascinare, sollevare o spingere fino al doppio, con Velocità al massimo 1,5 m.\n\n**Esempio.** Forza 10, Media → 150 libbre (75 kg); 160 libbre → avviso."
+   }
+  },
+  {
+   "id": "REG032",
+   "slug": "rule.contenitori",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Contenitori",
+    "en": "Containers"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "carico",
+    "file": "reg032_contenitori",
+    "page": 94,
+    "test": "test/rules/carico/reg032_contenitori_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Gli oggetti stanno dentro i contenitori; ognuno ha la sua capacità (dati SRD, es. Zaino 30 libbre). Se il contenuto la supera: avviso.\n\n**Esempio.** Zaino da 30 libbre con 32 libbre dentro → avviso."
+   }
+  },
+  {
+   "id": "REG033",
+   "slug": "rule.usi_cariche",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Usi e cariche",
+    "en": "Uses and charges"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "oggetti",
+    "file": "reg033_usi_cariche",
+    "page": 207,
+    "test": "test/rules/oggetti/reg033_usi_cariche_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Un uso scala una carica (con conferma nell'interfaccia); le cariche tornano al momento indicato dall'oggetto: riposo breve (anche con il lungo), riposo lungo, alba.\n\n**Esempio.** 3 cariche su 3, un uso → 2; all'alba tornano 3 se l'oggetto si ricarica all'alba."
+   }
+  },
+  {
+   "id": "REG034",
+   "slug": "rule.consumabili",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Consumabili",
+    "en": "Consumables"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "oggetti",
+    "file": "reg034_consumabili",
+    "page": 94,
+    "test": "test/rules/oggetti/reg034_consumabili_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Pozioni, frecce, razioni…: la quantità scende quando li usi (con conferma), e si può annullare l'ultimo uso.\n\n**Esempio.** 20 frecce, un colpo → 19; Annulla → 20."
+   }
+  },
+  {
+   "id": "REG035",
+   "slug": "rule.sintonia",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Sintonia (massimo 3 oggetti)",
+    "en": "Attunement (three items max)"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "oggetti",
+    "file": "reg035_sintonia",
+    "page": 103,
+    "test": "test/rules/oggetti/reg035_sintonia_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Al massimo 3 oggetti magici in sintonia. Oltre il limite parte un avviso al DM, che decide: nessun blocco automatico.\n\n**Esempio.** 4 oggetti in sintonia → avviso (4 su 3)."
+   }
+  },
+  {
+   "id": "REG036",
+   "slug": "rule.non_identificati",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Oggetti non identificati",
+    "en": "Unidentified items"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "oggetti",
+    "file": "reg036_non_identificati",
+    "page": 103,
+    "test": "test/rules/oggetti/reg036_non_identificati_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Il DM può nascondere nome e proprietà di un oggetto finché non viene identificato (riposo breve con l'oggetto o incantesimo Identificare). Il DM li vede sempre.\n\n**Esempio.** Pozione nascosta e non identificata: il giocatore vede \"Oggetto sconosciuto\", il DM il nome vero."
+   }
+  },
+  {
+   "id": "REG037",
+   "slug": "rule.luci",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Torce, lanterne e luci",
+    "en": "Torches, lanterns and lights"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "oggetti",
+    "file": "reg037_luci",
+    "page": 95,
+    "test": "test/rules/oggetti/reg037_luci_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Ogni luce ha la sua durata (dati SRD, es. Torcia 1 ora, Lampada 6 ore con un'ampolla d'olio); si scala a mano (niente orologio reale) e c'è un promemoria quando si sta per esaurire.\n\n**Esempio.** Torcia accesa (60 minuti), passano 55 minuti → promemoria; altri 10 → spenta."
+   }
   }
  ]
 }

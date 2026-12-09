@@ -1,5 +1,5 @@
 // Test del Motore di base: caratteristiche (lib/rules/ability.dart).
-import 'package:atlaslantern_flutter/rules/ability.dart';
+import 'package:atlaslantern_flutter/rules/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

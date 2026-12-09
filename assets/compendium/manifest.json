@@ -8,9 +8,9 @@
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 1,
-   "sha256": "45c567ef3459543cb8f30cc769f0d13da4935c66d2ecdd05d97de1e3b08c7f3c",
-   "entries": 42
+   "version": 2,
+   "sha256": "e48574282f7e7964bf1018e67ab5ee8c1088a409019a80d07c3eac3da0cf1852",
+   "entries": 79
   },
   "spells": {
    "file": "spells_srd.json",

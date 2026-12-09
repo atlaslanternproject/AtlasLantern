@@ -12,9 +12,7 @@ import '../../../../../core/theme/atlas_layout.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/theme/atlas_typography.dart';
-import '../../../../../rules/advantage.dart';
-import '../../../../../rules/conditions.dart';
-import '../../../../../rules/outcome.dart';
+import '../../../../../rules/rules.dart';
 import 'roll_conditions_dev.dart';
 
 /// Opzioni scelte (immutabili).

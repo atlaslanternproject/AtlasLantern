@@ -26,6 +26,7 @@ class EntryLabels {
       'ability' => l10n.ruleAbilityAbbr(e.id),
       'skill' => l10n.ruleAbilityAbbr('${d['ability']}'),
       'coin' => l10n.ruleCoinAbbr(e.id),
+      'rule' => e.id,
       _ => d['school'] is String ? l10n.compSchoolName(d['school'] as String) : '',
     };
     return EntryLabels._(

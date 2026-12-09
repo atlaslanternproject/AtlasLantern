@@ -6,7 +6,7 @@
 import '../../../core/dice/dice_roll_result.dart';
 import '../../../core/dice/dice_service.dart';
 import '../../../core/dice/dice_type.dart';
-import '../../../rules/advantage.dart';
+import '../../../rules/rules.dart';
 
 class RollHistoryEntry {
   const RollHistoryEntry({
