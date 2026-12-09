@@ -19,6 +19,7 @@ import '../../domain/home_place.dart';
 import 'home_map_layout.dart';
 import 'home_map_painter.dart';
 import 'map_labels.dart';
+import 'map_place_targets.dart';
 import 'map_places.dart';
 
 const Duration _zoom = Duration(milliseconds: 300);
@@ -169,6 +170,8 @@ class _HomeMapState extends State<HomeMap> with TickerProviderStateMixin {
                 ),
               ),
               MapLabels(fit: fit, onTap: _go, badges: widget.badges),
+              // Riquadri invisibili per la guida di Lucien (passo 2).
+              MapPlaceTargets(fit: fit),
             ],
           ),
         );

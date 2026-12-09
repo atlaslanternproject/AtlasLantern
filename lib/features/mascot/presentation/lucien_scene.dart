@@ -6,6 +6,8 @@
 // Lucien sta SEMPRE nello stesso punto, in basso a sinistra (correzione del 09/12/2026:
 // prima con [atTop] saliva in alto). Con [atTop] sale solo il fumetto, Lucien resta giù.
 // Su schermi bassi o con il testo grande il fumetto scorre invece di uscire.
+// Guide (prove del 09/12/2026): [bubbleTop] e [bubbleMaxHeight] tengono il fumetto nella
+// striscia libera tra gli elementi illuminati (guide/guide_layout.dart).
 // Se Lucien è troppo grande: _mascotWide/_mascotPhone.
 import 'package:flutter/material.dart';
 import '../../../core/theme/atlas_layout.dart';
@@ -17,11 +19,23 @@ import '../../../core/widgets/mascot/lucien_mood.dart';
 const double _mascotWide = 200;
 const double _mascotPhone = 140;
 
+/// Larghezza massima della cornice di Lucien e del fumetto (al centro della finestra).
+const double lucienFrameWidth = AtlasLayout.formMaxWidth + 120;
+
 /// Misura di Lucien nella scena per una finestra larga [width].
 double lucienSceneSize(double width) => width >= AtlasLayout.tabletMinWidth ? _mascotWide : _mascotPhone;
 
 class LucienScene extends StatelessWidget {
-  const LucienScene({super.key, required this.mood, required this.bubble, this.dim = true, this.atTop = false});
+  const LucienScene({
+    super.key,
+    required this.mood,
+    required this.bubble,
+    this.dim = true,
+    this.atTop = false,
+    this.bubbleTop,
+    this.bubbleMaxHeight,
+    this.showMascot = true,
+  });
 
   final LucienMood mood;
 
@@ -34,16 +48,34 @@ class LucienScene extends StatelessWidget {
   /// true = fumetto in alto (quando l'elemento evidenziato è nella metà bassa). Lucien NON si sposta.
   final bool atTop;
 
+  /// Con [atTop]: distanza dall'alto del fumetto (null = 0).
+  final double? bubbleTop;
+
+  /// Altezza massima del fumetto (oltre scorre); null = nessun limite.
+  final double? bubbleMaxHeight;
+
+  /// false = Lucien non si vede (la guida lo nasconde se coprirebbe un elemento illuminato:
+  /// lui non si sposta mai). Resta il suo nome nel fumetto.
+  final bool showMascot;
+
   @override
   Widget build(BuildContext context) {
     final p = context.atlas;
     final size = lucienSceneSize(MediaQuery.sizeOf(context).width);
-    final mascot = AtlasMascot(key: const Key('lucien-scene-mascot'), mood: mood, size: size, talking: true);
+    final bubble = bubbleMaxHeight == null
+        ? this.bubble
+        : ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: bubbleMaxHeight!),
+            child: SingleChildScrollView(child: this.bubble),
+          );
+    final mascot = showMascot
+        ? AtlasMascot(key: const Key('lucien-scene-mascot'), mood: mood, size: size, talking: true)
+        : SizedBox(width: size, height: size);
     // Stessa cornice (larghezza massima e margini) per Lucien e per il fumetto.
     Widget frame(Alignment a, Widget child) => Align(
           alignment: a,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AtlasLayout.formMaxWidth + 120),
+            constraints: const BoxConstraints(maxWidth: lucienFrameWidth),
             child: Padding(padding: const EdgeInsets.all(AtlasSpacing.md), child: child),
           ),
         );
@@ -62,7 +94,18 @@ class LucienScene extends StatelessWidget {
                     Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
                       mascot,
                       Expanded(
-                        child: Padding(padding: const EdgeInsets.only(bottom: AtlasSpacing.lg), child: bubble),
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: AtlasSpacing.lg),
+                          // Mai più alto della finestra: il testo scorre dentro il fumetto, dall'inizio.
+                          child: bubbleMaxHeight != null
+                              ? bubble
+                              : ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxHeight: box.maxHeight - AtlasSpacing.lg - 2 * AtlasSpacing.md,
+                                  ),
+                                  child: SingleChildScrollView(child: this.bubble),
+                                ),
+                        ),
                       ),
                     ]),
                   ),
@@ -73,13 +116,16 @@ class LucienScene extends StatelessWidget {
               Positioned.fill(
                 child: frame(Alignment.bottomCenter, Row(children: [mascot, const Spacer()])),
               ),
-              Positioned(
-                left: 0,
-                right: 0,
-                top: 0,
-                bottom: size + AtlasSpacing.md,
-                child: SingleChildScrollView(child: frame(Alignment.topCenter, bubble)),
-              ),
+              if (bubbleTop == null)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 0,
+                  bottom: size + AtlasSpacing.md,
+                  child: SingleChildScrollView(child: frame(Alignment.topCenter, bubble)),
+                )
+              else
+                Positioned(left: 0, right: 0, top: bubbleTop, child: frame(Alignment.topCenter, bubble)),
             ]);
           },
         ),

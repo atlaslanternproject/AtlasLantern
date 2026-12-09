@@ -3,6 +3,8 @@
 // Finita o saltata, l'account è segnato come "guida vista" (mascot_provider.dart).
 // Dal 09/12/2026 mostra anche le Novità con Lucien (lucien_news.dart): solo quando la
 // guida NON c'è, quindi sempre dopo e mai insieme. [showNews] = Notifiche > Novità.
+// Prove del 09/12/2026: la guida sta sopra TUTTO lo schermo (overlay principale, anche
+// sopra la barra di navigazione), così il passo 3 illumina davvero Biblioteca e Torre.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/changelog/whats_new.dart';
@@ -42,19 +44,48 @@ class LucienGuideGate extends ConsumerWidget {
         child,
         if (visible)
           Positioned.fill(
-            child: LucienGuide(
-              onDone: done,
-              onSkip: () {
-                ref.read(guideSessionProvider.notifier).skip(startGuideId);
-                ref.read(guideRequestProvider.notifier).close();
-              },
+            child: _FullScreen(
+              child: LucienGuide(
+                onDone: done,
+                onSkip: () {
+                  ref.read(guideSessionProvider.notifier).skip(startGuideId);
+                  ref.read(guideRequestProvider.notifier).close();
+                },
+              ),
             ),
           )
         else if (news != null)
           Positioned.fill(
-            child: LucienNews(entry: news, onDone: () => ref.read(whatsNewProvider.notifier).dismiss()),
+            // Come la guida: sopra anche la barra di navigazione (correzioni del 09/12/2026).
+            child: _FullScreen(
+              child: LucienNews(entry: news, onDone: () => ref.read(whatsNewProvider.notifier).dismiss()),
+            ),
           ),
       ],
     );
   }
+}
+
+/// Mostra [child] nell'overlay principale dell'app, sopra la navigazione (stesso
+/// contesto: tema, lingua e stato restano quelli della pagina).
+class _FullScreen extends StatefulWidget {
+  const _FullScreen({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_FullScreen> createState() => _FullScreenState();
+}
+
+class _FullScreenState extends State<_FullScreen> {
+  // Visibile da subito (show prima dell'aggancio: si apre al primo disegno).
+  final _portal = OverlayPortalController()..show();
+
+  @override
+  Widget build(BuildContext context) => OverlayPortal(
+        controller: _portal,
+        overlayLocation: OverlayChildLocation.rootOverlay,
+        overlayChildBuilder: (_) => Positioned.fill(child: widget.child),
+        child: const SizedBox.expand(),
+      );
 }

@@ -3,7 +3,8 @@
 // letto dai pacchetti e, sotto, gli aperti di recente. Misure della griglia SOLO da
 // AtlasLayout.libraryGrid (telefono: 3 colonne; tablet e computer: riquadri fissi da
 // 180, quante colonne ci stanno, contenuto centrato largo al massimo 1100).
-// Se i riquadri sono troppo bassi con il testo grande: cambiare _height.
+// Misura dei riquadri FISSA anche con il testo grande (prove del 09/12/2026): i testi
+// lunghi si accorciano. Se i riquadri sono troppo bassi: cambiare _height.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -38,9 +39,8 @@ class LibraryGrid extends ConsumerWidget {
   final List<CompendiumEntry> visible;
 
   // Altezza dei riquadri: quadrati su tablet e computer, un po' più alti al telefono
-  // (mockup), e crescono con il testo grande (fino al 160 %).
-  static double _height(BuildContext context, double tile, bool phone) =>
-      tile * (phone ? 1.07 : 1) * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.6);
+  // (mockup); uguale con qualunque dimensione del testo.
+  static double _height(BuildContext context, double tile, bool phone) => tile * (phone ? 1.07 : 1);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

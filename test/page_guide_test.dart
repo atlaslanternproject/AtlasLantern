@@ -50,7 +50,8 @@ Future<ProviderContainer> _pump(WidgetTester t, Widget home, {MascotSettings? ma
 Rect? _hole(WidgetTester t) =>
     (t.widget<CustomPaint>(find.descendant(of: find.byType(GuideOverlay), matching: find.byType(CustomPaint)).first)
             .painter! as SpotlightPainter)
-        .hole;
+        .holes
+        .firstOrNull;
 
 void main() {
   late AppLocalizations l;

@@ -84,6 +84,9 @@ void main() {
     await t.tap(find.byKey(const Key('guide-skip')));
     await t.pumpAndSettle();
     expect(find.byType(LucienNews), findsOneWidget);
+    // Primo pezzo: titolo e presentazione; la prima riga arriva con Avanti.
+    await t.tap(find.byKey(const Key('news-next')));
+    await t.pump();
     expect(find.textContaining('Riga fissa di prova'), findsOneWidget);
     await t.tap(find.byKey(const Key('news-skip')));
     await t.pumpAndSettle();

@@ -6,6 +6,7 @@
 // Misure: se la carta è troppo stretta o alta cambiare entryCardExtent/entryCardHeight.
 import 'package:flutter/material.dart';
 import '../../../core/widgets/feedback/atlas_new_badge.dart';
+import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_radius.dart';
 import '../../../core/theme/atlas_spacing.dart';
@@ -35,68 +36,67 @@ class EntryCard extends StatelessWidget {
     final frame = entryColor(entry, light: light) ?? p.border;
     final small = AtlasText.subtitle.copyWith(color: p.textSecondary);
     final labels = EntryLabels.of(context, entry);
-    return Semantics(
-      button: true,
-      label: labels.spoken(favorite: favorite, isNew: isNew),
-      child: ExcludeSemantics(
-        child: AtlasHover(
-          radius: AtlasRadius.md,
-          child: Material(
-            color: p.surface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(AtlasRadius.md),
-              side: BorderSide(color: frame, width: 2.5),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: onTap,
-              child: Padding(
-                padding: const EdgeInsets.all(AtlasSpacing.sm),
-                child: Stack(
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        // Livello e scuola su due righe (a 3 colonne non stanno su una);
-                        // con il testo grande si accorciano (…), non escono.
-                        Text(
-                          labels.levelShort,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: small.copyWith(fontWeight: FontWeight.bold),
-                        ),
-                        Text(labels.school, maxLines: 1, style: small, overflow: TextOverflow.ellipsis),
-                        const SizedBox(height: AtlasSpacing.xs),
-                        Expanded(
-                          child: Center(child: EntryIcon(entry: entry, size: 64)),
-                        ),
-                        Text(
-                          labels.name,
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: AtlasText.body.copyWith(
-                            color: p.textPrimary,
-                            fontWeight: FontWeight.bold,
-                            height: 1.2,
+    // Misura fissa: testo al massimo al 130 % dentro la carta (AtlasLayout.cardMaxTextScale).
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: AtlasLayout.cardMaxTextScale,
+      child: Semantics(
+        button: true,
+        label: labels.spoken(favorite: favorite, isNew: isNew),
+        child: ExcludeSemantics(
+          child: AtlasHover(
+            radius: AtlasRadius.md,
+            child: Material(
+              color: p.surface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AtlasRadius.md),
+                side: BorderSide(color: frame, width: 2.5),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: onTap,
+                child: Padding(
+                  padding: const EdgeInsets.all(AtlasSpacing.sm),
+                  child: Stack(
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          // Livello e scuola su due righe (a 3 colonne non stanno su una);
+                          // con il testo grande si accorciano (…), non escono.
+                          Text(
+                            labels.levelShort,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: small.copyWith(fontWeight: FontWeight.bold),
                           ),
+                          Text(labels.school, maxLines: 1, style: small, overflow: TextOverflow.ellipsis),
+                          const SizedBox(height: AtlasSpacing.xs),
+                          Expanded(
+                            child: Center(child: EntryIcon(entry: entry, size: 64)),
+                          ),
+                          Text(
+                            labels.name,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AtlasText.body.copyWith(
+                              color: p.textPrimary,
+                              fontWeight: FontWeight.bold,
+                              height: 1.2,
+                            ),
+                          ),
+                          Text(labels.components, textAlign: TextAlign.center, style: small),
+                        ],
+                      ),
+                      if (favorite)
+                        Positioned(
+                          right: 0,
+                          top: AtlasSpacing.xxl, // sotto livello e scuola, accanto all'icona
+                          child: Icon(Icons.star, size: 18, color: p.gold),
                         ),
-                        Text(labels.components, textAlign: TextAlign.center, style: small),
-                      ],
-                    ),
-                    if (favorite)
-                      Positioned(
-                        right: 0,
-                        top: AtlasSpacing.xxl, // sotto livello e scuola, accanto all'icona
-                        child: Icon(Icons.star, size: 18, color: p.gold),
-                      ),
-                    if (isNew)
-                      Positioned(
-                        left: 0,
-                        top: AtlasSpacing.xxl,
-                        child: const AtlasNewBadge(),
-                      ),
-                  ],
+                      if (isNew) Positioned(left: 0, top: AtlasSpacing.xxl, child: const AtlasNewBadge()),
+                    ],
+                  ),
                 ),
               ),
             ),

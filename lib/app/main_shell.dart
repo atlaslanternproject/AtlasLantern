@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../core/widgets/navigation/atlas_navigation.dart';
+import '../features/mascot/presentation/guide/guide_steps.dart';
+import '../features/mascot/presentation/guide/guide_target.dart';
 import '../features/home/provider/last_page_provider.dart';
 import '../features/settings/domain/appearance_settings.dart';
 import '../features/settings/provider/appearance_provider.dart';
@@ -58,6 +60,8 @@ class MainShell extends ConsumerWidget {
       currentIndex: _activeIndex(chosen),
       mainPage: _isMainPage,
       preferSideBar: navigation == AppearanceSettings.navigationSide,
+      // Le voci si possono illuminare nella guida di Lucien (es. Biblioteca e Torre).
+      wrapItem: (i, item) => GuideTarget(id: GuideTargets.nav(i), child: item),
       onTap: (index) {
         ref.read(navIndexProvider.notifier).select(index);
         if (index >= compendiumNavIndex) ref.read(lastPageProvider.notifier).record('$lastPageTab$index');

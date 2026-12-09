@@ -1,7 +1,8 @@
 // Guide di Lucien — LO STRATO SOPRA LA PAGINA (09/12/2026). Per ogni passo: il resto
 // della pagina si scurisce, l'elemento del passo (GuideTarget) resta chiaro dentro un
-// riquadro luminoso, Lucien parla nel fumetto (in basso, o in alto se l'elemento è
-// nella metà bassa). Pulsanti di ogni passo: "Salta" (chiude per ora), "Non mostrare
+// riquadro luminoso (anche più elementi insieme), Lucien parla nel fumetto. Prove del
+// 09/12/2026: il fumetto va nella striscia libera più alta tra gli elementi illuminati
+// (guide_layout.dart), così non copre mai ciò di cui parla. Pulsanti di ogni passo: "Salta" (chiude per ora), "Non mostrare
 // più", "Rivedi la guida di questa pagina" (dal secondo passo: si riparte dal primo) e
 // "Avanti"/fine. Testi fissi: guide_steps.dart. Se il riquadro è storto: _pad.
 import 'package:flutter/material.dart';
@@ -13,6 +14,7 @@ import '../../../../core/theme/atlas_typography.dart';
 import '../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../core/widgets/mascot/atlas_speech_bubble.dart';
 import '../lucien_scene.dart';
+import 'guide_layout.dart';
 import 'guide_steps.dart';
 import 'guide_target.dart';
 import 'spotlight_painter.dart';
@@ -45,7 +47,7 @@ class GuideOverlay extends StatefulWidget {
 class _GuideOverlayState extends State<GuideOverlay> {
   final _area = GlobalKey();
   int _step = 0;
-  Rect? _hole;
+  List<Rect> _holes = const [];
 
   @override
   void initState() {
@@ -56,9 +58,9 @@ class _GuideOverlayState extends State<GuideOverlay> {
   // Porta l'elemento del passo sullo schermo (se la pagina scorre) e poi lo misura.
   void _show(int step) {
     setState(() => _step = step);
-    final target = widget.steps[step].target;
+    final targets = widget.steps[step].targets;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final ctx = target == null ? null : guideTargetContext(target);
+      final ctx = targets.isEmpty ? null : guideTargetContext(targets.last);
       if (ctx != null && ctx.mounted) await Scrollable.ensureVisible(ctx, alignment: .3);
       _measure();
     });
@@ -67,9 +69,10 @@ class _GuideOverlayState extends State<GuideOverlay> {
   void _measure() {
     if (!mounted) return;
     final area = _area.currentContext?.findRenderObject() as RenderBox?;
-    final target = widget.steps[_step].target;
-    final rect = area == null || target == null ? null : guideTargetRect(target, area)?.inflate(_pad);
-    if (rect != _hole) setState(() => _hole = rect);
+    final rects = area == null
+        ? const <Rect>[]
+        : [for (final t in widget.steps[_step].targets) ?guideTargetRect(t, area)?.inflate(_pad)];
+    if (!_sameRects(rects, _holes)) setState(() => _holes = rects);
   }
 
   @override
@@ -84,20 +87,30 @@ class _GuideOverlayState extends State<GuideOverlay> {
     return LayoutBuilder(
       key: _area,
       builder: (context, box) {
-        // Elemento nella metà bassa: il fumetto sale (Lucien resta sempre in basso).
-        final atTop = _hole != null && _hole!.center.dy > box.maxHeight / 2;
+        // Striscia libera dove mettere il fumetto (Lucien resta sempre in basso).
+        // Nessuna striscia abbastanza alta: il fumetto va dalla parte opposta agli elementi.
+        final column = bubbleColumn(box.maxWidth, box.maxHeight, lucienFrameWidth);
+        final zone = bubbleZone(_holes, box.maxHeight, column: column);
+        // Lucien non si sposta mai: se coprirebbe un elemento illuminato, per questo passo non si vede.
+        final lucien = lucienRect(column, lucienSceneSize(MediaQuery.sizeOf(context).width), AtlasSpacing.md);
+        final showMascot = !_holes.any((h) => h.overlaps(lucien));
+        final center = _holes.isEmpty ? 0.0 : _holes.map((h) => h.center.dy).reduce((a, b) => a + b) / _holes.length;
+        final atTop = zone == null ? center > box.maxHeight / 2 : zone.bottom < box.maxHeight;
         return Stack(
           fit: StackFit.expand,
           children: [
             ExcludeSemantics(
               child: CustomPaint(
-                painter: SpotlightPainter(hole: _hole, radius: AtlasRadius.md, scrim: p.scrim, glow: p.primary),
+                painter: SpotlightPainter(holes: _holes, radius: AtlasRadius.md, scrim: p.scrim, glow: p.primary),
               ),
             ),
             LucienScene(
               mood: step.mood,
               dim: false,
               atTop: atTop,
+              bubbleTop: atTop ? zone?.top : null,
+              bubbleMaxHeight: zone == null || _holes.isEmpty ? null : zone.height,
+              showMascot: showMascot,
               bubble: AtlasSpeechBubble(
                 key: ValueKey(_step),
                 tailLeft: !atTop,
@@ -143,3 +156,6 @@ class _GuideOverlayState extends State<GuideOverlay> {
     );
   }
 }
+
+bool _sameRects(List<Rect> a, List<Rect> b) =>
+    a.length == b.length && [for (var i = 0; i < a.length; i++) a[i] == b[i]].every((x) => x);

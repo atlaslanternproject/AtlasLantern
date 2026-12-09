@@ -2286,6 +2286,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA36 => 'Niente: quando esci o elimini l\'account, l\'app cancella tutto ciò che aveva salvato su quel dispositivo (preferenze, preferiti, aperti di recente, traguardi, storico dei tiri, immagini in memoria) e riparte pulita. Chi entra dopo con un altro account non vede nulla di tuo. Le scelte salvate sul tuo account tornano al prossimo accesso.';
 
   @override
+  String get faqQ37 => 'Perché nella guida Lucien a volte sparisce?';
+
+  @override
+  String get faqA37 => 'Durante la guida Lucien sta sempre in basso a sinistra e il fumetto va dove non copre ciò che si illumina. Se in quel passo Lucien coprirebbe una parte illuminata (per esempio una voce della barra in basso sul telefono), per quel passo non si vede: il fumetto resta, con il suo nome. Le Novità, se sono lunghe, arrivano a pezzi con \"Avanti\" e il fumetto non esce mai dallo schermo.';
+
+  @override
   String get mascotName => 'Lucien';
 
   @override

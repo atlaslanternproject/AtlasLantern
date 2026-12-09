@@ -461,3 +461,9 @@ test/rules/oggetti/obj003_acciarino_e_pietra_focaia_test.dart
   - Contro: è proprio quello che è successo sul tuo PC. Molti computer hanno le animazioni di sistema spente senza saperlo (risparmio energetico, Desktop remoto, impostazioni aziendali) e l'app sembra rotta.
   - Via di mezzo possibile: al primo avvio, se il sistema chiede meno animazioni, Lucien chiede una volta sola "Vuoi ridurre le animazioni anche qui?"; poi comanda solo l'interruttore.
   - Consiglio: la via di mezzo. Dimmi tu.
+
+### 34. Correzioni dalle prove del 09/12 — parte 2 (v0.72.3) — SCELTA PRUDENTE, DA CONFERMARE
+- **Card uniformi**: in Biblioteca e nelle categorie (anche Regole) le card hanno sempre la misura predefinita. Con il testo grande il testo dentro la card cresce al massimo del 130% (`AtlasLayout.cardMaxTextScale`); oltre va a capo o si accorcia con "…", la card non cambia misura. Il testo completo resta nella scheda aperta.
+- **Novità**: a pezzi. Il primo ha titolo e presentazione, poi una riga per volta (le righe lunghe divise in battute), con "Avanti" e "Salta". Il fumetto non è mai più alto dello schermo: se serve il testo scorre dentro, dall'inizio. Ora le Novità stanno sopra anche la barra di navigazione, come la guida.
+- **Guida della Mappa**: passo 2 illumina Taverna e Tavolo (sulla mappa e nella barra), passo 3 Biblioteca, Torre e "Continua". Il fumetto va nella striscia libera della sua colonna (la barra laterale del computer non conta, il fumetto non ci arriva).
+- **Lucien non si sposta** (come avevi chiesto): se in un passo coprirebbe una parte illuminata (sul telefono la voce Taverna della barra in basso), per quel passo **non si vede**; resta il fumetto con il suo nome. Alternativa: farlo diventare trasparente. Dimmi se preferisci.

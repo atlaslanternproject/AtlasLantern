@@ -1201,3 +1201,12 @@ Proposta F0 approvata (DA-CONFERMARE #28). Q11 era già dentro il branch (nessun
 1. Entra, aggiungi un preferito in Biblioteca e cambia lo stile; Torre > Account > Esci: si torna al login, e con un altro account niente preferito e stile iniziale.
 2. Rientra con il primo account: le scelte salvate sull'account tornano.
 3. Sul PC dove gli sfondi erano fermi: con "Riduci animazioni" spento lo sfondo si muove; acceso si ferma.
+
+### v0.72.3 — Correzioni dalle prove del 09/12 (parte 2)
+- Valutazione: card a misura fissa (`category_page.dart`, `library_grid.dart`, testo interno al massimo 130% con `AtlasLayout.cardMaxTextScale`). Novità a pezzi (`lucien_news.dart`, `newsParts`) e fumetto mai più alto dello schermo (`lucien_scene.dart`). Guida: più elementi per passo (`guide_steps.dart`), striscia libera nella colonna del fumetto (`guide/guide_layout.dart`), voci della barra (`atlas_navigation.dart` wrapItem) e luoghi della mappa (`map/map_place_targets.dart`) evidenziabili, guida e Novità sopra la barra (`lucien_guide_gate.dart`). Test `guide_layout_test.dart`, `lucien_news_parts_test.dart`, `category_page_test.dart`. FAQ 37. DA-CONFERMARE #34.
+
+### Prove da fare (v0.72.3)
+1. Biblioteca e Regole con testo al 200%: tutte le card della stessa misura.
+2. Telefono: le Novità stanno nello schermo, si leggono a pezzi con Avanti, Lucien accanto.
+3. Computer, guida della Mappa (Torre > Informazioni > Guida di Lucien): passo 2 illumina Taverna e Tavolo (mappa e barra), passo 3 Biblioteca, Torre e Continua; il fumetto non li copre.
+4. Telefono, passo 2: Lucien non copre la voce Taverna illuminata.

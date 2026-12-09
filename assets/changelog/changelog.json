@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.72.3",
+      "date": "2026-12-09",
+      "it": [
+        "Corretto: le card di Biblioteca e Regole hanno sempre la stessa misura, anche con il testo grande o senza icona.",
+        "Corretto: le Novità di Lucien arrivano a pezzi con \"Avanti\" e il fumetto non esce più dallo schermo del telefono.",
+        "Corretto: nella guida della Mappa ogni passo illumina proprio ciò di cui parla (anche le voci della barra) e il fumetto non lo copre."
+      ],
+      "en": [
+        "Fixed: Library and Rules cards always have the same size, even with large text or without an icon.",
+        "Fixed: Lucien's News arrive in parts with \"Next\" and the bubble no longer leaves the phone screen.",
+        "Fixed: in the Map guide every step highlights exactly what it talks about (bar items included) and the bubble does not cover it."
+      ]
+    },
+    {
       "version": "0.72.2",
       "date": "2026-12-09",
       "it": [

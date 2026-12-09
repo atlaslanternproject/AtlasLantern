@@ -727,6 +727,8 @@
   "faqA35": "Mundane items use the colour of their category (containers, light and fire, consumables, foci, gear, clothes and camp); magic items use the colour of their rarity, from common to artifact. The category or rarity name is always written on the card, so you never need the colour to tell them apart. Price and weight come from the rules: weight follows the unit chosen in Settings > Language.",
   "faqQ36": "What stays on the device when I sign out?",
   "faqA36": "Nothing: when you sign out or delete your account, the app erases everything it had saved on that device (preferences, favourites, recently opened, achievements, roll history, cached images) and starts fresh. Whoever signs in next with another account sees nothing of yours. The choices saved on your account come back the next time you sign in.",
+  "faqQ37": "Why does Lucien sometimes disappear during the guide?",
+  "faqA37": "During the guide Lucien always stays at the bottom left and the bubble goes where it does not cover what is highlighted. If in a step Lucien would cover a highlighted part (for example an item of the bottom bar on a phone), he is hidden for that step: the bubble stays, with his name. Long News arrive in parts with \"Next\" and the bubble never leaves the screen.",
   "mascotName": "Lucien",
   "mascotLabel": "Lucien, Atlas's mascot",
   "guideStep1": "Welcome to Atlas. I'm Lucien Vael, warlock by trade and, from today, your guide.",

@@ -106,7 +106,7 @@ void main() {
   );
 
   testWidgets(
-    'testo al 200%: carte più larghe, al massimo 2 colonne su un telefono',
+    'testo al 200%: carte della misura predefinita, niente trabocchi (prove del 09/12/2026)',
     (t) async {
       await _pump(
         t,
@@ -115,8 +115,10 @@ void main() {
       );
       await t.drag(find.byType(CustomScrollView), const Offset(0, -500));
       await t.pumpAndSettle();
-      final w = t.getSize(find.byType(EntryCard).first).width;
-      expect(w, greaterThan(entryCardExtent));
+      final sizes = t.widgetList(find.byType(EntryCard)).map((w) => t.getSize(find.byWidget(w))).toSet();
+      expect(sizes.length, 1); // tutte uguali
+      expect(sizes.single.width, lessThanOrEqualTo(entryCardExtent));
+      expect(sizes.single.height, entryCardHeight);
     },
   );
 

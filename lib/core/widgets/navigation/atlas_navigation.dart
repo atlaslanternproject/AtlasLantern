@@ -14,6 +14,9 @@ import '../../theme/atlas_layout.dart';
 import 'atlas_bottom_bar.dart';
 import 'atlas_side_bar.dart';
 
+/// Avvolge la voce [index] della navigazione (es. per la guida di Lucien, che la illumina).
+typedef NavItemWrapper = Widget Function(int index, Widget item);
+
 class AtlasNavigation extends StatelessWidget {
   const AtlasNavigation({
     super.key,
@@ -22,6 +25,7 @@ class AtlasNavigation extends StatelessWidget {
     required this.child,
     this.mainPage = true,
     this.preferSideBar = true,
+    this.wrapItem,
   });
 
   final int currentIndex;
@@ -37,6 +41,9 @@ class AtlasNavigation extends StatelessWidget {
   /// Scelta dell'utente su tablet e computer: true = barra laterale (predefinita).
   final bool preferSideBar;
 
+  /// Avvolge ogni voce (main_shell.dart: GuideTarget della guida di Lucien); null = niente.
+  final NavItemWrapper? wrapItem;
+
   @override
   Widget build(BuildContext context) {
     final sideWidth = AtlasLayout.sideNavWidth(MediaQuery.sizeOf(context).width);
@@ -44,7 +51,7 @@ class AtlasNavigation extends StatelessWidget {
       return Scaffold(
         body: Row(
           children: [
-            AtlasSideBar(currentIndex: currentIndex, onTap: onTap, width: sideWidth),
+            AtlasSideBar(currentIndex: currentIndex, onTap: onTap, width: sideWidth, wrapItem: wrapItem),
             Expanded(child: child),
           ],
         ),
@@ -54,7 +61,7 @@ class AtlasNavigation extends StatelessWidget {
     if (!mainPage && sideWidth == 0) return child;
     return Scaffold(
       body: child,
-      bottomNavigationBar: AtlasBottomBar(currentIndex: currentIndex, onTap: onTap),
+      bottomNavigationBar: AtlasBottomBar(currentIndex: currentIndex, onTap: onTap, wrapItem: wrapItem),
     );
   }
 }

@@ -13,6 +13,8 @@ import '../../../core/theme/atlas_typography.dart';
 import '../../../core/widgets/feedback/coming_soon.dart';
 import '../provider/last_page_provider.dart';
 import 'continue_target.dart';
+import '../../mascot/presentation/guide/guide_steps.dart';
+import '../../mascot/presentation/guide/guide_target.dart';
 import '../../../core/widgets/common/atlas_hover.dart';
 
 const double _stackBelow = 150;
@@ -33,12 +35,16 @@ class HomeQuickCards extends ConsumerWidget {
         detail: l10n.homeNextSessionSoon,
         onTap: () => showComingSoon(context, message: l10n.homeNextSessionSoon),
       ),
-      _QuickCard(
-        key: const Key('home-continue'),
-        kicker: l10n.homeContinue,
-        title: title,
-        detail: section,
-        onTap: last == null ? null : () => openContinue(context, ref, last),
+      // Illuminata dalla guida di Lucien (passo 3: "Continua").
+      GuideTarget(
+        id: GuideTargets.homeContinue,
+        child: _QuickCard(
+          key: const Key('home-continue'),
+          kicker: l10n.homeContinue,
+          title: title,
+          detail: section,
+          onTap: last == null ? null : () => openContinue(context, ref, last),
+        ),
       ),
     ];
     return LayoutBuilder(

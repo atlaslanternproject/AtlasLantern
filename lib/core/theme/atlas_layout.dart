@@ -32,6 +32,11 @@ class AtlasLayout {
   /// Area toccabile minima (regola fissa di CLAUDE.md).
   static const double minTouchTarget = 48;
 
+  /// Testo massimo DENTRO le schede a misura fissa (carte e riquadri della Biblioteca,
+  /// prove del 09/12/2026): il 130 % scelto in Aspetto; oltre (sistema al 200 %) la
+  /// scheda non cresce e il testo resta al 130 %.
+  static const double cardMaxTextScale = 1.3;
+
   static AtlasFormFactor formFactor(double width) {
     if (width >= computerMinWidth) return AtlasFormFactor.computer;
     if (width >= tabletMinWidth) return AtlasFormFactor.tablet;

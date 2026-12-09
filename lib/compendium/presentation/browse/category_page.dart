@@ -40,7 +40,6 @@ class CategoryPage extends ConsumerWidget {
     final shown = browseEntries(all, category, choices, history, lang: lang);
     final hasClasses = all.any((e) => (e.data['classes'] as List?)?.isNotEmpty == true);
     final inset = AtlasPageInset.of(context);
-    final scale = MediaQuery.textScalerOf(context).scale(1);
     void open(int i) => openEntryViewer(context, shown, i);
     final empty = switch (choices.tab) {
       CompendiumTab.recommended when choices.filters.cls == null && hasClasses => l10n.compEmptyChooseClass,
@@ -87,9 +86,10 @@ class CategoryPage extends ConsumerWidget {
             sliver: choices.grid
                 ? SliverGrid.builder(
                     gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                      // Con il testo grande le carte si allargano (meno colonne).
-                      maxCrossAxisExtent: entryCardExtent * scale.clamp(1.0, 1.6),
-                      mainAxisExtent: entryCardHeight * scale.clamp(1.0, 2.0),
+                      // Misura FISSA per tutte le carte (prove del 09/12/2026), anche con
+                      // il testo grande: i testi lunghi si accorciano con "…".
+                      maxCrossAxisExtent: entryCardExtent,
+                      mainAxisExtent: entryCardHeight,
                       mainAxisSpacing: AtlasSpacing.sm,
                       crossAxisSpacing: AtlasSpacing.sm,
                     ),

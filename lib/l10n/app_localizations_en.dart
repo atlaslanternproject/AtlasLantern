@@ -2286,6 +2286,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqA36 => 'Nothing: when you sign out or delete your account, the app erases everything it had saved on that device (preferences, favourites, recently opened, achievements, roll history, cached images) and starts fresh. Whoever signs in next with another account sees nothing of yours. The choices saved on your account come back the next time you sign in.';
 
   @override
+  String get faqQ37 => 'Why does Lucien sometimes disappear during the guide?';
+
+  @override
+  String get faqA37 => 'During the guide Lucien always stays at the bottom left and the bubble goes where it does not cover what is highlighted. If in a step Lucien would cover a highlighted part (for example an item of the bottom bar on a phone), he is hidden for that step: the bubble stays, with his name. Long News arrive in parts with \"Next\" and the bubble never leaves the screen.';
+
+  @override
   String get mascotName => 'Lucien';
 
   @override
