@@ -1881,6 +1881,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqA27 => 'They are the places on the Map of Atlas: the Tavern is your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The bar and the title of each page use the same name, with the function next to it (for example \"Tower · Settings\"). The screen reader always reads both names.';
 
   @override
+  String get faqQ28 => 'Does Lucien also explain single pages?';
+
+  @override
+  String get faqA28 => 'Yes. The first time you open a page with a guide (for now the Library), Lucien explains it in a few steps and lights up the part he is talking about. \"Skip\" closes it until the next time you open the app, \"Don\'t show again\" turns it off. To see it again tap the \"?\" at the top. Guides don\'t appear if you turn tips off in Tower (Settings) > Gameplay, and they come back with \"Restore tips\".';
+
+  @override
   String get mascotName => 'Lucien';
 
   @override
@@ -1897,6 +1903,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideStep4 => 'I\'ll come back when needed. To see this guide again: Settings > Information.';
+
+  @override
+  String get pageGuideSkip => 'Skip';
+
+  @override
+  String get pageGuideNever => 'Don\'t show again';
+
+  @override
+  String get pageGuideReplay => 'See this page\'s guide again';
+
+  @override
+  String get pageGuideDone => 'Got it';
+
+  @override
+  String get libraryGuide1 => 'From here you search the whole Library: Italian, English or SRD name, even with a typo or two.';
+
+  @override
+  String get libraryGuide2 => 'Each tile is a section, with its number of entries. Where it says \"Coming soon\" the shelves are still empty.';
 
   @override
   String guideStepOf(int step, int total) {

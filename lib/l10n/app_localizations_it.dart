@@ -1881,6 +1881,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA27 => 'Sono i luoghi della Mappa di Atlas: la Taverna sono i personaggi, il Tavolo le campagne, la Biblioteca il compendio e la Torre le impostazioni. La barra e il titolo di ogni pagina usano lo stesso nome, con accanto la funzione (per esempio \"Torre · Impostazioni\"). Il lettore di schermo legge sempre tutti e due i nomi.';
 
   @override
+  String get faqQ28 => 'Lucien mi spiega anche le singole pagine?';
+
+  @override
+  String get faqA28 => 'Sì. La prima volta che apri una pagina con una guida (per ora la Biblioteca), Lucien la spiega in pochi passi e illumina la parte di cui parla. \"Salta\" la chiude fino alla prossima apertura dell\'app, \"Non mostrare più\" la spegne. Per rivederla tocca il \"?\" in alto. Le guide non compaiono se spegni i suggerimenti in Torre (Impostazioni) > Gameplay, e tornano con \"Ripristina i suggerimenti\".';
+
+  @override
   String get mascotName => 'Lucien';
 
   @override
@@ -1897,6 +1903,24 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guideStep4 => 'Io torno quando servo. Se vuoi rivedere questa guida: Impostazioni > Informazioni.';
+
+  @override
+  String get pageGuideSkip => 'Salta';
+
+  @override
+  String get pageGuideNever => 'Non mostrare più';
+
+  @override
+  String get pageGuideReplay => 'Rivedi la guida di questa pagina';
+
+  @override
+  String get pageGuideDone => 'Ho capito';
+
+  @override
+  String get libraryGuide1 => 'Da qui cerchi in tutta la Biblioteca: nome italiano, inglese o dell\'SRD, anche con qualche errore di battitura.';
+
+  @override
+  String get libraryGuide2 => 'Ogni riquadro è una sezione, con il numero di voci. Dove c\'è scritto \"In arrivo\" gli scaffali sono ancora vuoti.';
 
   @override
   String guideStepOf(int step, int total) {

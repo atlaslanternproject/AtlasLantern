@@ -3413,6 +3413,18 @@ abstract class AppLocalizations {
   /// **'They are the places on the Map of Atlas: the Tavern is your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The bar and the title of each page use the same name, with the function next to it (for example \"Tower · Settings\"). The screen reader always reads both names.'**
   String get faqA27;
 
+  /// No description provided for @faqQ28.
+  ///
+  /// In en, this message translates to:
+  /// **'Does Lucien also explain single pages?'**
+  String get faqQ28;
+
+  /// No description provided for @faqA28.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. The first time you open a page with a guide (for now the Library), Lucien explains it in a few steps and lights up the part he is talking about. \"Skip\" closes it until the next time you open the app, \"Don\'t show again\" turns it off. To see it again tap the \"?\" at the top. Guides don\'t appear if you turn tips off in Tower (Settings) > Gameplay, and they come back with \"Restore tips\".'**
+  String get faqA28;
+
   /// No description provided for @mascotName.
   ///
   /// In en, this message translates to:
@@ -3448,6 +3460,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I\'ll come back when needed. To see this guide again: Settings > Information.'**
   String get guideStep4;
+
+  /// No description provided for @pageGuideSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get pageGuideSkip;
+
+  /// No description provided for @pageGuideNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t show again'**
+  String get pageGuideNever;
+
+  /// No description provided for @pageGuideReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'See this page\'s guide again'**
+  String get pageGuideReplay;
+
+  /// No description provided for @pageGuideDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get pageGuideDone;
+
+  /// No description provided for @libraryGuide1.
+  ///
+  /// In en, this message translates to:
+  /// **'From here you search the whole Library: Italian, English or SRD name, even with a typo or two.'**
+  String get libraryGuide1;
+
+  /// No description provided for @libraryGuide2.
+  ///
+  /// In en, this message translates to:
+  /// **'Each tile is a section, with its number of entries. Where it says \"Coming soon\" the shelves are still empty.'**
+  String get libraryGuide2;
 
   /// No description provided for @guideStepOf.
   ///

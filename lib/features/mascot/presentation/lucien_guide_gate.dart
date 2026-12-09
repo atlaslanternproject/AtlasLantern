@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/changelog/whats_new.dart';
+import '../provider/guide_session_provider.dart';
 import '../provider/mascot_provider.dart';
 import 'lucien_guide.dart';
 import 'lucien_news.dart';
@@ -14,7 +15,9 @@ import 'lucien_news.dart';
 final guideVisibleProvider = Provider<bool>((ref) {
   final account = ref.watch(mascotAccountProvider);
   final seen = ref.watch(mascotProvider.select((m) => m.guideSeen(account)));
-  return !seen || ref.watch(guideRequestProvider);
+  // "Salta" la chiude fino alla prossima apertura dell'app (guide_session_provider.dart).
+  final skipped = ref.watch(guideSessionProvider.select((g) => g.skipped.contains(startGuideId)));
+  return (!seen && !skipped) || ref.watch(guideRequestProvider);
 });
 
 class LucienGuideGate extends ConsumerWidget {
@@ -38,7 +41,15 @@ class LucienGuideGate extends ConsumerWidget {
       children: [
         child,
         if (visible)
-          Positioned.fill(child: LucienGuide(onDone: done))
+          Positioned.fill(
+            child: LucienGuide(
+              onDone: done,
+              onSkip: () {
+                ref.read(guideSessionProvider.notifier).skip(startGuideId);
+                ref.read(guideRequestProvider.notifier).close();
+              },
+            ),
+          )
         else if (news != null)
           Positioned.fill(
             child: LucienNews(entry: news, onDone: () => ref.read(whatsNewProvider.notifier).dismiss()),

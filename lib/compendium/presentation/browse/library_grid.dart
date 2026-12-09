@@ -22,6 +22,8 @@ import '../../providers/compendium_choices_providers.dart';
 import '../entry_icon.dart';
 import 'category_tile.dart';
 import 'entry_viewer.dart';
+import '../../../features/mascot/presentation/guide/guide_steps.dart';
+import '../../../features/mascot/presentation/guide/guide_target.dart';
 
 /// Spazio tra i riquadri (uguale per griglia e larghezza della pagina).
 const double libraryGap = AtlasSpacing.sm2;
@@ -57,26 +59,29 @@ class LibraryGrid extends ConsumerWidget {
         return ListView(
           padding: EdgeInsets.fromLTRB(inset, AtlasSpacing.xs, inset, AtlasSpacing.lg),
           children: [
-            GridView(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              clipBehavior: Clip.none, // l'alone del passaggio del mouse esce dal riquadro
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: grid.columns,
-                mainAxisSpacing: libraryGap,
-                crossAxisSpacing: libraryGap,
-                mainAxisExtent: _height(context, grid.tile, phone),
+            GuideTarget(
+              id: GuideTargets.libraryGrid,
+              child: GridView(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                clipBehavior: Clip.none, // l'alone del passaggio del mouse esce dal riquadro
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: grid.columns,
+                  mainAxisSpacing: libraryGap,
+                  crossAxisSpacing: libraryGap,
+                  mainAxisExtent: _height(context, grid.tile, phone),
+                ),
+                children: [
+                  for (final c in CompendiumCategory.values)
+                    CategoryTile(
+                      category: c,
+                      count: counts[c]!,
+                      big: !phone,
+                      hasNew: visible.any((e) => c.contains(e) && history.isNew(e)),
+                      onTap: () => context.push(AppRoutes.compendiumCategory(c.name)),
+                    ),
+                ],
               ),
-              children: [
-                for (final c in CompendiumCategory.values)
-                  CategoryTile(
-                    category: c,
-                    count: counts[c]!,
-                    big: !phone,
-                    hasNew: visible.any((e) => c.contains(e) && history.isNew(e)),
-                    onTap: () => context.push(AppRoutes.compendiumCategory(c.name)),
-                  ),
-              ],
             ),
             if (recent.isNotEmpty) ...[
               const SizedBox(height: AtlasSpacing.md),
@@ -84,7 +89,10 @@ class LibraryGrid extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(l10n.compRecent, style: AtlasText.body.copyWith(color: p.primary, fontWeight: FontWeight.bold)),
+                    Text(
+                      l10n.compRecent,
+                      style: AtlasText.body.copyWith(color: p.primary, fontWeight: FontWeight.bold),
+                    ),
                     const SizedBox(height: AtlasSpacing.sm),
                     Wrap(
                       spacing: AtlasSpacing.sm,

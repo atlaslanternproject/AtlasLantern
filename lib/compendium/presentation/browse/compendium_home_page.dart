@@ -21,6 +21,9 @@ import '../../providers/compendium_providers.dart';
 import 'entry_row.dart';
 import 'entry_viewer.dart';
 import 'library_grid.dart';
+import '../../../features/mascot/presentation/guide/guide_steps.dart';
+import '../../../features/mascot/presentation/guide/guide_target.dart';
+import '../../../features/mascot/presentation/guide/page_guide_gate.dart';
 
 class CompendiumHomePage extends ConsumerStatefulWidget {
   const CompendiumHomePage({super.key});
@@ -78,15 +81,38 @@ class _CompendiumHomePageState extends ConsumerState<CompendiumHomePage> {
     } else {
       body = LibraryGrid(visible: visible);
     }
-    return AtlasFixedHeaderPage(
-      title: l10n.navPageTitle(l10n.navCompendium, l10n.navCompendiumPage), // come la barra
-      contentWidth: (available) => libraryContentWidth(context, available),
-      body: Column(
-        children: [
-          SettingsSearchField(hintText: l10n.compSearchHint, onChanged: (q) => setState(() => _query = q)),
-          const SizedBox(height: AtlasSpacing.sm),
-          Expanded(child: body),
-        ],
+    // Guida della Biblioteca (Lucien): la prima volta, e di nuovo con il "?" accanto alla ricerca.
+    return PageGuideGate(
+      page: PageGuides.library,
+      child: AtlasFixedHeaderPage(
+        title: l10n.navPageTitle(l10n.navCompendium, l10n.navCompendiumPage), // come la barra
+        contentWidth: (available) => libraryContentWidth(context, available),
+        body: Column(
+          children: [
+            Builder(
+              builder: (context) => Padding(
+                padding: EdgeInsets.symmetric(horizontal: AtlasPageInset.of(context)),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: GuideTarget(
+                        id: GuideTargets.librarySearch,
+                        child: SettingsSearchField(
+                          padded: false,
+                          hintText: l10n.compSearchHint,
+                          onChanged: (q) => setState(() => _query = q),
+                        ),
+                      ),
+                    ),
+                    const PageGuideButton(page: PageGuides.library),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: AtlasSpacing.sm),
+            Expanded(child: body),
+          ],
+        ),
       ),
     );
   }

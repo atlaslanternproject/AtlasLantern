@@ -16,6 +16,8 @@ import '../../../core/widgets/layout/atlas_background.dart';
 import '../../../core/widgets/layout/atlas_page_inset.dart';
 import '../../settings/provider/appearance_provider.dart';
 import '../domain/home_place.dart';
+import '../../mascot/presentation/guide/guide_steps.dart';
+import '../../mascot/presentation/guide/guide_target.dart';
 import 'home_header.dart';
 import 'home_places.dart';
 import 'home_quick_cards.dart';
@@ -56,7 +58,7 @@ class HomeDashboard extends ConsumerWidget {
                         children: [
                           HomeHeader(),
                           SizedBox(height: AtlasSpacing.sm),
-                          HomeQuickCards(),
+                          GuideTarget(id: GuideTargets.homeCards, child: HomeQuickCards()),
                           SizedBox(height: AtlasSpacing.sm),
                         ],
                       ),
@@ -76,10 +78,14 @@ class HomeDashboard extends ConsumerWidget {
                         return SliverToBoxAdapter(
                           child: SizedBox(
                             height: math.max(rest, _minMap * text),
-                            child: HomeMap(
-                              style: appearance.texture,
-                              badges: badges,
-                              onEnter: (p) => enterPlace(context, ref, p),
+                            // Evidenziata dalla guida iniziale di Lucien (passo 2).
+                            child: GuideTarget(
+                              id: GuideTargets.homeMap,
+                              child: HomeMap(
+                                style: appearance.texture,
+                                badges: badges,
+                                onEnter: (p) => enterPlace(context, ref, p),
+                              ),
                             ),
                           ),
                         );

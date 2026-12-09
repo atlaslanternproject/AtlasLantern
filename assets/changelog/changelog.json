@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.64.0",
+      "date": "2026-12-09",
+      "it": [
+        "Lucien spiega la Biblioteca la prima volta che la apri e illumina la parte di cui parla. Puoi saltare, non mostrarla più o rivederla con il \"?\".",
+        "Anche la guida iniziale illumina la mappa e le card in alto."
+      ],
+      "en": [
+        "Lucien explains the Library the first time you open it and lights up the part he is talking about. You can skip it, turn it off or see it again with the \"?\".",
+        "The first guide now lights up the map and the cards at the top too."
+      ]
+    },
+    {
       "version": "0.63.0",
       "date": "2026-12-09",
       "it": [

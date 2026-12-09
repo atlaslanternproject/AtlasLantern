@@ -1,81 +1,34 @@
-// Guida di Lucien alla prima apertura (Q11-2, mockup Guida.dc.html): 4 passi con
-// Lucien e il fumetto, "Salta la guida", "Avanti"/"Iniziamo", puntini dei passi.
+// Guida di Lucien alla prima apertura (Q11-2, mockup Guida.dc.html): 4 passi sopra la
+// Mappa. Dal 09/12/2026 usa il sistema delle guide delle pagine (guide/guide_overlay.dart):
+// il passo 2 evidenzia la mappa, il 3 le card in alto; in ogni passo "Salta" (torna alla
+// prossima apertura), "Non mostrare più", "Rivedi" e "Avanti"/"Iniziamo".
 // Compare UNA volta per account (LucienGuideGate, mascot_provider.dart) e si rivede
 // da Impostazioni > Informazioni > "Guida di Lucien".
 // I testi sono fissi nei file di traduzione (guideStep1..4): niente di generato.
-// Quando arriverà la Home a mappa (Q11-4) i testi dei passi 2-4 parleranno dei luoghi.
-// Per cambiare un passo: _steps (espressione + testo). Sfondo e posizione: LucienScene.
+// Per cambiare un passo: startGuideSteps in guide/guide_steps.dart.
 import 'package:flutter/material.dart';
 import '../../../core/l10n/l10n_extension.dart';
-import '../../../core/theme/atlas_palette.dart';
-import '../../../core/theme/atlas_spacing.dart';
-import '../../../core/theme/atlas_typography.dart';
-import '../../../core/widgets/feedback/atlas_popup.dart';
-import '../../../core/widgets/mascot/atlas_speech_bubble.dart';
-import '../../../core/widgets/mascot/lucien_mood.dart';
-import '../../../l10n/app_localizations.dart';
-import 'lucien_scene.dart';
-
-/// Espressione e testo di ogni passo.
-final List<(LucienMood, String Function(AppLocalizations))> _steps = [
-  (LucienMood.saluta, (l) => l.guideStep1),
-  (LucienMood.indica, (l) => l.guideStep2),
-  (LucienMood.grimorio, (l) => l.guideStep3),
-  (LucienMood.ghigno, (l) => l.guideStep4),
-];
+import 'guide/guide_overlay.dart';
+import 'guide/guide_steps.dart';
 
 /// Numero dei passi (serve ai test).
-int get lucienGuideSteps => _steps.length;
+int get lucienGuideSteps => startGuideSteps.length;
 
-class LucienGuide extends StatefulWidget {
-  const LucienGuide({super.key, required this.onDone});
+class LucienGuide extends StatelessWidget {
+  const LucienGuide({super.key, required this.onDone, required this.onSkip});
 
-  /// Chiamata a fine guida o con "Salta la guida".
+  /// Fine della guida o "Non mostrare più": vista per questo account.
   final VoidCallback onDone;
 
-  @override
-  State<LucienGuide> createState() => _LucienGuideState();
-}
-
-class _LucienGuideState extends State<LucienGuide> {
-  int _step = 0;
+  /// "Salta": chiusa per ora, torna alla prossima apertura dell'app.
+  final VoidCallback onSkip;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final p = context.atlas;
-    final (mood, text) = _steps[_step];
-    final last = _step == _steps.length - 1;
-    final dots = Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Text(l10n.guideStepOf(_step + 1, _steps.length), style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
-        const SizedBox(width: AtlasSpacing.sm),
-        for (var i = 0; i < _steps.length; i++)
-          Container(
-            width: 8,
-            height: 8,
-            margin: const EdgeInsets.only(right: AtlasSpacing.xs),
-            decoration: BoxDecoration(shape: BoxShape.circle, color: i == _step ? p.primary : p.textMuted),
-          ),
-      ],
-    );
-    return LucienScene(
-      mood: mood,
-      bubble: AtlasSpeechBubble(
-        key: ValueKey(_step),
-        speaker: l10n.mascotName,
-        text: text(l10n),
-        footer: dots,
-        actions: [
-          if (!last) TextButton(key: const Key('guide-skip'), onPressed: widget.onDone, child: Text(l10n.guideSkip)),
-          AtlasPopupButton(
-            key: const Key('guide-next'),
-            text: last ? l10n.guideStart : l10n.guideNext,
-            onPressed: last ? widget.onDone : () => setState(() => _step++),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => GuideOverlay(
+        steps: startGuideSteps,
+        onSkip: onSkip,
+        onNever: onDone,
+        onDone: onDone,
+        doneLabel: context.l10n.guideStart,
+      );
 }

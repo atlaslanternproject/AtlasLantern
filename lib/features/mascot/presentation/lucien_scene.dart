@@ -1,7 +1,7 @@
 // MODULO CONDIVISO — scena di Lucien a tutto schermo (estratta il 09/12/2026 dalla
 // guida iniziale): il resto della pagina si scurisce, in basso Lucien con il suo
 // fumetto. La usano la guida iniziale (lucien_guide.dart), le Novità (lucien_news.dart)
-// e le guide delle pagine. Su schermi bassi o con il testo grande la scena scorre
+// e le guide delle pagine (guide/guide_overlay.dart, che scurisce da sé: dim false). Su schermi bassi o con il testo grande la scena scorre
 // invece di uscire. Se Lucien è troppo grande: _mascotWide/_mascotPhone.
 import 'package:flutter/material.dart';
 import '../../../core/theme/atlas_layout.dart';
@@ -14,7 +14,7 @@ const double _mascotWide = 200;
 const double _mascotPhone = 140;
 
 class LucienScene extends StatelessWidget {
-  const LucienScene({super.key, required this.mood, required this.bubble, this.dim = true});
+  const LucienScene({super.key, required this.mood, required this.bubble, this.dim = true, this.atTop = false});
 
   final LucienMood mood;
 
@@ -23,6 +23,9 @@ class LucienScene extends StatelessWidget {
 
   /// true = sfondo scurito (scrim del tema); false = trasparente (lo scurisce chi la usa).
   final bool dim;
+
+  /// true = Lucien in alto (quando l'elemento evidenziato è nella metà bassa).
+  final bool atTop;
 
   @override
   Widget build(BuildContext context) {
@@ -33,11 +36,11 @@ class LucienScene extends StatelessWidget {
       child: SafeArea(
         child: LayoutBuilder(
           builder: (context, box) => SingleChildScrollView(
-            reverse: true,
+            reverse: !atTop,
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: box.maxHeight),
               child: Align(
-                alignment: Alignment.bottomCenter,
+                alignment: atTop ? Alignment.topCenter : Alignment.bottomCenter,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: AtlasLayout.formMaxWidth + 120),
                   child: Padding(

@@ -275,3 +275,9 @@ pubblicazione (punto 1 qui sotto).
 - Sul telefono il titolo "Biblioteca · Compendio delle regole 2024" va su due righe.
 - Colori delle categorie della Biblioteca: quelli del mockup per il tema scuro; per il chiaro ho scelto versioni
   più scure degli stessi colori (`atlas_category_colors.dart`).
+
+### 23. Guide di Lucien per pagina (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
+- **"Salta"** chiude la guida fino alla prossima apertura dell'app; **"Non mostrare più"** la spegne per sempre (torna con "Ripristina i suggerimenti"). Vale anche per la guida iniziale: prima "Salta la guida" la segnava già vista.
+- **"Rivedi la guida di questa pagina"** compare dal 2° passo (al 1° non serve) e c'è sempre il "?" accanto alla ricerca della Biblioteca. L'intestazione comune delle pagine non ha pulsanti: per le altre pagine decideremo dove mettere il "?".
+- La guida iniziale resta di 4 passi (testi approvati in Q11-2), anche se le guide delle pagine ne hanno al massimo 3.
+- Le guide delle pagine seguono l'interruttore "Suggerimenti di Lucien".

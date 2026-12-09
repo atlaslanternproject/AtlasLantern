@@ -1088,3 +1088,16 @@ Risposte a DA-CONFERMARE 21–22: Novità con Lucien sì; alias con i maghi sì 
 2. Dopo il prossimo aggiornamento del sito: alla prima apertura Lucien presenta le Novità una volta sola; riaprendo non tornano.
 3. Con un account nuovo: prima la guida di Lucien, poi (se c'è un aggiornamento) le Novità, mai insieme.
 4. Domande frequenti: le risposte dicono "Torre (Impostazioni) > …" e poi "Torre > …".
+
+### v0.64.0 — Guide di Lucien per pagina (nota a Q11-2)
+- Valutazione: la guida iniziale esisteva (4 passi, senza evidenziare niente). Nuovo sistema riusabile in `features/mascot/presentation/guide/`: passi (`guide_steps.dart`), elementi evidenziabili (`guide_target.dart`), strato con il "faro" (`guide_overlay.dart`, `spotlight_painter.dart`), guida di una pagina (`page_guide_gate.dart`); scelte della sessione in `provider/guide_session_provider.dart`. Riusati: LucienScene, fumetto comune, preferenze di Lucien. Test: `page_guide_test.dart`.
+- Ogni pagina può avere 1–3 passi; ogni passo: testo fisso IT/EN, espressione di Lucien, elemento evidenziato (il resto si scurisce, l'elemento ha un riquadro luminoso). Pulsanti: "Salta" (torna alla prossima apertura dell'app), "Non mostrare più", "Rivedi la guida di questa pagina" (dal 2° passo) e "Avanti"/"Ho capito"; in più il "?" accanto alla ricerca per rivederla.
+- Collegate: la guida iniziale (passo 2 evidenzia la mappa, passo 3 le card in alto) e la Biblioteca (2 passi: ricerca e riquadri). Le altre pagine dopo.
+- Mai insieme: prima la guida iniziale, poi le Novità, poi la guida della pagina. Con i suggerimenti spenti le guide delle pagine non compaiono. FAQ 28.
+
+### Prove da fare (v0.64.0)
+1. Apri la Biblioteca per la prima volta: Lucien spiega la ricerca (illuminata) e poi i riquadri.
+2. Al 2° passo tocca "Rivedi la guida di questa pagina": riparte dal primo.
+3. Tocca "Salta", poi il "?" accanto alla ricerca: la guida ricompare.
+4. "Non mostrare più": riaprendo la Biblioteca non compare più (torna con Torre > Gameplay > "Ripristina i suggerimenti").
+5. Torre > Informazioni > "Guida di Lucien": al passo 2 la mappa è illuminata, al passo 3 le card in alto.
