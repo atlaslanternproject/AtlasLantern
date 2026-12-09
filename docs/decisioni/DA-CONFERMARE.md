@@ -310,3 +310,104 @@ pubblicazione (punto 1 qui sotto).
 - **Allineamento**: ogni immagine è spostata perché testa e corna coincidano con "neutro" (al massimo 32 px su 1024) e la base del busto tocchi il bordo in basso.
 - **Guida**: quando l'elemento illuminato è in basso sale solo il fumetto; Lucien resta in basso a sinistra (può coprire un angolo dell'elemento).
 - **Palpebre e bocca sperimentali** (modalità sviluppatore): spente, le misure del set vecchio non valgono più.
+
+### 28. TAPPA 0+1 — F0 PROPOSTA TECNICA (09/12/2026) — ASPETTO IL TUO OK PRIMA DI PROCEDERE
+Unisce le richieste "motore: un file per regola", "scheletro degli oggetti" e "revisione unica". Branch: `tappa-fondamenta-oggetti`.
+
+#### A. Un file per regola (codici REG)
+- Cartelle per argomento in `lib/rules/`, nomi minuscoli senza accenti: `caratteristiche/`, `tiri/`, `condizioni/`, `danni/`, `punti_ferita/`, `riposo/`, `scheda/`, `monete/`, `carico/`, `oggetti/`, più `base/` per gli strumenti comuni (il "perché" di `explain.dart`: non è una regola, niente codice REG).
+- Un file per regola: `regNNN_nome.dart`. Intestazione: cosa fa, fonte "SRD 5.2.1 p. N", 1–2 esempi. Ogni file ha il suo test con lo stesso nome (`test/rules/<cartella>/regNNN_nome_test.dart`).
+- `lib/rules/rules.dart` = solo raccolta (`export`), niente logica. I file di oggi (ability.dart ecc.) spariscono: gli `import` dell'app puntano ai file nuovi. **I risultati non cambiano**: i test di oggi restano e devono passare uguali, compresa la prova Lucien.
+- Ogni regola ha una scheda `RuleInfo` (codice, nome e spiegazione IT/EN nei file di traduzione, formula, esempio calcolato, test collegati): serve alla revisione (punto D).
+
+| Codice | Regola | Cartella | Da dove viene |
+|---|---|---|---|
+| REG001 | Limiti del punteggio (1–30) | caratteristiche | ability.dart |
+| REG002 | Modificatore di caratteristica | caratteristiche | ability.dart |
+| REG003 | Bonus di competenza | caratteristiche | ability.dart |
+| REG004 | Vantaggio e svantaggio (si annullano) | tiri | advantage.dart |
+| REG005 | Dado tenuto con vantaggio/svantaggio | tiri | advantage.dart |
+| REG006 | Ispirazione eroica (ritira un dado) | tiri | advantage.dart |
+| REG007 | Test d20 (prova, tiro salvezza, attacco) | tiri | d20_test.dart |
+| REG008 | Esito contro CD/CA, 20 e 1 naturali | tiri | outcome.dart |
+| REG009 | CD tipiche (5–30) | tiri | outcome.dart |
+| REG010 | Bonus del tiro salvezza | tiri | bonuses.dart |
+| REG011 | Bonus di attacco con arma | tiri | bonuses.dart |
+| REG012 | Prove passive (10 + bonus; Percezione passiva in evidenza) | tiri | bonuses.dart (oggi solo Percezione) |
+| REG013 | Effetti delle condizioni attive | condizioni | conditions.dart |
+| REG014 | Condizioni sui tiri d20 | condizioni | conditions.dart |
+| REG015 | Velocità con le condizioni | condizioni | conditions.dart |
+| REG016 | Indebolimento (−2 per livello, 6 = morte) | condizioni | conditions.dart |
+| REG017 | Dadi di danno (e critico) | danni | damage.dart |
+| REG018 | Resistenza, vulnerabilità, immunità | danni | resistance.dart |
+| REG019 | Punti ferita: danni, cure, PF temporanei | punti_ferita | hit_points.dart |
+| REG020 | Tiri salvezza contro la morte | punti_ferita | death_saves.dart |
+| REG021 | Riposo breve (dadi vita) | riposo | rest.dart |
+| REG022 | Riposo lungo (16 ore tra due) | riposo | rest.dart |
+| REG023 | Livelli dei talenti (4, 8, 12, 16) | scheda | sheet_checks.dart |
+| REG024 | Livello della sottoclasse (3) | scheda | sheet_checks.dart |
+| REG025 | Controlli della scheda (valori, preparati, presenti) | scheda | sheet_checks.dart |
+| REG026 | Serie standard (15, 14, 13, 12, 10, 8) | caratteristiche | nuova (F2) |
+| REG027 | 4d6 tenendo i 3 più alti | caratteristiche | nuova (F2) |
+| REG028 | Acquisto a punti (27 punti, 8–15) | caratteristiche | nuova (F2) |
+| REG029 | Cambio monete (sempre visibile, "Cambia in MO" su richiesta) | monete | nuova (F2) |
+| REG030 | Peso delle monete (50 = 0,5 kg; conta solo se il DM lo attiva) | monete | nuova (F2) |
+| REG031 | Carico (Forza × 7,5 kg, solo avviso) | carico | nuova (F2) |
+| REG032 | Contenitori (capacità, avviso se pieno) | carico | nuova (F2) |
+| REG033 | Usi e cariche (scalano, si ricaricano al riposo) | oggetti | nuova (F2) |
+| REG034 | Consumabili (scendono con conferma e Annulla) | oggetti | nuova (F2) |
+| REG035 | Sintonia (massimo 3, avviso al DM) | oggetti | nuova (F2) |
+| REG036 | Oggetti non identificati (il DM nasconde) | oggetti | nuova (F2) |
+| REG037 | Luci: durata e contatore manuale | oggetti | nuova (F2) |
+
+**Da spostare più avanti (tappa 9, restano dove sono)**: CD del tiro salvezza degli incantesimi e bonus di attacco con incantesimo (ability.dart), progressione dei trucchetti (bonuses.dart), CD di concentrazione (hit_points.dart). Le segno nella revisione come "tappa 9".
+
+**I codici usati davvero.** Le caratteristiche diventano voci codificate; le regole ricevono la voce, non sigle scritte a mano:
+```dart
+// PRIMA (ability.dart)
+enum Ability { str, dex, con, int_, wis, cha }
+savingThrowBonus(abilityMod: 2, proficient: true, proficiency: 3)   // quale caratteristica? non si sa
+// DOPO (caratteristiche/ast.dart + tiri/reg010_bonus_tiro_salvezza.dart)
+enum Ast { str('AST001'), dex('AST002'), con('AST003'), int_('AST004'), wis('AST005'), cha('AST006') }
+reg010BonusTiroSalvezza(ast: Ast.dex, scores: {Ast.dex: 14}, proficient: {Ast.dex}, level: 5)
+// spiegazione: "Destrezza (AST002): modificatore +2 (REG002) + competenza +3 (REG003) = +5"
+```
+Stesso schema per ABL (18 abilità, ognuna punta alla sua AST), DMG (13 tipi di danno, al posto di `DamageType`), CND (le 15 condizioni, testi approvati invariati: aggiungo solo il codice). **Una fonte per ogni informazione**: in Dart solo l'elenco dei codici (serve alle regole); nomi, sigle, spiegazioni, icone e colori nei file di traduzione e nei dati; un test controlla che codici e dati coincidano.
+
+#### B. Una cartella per oggetto
+```
+tool/compendium/source/objects/obj003_acciarino_e_pietra_focaia/
+  testi.json    nome e descrizione IT/EN (testo ufficiale SRD 5.2.1), alias
+  dati.json     codice OBJ003, categoria, prezzo (in mr), peso (in libbre), proprietà,
+                usi/cariche, consumabile, sintonia, rarità (null per i non magici)
+lib/rules/oggetti/obj003_acciarino_e_pietra_focaia.dart   solo se l'oggetto ha un "Usa"
+test/rules/oggetti/obj003_acciarino_e_pietra_focaia_test.dart
+```
+- Perché non tutto nella stessa cartella: Flutter usa solo il codice in `lib/` e i test in `test/`; i dati devono stare dove li legge lo script. Le tre parti hanno lo **stesso nome** (`objNNN_nome`), così si ritrovano subito.
+- Pacchetto: `tool/build_compendium.dart` legge tutte le cartelle `objects/*/`, unisce testi + dati e scrive `assets/compendium/objects_srd.json` + la riga in `manifest.json` (versione e sha256), come per `spells_srd.json`. Le voci private: stessa struttura in `risorse/compendio_privato/sorgenti/objects/` (senza testo).
+- Pronta anche per TLS, WPN, ARM (stesse cartelle `tls001_…`, `wpn001_…`).
+- **Elenco dei due gruppi** (dai file vecchi: le 94 icone OBJ001–OBJ094 = `tblOggetti.csv`):
+  - **SRD: tutti i 94.** 76 hanno lo stesso nome dell'SRD italiano; 18 sono varianti che nell'SRD stanno in tabelle interne: focus arcani (OBJ039–043), focus druidici (OBJ044–046), munizioni (OBJ058–062), simboli sacri (OBJ082–084), fuoco dell'alchimista (OBJ048: nell'SRD "Fuoco dell'alchimista", nel vecchio file "fuoco da alchimista"), veleno base (OBJ093: SRD "Veleno, base").
+  - **Privati: nessuno** fra questi 94.
+  - **Esclusi da questa tappa** (decisione dell'ordine): dotazioni OBJ029–OBJ035 → tappa 5. **Da decidere tu**: pozione di guarigione (OBJ072) e pergamene magiche (OBJ068–069) sono nella tabella dell'equipaggiamento SRD ma sono magiche; munizioni (OBJ058–062) sono nell'equipaggiamento ma servono alle armi (tappa 3). Proposta prudente: entrano ora come oggetti (sono nella tabella "Equipaggiamento d'avventura").
+  - Un errore nel file vecchio: forziere 12,58 kg → SRD 12,5 kg.
+
+#### C. Peso
+- **Un solo valore ufficiale in libbre** (quello dell'SRD EN) e conversione fissa **1 lb = 0,5 kg**, come il manuale italiano. In libbre perché l'app converte già da lì (`formatWeight`, scelta kg/lb in Torre > Gameplay).
+- **Controllo SRD IT ↔ EN fatto** su tutta la tabella dell'equipaggiamento (76 righe): coincidono tutte con la conversione ÷2, tranne 3 dotazioni (tappa 5):
+  - dotazione da scassinatore: EN 42 lb (= 21 kg), IT 19 kg;
+  - dotazione da sacerdote: EN 29 lb (= 14,5 kg), IT 14 kg;
+  - dotazione da intrattenitore: EN 58,5 lb (= 29,25 kg), IT 29 kg (arrotondato).
+  Proposta: vale l'EN convertito (21 / 14,5 / 29,25 kg), segnalato in revisione.
+- Altre differenze di nome nell'SRD IT: "Veleno, base" (tabella) / "Veleno base" (descrizione); "Dungeoneer's Pack" = "Dotazione da avventuriero".
+
+#### D. Scheda di revisione unica
+- Un solo componente per tutti i tipi: la scheda di oggi diventa generica (una "voce da rivedere" con codice, tipo, titolo e contenuto). Spell, condizioni, oggetti mostrano la carta; **le regole** mostrano codice, nome, spiegazione in italiano, formula, un esempio calcolato e i test collegati; **AST/ABL/DMG/monete** i loro dati.
+- Stessi filtri (stato e **tipo**), approvazione multipla con conferma, nota per "Da correggere". **Un solo `reviews.json`** (i codici REG/AST/OBJ… non si sovrappongono a SPL/CND).
+- Salvataggio: oggi le revisioni restano sul dispositivo finché non le copi con "Copia le revisioni" e lo script le unisce. Per non perderle più: all'apertura la scheda **parte da quelle già in reviews.json** (dentro il pacchetto) e mostra quante sono "da riportare". DA VERIFICARE: se il bug che ricordi era un altro, descrivimelo in una riga.
+
+#### E. Cosa c'è già nella scheda personaggio
+- **Non c'è ancora una scheda personaggio**: niente inventario, monete né carico nel codice di oggi (c'è solo lo storico dei tiri). Quindi **F5 non si fa ora**: nel rapporto finale proporrò come costruirla quando arriverà la scheda. Le regole di F2 (carico, contenitori, usi, monete…) si fanno comunque come regole pure con i loro test, pronte da collegare.
+
+#### F. Già controllato per F2
+- Le 3 tabelle `tblPunteggi*.csv` coincidono con l'SRD 5.2.1: serie standard per classe (12 classi, tutte uguali), costi dell'acquisto a punti (8 = 0 … 15 = 9, 27 punti), metodi (standard, a punti, casuale).
