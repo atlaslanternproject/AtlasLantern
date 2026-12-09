@@ -2723,6 +2723,42 @@ abstract class AppLocalizations {
   /// **'Rule effects'**
   String get compEffects;
 
+  /// No description provided for @compTypeName.
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} other{{type}}}'**
+  String compTypeName(String type);
+
+  /// No description provided for @ruleAbilityName.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, AST001{Strength} AST002{Dexterity} AST003{Constitution} AST004{Intelligence} AST005{Wisdom} AST006{Charisma} other{{code}}}'**
+  String ruleAbilityName(String code);
+
+  /// No description provided for @ruleAbilityAbbr.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, AST001{STR} AST002{DEX} AST003{CON} AST004{INT} AST005{WIS} AST006{CHA} other{{code}}}'**
+  String ruleAbilityAbbr(String code);
+
+  /// No description provided for @ruleCoinAbbr.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, MON001{cp} MON002{sp} MON003{ep} MON004{gp} MON005{pp} other{{code}}}'**
+  String ruleCoinAbbr(String code);
+
+  /// No description provided for @compAbbr.
+  ///
+  /// In en, this message translates to:
+  /// **'Abbreviation'**
+  String get compAbbr;
+
+  /// No description provided for @compCoinValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get compCoinValue;
+
   /// No description provided for @compYes.
   ///
   /// In en, this message translates to:
@@ -3640,6 +3676,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To make them easier to read: the text appears a little at a time, as if he were speaking. Tap once to see it all and again to close; long answers are split into parts with \"Next\". The answers are always the ones we wrote. With \"Reduce animations\" the whole text appears at once.'**
   String get faqA31;
+
+  /// No description provided for @faqQ32.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s in Rules, in the Library?'**
+  String get faqQ32;
+
+  /// No description provided for @faqA32.
+  ///
+  /// In en, this message translates to:
+  /// **'The basics of the game from the SRD 5.2.1: the six abilities (with their abbreviation, e.g. STR · Strength), the 18 skills with their ability, the 13 damage types and the 5 coins with their value. Each damage type has its own colour and symbol, so you can tell them apart even without telling colours apart. They appear once the owner has approved them in the review.'**
+  String get faqA32;
 
   /// No description provided for @mascotName.
   ///

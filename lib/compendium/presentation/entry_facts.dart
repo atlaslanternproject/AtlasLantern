@@ -2,6 +2,8 @@
 // (08/12/2026). Incantesimi: livello, scuola, classi, tempo di lancio, gittata (in
 // metri o piedi da AtlasFormats), componenti, durata, concentrazione, rituale.
 // Condizioni: codici degli effetti (per ora visibili solo in modalità sviluppatore).
+// Fondamenta (F1, 09/12/2026): sigla della caratteristica, caratteristica di un'abilità,
+// valore di una moneta in monete di rame.
 // Valori ancora in inglese nei dati (es. durata "1 minute"): si traducono quando si
 // scrivono i testi italiani.
 import 'package:flutter/material.dart';
@@ -14,6 +16,15 @@ List<(String, String)> entryFacts(AppLocalizations l10n, CompendiumEntry e, Atla
   final d = e.data;
   if (e.type == 'condition') {
     return [(l10n.compEffects, ((d['effects'] as List?) ?? const []).join(', '))];
+  }
+  switch (e.type) {
+    case 'ability':
+      return [(l10n.compAbbr, l10n.ruleAbilityAbbr(e.id))];
+    case 'skill':
+      final a = '${d['ability']}';
+      return [(l10n.compTypeName('ability'), '${l10n.ruleAbilityName(a)} (${l10n.ruleAbilityAbbr(a)})')];
+    case 'coin':
+      return [(l10n.compCoinValue, '${d['valueCp']} ${l10n.ruleCoinAbbr('MON001')}')];
   }
   if (e.type != 'spell') return const [];
   final level = d['level'] as int? ?? 0;

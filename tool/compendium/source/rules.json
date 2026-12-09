@@ -1,0 +1,1007 @@
+{
+ "pack": "rules",
+ "source": "srd52",
+ "entries": [
+  {
+   "id": "AST001",
+   "slug": "ability.strength",
+   "type": "ability",
+   "source": "srd52",
+   "name": {
+    "it": "Forza",
+    "en": "Strength"
+   },
+   "aliases": {
+    "it": [
+     "FOR"
+    ],
+    "en": [
+     "STR"
+    ]
+   },
+   "data": {
+    "code": "str"
+   },
+   "text": {
+    "it": "**Il punteggio misura…** Potenza fisica.",
+    "en": "**Ability Score Measures…** Physical might."
+   }
+  },
+  {
+   "id": "AST002",
+   "slug": "ability.dexterity",
+   "type": "ability",
+   "source": "srd52",
+   "name": {
+    "it": "Destrezza",
+    "en": "Dexterity"
+   },
+   "aliases": {
+    "it": [
+     "DES"
+    ],
+    "en": [
+     "DEX"
+    ]
+   },
+   "data": {
+    "code": "dex"
+   },
+   "text": {
+    "it": "**Il punteggio misura…** Agilità, riflessi ed equilibrio.",
+    "en": "**Ability Score Measures…** Agility, reflexes, and balance."
+   }
+  },
+  {
+   "id": "AST003",
+   "slug": "ability.constitution",
+   "type": "ability",
+   "source": "srd52",
+   "name": {
+    "it": "Costituzione",
+    "en": "Constitution"
+   },
+   "aliases": {
+    "it": [
+     "COS"
+    ],
+    "en": [
+     "CON"
+    ]
+   },
+   "data": {
+    "code": "con"
+   },
+   "text": {
+    "it": "**Il punteggio misura…** Salute e resistenza fisica.",
+    "en": "**Ability Score Measures…** Health and stamina."
+   }
+  },
+  {
+   "id": "AST004",
+   "slug": "ability.intelligence",
+   "type": "ability",
+   "source": "srd52",
+   "name": {
+    "it": "Intelligenza",
+    "en": "Intelligence"
+   },
+   "aliases": {
+    "it": [
+     "INT"
+    ],
+    "en": [
+     "INT"
+    ]
+   },
+   "data": {
+    "code": "int_"
+   },
+   "text": {
+    "it": "**Il punteggio misura…** Ragionamento e memoria.",
+    "en": "**Ability Score Measures…** Reasoning and memory."
+   }
+  },
+  {
+   "id": "AST005",
+   "slug": "ability.wisdom",
+   "type": "ability",
+   "source": "srd52",
+   "name": {
+    "it": "Saggezza",
+    "en": "Wisdom"
+   },
+   "aliases": {
+    "it": [
+     "SAG"
+    ],
+    "en": [
+     "WIS"
+    ]
+   },
+   "data": {
+    "code": "wis"
+   },
+   "text": {
+    "it": "**Il punteggio misura…** Percezione e fortezza mentale.",
+    "en": "**Ability Score Measures…** Perceptiveness and mental fortitude."
+   }
+  },
+  {
+   "id": "AST006",
+   "slug": "ability.charisma",
+   "type": "ability",
+   "source": "srd52",
+   "name": {
+    "it": "Carisma",
+    "en": "Charisma"
+   },
+   "aliases": {
+    "it": [
+     "CAR"
+    ],
+    "en": [
+     "CHA"
+    ]
+   },
+   "data": {
+    "code": "cha"
+   },
+   "text": {
+    "it": "**Il punteggio misura…** Disinvoltura, padronanza di sé e fascino.",
+    "en": "**Ability Score Measures…** Confidence, poise, and charm."
+   }
+  },
+  {
+   "id": "ABL001",
+   "slug": "skill.acrobatics",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Acrobazia",
+    "en": "Acrobatics"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "acrobatics",
+    "ability": "AST002"
+   },
+   "text": {
+    "en": "**Example Uses.** Stay on your feet in a tricky situation, or perform an acrobatic stunt.",
+    "it": "**Esempio d'uso.** Rimani in piedi in una situazione difficile o esegui un'acrobazia."
+   },
+   "links": [
+    "AST002"
+   ]
+  },
+  {
+   "id": "ABL002",
+   "slug": "skill.animal_handling",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Addestrare animali",
+    "en": "Animal Handling"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "animalHandling",
+    "ability": "AST005"
+   },
+   "text": {
+    "en": "**Example Uses.** Calm or train an animal, or get an animal to behave in a certain way.",
+    "it": "**Esempio d'uso.** Calma o addestra un animale, o fallo comportare in una certa maniera."
+   },
+   "links": [
+    "AST005"
+   ]
+  },
+  {
+   "id": "ABL003",
+   "slug": "skill.arcana",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Arcano",
+    "en": "Arcana"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "arcana",
+    "ability": "AST004"
+   },
+   "text": {
+    "en": "**Example Uses.** Recall lore about spells, magic items, and the planes of existence.",
+    "it": "**Esempio d'uso.** Richiama la conoscenza su incantesimi, oggetti magici e piani di esistenza."
+   },
+   "links": [
+    "AST004"
+   ]
+  },
+  {
+   "id": "ABL004",
+   "slug": "skill.athletics",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Atletica",
+    "en": "Athletics"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "athletics",
+    "ability": "AST001"
+   },
+   "text": {
+    "en": "**Example Uses.** Jump farther than normal, stay afloat in rough water, or break something.",
+    "it": "**Esempio d'uso.** Salta più lontano del normale, resta a galla in acque agitate o rompi qualcosa."
+   },
+   "links": [
+    "AST001"
+   ]
+  },
+  {
+   "id": "ABL005",
+   "slug": "skill.stealth",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Furtività",
+    "en": "Stealth"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "stealth",
+    "ability": "AST002"
+   },
+   "text": {
+    "en": "**Example Uses.** Escape notice by moving quietly and hiding behind things."
+   },
+   "links": [
+    "AST002"
+   ]
+  },
+  {
+   "id": "ABL006",
+   "slug": "skill.investigation",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Indagare",
+    "en": "Investigation"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "investigation",
+    "ability": "AST004"
+   },
+   "text": {
+    "en": "**Example Uses.** Find obscure information in books, or deduce how something works.",
+    "it": "**Esempio d'uso.** Trova informazioni sepolte nei libri o deduci il funzionamento degli oggetti più disparati."
+   },
+   "links": [
+    "AST004"
+   ]
+  },
+  {
+   "id": "ABL007",
+   "slug": "skill.deception",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Inganno",
+    "en": "Deception"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "deception",
+    "ability": "AST006"
+   },
+   "text": {
+    "en": "**Example Uses.** Tell a convincing lie, or wear a disguise convincingly.",
+    "it": "**Esempio d'uso.** Racconta una bugia convincente o indossa un travestimento credibile."
+   },
+   "links": [
+    "AST006"
+   ]
+  },
+  {
+   "id": "ABL008",
+   "slug": "skill.intimidation",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Intimidire",
+    "en": "Intimidation"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "intimidation",
+    "ability": "AST006"
+   },
+   "text": {
+    "en": "**Example Uses.** Awe or threaten someone into doing what you want.",
+    "it": "**Esempio d'uso.** Impressiona o minaccia qualcuno facendogli fare quello che vuoi."
+   },
+   "links": [
+    "AST006"
+   ]
+  },
+  {
+   "id": "ABL009",
+   "slug": "skill.performance",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Intrattenere",
+    "en": "Performance"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "performance",
+    "ability": "AST006"
+   },
+   "text": {
+    "en": "**Example Uses.** Act, tell a story, perform music, or dance.",
+    "it": "**Esempio d'uso.** Recita, narra una storia, suona o danza."
+   },
+   "links": [
+    "AST006"
+   ]
+  },
+  {
+   "id": "ABL010",
+   "slug": "skill.insight",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Intuizione",
+    "en": "Insight"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "insight",
+    "ability": "AST005"
+   },
+   "text": {
+    "en": "**Example Uses.** Discern a person’s mood and intentions.",
+    "it": "**Esempio d'uso.** Discerni l'umore e le intenzioni di una persona."
+   },
+   "links": [
+    "AST005"
+   ]
+  },
+  {
+   "id": "ABL011",
+   "slug": "skill.medicine",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Medicina",
+    "en": "Medicine"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "medicine",
+    "ability": "AST005"
+   },
+   "text": {
+    "en": "**Example Uses.** Diagnose an illness, or determine what killed the recently slain.",
+    "it": "**Esempio d'uso.** Diagnostica una malattia o determina cosa abbia recentemente ucciso qualcuno."
+   },
+   "links": [
+    "AST005"
+   ]
+  },
+  {
+   "id": "ABL012",
+   "slug": "skill.nature",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Natura",
+    "en": "Nature"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "nature",
+    "ability": "AST004"
+   },
+   "text": {
+    "en": "**Example Uses.** Recall lore about terrain, plants, animals, and weather.",
+    "it": "**Esempio d'uso.** Richiama la conoscenza su terreno, piante, animali e tempo."
+   },
+   "links": [
+    "AST004"
+   ]
+  },
+  {
+   "id": "ABL013",
+   "slug": "skill.perception",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Percezione",
+    "en": "Perception"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "perception",
+    "ability": "AST005"
+   },
+   "text": {
+    "en": "**Example Uses.** Using a combination of senses, notice something that’s easy to miss.",
+    "it": "**Esempio d'uso.** Usando una combinazione di sensi, nota qualcosa che è facile trascurare."
+   },
+   "links": [
+    "AST005"
+   ]
+  },
+  {
+   "id": "ABL014",
+   "slug": "skill.persuasion",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Persuasione",
+    "en": "Persuasion"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "persuasion",
+    "ability": "AST006"
+   },
+   "text": {
+    "en": "**Example Uses.** Honestly and graciously convince someone of something.",
+    "it": "**Esempio d'uso.** Convinci qualcuno di qualcosa con onestà e buone maniere."
+   },
+   "links": [
+    "AST006"
+   ]
+  },
+  {
+   "id": "ABL015",
+   "slug": "skill.sleight_of_hand",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Rapidità di mano",
+    "en": "Sleight of Hand"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "sleightOfHand",
+    "ability": "AST002"
+   },
+   "text": {
+    "en": "**Example Uses.** Pick a pocket, conceal a handheld object, or perform legerdemain.",
+    "it": "**Esempio d'uso.** Svuota le tasche, nascondi un oggetto tenuto in mano o esegui un gioco di prestigio."
+   },
+   "links": [
+    "AST002"
+   ]
+  },
+  {
+   "id": "ABL016",
+   "slug": "skill.religion",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Religione",
+    "en": "Religion"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "religion",
+    "ability": "AST004"
+   },
+   "text": {
+    "en": "**Example Uses.** Recall lore about gods, religious rituals, and holy symbols.",
+    "it": "**Esempio d'uso.** Richiama la conoscenza su divinità, rituali religiosi e simboli sacri."
+   },
+   "links": [
+    "AST004"
+   ]
+  },
+  {
+   "id": "ABL017",
+   "slug": "skill.survival",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Sopravvivenza",
+    "en": "Survival"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "survival",
+    "ability": "AST005"
+   },
+   "text": {
+    "en": "**Example Uses.** Follow tracks, forage, find a trail, or avoid natural hazards."
+   },
+   "links": [
+    "AST005"
+   ]
+  },
+  {
+   "id": "ABL018",
+   "slug": "skill.history",
+   "type": "skill",
+   "source": "srd52",
+   "name": {
+    "it": "Storia",
+    "en": "History"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "history",
+    "ability": "AST004"
+   },
+   "text": {
+    "en": "**Example Uses.** Recall lore about historical events, people, nations, and cultures.",
+    "it": "**Esempio d'uso.** Ricorda dati e leggende su eventi storici, persone, nazioni e culture."
+   },
+   "links": [
+    "AST004"
+   ]
+  },
+  {
+   "id": "DMG001",
+   "slug": "damage_type.acid",
+   "type": "damage_type",
+   "source": "srd52",
+   "name": {
+    "it": "Acido",
+    "en": "Acid"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "acid"
+   },
+   "text": {
+    "it": "**Esempi.** Liquidi corrosivi, enzimi digestivi.",
+    "en": "**Examples.** Corrosive liquids, digestive enzymes."
+   }
+  },
+  {
+   "id": "DMG002",
+   "slug": "damage_type.bludgeoning",
+   "type": "damage_type",
+   "source": "srd52",
+   "name": {
+    "it": "Contundente",
+    "en": "Bludgeoning"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "bludgeoning"
+   },
+   "text": {
+    "it": "**Esempi.** Oggetti contundenti, stritolamento, caduta.",
+    "en": "**Examples.** Blunt objects, constriction, falling."
+   }
+  },
+  {
+   "id": "DMG003",
+   "slug": "damage_type.cold",
+   "type": "damage_type",
+   "source": "srd52",
+   "name": {
+    "it": "Freddo",
+    "en": "Cold"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "cold"
+   },
+   "text": {
+    "it": "**Esempi.** Acqua gelata, getti ghiacciati.",
+    "en": "**Examples.** Freezing water, icy blasts."
+   }
+  },
+  {
+   "id": "DMG004",
+   "slug": "damage_type.fire",
+   "type": "damage_type",
+   "source": "srd52",
+   "name": {
+    "it": "Fuoco",
+    "en": "Fire"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "fire"
+   },
+   "text": {
+    "it": "**Esempi.** Fiamme, calore insopportabile.",
+    "en": "**Examples.** Flames, unbearable heat."
+   }
+  },
+  {
+   "id": "DMG005",
+   "slug": "damage_type.force",
+   "type": "damage_type",
+   "source": "srd52",
+   "name": {
+    "it": "Forza",
+    "en": "Force"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "force"
+   },
+   "text": {
+    "it": "**Esempi.** Pura energia magica.",
+    "en": "**Examples.** Pure magical energy."
+   }
+  },
+  {
+   "id": "DMG006",
+   "slug": "damage_type.lightning",
+   "type": "damage_type",
+   "source": "srd52",
+   "name": {
+    "it": "Fulmine",
+    "en": "Lightning"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "lightning"
+   },
+   "text": {
+    "it": "**Esempi.** Elettricità.",
+    "en": "**Examples.** Electricity."
+   }
+  },
+  {
+   "id": "DMG007",
+   "slug": "damage_type.necrotic",
+   "type": "damage_type",
+   "source": "srd52",
+   "name": {
+    "it": "Necrotico",
+    "en": "Necrotic"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "necrotic"
+   },
+   "text": {
+    "it": "**Esempi.** Energia in grado di risucchiare la vita.",
+    "en": "**Examples.** Life-draining energy."
+   }
+  },
+  {
+   "id": "DMG008",
+   "slug": "damage_type.piercing",
+   "type": "damage_type",
+   "source": "srd52",
+   "name": {
+    "it": "Perforante",
+    "en": "Piercing"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "piercing"
+   },
+   "text": {
+    "it": "**Esempi.** Zanne, oggetti perforanti.",
+    "en": "**Examples.** Fangs, puncturing objects."
+   }
+  },
+  {
+   "id": "DMG009",
+   "slug": "damage_type.poison",
+   "type": "damage_type",
+   "source": "srd52",
+   "name": {
+    "it": "Veleno",
+    "en": "Poison"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "poison"
+   },
+   "text": {
+    "it": "**Esempi.** Gas tossico, veleno.",
+    "en": "**Examples.** Toxic gas, venom."
+   }
+  },
+  {
+   "id": "DMG010",
+   "slug": "damage_type.psychic",
+   "type": "damage_type",
+   "source": "srd52",
+   "name": {
+    "it": "Psichico",
+    "en": "Psychic"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "psychic"
+   },
+   "text": {
+    "it": "**Esempi.** Energia in grado di spezzare la mente.",
+    "en": "**Examples.** Mind-rending energy."
+   }
+  },
+  {
+   "id": "DMG011",
+   "slug": "damage_type.radiant",
+   "type": "damage_type",
+   "source": "srd52",
+   "name": {
+    "it": "Radioso",
+    "en": "Radiant"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "radiant"
+   },
+   "text": {
+    "it": "**Esempi.** Energia sacra, radiazione incandescente.",
+    "en": "**Examples.** Holy energy, searing radiation."
+   }
+  },
+  {
+   "id": "DMG012",
+   "slug": "damage_type.slashing",
+   "type": "damage_type",
+   "source": "srd52",
+   "name": {
+    "it": "Tagliente",
+    "en": "Slashing"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "slashing"
+   },
+   "text": {
+    "it": "**Esempi.** Artigli, oggetti taglienti.",
+    "en": "**Examples.** Claws, cutting objects."
+   }
+  },
+  {
+   "id": "DMG013",
+   "slug": "damage_type.thunder",
+   "type": "damage_type",
+   "source": "srd52",
+   "name": {
+    "it": "Tuono",
+    "en": "Thunder"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "thunder"
+   },
+   "text": {
+    "it": "**Esempi.** Suono concussivo.",
+    "en": "**Examples.** Concussive sound."
+   }
+  },
+  {
+   "id": "MON001",
+   "slug": "coin.copper",
+   "type": "coin",
+   "source": "srd52",
+   "name": {
+    "it": "Moneta di rame",
+    "en": "Copper Piece"
+   },
+   "aliases": {
+    "it": [
+     "mr"
+    ],
+    "en": [
+     "cp"
+    ]
+   },
+   "data": {
+    "code": "cp",
+    "valueCp": 1
+   },
+   "text": {
+    "it": "**Valore in mo.** 1/100.",
+    "en": "**Value in GP.** 1/100."
+   }
+  },
+  {
+   "id": "MON002",
+   "slug": "coin.silver",
+   "type": "coin",
+   "source": "srd52",
+   "name": {
+    "it": "Moneta d'argento",
+    "en": "Silver Piece"
+   },
+   "aliases": {
+    "it": [
+     "ma"
+    ],
+    "en": [
+     "sp"
+    ]
+   },
+   "data": {
+    "code": "sp",
+    "valueCp": 10
+   },
+   "text": {
+    "it": "**Valore in mo.** 1/10.",
+    "en": "**Value in GP.** 1/10."
+   }
+  },
+  {
+   "id": "MON003",
+   "slug": "coin.electrum",
+   "type": "coin",
+   "source": "srd52",
+   "name": {
+    "it": "Moneta di electrum",
+    "en": "Electrum Piece"
+   },
+   "aliases": {
+    "it": [
+     "me"
+    ],
+    "en": [
+     "ep"
+    ]
+   },
+   "data": {
+    "code": "ep",
+    "valueCp": 50
+   },
+   "text": {
+    "it": "**Valore in mo.** 1/2.",
+    "en": "**Value in GP.** 1/2."
+   }
+  },
+  {
+   "id": "MON004",
+   "slug": "coin.gold",
+   "type": "coin",
+   "source": "srd52",
+   "name": {
+    "it": "Moneta d'oro",
+    "en": "Gold Piece"
+   },
+   "aliases": {
+    "it": [
+     "mo"
+    ],
+    "en": [
+     "gp"
+    ]
+   },
+   "data": {
+    "code": "gp",
+    "valueCp": 100
+   },
+   "text": {
+    "it": "**Valore in mo.** 1.",
+    "en": "**Value in GP.** 1."
+   }
+  },
+  {
+   "id": "MON005",
+   "slug": "coin.platinum",
+   "type": "coin",
+   "source": "srd52",
+   "name": {
+    "it": "Moneta di platino",
+    "en": "Platinum Piece"
+   },
+   "aliases": {
+    "it": [
+     "mp"
+    ],
+    "en": [
+     "pp"
+    ]
+   },
+   "data": {
+    "code": "pp",
+    "valueCp": 1000
+   },
+   "text": {
+    "it": "**Valore in mo.** 10.",
+    "en": "**Value in GP.** 10."
+   }
+  }
+ ]
+}

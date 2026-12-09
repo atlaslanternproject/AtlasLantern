@@ -2,6 +2,22 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.69.0",
+      "date": "2026-12-09",
+      "it": [
+        "Biblioteca > Regole: le basi del gioco dall'SRD 5.2.1 (6 caratteristiche con la sigla, 18 abilità, 13 tipi di danno, 5 monete). Compaiono dopo l'approvazione.",
+        "Ogni tipo di danno ha un suo colore e un suo simbolo, leggibili anche per chi non distingue i colori.",
+        "Prima di cancellare qualcosa, e quando un salvataggio o la connessione non riescono, ti avvisa Lucien con l'aria seria.",
+        "L'etichetta NEW è rossa dappertutto, come sulla mappa (prima nella Biblioteca era blu e si vedeva poco)."
+      ],
+      "en": [
+        "Library > Rules: the basics of the game from the SRD 5.2.1 (6 abilities with their abbreviation, 18 skills, 13 damage types, 5 coins). They appear once approved.",
+        "Each damage type has its own colour and symbol, readable even if you can't tell colours apart.",
+        "Before you delete something, and when saving or the connection fails, Lucien warns you with a serious look.",
+        "The NEW label is red everywhere, as on the map (in the Library it used to be blue and hard to spot)."
+      ]
+    },
+    {
       "version": "0.68.0",
       "date": "2026-12-09",
       "it": [

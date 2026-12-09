@@ -276,20 +276,20 @@ pubblicazione (punto 1 qui sotto).
 - Colori delle categorie della Biblioteca: quelli del mockup per il tema scuro; per il chiaro ho scelto versioni
   più scure degli stessi colori (`atlas_category_colors.dart`).
 
-### 23. Guide di Lucien per pagina (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
+### 23. Guide di Lucien per pagina (09/12/2026) — APPROVATO il 09/12 come proposto
 - **"Salta"** chiude la guida fino alla prossima apertura dell'app; **"Non mostrare più"** la spegne per sempre (torna con "Ripristina i suggerimenti"). Vale anche per la guida iniziale: prima "Salta la guida" la segnava già vista.
 - **"Rivedi la guida di questa pagina"** compare dal 2° passo (al 1° non serve) e c'è sempre il "?" accanto alla ricerca della Biblioteca. L'intestazione comune delle pagine non ha pulsanti: per le altre pagine decideremo dove mettere il "?".
 - La guida iniziale resta di 4 passi (testi approvati in Q11-2), anche se le guide delle pagine ne hanno al massimo 3.
 - Le guide delle pagine seguono l'interruttore "Suggerimenti di Lucien".
 
-### 24. Stili delle classi Q11-5 (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
+### 24. Stili delle classi Q11-5 (09/12/2026) — APPROVATO il 09/12: bordi fermi per ora; animati forse più avanti, uno stile alla volta
 - **Bordi e texture fermi** (disegnati una volta sola): il movimento resta quello delle scene già approvate, così la fluidità non cambia (60 fotogrammi al secondo per tutti gli stili, anche col processore rallentato 4 volte). Se vuoi i bordi animati (braci che salgono, tentacoli che si muovono) si può fare dopo, uno stile alla volta.
 - **Bagliore al tocco dentro il pulsante**: Flutter taglia il disegno del tocco alla forma del pulsante, quindi l'alone parte dal bordo ed entra, invece di uscire come nel modello. Sui pulsanti pieni (già del colore della classe) il bagliore usa il colore del testo, altrimenti non si vedrebbe. Solo pulsanti principali (pieni, rialzati, con contorno), non pulsanti di testo e icone.
 - **Simbolo grande**: nelle pagine principali con l'intestazione comune (Biblioteca, Torre e le altre senza freccia indietro). La Home no: la mappa mostra già il simbolo della classe sulla torre.
 - **Bardo**: nessuna novità (texture, bordi, simbolo e bagliore restano come approvati). Pietra, Pergamena e Nessuno invariati.
 - I bordi stanno in una striscia di 12 px (telefono) o 20 px (tablet e computer), sempre fuori dal margine dove iniziano i testi.
 
-### 25. Traguardi Q11-6 (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
+### 25. Traguardi Q11-6 (09/12/2026) — APPROVATO il 09/12: solo sul dispositivo per ora; sull'account insieme alle prossime regole Firestore
 - **Salvati solo sul dispositivo** (come le preferenze di Lucien): metterli sull'account vorrebbe dire un campo nuovo nel documento delle preferenze e quindi toccare le regole Firestore, che non pubblico senza di te. Se li vuoi su ogni dispositivo, lo facciamo insieme alle prossime regole.
 - **Interruttore spento** = niente avvisi di Lucien, ma i traguardi si segnano lo stesso (così riaccendendolo non hai perso niente). La pagina resta raggiungibile da Profilo, con una nota.
 - **Primo 20 naturale**: conta il tiro di prova in Gameplay (anche con il dado fisico, se scrivi 20). Con vantaggio/svantaggio conta il dado scelto. Quando ci saranno le schede, conterà anche lì.
@@ -297,13 +297,13 @@ pubblicazione (punto 1 qui sotto).
 - **Topo di biblioteca**: 50 voci DIVERSE aperte (contano anche quelle aperte prima di oggi).
 - Interruttore in Torre > Gameplay, sotto Lucien.
 
-### 26. Domande frequenti con Lucien (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
+### 26. Domande frequenti con Lucien (09/12/2026) — APPROVATO il 09/12 come proposto
 - **Frasi d'apertura**: 4 frasi fisse ("Ah, una domanda sensata.", "Te lo spiego in breve.", "Bella domanda, avventuriero.", "Lo so, lo so. Ascolta."), una per domanda a turno (sempre la stessa per la stessa domanda). Cambiale pure nei file di traduzione.
 - **Battute**: al massimo ~220 caratteri, divise solo tra una frase e l'altra (mai a metà frase).
 - Espressione di Lucien: "neutro" (con il set mascotte_v3 "sereno" non c'è più).
 - Il pulsante dice "Avanti" tra le battute e "Ho capito" all'ultima; toccare fuori dal fumetto: prima mostra tutto, poi chiude.
 
-### 27. Lucien fermo + set mascotte_v3 (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
+### 27. Lucien fermo + set mascotte_v3 (09/12/2026) — APPROVATO il 09/12. Lucien "serio": sintonia oltre 3, carico oltre il limite, conferma prima di cancellare, errori di salvataggio/connessione (fatto in v0.69.0 dove l'avviso esiste già)
 - **Nomi dei file**: `lucien_<espressione>.webp` senza "busto_" (come il set di prima), es. `lucien_serio.webp`, `lucien_grimorio_legge.webp`.
 - **Espressioni tolte** (non ci sono nel set nuovo): pensieroso, sbalordito, sereno, grimorio. Dove si usavano: guida e Novità → grimorio_legge; riquadri della Biblioteca → grimorio_studia; domande frequenti → neutro.
 - **Abbinamenti** in un solo posto (`LucienMoods` in lucien_mood.dart). Già usati: confuso nella ricerca della Biblioteca senza risultati; grimorio_legge/studia nella guida della Biblioteca. **Ancora da collegare** (Lucien oggi non compare lì): serio → avvisi importanti; grimorio_magia → incantesimi; grimorio_studia → regole cambiate nel 2024. Dimmi in quali avvisi vuoi Lucien serio.
@@ -311,7 +311,7 @@ pubblicazione (punto 1 qui sotto).
 - **Guida**: quando l'elemento illuminato è in basso sale solo il fumetto; Lucien resta in basso a sinistra (può coprire un angolo dell'elemento).
 - **Palpebre e bocca sperimentali** (modalità sviluppatore): spente, le misure del set vecchio non valgono più.
 
-### 28. TAPPA 0+1 — F0 PROPOSTA TECNICA (09/12/2026) — ASPETTO IL TUO OK PRIMA DI PROCEDERE
+### 28. TAPPA 0+1 — F0 PROPOSTA TECNICA (09/12/2026) — APPROVATA il 09/12 (F1→F4; F5 no). Pozione, pergamene e munizioni entrano ora come oggetti; dotazioni alla tappa 5 con l'SRD EN convertito; forziere 12,5 kg; revisioni da reviews.json + contatore "da riportare" con test
 Unisce le richieste "motore: un file per regola", "scheletro degli oggetti" e "revisione unica". Branch: `tappa-fondamenta-oggetti`.
 
 #### A. Un file per regola (codici REG)
@@ -411,3 +411,13 @@ test/rules/oggetti/obj003_acciarino_e_pietra_focaia_test.dart
 
 #### F. Già controllato per F2
 - Le 3 tabelle `tblPunteggi*.csv` coincidono con l'SRD 5.2.1: serie standard per classe (12 classi, tutte uguali), costi dell'acquisto a punti (8 = 0 … 15 = 9, 27 punti), metodi (standard, a punti, casuale).
+
+### 29. F1 Fondamenta (09/12/2026, v0.69.0) — SCELTA PRUDENTE, DA CONFERMARE
+- **Dove stanno**: caratteristiche, abilità, tipi di danno e monete sono **voci del compendio** (pacchetto `rules_srd.json`, categoria "Regole" della Biblioteca), come incantesimi e condizioni: così riusano carte, ricerca, preferiti e la scheda di revisione. Sono **bozze**: compaiono a tutti dopo la tua approvazione in Revisione compendio.
+- **Testi ufficiali invece di testi nostri**: l'SRD 5.2.1 ha già una riga per ognuna (abilità: "Esempio d'uso"; danni: "Esempi"; caratteristiche: "Il punteggio misura…"; monete: valore in mo). Ho usato quelle, niente testi scritti da noi.
+- **Furtività e Sopravvivenza**: nella tabella delle abilità dell'**SRD italiano mancano** (c'è solo nell'inglese). Per ora mostrano il testo inglese con "Testo italiano in arrivo". Se vuoi, scrivo io la traduzione segnata come "testo nostro".
+- **Codici delle monete**: MON001–MON005 (mr, ma, me, mo, mp), perché tutti i codici hanno 3 lettere + 3 cifre; le icone MR/MA/ME/MO/MP sono state **rinominate** (non copiate) in MON001–MON005.
+- **Nomi e sigle**: nomi IT/EN nel compendio; sigle (FOR/STR, mr/cp…) e nomi delle caratteristiche anche nei file di traduzione, perché servono all'interfaccia; un test controlla che coincidano.
+- **Tipi di danno**: colore + simbolo (goccia acido, martello contundente, fiocco freddo, fiamma fuoco, scintille forza, fulmine, cuore spezzato necrotico, freccia perforante, provetta veleno, testa psichico, sole radioso, forbici tagliente, onde sonore tuono). Contrasto minimo 5,1 (richiesto 4,5) in tutti gli stili, tavolozze e alto contrasto.
+- **Nomi delle funzioni del motore**: restano quelli di oggi (abilityModifier…), per non toccare il resto dell'app; il codice REG sta nel nome del file e nella scheda della regola (F2).
+- **Lucien serio**: compare nei pop-up che chiedono conferma per cancellare (tutti quelli segnati come "distruttivi") e nei riquadri di errore di caricamento del compendio, della revisione, del salvataggio della biografia e quando il codice d'errore parla di rete. Sintonia e carico: quando ci sarà la scheda.

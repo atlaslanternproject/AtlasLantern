@@ -1414,6 +1414,78 @@ class AppLocalizationsIt extends AppLocalizations {
   String get compEffects => 'Effetti per le regole';
 
   @override
+  String compTypeName(String type) {
+    String _temp0 = intl.Intl.selectLogic(
+      type,
+      {
+        'ability': 'Caratteristica',
+        'skill': 'Abilità',
+        'damage_type': 'Tipo di danno',
+        'coin': 'Moneta',
+        'rule': 'Regola',
+        'other': '$type',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ruleAbilityName(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'AST001': 'Forza',
+        'AST002': 'Destrezza',
+        'AST003': 'Costituzione',
+        'AST004': 'Intelligenza',
+        'AST005': 'Saggezza',
+        'AST006': 'Carisma',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ruleAbilityAbbr(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'AST001': 'FOR',
+        'AST002': 'DES',
+        'AST003': 'COS',
+        'AST004': 'INT',
+        'AST005': 'SAG',
+        'AST006': 'CAR',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ruleCoinAbbr(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'MON001': 'mr',
+        'MON002': 'ma',
+        'MON003': 'me',
+        'MON004': 'mo',
+        'MON005': 'mp',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compAbbr => 'Sigla';
+
+  @override
+  String get compCoinValue => 'Valore';
+
+  @override
   String get compYes => 'Sì';
 
   @override
@@ -1999,6 +2071,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA31 => 'Per renderle più facili da leggere: il testo compare un po\' alla volta, come se parlasse. Tocca una volta per vederlo tutto e un\'altra per chiudere; le risposte lunghe sono divise in pezzi con \"Avanti\". Le risposte sono sempre quelle scritte da noi. Con \"Riduci animazioni\" il testo compare subito tutto.';
+
+  @override
+  String get faqQ32 => 'Cosa trovo in Regole, nella Biblioteca?';
+
+  @override
+  String get faqA32 => 'Le basi del gioco prese dall\'SRD 5.2.1: le sei caratteristiche (con la sigla, es. FOR · Forza), le 18 abilità con la loro caratteristica, i 13 tipi di danno e le 5 monete con il loro valore. Ogni tipo di danno ha un colore e un simbolo suo, così si riconosce anche senza distinguere i colori. Compaiono quando il proprietario le ha approvate nella revisione.';
 
   @override
   String get mascotName => 'Lucien';

@@ -1,6 +1,9 @@
 // COMPENDIO — ordinamento delle voci (Q11-3, 08/12/2026): nome A–Z, livello, scuola,
 // ultimi aperti, preferiti prima. A parità si ordina per nome (nella lingua scelta,
-// senza accenti), così l'ordine è sempre lo stesso. Solo Dart puro.
+// senza accenti), così l'ordine è sempre lo stesso. Le voci senza livello (Regole, F1)
+// restano raggruppate per tipo: caratteristiche, abilità, tipi di danno, monete.
+// Solo Dart puro.
+import 'compendium_category.dart';
 import 'compendium_entry.dart';
 import 'search_index.dart' show normalize;
 
@@ -18,7 +21,9 @@ List<CompendiumEntry> sortEntries(
   int level(CompendiumEntry e) => (e.data['level'] as num?)?.toInt() ?? 0;
   int byLevel(CompendiumEntry a, CompendiumEntry b) {
     final c = level(a).compareTo(level(b));
-    return c != 0 ? c : byName(a, b);
+    if (c != 0) return c;
+    final k = _kinds.indexOf(a.type).compareTo(_kinds.indexOf(b.type));
+    return k != 0 ? k : byName(a, b);
   }
 
   // Posizione negli ultimi aperti (i mai aperti in fondo).
@@ -46,3 +51,6 @@ List<CompendiumEntry> sortEntries(
   });
   return list;
 }
+
+/// Ordine dei tipi senza livello (quello della categoria Regole).
+final List<String> _kinds = CompendiumCategory.rules.types;

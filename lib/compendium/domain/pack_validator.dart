@@ -16,12 +16,21 @@ import 'compendium_pack.dart';
 const Map<String, List<String>> idPrefixes = {
   'spell': ['SPL', 'CAN'],
   'condition': ['CND'],
+  // Fondamenta (F1, 09/12/2026): pacchetto "rules".
+  'ability': ['AST'],
+  'skill': ['ABL'],
+  'damage_type': ['DMG'],
+  'coin': ['MON'],
 };
 
 /// Campi obbligatori in `data` per tipo.
 const Map<String, List<String>> requiredData = {
   'spell': ['level', 'school', 'classes', 'castingTime', 'range', 'components', 'duration', 'concentration', 'ritual'],
   'condition': ['code', 'effects'],
+  'ability': ['code'],
+  'skill': ['code', 'ability'],
+  'damage_type': ['code'],
+  'coin': ['code', 'valueCp'],
 };
 
 /// Nomi propri fuori dall'SRD (product identity): vietati nei pacchetti pubblici.

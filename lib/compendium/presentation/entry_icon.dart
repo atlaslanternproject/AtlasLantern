@@ -1,8 +1,10 @@
 // Icona di una voce del compendio (08/12/2026): UNICO posto che sceglie l'icona.
 // Il nome del file è l'ID della voce: incantesimi → SpellIcon (assets/icons/spells),
+// tipi di danno → DamageSymbol (simbolo colorato, F1 09/12/2026),
 // tutto il resto (condizioni CND, oggetti, armi...) → ItemIcon (assets/models/items).
 // Scura o chiara secondo il tema (ThemedPictureIcon). Nessun elenco scritto a mano.
 import 'package:flutter/material.dart';
+import '../../core/widgets/icons/damage_symbol.dart';
 import '../../core/widgets/icons/item_icon.dart';
 import '../../core/widgets/icons/spell_icon.dart';
 import '../domain/compendium_entry.dart';
@@ -15,7 +17,9 @@ class EntryIcon extends StatelessWidget {
   final String? semanticLabel;
 
   @override
-  Widget build(BuildContext context) => entry.type == 'spell'
-      ? SpellIcon(spellId: entry.id, size: size, semanticLabel: semanticLabel)
-      : ItemIcon(itemId: entry.id, size: size, semanticLabel: semanticLabel);
+  Widget build(BuildContext context) => switch (entry.type) {
+        'spell' => SpellIcon(spellId: entry.id, size: size, semanticLabel: semanticLabel),
+        'damage_type' => DamageSymbol(code: '${entry.data['code']}', size: size, semanticLabel: semanticLabel),
+        _ => ItemIcon(itemId: entry.id, size: size, semanticLabel: semanticLabel),
+      };
 }

@@ -7,14 +7,10 @@
 // paura) li indica chi usa l'app con i parametri [sourceVisible], [within5ft].
 // Se un codice nuovo compare nei dati e qui non c'è: si ignora (nessun blocco) e un
 // test lo segnala. Solo Dart puro.
-import 'ability.dart';
+import 'caratteristiche/ast.dart';
+import 'condizioni/cnd.dart';
+export 'condizioni/cnd.dart';
 import 'd20_test.dart';
-
-/// Codici delle condizioni (uguali a data.code nel pacchetto).
-enum Condition {
-  blinded, charmed, deafened, exhaustion, frightened, grappled, incapacitated,
-  invisible, paralyzed, petrified, poisoned, prone, restrained, stunned, unconscious,
-}
 
 /// Tutti i codici di effetto che il motore sa leggere (il test confronta i dati).
 const Set<String> knownEffects = {
@@ -64,7 +60,7 @@ class D20ConditionEffect {
 D20ConditionEffect d20Effect(
   Set<String> fx,
   D20TestKind kind, {
-  Ability? ability,
+  Ast? ability,
   bool needsSight = false,
   bool needsHearing = false,
   bool sourceVisible = true,
@@ -83,9 +79,9 @@ D20ConditionEffect d20Effect(
       if (fx.contains('disadvantage.check.source_visible') && sourceVisible) dis++;
       if ((needsSight && fx.contains('fail.check.sight')) || (needsHearing && fx.contains('fail.check.hearing'))) fail = true;
     case D20TestKind.save:
-      if (ability == Ability.dex && fx.contains('disadvantage.save.dex')) dis++;
-      if ((ability == Ability.str && fx.contains('fail.save.str')) ||
-          (ability == Ability.dex && fx.contains('fail.save.dex'))) {
+      if (ability == Ast.dex && fx.contains('disadvantage.save.dex')) dis++;
+      if ((ability == Ast.str && fx.contains('fail.save.str')) ||
+          (ability == Ast.dex && fx.contains('fail.save.dex'))) {
         fail = true;
       }
   }

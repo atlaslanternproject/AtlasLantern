@@ -1,13 +1,14 @@
 // COMPENDIO — carta di una voce nella griglia (Q11-3, mockup Incantesimi):
-// cornice del colore della SCUOLA (atlas_school_colors.dart; le altre voci hanno il
+// cornice del colore della SCUOLA (atlas_school_colors.dart) o del TIPO DI DANNO (atlas_damage_colors.dart; le altre voci hanno il
 // bordo del tema), livello o "Trucchetto" e sotto il nome della scuola (sempre scritto),
 // icona al centro, nome, componenti in basso; ★ se preferito, NEW finché non si apre.
 // Al tocco si rimpicciolisce appena (come il mockup), fermo con "Riduci animazioni".
 // Misure: se la carta è troppo stretta o alta cambiare entryCardExtent/entryCardHeight.
 import 'package:flutter/material.dart';
-import '../../../core/l10n/l10n_extension.dart';
+import '../../../core/widgets/feedback/atlas_new_badge.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_radius.dart';
+import '../../../core/theme/atlas_damage_colors.dart';
 import '../../../core/theme/atlas_school_colors.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
@@ -31,9 +32,10 @@ class EntryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.atlas;
-    final l10n = context.l10n;
     final light = Theme.of(context).brightness == Brightness.light;
-    final frame = schoolColor(entry.data['school'], light: light) ?? p.border;
+    final frame = schoolColor(entry.data['school'], light: light) ??
+        (entry.type == 'damage_type' ? damageColor(entry.data['code'], light: light) : null) ??
+        p.border;
     final small = AtlasText.subtitle.copyWith(color: p.textSecondary);
     final labels = EntryLabels.of(context, entry);
     return Semantics(
@@ -95,17 +97,7 @@ class EntryCard extends StatelessWidget {
                       Positioned(
                         left: 0,
                         top: AtlasSpacing.xxl,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.xs),
-                          decoration: BoxDecoration(
-                            color: p.primary,
-                            borderRadius: BorderRadius.circular(AtlasRadius.sm),
-                          ),
-                          child: Text(
-                            l10n.compNew,
-                            style: small.copyWith(color: p.onPrimary, fontWeight: FontWeight.bold),
-                          ),
-                        ),
+                        child: const AtlasNewBadge(),
                       ),
                   ],
                 ),

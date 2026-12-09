@@ -2,7 +2,7 @@
 // striscia del colore della scuola, icona, nome, "Liv. 3 · Invocazione", ★ e NEW.
 // Alta almeno 56 px (area da toccare ≥ 48). Scritte da entry_labels.dart.
 import 'package:flutter/material.dart';
-import '../../../core/l10n/l10n_extension.dart';
+import '../../../core/widgets/feedback/atlas_new_badge.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_radius.dart';
 import '../../../core/theme/atlas_school_colors.dart';
@@ -70,12 +70,7 @@ class EntryRow extends StatelessWidget {
                         ),
                       ),
                       if (isNew)
-                        Center(
-                          child: Text(
-                            context.l10n.compNew,
-                            style: AtlasText.subtitle.copyWith(color: p.primary, fontWeight: FontWeight.bold),
-                          ),
-                        ),
+                        const Center(child: AtlasNewBadge()),
                       if (favorite)
                         Padding(
                           padding: const EdgeInsets.only(left: AtlasSpacing.sm),

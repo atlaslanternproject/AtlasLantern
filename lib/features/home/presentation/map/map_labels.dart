@@ -5,6 +5,7 @@
 // sovrappongono: _LabelsLayout le tiene dentro e sposta in giù quella che ne tocca
 // un'altra. Se due etichette si coprono ancora: aumentare _gap.
 import 'package:flutter/material.dart';
+import '../../../../core/widgets/feedback/atlas_new_badge.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_layout.dart';
 import '../../../../core/theme/atlas_palette.dart';
@@ -96,17 +97,7 @@ class MapLabel extends StatelessWidget {
                     ),
                     if (isNew) ...[
                       const SizedBox(width: AtlasSpacing.xs),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.xs),
-                        decoration: BoxDecoration(
-                          color: p.errorStrong,
-                          borderRadius: BorderRadius.circular(AtlasRadius.sm),
-                        ),
-                        child: Text(
-                          l10n.compNew,
-                          style: AtlasText.subtitle.copyWith(color: p.onPrimary, fontWeight: FontWeight.bold),
-                        ),
-                      ),
+                      const AtlasNewBadge(),
                     ],
                   ],
                 ),

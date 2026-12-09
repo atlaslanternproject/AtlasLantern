@@ -65,7 +65,7 @@ class _BioEditorState extends ConsumerState<BioEditor> {
         ),
         if (_failed) ...[
           const SizedBox(height: AtlasSpacing.sm),
-          AtlasErrorBox(message: l10n.accountErrGeneric),
+          AtlasErrorBox(message: l10n.accountErrGeneric, lucien: true),
         ],
         const SizedBox(height: AtlasSpacing.sm),
         AtlasPrimaryButton(text: l10n.profileBioSave, loading: _saving, onPressed: _save),

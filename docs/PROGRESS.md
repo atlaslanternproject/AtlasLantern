@@ -1143,3 +1143,18 @@ Risposte a DA-CONFERMARE 21–22: Novità con Lucien sì; alias con i maghi sì 
 1. Torre > Informazioni > "Guida di Lucien": in tutti e 4 i passi Lucien resta nello stesso punto in basso; al passo 2 sale solo il fumetto.
 2. Biblioteca, cerca "zzzz": Lucien confuso dice che non ha trovato niente.
 3. Prova Novità e domande frequenti su telefono e computer: Lucien sempre nello stesso posto, con il disegno nuovo.
+
+## Tappa 0+1 — Fondamenta e Oggetti (09/12/2026, branch `tappa-fondamenta-oggetti`)
+Proposta F0 approvata (DA-CONFERMARE #28). Q11 era già dentro il branch (nessuna unione necessaria).
+
+### v0.69.0 — F1 Fondamenta + Lucien serio
+- Valutazione: esistevano solo elenchi senza codice (`Ability`, `DamageType`, `Condition` in lib/rules) e le icone AST/ABL/monete. Ora voci codificate in `lib/rules/caratteristiche/ast.dart`, `abl.dart`, `danni/dmg.dart`, `monete/mon.dart`, `condizioni/cnd.dart` (le regole usano queste); testi SRD nel pacchetto nuovo `rules_srd.json` (sorgente `tool/compendium/source/rules.json`). Colori `core/theme/atlas_damage_colors.dart`, simboli `core/widgets/icons/damage_symbol.dart`. Test con lo stesso nome in `test/rules/<cartella>/`, più `damage_colors_test.dart` e `lucien_serio_test.dart`. Risultati delle regole invariati (prova Lucien verde).
+- Lucien serio: pop-up "distruttivi" (AtlasPopup.lucien) e riquadri di errore di rete/salvataggio (AtlasErrorBox.lucien). FAQ 32. DA-CONFERMARE #29.
+- NEW uniformato (richiesta del proprietario): un solo componente `core/widgets/feedback/atlas_new_badge.dart`, rosso come sulla mappa, usato da mappa, riquadri, carte ed elenco della Biblioteca.
+
+### Prove da fare (v0.69.0)
+1. Torre > Gameplay > Modalità sviluppatore accesa, Biblioteca > Regole: 42 voci in ordine caratteristiche, abilità, tipi di danno, monete; le carte dicono il tipo e la sigla (es. "Abilità · DES").
+2. Apri "Furtività": caratteristica Destrezza (DES) e testo inglese con "Testo italiano in arrivo"; apri "Fuoco": simbolo fiamma arancione e cornice dello stesso colore.
+3. Tema chiaro e 2 tavolozze per il daltonismo: i simboli dei danni si leggono e si distinguono.
+4. Torre > Gameplay > cronologia dei tiri > cancella: nel pop-up c'è Lucien serio.
+5. Biblioteca: il NEW sui riquadri, sulle carte e nell'elenco è rosso come sulla mappa della Home.

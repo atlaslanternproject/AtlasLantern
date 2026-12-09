@@ -79,6 +79,15 @@ void main() {
     expect(sorted(EntrySort.favoritesFirst).first, 'SPL162');
   });
 
+  test('Regole (F1): senza livello restano raggruppate per tipo, poi per nome', () {
+    CompendiumEntry rule(String id, String type, String it) => CompendiumEntry(
+        id: id, slug: '$type.x', type: type, source: EntrySource.srd52, status: EntryStatus.approvata,
+        version: 1, name: {'it': it, 'en': it});
+    final rules = [rule('MON004', 'coin', 'Moneta d\'oro'), rule('DMG001', 'damage_type', 'Acido'),
+      rule('ABL001', 'skill', 'Acrobazia'), rule('AST002', 'ability', 'Destrezza'), rule('AST001', 'ability', 'Forza')];
+    expect(ids(sortEntries(rules, EntrySort.level, lang: 'it')), ['AST002', 'AST001', 'ABL001', 'DMG001', 'MON004']);
+  });
+
   test('schede: Consigliati per la classe, Scelti da me, Tutti (la classe vale solo per i Consigliati)', () {
     const h = CompendiumHistory();
     List<String> shown(CompendiumChoices c) =>

@@ -73,7 +73,7 @@ class _CompendiumReviewPageState extends ConsumerState<CompendiumReviewPage> {
     final data = ref.watch(compendiumProvider);
     final List<Widget> list = data.when(
       loading: () => const [Center(child: CircularProgressIndicator())],
-      error: (_, _) => [AtlasErrorBox(message: l10n.reviewLoadError)],
+      error: (_, _) => [AtlasErrorBox(message: l10n.reviewLoadError, lucien: true)],
       data: (d) {
         final all = sortedEntries(d.byId.values);
         final found = _query.trim().isEmpty ? all : sortedEntries(SearchIndex(all).search(_query, limit: 400));

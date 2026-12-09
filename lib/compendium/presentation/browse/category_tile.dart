@@ -6,6 +6,7 @@
 // Sul computer: mano, alone e leggero ingrandimento al passaggio (AtlasHover).
 // Area da toccare grande quanto il riquadro. Se l'icona è troppo grande: _iconBig.
 import 'package:flutter/material.dart';
+import '../../../core/widgets/feedback/atlas_new_badge.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_category_colors.dart';
 import '../../../core/theme/atlas_palette.dart';
@@ -117,7 +118,7 @@ class CategoryTile extends StatelessWidget {
                           ],
                         ),
                       ),
-                      if (hasNew) Positioned(right: 0, top: 0, child: _NewBadge(label: l10n.compNew)),
+                      if (hasNew) Positioned(right: 0, top: 0, child: const AtlasNewBadge()),
                     ],
                   ),
                 ),
@@ -130,18 +131,3 @@ class CategoryTile extends StatelessWidget {
   }
 }
 
-class _NewBadge extends StatelessWidget {
-  const _NewBadge({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.atlas;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.xs),
-      decoration: BoxDecoration(color: p.primary, borderRadius: BorderRadius.circular(AtlasRadius.sm)),
-      child: Text(label, style: AtlasText.subtitle.copyWith(color: p.onPrimary, fontWeight: FontWeight.bold)),
-    );
-  }
-}

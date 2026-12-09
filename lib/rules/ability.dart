@@ -2,11 +2,9 @@
 // Verificato sull'SRD 5.2 (08/12/2026): modificatore = (punteggio − 10) / 2 per
 // difetto; bonus di competenza +2 ai livelli 1–4, poi +1 ogni 4 livelli fino a +6.
 // CD dei tiri salvezza (incantesimi e privilegi) = 8 + modificatore + competenza.
+// Le sei caratteristiche: caratteristiche/ast.dart (Ast, codici AST001–AST006).
 // Solo Dart puro.
-
-/// Le sei caratteristiche come codici stabili (nomi visibili nelle traduzioni;
-/// icone AST001–AST006).
-enum Ability { str, dex, con, int_, wis, cha }
+export 'caratteristiche/ast.dart';
 
 /// Punteggi ammessi dalle regole (1–30).
 const int minAbilityScore = 1;

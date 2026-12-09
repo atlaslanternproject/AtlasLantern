@@ -11,7 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('danni', () {
     test('2d6 + 3 e critico (dadi doppi, modificatore una volta)', () {
-      final d = DamageDice.parse('2d6+3', DamageType.fire)!;
+      final d = DamageDice.parse('2d6+3', Dmg.fire)!;
       expect(d.total([4, 5]).value, 12);
       expect(formula(d.total([4, 5])), '9 + 3 = 12');
       expect(d.diceToRoll(critical: true), 4);
@@ -21,20 +21,20 @@ void main() {
     });
 
     test('mai sotto 0 e lettura del testo', () {
-      expect(DamageDice.parse('1d4 − 3', DamageType.piercing)!.total([1]).value, 0);
-      expect(DamageDice.parse('3d8', DamageType.radiant)!.modifier, 0);
-      expect(DamageDice.parse('palla di fuoco', DamageType.fire), isNull);
-      expect(DamageDice.parse('0d6', DamageType.fire), isNull);
+      expect(DamageDice.parse('1d4 − 3', Dmg.piercing)!.total([1]).value, 0);
+      expect(DamageDice.parse('3d8', Dmg.radiant)!.modifier, 0);
+      expect(DamageDice.parse('palla di fuoco', Dmg.fire), isNull);
+      expect(DamageDice.parse('0d6', Dmg.fire), isNull);
     });
   });
 
   group('resistenze', () {
-    const fire = DamageType.fire;
+    const fire = Dmg.fire;
     test('7 con resistenza = 3; vulnerabilità ×2; immunità 0', () {
       expect(applyDefenses(7, fire, const DamageDefenses(resistances: {fire})).value, 3);
       expect(applyDefenses(7, fire, const DamageDefenses(vulnerabilities: {fire})).value, 14);
       expect(applyDefenses(7, fire, const DamageDefenses(immunities: {fire})).value, 0);
-      expect(applyDefenses(7, DamageType.cold, const DamageDefenses(resistances: {fire})).value, 7);
+      expect(applyDefenses(7, Dmg.cold, const DamageDefenses(resistances: {fire})).value, 7);
     });
 
     test('ordine: modifiche, poi resistenza, poi vulnerabilità', () {

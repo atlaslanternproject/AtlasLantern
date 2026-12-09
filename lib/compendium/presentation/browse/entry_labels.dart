@@ -2,7 +2,8 @@
 // nome nella lingua scelta, livello breve ("Trucchetto", "Liv. 3") e lungo, scuola,
 // componenti ("V, S, M") e la frase per i lettori di schermo. UNICO punto: carta,
 // riga e carta aperta usano queste, così dicono sempre la stessa cosa.
-// Le voci che non sono incantesimi mostrano il nome della categoria al posto del livello.
+// Le voci che non sono incantesimi mostrano il tipo (es. "Abilità") o la categoria al
+// posto del livello e, al posto della scuola, la sigla (FOR, DES… o mr, mo…: F1 09/12/2026).
 import 'package:flutter/widgets.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../l10n/app_localizations.dart';
@@ -19,13 +20,20 @@ class EntryLabels {
     final spell = e.type == 'spell';
     final level = (d['level'] as num?)?.toInt() ?? 0;
     final category = CompendiumCategory.of(e);
-    final kind = category == null ? '' : l10n.compCategoryName(category.name);
+    final typed = CompendiumCategory.rules.types.contains(e.type);
+    final kind = typed ? l10n.compTypeName(e.type) : category == null ? '' : l10n.compCategoryName(category.name);
+    final detail = switch (e.type) {
+      'ability' => l10n.ruleAbilityAbbr(e.id),
+      'skill' => l10n.ruleAbilityAbbr('${d['ability']}'),
+      'coin' => l10n.ruleCoinAbbr(e.id),
+      _ => d['school'] is String ? l10n.compSchoolName(d['school'] as String) : '',
+    };
     return EntryLabels._(
       l10n,
       e.displayName(lang),
       !spell ? kind : (level == 0 ? l10n.compCantrip : l10n.compLevelShort(level)),
       !spell ? kind : (level == 0 ? l10n.compCantrip : '${l10n.compLevel} $level'),
-      d['school'] is String ? l10n.compSchoolName(d['school'] as String) : '',
+      detail,
       ((d['components'] as List?) ?? const []).map((c) => '$c'.toUpperCase()).join(', '),
     );
   }

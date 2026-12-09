@@ -6,6 +6,12 @@
    "sha256": "f7472fc6992c04ea9b3754ae380c832d491c0cfa492ccd9c26e54cf8d21c0b2c",
    "entries": 15
   },
+  "rules": {
+   "file": "rules_srd.json",
+   "version": 1,
+   "sha256": "45c567ef3459543cb8f30cc769f0d13da4935c66d2ecdd05d97de1e3b08c7f3c",
+   "entries": 42
+  },
   "spells": {
    "file": "spells_srd.json",
    "version": 3,

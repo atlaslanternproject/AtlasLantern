@@ -51,7 +51,7 @@ class _CompendiumHomePageState extends ConsumerState<CompendiumHomePage> {
     if (data.hasError) {
       body = Padding(
         padding: const EdgeInsets.all(AtlasSpacing.md),
-        child: AtlasErrorBox(message: l10n.compLoadError),
+        child: AtlasErrorBox(message: l10n.compLoadError, lucien: true),
       );
     } else if (visible == null) {
       body = const Center(child: AtlasLoader());

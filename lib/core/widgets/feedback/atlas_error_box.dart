@@ -3,6 +3,8 @@
 // ricontrolla e riprova"), più il CODICE tecnico se c'è (es. auth/...), che serve
 // a capire il problema quando l'utente lo comunica.
 // [info] = stesso riquadro per un avviso non di errore (es. "Email inviata di nuovo").
+// Errori di salvataggio o connessione (09/12/2026, scelta del proprietario): Lucien
+// "serio" al posto dell'icona ([lucien], vero da solo se il codice parla di rete).
 // Colori, spazi e angoli dai token del tema.
 import 'package:flutter/material.dart';
 import '../../l10n/l10n_extension.dart';
@@ -10,9 +12,17 @@ import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
 import '../../theme/atlas_spacing.dart';
 import '../../theme/atlas_typography.dart';
+import '../mascot/atlas_mascot.dart';
+import '../mascot/lucien_mood.dart';
+
+/// Codici tecnici che vogliono dire "problema di connessione".
+final RegExp _network = RegExp(r'network|unavailable|deadline|timeout|offline');
+
+/// Misura di Lucien nel riquadro (se troppo grande: cambiare qui).
+const double _lucienSize = 56;
 
 class AtlasErrorBox extends StatelessWidget {
-  const AtlasErrorBox({super.key, required this.message, this.code, this.info = false});
+  const AtlasErrorBox({super.key, required this.message, this.code, this.info = false, this.lucien});
 
   /// Perché + cosa fare, dai file di traduzione.
   final String message;
@@ -21,6 +31,11 @@ class AtlasErrorBox extends StatelessWidget {
   final String? code;
 
   final bool info;
+
+  /// Lucien serio al posto dell'icona; null = da solo (sì per i codici di rete).
+  final bool? lucien;
+
+  bool get _showLucien => !info && (lucien ?? (code != null && _network.hasMatch(code!)));
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +53,10 @@ class AtlasErrorBox extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(info ? Icons.info_outline : Icons.warning_amber_rounded, color: accent),
+            if (_showLucien)
+              const AtlasMascot(key: Key('error-lucien'), mood: LucienMoods.important, size: _lucienSize)
+            else
+              Icon(info ? Icons.info_outline : Icons.warning_amber_rounded, color: accent),
             const SizedBox(width: AtlasSpacing.sm),
             Expanded(
               child: Column(

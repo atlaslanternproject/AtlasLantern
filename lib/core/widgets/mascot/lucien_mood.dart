@@ -43,7 +43,10 @@ abstract final class LucienMoods {
   /// Ricerca senza risultati.
   static const searchEmpty = LucienMood.confuso;
 
-  /// Avvisi importanti.
+  /// Avvisi importanti (09/12/2026, scelta del proprietario): conferma prima di cancellare
+  /// (showAtlasConfirm con destructive), errori di salvataggio o connessione
+  /// (AtlasErrorBox), più di 3 oggetti in sintonia e carico oltre il limite (quando ci
+  /// sarà la scheda: regole REG035 e REG031).
   static const important = LucienMood.serio;
 
   /// Biblioteca (presentazione).

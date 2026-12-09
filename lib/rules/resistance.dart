@@ -16,13 +16,13 @@ class DamageDefenses {
     this.immunities = const {},
   });
 
-  final Set<DamageType> resistances;
-  final Set<DamageType> vulnerabilities;
-  final Set<DamageType> immunities;
+  final Set<Dmg> resistances;
+  final Set<Dmg> vulnerabilities;
+  final Set<Dmg> immunities;
 }
 
 /// Danno finale spiegato per una parte di un solo tipo.
-Explained<int> applyDefenses(int damage, DamageType type, DamageDefenses d, {int flatAdjustment = 0}) {
+Explained<int> applyDefenses(int damage, Dmg type, DamageDefenses d, {int flatAdjustment = 0}) {
   if (d.immunities.contains(type)) {
     return Explained(0, [ExplainStep('damage', damage), ExplainStep('immunity', -damage)]);
   }

@@ -1414,6 +1414,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compEffects => 'Rule effects';
 
   @override
+  String compTypeName(String type) {
+    String _temp0 = intl.Intl.selectLogic(
+      type,
+      {
+        'ability': 'Ability',
+        'skill': 'Skill',
+        'damage_type': 'Damage type',
+        'coin': 'Coin',
+        'rule': 'Rule',
+        'other': '$type',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ruleAbilityName(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'AST001': 'Strength',
+        'AST002': 'Dexterity',
+        'AST003': 'Constitution',
+        'AST004': 'Intelligence',
+        'AST005': 'Wisdom',
+        'AST006': 'Charisma',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ruleAbilityAbbr(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'AST001': 'STR',
+        'AST002': 'DEX',
+        'AST003': 'CON',
+        'AST004': 'INT',
+        'AST005': 'WIS',
+        'AST006': 'CHA',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ruleCoinAbbr(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'MON001': 'cp',
+        'MON002': 'sp',
+        'MON003': 'ep',
+        'MON004': 'gp',
+        'MON005': 'pp',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compAbbr => 'Abbreviation';
+
+  @override
+  String get compCoinValue => 'Value';
+
+  @override
   String get compYes => 'Yes';
 
   @override
@@ -1999,6 +2071,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA31 => 'To make them easier to read: the text appears a little at a time, as if he were speaking. Tap once to see it all and again to close; long answers are split into parts with \"Next\". The answers are always the ones we wrote. With \"Reduce animations\" the whole text appears at once.';
+
+  @override
+  String get faqQ32 => 'What\'s in Rules, in the Library?';
+
+  @override
+  String get faqA32 => 'The basics of the game from the SRD 5.2.1: the six abilities (with their abbreviation, e.g. STR · Strength), the 18 skills with their ability, the 13 damage types and the 5 coins with their value. Each damage type has its own colour and symbol, so you can tell them apart even without telling colours apart. They appear once the owner has approved them in the review.';
 
   @override
   String get mascotName => 'Lucien';

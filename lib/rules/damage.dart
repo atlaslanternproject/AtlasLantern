@@ -5,13 +5,9 @@
 // - più tipi nello stesso attacco: parti separate (resistenze diverse);
 // - il danno non scende mai sotto 0.
 // Solo Dart puro.
+import 'danni/dmg.dart';
 import 'explain.dart';
-
-/// Tipi di danno 2024 come codici stabili (nomi nelle traduzioni).
-enum DamageType {
-  acid, bludgeoning, cold, fire, force, lightning, necrotic,
-  piercing, poison, psychic, radiant, slashing, thunder,
-}
+export 'danni/dmg.dart';
 
 class DamageDice {
   const DamageDice({required this.count, required this.sides, this.modifier = 0, required this.type});
@@ -19,7 +15,7 @@ class DamageDice {
   final int count;
   final int sides;
   final int modifier;
-  final DamageType type;
+  final Dmg type;
 
   /// Dadi da tirare (raddoppiati con il critico).
   int diceToRoll({bool critical = false}) => critical ? count * 2 : count;
@@ -42,7 +38,7 @@ class DamageDice {
   }
 
   /// Lettura di "2d6+3" (senza tipo); null se il testo non è valido.
-  static DamageDice? parse(String text, DamageType type) {
+  static DamageDice? parse(String text, Dmg type) {
     final m = RegExp(r'^\s*(\d+)\s*d\s*(\d+)\s*(?:([+\-−])\s*(\d+))?\s*$').firstMatch(text);
     if (m == null) return null;
     final count = int.parse(m.group(1)!);

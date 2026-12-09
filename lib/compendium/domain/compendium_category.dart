@@ -14,7 +14,7 @@ enum CompendiumCategory {
   backgrounds(['background'], 'BCK001'),
   feats(['feat'], 'TLN001'),
   monsters(['monster'], null),
-  rules(['rule'], 'AST002');
+  rules(['ability', 'skill', 'damage_type', 'coin', 'rule'], 'AST002');
 
   const CompendiumCategory(this.types, this.iconId);
 

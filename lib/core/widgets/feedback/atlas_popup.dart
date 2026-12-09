@@ -3,6 +3,7 @@
 // - showAtlasMessage: messaggio + "Ho capito" (o un testo adatto);
 // - showAtlasConfirm: domanda + Annulla / conferma (anche rossa per le azioni distruttive);
 // - showAtlasPopup + AtlasPopup: piccoli moduli (campi + pulsanti), stessa card.
+// - [lucien]: Lucien al posto dell'icona (09/12/2026: "serio" prima di cancellare qualcosa).
 // Se cambia l'aspetto dei pop-up: cambiarlo qui, vale per tutta l'app.
 import 'package:flutter/material.dart';
 import '../../theme/atlas_layout.dart';
@@ -10,11 +11,17 @@ import '../../l10n/l10n_extension.dart';
 import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
 import '../../theme/atlas_spacing.dart';
+import '../mascot/atlas_mascot.dart';
+import '../mascot/lucien_mood.dart';
+
+/// Misura di Lucien nei pop-up (se troppo grande: cambiare qui).
+const double _lucienSize = 96;
 
 class AtlasPopup extends StatelessWidget {
   const AtlasPopup({
     super.key,
     this.icon,
+    this.lucien,
     this.title,
     this.message,
     this.content,
@@ -22,6 +29,9 @@ class AtlasPopup extends StatelessWidget {
   });
 
   final IconData? icon;
+
+  /// Espressione di Lucien da mostrare in alto (al posto dell'icona); null = niente Lucien.
+  final LucienMood? lucien;
   final String? title;
   final String? message;
   final Widget? content;
@@ -45,7 +55,10 @@ class AtlasPopup extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (icon != null) ...[
+                if (lucien case final mood?) ...[
+                  Center(child: AtlasMascot(key: const Key('popup-lucien'), mood: mood, size: _lucienSize)),
+                  const SizedBox(height: AtlasSpacing.md),
+                ] else if (icon != null) ...[
                   Icon(icon, size: 40, color: context.atlas.primary),
                   const SizedBox(height: AtlasSpacing.md),
                 ],
@@ -151,6 +164,8 @@ Future<bool> showAtlasConfirm(
     context,
     (popupContext) => AtlasPopup(
       icon: icon,
+      // Prima di cancellare qualcosa Lucien è serio (scelta del proprietario, 09/12/2026).
+      lucien: destructive ? LucienMoods.important : null,
       title: title,
       message: message,
       actions: [

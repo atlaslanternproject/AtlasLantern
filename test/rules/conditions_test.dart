@@ -51,15 +51,15 @@ void main() {
     expect(mode(d20Effect(g, D20TestKind.attack)), RollMode.disadvantage);
     expect(mode(d20Effect(g, D20TestKind.attack, againstGrappler: true)), RollMode.normal);
     final r = fx({Condition.restrained});
-    expect(mode(d20Effect(r, D20TestKind.save, ability: Ability.dex)), RollMode.disadvantage);
+    expect(mode(d20Effect(r, D20TestKind.save, ability: Ast.dex)), RollMode.disadvantage);
     expect(attackedEffect(r, within5ft: false).advantage, 1);
   });
 
   test('Paralizzato, Stordito, Pietrificato: TS For/Des falliti; critico entro 1,5 m solo Paralizzato', () {
     for (final c in [Condition.paralyzed, Condition.stunned, Condition.petrified]) {
       final f = fx({c});
-      expect(d20Effect(f, D20TestKind.save, ability: Ability.str).autoFail, isTrue, reason: c.name);
-      expect(d20Effect(f, D20TestKind.save, ability: Ability.wis).autoFail, isFalse, reason: c.name);
+      expect(d20Effect(f, D20TestKind.save, ability: Ast.str).autoFail, isTrue, reason: c.name);
+      expect(d20Effect(f, D20TestKind.save, ability: Ast.wis).autoFail, isFalse, reason: c.name);
       expect(f, contains('no.actions'), reason: '${c.name} include Incapacitato');
     }
     expect(attackedEffect(fx({Condition.paralyzed}), within5ft: true).autoCritOnHit, isTrue);

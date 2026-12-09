@@ -54,9 +54,10 @@ void main() {
   });
 
   test('l\'app normale vede solo le approvate', () {
-    // 09/12/2026: tutte le voci SRD sono approvate (decisione del proprietario).
+    // 09/12/2026: incantesimi e condizioni approvati (decisione del proprietario); le 42
+    // fondamenta (F1) sono bozze finché il proprietario non le approva nella revisione.
     expect(data.visible(includeDrafts: false).length, 354);
-    expect(data.visible(includeDrafts: true).length, 354);
+    expect(data.visible(includeDrafts: true).length, 396);
   });
 
   test('nomi in più dal pacchetto privato: si cercano, la voce non cambia; mai nei pubblici', () {
@@ -108,7 +109,7 @@ void main() {
     test('pacchetto salvato rovinato: si usa quello dell\'app', () async {
       final store = MemoryPackStore()..packs['spells'] = '{rotto';
       final d = await CompendiumRepository(loadAsset: _asset, store: store).load();
-      expect(d.byId.length, 354);
+      expect(d.byId.length, 396);
     });
 
     test('aggiornamento: solo se sha256 giusto e al massimo una volta al giorno', () async {
