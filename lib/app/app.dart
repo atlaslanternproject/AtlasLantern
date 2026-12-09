@@ -53,14 +53,16 @@ class AtlasLanternApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(routerProvider),
       // Dimensione del testo (100–130 %) per tutta l'app, come AmaterasuTrip.
-      // "Riduci animazioni": scelta in Aspetto OPPURE impostazione del dispositivo;
-      // i widget la leggono con MediaQuery.disableAnimationsOf(context).
+      // "Riduci animazioni": comanda SOLO l'interruttore dell'app in Aspetto (prove del
+      // 09/12/2026: su un PC le animazioni di Windows/browser spente fermavano gli sfondi
+      // anche con l'interruttore spento). I widget la leggono con
+      // MediaQuery.disableAnimationsOf(context).
       builder: (context, child) {
         final device = MediaQuery.of(context);
         return MediaQuery(
           data: device.copyWith(
             textScaler: TextScaler.linear(appearance.textScale / 100),
-            disableAnimations: device.disableAnimations || appearance.reduceMotion,
+            disableAnimations: appearance.reduceMotion,
           ),
           // Stile scelto in Aspetto (sfondo, segni e scena animata: AtlasBackground lo
           // legge da qui; i colori sono già nel tema).

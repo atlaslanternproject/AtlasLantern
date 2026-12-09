@@ -39,7 +39,8 @@ class EntryReview {
 }
 
 /// Chiave stabile sul dispositivo (non cambiarla).
-const String _key = 'compendium.reviews';
+/// Chiave sul dispositivo (resta anche dopo la pulizia all'uscita: core/storage/device_wipe.dart).
+const String reviewStoreKey = 'compendium.reviews';
 
 class ReviewsController extends Notifier<Map<String, EntryReview>> {
   /// Caricamento dal dispositivo: OGNI modifica lo aspetta (08/12/2026). Prima una
@@ -54,7 +55,7 @@ class ReviewsController extends Notifier<Map<String, EntryReview>> {
   }
 
   Future<void> _load() async {
-    final raw = (await SharedPreferences.getInstance()).getString(_key);
+    final raw = (await SharedPreferences.getInstance()).getString(reviewStoreKey);
     if (raw == null) return;
     try {
       final m = jsonDecode(raw) as Map;
@@ -99,7 +100,7 @@ class ReviewsController extends Notifier<Map<String, EntryReview>> {
   Future<void> _save(Map<String, EntryReview> next) async {
     state = next;
     await (await SharedPreferences.getInstance())
-        .setString(_key, jsonEncode({for (final e in next.entries) e.key: e.value.toJson()}));
+        .setString(reviewStoreKey, jsonEncode({for (final e in next.entries) e.key: e.value.toJson()}));
   }
 
   /// Testo da incollare (formato di tool/compendium/reviews.json), ID in ordine.

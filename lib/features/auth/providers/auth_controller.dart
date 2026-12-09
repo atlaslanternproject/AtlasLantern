@@ -8,6 +8,8 @@ import '../../profile/data/repositories/user_repository.dart';
 import '../../profile/domain/username_rules.dart';
 import '../../profile/providers/user_provider.dart';
 import '../data/repositories/auth_repository.dart';
+import '../../../app/restartable_app.dart';
+import '../../../core/storage/device_wipe.dart';
 import 'auth_provider.dart';
 
 /// Codice dell'errore dell'invio della verifica alla registrazione (es. auth/...),
@@ -18,14 +20,22 @@ final authControllerProvider = Provider<AuthController>((ref) {
   return AuthController(
     ref.watch(authRepositoryProvider),
     ref.watch(userRepositoryProvider),
+    // Dopo l'uscita: dati del dispositivo cancellati e app riavviata pulita (09/12/2026).
+    afterSignOut: () async {
+      await wipeDeviceData();
+      await ref.read(appRestartProvider)();
+    },
   );
 });
 
 class AuthController {
-  AuthController(this._repository, this._userRepository);
+  AuthController(this._repository, this._userRepository, {this.afterSignOut});
 
   final AuthRepository _repository;
   final UserRepository _userRepository;
+
+  /// Cosa fare dopo l'uscita o l'eliminazione dell'account (pulizia del dispositivo).
+  final Future<void> Function()? afterSignOut;
 
   Future<UserCredential> login({
     required String email,
@@ -100,11 +110,15 @@ class AuthController {
     await _userRepository.deleteProfile();
     await _repository.deleteCurrentUser();
     await _repository.signOut();
+    await afterSignOut?.call();
   }
 
   Future<void> sendPasswordReset({required String email}) {
     return _repository.sendPasswordReset(email: email.trim());
   }
 
-  Future<void> logout() => _repository.signOut();
+  Future<void> logout() async {
+    await _repository.signOut();
+    await afterSignOut?.call();
+  }
 }

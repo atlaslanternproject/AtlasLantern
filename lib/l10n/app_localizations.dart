@@ -3965,6 +3965,18 @@ abstract class AppLocalizations {
   /// **'Mundane items use the colour of their category (containers, light and fire, consumables, foci, gear, clothes and camp); magic items use the colour of their rarity, from common to artifact. The category or rarity name is always written on the card, so you never need the colour to tell them apart. Price and weight come from the rules: weight follows the unit chosen in Settings > Language.'**
   String get faqA35;
 
+  /// No description provided for @faqQ36.
+  ///
+  /// In en, this message translates to:
+  /// **'What stays on the device when I sign out?'**
+  String get faqQ36;
+
+  /// No description provided for @faqA36.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing: when you sign out or delete your account, the app erases everything it had saved on that device (preferences, favourites, recently opened, achievements, roll history, cached images) and starts fresh. Whoever signs in next with another account sees nothing of yours. The choices saved on your account come back the next time you sign in.'**
+  String get faqA36;
+
   /// No description provided for @mascotName.
   ///
   /// In en, this message translates to:
@@ -4204,12 +4216,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading'**
   String get commonLoading;
-
-  /// No description provided for @appearanceReduceMotionDevice.
-  ///
-  /// In en, this message translates to:
-  /// **'Already on in the device settings'**
-  String get appearanceReduceMotionDevice;
 
   /// No description provided for @appearanceHomeList.
   ///

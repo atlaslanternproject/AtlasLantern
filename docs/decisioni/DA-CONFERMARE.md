@@ -452,3 +452,12 @@ test/rules/oggetti/obj003_acciarino_e_pietra_focaia_test.dart
 - **Pulsante Usa**: solo per gli oggetti che hanno un uso. Luci: "Accendi" apre un contatore (regola REG037) che si scala a mano ("Passano 10 minuti", il DM decide) e **non si salva**; gli altri ("Usa", "Usa una carica") e "Aggiungi all'inventario" dicono "in arrivo con la scheda del personaggio".
 - **Varianti**: focus arcani (5), druidici (3), simboli sacri (3), munizioni (5) e pergamene (2) sono oggetti separati con il testo del gruppo; la forma (es. "Anche bastone ferrato", "Indossato o tenuto in mano") è aggiunta in fondo dalla tabella SRD.
 - **Ordinamento**: con "livello" gli oggetti stanno in gruppi per categoria; la scritta resta "ordinate per livello" (è la stessa scelta per tutte le categorie). Se preferisci, la rinomino "livello o tipo".
+
+### 33. Correzioni dalle prove del 09/12 — parte 1 (v0.72.2) — SCELTA PRUDENTE, DA CONFERMARE
+- **Uscita ed eliminazione dell'account**: l'app cancella tutto ciò che ha salvato sul dispositivo e riparte pulita senza chiudersi (anche lo stato in memoria). **Unica eccezione**: le revisioni del compendio ancora "da riportare" (modalità sviluppatore). Sono uno strumento tuo, non dati personali, e cancellarle le perderebbe per sempre. Se vuoi cancellare anche quelle, basta togliere una riga in `core/storage/device_wipe.dart`. La lingua torna all'italiano finché non si entra di nuovo.
+- **"Riduci animazioni"**: ora comanda **solo l'interruttore dell'app**. Prima contava anche l'impostazione di Windows o del browser: è per questo che su un PC gli sfondi erano fermi. È sparita anche la scritta "Già attivo nelle impostazioni del dispositivo".
+- **Proposta (NON attivata)**: seguire anche il sistema.
+  - Pro: chi ha attivato "riduci movimento" in Windows, Android o iPhone per motivi di salute (nausea, vertigini) lo trova già rispettato senza cercare l'interruttore.
+  - Contro: è proprio quello che è successo sul tuo PC. Molti computer hanno le animazioni di sistema spente senza saperlo (risparmio energetico, Desktop remoto, impostazioni aziendali) e l'app sembra rotta.
+  - Via di mezzo possibile: al primo avvio, se il sistema chiede meno animazioni, Lucien chiede una volta sola "Vuoi ridurre le animazioni anche qui?"; poi comanda solo l'interruttore.
+  - Consiglio: la via di mezzo. Dimmi tu.

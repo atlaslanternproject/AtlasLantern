@@ -137,10 +137,8 @@ class _AppearanceSettingsPageState extends ConsumerState<AppearanceSettingsPage>
         AtlasSettingsCard(
           iconAsset: AtlasIcons.setAnimations,
           title: l10n.appearanceReduceMotion,
-          // Se il dispositivo chiede già meno animazioni, lo si dice.
-          subtitle: MediaQuery.of(context).disableAnimations && !a.reduceMotion
-              ? l10n.appearanceReduceMotionDevice
-              : l10n.appearanceReduceMotionSubtitle,
+          // Comanda solo questo interruttore, non le impostazioni del sistema (09/12/2026).
+          subtitle: l10n.appearanceReduceMotionSubtitle,
           onTap: () => setDraft(a.copyWith(reduceMotion: !a.reduceMotion)),
           trailing: Switch(
             value: a.reduceMotion,

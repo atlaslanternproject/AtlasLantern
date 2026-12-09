@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.72.2",
+      "date": "2026-12-09",
+      "it": [
+        "Corretto: quando esci o elimini l'account, l'app cancella tutti i dati salvati sul dispositivo e riparte pulita.",
+        "Corretto: \"Riduci animazioni\" ora dipende solo dall'interruttore dell'app; gli sfondi animati non si fermano più per un'impostazione di Windows o del browser."
+      ],
+      "en": [
+        "Fixed: when you sign out or delete your account, the app erases all data saved on the device and starts fresh.",
+        "Fixed: \"Reduce motion\" now depends only on the app switch; animated backgrounds no longer stop because of a Windows or browser setting."
+      ]
+    },
+    {
       "version": "0.72.1",
       "date": "2026-12-09",
       "it": [

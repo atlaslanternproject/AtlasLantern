@@ -2280,6 +2280,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA35 => 'Gli oggetti comuni hanno il colore della loro categoria (contenitori, luce e fuoco, consumabili, focus, attrezzatura, vestiti e campo); gli oggetti magici quello della rarità, da comune ad artefatto. Il nome della categoria o della rarità è sempre scritto sulla carta, così il colore non serve per capire. Prezzo e peso sono quelli del manuale: il peso segue l\'unità scelta in Impostazioni > Lingua.';
 
   @override
+  String get faqQ36 => 'Cosa resta sul dispositivo quando esco dall\'account?';
+
+  @override
+  String get faqA36 => 'Niente: quando esci o elimini l\'account, l\'app cancella tutto ciò che aveva salvato su quel dispositivo (preferenze, preferiti, aperti di recente, traguardi, storico dei tiri, immagini in memoria) e riparte pulita. Chi entra dopo con un altro account non vede nulla di tuo. Le scelte salvate sul tuo account tornano al prossimo accesso.';
+
+  @override
   String get mascotName => 'Lucien';
 
   @override
@@ -2402,9 +2408,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get commonLoading => 'Caricamento in corso';
-
-  @override
-  String get appearanceReduceMotionDevice => 'Già attivo nelle impostazioni del dispositivo';
 
   @override
   String get appearanceHomeList => 'Mappa a elenco';

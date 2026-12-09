@@ -2280,6 +2280,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqA35 => 'Mundane items use the colour of their category (containers, light and fire, consumables, foci, gear, clothes and camp); magic items use the colour of their rarity, from common to artifact. The category or rarity name is always written on the card, so you never need the colour to tell them apart. Price and weight come from the rules: weight follows the unit chosen in Settings > Language.';
 
   @override
+  String get faqQ36 => 'What stays on the device when I sign out?';
+
+  @override
+  String get faqA36 => 'Nothing: when you sign out or delete your account, the app erases everything it had saved on that device (preferences, favourites, recently opened, achievements, roll history, cached images) and starts fresh. Whoever signs in next with another account sees nothing of yours. The choices saved on your account come back the next time you sign in.';
+
+  @override
   String get mascotName => 'Lucien';
 
   @override
@@ -2402,9 +2408,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonLoading => 'Loading';
-
-  @override
-  String get appearanceReduceMotionDevice => 'Already on in the device settings';
 
   @override
   String get appearanceHomeList => 'Map as a list';

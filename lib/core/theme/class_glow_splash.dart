@@ -35,8 +35,8 @@ class ClassGlowSplashFactory extends InteractiveInkFeatureFactory {
     double? radius,
     VoidCallback? onRemoved,
   }) {
-    final still = reduceMotion ||
-        WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations;
+    // Solo l'interruttore dell'app (09/12/2026), non l'impostazione del sistema.
+    final still = reduceMotion;
     if (still) {
       return InkRipple.splashFactory.create(
         controller: controller,

@@ -1193,3 +1193,11 @@ Proposta F0 approvata (DA-CONFERMARE #28). Q11 era già dentro il branch (nessun
 1. Modalità sviluppatore, Biblioteca > Oggetti, filtro Categoria = Luce e fuoco: 7 voci con cornice gialla chiara.
 2. Apri Torcia > "Accendi": "Resta: 1 ora"; tocca 5 volte "Passano 10 minuti": compare "Sta per esaurirsi"; ancora una: "Si è spenta".
 3. Apri Lanterna a lente sporgente: durata 6 ore, luce in un cono di 18 m (o 60 ft con i piedi).
+
+### v0.72.2 — Correzioni dalle prove del 09/12 (parte 1)
+- Valutazione: l'uscita chiudeva solo l'accesso; ora `AuthController` chiama la pulizia comune `core/storage/device_wipe.dart` e il riavvio `app/restartable_app.dart` (valori iniziali in `app/startup_overrides.dart`, prima in main.dart). "Riduci animazioni": `app.dart` e `class_glow_splash.dart` non leggono più il sistema. Test `device_wipe_test.dart` e `reduce_motion_switch_test.dart`. FAQ 36. DA-CONFERMARE #33.
+
+### Prove da fare (v0.72.2)
+1. Entra, aggiungi un preferito in Biblioteca e cambia lo stile; Torre > Account > Esci: si torna al login, e con un altro account niente preferito e stile iniziale.
+2. Rientra con il primo account: le scelte salvate sull'account tornano.
+3. Sul PC dove gli sfondi erano fermi: con "Riduci animazioni" spento lo sfondo si muove; acceso si ferma.
