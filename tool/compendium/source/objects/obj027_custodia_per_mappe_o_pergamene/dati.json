@@ -1,0 +1,26 @@
+{
+ "id": "OBJ027",
+ "slug": "item.map_or_scroll_case",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "container",
+  "priceCp": 100,
+  "weightLb": 1,
+  "consumable": false,
+  "attunement": false,
+  "capacity": {
+   "items": [
+    {
+     "id": "OBJ021",
+     "count": 10
+    },
+    {
+     "id": "OBJ070",
+     "count": 5
+    }
+   ]
+  }
+ },
+ "links": []
+}

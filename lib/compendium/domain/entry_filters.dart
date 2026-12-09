@@ -3,10 +3,13 @@
 // (ReviewFilters, 08/12/2026): spostati qui senza cambiare il comportamento.
 // - barra a icone: scuola, livello, classe, fonte;
 // - "Altri filtri": concentrazione, rituale, tempo di lancio, componente;
-// - solo Revisione: testo italiano mancante.
+// - solo Revisione: testo italiano mancante;
+// - oggetti (F4, 09/12/2026): categoria, rarità, fascia di prezzo e di peso
+//   (item_price.dart), richiede sintonia, consumabile.
 // null = nessun filtro su quel dato. Si salvano con toMap/fromMap (scelte dell'account).
 // Solo Dart puro.
 import 'compendium_entry.dart';
+import 'item_price.dart';
 
 class EntryFilters {
   const EntryFilters({
@@ -19,6 +22,12 @@ class EntryFilters {
     this.castingTime,
     this.component,
     this.missingItalian = false,
+    this.itemCategory,
+    this.rarity,
+    this.priceBand,
+    this.weightBand,
+    this.attunement,
+    this.consumable,
   });
 
   final EntrySource? source;
@@ -37,6 +46,14 @@ class EntryFilters {
   /// Solo le voci senza testo italiano (text.it vuoto). Usato dalla Revisione.
   final bool missingItalian;
 
+  /// Oggetti: data.category, data.rarity, fasce (priceBands, weightBands), sintonia, consumabile.
+  final String? itemCategory;
+  final String? rarity;
+  final String? priceBand;
+  final String? weightBand;
+  final bool? attunement;
+  final bool? consumable;
+
   /// Quanti filtri sono attivi (numero sul pulsante).
   int get active =>
       [
@@ -48,6 +65,12 @@ class EntryFilters {
         ritual,
         castingTime,
         component,
+        itemCategory,
+        rarity,
+        priceBand,
+        weightBand,
+        attunement,
+        consumable,
       ].where((v) => v != null).length +
       (missingItalian ? 1 : 0);
 
@@ -64,6 +87,12 @@ class EntryFilters {
     String? Function()? castingTime,
     String? Function()? component,
     bool? missingItalian,
+    String? Function()? itemCategory,
+    String? Function()? rarity,
+    String? Function()? priceBand,
+    String? Function()? weightBand,
+    bool? Function()? attunement,
+    bool? Function()? consumable,
   }) => EntryFilters(
     source: source == null ? this.source : source(),
     level: level == null ? this.level : level(),
@@ -74,6 +103,12 @@ class EntryFilters {
     castingTime: castingTime == null ? this.castingTime : castingTime(),
     component: component == null ? this.component : component(),
     missingItalian: missingItalian ?? this.missingItalian,
+    itemCategory: itemCategory == null ? this.itemCategory : itemCategory(),
+    rarity: rarity == null ? this.rarity : rarity(),
+    priceBand: priceBand == null ? this.priceBand : priceBand(),
+    weightBand: weightBand == null ? this.weightBand : weightBand(),
+    attunement: attunement == null ? this.attunement : attunement(),
+    consumable: consumable == null ? this.consumable : consumable(),
   );
 
   bool matches(CompendiumEntry e) {
@@ -86,7 +121,13 @@ class EntryFilters {
         (ritual == null || (d['ritual'] == true) == ritual) &&
         (castingTime == null || d['castingTime'] == castingTime) &&
         (component == null || (d['components'] as List?)?.contains(component) == true) &&
-        (!missingItalian || (e.text['it'] ?? '').trim().isEmpty);
+        (!missingItalian || (e.text['it'] ?? '').trim().isEmpty) &&
+        (itemCategory == null || d['category'] == itemCategory) &&
+        (rarity == null || d['rarity'] == rarity) &&
+        (priceBand == null || priceBandOf(e) == priceBand) &&
+        (weightBand == null || weightBandOf(e) == weightBand) &&
+        (attunement == null || (d['attunement'] == true) == attunement) &&
+        (consumable == null || (d['consumable'] == true) == consumable);
   }
 
   Map<String, Object> toMap() => {
@@ -98,6 +139,12 @@ class EntryFilters {
     'ritual': ?ritual,
     'castingTime': ?castingTime,
     'component': ?component,
+    'itemCategory': ?itemCategory,
+    'rarity': ?rarity,
+    'priceBand': ?priceBand,
+    'weightBand': ?weightBand,
+    'attunement': ?attunement,
+    'consumable': ?consumable,
   };
 
   /// Valori rotti o sconosciuti = nessun filtro.
@@ -113,6 +160,12 @@ class EntryFilters {
       ritual: as<bool>(m['ritual']),
       castingTime: as<String>(m['castingTime']),
       component: as<String>(m['component']),
+      itemCategory: as<String>(m['itemCategory']),
+      rarity: as<String>(m['rarity']),
+      priceBand: priceBands.contains(m['priceBand']) ? m['priceBand'] as String : null,
+      weightBand: weightBands.contains(m['weightBand']) ? m['weightBand'] as String : null,
+      attunement: as<bool>(m['attunement']),
+      consumable: as<bool>(m['consumable']),
     );
   }
 
@@ -127,11 +180,18 @@ class EntryFilters {
       other.ritual == ritual &&
       other.castingTime == castingTime &&
       other.component == component &&
-      other.missingItalian == missingItalian;
+      other.missingItalian == missingItalian &&
+      other.itemCategory == itemCategory &&
+      other.rarity == rarity &&
+      other.priceBand == priceBand &&
+      other.weightBand == weightBand &&
+      other.attunement == attunement &&
+      other.consumable == consumable;
 
   @override
   int get hashCode =>
-      Object.hash(source, level, school, cls, concentration, ritual, castingTime, component, missingItalian);
+      Object.hash(source, level, school, cls, concentration, ritual, castingTime, component, missingItalian,
+          itemCategory, rarity, priceBand, weightBand, attunement, consumable);
 }
 
 /// Valori presenti nei dati (per riempire i menu dei filtri), in ordine.

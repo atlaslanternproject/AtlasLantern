@@ -53,6 +53,7 @@ class AtlasFormats {
       formatLength(feet, unit: settings.lengthUnit, locale: locale);
   String weight(double pounds) =>
       formatWeight(pounds, unit: settings.weightUnit, locale: locale);
+  String number(double value) => formatNumber(value, locale: locale);
 }
 
 final atlasFormatsProvider = Provider<AtlasFormats>((ref) => AtlasFormats(

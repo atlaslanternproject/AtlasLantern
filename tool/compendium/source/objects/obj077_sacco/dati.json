@@ -1,0 +1,18 @@
+{
+ "id": "OBJ077",
+ "slug": "item.sack",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "container",
+  "priceCp": 1,
+  "weightLb": 0.5,
+  "consumable": false,
+  "attunement": false,
+  "capacityLb": 30,
+  "capacity": {
+   "cubicFt": 1
+  }
+ },
+ "links": []
+}

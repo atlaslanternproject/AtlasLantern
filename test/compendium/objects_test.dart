@@ -1,0 +1,84 @@
+// Oggetti SRD (F4, 09/12/2026): sorgenti a cartelle, pacchetto, prezzi, pesi e filtri.
+// Se fallisce: tool/compendium/source/objects/ (poi dart run tool/build_compendium.dart),
+// compendium/domain/item_price.dart o entry_filters.dart.
+import 'dart:convert';
+import 'dart:io';
+import 'package:atlaslantern_flutter/compendium/domain/compendium_entry.dart';
+import 'package:atlaslantern_flutter/compendium/domain/entry_filters.dart';
+import 'package:atlaslantern_flutter/compendium/domain/item_price.dart';
+import 'package:atlaslantern_flutter/core/format/atlas_formats.dart';
+import 'package:atlaslantern_flutter/rules/rules.dart';
+import 'package:flutter_test/flutter_test.dart';
+import '../rules/fondamenta_helpers.dart';
+
+const _src = 'tool/compendium/source/objects';
+
+/// Dotazioni (tappa 5): non devono entrare ora.
+const _packs = ['OBJ029', 'OBJ030', 'OBJ031', 'OBJ032', 'OBJ033', 'OBJ034', 'OBJ035'];
+
+void main() {
+  final items = packEntries('objects_srd.json', 'item');
+
+  test('una cartella per oggetto con testi.json e dati.json, nome = id', () {
+    final dirs = Directory(_src).listSync().whereType<Directory>().toList();
+    expect(dirs.length, items.length);
+    for (final d in dirs) {
+      final name = d.uri.pathSegments.where((s) => s.isNotEmpty).last;
+      final dati = jsonDecode(File('${d.path}/dati.json').readAsStringSync()) as Map;
+      final testi = jsonDecode(File('${d.path}/testi.json').readAsStringSync()) as Map;
+      expect(name, startsWith('${(dati['id'] as String).toLowerCase()}_'), reason: name);
+      expect((testi['text'] as Map)['it'], isNotEmpty, reason: name);
+      expect((testi['text'] as Map)['en'], isNotEmpty, reason: name);
+    }
+  });
+
+  test('ogni oggetto: tipo item, categoria nota, icona, prezzo e peso; niente dotazioni', () {
+    expect(items, isNotEmpty);
+    for (final e in items) {
+      expect(e.source, EntrySource.srd52);
+      expect(itemCategoryCodes, contains(e.data['category']), reason: e.id);
+      expect(File('assets/models/items/${e.id}.png').existsSync(), isTrue, reason: e.id);
+      expect(e.data['priceCp'], isA<int>(), reason: e.id);
+      expect(e.data['weightLb'], isA<num>(), reason: e.id);
+      expect(_packs, isNot(contains(e.id)));
+    }
+  });
+
+  test('forziere: 25 lb = 12,5 kg (SRD, decisione del proprietario)', () {
+    final chest = items.firstWhere((e) => e.id == 'OBJ047');
+    expect(chest.data['weightLb'], 25);
+    expect(formatWeight(25), '12,5 kg');
+  });
+
+  test('prezzo nella moneta del manuale e cambio', () {
+    expect(priceCoin(2500), Coin.gp);
+    expect(priceIn(2500, Coin.gp), 25);
+    expect(priceCoin(40), Coin.sp);
+    expect(priceCoin(5), Coin.cp);
+    expect(priceIn(2500, Coin.pp), 2.5);
+    expect(priceIn(2500, Coin.cp), 2500);
+  });
+
+  test('fasce di prezzo e peso', () {
+    CompendiumEntry item(int cp, num lb) => CompendiumEntry(id: 'OBJ999', slug: 'item.x', type: 'item',
+        source: EntrySource.srd52, status: EntryStatus.approvata, version: 1, name: const {'en': 'X'},
+        data: {'category': 'utility', 'priceCp': cp, 'weightLb': lb, 'consumable': false, 'attunement': false});
+    expect(priceBandOf(item(100, 0)), 'cheap');
+    expect(priceBandOf(item(2500, 0)), 'mid');
+    expect(priceBandOf(item(2501, 0)), 'costly');
+    expect(weightBandOf(item(1, 0)), 'none');
+    expect(weightBandOf(item(1, 2)), 'light');
+    expect(weightBandOf(item(1, 10)), 'mid');
+    expect(weightBandOf(item(1, 25)), 'heavy');
+  });
+
+  test('filtri degli oggetti: si combinano e si salvano', () {
+    const f = EntryFilters(itemCategory: 'container', weightBand: 'heavy', consumable: false, attunement: false);
+    final hits = items.where(f.matches).map((e) => e.id).toList();
+    expect(hits, contains('OBJ047')); // forziere 25 lb
+    expect(hits, isNot(contains('OBJ094'))); // zaino 5 lb
+    expect(f.active, 4);
+    expect(EntryFilters.fromMap(f.toMap()), f);
+    expect(EntryFilters.fromMap({'priceBand': 'rotto'}).priceBand, isNull);
+  });
+}

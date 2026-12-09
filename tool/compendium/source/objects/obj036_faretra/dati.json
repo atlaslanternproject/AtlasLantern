@@ -1,0 +1,22 @@
+{
+ "id": "OBJ036",
+ "slug": "item.quiver",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "container",
+  "priceCp": 100,
+  "weightLb": 1,
+  "consumable": false,
+  "attunement": false,
+  "capacity": {
+   "items": [
+    {
+     "id": "OBJ058",
+     "count": 20
+    }
+   ]
+  }
+ },
+ "links": []
+}

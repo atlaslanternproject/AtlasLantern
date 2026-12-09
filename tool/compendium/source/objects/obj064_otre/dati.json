@@ -1,0 +1,18 @@
+{
+ "id": "OBJ064",
+ "slug": "item.waterskin",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "container",
+  "priceCp": 20,
+  "weightLb": 5,
+  "consumable": false,
+  "attunement": false,
+  "capacity": {
+   "pints": 4
+  },
+  "weightNote": "full"
+ },
+ "links": []
+}

@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Faretra",
+  "en": "Quiver"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Una faretra può contenere fino a 20 frecce.",
+  "en": "A Quiver holds up to 20 Arrows."
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "name": {
+  "it": "Pentola di ferro",
+  "en": "Iron Pot"
+ },
+ "aliases": {
+  "it": [],
+  "en": [
+   "Pot, Iron"
+  ]
+ },
+ "text": {
+  "it": "Una pentola di ferro ha una capacità di 4 litri.",
+  "en": "An Iron Pot holds up to 1 gallon."
+ }
+}

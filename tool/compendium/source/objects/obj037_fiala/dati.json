@@ -1,0 +1,17 @@
+{
+ "id": "OBJ037",
+ "slug": "item.vial",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "container",
+  "priceCp": 100,
+  "weightLb": 0,
+  "consumable": false,
+  "attunement": false,
+  "capacity": {
+   "ounces": 4
+  }
+ },
+ "links": []
+}

@@ -1,14 +1,14 @@
 // COMPENDIO — riga dell'elenco compatto e dei risultati della ricerca (Q11-3):
-// striscia del colore della scuola, icona, nome, "Liv. 3 · Invocazione", ★ e NEW.
+// striscia del colore della voce (entry_color.dart), icona, nome, "Liv. 3 · Invocazione", ★ e NEW.
 // Alta almeno 56 px (area da toccare ≥ 48). Scritte da entry_labels.dart.
 import 'package:flutter/material.dart';
 import '../../../core/widgets/feedback/atlas_new_badge.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_radius.dart';
-import '../../../core/theme/atlas_school_colors.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
 import '../../domain/compendium_entry.dart';
+import '../entry_color.dart';
 import '../entry_icon.dart';
 import 'entry_labels.dart';
 import '../../../core/widgets/common/atlas_hover.dart';
@@ -26,7 +26,7 @@ class EntryRow extends StatelessWidget {
     final p = context.atlas;
     final light = Theme.of(context).brightness == Brightness.light;
     final labels = EntryLabels.of(context, entry);
-    final band = schoolColor(entry.data['school'], light: light) ?? p.border;
+    final band = entryColor(entry, light: light) ?? p.border;
     return Semantics(
       button: true,
       label: labels.spoken(favorite: favorite, isNew: isNew),

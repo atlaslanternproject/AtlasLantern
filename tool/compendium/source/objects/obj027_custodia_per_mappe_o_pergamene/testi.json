@@ -1,0 +1,16 @@
+{
+ "name": {
+  "it": "Custodia per mappe o pergamene",
+  "en": "Map or Scroll Case"
+ },
+ "aliases": {
+  "it": [],
+  "en": [
+   "Case, Map or Scroll"
+  ]
+ },
+ "text": {
+  "it": "Una custodia per mappe o pergamene può contenere fino a 10 fogli di carta o 5 di pergamena.",
+  "en": "A Map or Scroll Case holds up to 10 sheets of paper or 5 sheets of parchment."
+ }
+}

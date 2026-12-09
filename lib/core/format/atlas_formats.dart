@@ -38,6 +38,9 @@ String formatDateTime(DateTime date, {String format = dateFormatDmy}) =>
 String _number(double value, String locale) =>
     NumberFormat('#,##0.##', locale).format(value);
 
+/// Numero con i separatori della lingua, es. 2500 → "2.500", 2.5 → "2,5" (prezzi, F4).
+String formatNumber(double value, {String locale = 'it'}) => _number(value, locale);
+
 /// Distanza dai piedi del manuale, es. 30 ft → "9 m" oppure "30 ft".
 String formatLength(double feet, {String unit = lengthMeters, String locale = 'it'}) =>
     unit == lengthFeet

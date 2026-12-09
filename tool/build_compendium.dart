@@ -9,7 +9,9 @@
 //        → pacchetto PRIVATO, solo FUORI dal repository (lo script rifiuta il contrario)
 //
 // Cosa fa:
-// 1. legge tool/compendium/source/*.json (solo SRD 5.2) e tool/compendium/reviews.json;
+// 1. legge tool/compendium/source/*.json (solo SRD 5.2), le cartelle con pack.json (una
+//    sottocartella per voce con dati.json + testi.json, es. source/objects/) e
+//    tool/compendium/reviews.json;
 // 2. stato: "approvata" solo se il proprietario l'ha approvata nella Revisione compendio;
 // 3. versione: +1 per ogni voce cambiata rispetto al pacchetto precedente;
 // 4. controlli (lib/compendium/domain/pack_validator.dart): se uno fallisce si ferma e
@@ -42,11 +44,12 @@ Future<void> main(List<String> args) async {
     stdout.writeln('Revisioni unite: $n.');
   }
   final reviews = readReviews(File(_reviews));
-  final sources = Directory(src).listSync().whereType<File>().where((f) => f.path.endsWith('.json')).toList()
+  final sources = Directory(src).listSync().where((f) =>
+      (f is File && f.path.endsWith('.json')) || (f is Directory && File('${f.path}/pack.json').existsSync())).toList()
     ..sort((a, b) => a.path.compareTo(b.path));
   final packs = <BuiltPack>[];
   for (final f in sources) {
-    final source = jsonDecode(f.readAsStringSync()) as Map<String, Object?>;
+    final source = f is Directory ? readDirSource(f) : jsonDecode((f as File).readAsStringSync()) as Map<String, Object?>;
     final name = source['pack']! as String;
     final file = isPrivate ? '${name}_privato.json' : '${name}_srd.json';
     final prevFile = File('$out/$file');

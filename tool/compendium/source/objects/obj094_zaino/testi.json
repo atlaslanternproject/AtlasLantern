@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Zaino",
+  "en": "Backpack"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Uno zaino può contenere fino a 15 chilogrammi all'interno di un cubo con spigolo di 30 centimetri. Può fungere anche da bisaccia.",
+  "en": "A Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag."
+ }
+}

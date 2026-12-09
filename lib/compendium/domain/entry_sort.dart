@@ -1,10 +1,12 @@
 // COMPENDIO — ordinamento delle voci (Q11-3, 08/12/2026): nome A–Z, livello, scuola,
 // ultimi aperti, preferiti prima. A parità si ordina per nome (nella lingua scelta,
 // senza accenti), così l'ordine è sempre lo stesso. Le voci senza livello (Regole, F1)
-// restano raggruppate per tipo: caratteristiche, abilità, tipi di danno, monete.
+// restano raggruppate per tipo: caratteristiche, abilità, tipi di danno, monete; gli
+// oggetti (F4) per categoria (contenitori, luce e fuoco, consumabili…).
 // Solo Dart puro.
 import 'compendium_category.dart';
 import 'compendium_entry.dart';
+import 'item_price.dart';
 import 'search_index.dart' show normalize;
 
 enum EntrySort { name, level, school, recent, favoritesFirst }
@@ -23,7 +25,9 @@ List<CompendiumEntry> sortEntries(
     final c = level(a).compareTo(level(b));
     if (c != 0) return c;
     final k = _kinds.indexOf(a.type).compareTo(_kinds.indexOf(b.type));
-    return k != 0 ? k : byName(a, b);
+    if (k != 0) return k;
+    final g = itemCategoryCodes.indexOf('${a.data['category']}').compareTo(itemCategoryCodes.indexOf('${b.data['category']}'));
+    return g != 0 ? g : byName(a, b);
   }
 
   // Posizione negli ultimi aperti (i mai aperti in fondo).

@@ -1,0 +1,22 @@
+{
+ "id": "OBJ028",
+ "slug": "item.crossbow_bolt_case",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "container",
+  "priceCp": 100,
+  "weightLb": 1,
+  "consumable": false,
+  "attunement": false,
+  "capacity": {
+   "items": [
+    {
+     "id": "OBJ059",
+     "count": 20
+    }
+   ]
+  }
+ },
+ "links": []
+}

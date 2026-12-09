@@ -1,0 +1,537 @@
+{
+ "pack": "objects",
+ "source": "srd52",
+ "version": 1,
+ "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+ "entries": [
+  {
+   "id": "OBJ006",
+   "slug": "item.flask",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Ampolla",
+    "en": "Flask"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 2,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "pints": 1
+    }
+   },
+   "text": {
+    "it": "Un'ampolla ha una capacità di 0,5 litri.",
+    "en": "A Flask holds up to 1 pint."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ011",
+   "slug": "item.barrel",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Barile",
+    "en": "Barrel"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 200,
+    "weightLb": 70,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "gallons": 40,
+     "cubicFt": 4
+    }
+   },
+   "text": {
+    "it": "Un barile può contenere fino a 16 litri di liquido o 4 cubi con spigolo di 30 centimetri di merci essiccate.",
+    "en": "A Barrel holds up to 40 gallons of liquid or up to 4 cubic feet of dry goods."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ014",
+   "slug": "item.pouch",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Borsa",
+    "en": "Pouch"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 50,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "capacityLb": 6,
+    "capacity": {
+     "cubicFt": 0.2
+    }
+   },
+   "text": {
+    "it": "Una borsa può contenere fino a 3 chilogrammi e 5 litri.",
+    "en": "A Pouch holds up to 6 pounds within one-fifth of a cubic foot."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ015",
+   "slug": "item.glass_bottle",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Bottiglia di vetro",
+    "en": "Glass Bottle"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Bottle, Glass"
+    ]
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 200,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "pints": 1.5
+    }
+   },
+   "text": {
+    "it": "Una bottiglia di vetro ha una capacità di 0,75 litri.",
+    "en": "A Glass Bottle holds up to 1½ pints."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ016",
+   "slug": "item.jug",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Brocca",
+    "en": "Jug"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 2,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "gallons": 1
+    }
+   },
+   "text": {
+    "it": "Una brocca ha una capacità di 4 litri.",
+    "en": "A Jug holds up to 1 gallon."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ023",
+   "slug": "item.basket",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Cesto",
+    "en": "Basket"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 40,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "capacityLb": 40,
+    "capacity": {
+     "cubicFt": 2
+    }
+   },
+   "text": {
+    "it": "Un cesto può contenere fino a 20 chilogrammi entro 2 cubi con spigolo di 30 centimetri.",
+    "en": "A Basket holds up to 40 pounds within 2 cubic feet."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ027",
+   "slug": "item.map_or_scroll_case",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Custodia per mappe o pergamene",
+    "en": "Map or Scroll Case"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Case, Map or Scroll"
+    ]
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 100,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "items": [
+      {
+       "id": "OBJ021",
+       "count": 10
+      },
+      {
+       "id": "OBJ070",
+       "count": 5
+      }
+     ]
+    }
+   },
+   "text": {
+    "it": "Una custodia per mappe o pergamene può contenere fino a 10 fogli di carta o 5 di pergamena.",
+    "en": "A Map or Scroll Case holds up to 10 sheets of paper or 5 sheets of parchment."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ028",
+   "slug": "item.crossbow_bolt_case",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Custodia per quadrelli da balestra",
+    "en": "Crossbow Bolt Case"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Case, Crossbow Bolt"
+    ]
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 100,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "items": [
+      {
+       "id": "OBJ059",
+       "count": 20
+      }
+     ]
+    }
+   },
+   "text": {
+    "it": "Una custodia per quadrelli da balestra può contenerne fino a 20 unità.",
+    "en": "A Crossbow Bolt Case holds up to 20 Bolts."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ036",
+   "slug": "item.quiver",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Faretra",
+    "en": "Quiver"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 100,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "items": [
+      {
+       "id": "OBJ058",
+       "count": 20
+      }
+     ]
+    }
+   },
+   "text": {
+    "it": "Una faretra può contenere fino a 20 frecce.",
+    "en": "A Quiver holds up to 20 Arrows."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ037",
+   "slug": "item.vial",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Fiala",
+    "en": "Vial"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 100,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "ounces": 4
+    }
+   },
+   "text": {
+    "it": "Una fiala ha una capacità di 120 millilitri.",
+    "en": "A Vial holds up to 4 ounces."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ047",
+   "slug": "item.chest",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Forziere",
+    "en": "Chest"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 500,
+    "weightLb": 25,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "cubicFt": 12
+    }
+   },
+   "text": {
+    "it": "Un forziere ha una capacità di 12 cubi con spigolo di 30 centimetri.",
+    "en": "A Chest holds up to 12 cubic feet of contents."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ064",
+   "slug": "item.waterskin",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Otre",
+    "en": "Waterskin"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 20,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "pints": 4
+    },
+    "weightNote": "full"
+   },
+   "text": {
+    "it": "Un otre ha una capacità di 2 litri. Se il personaggio non beve abbastanza acqua, corre il rischio di disidratazione (vedi \"Glossario delle regole\").",
+    "en": "A Waterskin holds up to 4 pints. If you don’t drink sufficient water, you risk dehydration (see “Rules Glossary”)."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ067",
+   "slug": "item.iron_pot",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Pentola di ferro",
+    "en": "Iron Pot"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Pot, Iron"
+    ]
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 200,
+    "weightLb": 10,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "gallons": 1
+    }
+   },
+   "text": {
+    "it": "Una pentola di ferro ha una capacità di 4 litri.",
+    "en": "An Iron Pot holds up to 1 gallon."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ077",
+   "slug": "item.sack",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Sacco",
+    "en": "Sack"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 1,
+    "weightLb": 0.5,
+    "consumable": false,
+    "attunement": false,
+    "capacityLb": 30,
+    "capacity": {
+     "cubicFt": 1
+    }
+   },
+   "text": {
+    "it": "Un sacco può contenere fino a 15 chilogrammi all'interno di 1 cubo con spigolo di 30 centimetri.",
+    "en": "A Sack holds up to 30 pounds within 1 cubic foot."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ079",
+   "slug": "item.bucket",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Secchio",
+    "en": "Bucket"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 5,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "cubicFt": 0.5
+    }
+   },
+   "text": {
+    "it": "Un secchio ha una capacità di 14 litri.",
+    "en": "A Bucket holds up to half a cubic foot of contents."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ094",
+   "slug": "item.backpack",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Zaino",
+    "en": "Backpack"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 200,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false,
+    "capacityLb": 30,
+    "capacity": {
+     "cubicFt": 1
+    }
+   },
+   "text": {
+    "it": "Uno zaino può contenere fino a 15 chilogrammi all'interno di un cubo con spigolo di 30 centimetri. Può fungere anche da bisaccia.",
+    "en": "A Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag."
+   },
+   "links": []
+  }
+ ]
+}

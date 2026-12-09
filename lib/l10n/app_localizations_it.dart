@@ -1492,6 +1492,169 @@ class AppLocalizationsIt extends AppLocalizations {
   String get compCoinValue => 'Valore';
 
   @override
+  String compItemCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(
+      category,
+      {
+        'container': 'Contenitore',
+        'light': 'Luce e fuoco',
+        'consumable': 'Consumabile',
+        'focus': 'Focus da incantatore',
+        'utility': 'Attrezzatura',
+        'camp': 'Vestiti e campo',
+        'other': 'Oggetto',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compItemRarity(String rarity) {
+    String _temp0 = intl.Intl.selectLogic(
+      rarity,
+      {
+        'common': 'Comune',
+        'uncommon': 'Non comune',
+        'rare': 'Raro',
+        'veryRare': 'Molto raro',
+        'legendary': 'Leggendario',
+        'artifact': 'Artefatto',
+        'other': '$rarity',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compItemCategoryLabel => 'Categoria';
+
+  @override
+  String get compItemRarityLabel => 'Rarità';
+
+  @override
+  String get compItemPrice => 'Prezzo';
+
+  @override
+  String get compItemExchange => 'Cambio';
+
+  @override
+  String get compItemWeight => 'Peso';
+
+  @override
+  String compItemWeightFull(String weight) {
+    return '$weight (pieno)';
+  }
+
+  @override
+  String get compItemQuantity => 'Quantità';
+
+  @override
+  String get compItemCapacity => 'Capacità';
+
+  @override
+  String get compItemLight => 'Luce';
+
+  @override
+  String compItemLightRadius(String bright, String dim) {
+    return 'intensa in un raggio di $bright, fioca per altri $dim';
+  }
+
+  @override
+  String compItemLightCone(String bright, String dim) {
+    return 'intensa in un cono di $bright, fioca per altri $dim';
+  }
+
+  @override
+  String compItemHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ore',
+      one: '1 ora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compItemMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minuti',
+      one: '1 minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compItemUses => 'Usi';
+
+  @override
+  String get compItemConsumable => 'Consumabile';
+
+  @override
+  String get compItemAttunement => 'Richiede sintonia';
+
+  @override
+  String get compItemFocusFor => 'Focus per';
+
+  @override
+  String compUpTo(String value) {
+    return 'Fino a $value';
+  }
+
+  @override
+  String compOver(String value) {
+    return 'Oltre $value';
+  }
+
+  @override
+  String get compNoWeight => 'Senza peso';
+
+  @override
+  String get compItemUseLight => 'Accendi';
+
+  @override
+  String get compItemUseConsume => 'Usa';
+
+  @override
+  String get compItemUseCharge => 'Usa una carica';
+
+  @override
+  String get compItemUseSoon => 'Consumare un oggetto o togliere una carica arriverà con l\'inventario della scheda del personaggio: gli scribi ci stanno lavorando.';
+
+  @override
+  String get compItemAddInventory => 'Aggiungi all\'inventario';
+
+  @override
+  String get compItemInventorySoon => 'L\'inventario arriverà con la scheda del personaggio: gli scribi ci stanno lavorando.';
+
+  @override
+  String compLightTitle(String name) {
+    return '$name: accesa';
+  }
+
+  @override
+  String compLightLeft(String time) {
+    return 'Resta: $time';
+  }
+
+  @override
+  String get compLightReminder => 'Sta per esaurirsi.';
+
+  @override
+  String get compLightOut => 'Si è spenta.';
+
+  @override
+  String get compLightPass => 'Passano 10 minuti';
+
+  @override
+  String get compLightManual => 'Il tempo si scala a mano: decide il DM quanto ne passa. Il contatore non si salva.';
+
+  @override
+  String get compClose => 'Chiudi';
+
+  @override
   String get compRuleSource => 'Fonte';
 
   @override
@@ -2109,6 +2272,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA34 => 'Ogni voce nuova (regole, oggetti…) è prima una bozza: il proprietario la controlla nella Revisione e la approva. Solo dopo l\'approvazione compare a tutti, con il prossimo aggiornamento del sito. Le approvazioni già pubblicate non si perdono più, nemmeno cambiando dispositivo.';
+
+  @override
+  String get faqQ35 => 'Cosa significano i colori delle cornici degli oggetti?';
+
+  @override
+  String get faqA35 => 'Gli oggetti comuni hanno il colore della loro categoria (contenitori, luce e fuoco, consumabili, focus, attrezzatura, vestiti e campo); gli oggetti magici quello della rarità, da comune ad artefatto. Il nome della categoria o della rarità è sempre scritto sulla carta, così il colore non serve per capire. Prezzo e peso sono quelli del manuale: il peso segue l\'unità scelta in Impostazioni > Lingua.';
 
   @override
   String get mascotName => 'Lucien';

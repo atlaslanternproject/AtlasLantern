@@ -1,0 +1,16 @@
+{
+ "name": {
+  "it": "Bottiglia di vetro",
+  "en": "Glass Bottle"
+ },
+ "aliases": {
+  "it": [],
+  "en": [
+   "Bottle, Glass"
+  ]
+ },
+ "text": {
+  "it": "Una bottiglia di vetro ha una capacità di 0,75 litri.",
+  "en": "A Glass Bottle holds up to 1½ pints."
+ }
+}

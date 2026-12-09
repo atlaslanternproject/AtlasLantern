@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.72.0",
+      "date": "2026-12-09",
+      "it": [
+        "Biblioteca > Oggetti: arrivano gli oggetti dell'SRD, una categoria alla volta. Si parte dai contenitori (zaino, forziere, faretra…), con prezzo, cambio nelle altre monete, peso e testo ufficiale.",
+        "Cornici colorate per categoria (e per rarità negli oggetti magici), leggibili anche con il daltonismo; filtri per categoria, prezzo, peso, sintonia, consumabile e fonte.",
+        "Nella carta aperta: Aggiungi all'inventario (arriva con la scheda) e, per le luci, Accendi con il contatore del tempo."
+      ],
+      "en": [
+        "Library > Items: the SRD items are arriving, one category at a time. Containers come first (backpack, chest, quiver…), with price, exchange into the other coins, weight and official text.",
+        "Frames coloured by category (and by rarity for magic items), readable with colour blindness too; filters for category, price, weight, attunement, consumable and source.",
+        "On the open card: Add to inventory (coming with the character sheet) and, for lights, Light it with a time counter."
+      ]
+    },
+    {
       "version": "0.71.0",
       "date": "2026-12-09",
       "it": [

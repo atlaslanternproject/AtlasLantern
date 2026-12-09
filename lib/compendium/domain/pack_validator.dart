@@ -23,6 +23,8 @@ const Map<String, List<String>> idPrefixes = {
   'coin': ['MON'],
   // Regole del motore (F2): una voce per file regNNN_*.dart.
   'rule': ['REG'],
+  // Oggetti (F4): pacchetto "objects", una cartella per oggetto.
+  'item': ['OBJ'],
 };
 
 /// Campi obbligatori in `data` per tipo.
@@ -34,6 +36,7 @@ const Map<String, List<String>> requiredData = {
   'damage_type': ['code'],
   'coin': ['code', 'valueCp'],
   'rule': ['folder', 'file', 'page', 'test'],
+  'item': ['category', 'priceCp', 'weightLb'],
 };
 
 /// Nomi propri fuori dall'SRD (product identity): vietati nei pacchetti pubblici.

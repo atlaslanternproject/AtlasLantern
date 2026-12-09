@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Cesto",
+  "en": "Basket"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Un cesto può contenere fino a 20 chilogrammi entro 2 cubi con spigolo di 30 centimetri.",
+  "en": "A Basket holds up to 40 pounds within 2 cubic feet."
+ }
+}

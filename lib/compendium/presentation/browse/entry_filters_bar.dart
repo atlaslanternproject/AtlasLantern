@@ -3,18 +3,22 @@
 // (concentrazione, rituale, tempo di lancio, componente). Ogni pulsante apre il
 // pop-up comune con le scelte; se il filtro è attivo il pulsante è evidenziato e
 // mostra il valore (es. "Warlock"). [review] = in più "Testo italiano mancante".
+// Oggetti (F4): pulsanti in più da item_filter_buttons.dart.
 // I valori vengono dai dati (valuesOf), nessun elenco scritto a mano.
 // Aree da 48 px; colori e testi dal tema e dalle traduzioni.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_spacing.dart';
+import '../../../features/settings/provider/regional_provider.dart';
 import '../../domain/compendium_entry.dart';
 import '../../domain/entry_filters.dart';
 import 'entry_filter_popup.dart';
+import 'item_filter_buttons.dart';
 
-class EntryFiltersBar extends StatelessWidget {
+class EntryFiltersBar extends ConsumerWidget {
   const EntryFiltersBar({
     super.key,
     required this.all,
@@ -30,7 +34,7 @@ class EntryFiltersBar extends StatelessWidget {
   final bool review;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final p = context.atlas;
     Widget button(Key key, IconData icon, String label, bool on, VoidCallback tap) => OutlinedButton.icon(
@@ -105,6 +109,7 @@ class EntryFiltersBar extends StatelessWidget {
               (v) => onChanged(f.copyWith(cls: () => v)),
             ),
           ),
+        ...itemFilterButtons(context, l10n, ref.watch(atlasFormatsProvider), all, f, onChanged, button),
         button(
           const Key('filter-source'),
           Icons.menu_book_outlined,

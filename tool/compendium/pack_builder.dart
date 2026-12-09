@@ -105,3 +105,18 @@ String manifestJson(List<BuiltPack> packs) => '${const JsonEncoder.withIndent(' 
           p.pack.pack: {'file': p.file, 'version': p.pack.version, 'sha256': p.sha256Hex, 'entries': p.pack.entries.length},
       },
     })}\n';
+
+/// Sorgente a cartelle (F4, 09/12/2026): [dir]/pack.json ({pack, source}) e una
+/// sottocartella per voce (es. obj047_forziere/) con dati.json (id, slug, tipo, dati,
+/// collegamenti) e testi.json (nomi, alias, testi IT/EN). Ordine = nome della cartella.
+Map<String, Object?> readDirSource(Directory dir) {
+  Map<String, Object?> read(String p) => jsonDecode(File(p).readAsStringSync()) as Map<String, Object?>;
+  final head = read('${dir.path}/pack.json');
+  final items = dir.listSync().whereType<Directory>().toList()..sort((a, b) => a.path.compareTo(b.path));
+  return {
+    ...head,
+    'entries': [
+      for (final d in items) {...read('${d.path}/dati.json'), ...read('${d.path}/testi.json')},
+    ],
+  };
+}

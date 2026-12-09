@@ -15,6 +15,12 @@ import 'package:flutter_test/flutter_test.dart';
 
 Future<String> _asset(String path) async => File(path).readAsString();
 
+/// Voci di tutti i pacchetti dell'app, dal manifest (F4: gli oggetti entrano una
+/// categoria alla volta, così il numero non va riscritto a ogni passo).
+int _allEntries() => ((jsonDecode(File('assets/compendium/manifest.json').readAsStringSync()) as Map)['packs'] as Map)
+    .values
+    .fold<int>(0, (n, p) => n + ((p as Map)['entries'] as int));
+
 void main() {
   late CompendiumData data;
   setUpAll(() async {
@@ -55,9 +61,11 @@ void main() {
 
   test('l\'app normale vede solo le approvate', () {
     // 09/12/2026: incantesimi e condizioni approvati (decisione del proprietario); le 42
-    // fondamenta (F1) e le 37 regole REG (F2) sono bozze finché il proprietario non le approva nella revisione.
+    // fondamenta (F1), le 37 regole REG (F2) e gli oggetti (F4) sono bozze finché il
+    // proprietario non le approva nella revisione.
     expect(data.visible(includeDrafts: false).length, 354);
-    expect(data.visible(includeDrafts: true).length, 433);
+    expect(data.visible(includeDrafts: true).length, _allEntries());
+    expect(_allEntries(), greaterThan(433));
   });
 
   test('nomi in più dal pacchetto privato: si cercano, la voce non cambia; mai nei pubblici', () {
@@ -109,7 +117,7 @@ void main() {
     test('pacchetto salvato rovinato: si usa quello dell\'app', () async {
       final store = MemoryPackStore()..packs['spells'] = '{rotto';
       final d = await CompendiumRepository(loadAsset: _asset, store: store).load();
-      expect(d.byId.length, 433);
+      expect(d.byId.length, _allEntries());
     });
 
     test('aggiornamento: solo se sha256 giusto e al massimo una volta al giorno', () async {

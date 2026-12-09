@@ -1,6 +1,6 @@
 // COMPENDIO — carta di una voce nella griglia (Q11-3, mockup Incantesimi):
-// cornice del colore della SCUOLA (atlas_school_colors.dart) o del TIPO DI DANNO (atlas_damage_colors.dart; le altre voci hanno il
-// bordo del tema), livello o "Trucchetto" e sotto il nome della scuola (sempre scritto),
+// cornice del colore della voce (entry_color.dart: scuola, tipo di danno, rarità o
+// categoria dell'oggetto; le altre voci hanno il bordo del tema), livello o "Trucchetto" e sotto il nome della scuola (sempre scritto),
 // icona al centro, nome, componenti in basso; ★ se preferito, NEW finché non si apre.
 // Al tocco si rimpicciolisce appena (come il mockup), fermo con "Riduci animazioni".
 // Misure: se la carta è troppo stretta o alta cambiare entryCardExtent/entryCardHeight.
@@ -8,11 +8,10 @@ import 'package:flutter/material.dart';
 import '../../../core/widgets/feedback/atlas_new_badge.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_radius.dart';
-import '../../../core/theme/atlas_damage_colors.dart';
-import '../../../core/theme/atlas_school_colors.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
 import '../../domain/compendium_entry.dart';
+import '../entry_color.dart';
 import '../entry_icon.dart';
 import 'entry_labels.dart';
 import '../../../core/widgets/common/atlas_hover.dart';
@@ -33,9 +32,7 @@ class EntryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.atlas;
     final light = Theme.of(context).brightness == Brightness.light;
-    final frame = schoolColor(entry.data['school'], light: light) ??
-        (entry.type == 'damage_type' ? damageColor(entry.data['code'], light: light) : null) ??
-        p.border;
+    final frame = entryColor(entry, light: light) ?? p.border;
     final small = AtlasText.subtitle.copyWith(color: p.textSecondary);
     final labels = EntryLabels.of(context, entry);
     return Semantics(

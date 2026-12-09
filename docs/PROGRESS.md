@@ -1175,3 +1175,13 @@ Proposta F0 approvata (DA-CONFERMARE #28). Q11 era già dentro il branch (nessun
 2. Filtro Tipo = Regola: 37 voci; apri REG028 e premi Approva: si apre la prossima da rivedere.
 3. Chiudi e riapri il sito: REG028 è ancora approvata, con "(da riportare)"; "Copia le revisioni" ne conta 1.
 4. Approva tutte le fondamenta e le regole che ti convincono, poi "Copia le revisioni" e incollami il testo: le pubblico e compariranno a tutti.
+
+### v0.72.0 — F4 Oggetti: infrastruttura + Contenitori (16)
+- Valutazione: il compendio sapeva già mostrare qualunque voce; aggiunti solo il tipo `item` (validatore), le sorgenti a cartelle (`readDirSource` in `tool/compendium/pack_builder.dart`), il pacchetto `objects`, i colori `core/theme/atlas_item_colors.dart`, il colore unico della cornice `presentation/entry_color.dart` (carta, riga, carta aperta), dati `item_facts.dart`, prezzi e fasce `domain/item_price.dart`, filtri in `EntryFilters` + `item_filter_buttons.dart`, pulsanti `entry_viewer_actions.dart` e `light_timer_popup.dart`. Test: `item_colors_test`, `objects_test`, `item_ui_test`. FAQ 35. DA-CONFERMARE #32.
+
+### Prove da fare (v0.72.0)
+1. Modalità sviluppatore, Biblioteca > Oggetti: 16 contenitori con cornice chiara color sabbia, "Contenitore" e il prezzo in alto (es. Forziere 5 mo).
+2. Apri Forziere: prezzo 5 mo, cambio "0,5 mp · 50 ma · 500 mr", peso 12,5 kg; Torre > Lingua > libbre: 25 lb.
+3. Filtro Peso "Oltre 5 kg": restano Barile e Forziere; aggiungi Prezzo "Fino a 1 mo": resta niente o solo quelli giusti; "Togli i filtri" li toglie tutti.
+4. Nella carta aperta: "Aggiungi all'inventario" dice che arriva con la scheda; il Preferito funziona.
+5. Revisione compendio, filtro Tipo = Oggetto: le 16 voci da approvare.

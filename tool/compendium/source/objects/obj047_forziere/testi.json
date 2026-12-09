@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Forziere",
+  "en": "Chest"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Un forziere ha una capacità di 12 cubi con spigolo di 30 centimetri.",
+  "en": "A Chest holds up to 12 cubic feet of contents."
+ }
+}

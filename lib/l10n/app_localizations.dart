@@ -2765,6 +2765,216 @@ abstract class AppLocalizations {
   /// **'Value'**
   String get compCoinValue;
 
+  /// No description provided for @compItemCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, container{Container} light{Light and fire} consumable{Consumable} focus{Spellcasting focus} utility{Gear} camp{Clothes and camp} other{Item}}'**
+  String compItemCategory(String category);
+
+  /// No description provided for @compItemRarity.
+  ///
+  /// In en, this message translates to:
+  /// **'{rarity, select, common{Common} uncommon{Uncommon} rare{Rare} veryRare{Very rare} legendary{Legendary} artifact{Artifact} other{{rarity}}}'**
+  String compItemRarity(String rarity);
+
+  /// No description provided for @compItemCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get compItemCategoryLabel;
+
+  /// No description provided for @compItemRarityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rarity'**
+  String get compItemRarityLabel;
+
+  /// No description provided for @compItemPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get compItemPrice;
+
+  /// No description provided for @compItemExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange'**
+  String get compItemExchange;
+
+  /// No description provided for @compItemWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get compItemWeight;
+
+  /// No description provided for @compItemWeightFull.
+  ///
+  /// In en, this message translates to:
+  /// **'{weight} (full)'**
+  String compItemWeightFull(String weight);
+
+  /// No description provided for @compItemQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get compItemQuantity;
+
+  /// No description provided for @compItemCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity'**
+  String get compItemCapacity;
+
+  /// No description provided for @compItemLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get compItemLight;
+
+  /// No description provided for @compItemLightRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'bright light in a {bright} radius, dim light for {dim} more'**
+  String compItemLightRadius(String bright, String dim);
+
+  /// No description provided for @compItemLightCone.
+  ///
+  /// In en, this message translates to:
+  /// **'bright light in a {bright} cone, dim light for {dim} more'**
+  String compItemLightCone(String bright, String dim);
+
+  /// No description provided for @compItemHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
+  String compItemHours(int count);
+
+  /// No description provided for @compItemMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute} other{{count} minutes}}'**
+  String compItemMinutes(int count);
+
+  /// No description provided for @compItemUses.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses'**
+  String get compItemUses;
+
+  /// No description provided for @compItemConsumable.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumable'**
+  String get compItemConsumable;
+
+  /// No description provided for @compItemAttunement.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires attunement'**
+  String get compItemAttunement;
+
+  /// No description provided for @compItemFocusFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus for'**
+  String get compItemFocusFor;
+
+  /// No description provided for @compUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {value}'**
+  String compUpTo(String value);
+
+  /// No description provided for @compOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over {value}'**
+  String compOver(String value);
+
+  /// No description provided for @compNoWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weightless'**
+  String get compNoWeight;
+
+  /// No description provided for @compItemUseLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light it'**
+  String get compItemUseLight;
+
+  /// No description provided for @compItemUseConsume.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get compItemUseConsume;
+
+  /// No description provided for @compItemUseCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a charge'**
+  String get compItemUseCharge;
+
+  /// No description provided for @compItemUseSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Using up an item or spending a charge will come with the character sheet inventory: the scribes are working on it.'**
+  String get compItemUseSoon;
+
+  /// No description provided for @compItemAddInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to inventory'**
+  String get compItemAddInventory;
+
+  /// No description provided for @compItemInventorySoon.
+  ///
+  /// In en, this message translates to:
+  /// **'The inventory will come with the character sheet: the scribes are working on it.'**
+  String get compItemInventorySoon;
+
+  /// No description provided for @compLightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: lit'**
+  String compLightTitle(String name);
+
+  /// No description provided for @compLightLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Time left: {time}'**
+  String compLightLeft(String time);
+
+  /// No description provided for @compLightReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost out.'**
+  String get compLightReminder;
+
+  /// No description provided for @compLightOut.
+  ///
+  /// In en, this message translates to:
+  /// **'It has gone out.'**
+  String get compLightOut;
+
+  /// No description provided for @compLightPass.
+  ///
+  /// In en, this message translates to:
+  /// **'10 minutes pass'**
+  String get compLightPass;
+
+  /// No description provided for @compLightManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is counted by hand: the DM decides how much passes. The counter is not saved.'**
+  String get compLightManual;
+
+  /// No description provided for @compClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get compClose;
+
   /// No description provided for @compRuleSource.
   ///
   /// In en, this message translates to:
@@ -3742,6 +3952,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every new entry (rules, items…) starts as a draft: the owner checks it in the Review and approves it. Only after approval does it appear for everyone, with the next site update. Approvals already published are never lost, not even when changing device.'**
   String get faqA34;
+
+  /// No description provided for @faqQ35.
+  ///
+  /// In en, this message translates to:
+  /// **'What do the frame colours of items mean?'**
+  String get faqQ35;
+
+  /// No description provided for @faqA35.
+  ///
+  /// In en, this message translates to:
+  /// **'Mundane items use the colour of their category (containers, light and fire, consumables, foci, gear, clothes and camp); magic items use the colour of their rarity, from common to artifact. The category or rarity name is always written on the card, so you never need the colour to tell them apart. Price and weight come from the rules: weight follows the unit chosen in Settings > Language.'**
+  String get faqA35;
 
   /// No description provided for @mascotName.
   ///

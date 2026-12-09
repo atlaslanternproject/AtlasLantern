@@ -1492,6 +1492,169 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compCoinValue => 'Value';
 
   @override
+  String compItemCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(
+      category,
+      {
+        'container': 'Container',
+        'light': 'Light and fire',
+        'consumable': 'Consumable',
+        'focus': 'Spellcasting focus',
+        'utility': 'Gear',
+        'camp': 'Clothes and camp',
+        'other': 'Item',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compItemRarity(String rarity) {
+    String _temp0 = intl.Intl.selectLogic(
+      rarity,
+      {
+        'common': 'Common',
+        'uncommon': 'Uncommon',
+        'rare': 'Rare',
+        'veryRare': 'Very rare',
+        'legendary': 'Legendary',
+        'artifact': 'Artifact',
+        'other': '$rarity',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compItemCategoryLabel => 'Category';
+
+  @override
+  String get compItemRarityLabel => 'Rarity';
+
+  @override
+  String get compItemPrice => 'Price';
+
+  @override
+  String get compItemExchange => 'Exchange';
+
+  @override
+  String get compItemWeight => 'Weight';
+
+  @override
+  String compItemWeightFull(String weight) {
+    return '$weight (full)';
+  }
+
+  @override
+  String get compItemQuantity => 'Quantity';
+
+  @override
+  String get compItemCapacity => 'Capacity';
+
+  @override
+  String get compItemLight => 'Light';
+
+  @override
+  String compItemLightRadius(String bright, String dim) {
+    return 'bright light in a $bright radius, dim light for $dim more';
+  }
+
+  @override
+  String compItemLightCone(String bright, String dim) {
+    return 'bright light in a $bright cone, dim light for $dim more';
+  }
+
+  @override
+  String compItemHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compItemMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compItemUses => 'Uses';
+
+  @override
+  String get compItemConsumable => 'Consumable';
+
+  @override
+  String get compItemAttunement => 'Requires attunement';
+
+  @override
+  String get compItemFocusFor => 'Focus for';
+
+  @override
+  String compUpTo(String value) {
+    return 'Up to $value';
+  }
+
+  @override
+  String compOver(String value) {
+    return 'Over $value';
+  }
+
+  @override
+  String get compNoWeight => 'Weightless';
+
+  @override
+  String get compItemUseLight => 'Light it';
+
+  @override
+  String get compItemUseConsume => 'Use';
+
+  @override
+  String get compItemUseCharge => 'Use a charge';
+
+  @override
+  String get compItemUseSoon => 'Using up an item or spending a charge will come with the character sheet inventory: the scribes are working on it.';
+
+  @override
+  String get compItemAddInventory => 'Add to inventory';
+
+  @override
+  String get compItemInventorySoon => 'The inventory will come with the character sheet: the scribes are working on it.';
+
+  @override
+  String compLightTitle(String name) {
+    return '$name: lit';
+  }
+
+  @override
+  String compLightLeft(String time) {
+    return 'Time left: $time';
+  }
+
+  @override
+  String get compLightReminder => 'Almost out.';
+
+  @override
+  String get compLightOut => 'It has gone out.';
+
+  @override
+  String get compLightPass => '10 minutes pass';
+
+  @override
+  String get compLightManual => 'Time is counted by hand: the DM decides how much passes. The counter is not saved.';
+
+  @override
+  String get compClose => 'Close';
+
+  @override
   String get compRuleSource => 'Source';
 
   @override
@@ -2109,6 +2272,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA34 => 'Every new entry (rules, items…) starts as a draft: the owner checks it in the Review and approves it. Only after approval does it appear for everyone, with the next site update. Approvals already published are never lost, not even when changing device.';
+
+  @override
+  String get faqQ35 => 'What do the frame colours of items mean?';
+
+  @override
+  String get faqA35 => 'Mundane items use the colour of their category (containers, light and fire, consumables, foci, gear, clothes and camp); magic items use the colour of their rarity, from common to artifact. The category or rarity name is always written on the card, so you never need the colour to tell them apart. Price and weight come from the rules: weight follows the unit chosen in Settings > Language.';
 
   @override
   String get mascotName => 'Lucien';

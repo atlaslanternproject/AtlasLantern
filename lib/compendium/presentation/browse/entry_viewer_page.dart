@@ -1,5 +1,6 @@
 // COMPENDIO — aspetto della carta aperta (Q11-3): le carte scorrono (PageView, una
-// per voce, costruite solo quando servono), sotto le azioni e i pulsanti ‹ Chiudi ›.
+// per voce, costruite solo quando servono), sotto le azioni (entry_viewer_actions.dart)
+// e i pulsanti ‹ Chiudi ›.
 // Logica (scorrimento, voci aperte) in entry_viewer.dart. Misure dal tema e da
 // atlas_layout (larghezza massima della carta = quella dei moduli).
 import 'package:flutter/material.dart';
@@ -8,12 +9,11 @@ import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_radius.dart';
-import '../../../core/theme/atlas_school_colors.dart';
 import '../../../core/theme/atlas_spacing.dart';
-import '../../../core/widgets/feedback/coming_soon.dart';
 import '../../domain/compendium_entry.dart';
-import '../../providers/compendium_choices_providers.dart';
+import '../entry_color.dart';
 import '../entry_view.dart';
+import 'entry_viewer_actions.dart';
 
 /// Opacità del fondo della carta aperta (1 = pieno).
 const double _veil = 0.94;
@@ -42,7 +42,6 @@ class EntryViewerPage extends ConsumerWidget {
     final p = context.atlas;
     final light = Theme.of(context).brightness == Brightness.light;
     final current = entries[index];
-    final favorite = ref.watch(compendiumChoicesProvider.select((c) => c.favorites.contains(current.id)));
     Widget round(Key key, IconData icon, String tip, VoidCallback? tap) => IconButton.outlined(
       key: key,
       tooltip: tip,
@@ -70,7 +69,7 @@ class EntryViewerPage extends ConsumerWidget {
                     onPageChanged: onPage,
                     itemBuilder: (context, i) {
                       final e = entries[i];
-                      final frame = schoolColor(e.data['school'], light: light) ?? p.border;
+                      final frame = entryColor(e, light: light) ?? p.border;
                       return Padding(
                         padding: const EdgeInsets.all(AtlasSpacing.md),
                         child: Container(
@@ -91,38 +90,7 @@ class EntryViewerPage extends ConsumerWidget {
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.md),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: FilledButton.icon(
-                          key: const Key('viewer-add'),
-                          onPressed: () => showComingSoon(context, message: l10n.compAddToCharacterSoon),
-                          icon: const Icon(Icons.person_add_alt),
-                          label: Text(l10n.compAddToCharacter),
-                          style: FilledButton.styleFrom(
-                            minimumSize: const Size.fromHeight(AtlasLayout.minTouchTarget),
-                            backgroundColor: p.primary,
-                            foregroundColor: p.onPrimary,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: AtlasSpacing.sm),
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          key: const Key('viewer-favorite'),
-                          onPressed: () =>
-                              ref.read(compendiumChoicesProvider.notifier).toggleFavorite(current.id),
-                          icon: Icon(favorite ? Icons.star : Icons.star_border, color: p.gold),
-                          label: Text(favorite ? l10n.compFavoriteOn : l10n.compFavorite),
-                          style: OutlinedButton.styleFrom(
-                            minimumSize: const Size.fromHeight(AtlasLayout.minTouchTarget),
-                            foregroundColor: p.textPrimary,
-                            side: BorderSide(color: p.gold),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                  child: EntryViewerActions(entry: current),
                 ),
                 Padding(
                   padding: const EdgeInsets.all(AtlasSpacing.md),
