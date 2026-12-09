@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.73.0",
+      "date": "2026-12-09",
+      "it": [
+        "Nuovo: se il tuo dispositivo chiede meno animazioni, Lucien ti chiede una volta sola se ridurle anche nell'app.",
+        "Nella guida della Mappa, sul telefono, Lucien diventa trasparente quando coprirebbe la parte illuminata."
+      ],
+      "en": [
+        "New: if your device asks for less motion, Lucien asks you once whether to reduce animations in the app too.",
+        "In the Map guide on phones, Lucien becomes see-through when he would cover the highlighted part."
+      ]
+    },
+    {
       "version": "0.72.7",
       "date": "2026-12-09",
       "it": [

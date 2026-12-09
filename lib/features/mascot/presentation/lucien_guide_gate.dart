@@ -5,12 +5,15 @@
 // guida NON c'è, quindi sempre dopo e mai insieme. [showNews] = Notifiche > Novità.
 // Prove del 09/12/2026: la guida sta sopra TUTTO lo schermo (overlay principale, anche
 // sopra la barra di navigazione), così il passo 3 illumina davvero Biblioteca e Torre.
+// Decisione del 09/12/2026 (DA-CONFERMARE 33): per ultima, una volta sola, la domanda
+// di Lucien sulle animazioni del sistema (lucien_motion_ask.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/changelog/whats_new.dart';
 import '../provider/guide_session_provider.dart';
 import '../provider/mascot_provider.dart';
 import 'lucien_guide.dart';
+import 'lucien_motion_ask.dart';
 import 'lucien_news.dart';
 
 /// true = la guida è da mostrare adesso.
@@ -33,6 +36,7 @@ class LucienGuideGate extends ConsumerWidget {
     final visible = ref.watch(guideVisibleProvider);
     // Novità ancora da vedere (null = niente, o non ancora lette dal dispositivo).
     final news = showNews ? ref.watch(whatsNewProvider).value : null;
+    final askMotion = ref.watch(motionAskVisibleProvider);
     void done() {
       ref.read(mascotProvider.notifier).markGuideSeen(ref.read(mascotAccountProvider));
       ref.read(guideRequestProvider.notifier).close();
@@ -60,7 +64,9 @@ class LucienGuideGate extends ConsumerWidget {
             child: _FullScreen(
               child: LucienNews(entry: news, onDone: () => ref.read(whatsNewProvider.notifier).dismiss()),
             ),
-          ),
+          )
+        else if (askMotion)
+          const Positioned.fill(child: _FullScreen(child: LucienMotionAsk())),
       ],
     );
   }

@@ -1242,3 +1242,11 @@ Proposta F0 approvata (DA-CONFERMARE #28). Q11 era già dentro il branch (nessun
 1. Biblioteca > Oggetti: "87 voci"; filtro Categoria = Vestiti e campo: 14.
 2. Apri Tenda: 2 mo, 10 kg (o 20 lb con le libbre).
 3. Revisione compendio, filtro Tipo = Oggetto: 87 voci da rivedere.
+
+### v0.73.0 — Decisioni del 09/12 (#30, #33, #34)
+- Valutazione: domanda nuova in `mascot/presentation/lucien_motion_ask.dart` (riusa LucienScene e i suggerimenti "visti una volta" di mascot_provider), mostrata da `lucien_guide_gate.dart` dopo guida e Novità. Lucien trasparente: `lucien_scene.dart` (mascotFaded) e `guide_overlay.dart`. #30 approvata senza modifiche al codice. Test `motion_ask_test.dart`. FAQ 38 e FAQ 37 aggiornata. Unione in main: in attesa dell'ok dopo le prove.
+
+### Prove da fare (v0.73.0)
+1. Telefono, guida della Mappa, passo 2: Lucien trasparente sopra la voce Taverna illuminata, che si vede sotto.
+2. Sul PC con le animazioni di Windows spente e "Riduci animazioni" spento nell'app: dopo guida e Novità Lucien chiede se ridurle; "No, lasciale": gli sfondi si muovono e la domanda non torna più.
+3. Stessa prova su un altro browser, rispondendo "Sì, riducile": l'interruttore in Torre > Aspetto risulta acceso.

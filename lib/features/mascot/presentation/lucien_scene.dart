@@ -19,6 +19,9 @@ import '../../../core/widgets/mascot/lucien_mood.dart';
 const double _mascotWide = 200;
 const double _mascotPhone = 140;
 
+/// Opacità di Lucien quando è trasparente (sopra un elemento illuminato).
+const double _fadedOpacity = 0.3;
+
 /// Larghezza massima della cornice di Lucien e del fumetto (al centro della finestra).
 const double lucienFrameWidth = AtlasLayout.formMaxWidth + 120;
 
@@ -34,7 +37,7 @@ class LucienScene extends StatelessWidget {
     this.atTop = false,
     this.bubbleTop,
     this.bubbleMaxHeight,
-    this.showMascot = true,
+    this.mascotFaded = false,
   });
 
   final LucienMood mood;
@@ -54,9 +57,9 @@ class LucienScene extends StatelessWidget {
   /// Altezza massima del fumetto (oltre scorre); null = nessun limite.
   final double? bubbleMaxHeight;
 
-  /// false = Lucien non si vede (la guida lo nasconde se coprirebbe un elemento illuminato:
-  /// lui non si sposta mai). Resta il suo nome nel fumetto.
-  final bool showMascot;
+  /// true = Lucien trasparente: la guida lo schiarisce se coprirebbe un elemento illuminato
+  /// (lui non si sposta mai; decisione del 09/12/2026, DA-CONFERMARE 34).
+  final bool mascotFaded;
 
   @override
   Widget build(BuildContext context) {
@@ -68,9 +71,9 @@ class LucienScene extends StatelessWidget {
             constraints: BoxConstraints(maxHeight: bubbleMaxHeight!),
             child: SingleChildScrollView(child: this.bubble),
           );
-    final mascot = showMascot
-        ? AtlasMascot(key: const Key('lucien-scene-mascot'), mood: mood, size: size, talking: true)
-        : SizedBox(width: size, height: size);
+    final figure = AtlasMascot(key: const Key('lucien-scene-mascot'), mood: mood, size: size, talking: true);
+    // Trasparente: si vede l'elemento illuminato sotto. Se si vede troppo poco: _fadedOpacity.
+    final mascot = mascotFaded ? IgnorePointer(child: Opacity(opacity: _fadedOpacity, child: figure)) : figure;
     // Stessa cornice (larghezza massima e margini) per Lucien e per il fumetto.
     Widget frame(Alignment a, Widget child) => Align(
           alignment: a,

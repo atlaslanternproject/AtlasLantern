@@ -3980,14 +3980,44 @@ abstract class AppLocalizations {
   /// No description provided for @faqQ37.
   ///
   /// In en, this message translates to:
-  /// **'Why does Lucien sometimes disappear during the guide?'**
+  /// **'Why does Lucien sometimes become see-through during the guide?'**
   String get faqQ37;
 
   /// No description provided for @faqA37.
   ///
   /// In en, this message translates to:
-  /// **'During the guide Lucien always stays at the bottom left and the bubble goes where it does not cover what is highlighted. If in a step Lucien would cover a highlighted part (for example an item of the bottom bar on a phone), he is hidden for that step: the bubble stays, with his name. Long News arrive in parts with \"Next\" and the bubble never leaves the screen.'**
+  /// **'During the guide Lucien always stays at the bottom left and the bubble goes where it does not cover what is highlighted. If in a step Lucien would cover a highlighted part (for example an item of the bottom bar on a phone), he becomes see-through for that step, so you can see what he is talking about. Long News arrive in parts with \"Next\" and the bubble never leaves the screen.'**
   String get faqA37;
+
+  /// No description provided for @motionAskText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your device asks for less motion. Shall I reduce animations here too? You can change your mind any time in Tower > Appearance > Reduce motion.'**
+  String get motionAskText;
+
+  /// No description provided for @motionAskYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, reduce them'**
+  String get motionAskYes;
+
+  /// No description provided for @motionAskNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, keep them'**
+  String get motionAskNo;
+
+  /// No description provided for @faqQ38.
+  ///
+  /// In en, this message translates to:
+  /// **'Why did Lucien ask me about animations?'**
+  String get faqQ38;
+
+  /// No description provided for @faqA38.
+  ///
+  /// In en, this message translates to:
+  /// **'Your device or browser asks for reduced motion (sometimes it is on without you knowing, for example with power saving). Lucien asks only once: \"Yes\" turns on Reduce motion in the app, \"No\" leaves everything as it is. From then on only the switch in Tower > Appearance decides.'**
+  String get faqA38;
 
   /// No description provided for @mascotName.
   ///

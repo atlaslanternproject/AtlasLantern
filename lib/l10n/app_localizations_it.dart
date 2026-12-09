@@ -2286,10 +2286,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA36 => 'Niente: quando esci o elimini l\'account, l\'app cancella tutto ciò che aveva salvato su quel dispositivo (preferenze, preferiti, aperti di recente, traguardi, storico dei tiri, immagini in memoria) e riparte pulita. Chi entra dopo con un altro account non vede nulla di tuo. Le scelte salvate sul tuo account tornano al prossimo accesso.';
 
   @override
-  String get faqQ37 => 'Perché nella guida Lucien a volte sparisce?';
+  String get faqQ37 => 'Perché nella guida Lucien a volte diventa trasparente?';
 
   @override
-  String get faqA37 => 'Durante la guida Lucien sta sempre in basso a sinistra e il fumetto va dove non copre ciò che si illumina. Se in quel passo Lucien coprirebbe una parte illuminata (per esempio una voce della barra in basso sul telefono), per quel passo non si vede: il fumetto resta, con il suo nome. Le Novità, se sono lunghe, arrivano a pezzi con \"Avanti\" e il fumetto non esce mai dallo schermo.';
+  String get faqA37 => 'Durante la guida Lucien sta sempre in basso a sinistra e il fumetto va dove non copre ciò che si illumina. Se in quel passo Lucien coprirebbe una parte illuminata (per esempio una voce della barra in basso sul telefono), per quel passo diventa trasparente, così sotto si vede quello di cui parla. Le Novità, se sono lunghe, arrivano a pezzi con \"Avanti\" e il fumetto non esce mai dallo schermo.';
+
+  @override
+  String get motionAskText => 'Il tuo dispositivo chiede meno animazioni. Le riduco anche qui? Potrai cambiare idea quando vuoi in Torre > Aspetto > Riduci animazioni.';
+
+  @override
+  String get motionAskYes => 'Sì, riducile';
+
+  @override
+  String get motionAskNo => 'No, lasciale';
+
+  @override
+  String get faqQ38 => 'Perché Lucien mi ha chiesto delle animazioni?';
+
+  @override
+  String get faqA38 => 'Il tuo dispositivo o il browser chiede di ridurre il movimento (a volte è attivo senza saperlo, per esempio con il risparmio energetico). Lucien lo chiede una volta sola: \"Sì\" accende Riduci animazioni nell\'app, \"No\" lascia tutto com\'è. Da quel momento comanda solo l\'interruttore in Torre > Aspetto.';
 
   @override
   String get mascotName => 'Lucien';

@@ -1,6 +1,6 @@
 // Guida della Mappa (prove del 09/12/2026): ogni passo illumina ciò di cui parla e il
 // fumetto non lo copre. Qui i calcoli puri: striscia libera nella colonna del fumetto,
-// barra laterale ignorata, Lucien nascosto solo se coprirebbe un elemento illuminato.
+// barra laterale ignorata, Lucien trasparente solo se coprirebbe un elemento illuminato.
 // Se fallisce: guide/guide_layout.dart o guide/guide_steps.dart.
 import 'dart:ui';
 import 'package:atlaslantern_flutter/features/mascot/presentation/guide/guide_layout.dart';
@@ -34,7 +34,7 @@ void main() {
     }
   });
 
-  test('Lucien resta in basso a sinistra; si nasconde solo se copre un elemento', () {
+  test('Lucien resta in basso a sinistra; trasparente solo se copre un elemento', () {
     final column = bubbleColumn(390, 844, 600);
     final lucien = lucienRect(column, 140, 16);
     expect(lucien, const Rect.fromLTWH(16, 688, 140, 140));

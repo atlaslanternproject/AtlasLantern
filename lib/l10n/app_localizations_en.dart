@@ -2286,10 +2286,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqA36 => 'Nothing: when you sign out or delete your account, the app erases everything it had saved on that device (preferences, favourites, recently opened, achievements, roll history, cached images) and starts fresh. Whoever signs in next with another account sees nothing of yours. The choices saved on your account come back the next time you sign in.';
 
   @override
-  String get faqQ37 => 'Why does Lucien sometimes disappear during the guide?';
+  String get faqQ37 => 'Why does Lucien sometimes become see-through during the guide?';
 
   @override
-  String get faqA37 => 'During the guide Lucien always stays at the bottom left and the bubble goes where it does not cover what is highlighted. If in a step Lucien would cover a highlighted part (for example an item of the bottom bar on a phone), he is hidden for that step: the bubble stays, with his name. Long News arrive in parts with \"Next\" and the bubble never leaves the screen.';
+  String get faqA37 => 'During the guide Lucien always stays at the bottom left and the bubble goes where it does not cover what is highlighted. If in a step Lucien would cover a highlighted part (for example an item of the bottom bar on a phone), he becomes see-through for that step, so you can see what he is talking about. Long News arrive in parts with \"Next\" and the bubble never leaves the screen.';
+
+  @override
+  String get motionAskText => 'Your device asks for less motion. Shall I reduce animations here too? You can change your mind any time in Tower > Appearance > Reduce motion.';
+
+  @override
+  String get motionAskYes => 'Yes, reduce them';
+
+  @override
+  String get motionAskNo => 'No, keep them';
+
+  @override
+  String get faqQ38 => 'Why did Lucien ask me about animations?';
+
+  @override
+  String get faqA38 => 'Your device or browser asks for reduced motion (sometimes it is on without you knowing, for example with power saving). Lucien asks only once: \"Yes\" turns on Reduce motion in the app, \"No\" leaves everything as it is. From then on only the switch in Tower > Appearance decides.';
 
   @override
   String get mascotName => 'Lucien';

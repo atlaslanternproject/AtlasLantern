@@ -422,7 +422,8 @@ test/rules/oggetti/obj003_acciarino_e_pietra_focaia_test.dart
 - **Nomi delle funzioni del motore**: restano quelli di oggi (abilityModifier…), per non toccare il resto dell'app; il codice REG sta nel nome del file e nella scheda della regola (F2).
 - **Lucien serio**: compare nei pop-up che chiedono conferma per cancellare (tutti quelli segnati come "distruttivi") e nei riquadri di errore di caricamento del compendio, della revisione, del salvataggio della biografia e quando il codice d'errore parla di rete. Sintonia e carico: quando ci sarà la scheda.
 
-### 30. F2 Regole un file per regola (09/12/2026, v0.70.0) — SCELTA PRUDENTE, DA CONFERMARE
+### 30. F2 Regole un file per regola (09/12/2026, v0.70.0) — APPROVATA il 09/12/2026
+- **Decisione del proprietario**: approvate le 4 scelte (prove passive, carico per taglia, ricarica "riposo breve", contenitori solo a peso); il carico per taglia segue il 2024 (Minuscola ×0,5, Grande ×2, Enorme ×4, Mastodontica ×8), come già nel codice.
 - **Cartelle e codici come approvati** (#28 A): 37 file `lib/rules/<cartella>/regNNN_nome.dart`, ognuno con il suo test `test/rules/<cartella>/regNNN_nome_test.dart`; `lib/rules/rules.dart` contiene solo `export`; elenco in `lib/rules/base/rule_catalog.dart`. I 12 file vecchi sono stati tolti; i loro test sono rimasti uguali e passano.
 - **Incantesimi (tappa 9)**: CD del TS, attacco con incantesimo, trucchetti e concentrazione sono in `lib/rules/incantesimi/`, **senza codice REG**, con la nota "da rivedere alla tappa 9". Codice invariato.
 - **Riposo lungo** (REG022) è un'estensione dello stato del riposo breve (REG021), così ogni regola ha il suo file senza cambiare come si usa.
@@ -453,7 +454,8 @@ test/rules/oggetti/obj003_acciarino_e_pietra_focaia_test.dart
 - **Varianti**: focus arcani (5), druidici (3), simboli sacri (3), munizioni (5) e pergamene (2) sono oggetti separati con il testo del gruppo; la forma (es. "Anche bastone ferrato", "Indossato o tenuto in mano") è aggiunta in fondo dalla tabella SRD.
 - **Ordinamento**: con "livello" gli oggetti stanno in gruppi per categoria; la scritta resta "ordinate per livello" (è la stessa scelta per tutte le categorie). Se preferisci, la rinomino "livello o tipo".
 
-### 33. Correzioni dalle prove del 09/12 — parte 1 (v0.72.2) — SCELTA PRUDENTE, DA CONFERMARE
+### 33. Correzioni dalle prove del 09/12 — parte 1 (v0.72.2) — DECISA il 09/12/2026
+- **Decisione del proprietario**: la via di mezzo. Dalla v0.73.0 Lucien chiede UNA volta sola se ridurre le animazioni quando il sistema lo chiede e l'interruttore è spento (`mascot/presentation/lucien_motion_ask.dart`, dopo guida e Novità, mai insieme). Poi comanda solo l'interruttore. "Ripristina i suggerimenti" fa tornare anche questa domanda.
 - **Uscita ed eliminazione dell'account**: l'app cancella tutto ciò che ha salvato sul dispositivo e riparte pulita senza chiudersi (anche lo stato in memoria). **Unica eccezione**: le revisioni del compendio ancora "da riportare" (modalità sviluppatore). Sono uno strumento tuo, non dati personali, e cancellarle le perderebbe per sempre. Se vuoi cancellare anche quelle, basta togliere una riga in `core/storage/device_wipe.dart`. La lingua torna all'italiano finché non si entra di nuovo.
 - **"Riduci animazioni"**: ora comanda **solo l'interruttore dell'app**. Prima contava anche l'impostazione di Windows o del browser: è per questo che su un PC gli sfondi erano fermi. È sparita anche la scritta "Già attivo nelle impostazioni del dispositivo".
 - **Proposta (NON attivata)**: seguire anche il sistema.
@@ -462,7 +464,8 @@ test/rules/oggetti/obj003_acciarino_e_pietra_focaia_test.dart
   - Via di mezzo possibile: al primo avvio, se il sistema chiede meno animazioni, Lucien chiede una volta sola "Vuoi ridurre le animazioni anche qui?"; poi comanda solo l'interruttore.
   - Consiglio: la via di mezzo. Dimmi tu.
 
-### 34. Correzioni dalle prove del 09/12 — parte 2 (v0.72.3) — SCELTA PRUDENTE, DA CONFERMARE
+### 34. Correzioni dalle prove del 09/12 — parte 2 (v0.72.3) — DECISA il 09/12/2026
+- **Decisione del proprietario**: Lucien **trasparente** (non nascosto) quando coprirebbe un elemento illuminato, come nel passo 2 sul telefono (v0.73.0, opacità in `lucien_scene.dart`).
 - **Card uniformi**: in Biblioteca e nelle categorie (anche Regole) le card hanno sempre la misura predefinita. Con il testo grande il testo dentro la card cresce al massimo del 130% (`AtlasLayout.cardMaxTextScale`); oltre va a capo o si accorcia con "…", la card non cambia misura. Il testo completo resta nella scheda aperta.
 - **Novità**: a pezzi. Il primo ha titolo e presentazione, poi una riga per volta (le righe lunghe divise in battute), con "Avanti" e "Salta". Il fumetto non è mai più alto dello schermo: se serve il testo scorre dentro, dall'inizio. Ora le Novità stanno sopra anche la barra di navigazione, come la guida.
 - **Guida della Mappa**: passo 2 illumina Taverna e Tavolo (sulla mappa e nella barra), passo 3 Biblioteca, Torre e "Continua". Il fumetto va nella striscia libera della sua colonna (la barra laterale del computer non conta, il fumetto non ci arriva).

@@ -91,9 +91,9 @@ class _GuideOverlayState extends State<GuideOverlay> {
         // Nessuna striscia abbastanza alta: il fumetto va dalla parte opposta agli elementi.
         final column = bubbleColumn(box.maxWidth, box.maxHeight, lucienFrameWidth);
         final zone = bubbleZone(_holes, box.maxHeight, column: column);
-        // Lucien non si sposta mai: se coprirebbe un elemento illuminato, per questo passo non si vede.
+        // Lucien non si sposta mai: se coprirebbe un elemento illuminato, diventa trasparente.
         final lucien = lucienRect(column, lucienSceneSize(MediaQuery.sizeOf(context).width), AtlasSpacing.md);
-        final showMascot = !_holes.any((h) => h.overlaps(lucien));
+        final mascotFaded = _holes.any((h) => h.overlaps(lucien));
         final center = _holes.isEmpty ? 0.0 : _holes.map((h) => h.center.dy).reduce((a, b) => a + b) / _holes.length;
         final atTop = zone == null ? center > box.maxHeight / 2 : zone.bottom < box.maxHeight;
         return Stack(
@@ -110,7 +110,7 @@ class _GuideOverlayState extends State<GuideOverlay> {
               atTop: atTop,
               bubbleTop: atTop ? zone?.top : null,
               bubbleMaxHeight: zone == null || _holes.isEmpty ? null : zone.height,
-              showMascot: showMascot,
+              mascotFaded: mascotFaded,
               bubble: AtlasSpeechBubble(
                 key: ValueKey(_step),
                 tailLeft: !atTop,

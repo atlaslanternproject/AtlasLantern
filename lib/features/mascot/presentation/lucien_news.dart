@@ -4,7 +4,7 @@
 // di suo. Chiudere o saltare segna la versione come vista (WhatsNewController.dismiss).
 // Compare dopo la guida, mai insieme (lucien_guide_gate.dart).
 // Prove del 09/12/2026: sul telefono il fumetto era troppo alto e il testo usciva in alto.
-// Ora le novità sono divise in pezzi (titolo + prima riga, poi una riga alla volta; le
+// Ora le novità sono divise in pezzi (titolo e presentazione, poi una riga alla volta; le
 // righe lunghe in battute, domain/battute.dart) con "Avanti" e il numero del pezzo,
 // come le domande frequenti: il fumetto resta piccolo, dentro lo schermo, Lucien accanto.
 import 'package:flutter/material.dart';
