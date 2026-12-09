@@ -288,3 +288,11 @@ pubblicazione (punto 1 qui sotto).
 - **Simbolo grande**: nelle pagine principali con l'intestazione comune (Biblioteca, Torre e le altre senza freccia indietro). La Home no: la mappa mostra già il simbolo della classe sulla torre.
 - **Bardo**: nessuna novità (texture, bordi, simbolo e bagliore restano come approvati). Pietra, Pergamena e Nessuno invariati.
 - I bordi stanno in una striscia di 12 px (telefono) o 20 px (tablet e computer), sempre fuori dal margine dove iniziano i testi.
+
+### 25. Traguardi Q11-6 (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
+- **Salvati solo sul dispositivo** (come le preferenze di Lucien): metterli sull'account vorrebbe dire un campo nuovo nel documento delle preferenze e quindi toccare le regole Firestore, che non pubblico senza di te. Se li vuoi su ogni dispositivo, lo facciamo insieme alle prossime regole.
+- **Interruttore spento** = niente avvisi di Lucien, ma i traguardi si segnano lo stesso (così riaccendendolo non hai perso niente). La pagina resta raggiungibile da Profilo, con una nota.
+- **Primo 20 naturale**: conta il tiro di prova in Gameplay (anche con il dado fisico, se scrivi 20). Con vantaggio/svantaggio conta il dado scelto. Quando ci saranno le schede, conterà anche lì.
+- **Guida completata**: solo arrivando in fondo alla guida iniziale ("Iniziamo"), non con "Non mostrare più".
+- **Topo di biblioteca**: 50 voci DIVERSE aperte (contano anche quelle aperte prima di oggi).
+- Interruttore in Torre > Gameplay, sotto Lucien.

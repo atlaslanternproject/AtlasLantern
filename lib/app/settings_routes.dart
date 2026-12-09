@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../compendium/presentation/group/group_list_page.dart';
 import '../compendium/presentation/review/compendium_review_page.dart';
 import '../compendium/presentation/review/review_entry_page.dart';
+import '../features/achievements/presentation/achievements_page.dart';
 import '../features/settings/presentation/pages/accessibility_settings_page.dart';
 import '../features/settings/presentation/pages/account_settings_page.dart';
 import '../features/settings/presentation/pages/appearance_settings_page.dart';
@@ -33,6 +34,10 @@ final List<GoRoute> settingsRoutes = [
   GoRoute(
     path: AppRoutes.profileSettings,
     builder: (context, state) => const ProfileSettingsPage(),
+  ),
+  GoRoute(
+    path: AppRoutes.achievements,
+    builder: (context, state) => const AchievementsPage(),
   ),
   GoRoute(
     path: AppRoutes.languageSettings,

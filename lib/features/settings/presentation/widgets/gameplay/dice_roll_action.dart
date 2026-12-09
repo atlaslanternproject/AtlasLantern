@@ -23,6 +23,8 @@ import '../../../domain/feedback_settings.dart';
 import '../../../provider/feedback_provider.dart';
 import '../../../provider/roll_history_provider.dart';
 import '../../../provider/settings_provider.dart';
+import '../../../../achievements/domain/achievement.dart';
+import '../../../../achievements/provider/achievements_provider.dart';
 import 'manual_roll_popup.dart';
 
 Future<RollHistoryEntry?> rollDice(
@@ -61,5 +63,7 @@ Future<RollHistoryEntry?> rollDice(
   if (ref.read(feedbackProvider).vibrates(type)) await playHaptic(type);
   final entry = RollHistoryEntry(result: result, physical: usePhysical, at: DateTime.now());
   await ref.read(rollHistoryProvider.notifier).add(entry);
+  // Traguardo "Primo 20 naturale" (Q11-6): una volta sola, anche con il dado fisico.
+  if (result.isCritical) await ref.read(achievementsProvider.notifier).unlock(Achievement.firstNat20);
   return entry;
 }

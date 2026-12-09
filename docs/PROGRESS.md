@@ -1113,3 +1113,15 @@ Risposte a DA-CONFERMARE 21–22: Novità con Lucien sì; alias con i maghi sì 
 3. Stile Bardo: tutto come prima (niente simbolo in alto, niente bordi nuovi).
 4. Con uno stile di classe tocca un pulsante pieno (es. "Avanti" della guida): un bagliore breve parte dal bordo.
 5. Accendi "Riduci animazioni": il simbolo resta fermo e il bagliore non c'è più.
+
+### v0.66.0 — Q11-6 Traguardi
+- Valutazione: non esisteva niente. Nuovo modulo `features/achievements/` (elenco fisso `domain/achievement.dart`, stato e coda degli avvisi `provider/achievements_provider.dart`, pagina, riga, avviso, interruttore). Agganci in tre punti già esistenti: tiro di prova (`dice_roll_action.dart`), voci aperte (`entry_viewer.dart`), fine della guida (`lucien_guide.dart`). Test: `achievements_test.dart`.
+- Pagina Torre > Profilo > Traguardi (modello Traguardi.dc.html): ottenuti in oro con la data, "Topo di biblioteca" con barra (x di 50), quattro "in arrivo" (prima sessione, un eroe è nato, per un soffio, veterano del tavolo).
+- Avviso: Lucien compiaciuto scende dall'alto con il nome del traguardo, ~4 secondi, un tocco lo chiude. Corretto durante le prove: con "Riduci animazioni" del dispositivo l'avviso spariva subito.
+- Interruttore "Avvisi dei traguardi" in Gameplay. FAQ 30. Scelte prudenti in DA-CONFERMARE #25.
+
+### Prove da fare (v0.66.0)
+1. Torre > Profilo > Traguardi: 7 voci, 4 "in arrivo"; "Topo di biblioteca" mostra quante voci hai aperto.
+2. Torre > Gameplay, tira il d20 finché esce 20: Lucien scende dall'alto con "Primo 20 naturale"; in Traguardi c'è la data.
+3. Torre > Informazioni > "Guida di Lucien", arriva fino a "Iniziamo": traguardo "Guida completata".
+4. Spegni "Avvisi dei traguardi" in Gameplay: niente più avvisi; la pagina Traguardi lo dice.

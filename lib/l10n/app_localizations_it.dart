@@ -1893,6 +1893,91 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA29 => 'Lo scegli in Torre (Impostazioni) > Aspetto > Stile. Ogni classe ha il suo fondo (per esempio velluto per il Warlock, metallo per il Guerriero), i bordi decorati ai lati della pagina, il suo simbolo grande in alto nelle pagine principali e un bagliore del suo colore quando tocchi i pulsanti principali. I testi restano sempre su card piene e ben leggibili. Con \"Riduci animazioni\" il simbolo resta fermo e il bagliore non compare. Il Bardo resta com\'era.';
 
   @override
+  String get achievementsTitle => 'Traguardi';
+
+  @override
+  String get achievementsSubtitle => 'Solo per ricordo: niente premi, niente scadenze.';
+
+  @override
+  String get achievementsProfileSubtitle => 'I tuoi ricordi al tavolo';
+
+  @override
+  String get achievementsOffNote => 'Gli avvisi dei traguardi sono spenti: si riaccendono in Torre > Gameplay. I traguardi si segnano lo stesso.';
+
+  @override
+  String get achievementsSwitch => 'Avvisi dei traguardi';
+
+  @override
+  String get achievementsSwitchSubtitle => 'Lucien ti avvisa quando ne ottieni uno';
+
+  @override
+  String get achievementNoticeLabel => 'Traguardo';
+
+  @override
+  String achievementGotOn(String date) {
+    return 'Ottenuto il $date';
+  }
+
+  @override
+  String get achievementGot => 'Ottenuto';
+
+  @override
+  String get achievementNotYet => 'Non ancora';
+
+  @override
+  String achievementProgress(int done, int goal) {
+    return '$done di $goal';
+  }
+
+  @override
+  String get achFirstNat20 => 'Primo 20 naturale';
+
+  @override
+  String get achFirstNat20Desc => 'Fai 20 sul d20, senza modificatori';
+
+  @override
+  String get achBookworm => 'Topo di biblioteca';
+
+  @override
+  String get achBookwormDesc => 'Apri 50 voci del compendio';
+
+  @override
+  String get achGuideDone => 'Guida completata';
+
+  @override
+  String get achGuideDoneDesc => 'Arriva in fondo alla guida di Lucien';
+
+  @override
+  String get achFirstSession => 'Prima sessione';
+
+  @override
+  String get achFirstSessionDesc => 'Gioca la prima sessione di una campagna';
+
+  @override
+  String get achHeroBorn => 'Un eroe è nato';
+
+  @override
+  String get achHeroBornDesc => 'Crea il tuo primo personaggio';
+
+  @override
+  String get achCloseCall => 'Per un soffio';
+
+  @override
+  String get achCloseCallDesc => 'Supera 3 tiri contro la morte';
+
+  @override
+  String get achVeteran => 'Veterano del tavolo';
+
+  @override
+  String get achVeteranDesc => 'Gioca 10 sessioni';
+
+  @override
+  String get faqQ30 => 'Cosa sono i traguardi?';
+
+  @override
+  String get faqA30 => 'Piccoli ricordi delle tue partite, senza premi né scadenze: per esempio il primo 20 naturale o 50 voci del compendio aperte. Li trovi in Torre (Impostazioni) > Profilo > Traguardi; quando ne ottieni uno Lucien te lo annuncia dall\'alto. Gli avvisi si spengono in Torre > Gameplay. Restano solo su questo dispositivo. Quelli segnati \"in arrivo\" si potranno ottenere quando arriveranno personaggi e campagne.';
+
+  @override
   String get mascotName => 'Lucien';
 
   @override

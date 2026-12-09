@@ -3,6 +3,7 @@
 // (GameplayModule, modulo dadi approvato).
 // Q11-2: in alto un suggerimento di Lucien (una volta); sotto i dadi la card "Lucien"
 // (suggerimenti acceso/spento e "Ripristina i suggerimenti").
+// Q11-6: sotto Lucien l'interruttore "Avvisi dei traguardi".
 // Sotto: animazione dei dadi (3D o 2D veloce), storico dei tiri,
 // Distanze e Pesi (spostati da Lingua), compendio offline e modalità principiante
 // "in arrivo".
@@ -19,6 +20,7 @@ import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../domain/gameplay_settings.dart';
 import '../../provider/gameplay_provider.dart';
 import '../../../../core/widgets/mascot/lucien_mood.dart';
+import '../../../achievements/presentation/achievements_switch_card.dart';
 import '../../../mascot/presentation/lucien_settings_card.dart';
 import '../../../mascot/presentation/lucien_tip.dart';
 import '../widgets/gameplay/gameplay_module.dart';
@@ -52,6 +54,7 @@ class _GameplaySettingsPageState extends ConsumerState<GameplaySettingsPage> {
         LucienTip(id: LucienTips.dice, text: l10n.tipDice, mood: LucienMood.ghigno),
         const GameplayModule(),
         const LucienSettingsCard(),
+        const AchievementsSwitchCard(),
         AtlasSettingsCard(
           iconAsset: AtlasIcons.setDice,
           title: l10n.gameplayAnimation,

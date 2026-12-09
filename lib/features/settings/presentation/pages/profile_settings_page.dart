@@ -2,8 +2,11 @@
 // S13), ritratto (ritaglio come WhatsApp: core/widgets/media/atlas_image_cropper.dart),
 // biografia (max 150 caratteri, serve la regola V2: "in arrivo" finché non è
 // pubblicata), personaggio principale e anteprima del profilo "in arrivo".
+// Q11-6: voce "Traguardi" (pagina features/achievements/).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../app/app_routes.dart';
 import '../../../../core/config/feature_flags.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/widgets/icons/atlas_icon.dart';
@@ -63,6 +66,13 @@ class _ProfileSettingsPageState extends ConsumerState<ProfileSettingsPage> {
           expanded: _bioOpen,
           onTap: () => setState(() => _bioOpen = !_bioOpen),
           children: [BioEditor(initial: bio)],
+        ),
+        AtlasSettingsCard(
+          key: const Key('profile-achievements'),
+          icon: Icons.emoji_events_outlined,
+          title: l10n.achievementsTitle,
+          subtitle: l10n.achievementsProfileSubtitle,
+          onTap: () => context.push(AppRoutes.achievements),
         ),
         AtlasSettingsCard(
           icon: Icons.person_pin_outlined,

@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.66.0",
+      "date": "2026-12-09",
+      "it": [
+        "Nuovi Traguardi, solo per ricordo: in Torre > Profilo > Traguardi. Per ora primo 20 naturale, 50 voci del compendio aperte e guida di Lucien completata; altri in arrivo.",
+        "Quando ne ottieni uno, Lucien te lo annuncia dall'alto. Gli avvisi si spengono in Torre > Gameplay."
+      ],
+      "en": [
+        "New Achievements, just for memories: in Tower > Profile > Achievements. For now your first natural 20, 50 compendium entries opened and Lucien's guide completed; more coming soon.",
+        "When you earn one, Lucien announces it from the top. Notices can be turned off in Tower > Gameplay."
+      ]
+    },
+    {
       "version": "0.65.0",
       "date": "2026-12-09",
       "it": [

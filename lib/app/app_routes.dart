@@ -17,6 +17,7 @@ class AppRoutes {
   // Sottopagine delle impostazioni (menu a card come AmaterasuTrip).
   static const String accountSettings = '/settings/account';
   static const String profileSettings = '/settings/profile';
+  static const String achievements = '/settings/profile/achievements'; // Q11-6
   static const String languageSettings = '/settings/language';
   static const String appearanceSettings = '/settings/appearance';
   static const String accessibilitySettings = '/settings/accessibility';

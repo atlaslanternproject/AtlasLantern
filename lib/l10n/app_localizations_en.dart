@@ -1893,6 +1893,91 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqA29 => 'You pick it in Tower (Settings) > Appearance > Style. Each class has its own background (for example velvet for the Warlock, metal for the Fighter), decorated borders on the sides of the page, its big symbol at the top of the main pages and a glow in its colour when you tap the main buttons. Texts always stay on solid, easy-to-read cards. With \"Reduce animations\" the symbol stays still and the glow does not appear. The Bard stays as it was.';
 
   @override
+  String get achievementsTitle => 'Achievements';
+
+  @override
+  String get achievementsSubtitle => 'Just for memories: no rewards, no deadlines.';
+
+  @override
+  String get achievementsProfileSubtitle => 'Your memories at the table';
+
+  @override
+  String get achievementsOffNote => 'Achievement notices are off: turn them back on in Tower > Gameplay. Achievements are still recorded.';
+
+  @override
+  String get achievementsSwitch => 'Achievement notices';
+
+  @override
+  String get achievementsSwitchSubtitle => 'Lucien tells you when you earn one';
+
+  @override
+  String get achievementNoticeLabel => 'Achievement';
+
+  @override
+  String achievementGotOn(String date) {
+    return 'Earned on $date';
+  }
+
+  @override
+  String get achievementGot => 'Earned';
+
+  @override
+  String get achievementNotYet => 'Not yet';
+
+  @override
+  String achievementProgress(int done, int goal) {
+    return '$done of $goal';
+  }
+
+  @override
+  String get achFirstNat20 => 'First natural 20';
+
+  @override
+  String get achFirstNat20Desc => 'Roll a 20 on the d20, before modifiers';
+
+  @override
+  String get achBookworm => 'Bookworm';
+
+  @override
+  String get achBookwormDesc => 'Open 50 compendium entries';
+
+  @override
+  String get achGuideDone => 'Guide completed';
+
+  @override
+  String get achGuideDoneDesc => 'Reach the end of Lucien\'s guide';
+
+  @override
+  String get achFirstSession => 'First session';
+
+  @override
+  String get achFirstSessionDesc => 'Play the first session of a campaign';
+
+  @override
+  String get achHeroBorn => 'A hero is born';
+
+  @override
+  String get achHeroBornDesc => 'Create your first character';
+
+  @override
+  String get achCloseCall => 'Close call';
+
+  @override
+  String get achCloseCallDesc => 'Succeed on 3 death saving throws';
+
+  @override
+  String get achVeteran => 'Table veteran';
+
+  @override
+  String get achVeteranDesc => 'Play 10 sessions';
+
+  @override
+  String get faqQ30 => 'What are achievements?';
+
+  @override
+  String get faqA30 => 'Small memories of your games, with no rewards or deadlines: for example your first natural 20 or 50 compendium entries opened. You find them in Tower (Settings) > Profile > Achievements; when you earn one, Lucien announces it from the top. Notices can be turned off in Tower > Gameplay. They stay only on this device. The ones marked \"coming soon\" will be available when characters and campaigns arrive.';
+
+  @override
   String get mascotName => 'Lucien';
 
   @override

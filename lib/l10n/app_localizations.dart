@@ -3437,6 +3437,168 @@ abstract class AppLocalizations {
   /// **'You pick it in Tower (Settings) > Appearance > Style. Each class has its own background (for example velvet for the Warlock, metal for the Fighter), decorated borders on the sides of the page, its big symbol at the top of the main pages and a glow in its colour when you tap the main buttons. Texts always stay on solid, easy-to-read cards. With \"Reduce animations\" the symbol stays still and the glow does not appear. The Bard stays as it was.'**
   String get faqA29;
 
+  /// No description provided for @achievementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get achievementsTitle;
+
+  /// No description provided for @achievementsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for memories: no rewards, no deadlines.'**
+  String get achievementsSubtitle;
+
+  /// No description provided for @achievementsProfileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your memories at the table'**
+  String get achievementsProfileSubtitle;
+
+  /// No description provided for @achievementsOffNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement notices are off: turn them back on in Tower > Gameplay. Achievements are still recorded.'**
+  String get achievementsOffNote;
+
+  /// No description provided for @achievementsSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement notices'**
+  String get achievementsSwitch;
+
+  /// No description provided for @achievementsSwitchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucien tells you when you earn one'**
+  String get achievementsSwitchSubtitle;
+
+  /// No description provided for @achievementNoticeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement'**
+  String get achievementNoticeLabel;
+
+  /// No description provided for @achievementGotOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned on {date}'**
+  String achievementGotOn(String date);
+
+  /// No description provided for @achievementGot.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get achievementGot;
+
+  /// No description provided for @achievementNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get achievementNotYet;
+
+  /// No description provided for @achievementProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {goal}'**
+  String achievementProgress(int done, int goal);
+
+  /// No description provided for @achFirstNat20.
+  ///
+  /// In en, this message translates to:
+  /// **'First natural 20'**
+  String get achFirstNat20;
+
+  /// No description provided for @achFirstNat20Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll a 20 on the d20, before modifiers'**
+  String get achFirstNat20Desc;
+
+  /// No description provided for @achBookworm.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookworm'**
+  String get achBookworm;
+
+  /// No description provided for @achBookwormDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Open 50 compendium entries'**
+  String get achBookwormDesc;
+
+  /// No description provided for @achGuideDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide completed'**
+  String get achGuideDone;
+
+  /// No description provided for @achGuideDoneDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the end of Lucien\'s guide'**
+  String get achGuideDoneDesc;
+
+  /// No description provided for @achFirstSession.
+  ///
+  /// In en, this message translates to:
+  /// **'First session'**
+  String get achFirstSession;
+
+  /// No description provided for @achFirstSessionDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the first session of a campaign'**
+  String get achFirstSessionDesc;
+
+  /// No description provided for @achHeroBorn.
+  ///
+  /// In en, this message translates to:
+  /// **'A hero is born'**
+  String get achHeroBorn;
+
+  /// No description provided for @achHeroBornDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first character'**
+  String get achHeroBornDesc;
+
+  /// No description provided for @achCloseCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Close call'**
+  String get achCloseCall;
+
+  /// No description provided for @achCloseCallDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Succeed on 3 death saving throws'**
+  String get achCloseCallDesc;
+
+  /// No description provided for @achVeteran.
+  ///
+  /// In en, this message translates to:
+  /// **'Table veteran'**
+  String get achVeteran;
+
+  /// No description provided for @achVeteranDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Play 10 sessions'**
+  String get achVeteranDesc;
+
+  /// No description provided for @faqQ30.
+  ///
+  /// In en, this message translates to:
+  /// **'What are achievements?'**
+  String get faqQ30;
+
+  /// No description provided for @faqA30.
+  ///
+  /// In en, this message translates to:
+  /// **'Small memories of your games, with no rewards or deadlines: for example your first natural 20 or 50 compendium entries opened. You find them in Tower (Settings) > Profile > Achievements; when you earn one, Lucien announces it from the top. Notices can be turned off in Tower > Gameplay. They stay only on this device. The ones marked \"coming soon\" will be available when characters and campaigns arrive.'**
+  String get faqA30;
+
   /// No description provided for @mascotName.
   ///
   /// In en, this message translates to:
