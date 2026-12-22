@@ -1027,7 +1027,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get infoCreditsSubtitle => 'Chi ha forgiato AtlasLantern';
 
   @override
-  String get infoCreditsBody => 'AtlasLantern è forgiata da una piccola compagnia di giocatori per il proprio tavolo.\n\nIdea, progetto, logo e icone: Team AtlasLantern.\n\nRegole (CC-BY-4.0):\nQuest\'opera include materiale tratto dal System Reference Document 5.2.1 (\"SRD 5.2.1\") di Wizards of the Coast LLC, disponibile all\'indirizzo https://www.dndbeyond.com/srd. Il SRD 5.2.1 è concesso in licenza ai sensi della licenza di attribuzione 4.0 Internazionale di Creative Commons, disponibile all\'indirizzo https://creativecommons.org/licenses/by/4.0/legalcode.\nThis work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.\n\nAtlasLantern non è affiliata con Wizards of the Coast né approvata da loro.\n\nDadi 3D: \"Dungeons and Dragons Dice Set\" di JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, licenza CC Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Modificati per AtlasLantern (colori e numeri).\n\nCaratteri: Alegreya, Cinzel e Lexend, licenza SIL Open Font License 1.1.\n\nRealizzata con Flutter e Firebase; le librerie usate sono elencate in Licenze.';
+  String get infoCreditsBody => 'AtlasLantern è forgiata da una piccola compagnia di giocatori per il proprio tavolo.\n\nIdea, progetto, logo e icone: Team AtlasLantern.\n\nRegole (CC-BY-4.0):\nQuest\'opera include materiale tratto dal System Reference Document 5.2.1 (\"SRD 5.2.1\") di Wizards of the Coast LLC, disponibile all\'indirizzo https://www.dndbeyond.com/srd. Il SRD 5.2.1 è concesso in licenza ai sensi della licenza di attribuzione 4.0 Internazionale di Creative Commons, disponibile all\'indirizzo https://creativecommons.org/licenses/by/4.0/legalcode.\nThis work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.\nTraduzione non ufficiale: l\'SRD 5.2.1 italiano non contiene gli esempi d\'uso delle abilità Furtività e Sopravvivenza. I loro testi italiani sono una traduzione del Team AtlasLantern dal testo inglese dell\'SRD 5.2.1.\n\nAtlasLantern non è affiliata con Wizards of the Coast né approvata da loro.\n\nDadi 3D: \"Dungeons and Dragons Dice Set\" di JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, licenza CC Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Modificati per AtlasLantern (colori e numeri).\n\nCaratteri: Alegreya, Cinzel e Lexend, licenza SIL Open Font License 1.1.\n\nRealizzata con Flutter e Firebase; le librerie usate sono elencate in Licenze.';
 
   @override
   String get infoLicenses => 'Licenze';
@@ -1373,6 +1373,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get compItalianComing => 'Testo italiano in arrivo. Intanto ecco il testo inglese dell\'SRD 5.2.1:';
+
+  @override
+  String get compUnofficialText => 'Traduzione non ufficiale, non dall\'SRD italiano (che non ha questa voce).';
 
   @override
   String get compTextComing => 'Testo in arrivo.';

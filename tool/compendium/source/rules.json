@@ -267,10 +267,14 @@
    },
    "data": {
     "code": "stealth",
-    "ability": "AST002"
+    "ability": "AST002",
+    "unofficialText": [
+     "it"
+    ]
    },
    "text": {
-    "en": "**Example Uses.** Escape notice by moving quietly and hiding behind things."
+    "en": "**Example Uses.** Escape notice by moving quietly and hiding behind things.",
+    "it": "**Esempio d'uso.** Passare inosservati muovendosi in silenzio e nascondendosi dietro a qualcosa."
    },
    "links": [
     "AST002"
@@ -566,10 +570,14 @@
    },
    "data": {
     "code": "survival",
-    "ability": "AST005"
+    "ability": "AST005",
+    "unofficialText": [
+     "it"
+    ]
    },
    "text": {
-    "en": "**Example Uses.** Follow tracks, forage, find a trail, or avoid natural hazards."
+    "en": "**Example Uses.** Follow tracks, forage, find a trail, or avoid natural hazards.",
+    "it": "**Esempio d'uso.** Seguire tracce, procurarsi cibo in natura, trovare un sentiero o evitare pericoli naturali."
    },
    "links": [
     "AST005"

@@ -14,8 +14,8 @@
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 3,
-   "sha256": "c1f5876412250b606bcaa699a08cb49af0fa01424b2628dbd94b95f25a632010",
+   "version": 4,
+   "sha256": "132866b5af37e1211cca7c34b5efb4273a5ff5aeae52489eb5abe585b14f7551",
    "entries": 79
   },
   "spells": {

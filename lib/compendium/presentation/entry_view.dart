@@ -6,6 +6,8 @@
 //   SRD 5.2 (Questionario 9); "Ai livelli superiori" se presente;
 // - Q11-3: riga "Cambiato rispetto al 2014" se i dati la hanno (data.changed2014,
 //   testo per lingua o testo unico).
+// - 22/12/2026: data.unofficialText = lingue con una traduzione NON ufficiale (es. ["it"] per
+//   Furtività e Sopravvivenza, che mancano nell'SRD italiano): sotto il testo la dicitura.
 // Colori, spazi e caratteri dai token del tema.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -38,6 +40,7 @@ class EntryView extends ConsumerWidget {
     final itName = e.name['it'] ?? '';
     final text = e.textIn(lang);
     final english = e.textIn('en');
+    final unofficial = (e.data['unofficialText'] as List?)?.contains(lang) == true;
     final higher = e.higherLevels[lang]?.isNotEmpty == true ? e.higherLevels[lang] : e.higherLevels['en'];
     final changed = switch (e.data['changed2014']) {
       final Map m => (m[lang] ?? m['en'])?.toString(),
@@ -81,8 +84,13 @@ class EntryView extends ConsumerWidget {
       const SizedBox(height: AtlasSpacing.md),
       AtlasCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          if (text != null)
-            rich(text)
+          if (text != null) ...[
+            rich(text),
+            if (unofficial) ...[
+              const SizedBox(height: AtlasSpacing.sm),
+              Text(l10n.compUnofficialText, style: muted.copyWith(fontStyle: FontStyle.italic)),
+            ],
+          ]
           else if (english != null) ...[
             Text(l10n.compItalianComing, style: muted.copyWith(fontStyle: FontStyle.italic)),
             const SizedBox(height: AtlasSpacing.sm),

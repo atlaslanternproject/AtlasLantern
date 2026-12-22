@@ -26,8 +26,12 @@ void main() {
     expect(Abl.values.where((a) => a.ast == Ast.con), isEmpty); // nessuna abilità di Costituzione
   });
 
-  test('testo italiano: mancano solo Furtività e Sopravvivenza (assenti nell\'SRD IT)', () {
+  // 22/12/2026: Furtività e Sopravvivenza (assenti nell'SRD IT) hanno una traduzione NON
+  // ufficiale, segnata in data.unofficialText; tutte le altre il testo dell'SRD italiano.
+  test('testo italiano per tutte; non ufficiale solo per Furtività e Sopravvivenza', () {
     final missing = [for (final e in entries) if (!(e.text['it']?.isNotEmpty ?? false)) e.id];
-    expect(missing, ['ABL005', 'ABL017']);
+    expect(missing, isEmpty);
+    final unofficial = [for (final e in entries) if (e.data['unofficialText'] != null) e.id];
+    expect(unofficial, ['ABL005', 'ABL017']);
   });
 }
