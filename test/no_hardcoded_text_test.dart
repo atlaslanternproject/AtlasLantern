@@ -6,12 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('nessun testo a schermo scritto a mano', () {
-    // Eccezioni: testi generati, 2 file dei dadi mai usati (Riordino dadi),
-    // il nome dell'app (marchio) nel titolo della scheda.
+    // Eccezioni: testi generati, il nome dell'app (marchio) nel titolo della scheda.
     const allowed = [
       'lib/l10n/',
-      'dice_selector_dialog.dart',
-      'dice_mode_extension.dart',
     ];
     final literal = RegExp(
       r'''(Text\(|text:|hintText:|label:|tooltip:|title:|subtitle:|content:)\s*(const\s+)?(Text\()?['"][^'"$]*[A-Za-zÀ-ú]{2,}''',

@@ -5,6 +5,7 @@
 // i controlli lato server sono in firestore.rules (vanno tenuti uguali).
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import '../../../../core/config/feature_flags.dart';
 import '../../domain/username_rules.dart';
 
 class UserRepository {
@@ -70,7 +71,21 @@ class UserRepository {
         .collection(_players)
         .doc(uid)
         .snapshots()
-        .map((doc) => doc.exists);
+        .map((doc) {
+          _alignEmail(doc);
+          return doc.exists;
+        });
+  }
+
+  /// V2 (04/12/2026): dopo un cambio email il profilo teneva quella vecchia.
+  /// Si aggiorna SOLO se è diversa da quella dell'accesso: una scrittura, poi
+  /// il prossimo aggiornamento trova le email uguali e non scrive più.
+  /// Se fallisce (es. senza rete) si riprova al prossimo avvio: nessun errore all'utente.
+  void _alignEmail(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final email = _auth.currentUser?.email;
+    if (!FeatureFlags.accountRulesV2Published || !doc.exists || email == null) return;
+    if (doc.data()?['email'] == email) return;
+    doc.reference.update({'email': email}).catchError((Object _) {});
   }
 
   Future<String?> getUsernameFromUid({required String uid}) async {
@@ -123,6 +138,11 @@ class UserRepository {
     if (user == null) return;
     final playerRef = _firestore.collection(_players).doc(user.uid);
     final key = (await playerRef.get()).data()?['usernameLower'] as String?;
+    // V2: anche le impostazioni salvate sull'account. Solo con le regole V2
+    // pubblicate (prima la cancellazione verrebbe rifiutata e bloccherebbe tutto).
+    if (FeatureFlags.accountRulesV2Published) {
+      await playerRef.collection('settings').doc('preferences').delete();
+    }
     final batch = _firestore.batch();
     if (key != null) batch.delete(_firestore.collection(_usernames).doc(key));
     batch.delete(playerRef);

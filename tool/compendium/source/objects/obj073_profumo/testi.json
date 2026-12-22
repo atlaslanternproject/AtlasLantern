@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Profumo",
+  "en": "Perfume"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "I profumi sono disponibili in ampolle con capacità di 120 millilitri. Dopo che il personaggio ha applicato su di sé il profumo, per 1 ora avrà vantaggio alle prove di Carisma (Persuasione) effettuate per influenzare un umanoide indifferente entro 1,5 metri da sé.",
+  "en": "Perfume comes in a 4-ounce vial. For 1 hour after applying Perfume to yourself, you have Advantage on Charisma (Persuasion) checks made to influence an Indifferent Humanoid within 5 feet of yourself."
+ }
+}

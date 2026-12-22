@@ -1,0 +1,16 @@
+{
+ "name": {
+  "it": "Lanterna schermabile",
+  "en": "Hooded Lantern"
+ },
+ "aliases": {
+  "it": [],
+  "en": [
+   "Lantern, Hooded"
+  ]
+ },
+ "text": {
+  "it": "Una lanterna schermabile brucia olio per proiettare luce intensa in un raggio di 9 metri e luce fioca per ulteriori 9 metri. Come azione bonus, un personaggio può schermare la lanterna, riducendo la luce proiettata a luce fioca in un raggio di 1,5 metri o riaprirla.",
+  "en": "A Hooded Lantern burns Oil as fuel to cast Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. As a Bonus Action, you can lower the hood, reducing the light to Dim Light in a 5-foot radius, or raise it again."
+ }
+}

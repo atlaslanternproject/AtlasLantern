@@ -1,0 +1,17 @@
+{
+ "id": "OBJ079",
+ "slug": "item.bucket",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "container",
+  "priceCp": 5,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false,
+  "capacity": {
+   "cubicFt": 0.5
+  }
+ },
+ "links": []
+}

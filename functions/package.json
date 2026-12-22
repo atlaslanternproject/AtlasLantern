@@ -1,0 +1,16 @@
+{
+  "name": "atlaslantern-functions",
+  "description": "Funzioni sul server di Atlas: accesso con Discord, uscita da tutti i dispositivi, controllo della modalità sviluppatore, pulizia all'eliminazione dell'account.",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.1.0"
+  }
+}

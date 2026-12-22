@@ -1,0 +1,5 @@
+# Pacchetti del compendio: byte identici su ogni computer (l impronta sha256 del
+# manifest deve coincidere). Mai convertire gli a-capo.
+assets/compendium/*.json -text
+tool/compendium/source/*.json -text
+tool/compendium/reviews.json -text

@@ -1,0 +1,14 @@
+{
+ "id": "OBJ080",
+ "slug": "item.lock",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 1000,
+  "weightLb": 1,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

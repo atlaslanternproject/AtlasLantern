@@ -4,8 +4,10 @@
 // Visibile solo con le regole S13 pubblicate (FeatureFlags.accountRulesPublished).
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../../../../../core/widgets/icons/atlas_icon.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
+import '../../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
@@ -14,6 +16,7 @@ import '../../../../../core/config/feature_flags.dart';
 import '../../../../auth/providers/auth_controller.dart';
 import '../../../../profile/providers/profile_photo_provider.dart';
 import '../../../domain/account_access.dart';
+import '../../../provider/settings_reset.dart';
 
 class DeleteAccountSection extends ConsumerStatefulWidget {
   const DeleteAccountSection({super.key, required this.hasPassword});
@@ -39,7 +42,7 @@ class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
     final l10n = context.l10n;
     return showAtlasConfirm(
       context,
-      icon: Icons.warning_amber_rounded,
+      iconAsset: AtlasIcons.setDeleteAccount,
       title: l10n.accountDeleteConfirmTitle,
       message: l10n.accountDeleteConfirmBody,
       confirmText: l10n.accountDeleteConfirmYes,
@@ -53,6 +56,8 @@ class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
       _deleting = true;
       _error = null;
     });
+    // Preso PRIMA: dopo l'eliminazione la pagina può chiudersi (router → login).
+    final container = ProviderScope.containerOf(context, listen: false);
     try {
       await ref.read(authControllerProvider).deleteAccount(
             password: widget.hasPassword ? _password.text : null,
@@ -61,6 +66,8 @@ class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
                 ? ref.read(profilePhotoRepositoryProvider).deletePhoto
                 : null,
           );
+      // Anche le preferenze e lo storico sul dispositivo (scelta del 04/12/2026).
+      await clearDeviceDataAfterDeletion(container);
       // Il router porta al login appena l'utente non c'è più.
     } on FirebaseAuthException catch (e) {
       debugPrint('ELIMINA ACCOUNT ERRORE: ${e.code}');
@@ -98,13 +105,13 @@ class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
               style: TextStyle(color: context.atlas.textMuted)),
         if (_error != null) ...[
           const SizedBox(height: AtlasSpacing.sm),
-          Text(_error!, style: TextStyle(color: context.atlas.error)),
+          AtlasErrorBox(message: _error!),
         ],
         const SizedBox(height: AtlasSpacing.md),
         ElevatedButton(
           style: ElevatedButton.styleFrom(
             backgroundColor: context.atlas.errorStrong,
-            foregroundColor: context.atlas.onPrimary,
+            foregroundColor: context.atlas.readableOn(context.atlas.errorStrong),
           ),
           onPressed: _deleting ? null : _delete,
           child: Text(l10n.accountDeleteButton),

@@ -2,6 +2,1000 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.75.1",
+      "date": "2026-12-22",
+      "it": [
+        "Nuove icone di AtlasLantern nella Torre (Profilo, Notifiche, Gameplay, Informazioni), nei comandi della Biblioteca e nella modalità sviluppatore, al posto dei simboli generici."
+      ],
+      "en": [
+        "New AtlasLantern icons in the Tower (Profile, Notifications, Gameplay, Information), in the Library commands and in developer mode, replacing the generic symbols."
+      ]
+    },
+    {
+      "version": "0.75.0",
+      "date": "2026-12-22",
+      "it": [
+        "Biblioteca: Cerca, Filtri, Ordina e carte/elenco ora sono in alto, nell'intestazione di ogni sezione. La lente cerca solo nella sezione aperta, mentre scrivi, in italiano e in inglese, anche senza connessione.",
+        "Il numerino sull'icona Filtri dice quanti filtri sono attivi; sotto l'intestazione li vedi tutti e li togli con un tocco."
+      ],
+      "en": [
+        "Library: Search, Filters, Sort and cards/list are now at the top, in the header of each section. The magnifying glass searches only the open section, as you type, in Italian and English, even offline.",
+        "The small number on the Filters icon shows how many filters are active; below the header you see them all and can remove them with one tap."
+      ]
+    },
+    {
+      "version": "0.74.0",
+      "date": "2026-12-22",
+      "it": [
+        "Nuovo: Furtività e Sopravvivenza hanno il testo in italiano. L'SRD italiano non lo contiene, quindi è una nostra traduzione e la carta lo dice.",
+        "Nei pop-up e in alcune voci delle impostazioni ora ci sono le icone di AtlasLantern al posto dei simboli generici."
+      ],
+      "en": [
+        "New: Stealth and Survival now have Italian text. The Italian SRD does not contain it, so it is our own translation and the card says so.",
+        "Pop-ups and some settings entries now show AtlasLantern icons instead of generic symbols."
+      ]
+    },
+    {
+      "version": "0.73.3",
+      "date": "2026-12-22",
+      "it": [
+        "Domande frequenti: nel fumetto di Lucien ora c'è anche la domanda, sopra la risposta, e resta visibile quando la risposta continua con \"Avanti\"."
+      ],
+      "en": [
+        "FAQ: Lucien's speech bubble now also shows the question above the answer, and it stays visible when the answer continues with \"Next\"."
+      ]
+    },
+    {
+      "version": "0.73.2",
+      "date": "2026-12-22",
+      "it": [
+        "Biblioteca: gli 87 oggetti SRD e le voci di Regole (caratteristiche, abilità, tipi di danno, monete e 37 regole) sono stati controllati e ora li vedono tutti, non solo in modalità sviluppatore."
+      ],
+      "en": [
+        "Library: the 87 SRD items and the Rules entries (abilities, skills, damage types, coins and 37 rules) have been checked and are now visible to everyone, not only in developer mode."
+      ]
+    },
+    {
+      "version": "0.73.1",
+      "date": "2026-12-22",
+      "it": [
+        "Biblioteca e Regole sul computer: gli elenchi, a carte e a righe, hanno gli stessi margini e la stessa larghezza delle altre pagine e non arrivano più ai bordi dello schermo.",
+        "Il pulsante per ordinare ora dice \"Ordina: nome\" (o livello, scuola…) e non copre più la riga sotto; sul telefono con il testo grande si accorcia invece di uscire."
+      ],
+      "en": [
+        "Library and Rules on computers: lists, as cards or rows, have the same margins and width as the other pages and no longer reach the edges of the screen.",
+        "The sort button now reads \"Sort: name\" (or level, school…) and no longer covers the line below; on phones with large text it shortens instead of spilling out."
+      ]
+    },
+    {
+      "version": "0.73.0",
+      "date": "2026-12-09",
+      "it": [
+        "Nuovo: se il tuo dispositivo chiede meno animazioni, Lucien ti chiede una volta sola se ridurle anche nell'app.",
+        "Nella guida della Mappa, sul telefono, Lucien diventa trasparente quando coprirebbe la parte illuminata."
+      ],
+      "en": [
+        "New: if your device asks for less motion, Lucien asks you once whether to reduce animations in the app too.",
+        "In the Map guide on phones, Lucien becomes see-through when he would cover the highlighted part."
+      ]
+    },
+    {
+      "version": "0.72.7",
+      "date": "2026-12-09",
+      "it": [
+        "Biblioteca > Oggetti: arrivano vestiti e campo (abiti, costume, tunica, coperta, giaciglio, tenda, carta, pergamena, inchiostro, pennino, libro, mappa, profumo). Ora gli oggetti SRD sono 87, in 6 categorie."
+      ],
+      "en": [
+        "Library > Items: clothes and camp arrive (clothes, costume, robe, blanket, bedroll, tent, paper, parchment, ink, ink pen, book, map, perfume). There are now 87 SRD items in 6 categories."
+      ]
+    },
+    {
+      "version": "0.72.6",
+      "date": "2026-12-09",
+      "it": [
+        "Biblioteca > Oggetti: arriva l'attrezzatura (24 oggetti: corda, rampino, piede di porco, manette, borsa del guaritore, tagliola, triboli e altri)."
+      ],
+      "en": [
+        "Library > Items: gear arrives (24 items: rope, grappling hook, crowbar, manacles, healer's kit, hunting trap, caltrops and more)."
+      ]
+    },
+    {
+      "version": "0.72.5",
+      "date": "2026-12-09",
+      "it": [
+        "Biblioteca > Oggetti: arrivano i focus da incantatore (5 arcani, 3 druidici, 3 simboli sacri e la borsa per componenti), ognuno con le classi che possono usarlo."
+      ],
+      "en": [
+        "Library > Items: spellcasting foci arrive (5 arcane, 3 druidic, 3 holy symbols and the component pouch), each with the classes that can use it."
+      ]
+    },
+    {
+      "version": "0.72.4",
+      "date": "2026-12-09",
+      "it": [
+        "Biblioteca > Oggetti: arrivano i consumabili (acido, acqua santa, antitossina, fuoco dell'alchimista, veleno base, razioni, pozione di guarigione, 2 pergamene magiche e 5 tipi di munizioni)."
+      ],
+      "en": [
+        "Library > Items: consumables arrive (acid, holy water, antitoxin, alchemist's fire, basic poison, rations, potion of healing, 2 spell scrolls and 5 kinds of ammunition)."
+      ]
+    },
+    {
+      "version": "0.72.3",
+      "date": "2026-12-09",
+      "it": [
+        "Corretto: le card di Biblioteca e Regole hanno sempre la stessa misura, anche con il testo grande o senza icona.",
+        "Corretto: le Novità di Lucien arrivano a pezzi con \"Avanti\" e il fumetto non esce più dallo schermo del telefono.",
+        "Corretto: nella guida della Mappa ogni passo illumina proprio ciò di cui parla (anche le voci della barra) e il fumetto non lo copre."
+      ],
+      "en": [
+        "Fixed: Library and Rules cards always have the same size, even with large text or without an icon.",
+        "Fixed: Lucien's News arrive in parts with \"Next\" and the bubble no longer leaves the phone screen.",
+        "Fixed: in the Map guide every step highlights exactly what it talks about (bar items included) and the bubble does not cover it."
+      ]
+    },
+    {
+      "version": "0.72.2",
+      "date": "2026-12-09",
+      "it": [
+        "Corretto: quando esci o elimini l'account, l'app cancella tutti i dati salvati sul dispositivo e riparte pulita.",
+        "Corretto: \"Riduci animazioni\" ora dipende solo dall'interruttore dell'app; gli sfondi animati non si fermano più per un'impostazione di Windows o del browser."
+      ],
+      "en": [
+        "Fixed: when you sign out or delete your account, the app erases all data saved on the device and starts fresh.",
+        "Fixed: \"Reduce motion\" now depends only on the app switch; animated backgrounds no longer stop because of a Windows or browser setting."
+      ]
+    },
+    {
+      "version": "0.72.1",
+      "date": "2026-12-09",
+      "it": [
+        "Biblioteca > Oggetti: arrivano luce e fuoco (candela, torcia, lampada, lanterne, olio, acciarino). Le luci hanno durata e raggio; \"Accendi\" apre il contatore del tempo."
+      ],
+      "en": [
+        "Library > Items: light and fire arrive (candle, torch, lamp, lanterns, oil, tinderbox). Lights show duration and radius; \"Light it\" opens the time counter."
+      ]
+    },
+    {
+      "version": "0.72.0",
+      "date": "2026-12-09",
+      "it": [
+        "Biblioteca > Oggetti: arrivano gli oggetti dell'SRD, una categoria alla volta. Si parte dai contenitori (zaino, forziere, faretra…), con prezzo, cambio nelle altre monete, peso e testo ufficiale.",
+        "Cornici colorate per categoria (e per rarità negli oggetti magici), leggibili anche con il daltonismo; filtri per categoria, prezzo, peso, sintonia, consumabile e fonte.",
+        "Nella carta aperta: Aggiungi all'inventario (arriva con la scheda) e, per le luci, Accendi con il contatore del tempo."
+      ],
+      "en": [
+        "Library > Items: the SRD items are arriving, one category at a time. Containers come first (backpack, chest, quiver…), with price, exchange into the other coins, weight and official text.",
+        "Frames coloured by category (and by rarity for magic items), readable with colour blindness too; filters for category, price, weight, attunement, consumable and source.",
+        "On the open card: Add to inventory (coming with the character sheet) and, for lights, Light it with a time counter."
+      ]
+    },
+    {
+      "version": "0.71.0",
+      "date": "2026-12-09",
+      "it": [
+        "Revisione unica per incantesimi, condizioni, fondamenta e regole, con il filtro per tipo.",
+        "Corretto: le approvazioni non tornano più \"da rivedere\" riaprendo l'app; quelle ancora da pubblicare sono contate a parte."
+      ],
+      "en": [
+        "One review for spells, conditions, foundations and rules, with a type filter.",
+        "Fixed: approvals no longer go back to \"to review\" when you reopen the app; those not yet published are counted separately."
+      ]
+    },
+    {
+      "version": "0.70.0",
+      "date": "2026-12-09",
+      "it": [
+        "Il motore delle regole è riordinato: ogni regola ha un suo codice (REG001–REG037), un suo file e una sua prova automatica. I risultati dei calcoli non cambiano.",
+        "Regole nuove pronte per la scheda: serie standard, 4d6, acquisto a punti, prove passive per tutte le abilità, cambio e peso delle monete, carico, contenitori, usi e cariche, consumabili, sintonia, oggetti non identificati, durata delle luci.",
+        "Biblioteca > Regole: ogni regola con spiegazione, esempio e pagina dell'SRD (dopo l'approvazione)."
+      ],
+      "en": [
+        "The rules engine has been reorganised: each rule has its own code (REG001–REG037), its own file and its own automatic test. Results don't change.",
+        "New rules ready for the character sheet: standard array, 4d6, point cost, passive checks for every skill, coin exchange and weight, carrying capacity, containers, uses and charges, consumables, attunement, unidentified items, light duration.",
+        "Library > Rules: every rule with explanation, example and SRD page (once approved)."
+      ]
+    },
+    {
+      "version": "0.69.0",
+      "date": "2026-12-09",
+      "it": [
+        "Biblioteca > Regole: le basi del gioco dall'SRD 5.2.1 (6 caratteristiche con la sigla, 18 abilità, 13 tipi di danno, 5 monete). Compaiono dopo l'approvazione.",
+        "Ogni tipo di danno ha un suo colore e un suo simbolo, leggibili anche per chi non distingue i colori.",
+        "Prima di cancellare qualcosa, e quando un salvataggio o la connessione non riescono, ti avvisa Lucien con l'aria seria.",
+        "L'etichetta NEW è rossa dappertutto, come sulla mappa (prima nella Biblioteca era blu e si vedeva poco)."
+      ],
+      "en": [
+        "Library > Rules: the basics of the game from the SRD 5.2.1 (6 abilities with their abbreviation, 18 skills, 13 damage types, 5 coins). They appear once approved.",
+        "Each damage type has its own colour and symbol, readable even if you can't tell colours apart.",
+        "Before you delete something, and when saving or the connection fails, Lucien warns you with a serious look.",
+        "The NEW label is red everywhere, as on the map (in the Library it used to be blue and hard to spot)."
+      ]
+    },
+    {
+      "version": "0.68.0",
+      "date": "2026-12-09",
+      "it": [
+        "Lucien ha un aspetto nuovo, con espressioni nuove (confuso, serio, con il grimorio).",
+        "Corretto: Lucien non si sposta più sullo schermo quando cambia espressione o fumetto; resta sempre in basso.",
+        "Se una ricerca nella Biblioteca non trova niente, te lo dice Lucien."
+      ],
+      "en": [
+        "Lucien has a new look, with new expressions (confused, serious, with his grimoire).",
+        "Fixed: Lucien no longer moves around the screen when his expression or speech bubble changes; he always stays at the bottom.",
+        "If a Library search finds nothing, Lucien tells you."
+      ]
+    },
+    {
+      "version": "0.67.0",
+      "date": "2026-12-09",
+      "it": [
+        "Domande frequenti: ora le risposte te le dice Lucien nel suo fumetto, un po' alla volta. Un tocco mostra tutto, un altro chiude; le risposte lunghe sono divise in pezzi."
+      ],
+      "en": [
+        "FAQ: Lucien now tells you the answers in his speech bubble, a little at a time. One tap shows everything, another closes; long answers are split into parts."
+      ]
+    },
+    {
+      "version": "0.66.0",
+      "date": "2026-12-09",
+      "it": [
+        "Nuovi Traguardi, solo per ricordo: in Torre > Profilo > Traguardi. Per ora primo 20 naturale, 50 voci del compendio aperte e guida di Lucien completata; altri in arrivo.",
+        "Quando ne ottieni uno, Lucien te lo annuncia dall'alto. Gli avvisi si spengono in Torre > Gameplay."
+      ],
+      "en": [
+        "New Achievements, just for memories: in Tower > Profile > Achievements. For now your first natural 20, 50 compendium entries opened and Lucien's guide completed; more coming soon.",
+        "When you earn one, Lucien announces it from the top. Notices can be turned off in Tower > Gameplay."
+      ]
+    },
+    {
+      "version": "0.65.0",
+      "date": "2026-12-09",
+      "it": [
+        "Gli stili delle classi hanno il loro fondo, i bordi decorati ai lati della pagina e il simbolo grande in alto, che si muove piano (es. l'occhio del Warlock).",
+        "Toccando i pulsanti principali compare un breve bagliore del colore della classe. Con \"Riduci animazioni\" il simbolo resta fermo e il bagliore non c'è.",
+        "Il Bardo resta com'era."
+      ],
+      "en": [
+        "Class styles now have their own background, decorated borders on the sides of the page and a big symbol at the top that moves slowly (e.g. the Warlock's eye).",
+        "Tapping the main buttons shows a short glow in the class colour. With \"Reduce animations\" the symbol stays still and there is no glow.",
+        "The Bard stays as it was."
+      ]
+    },
+    {
+      "version": "0.64.0",
+      "date": "2026-12-09",
+      "it": [
+        "Lucien spiega la Biblioteca la prima volta che la apri e illumina la parte di cui parla. Puoi saltare, non mostrarla più o rivederla con il \"?\".",
+        "Anche la guida iniziale illumina la mappa e le card in alto."
+      ],
+      "en": [
+        "Lucien explains the Library the first time you open it and lights up the part he is talking about. You can skip it, turn it off or see it again with the \"?\".",
+        "The first guide now lights up the map and the cards at the top too."
+      ]
+    },
+    {
+      "version": "0.63.0",
+      "date": "2026-12-09",
+      "it": [
+        "Le Novità le presenta Lucien, nel suo fumetto, una volta per versione: puoi saltarle. Arrivano dopo la guida, mai insieme.",
+        "Corretto: a volte le Novità non comparivano dopo un aggiornamento.",
+        "Domande frequenti: i percorsi partono dalla Torre (Impostazioni)."
+      ],
+      "en": [
+        "Lucien now presents the news in his speech bubble, once per version: you can skip it. It comes after the guide, never together.",
+        "Fixed: sometimes the news did not appear after an update.",
+        "FAQ: paths now start from the Tower (Settings)."
+      ]
+    },
+    {
+      "version": "0.62.0",
+      "date": "2026-12-09",
+      "it": [
+        "Nomi dei luoghi ovunque: nella barra Mappa, Taverna, Tavolo, Biblioteca e Torre, con le loro icone; i titoli dicono anche la funzione (es. \"Torre · Impostazioni\").",
+        "Mappa con quattro luoghi a rombo (la Fucina non c'è più; i dadi restano dove sono).",
+        "Biblioteca più ordinata sul computer: riquadri quadrati con il colore della categoria, al centro della pagina; i numeri vengono dai pacchetti.",
+        "Sul computer ogni elemento cliccabile si illumina al passaggio del mouse e si vede bene quando lo raggiungi con il tasto Tab."
+      ],
+      "en": [
+        "Place names everywhere: Map, Tavern, Table, Library and Tower in the bar, with their icons; titles also say what the page is for (e.g. \"Tower · Settings\").",
+        "Map with four places in a diamond (the Forge is gone; the dice stay where they are).",
+        "Tidier Library on computer: square tiles in the category colour, centred on the page; the counts come from the packs.",
+        "On computer every clickable element lights up under the mouse and is clearly outlined when you reach it with the Tab key."
+      ]
+    },
+    {
+      "version": "0.61.0",
+      "date": "2026-12-09",
+      "it": [
+        "Compendio con i testi ufficiali dell'SRD 5.2.1: 339 incantesimi e 15 condizioni in italiano e in inglese.",
+        "Puoi cercare un incantesimo anche con il nome dell'SRD o con quello inglese (per esempio \"Capanna\" trova Piccolo rifugio).",
+        "Crediti: attribuzione CC-BY in italiano e in inglese."
+      ],
+      "en": [
+        "Compendium with the official SRD 5.2.1 texts: 339 spells and 15 conditions in Italian and English.",
+        "You can also search a spell by its SRD name or its English name (for example \"Capanna\" finds Piccolo rifugio).",
+        "Credits: CC-BY attribution in Italian and English."
+      ]
+    },
+    {
+      "version": "0.60.0",
+      "date": "2026-12-09",
+      "it": [
+        "Nuova Home: la mappa di Atlas con la Taverna (personaggi), la Biblioteca (compendio), il Tavolo da gioco (campagne), la Fucina (dadi) e la Torre (impostazioni). Tocca un luogo per entrarci; la mappa prende i colori del tuo stile.",
+        "In alto trovi il tuo ritratto e \"Continua\", che riapre l'ultima pagina. Se preferisci, in Aspetto puoi scegliere la \"Home a elenco\"."
+      ],
+      "en": [
+        "New Home: the map of Atlas with the Tavern (characters), the Library (compendium), the Game table (campaigns), the Forge (dice) and the Tower (settings). Tap a place to enter it; the map takes the colours of your style.",
+        "At the top you find your portrait and \"Continue\", which reopens the last page. If you prefer, in Appearance you can choose \"Home as a list\"."
+      ]
+    },
+    {
+      "version": "0.59.0",
+      "date": "2026-12-08",
+      "it": [
+        "Nuovo Compendio: la Biblioteca con la ricerca su tutto e le categorie; gli incantesimi come carte colorate per scuola (o in elenco), con filtri, ordine, preferiti e il segno NEW sulle voci mai aperte.",
+        "Tocca una carta per girarla e leggerla a schermo intero; scorri di lato per passare alla voce successiva."
+      ],
+      "en": [
+        "New Compendium: the Library with search across everything and categories; spells as cards coloured by school (or as a list), with filters, sorting, favourites and a NEW mark on entries you have never opened.",
+        "Tap a card to flip it and read it full screen; swipe sideways to move to the next entry."
+      ]
+    },
+    {
+      "version": "0.58.0",
+      "date": "2026-12-08",
+      "it": [
+        "Arriva Lucien, la mascotte di Atlas: alla prima apertura ti accoglie con una breve guida (si rivede da Informazioni) e lascia qualche suggerimento, una volta sola.",
+        "In Impostazioni > Gameplay puoi spegnere i suggerimenti di Lucien o farli tornare."
+      ],
+      "en": [
+        "Meet Lucien, Atlas's mascot: the first time you open the app he welcomes you with a short guide (you can see it again from Information) and leaves a few tips, only once.",
+        "In Settings > Gameplay you can turn Lucien's tips off or bring them back."
+      ]
+    },
+    {
+      "version": "0.57.0",
+      "date": "2026-12-08",
+      "it": [
+        "Testi più leggibili: in tutti gli stili i testi principali hanno il contrasto più alto consigliato (AAA). Le card hanno un fondo pieno e lo sfondo animato si vede tra una card e l'altra."
+      ],
+      "en": [
+        "More readable text: in every style the main texts have the highest recommended contrast (AAA). Cards have a solid background and the animated background shows between cards."
+      ]
+    },
+    {
+      "version": "0.56.0",
+      "date": "2026-12-08",
+      "it": [
+        "Registrazione: ogni errore compare sotto il suo campo e la password accetta qualunque carattere.",
+        "L'informativa privacy nell'app ha lo stesso aspetto della pagina pubblica, con il pulsante per aprirla.",
+        "Nel tema chiaro le scene degli stili si vedono meglio; le scene restano fluide anche sui telefoni meno potenti.",
+        "Le condizioni del compendio hanno le loro icone."
+      ],
+      "en": [
+        "Sign-up: each error appears under its own field and the password accepts any character.",
+        "The privacy notice in the app looks like the public page, with a button to open it.",
+        "In the light theme the style scenes are easier to see; the scenes stay smooth on less powerful phones too.",
+        "Compendium conditions have their own icons."
+      ]
+    },
+    {
+      "version": "0.55.1",
+      "date": "2026-12-08",
+      "it": [
+        "Accessibilità: con la tavolozza per protanopia e deuteranopia nel tema chiaro, successo, errore e avviso si leggono meglio e si distinguono di più; con l'acromatopsia nel tema scuro l'errore è più chiaro."
+      ],
+      "en": [
+        "Accessibility: with the protanopia and deuteranopia palette in the light theme, success, error and warning are easier to read and to tell apart; with achromatopsia in the dark theme the error colour is lighter."
+      ]
+    },
+    {
+      "version": "0.55.0",
+      "date": "2026-12-08",
+      "it": [
+        "Nel tema chiaro le icone degli incantesimi e degli oggetti hanno una versione più scura, che si legge bene su tutti gli stili.",
+        "Modalità sviluppatore: nuova pagina \"Prova icone e contrasti\" per controllare card, colori e icone con lo stile scelto."
+      ],
+      "en": [
+        "In the light theme, spell and item icons have a darker version that reads well on every style.",
+        "Developer mode: new \"Icon and contrast check\" page to check cards, colours and icons with the chosen style."
+      ]
+    },
+    {
+      "version": "0.54.1",
+      "date": "2026-12-08",
+      "it": [
+        "Testi più leggibili in tutti gli stili: le card hanno un fondo più pieno (l'animazione resta visibile tra una card e l'altra) e la scelta attiva ha una tinta più leggera. Nel tema chiaro i colori di successo, errore, avviso e oro sono un po' più scuri."
+      ],
+      "en": [
+        "Easier-to-read text in every style: cards have a fuller background (the animation stays visible between cards) and the active choice has a lighter tint. In the light theme the success, error, warning and gold colours are slightly darker."
+      ]
+    },
+    {
+      "version": "0.54.0",
+      "date": "2026-12-08",
+      "it": [
+        "Ultimi stili in Aspetto: Paladino (aura e scudo), Ranger (vento, bussola e frecce), Stregone (scaglie e magia selvaggia) e Warlock (fuochi fatui e occhio). Ora ci sono tutte e 12 le classi."
+      ],
+      "en": [
+        "Last styles in Appearance: Paladin (aura and shield), Ranger (wind, compass and arrows), Sorcerer (scales and wild magic) and Warlock (will-o'-wisps and eye). All 12 classes are now available."
+      ]
+    },
+    {
+      "version": "0.53.0",
+      "date": "2026-12-08",
+      "it": [
+        "Motore delle regole: tiri salvezza, attacchi con le armi, Percezione passiva e crescita dei trucchetti, sempre spiegati. Nuovi avvisi \"secondo le regole 2024…\" che non cambiano mai la scheda: il DM e il giocatore hanno l'ultima parola. La prova fissa usa ora la scheda vera di Lucien."
+      ],
+      "en": [
+        "Rules engine: saving throws, weapon attacks, passive Perception and cantrip scaling, always explained. New \"according to the 2024 rules…\" notices that never change the sheet: the DM and the player have the final say. The fixed regression test now uses Lucien’s real sheet."
+      ]
+    },
+    {
+      "version": "0.52.0",
+      "date": "2026-12-08",
+      "it": [
+        "Nuovi stili in Aspetto: Guerriero (acciaio e scintille), Ladro (fumo e lama), Mago (cerchio magico e rune) e Monaco (onde di calma)."
+      ],
+      "en": [
+        "New styles in Appearance: Fighter (steel and sparks), Rogue (smoke and blade), Wizard (magic circle and runes) and Monk (calm waves)."
+      ]
+    },
+    {
+      "version": "0.51.0",
+      "date": "2026-12-08",
+      "it": [
+        "Nuovi stili in Aspetto: Barbaro (braci e graffi), Bardo (onde e note), Chierico (raggi di luce) e Druido (rami e foglie). Ognuno cambia sfondo animato e colore d'accento, nel tema scuro e chiaro."
+      ],
+      "en": [
+        "New styles in Appearance: Barbarian (embers and claw marks), Bard (waves and notes), Cleric (rays of light) and Druid (vines and leaves). Each changes the animated background and accent colour, in dark and light theme."
+      ]
+    },
+    {
+      "version": "0.50.0",
+      "date": "2026-12-08",
+      "it": [
+        "Aspetto: \"Texture\" diventa \"Stile\". Pietra e Pergamena ora hanno uno sfondo che si muove piano (polvere, righe di scrittura), sempre dietro i contenuti; con \"Riduci animazioni\" resta fermo. Primo passo degli stili per classe."
+      ],
+      "en": [
+        "Appearance: \"Texture\" becomes \"Style\". Stone and Parchment now have a slowly moving background (dust, lines of writing), always behind the content; with \"Reduce motion\" it stays still. First step of the class styles."
+      ]
+    },
+    {
+      "version": "0.49.5",
+      "date": "2026-12-08",
+      "it": [
+        "Prototipo dei dadi 3D (modalità sviluppatore): il d6 ora è un cubo con i numeri su tutte le facce, il dado si ferma al centro e il risultato compare nel riquadro del tiro, con \"Tocca per chiudere\" piccolo e discreto."
+      ],
+      "en": [
+        "3D dice prototype (developer mode): the d6 is now a cube with numbers on every face, the die stops in the centre and the result appears in the roll box, with a small \"Tap to close\" hint."
+      ]
+    },
+    {
+      "version": "0.49.4",
+      "date": "2026-12-08",
+      "it": [
+        "Compendio: corretti due nomi italiani, \"Disco fluttuante\" e \"Piccolo rifugio\"."
+      ],
+      "en": [
+        "Compendium: fixed two Italian names, \"Disco fluttuante\" and \"Piccolo rifugio\"."
+      ]
+    },
+    {
+      "version": "0.49.3",
+      "date": "2026-12-08",
+      "it": [
+        "Pulsanti più leggibili: nel tema scuro il testo dei pulsanti azzurri è ora blu notte; nel tema chiaro alcuni colori (testi tenui, link, successo, avviso, oro) sono un filo più scuri."
+      ],
+      "en": [
+        "More readable buttons: in the dark theme blue buttons now have night-blue text; in the light theme some colours (muted text, links, success, warning, gold) are a touch darker."
+      ]
+    },
+    {
+      "version": "0.49.2",
+      "date": "2026-12-08",
+      "it": [
+        "Il tema e le altre preferenze ora passano dal vivo da un dispositivo all'altro: cambi il tema sul computer e dopo pochi secondi cambia anche sul telefono.",
+        "Spazio usato in Dati e privacy con la virgola (0,5 KB); aggiornata la domanda frequente sui dadi veri."
+      ],
+      "en": [
+        "Theme and other preferences now sync live between devices: change the theme on your computer and a few seconds later it changes on your phone too.",
+        "Space used in Data and privacy now uses your language’s decimal separator; updated the FAQ about real dice."
+      ]
+    },
+    {
+      "version": "0.49.1",
+      "date": "2026-12-08",
+      "it": [
+        "La pagina pubblica dell'informativa privacy ora ha lo stile di Atlas: logo, caratteri, texture, tema scuro e chiaro, comoda anche sul telefono."
+      ],
+      "en": [
+        "The public privacy policy page now has the Atlas look: logo, fonts, texture, dark and light theme, easy to read on phones too."
+      ]
+    },
+    {
+      "version": "0.49.0",
+      "date": "2026-12-08",
+      "it": [
+        "Preparati la lista del gruppo e il pacchetto privato del compendio (contenuti fuori SRD solo per il gruppo). Ancora spenti: si accendono quando il proprietario approva le regole di sicurezza."
+      ],
+      "en": [
+        "Prepared the group list and the private compendium pack (non-SRD content for the group only). Still off: they turn on when the owner approves the security rules."
+      ]
+    },
+    {
+      "version": "0.48.0",
+      "date": "2026-12-08",
+      "it": [
+        "Motore delle regole, terzo passo: le 15 condizioni del 2024 (avvelenato, prono, invisibile…) cambiano vantaggio, svantaggio, tiri salvezza e velocità. In modalità sviluppatore si provano nel tiro di prova."
+      ],
+      "en": [
+        "Rules engine, third step: the 15 conditions of 2024 (poisoned, prone, invisible…) change advantage, disadvantage, saving throws and speed. In developer mode you can try them in the test roll."
+      ]
+    },
+    {
+      "version": "0.47.0",
+      "date": "2026-12-08",
+      "it": [
+        "Revisione del compendio (per ora solo per il proprietario): ogni voce si controlla una alla volta, con Approva o Da correggere e una nota. Nella scheda, finché manca il testo italiano, compare quello inglese ufficiale.",
+        "Nuova domanda frequente: dove trovo incantesimi e condizioni."
+      ],
+      "en": [
+        "Compendium review (owner only for now): each entry is checked one at a time, with Approve or To fix plus a note. Until the Italian text is ready, the card shows the official English one.",
+        "New FAQ: where to find spells and conditions."
+      ]
+    },
+    {
+      "version": "0.46.0",
+      "date": "2026-12-08",
+      "it": [
+        "Nasce il compendio: 336 incantesimi e 15 condizioni dell'SRD 5.2 dentro l'app (ancora in revisione, quindi non visibili), ricerca in italiano e inglese anche con errori di battitura, aggiornamenti automatici controllati."
+      ],
+      "en": [
+        "The compendium is born: 336 spells and 15 conditions from the SRD 5.2 inside the app (still under review, so not visible yet), search in Italian and English even with typos, verified automatic updates."
+      ]
+    },
+    {
+      "version": "0.45.0",
+      "date": "2026-12-08",
+      "it": [
+        "Motore delle regole, secondo passo: danni e colpi critici, resistenze e vulnerabilità, punti ferita, tiri contro la morte, riposi. Ancora senza schermate: arrivano con la scheda del personaggio."
+      ],
+      "en": [
+        "Rules engine, second step: damage and critical hits, resistances and vulnerabilities, hit points, death saves, rests. No screens yet: they come with the character sheet."
+      ]
+    },
+    {
+      "version": "0.44.0",
+      "date": "2026-12-08",
+      "it": [
+        "Motore delle regole, primo passo: caratteristiche, prova con il d20, vantaggio e svantaggio, successo e fallimento con la CD (anche nascosta). Per ora si prova solo in modalità sviluppatore."
+      ],
+      "en": [
+        "Rules engine, first step: ability scores, d20 tests, advantage and disadvantage, success and failure against a DC (even hidden). For now only in developer mode."
+      ]
+    },
+    {
+      "version": "0.43.3",
+      "date": "2026-12-08",
+      "it": [
+        "Registrate le decisioni sul compendio, sul motore delle regole e sull'identità di Atlas."
+      ],
+      "en": [
+        "Recorded the decisions on the compendium, the rules engine and Atlas's identity."
+      ]
+    },
+    {
+      "version": "0.43.2",
+      "date": "2026-12-08",
+      "it": [
+        "Più controlli automatici sulle basi dell'app (ricordami, modalità dei dadi, tutti i tipi di dado).",
+        "Due proposte da approvare: il database del compendio e il piano del motore delle regole."
+      ],
+      "en": [
+        "More automatic checks on the app basics (remember me, dice mode, every die type).",
+        "Two proposals to approve: the compendium database and the rules engine plan."
+      ]
+    },
+    {
+      "version": "0.43.1",
+      "date": "2026-12-08",
+      "it": [
+        "Lettori di schermo: il ritratto ha il suo nome; loghi e immagini decorative non vengono più letti inutilmente."
+      ],
+      "en": [
+        "Screen readers: the portrait has its own name; logos and decorative images are no longer read out needlessly."
+      ]
+    },
+    {
+      "version": "0.43.0",
+      "date": "2026-12-07",
+      "it": [
+        "Modalità sviluppatore: prototipo di dadi 3D disegnati che rotolano su tutto lo schermo e si fermano sul risultato (d6 e d20). Il lancio normale non cambia."
+      ],
+      "en": [
+        "Developer mode: prototype of drawn 3D dice that roll across the whole screen and stop on the result (d6 and d20). The normal roll does not change."
+      ]
+    },
+    {
+      "version": "0.42.0",
+      "date": "2026-12-07",
+      "it": [
+        "L'informativa privacy è pubblica su atlaslantern.web.app/privacy: si legge senza account, in italiano e in inglese.",
+        "Informativa aggiornata: accesso con Discord, protezione reCAPTCHA del sito e funzioni del server."
+      ],
+      "en": [
+        "The privacy notice is public at atlaslantern.web.app/privacy: readable without an account, in Italian and English.",
+        "Notice updated: Discord sign-in, reCAPTCHA protection of the website and server functions."
+      ]
+    },
+    {
+      "version": "0.41.0",
+      "date": "2026-12-07",
+      "it": [
+        "Il sito è protetto da Firebase App Check: controlla in modo invisibile che le richieste arrivino da Atlas.",
+        "La texture dello sfondo ora c'è anche in Home, Personaggi, Campagne e Compendio.",
+        "Nuova icona per \"Su questo dispositivo\", diversa da quella del Cestino.",
+        "Accesso con Google pronto per l'app Android."
+      ],
+      "en": [
+        "The website is protected by Firebase App Check: it invisibly checks that requests come from Atlas.",
+        "The background texture is now also on Home, Characters, Campaigns and Compendium.",
+        "New icon for \"On this device\", different from the Trash one.",
+        "Google sign-in ready for the Android app."
+      ]
+    },
+    {
+      "version": "0.40.1",
+      "date": "2026-12-07",
+      "it": [
+        "Daltonismo e alto contrasto ora cambiano anche pulsanti, interruttori, campi e messaggi di errore; l'acromatopsia toglie davvero tutti i colori.",
+        "Nuove icone per elimina account, modalità principiante, termini, cestino, backup, importa, aggiornamenti e suggerimenti.",
+        "Loghi ufficiali di Google e Discord nei pulsanti di accesso e in Metodi di accesso."
+      ],
+      "en": [
+        "Colour blindness and high contrast now also change buttons, switches, fields and error messages; achromatopsia really removes all colours.",
+        "New icons for delete account, beginner mode, terms, trash, backup, import, updates and suggestions.",
+        "Official Google and Discord logos in the sign-in buttons and in Sign-in methods."
+      ]
+    },
+    {
+      "version": "0.40.0",
+      "date": "2026-12-04",
+      "it": [
+        "Le tue preferenze (lingua, aspetto, accessibilità, gameplay, avvisi e modalità dei dadi) si salvano sul tuo account: le ritrovi su ogni dispositivo.",
+        "Navigazione, vibrazione, suoni e storico dei tiri restano su ogni dispositivo.",
+        "Dati e privacy e Domande frequenti spiegano cosa si salva e dove."
+      ],
+      "en": [
+        "Your preferences (language, appearance, accessibility, gameplay, alerts and dice mode) are saved to your account: you find them on every device.",
+        "Navigation, vibration, sounds and roll history stay on each device.",
+        "Data and privacy and the FAQ explain what is saved and where."
+      ]
+    },
+    {
+      "version": "0.39.0",
+      "date": "2026-12-04",
+      "it": [
+        "Notifiche: nuove pagine Vibrazione e Suoni, con un interruttore per ogni tipo (critico, fallimento critico, danni subiti, pulsanti) e il pulsante «Prova».",
+        "Ogni tipo ha una vibrazione riconoscibile; su computer la pagina dice se la vibrazione non è disponibile.",
+        "Suoni spenti di base: le scelte si salvano già, i suoni arriveranno con i file audio."
+      ],
+      "en": [
+        "Notifications: new Vibration and Sounds pages, with a switch for each type (critical, critical failure, damage taken, buttons) and a «Try» button.",
+        "Each type has a recognizable vibration; on computers the page tells you if vibration is not available.",
+        "Sounds off by default: choices are already saved, sounds will come with the audio files."
+      ]
+    },
+    {
+      "version": "0.38.0",
+      "date": "2026-12-04",
+      "it": [
+        "Aspetto e Accessibilità: anteprima con Conferma e Annulla, le modifiche valgono solo dopo Conferma.",
+        "Accessibilità: prova del daltonismo con i simboli accanto a ogni colore.",
+        "Impostazioni riordinate: nuove icone su ogni riga, voci chiuse all'apertura, niente doppioni; Distanze e Pesi in Gameplay, Formato della data in Aspetto.",
+        "Lingua: campo Cerca; al primo avvio la lingua del telefono (italiano o inglese, altrimenti inglese).",
+        "Verifica dell'email: si vede l'indirizzo, si può correggere e gli errori mostrano il codice.",
+        "Rimani connesso vale per tutti i metodi di accesso; barra in basso sul computer corretta; texture più netta."
+      ],
+      "en": [
+        "Appearance and Accessibility: preview with Confirm and Cancel, changes apply only after Confirm.",
+        "Accessibility: color-blindness test with symbols next to every color.",
+        "Settings reorganized: new icons on every row, items closed when opened, no duplicates; Distances and Weights in Gameplay, Date format in Appearance.",
+        "Language: Search field; on first launch the phone's language (Italian or English, otherwise English).",
+        "Email verification: the address is shown, it can be corrected and errors show their code.",
+        "Stay signed in works for every sign-in method; bottom bar on computer fixed; sharper texture."
+      ]
+    },
+    {
+      "version": "0.37.0",
+      "date": "2026-12-04",
+      "it": [
+        "Accesso con Discord, Esci da tutti i dispositivi e Biografia del profilo ora attivi.",
+        "Eliminando l'account si cancellano anche le preferenze e lo storico dei tiri su questo dispositivo.",
+        "Dopo un cambio email il profilo usa subito l'indirizzo nuovo.",
+        "Il sito non scarica più nulla dai server di Google per disegnare l'app."
+      ],
+      "en": [
+        "Discord sign-in, Sign out of all devices and profile Bio are now active.",
+        "Deleting your account also clears preferences and roll history on this device.",
+        "After an email change the profile uses the new address right away.",
+        "The website no longer downloads anything from Google servers to draw the app."
+      ]
+    },
+    {
+      "version": "0.36.1",
+      "date": "2026-12-04",
+      "it": [
+        "Logo: nella scritta ATLAS la A è senza barra (Λ), come nel marchio.",
+        "Android: corretta una libreria di accesso che impediva di creare il pacchetto per il Play Store."
+      ],
+      "en": [
+        "Logo: in the ATLAS wordmark the A has no crossbar (Λ), as in the brand mark.",
+        "Android: fixed a sign-in library that prevented building the Play Store package."
+      ]
+    },
+    {
+      "version": "0.36.0",
+      "date": "2026-12-04",
+      "it": [
+        "Modalità sviluppatore preparata: si chiederà con 7 tocchi sul logo in Informazioni, solo per il team (controllo sul server, in arrivo)."
+      ],
+      "en": [
+        "Developer mode prepared: it will be requested with 7 taps on the logo in Information, team only (server check, coming soon)."
+      ]
+    },
+    {
+      "version": "0.35.0",
+      "date": "2026-12-04",
+      "it": [
+        "Informazioni: versione con la data, Domande frequenti e Contatti.",
+        "Crediti completi: SRD 5.2 (CC-BY-4.0), dadi 3D, caratteri; AtlasLantern non è affiliata con Wizards of the Coast.",
+        "Segnala un problema, un'idea o un problema di sicurezza: scrivi nel modulo e si prepara l'email."
+      ],
+      "en": [
+        "Information: version with date, Frequently asked questions and Contact.",
+        "Full credits: SRD 5.2 (CC-BY-4.0), 3D dice, fonts; AtlasLantern is not affiliated with Wizards of the Coast.",
+        "Report a problem, an idea or a security issue: write in the form and the email is prepared."
+      ]
+    },
+    {
+      "version": "0.34.0",
+      "date": "2026-12-03",
+      "it": [
+        "Permessi: per foto, fotocamera, notifiche e vibrazione vedi lo stato e a cosa servono.",
+        "Sul sito lo stato è quello vero del browser; nell'app c'è \"Apri impostazioni del dispositivo\"."
+      ],
+      "en": [
+        "Permissions: for photos, camera, notifications and vibration you see the status and what they are for.",
+        "On the website the status comes from your browser; in the app there is \"Open device settings\"."
+      ]
+    },
+    {
+      "version": "0.33.0",
+      "date": "2026-12-03",
+      "it": [
+        "Dati e privacy: \"Cosa salviamo e dove\" spiegato in parole semplici.",
+        "Esporta i miei dati: un file con account, profilo e scelte di questo dispositivo.",
+        "Su questo dispositivo: connessione (sul sito), spazio usato e \"Svuota cache\".",
+        "Termini d'uso, compendio offline e cestino: in arrivo."
+      ],
+      "en": [
+        "Data and privacy: \"What we store and where\" explained in plain words.",
+        "Export my data: a file with your account, profile and the choices on this device.",
+        "On this device: connection (on the website), space used and \"Clear cache\".",
+        "Terms of use, offline compendium and trash: coming soon."
+      ]
+    },
+    {
+      "version": "0.32.0",
+      "date": "2026-12-03",
+      "it": [
+        "Notifiche: nuova pagina con gli avvisi nell'app (Novità dopo un aggiornamento, attivabili o no).",
+        "Sul sito: avviso \"Nuova versione disponibile\" con il pulsante Ricarica quando torni sulla scheda.",
+        "Notifiche push in arrivo con le campagne; le email di sicurezza arrivano sempre."
+      ],
+      "en": [
+        "Notifications: new page with in-app notices (What's new after an update, on or off).",
+        "On the website: \"New version available\" notice with a Reload button when you come back to the tab.",
+        "Push notifications coming with campaigns; security emails always arrive."
+      ]
+    },
+    {
+      "version": "0.31.0",
+      "date": "2026-12-03",
+      "it": [
+        "Gameplay: animazione dei dadi 3D o 2D veloce; il dettaglio del tiro è sempre visibile (14 + 5 = 19).",
+        "Dadi: bagliore sul critico e scossa sul fallimento critico, con icona e scritta; fermi con \"Riduci animazioni\".",
+        "Nel tiro puoi scegliere di usare il dado fisico solo per quella volta; vibrazione attivabile.",
+        "Storico dei tiri sul dispositivo con \"Cancella storico\"; conferma prima di applicare danni o effetti."
+      ],
+      "en": [
+        "Gameplay: 3D or fast 2D dice animation; the roll detail is always visible (14 + 5 = 19).",
+        "Dice: glow on a critical and shake on a critical failure, with icon and label; still with \"Reduce motion\".",
+        "When rolling you can use your physical die just for that roll; vibration can be turned on or off.",
+        "Roll history on your device with \"Clear history\"; confirmation before applying damage or effects."
+      ]
+    },
+    {
+      "version": "0.30.0",
+      "date": "2026-12-03",
+      "it": [
+        "Accessibilità: tavolozza per il daltonismo (protanopia, deuteranopia, tritanopia, acromatopsia), i simboli restano accanto ai colori.",
+        "Accessibilità: alto contrasto per testi e bordi; si attiva anche se è acceso sul dispositivo.",
+        "Lettori di schermo: etichette per il pulsante della password, il dado bloccato e le modalità dei dadi."
+      ],
+      "en": [
+        "Accessibility: color-blind palette (protanopia, deuteranopia, tritanopia, achromatopsia); symbols stay next to colors.",
+        "Accessibility: high contrast for texts and borders; it also turns on when your device has it on.",
+        "Screen readers: labels for the password button, the locked die and the dice modes."
+      ]
+    },
+    {
+      "version": "0.29.0",
+      "date": "2026-12-03",
+      "it": [
+        "Aspetto: nuova texture dello sfondo (pergamena, pietra o nessuna), attiva di base.",
+        "Aspetto e Accessibilità: anteprima dal vivo in cima, cambia appena tocchi un'opzione."
+      ],
+      "en": [
+        "Appearance: new background texture (parchment, stone or none), on by default.",
+        "Appearance and Accessibility: live preview at the top, it changes as soon as you tap an option."
+      ]
+    },
+    {
+      "version": "0.28.0",
+      "date": "2026-12-03",
+      "it": [
+        "Lingua: scegli metri o piedi, chilogrammi o libbre e il formato della data (gg/mm/aaaa, mm/dd/yyyy o aaaa-mm-gg).",
+        "Le date dell'app seguono il formato scelto."
+      ],
+      "en": [
+        "Language: choose metres or feet, kilograms or pounds and the date format (dd/mm/yyyy, mm/dd/yyyy or yyyy-mm-dd).",
+        "Dates in the app follow the chosen format."
+      ]
+    },
+    {
+      "version": "0.27.2",
+      "date": "2026-12-03",
+      "it": [
+        "Profilo: nuove voci Biografia (massimo 150 caratteri), Personaggio principale e Anteprima del profilo, per ora \"in arrivo\"."
+      ],
+      "en": [
+        "Profile: new Bio (up to 150 characters), Main character and Profile preview entries, \"coming soon\" for now."
+      ]
+    },
+    {
+      "version": "0.27.1",
+      "date": "2026-12-03",
+      "it": [
+        "Preparato l'accesso con Discord e \"Esci da tutti i dispositivi\": si accenderanno quando il servizio sul server sarà pubblicato."
+      ],
+      "en": [
+        "Discord sign-in and \"Sign out of all devices\" are ready: they will switch on once the server service is published."
+      ]
+    },
+    {
+      "version": "0.27.0",
+      "date": "2026-12-03",
+      "it": [
+        "Account: puoi cambiare email (con un link di conferma al nuovo indirizzo).",
+        "Account: nuova sezione \"Metodi di accesso\" per aggiungere o togliere email e password o Google (mai l'ultimo).",
+        "Account: in alto la data di creazione e l'ultimo accesso.",
+        "Errori dell'account mostrati nel riquadro comune, con il motivo e cosa fare."
+      ],
+      "en": [
+        "Account: you can change your email (with a confirmation link sent to the new address).",
+        "Account: new \"Sign-in methods\" section to add or remove email and password or Google (never the last one).",
+        "Account: creation date and last sign-in at the top.",
+        "Account errors shown in the shared box, with the reason and what to do."
+      ]
+    },
+    {
+      "version": "0.26.0",
+      "date": "2026-12-03",
+      "it": [
+        "Impostazioni nel nuovo ordine, con le nuove voci Accessibilità e Permessi nel menu principale.",
+        "Campo di ricerca in cima alle impostazioni: trova le voci anche senza accenti.",
+        "Nuovo pulsante \"Ripristina impostazioni predefinite\" (lingua, account e profilo restano come sono).",
+        "Il carattere per la dislessia ora è in Accessibilità."
+      ],
+      "en": [
+        "Settings in the new order, with the new Accessibility and Permissions entries in the main menu.",
+        "Search field at the top of the settings: it finds entries even without accents.",
+        "New \"Restore default settings\" button (language, account and profile stay as they are).",
+        "The dyslexia-friendly font is now under Accessibility."
+      ]
+    },
+    {
+      "version": "0.25.1",
+      "date": "2026-12-03",
+      "it": [
+        "Preparate le 391 icone degli incantesimi: si vedranno con il compendio."
+      ],
+      "en": [
+        "The 391 spell icons are ready: they will show up with the compendium."
+      ]
+    },
+    {
+      "version": "0.25.0",
+      "date": "2026-12-03",
+      "it": [
+        "Nuova animazione di caricamento: le punte della bussola si accendono una dopo l'altra e la lanterna prende fuoco. Compare solo se l'attesa supera mezzo secondo.",
+        "Schermata di avvio con il simbolo di Atlas, sul sito e su Android.",
+        "Aspetto → \"Riduci animazioni\" ora funziona: vale anche se è già attivo sul dispositivo."
+      ],
+      "en": [
+        "New loading animation: the compass points light up one after another and the lantern catches fire. It only appears if the wait is longer than half a second.",
+        "Startup screen with the Atlas symbol, on the website and on Android.",
+        "Appearance → \"Reduce motion\" now works: it also applies when it is already on in the device settings."
+      ]
+    },
+    {
+      "version": "0.24.5",
+      "date": "2026-12-03",
+      "it": [
+        "Nuovo logo di Atlas (bussola e lanterna): icona dell'app sul sito, su Android e su Windows, in alto nella barra laterale, nella Home e in Informazioni, con il motto \"Accendi la lanterna: l'avventura ti aspetta.\"",
+        "Nome breve dell'app: Atlas."
+      ],
+      "en": [
+        "New Atlas logo (compass and lantern): app icon on the website, Android and Windows, at the top of the side bar, on the Home page and in Information, with the motto \"Light the lantern: adventure awaits.\"",
+        "Short app name: Atlas."
+      ]
+    },
+    {
+      "version": "0.24.4",
+      "date": "2026-12-03",
+      "it": [
+        "Lavoro interno sui dadi: misure e stili dal tema, file più piccoli. In \"Scegli il dado\" gli angoli sono uguali al resto dell'app."
+      ],
+      "en": [
+        "Internal work on the dice: sizes and styles from the theme, smaller files. In \"Choose your die\" the corners now match the rest of the app."
+      ]
+    },
+    {
+      "version": "0.24.3",
+      "date": "2026-12-03",
+      "it": [
+        "Lavoro interno sui dadi: tolti 28 file vuoti o mai usati. Nessun cambiamento visibile."
+      ],
+      "en": [
+        "Internal work on the dice: removed 28 empty or never-used files. No visible changes."
+      ]
+    },
+    {
+      "version": "0.24.2",
+      "date": "2026-12-03",
+      "it": [
+        "Nuovo carattere per tutti i testi: Alegreya, in stile libro antico. I titoli restano in Cinzel; con il carattere per la dislessia attivo tutto è in Lexend. I numeri sono scritti tutti della stessa altezza, per leggerli meglio."
+      ],
+      "en": [
+        "New font for all texts: Alegreya, with an old-book look. Titles stay in Cinzel; with the dyslexia font on, everything is in Lexend. Numbers all have the same height, so they are easier to read."
+      ]
+    },
+    {
+      "version": "0.24.1",
+      "date": "2026-12-03",
+      "it": [
+        "Nuove icone disegnate per AtlasLantern nella navigazione e nelle impostazioni, colorate come il resto dell'app (anche nel tema chiaro)."
+      ],
+      "en": [
+        "New icons designed for AtlasLantern in the navigation and the settings, coloured like the rest of the app (light theme too)."
+      ]
+    },
+    {
+      "version": "0.24.0",
+      "date": "2026-12-03",
+      "it": [
+        "Su tablet e computer la barra laterale resta sempre visibile, anche nelle sottopagine delle impostazioni e in \"Scegli il dado\".",
+        "Nuova scelta in Aspetto → Navigazione (solo tablet e computer): barra laterale oppure barra in basso."
+      ],
+      "en": [
+        "On tablets and computers the side bar always stays visible, also in the settings subpages and in \"Choose your die\".",
+        "New choice in Appearance → Navigation (tablets and computers only): side bar or bottom bar."
+      ]
+    },
+    {
       "version": "0.23.0",
       "date": "2026-12-02",
       "it": [

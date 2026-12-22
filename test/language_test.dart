@@ -12,17 +12,28 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  test('localeFromCode: solo it/en, altrimenti italiano', () {
+  test('localeFromCode: solo it/en, altrimenti inglese (04/12/2026)', () {
     expect(localeFromCode('en'), const Locale('en'));
     expect(localeFromCode('it'), const Locale('it'));
-    expect(localeFromCode(null), const Locale('it'));
-    expect(localeFromCode('fr'), const Locale('it'));
+    expect(localeFromCode(null), const Locale('en'));
+    expect(localeFromCode('fr'), const Locale('en'));
+  });
+
+  test('primo avvio: lingua del dispositivo se it/en, poi vale la scelta salvata', () async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = LocalSettingsStorage();
+    expect(await loadSavedLanguage(storage, deviceCode: 'it'), const Locale('it'));
+    expect(await loadSavedLanguage(storage, deviceCode: 'de'), const Locale('en'));
+    SharedPreferences.setMockInitialValues({'flutter.app_language': 'it'});
+    expect(await loadSavedLanguage(LocalSettingsStorage(), deviceCode: 'en'), const Locale('it'));
   });
 
   test('la scelta si salva e si rilegge all\'avvio', () async {
     SharedPreferences.setMockInitialValues({});
     final container = ProviderContainer();
     addTearDown(container.dispose);
+    expect(container.read(languageProvider), const Locale('en'));
+    await container.read(languageProvider.notifier).setLanguage('it');
     expect(container.read(languageProvider), const Locale('it'));
     await container.read(languageProvider.notifier).setLanguage('en');
     expect(container.read(languageProvider), const Locale('en'));
@@ -33,6 +44,8 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(
       ProviderScope(
+        // Si parte dall'italiano (come un dispositivo in italiano).
+        overrides: [initialLanguageProvider.overrideWithValue(const Locale('it'))],
         child: Consumer(
           builder: (context, ref, _) => MaterialApp(
             locale: ref.watch(languageProvider),

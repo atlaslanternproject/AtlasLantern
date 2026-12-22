@@ -2,7 +2,7 @@
 
 **Stato: APPROVATO Cinzel il 02/12/2026, applicato nella v0.23.0** (titoli `pageTitle` e `cardTitle`, con `.withTitleFont(context)`).
 
-Anteprima accanto al carattere attuale: `Desktop\AtlasLantern_v2\risorse\anteprime_caratteri\anteprima_titoli.png` (fuori da Git).
+Anteprima accanto al carattere attuale: `Documents\Progetti\AtlasLantern_v2\risorse\anteprime_caratteri\anteprima_titoli.png` (fuori da Git).
 Il testo normale resta com'è (Roboto, o Lexend se attivo).
 
 | Carattere | Stile | Leggibilità | Pro | Contro |

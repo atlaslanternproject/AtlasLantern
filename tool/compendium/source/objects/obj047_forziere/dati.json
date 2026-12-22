@@ -1,0 +1,17 @@
+{
+ "id": "OBJ047",
+ "slug": "item.chest",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "container",
+  "priceCp": 500,
+  "weightLb": 25,
+  "consumable": false,
+  "attunement": false,
+  "capacity": {
+   "cubicFt": 12
+  }
+ },
+ "links": []
+}

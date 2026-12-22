@@ -1,0 +1,17 @@
+{
+ "id": "OBJ016",
+ "slug": "item.jug",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "container",
+  "priceCp": 2,
+  "weightLb": 4,
+  "consumable": false,
+  "attunement": false,
+  "capacity": {
+   "gallons": 1
+  }
+ },
+ "links": []
+}

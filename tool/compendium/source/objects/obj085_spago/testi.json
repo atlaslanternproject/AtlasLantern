@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Spago",
+  "en": "String"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Una matassa di spago è lunga 3 metri. Come azione di Utilizzo, il personaggio può utilizzarlo per stringere un nodo.",
+  "en": "String is 10 feet long. You can tie a knot in it as a Utilize action."
+ }
+}

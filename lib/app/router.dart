@@ -14,6 +14,8 @@ import '../features/auth/presentation/pages/verify_email_page.dart';
 import '../features/auth/providers/access_provider.dart';
 import '../features/home/presentation/pages/home_page.dart';
 import 'app_routes.dart';
+import 'compendium_routes.dart';
+import 'main_shell.dart';
 import 'settings_routes.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -51,12 +53,22 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.createUsername,
         builder: (context, state) => const CreateUsernamePage(),
       ),
-      GoRoute(
-        path: AppRoutes.home,
-        builder: (context, state) => const HomePage(),
+      // Pagine dopo l'accesso dentro la cornice comune con la navigazione
+      // (main_shell.dart): su tablet e computer la barra laterale resta sempre.
+      ShellRoute(
+        builder: (context, state, child) =>
+            MainShell(location: state.uri.path, child: child),
+        routes: [
+          GoRoute(
+            path: AppRoutes.home,
+            builder: (context, state) => const HomePage(),
+          ),
+          // Sottopagine delle impostazioni: settings_routes.dart.
+          ...settingsRoutes,
+          // Categorie del compendio: compendium_routes.dart (Q11-3).
+          ...compendiumRoutes,
+        ],
       ),
-      // Sottopagine delle impostazioni: settings_routes.dart.
-      ...settingsRoutes,
     ],
   );
 

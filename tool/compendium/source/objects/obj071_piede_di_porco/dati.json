@@ -1,0 +1,14 @@
+{
+ "id": "OBJ071",
+ "slug": "item.crowbar",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 200,
+  "weightLb": 5,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

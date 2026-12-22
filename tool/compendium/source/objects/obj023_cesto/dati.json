@@ -1,0 +1,18 @@
+{
+ "id": "OBJ023",
+ "slug": "item.basket",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "container",
+  "priceCp": 40,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false,
+  "capacityLb": 40,
+  "capacity": {
+   "cubicFt": 2
+  }
+ },
+ "links": []
+}

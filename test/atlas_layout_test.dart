@@ -68,7 +68,7 @@ void main() {
       )));
       expect(find.byType(AtlasBottomBar), bottom ? findsOneWidget : findsNothing);
       expect(find.byType(AtlasSideBar), bottom ? findsNothing : findsOneWidget);
-      expect(find.text('Impostazioni'), findsOneWidget);
+      expect(find.text('Torre'), findsOneWidget);
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     });
   }
@@ -81,7 +81,7 @@ void main() {
     await tester.pumpAndSettle();
     final card = tester.getRect(find.text('Account'));
     expect(card.left, greaterThanOrEqualTo((1440 - 840) / 2));
-    final title = tester.getTopLeft(find.text('Impostazioni'));
+    final title = tester.getTopLeft(find.text('Torre · Impostazioni'));
     expect(title.dx, greaterThanOrEqualTo((1440 - 840) / 2),
         reason: 'titolo allineato con l\'elenco');
   });

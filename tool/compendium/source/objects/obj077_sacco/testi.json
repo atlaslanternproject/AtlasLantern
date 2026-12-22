@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Sacco",
+  "en": "Sack"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Un sacco può contenere fino a 15 chilogrammi all'interno di 1 cubo con spigolo di 30 centimetri.",
+  "en": "A Sack holds up to 30 pounds within 1 cubic foot."
+ }
+}

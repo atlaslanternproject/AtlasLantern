@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Brocca",
+  "en": "Jug"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Una brocca ha una capacità di 4 litri.",
+  "en": "A Jug holds up to 1 gallon."
+ }
+}

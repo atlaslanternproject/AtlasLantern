@@ -1,5 +1,4 @@
 // Sceglie il disegno giusto per il tipo di dado (d4...d20).
-// Dadi: modulo da riordinare nel "Riordino dadi" (qui solo commenti).
 import 'package:flutter/material.dart';
 import '../../theme/atlas_palette.dart';
 import '../d4/d4_widget.dart';

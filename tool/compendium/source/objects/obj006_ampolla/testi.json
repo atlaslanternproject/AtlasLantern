@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Ampolla",
+  "en": "Flask"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Un'ampolla ha una capacità di 0,5 litri.",
+  "en": "A Flask holds up to 1 pint."
+ }
+}

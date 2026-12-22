@@ -1,7 +1,6 @@
 // Test della tipografia (Uniformità, sotto-passo 3): le misure dei testi vengono
 // solo da lib/core/theme/atlas_typography.dart (stili comuni).
 // Se fallisce: nel file indicato usare AtlasText.<stile> al posto di fontSize.
-// Eccezioni: i numeri dei dadi, calcolati nel modulo dei dadi (Riordino dadi).
 import 'dart:io';
 import 'package:atlaslantern_flutter/core/theme/atlas_typography.dart';
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
@@ -16,16 +15,15 @@ void main() {
     expect(AtlasText.body.fontSize, 16);
     expect(AtlasText.subtitle.fontSize, 14);
     expect(AtlasText.caption.fontSize, 11);
+    expect(AtlasText.sectionTitle.fontSize, 20);
+    expect(AtlasText.optionTitle.fontSize, 18);
+    expect(AtlasText.rollResult.fontSize, 42);
   });
 
   test('nessuna misura di testo scritta a mano fuori dal tema', () {
     const allowed = [
       'lib/core/theme/',
       'lib/l10n/',
-      'dice_theme.dart',
-      'dice_selector_dialog.dart',
-      'dice_mode_selector.dart',
-      'dice_test_section.dart',
     ];
     final offenders = <String>[];
     for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
@@ -51,4 +49,13 @@ void main() {
       expect(style.fontSize, 26);
     });
   }
+
+  test('testo normale in Alegreya, Lexend vince su tutto, cifre allineate', () {
+    final normal = buildAppTheme();
+    expect(normal.textTheme.bodyMedium?.fontFamily, atlasBodyFont);
+    expect(buildAppTheme(fontFamily: atlasDyslexiaFont).textTheme.bodyMedium?.fontFamily,
+        atlasDyslexiaFont);
+    expect(normal.textTheme.bodyMedium?.fontFeatures,
+        contains(const FontFeature.liningFigures()));
+  });
 }

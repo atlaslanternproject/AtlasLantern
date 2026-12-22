@@ -1,0 +1,2709 @@
+{
+ "pack": "objects",
+ "source": "srd52",
+ "version": 7,
+ "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+ "entries": [
+  {
+   "id": "OBJ001",
+   "slug": "item.travelers_clothes",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Abiti da viaggiatore",
+    "en": "Traveler’s Clothes"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Clothes, Traveler’s"
+    ]
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 200,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Gli abiti da viaggiatore sono resistenti e progettati per sopportare svariati ambienti.",
+    "en": "Traveler’s Clothes are resilient garments designed for travel in various environments."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ002",
+   "slug": "item.fine_clothes",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Abiti eleganti",
+    "en": "Fine Clothes"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Clothes, Fine"
+    ]
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 1500,
+    "weightLb": 6,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Gli abiti eleganti sono realizzati con stoffe pregiate e decorati con dettagli raffinati. Alcuni eventi e luoghi consentono l'accesso solo a chi li indossa.",
+    "en": "Fine Clothes are made of expensive fabrics and adorned with expertly crafted details. Some events and locations admit only people wearing these clothes."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ003",
+   "slug": "item.tinderbox",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Acciarino e pietra focaia",
+    "en": "Tinderbox"
+   },
+   "aliases": {
+    "it": [
+     "Acciarino con pietra focaia"
+    ],
+    "en": []
+   },
+   "data": {
+    "category": "light",
+    "priceCp": 50,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Si tratta di un piccolo contenitore usato per accendere il fuoco, che contiene acciarino, pietra focaia e materiale combustibile (solitamente stracci essiccati e bagnati d'olio). Utilizzarlo per accendere una candela, una lampada, una lanterna, una torcia o qualunque altra cosa con sopra materiale infiammabile richiede un'azione bonus. Per accendere un fuoco di qualsiasi altro tipo è richiesto 1 minuto.",
+    "en": "A Tinderbox is a small container holding flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a Candle, Lamp, Lantern, or Torch—or anything else with exposed fuel—takes a Bonus Action. Lighting any other fire takes 1 minute."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ004",
+   "slug": "item.acid",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Acido",
+    "en": "Acid"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 2500,
+    "weightLb": 1,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume"
+   },
+   "text": {
+    "it": "Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di una fiala di acido. Può prendere di mira una creatura o un oggetto che egli è in grado di vedere entro 6 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti subirà 2d6 danni da acido.",
+    "en": "When you take the Attack action, you can replace one of your attacks with throwing a vial of Acid. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d6 Acid damage."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ005",
+   "slug": "item.holy_water",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Acqua santa",
+    "en": "Holy Water"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 2500,
+    "weightLb": 1,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume"
+   },
+   "text": {
+    "it": "Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di una ampolla di acqua santa verso una creatura che egli è in grado di vedere entro un raggio di 6 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti subirà 2d8 danni radiosi se è un immondo o un non morto.",
+    "en": "When you take the Attack action, you can replace one of your attacks with throwing a flask of Holy Water. Target one creature you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d8 Radiant damage if it is a Fiend or an Undead."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ006",
+   "slug": "item.flask",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Ampolla",
+    "en": "Flask"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 2,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "pints": 1
+    }
+   },
+   "text": {
+    "it": "Un'ampolla ha una capacità di 0,5 litri.",
+    "en": "A Flask holds up to 1 pint."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ007",
+   "slug": "item.antitoxin",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Antitossina",
+    "en": "Antitoxin"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 5000,
+    "weightLb": 0,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume"
+   },
+   "text": {
+    "it": "Come azione bonus, per evitare di essere avvelenato o interrompere tale condizione, il personaggio può bere una fiala di antitossina per ottenere vantaggio ai relativi tiri salvezza.",
+    "en": "As a Bonus Action, you can drink a vial of Antitoxin to gain Advantage on saving throws to avoid or end the Poisoned condition for 1 hour."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ008",
+   "slug": "item.portable_ram",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Ariete portatile",
+    "en": "Portable Ram"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Ram, Portable"
+    ]
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 400,
+    "weightLb": 35,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Un ariete portatile può essere usato per sfondare le porte e conferisce un bonus di +4 alla prova di Forza del personaggio. Un altro personaggio può aiutare il primo a usare l'ariete, nel qual caso quest'ultimo dispone di vantaggio alla prova.",
+    "en": "You can use a Portable Ram to break down doors. When doing so, you gain a +4 bonus to the Strength check. One other character can help you use the ram, giving you Advantage on this check."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ009",
+   "slug": "item.pole",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Asta",
+    "en": "Pole"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 5,
+    "weightLb": 7,
+    "consumable": false,
+    "attunement": false,
+    "lengthFt": 10
+   },
+   "text": {
+    "it": "Un'asta è lunga 3 metri. Il personaggio può usarla per toccare qualcosa a massimo 3 metri di distanza da sé. Se deve effettuare una prova di Forza (Atletica) come parte di un salto in alto o in lungo, può effettuarla con vantaggio sfruttando l'asta.",
+    "en": "A Pole is 10 feet long. You can use it to touch something up to 10 feet away. If you must make a Strength (Athletics) check as part of a High or Long Jump, you can use the Pole to vault, giving yourself Advantage on the check."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ010",
+   "slug": "item.climbers_kit",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Attrezzi da scalatore",
+    "en": "Climber’s Kit"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 2500,
+    "weightLb": 12,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Un kit da scalatore è composto da punte per stivali, guanti, chiodi da rocciatore e un'imbragatura. Come azione di Utilizzo, il personaggio può usare gli attrezzi da scalatore per ancorarsi; quando lo fa, non può cadere per più di 7,5 metri dal punto in cui si è ancorato e non può arrampicarsi per più di 7,5 metri dal quel punto senza disfare l'ancoraggio come azione bonus.",
+    "en": "A Climber’s Kit includes boot tips, gloves, pitons, and a harness. As a Utilize action, you can use the Climber’s Kit to anchor yourself; when you do, you can’t fall more than 25 feet from the anchor point, and you can’t move more than 25 feet from there without undoing the anchor as a Bonus Action."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ011",
+   "slug": "item.barrel",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Barile",
+    "en": "Barrel"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 200,
+    "weightLb": 70,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "gallons": 40,
+     "cubicFt": 4
+    }
+   },
+   "text": {
+    "it": "Un barile può contenere fino a 16 litri di liquido o 4 cubi con spigolo di 30 centimetri di merci essiccate.",
+    "en": "A Barrel holds up to 40 gallons of liquid or up to 4 cubic feet of dry goods."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ012",
+   "slug": "item.healers_kit",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Borsa del guaritore",
+    "en": "Healer’s Kit"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 500,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false,
+    "charges": 10,
+    "use": "charge"
+   },
+   "text": {
+    "it": "La borsa del guaritore è utilizzabile dieci volte. Come azione di Utilizzo, il personaggio può consumarne un uso per stabilizzare una creatura priva di sensi con 0 punti ferita senza dover effettuare una prova di Saggezza (Medicina).",
+    "en": "A Healer’s Kit has ten uses. As a Utilize action, you can expend one of its uses to stabilize an Unconscious creature that has 0 Hit Points without needing to make a Wisdom (Medicine) check."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ013",
+   "slug": "item.component_pouch",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Borsa per componenti",
+    "en": "Component Pouch"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 2500,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "bard",
+     "cleric",
+     "druid",
+     "paladin",
+     "ranger",
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ]
+   },
+   "text": {
+    "it": "Una borsa per componenti è impermeabile e piena di scompartimenti in cui sono conservate tutte le componenti materiali sfuse degli incantesimi del personaggio.",
+    "en": "A Component Pouch is watertight and filled with compartments that hold all the free Material components of your spells."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ014",
+   "slug": "item.pouch",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Borsa",
+    "en": "Pouch"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 50,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "capacityLb": 6,
+    "capacity": {
+     "cubicFt": 0.2
+    }
+   },
+   "text": {
+    "it": "Una borsa può contenere fino a 3 chilogrammi e 5 litri.",
+    "en": "A Pouch holds up to 6 pounds within one-fifth of a cubic foot."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ015",
+   "slug": "item.glass_bottle",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Bottiglia di vetro",
+    "en": "Glass Bottle"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Bottle, Glass"
+    ]
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 200,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "pints": 1.5
+    }
+   },
+   "text": {
+    "it": "Una bottiglia di vetro ha una capacità di 0,75 litri.",
+    "en": "A Glass Bottle holds up to 1½ pints."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ016",
+   "slug": "item.jug",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Brocca",
+    "en": "Jug"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 2,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "gallons": 1
+    }
+   },
+   "text": {
+    "it": "Una brocca ha una capacità di 4 litri.",
+    "en": "A Jug holds up to 1 gallon."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ017",
+   "slug": "item.bell",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Campana",
+    "en": "Bell"
+   },
+   "aliases": {
+    "it": [
+     "campanella"
+    ],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 100,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Come azione di Utilizzo, la campana può essere suonata affinché produca un suono udibile fino a 18 metri di distanza.",
+    "en": "When rung as a Utilize action, a Bell produces a sound that can be heard up to 60 feet away."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ018",
+   "slug": "item.candle",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Candela",
+    "en": "Candle"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "light",
+    "priceCp": 1,
+    "weightLb": 0,
+    "consumable": true,
+    "attunement": false,
+    "light": {
+     "minutes": 60,
+     "brightFt": 5,
+     "dimFt": 5,
+     "shape": "radius"
+    },
+    "use": "light"
+   },
+   "text": {
+    "it": "Per 1 ora, una candela accesa proietta luce intensa entro un raggio di 1,5 metri e luce fioca per altri 1,5 metri.",
+    "en": "For 1 hour, a lit Candle sheds Bright Light in a 5-foot radius and Dim Light for an additional 5 feet."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ019",
+   "slug": "item.spyglass",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Cannocchiale",
+    "en": "Spyglass"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 100000,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Gli oggetti osservati attraverso un cannocchiale appaiono grandi il doppio della loro taglia.",
+    "en": "Objects viewed through a Spyglass are magnified to twice their size."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ020",
+   "slug": "item.block_and_tackle",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Carrucola e paranco",
+    "en": "Block and Tackle"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 100,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Carrucola e paranco consentono al personaggio di sollevare fino a quattro volte il peso massimo che solleverebbe normalmente.",
+    "en": "A Block and Tackle allows you to hoist up to four times the weight you can normally lift."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ021",
+   "slug": "item.paper",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Carta",
+    "en": "Paper"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 20,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Un foglio di carta può contenere circa 250 parole scritte a mano.",
+    "en": "One sheet of Paper can hold about 250 handwritten words."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ022",
+   "slug": "item.chain",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Catena",
+    "en": "Chain"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 500,
+    "weightLb": 10,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Come azione di Utilizzo, se supera una prova di Forza (Atletica) con CD 13, il personaggio può avvolgere la catena attorno a una creatura non consenziente entro 1,5 metri da sé che sia afferrata, incapacitata o trattenuta. Se le vengono legate le gambe, sarà trattenuta finché non riuscirà a scappare. Per liberarsi dalla catena è necessario superare una prova di Destrezza (Acrobazia) con CD 18 con un'azione. Rompere la catena richiede il superamento di una prova di Forza (Atletica) con CD 20 con un'azione.",
+    "en": "As a Utilize action, you can wrap a Chain around an unwilling creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Strength (Athletics) check. If the creature’s legs are bound, the creature has the Restrained condition until it escapes. Escaping the Chain requires the creature to make a successful DC 18 Dexterity (Acrobatics) check as an action. Bursting the Chain requires a successful DC 20 Strength (Athletics) check as an action."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ023",
+   "slug": "item.basket",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Cesto",
+    "en": "Basket"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 40,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "capacityLb": 40,
+    "capacity": {
+     "cubicFt": 2
+    }
+   },
+   "text": {
+    "it": "Un cesto può contenere fino a 20 chilogrammi entro 2 cubi con spigolo di 30 centimetri.",
+    "en": "A Basket holds up to 40 pounds within 2 cubic feet."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ024",
+   "slug": "item.blanket",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Coperta",
+    "en": "Blanket"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 50,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Finché il personaggio è avvolto dalla coperta, dispone di vantaggio ai tiri salvezza contro il freddo estremo (vedi \"Strumenti per le modalità di gioco\").",
+    "en": "While wrapped in a blanket, you have Advantage on saving throws against extreme cold (see “Gameplay Toolbox”)."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ025",
+   "slug": "item.rope",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Corda",
+    "en": "Rope"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 100,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Come azione di Utilizzo, il personaggio può stringere un nodo con la corda se supera una prova di Destrezza (Rapidità di mano) con CD 10. La corda può essere spezzata superando una prova di Forza (Atletica) con CD 20.\n\nIl personaggio può legare una creatura non consenziente con la corda solo se questa è afferrata, incapacitata o trattenuta. Se le vengono legate le gambe, sarà trattenuta finché non riuscirà a scappare. Per liberarsi dalla corda è necessario superare una prova di Destrezza (Acrobazia) con CD 15 con un'azione.",
+    "en": "As a Utilize action, you can tie a knot with Rope if you succeed on a DC 10 Dexterity (Sleight of Hand) check. The Rope can be burst with a successful DC 20 Strength (Athletics) check.\n\nYou can bind an unwilling creature with the Rope only if the creature has the Grappled, Incapacitated, or Restrained condition. If the creature’s legs are bound, the creature has the Restrained condition until it escapes. Escaping the Rope requires the creature to make a successful DC 15 Dexterity (Acrobatics) check as an action."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ026",
+   "slug": "item.costume",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Costume",
+    "en": "Costume"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 500,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Quando il personaggio indossa un costume, dispone di vantaggio a qualsiasi prova di caratteristica effettuata per impersonare qualcuno o una specifica tipologia di persona.",
+    "en": "While wearing a Costume, you have Advantage on any ability check you make to impersonate the person or type of person it represents."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ027",
+   "slug": "item.map_or_scroll_case",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 2,
+   "name": {
+    "it": "Custodia per mappe o pergamene",
+    "en": "Map or Scroll Case"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Case, Map or Scroll"
+    ]
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 100,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "items": [
+      {
+       "id": "OBJ021",
+       "count": 10
+      },
+      {
+       "id": "OBJ070",
+       "count": 5
+      }
+     ]
+    }
+   },
+   "text": {
+    "it": "Una custodia per mappe o pergamene può contenere fino a 10 fogli di carta o 5 di pergamena.",
+    "en": "A Map or Scroll Case holds up to 10 sheets of paper or 5 sheets of parchment."
+   },
+   "links": [
+    "OBJ021",
+    "OBJ070"
+   ]
+  },
+  {
+   "id": "OBJ028",
+   "slug": "item.crossbow_bolt_case",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 2,
+   "name": {
+    "it": "Custodia per quadrelli da balestra",
+    "en": "Crossbow Bolt Case"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Case, Crossbow Bolt"
+    ]
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 100,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "items": [
+      {
+       "id": "OBJ059",
+       "count": 20
+      }
+     ]
+    }
+   },
+   "text": {
+    "it": "Una custodia per quadrelli da balestra può contenerne fino a 20 unità.",
+    "en": "A Crossbow Bolt Case holds up to 20 Bolts."
+   },
+   "links": [
+    "OBJ059"
+   ]
+  },
+  {
+   "id": "OBJ036",
+   "slug": "item.quiver",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 2,
+   "name": {
+    "it": "Faretra",
+    "en": "Quiver"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 100,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "items": [
+      {
+       "id": "OBJ058",
+       "count": 20
+      }
+     ]
+    }
+   },
+   "text": {
+    "it": "Una faretra può contenere fino a 20 frecce.",
+    "en": "A Quiver holds up to 20 Arrows."
+   },
+   "links": [
+    "OBJ058"
+   ]
+  },
+  {
+   "id": "OBJ037",
+   "slug": "item.vial",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Fiala",
+    "en": "Vial"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 100,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "ounces": 4
+    }
+   },
+   "text": {
+    "it": "Una fiala ha una capacità di 120 millilitri.",
+    "en": "A Vial holds up to 4 ounces."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ038",
+   "slug": "item.signal_whistle",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Fischietto da richiamo",
+    "en": "Signal Whistle"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 5,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Se il personaggio soffia al suo interno con un'azione di Utilizzo, il fischietto da richiamo produce un suono udibile fino a 180 metri di distanza.",
+    "en": "When blown as a Utilize action, a Signal Whistle produces a sound that can be heard up to 600 feet away."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ039",
+   "slug": "item.arcane_focus_wand",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Focus arcano, bacchetta",
+    "en": "Arcane Focus, Wand"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 1000,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ]
+   },
+   "text": {
+    "it": "Un focus arcano assume una delle forme elencate nella tabella Focus arcani, ed è adornato con gioielli o intagliato affinché possa incanalare l'energia arcana. Un mago, uno stregone o un warlock può usare questo oggetto come focus da incantatore.",
+    "en": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ040",
+   "slug": "item.arcane_focus_staff",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Focus arcano, bastone",
+    "en": "Arcane Focus, Staff"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 500,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ],
+    "alsoWeapon": "quarterstaff"
+   },
+   "text": {
+    "it": "Un focus arcano assume una delle forme elencate nella tabella Focus arcani, ed è adornato con gioielli o intagliato affinché possa incanalare l'energia arcana. Un mago, uno stregone o un warlock può usare questo oggetto come focus da incantatore.\n\n**Anche bastone ferrato.**",
+    "en": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus.\n\n**Also a Quarterstaff.**"
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ041",
+   "slug": "item.arcane_focus_crystal",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Focus arcano, cristallo",
+    "en": "Arcane Focus, Crystal"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 1000,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ]
+   },
+   "text": {
+    "it": "Un focus arcano assume una delle forme elencate nella tabella Focus arcani, ed è adornato con gioielli o intagliato affinché possa incanalare l'energia arcana. Un mago, uno stregone o un warlock può usare questo oggetto come focus da incantatore.",
+    "en": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ042",
+   "slug": "item.arcane_focus_orb",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Focus arcano, globo",
+    "en": "Arcane Focus, Orb"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 2000,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ]
+   },
+   "text": {
+    "it": "Un focus arcano assume una delle forme elencate nella tabella Focus arcani, ed è adornato con gioielli o intagliato affinché possa incanalare l'energia arcana. Un mago, uno stregone o un warlock può usare questo oggetto come focus da incantatore.",
+    "en": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ043",
+   "slug": "item.arcane_focus_rod",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Focus arcano, verga",
+    "en": "Arcane Focus, Rod"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 1000,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "sorcerer",
+     "warlock",
+     "wizard"
+    ]
+   },
+   "text": {
+    "it": "Un focus arcano assume una delle forme elencate nella tabella Focus arcani, ed è adornato con gioielli o intagliato affinché possa incanalare l'energia arcana. Un mago, uno stregone o un warlock può usare questo oggetto come focus da incantatore.",
+    "en": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ044",
+   "slug": "item.druidic_focus_yew_wand",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Focus druidico, bacchetta in legno di tasso",
+    "en": "Druidic Focus, Yew Wand"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 1000,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "druid",
+     "ranger"
+    ]
+   },
+   "text": {
+    "it": "Un focus druidico assume una delle forme indicate nella tabella Focus druidici ed è intagliato, legato con del nastro o dipinto per incanalare la magia primordiale. Un oggetto del genere è utilizzabile come focus da incantatore da un druido o un ranger.",
+    "en": "A Druidic Focus takes one of the forms in the Druidic Focuses table and is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ045",
+   "slug": "item.druidic_focus_wooden_staff",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Focus druidico, bastone di legno",
+    "en": "Druidic Focus, Wooden Staff"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 500,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "druid",
+     "ranger"
+    ],
+    "alsoWeapon": "quarterstaff"
+   },
+   "text": {
+    "it": "Un focus druidico assume una delle forme indicate nella tabella Focus druidici ed è intagliato, legato con del nastro o dipinto per incanalare la magia primordiale. Un oggetto del genere è utilizzabile come focus da incantatore da un druido o un ranger.\n\n**Anche bastone ferrato.**",
+    "en": "A Druidic Focus takes one of the forms in the Druidic Focuses table and is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus.\n\n**Also a Quarterstaff.**"
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ046",
+   "slug": "item.druidic_focus_sprig_of_mistletoe",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Focus druidico, rametto di vischio",
+    "en": "Druidic Focus, Sprig of Mistletoe"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 100,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "druid",
+     "ranger"
+    ]
+   },
+   "text": {
+    "it": "Un focus druidico assume una delle forme indicate nella tabella Focus druidici ed è intagliato, legato con del nastro o dipinto per incanalare la magia primordiale. Un oggetto del genere è utilizzabile come focus da incantatore da un druido o un ranger.",
+    "en": "A Druidic Focus takes one of the forms in the Druidic Focuses table and is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ047",
+   "slug": "item.chest",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Forziere",
+    "en": "Chest"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 500,
+    "weightLb": 25,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "cubicFt": 12
+    }
+   },
+   "text": {
+    "it": "Un forziere ha una capacità di 12 cubi con spigolo di 30 centimetri.",
+    "en": "A Chest holds up to 12 cubic feet of contents."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ048",
+   "slug": "item.alchemists_fire",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Fuoco dell'alchimista",
+    "en": "Alchemist’s Fire"
+   },
+   "aliases": {
+    "it": [
+     "Fuoco da alchimista"
+    ],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 5000,
+    "weightLb": 1,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume"
+   },
+   "text": {
+    "it": "Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di una ampolla di fuoco dell'alchimista. Può prendere di mira una creatura o un oggetto che egli è in grado di vedere entro 6 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti subirà 1d4 danni da fuoco e sarà in fiamme (vedi \"Glossario delle regole\").",
+    "en": "When you take the Attack action, you can replace one of your attacks with throwing a flask of Alchemist’s Fire. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 1d4 Fire damage and start burning (see “Rules Glossary”)."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ049",
+   "slug": "item.bedroll",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Giaciglio",
+    "en": "Bedroll"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 100,
+    "weightLb": 7,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Su un giaciglio può dormire una creatura di taglia Piccola o Media. Finché il personaggio si trova in un giaciglio, supera automaticamente i tiri salvezza contro il freddo estremo (vedi \"Strumenti per le modalità di gioco\").",
+    "en": "A Bedroll sleeps one Small or Medium creature. While in a Bedroll, you automatically succeed on saving throws against extreme cold (see “Gameplay Toolbox”)."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ050",
+   "slug": "item.ink",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Inchiostro",
+    "en": "Ink"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 1000,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "L'inchiostro è reperibile in boccette da 30 grammi ciascuna, con abbastanza materiale per scrivere circa 500 pagine.",
+    "en": "Ink comes in a 1-ounce bottle, which provides enough ink to write about 500 pages."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ051",
+   "slug": "item.lamp",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Lampada",
+    "en": "Lamp"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "light",
+    "priceCp": 50,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "light": {
+     "minutes": 360,
+     "brightFt": 15,
+     "dimFt": 30,
+     "shape": "radius",
+     "fuel": "OBJ063"
+    },
+    "use": "light"
+   },
+   "text": {
+    "it": "Una lampada brucia olio per proiettare luce intensa in un raggio di 4,5 metri e luce fioca per ulteriori 9 metri.",
+    "en": "A Lamp burns Oil as fuel to cast Bright Light in a 15-foot radius and Dim Light for an additional 30 feet."
+   },
+   "links": [
+    "OBJ063"
+   ]
+  },
+  {
+   "id": "OBJ052",
+   "slug": "item.bullseye_lantern",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Lanterna a lente sporgente",
+    "en": "Bullseye Lantern"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Lantern, Bullseye"
+    ]
+   },
+   "data": {
+    "category": "light",
+    "priceCp": 1000,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "light": {
+     "minutes": 360,
+     "brightFt": 60,
+     "dimFt": 60,
+     "shape": "cone",
+     "fuel": "OBJ063"
+    },
+    "use": "light"
+   },
+   "text": {
+    "it": "Una lanterna a lente sporgente sfrutta l'olio come combustibile per proiettare luce intensa in un cono di 18 metri e luce fioca per ulteriori 18 metri.",
+    "en": "A Bullseye Lantern burns Oil as fuel to cast Bright Light in a 60-foot Cone and Dim Light for an additional 60 feet."
+   },
+   "links": [
+    "OBJ063"
+   ]
+  },
+  {
+   "id": "OBJ053",
+   "slug": "item.hooded_lantern",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Lanterna schermabile",
+    "en": "Hooded Lantern"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Lantern, Hooded"
+    ]
+   },
+   "data": {
+    "category": "light",
+    "priceCp": 500,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "light": {
+     "minutes": 360,
+     "brightFt": 30,
+     "dimFt": 30,
+     "shape": "radius",
+     "fuel": "OBJ063"
+    },
+    "use": "light"
+   },
+   "text": {
+    "it": "Una lanterna schermabile brucia olio per proiettare luce intensa in un raggio di 9 metri e luce fioca per ulteriori 9 metri. Come azione bonus, un personaggio può schermare la lanterna, riducendo la luce proiettata a luce fioca in un raggio di 1,5 metri o riaprirla.",
+    "en": "A Hooded Lantern burns Oil as fuel to cast Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. As a Bonus Action, you can lower the hood, reducing the light to Dim Light in a 5-foot radius, or raise it again."
+   },
+   "links": [
+    "OBJ063"
+   ]
+  },
+  {
+   "id": "OBJ054",
+   "slug": "item.magnifying_glass",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Lente d'ingrandimento",
+    "en": "Magnifying Glass"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 10000,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Una lente d'ingrandimento conferisce vantaggio a ogni prova di caratteristica effettuata per valutare o ispezionare un oggetto estremamente dettagliato. Per accendere un fuoco con la lente d'ingrandimento è necessaria una luce da concentrare intensa quanto quella del sole, dei rametti da accendere e circa 5 minuti affinché il fuoco attecchisca.",
+    "en": "A Magnifying Glass grants Advantage on any ability check made to appraise or inspect a highly detailed item. Lighting a fire with a Magnifying Glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ055",
+   "slug": "item.book",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Libro",
+    "en": "Book"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 2500,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "I libri possono contenere sia opere di finzione che di carattere divulgativo. Se il personaggio ne consulta uno che tratta di un determinato argomento, ottiene un bonus di +5 alle prove di Intelligenza (Arcano, Storia, Natura o Religione) eseguite su tale argomento.",
+    "en": "A Book contains fiction or nonfiction. If you consult an accurate nonfiction Book about its topic, you gain a +5 bonus to Intelligence (Arcana, History, Nature, or Religion) checks you make about that topic."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ056",
+   "slug": "item.manacles",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Manette",
+    "en": "Manacles"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 200,
+    "weightLb": 6,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Come azione di Utilizzo, se supera una prova di Destrezza (Rapidità di mano) con CD 13, il personaggio può usare le manette per bloccare una creatura non consenziente di taglia Piccola o Media entro 1,5 metri da sé che sia afferrata, incapacitata o trattenuta. Mentre è ammanettata, la creatura ha svantaggio ai tiri per colpire ed è trattenuta se le manette sono attaccate a una catena o un gancio fissi in posizione. Per liberarsi è necessario superare una prova di Destrezza (Rapidità di mano) con CD 20 con un'azione. Per romperle bisogna invece superare una prova di Forza (Atletica) con CD 25 con un'azione.\n\nOgni coppia di manette ha la sua chiave. Senza di essa, una creatura può scassinarne la serratura utilizzando gli arnesi da scasso e superando una prova di Destrezza (Rapidità di mano) con CD 15.",
+    "en": "As a Utilize action, you can use Manacles to bind an unwilling Small or Medium creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Dexterity (Sleight of Hand) check. While bound, a creature has Disadvantage on attack rolls, and the creature is Restrained if the Manacles are attached to a chain or hook that is fixed in place. Escaping the Manacles requires a successful DC 20 Dexterity (Sleight of Hand) check as an action. Bursting them requires a successful DC 25 Strength (Athletics) check as an action.\n\nEach set of Manacles comes with a key. Without the key, a creature can use Thieves’ Tools to pick the Manacles’ lock with a successful DC 15 Dexterity (Sleight of Hand) check."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ057",
+   "slug": "item.map",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Mappa",
+    "en": "Map"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 100,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Se il personaggio consulta una mappa accurata, ottiene un bonus di +5 alle prove di Saggezza (Sopravvivenza) effettuate per tracciare un percorso nel luogo che raffigura.",
+    "en": "If you consult an accurate Map, you gain a +5 bonus to Wisdom (Survival) checks you make to find your way in the place represented on it."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ058",
+   "slug": "item.arrows",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Frecce",
+    "en": "Arrows"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 100,
+    "weightLb": 1,
+    "consumable": true,
+    "attunement": false,
+    "quantity": 20,
+    "storage": "OBJ036",
+    "ammo": "arrow"
+   },
+   "text": {
+    "it": "Se un'arma possiede la proprietà munizioni, richiederà l'uso di munizioni. La tipologia è specificata nella descrizione dell'arma. La tabella Munizioni elenca i diversi tipi di munizioni e la quantità ottenuta con ogni acquisto, oltre all'oggetto utilizzato per conservarle (da acquistare separatamente).",
+    "en": "Ammunition is required by a weapon that has the Ammunition property. A weapon’s description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately."
+   },
+   "links": [
+    "OBJ036"
+   ]
+  },
+  {
+   "id": "OBJ059",
+   "slug": "item.bolts",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Quadrelli",
+    "en": "Bolts"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 100,
+    "weightLb": 1.5,
+    "consumable": true,
+    "attunement": false,
+    "quantity": 20,
+    "storage": "OBJ028",
+    "ammo": "bolt"
+   },
+   "text": {
+    "it": "Se un'arma possiede la proprietà munizioni, richiederà l'uso di munizioni. La tipologia è specificata nella descrizione dell'arma. La tabella Munizioni elenca i diversi tipi di munizioni e la quantità ottenuta con ogni acquisto, oltre all'oggetto utilizzato per conservarle (da acquistare separatamente).",
+    "en": "Ammunition is required by a weapon that has the Ammunition property. A weapon’s description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately."
+   },
+   "links": [
+    "OBJ028"
+   ]
+  },
+  {
+   "id": "OBJ060",
+   "slug": "item.firearm_bullets",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Proiettili per arma da fuoco",
+    "en": "Firearm Bullets"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 300,
+    "weightLb": 2,
+    "consumable": true,
+    "attunement": false,
+    "quantity": 10,
+    "storage": "OBJ014",
+    "ammo": "firearmBullet"
+   },
+   "text": {
+    "it": "Se un'arma possiede la proprietà munizioni, richiederà l'uso di munizioni. La tipologia è specificata nella descrizione dell'arma. La tabella Munizioni elenca i diversi tipi di munizioni e la quantità ottenuta con ogni acquisto, oltre all'oggetto utilizzato per conservarle (da acquistare separatamente).",
+    "en": "Ammunition is required by a weapon that has the Ammunition property. A weapon’s description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately."
+   },
+   "links": [
+    "OBJ014"
+   ]
+  },
+  {
+   "id": "OBJ061",
+   "slug": "item.sling_bullets",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Proiettili per fionda",
+    "en": "Sling Bullets"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 4,
+    "weightLb": 1.5,
+    "consumable": true,
+    "attunement": false,
+    "quantity": 20,
+    "storage": "OBJ014",
+    "ammo": "slingBullet"
+   },
+   "text": {
+    "it": "Se un'arma possiede la proprietà munizioni, richiederà l'uso di munizioni. La tipologia è specificata nella descrizione dell'arma. La tabella Munizioni elenca i diversi tipi di munizioni e la quantità ottenuta con ogni acquisto, oltre all'oggetto utilizzato per conservarle (da acquistare separatamente).",
+    "en": "Ammunition is required by a weapon that has the Ammunition property. A weapon’s description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately."
+   },
+   "links": [
+    "OBJ014"
+   ]
+  },
+  {
+   "id": "OBJ062",
+   "slug": "item.needles",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Aghi",
+    "en": "Needles"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 100,
+    "weightLb": 1,
+    "consumable": true,
+    "attunement": false,
+    "quantity": 50,
+    "storage": "OBJ014",
+    "ammo": "needle"
+   },
+   "text": {
+    "it": "Se un'arma possiede la proprietà munizioni, richiederà l'uso di munizioni. La tipologia è specificata nella descrizione dell'arma. La tabella Munizioni elenca i diversi tipi di munizioni e la quantità ottenuta con ogni acquisto, oltre all'oggetto utilizzato per conservarle (da acquistare separatamente).",
+    "en": "Ammunition is required by a weapon that has the Ammunition property. A weapon’s description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately."
+   },
+   "links": [
+    "OBJ014"
+   ]
+  },
+  {
+   "id": "OBJ063",
+   "slug": "item.oil",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Olio",
+    "en": "Oil"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "light",
+    "priceCp": 10,
+    "weightLb": 1,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume"
+   },
+   "text": {
+    "it": "Il personaggio può gettare olio su una creatura, un oggetto o un'area. In alternativa, può usarlo come combustibile, come descritto sotto.\n\n**Gettare olio su una creatura o un oggetto.** Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di un'ampolla di olio verso una creatura o un oggetto entro 6 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti sarà coperto di olio. Se il bersaglio subisce danni da fuoco prima che l'olio si asciughi (dopo 1 minuto), subisce 5 danni da fuoco extra a causa dell'olio incendiato.\n\n**Gettare olio su una superficie.** Come azione di Utilizzo, il personaggio può versare un'ampolla di olio su una superficie piana per coprire una zona di 1,5 metri quadrati entro 1,5 metri da sé. Se incendiato, l'olio brucia per 2 round fino al termine del turno (o 12 secondi) e infligge 5 danni da fuoco a qualsiasi creatura entri in quell'area o finisca lì il suo turno. Una creatura può subire questi danni solo una volta per turno.\n\n**Combustibile.** L'olio è utilizzabile come combustibile per lampade e lanterne. Una volta versata un'ampolla di olio in una lampada o una lanterna, questo brucerà per 6 ore. Tale durata non deve necessariamente essere consecutiva: è possibile spegnere il fuoco (come azione di Utilizzo) e riaccenderlo finché la durata totale della combustione non raggiunge le 6 ore.",
+    "en": "You can douse a creature, object, or space with Oil or use it as fuel, as detailed below.\n\n**Dousing a Creature or an Object.** When you take the Attack action, you can replace one of your attacks with throwing an Oil flask. Target one creature or object within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or be covered in oil. If the target takes Fire damage before the oil dries (after 1 minute), the target takes an extra 5 Fire damage from burning oil.\n\n**Dousing a Space.** You can take the Utilize action to pour an Oil flask on level ground to cover a 5-foot-square area within 5 feet of yourself. If lit, the oil burns until the end of the turn 2 rounds from when the oil was lit (or 12 seconds) and deals 5 Fire damage to any creature that enters the area or ends its turn there. A creature can take this damage only once per turn.\n\n**Fuel.** Oil serves as fuel for Lamps and Lanterns. Once lit, a flask of Oil burns for 6 hours in a Lamp or Lantern. That duration doesn’t need to be consecutive; you can extinguish the burning Oil (as a Utilize action) and rekindle it again until it has burned for a total of 6 hours."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ064",
+   "slug": "item.waterskin",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Otre",
+    "en": "Waterskin"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 20,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "pints": 4
+    },
+    "weightNote": "full"
+   },
+   "text": {
+    "it": "Un otre ha una capacità di 2 litri. Se il personaggio non beve abbastanza acqua, corre il rischio di disidratazione (vedi \"Glossario delle regole\").",
+    "en": "A Waterskin holds up to 4 pints. If you don’t drink sufficient water, you risk dehydration (see “Rules Glossary”)."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ065",
+   "slug": "item.shovel",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Pala",
+    "en": "Shovel"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 200,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Se il personaggio impiega 1 ora di lavoro, può usare la pala per scavare una buca nel terreno di 1,5 metri per lato.",
+    "en": "Working for 1 hour, you can use a Shovel to dig a hole that is 5 feet on each side in soil or similar material."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ066",
+   "slug": "item.ink_pen",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Pennino",
+    "en": "Ink Pen"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 2,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Usando pennino e inchiostro è possibile scrivere o disegnare.",
+    "en": "Using Ink, an Ink Pen is used to write or draw."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ067",
+   "slug": "item.iron_pot",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Pentola di ferro",
+    "en": "Iron Pot"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Pot, Iron"
+    ]
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 200,
+    "weightLb": 10,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "gallons": 1
+    }
+   },
+   "text": {
+    "it": "Una pentola di ferro ha una capacità di 4 litri.",
+    "en": "An Iron Pot holds up to 1 gallon."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ068",
+   "slug": "item.spell_scroll_level_1",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Pergamena magica (livello 1)",
+    "en": "Spell Scroll (Level 1)"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 5000,
+    "weightLb": 0,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume",
+    "magic": true,
+    "rarity": "common",
+    "spellLevel": 1
+   },
+   "text": {
+    "it": "Una pergamena magica (trucchetto) o una pergamena magica (livello 1) sono oggetti magici contenenti rispettivamente le parole di un trucchetto o un incantesimo di livello 1, che variano in base al volere del loro creatore. Se l'incantesimo è nella lista degli incantesimi della classe del personaggio, quest'ultimo può leggere la pergamena e lanciare l'incantesimo con il suo normale tempo di lancio e senza fornire componenti materiali.\n\nSe l'incantesimo richiede di effettuare un tiro salvezza o un tiro per colpire, la CD del tiro salvezza sull'incantesimo è 13, mentre il bonus di attacco è +5. Una volta terminato il lancio, la pergamena si disintegra.",
+    "en": "A Spell Scroll (Cantrip) or Spell Scroll (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll’s creator. If the spell is on your class’s spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.\n\nIf the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ069",
+   "slug": "item.spell_scroll_cantrip",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Pergamena magica (trucchetto)",
+    "en": "Spell Scroll (Cantrip)"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 3000,
+    "weightLb": 0,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume",
+    "magic": true,
+    "rarity": "common",
+    "spellLevel": 0
+   },
+   "text": {
+    "it": "Una pergamena magica (trucchetto) o una pergamena magica (livello 1) sono oggetti magici contenenti rispettivamente le parole di un trucchetto o un incantesimo di livello 1, che variano in base al volere del loro creatore. Se l'incantesimo è nella lista degli incantesimi della classe del personaggio, quest'ultimo può leggere la pergamena e lanciare l'incantesimo con il suo normale tempo di lancio e senza fornire componenti materiali.\n\nSe l'incantesimo richiede di effettuare un tiro salvezza o un tiro per colpire, la CD del tiro salvezza sull'incantesimo è 13, mentre il bonus di attacco è +5. Una volta terminato il lancio, la pergamena si disintegra.",
+    "en": "A Spell Scroll (Cantrip) or Spell Scroll (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll’s creator. If the spell is on your class’s spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.\n\nIf the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ070",
+   "slug": "item.parchment",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Pergamena",
+    "en": "Parchment"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 10,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Un foglio di pergamena può contenere circa 250 parole scritte a mano.",
+    "en": "One sheet of Parchment can hold about 250 handwritten words."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ071",
+   "slug": "item.crowbar",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Piede di porco",
+    "en": "Crowbar"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 200,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Utilizzando un piede di porco, il personaggio ottiene vantaggio alle prove di Forza in cui è possibile applicare la sua leva.",
+    "en": "Using a Crowbar gives you Advantage on Strength checks where the Crowbar’s leverage can be applied."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ072",
+   "slug": "item.potion_of_healing",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Pozione di guarigione",
+    "en": "Potion of Healing"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 5000,
+    "weightLb": 0.5,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume",
+    "magic": true,
+    "rarity": "common"
+   },
+   "text": {
+    "it": "Questa pozione è un oggetto magico. Come azione bonus, il personaggio può berne una o somministrarla a un'altra creatura entro 1,5 metri da sé. Chi beve il fluido magico rosso contenuto in questa fiala recupera 2d4 + 2 punti ferita.",
+    "en": "This potion is a magic item. As a Bonus Action, you can drink it or administer it to another creature within 5 feet of yourself. The creature that drinks the magical red fluid in this vial regains 2d4 + 2 Hit Points."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ073",
+   "slug": "item.perfume",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Profumo",
+    "en": "Perfume"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 500,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "I profumi sono disponibili in ampolle con capacità di 120 millilitri. Dopo che il personaggio ha applicato su di sé il profumo, per 1 ora avrà vantaggio alle prove di Carisma (Persuasione) effettuate per influenzare un umanoide indifferente entro 1,5 metri da sé.",
+    "en": "Perfume comes in a 4-ounce vial. For 1 hour after applying Perfume to yourself, you have Advantage on Charisma (Persuasion) checks made to influence an Indifferent Humanoid within 5 feet of yourself."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ074",
+   "slug": "item.grappling_hook",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Rampino",
+    "en": "Grappling Hook"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 200,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Come azione di Utilizzo, il personaggio può lanciare il rampino verso una ringhiera, una sporgenza o un altro appiglio entro 15 metri da sé. Per far sì che il gancio faccia presa è necessario superare una prova di Destrezza (Acrobazia) con CD 13. Se al gancio viene legata una corda, è possibile arrampicarsi.",
+    "en": "As a Utilize action, you can throw the Grappling Hook at a railing, a ledge, or another catch within 50 feet of yourself, and the hook catches on if you succeed on a DC 13 Dexterity (Acrobatics) check. If you tied a Rope to the hook, you can then climb it."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ075",
+   "slug": "item.rations",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Razioni",
+    "en": "Rations"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 50,
+    "weightLb": 2,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume"
+   },
+   "text": {
+    "it": "Le razioni sono composte da cibo da viaggio, come carne secca, frutta secca, gallette e noci. Per scoprire i rischi del digiuno, consulta la sezione \"Malnutrizione\" nel \"Glossario delle regole\".",
+    "en": "Rations consist of travel-ready food, including jerky, dried fruit, hardtack, and nuts. See “Malnutrition” in “Rules Glossary” for the risks of not eating."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ076",
+   "slug": "item.net",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Rete",
+    "en": "Net"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 100,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di una rete verso una creatura che egli è in grado di vedere entro un raggio di 4,5 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti sarà trattenuto finché non riuscirà a liberarsi. Se il bersaglio è di taglia Enorme o superiore, supera automaticamente la prova.\n\nPer fuggire, il bersaglio o una creatura entro 1,5 metri da lui deve effettuare un'azione per eseguire una prova di Forza (Atletica) con CD 10, liberando la creatura trattenuta in caso di successo. È possibile ottenere il medesimo risultato distruggendo la rete (CA 10; 5 PF; immunità a danni contundenti, da veleno e psichici).",
+    "en": "When you take the Attack action, you can replace one of your attacks with throwing a Net. Target a creature you can see within 15 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or have the Restrained condition until it escapes. The target succeeds automatically if it is Huge or larger.\n\nTo escape, the target or a creature within 5 feet of it must take an action to make a DC 10 Strength (Athletics) check, freeing the Restrained creature on a success. Destroying the Net (AC 10; 5 HP; Immunity to Bludgeoning, Poison, and Psychic damage) also frees the target, ending the effect."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ077",
+   "slug": "item.sack",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Sacco",
+    "en": "Sack"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 1,
+    "weightLb": 0.5,
+    "consumable": false,
+    "attunement": false,
+    "capacityLb": 30,
+    "capacity": {
+     "cubicFt": 1
+    }
+   },
+   "text": {
+    "it": "Un sacco può contenere fino a 15 chilogrammi all'interno di 1 cubo con spigolo di 30 centimetri.",
+    "en": "A Sack holds up to 30 pounds within 1 cubic foot."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ078",
+   "slug": "item.ladder",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Scala a pioli",
+    "en": "Ladder"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 10,
+    "weightLb": 25,
+    "consumable": false,
+    "attunement": false,
+    "lengthFt": 10
+   },
+   "text": {
+    "it": "Una scala a pioli è alta 3 metri. Per scendere dalla scala o salirci è necessario arrampicarsi.",
+    "en": "A Ladder is 10 feet tall. You must climb to move up or down it."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ079",
+   "slug": "item.bucket",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Secchio",
+    "en": "Bucket"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 5,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "capacity": {
+     "cubicFt": 0.5
+    }
+   },
+   "text": {
+    "it": "Un secchio ha una capacità di 14 litri.",
+    "en": "A Bucket holds up to half a cubic foot of contents."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ080",
+   "slug": "item.lock",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Serratura",
+    "en": "Lock"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 1000,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Ogni serratura è dotata della sua chiave. Senza tale chiave, una creatura può scassinarla utilizzando gli arnesi da scasso e superando una prova di Destrezza (Rapidità di mano) con CD 15.",
+    "en": "A Lock comes with a key. Without the key, a creature can use Thieves’ Tools to pick this Lock with a successful DC 15 Dexterity (Sleight of Hand) check."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ081",
+   "slug": "item.ball_bearings",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Sfere metalliche",
+    "en": "Ball Bearings"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 100,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Con un'azione di Utilizzo, il personaggio può far cadere delle sfere metalliche dalla sua borsa. Queste si diffonderanno per coprire una superficie piana di 3 metri quadrati entro 3 metri da sé. Chiunque entri in quest'area per la prima volta in un turno deve superare un tiro salvezza su Destrezza con CD 10, altrimenti cadrà prono. Per recuperare le sfere metalliche sono necessari 10 minuti.",
+    "en": "As a Utilize action, you can spill Ball Bearings from their pouch. They spread to cover a level, 10-foot-square area within 10 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 10 Dexterity saving throw or have the Prone condition. It takes 10 minutes to recover the Ball Bearings."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ082",
+   "slug": "item.holy_symbol_amulet",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Simbolo sacro, amuleto",
+    "en": "Holy Symbol, Amulet"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 500,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "cleric",
+     "paladin"
+    ],
+    "carry": "wornOrHeld"
+   },
+   "text": {
+    "it": "Un simbolo sacro può assumere una delle forme elencate nella tabella Simbolo sacro ed è adornato o dipinto in modo che incanali l'energia divina. Un chierico o un paladino possono usare un simbolo sacro come focus da incantatore.\n\nLa tabella indica se il simbolo sacro deve essere tenuto in mano, indossato o portato su un tessuto (tabarro o striscione) o su uno scudo.\n\n**Indossato o tenuto in mano.**",
+    "en": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\n\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield.\n\n**Worn or held.**"
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ083",
+   "slug": "item.holy_symbol_emblem",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Simbolo sacro, emblema",
+    "en": "Holy Symbol, Emblem"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 500,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "cleric",
+     "paladin"
+    ],
+    "carry": "fabricOrShield"
+   },
+   "text": {
+    "it": "Un simbolo sacro può assumere una delle forme elencate nella tabella Simbolo sacro ed è adornato o dipinto in modo che incanali l'energia divina. Un chierico o un paladino possono usare un simbolo sacro come focus da incantatore.\n\nLa tabella indica se il simbolo sacro deve essere tenuto in mano, indossato o portato su un tessuto (tabarro o striscione) o su uno scudo.\n\n**Portato su un tessuto o uno scudo.**",
+    "en": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\n\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield.\n\n**Borne on fabric or a Shield.**"
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ084",
+   "slug": "item.holy_symbol_reliquary",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Simbolo sacro, reliquiario",
+    "en": "Holy Symbol, Reliquary"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "focus",
+    "priceCp": 500,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "focusFor": [
+     "cleric",
+     "paladin"
+    ],
+    "carry": "held"
+   },
+   "text": {
+    "it": "Un simbolo sacro può assumere una delle forme elencate nella tabella Simbolo sacro ed è adornato o dipinto in modo che incanali l'energia divina. Un chierico o un paladino possono usare un simbolo sacro come focus da incantatore.\n\nLa tabella indica se il simbolo sacro deve essere tenuto in mano, indossato o portato su un tessuto (tabarro o striscione) o su uno scudo.\n\n**Tenuto in mano.**",
+    "en": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\n\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield.\n\n**Held.**"
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ085",
+   "slug": "item.string",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Spago",
+    "en": "String"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 10,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false,
+    "lengthFt": 10
+   },
+   "text": {
+    "it": "Una matassa di spago è lunga 3 metri. Come azione di Utilizzo, il personaggio può utilizzarlo per stringere un nodo.",
+    "en": "String is 10 feet long. You can tie a knot in it as a Utilize action."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ086",
+   "slug": "item.mirror",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Specchio",
+    "en": "Mirror"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 500,
+    "weightLb": 0.5,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Uno specchio d'acciaio portatile è utile sia per la cura della persona che per sbirciare dietro gli angoli o riflettere la luce per mandare un segnale a qualcuno.",
+    "en": "A handheld steel Mirror is useful for personal cosmetics but also for peeking around corners and reflecting light as a signal."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ087",
+   "slug": "item.iron_spikes",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Spuntoni di ferro",
+    "en": "Iron Spikes"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Spikes, Iron"
+    ]
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 100,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false,
+    "quantity": 10
+   },
+   "text": {
+    "it": "Gli spuntoni di ferro sono ottenibili in gruppi di dieci. Come azione di Utilizzo, il personaggio può usare un oggetto contundente come un martello leggero per conficcare gli spuntoni nel legno, nel terreno o in altri materiali simili. Tale azione è utile per bloccare una porta o per avere un supporto a cui legare una corda o una catena.",
+    "en": "Iron Spikes come in bundles of ten. As a Utilize action, you can use a blunt object, such as a Light Hammer, to hammer a spike into wood, earth, or a similar material. You can do so to jam a door shut or to then tie a Rope or Chain to the Spike."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ088",
+   "slug": "item.hunting_trap",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Tagliola",
+    "en": "Hunting Trap"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 500,
+    "weightLb": 25,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Come azione di Utilizzo, il personaggio può piazzare una tagliola, ovvero un anello metallico dentellato che si chiude di scatto qualora una creatura calpesti la piastra a pressione collocata al centro. La trappola viene fissata a una pesante catena o a un oggetto immobile come un albero o un palo piantato a terra. Quando una creatura mette un piede sulla piastra, deve superare un tiro salvezza su Destrezza con CD 13, altrimenti subisce 1d4 danni perforanti e la sua velocità scende a 0 fino all'inizio del turno successivo. A quel punto, finché non si libera dalla trappola, il suo movimento è limitato dalla lunghezza della catena (solitamente 90 centimetri). Una creatura può usare la sua azione per effettuare una prova di Forza (Atletica) con CD 13 e liberare se stessa o qualcun altro a portata in caso di successo. Ogni prova fallita infligge 1 danno perforante alla creatura intrappolata.",
+    "en": "As a Utilize action, you can set a Hunting Trap, which is a sawtooth steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground. A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 Piercing damage and have its Speed reduced to 0 until the start of its next turn. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of the chain (typically 3 feet). A creature can use its action to make a DC 13 Strength (Athletics) check, freeing itself or another creature within its reach on a success. Each failed check deals 1 Piercing damage to the trapped creature."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ089",
+   "slug": "item.tent",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Tenda",
+    "en": "Tent"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 200,
+    "weightLb": 20,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "In una tenda possono dormire un massimo di due creature di taglia Piccola o Media.",
+    "en": "A Tent sleeps up to two Small or Medium creatures."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ090",
+   "slug": "item.torch",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Torcia",
+    "en": "Torch"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "light",
+    "priceCp": 1,
+    "weightLb": 1,
+    "consumable": true,
+    "attunement": false,
+    "light": {
+     "minutes": 60,
+     "brightFt": 20,
+     "dimFt": 20,
+     "shape": "radius"
+    },
+    "use": "light"
+   },
+   "text": {
+    "it": "Una torcia arde per 1 ora e proietta luce intensa in un raggio di 6 metri e luce fioca per ulteriori 6 metri. Quando il personaggio effettua l'azione di Attacco, può farlo con la torcia usandola come arma da mischia semplice. Se il colpo va a segno, il bersaglio subisce 1 danno da fuoco.",
+    "en": "A Torch burns for 1 hour, casting Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. When you take the Attack action, you can attack with the Torch, using it as a Simple Melee weapon. On a hit, the target takes 1 Fire damage."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ091",
+   "slug": "item.caltrops",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Triboli",
+    "en": "Caltrops"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "utility",
+    "priceCp": 100,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Come azione di Utilizzo, il personaggio può spargere triboli dalla sua borsa per coprire una superficie di 1,5 metri quadrati entro 1,5 metri da sé. Chiunque entri in quest'area per la prima volta in un turno deve superare un tiro salvezza su Destrezza con CD 15, altrimenti subirà 1 danno perforante e la sua velocità sarà ridotta a 0 fino all'inizio del proprio turno successivo. Per recuperare i triboli sono necessari 10 minuti.",
+    "en": "As a Utilize action, you can spread Caltrops from their bag to cover a 5-foot-square area within 5 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 15 Dexterity saving throw or take 1 Piercing damage and have its Speed reduced to 0 until the start of its next turn. It takes 10 minutes to recover the Caltrops."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ092",
+   "slug": "item.robe",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Tunica",
+    "en": "Robe"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "camp",
+    "priceCp": 100,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "Una tunica può avere un significato cerimoniale o professionale. In alcuni luoghi ed eventi sono ammesse solo persone che indossano una tunica di un determinato colore e recante uno specifico simbolo.",
+    "en": "A Robe has vocational or ceremonial significance. Some events and locations admit only people wearing a Robe bearing certain colors or symbols."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ093",
+   "slug": "item.basic_poison",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Veleno base",
+    "en": "Basic Poison"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Poison, Basic"
+    ]
+   },
+   "data": {
+    "category": "consumable",
+    "priceCp": 10000,
+    "weightLb": 0,
+    "consumable": true,
+    "attunement": false,
+    "use": "consume"
+   },
+   "text": {
+    "it": "Come azione bonus, il personaggio può cospargere un'arma o fino a tre munizioni col contenuto di una fiala di veleno base. Una creatura che subisce danni perforanti o taglienti da armi o munizioni avvelenate subisce 1d4 danni da veleno extra. Una volta applicato, il veleno preserva le sue proprietà per 1 minuto o finché non vengono inflitti dei danni, a seconda dell'opzione che si verifica per prima.",
+    "en": "As a Bonus Action, you can use a vial of Basic Poison to coat one weapon or up to three pieces of ammunition. A creature that takes Piercing or Slashing damage from the poisoned weapon or ammunition takes an extra 1d4 Poison damage. Once applied, the poison retains potency for 1 minute or until its damage is dealt, whichever comes first."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ094",
+   "slug": "item.backpack",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Zaino",
+    "en": "Backpack"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "container",
+    "priceCp": 200,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false,
+    "capacityLb": 30,
+    "capacity": {
+     "cubicFt": 1
+    }
+   },
+   "text": {
+    "it": "Uno zaino può contenere fino a 15 chilogrammi all'interno di un cubo con spigolo di 30 centimetri. Può fungere anche da bisaccia.",
+    "en": "A Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag."
+   },
+   "links": []
+  }
+ ]
+}

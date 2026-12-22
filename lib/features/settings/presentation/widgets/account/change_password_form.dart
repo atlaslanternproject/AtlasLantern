@@ -6,8 +6,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
+import '../../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../../../core/widgets/feedback/atlas_popup.dart';
-import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/widgets/buttons/atlas_primary_button.dart';
 import '../../../../../core/widgets/inputs/atlas_password_field.dart';
@@ -101,7 +101,7 @@ class _ChangePasswordFormState extends ConsumerState<ChangePasswordForm> {
         ),
         if (_error != null) ...[
           const SizedBox(height: AtlasSpacing.sm),
-          Text(_message(_error!), style: TextStyle(color: context.atlas.error)),
+          AtlasErrorBox(message: _message(_error!)),
         ],
         const SizedBox(height: AtlasSpacing.md),
         AtlasPrimaryButton(

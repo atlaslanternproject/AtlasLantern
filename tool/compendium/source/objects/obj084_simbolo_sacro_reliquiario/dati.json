@@ -1,0 +1,19 @@
+{
+ "id": "OBJ084",
+ "slug": "item.holy_symbol_reliquary",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "focus",
+  "priceCp": 500,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false,
+  "focusFor": [
+   "cleric",
+   "paladin"
+  ],
+  "carry": "held"
+ },
+ "links": []
+}

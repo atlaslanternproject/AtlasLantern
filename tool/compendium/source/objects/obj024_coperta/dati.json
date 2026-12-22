@@ -1,0 +1,14 @@
+{
+ "id": "OBJ024",
+ "slug": "item.blanket",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "camp",
+  "priceCp": 50,
+  "weightLb": 3,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Carrucola e paranco",
+  "en": "Block and Tackle"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Carrucola e paranco consentono al personaggio di sollevare fino a quattro volte il peso massimo che solleverebbe normalmente.",
+  "en": "A Block and Tackle allows you to hoist up to four times the weight you can normally lift."
+ }
+}

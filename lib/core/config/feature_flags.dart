@@ -16,4 +16,30 @@ class FeatureFlags {
   /// Ritratto del profilo: serve Cloud Storage attivo + regole di Storage pubblicate.
   /// true dopo l'attivazione in console E la pubblicazione delle regole.
   static const bool profilePhotoEnabled = true; // Storage attivo (europe-west1) e regole pubblicate il 02/12/2026
+
+  /// Funzioni sul server (functions/): Discord, "Esci da tutti i dispositivi",
+  /// controllo della modalità sviluppatore. true dopo l'ok del proprietario E
+  /// `firebase deploy --only functions`. Finché è false: voci "in arrivo".
+  static const bool serverFunctionsPublished = true; // pubblicate il 04/12/2026 (ok del proprietario)
+
+  /// Regole Firestore V2 (firestore.rules, prove 41-54 sull'emulatore): bio del
+  /// profilo, email allineata, impostazioni salvate sull'account.
+  /// true dopo l'ok del proprietario E `firebase deploy --only firestore:rules`.
+  static const bool accountRulesV2Published = true; // pubblicate il 04/12/2026 dopo l'emulatore (59/59)
+
+  /// Termini d'uso: bozza da approvare (docs/decisioni/TERMINI-BOZZA.md, testo
+  /// in termsBody). true dopo l'ok del proprietario sul testo.
+  static const bool termsApproved = false;
+
+  /// App Check (ok del proprietario del 07/12/2026, core/firebase/app_check_startup.dart).
+  /// true quando il sito è registrato in console e c'è la chiave del sito.
+  static const bool appCheckEnabled = true; // sito registrato il 07/12/2026; enforcement ancora spento
+
+  /// App Check su Android (Play Integrity): true dopo la registrazione in console.
+  static const bool appCheckAndroidRegistered = false;
+
+  /// Lista del gruppo e pacchetto privato del compendio (Questionario 9, 08/12/2026):
+  /// true SOLO dopo l'ok del proprietario e la pubblicazione di regole Firestore e
+  /// Storage + funzione groupMembers (docs/decisioni/DA-CONFERMARE.md n. 10).
+  static const bool groupListPublished = false;
 }

@@ -1,0 +1,472 @@
+# Da confermare (modalità notte)
+
+Scelte prese da Claude senza il proprietario: sempre l'opzione più prudente e
+reversibile. Il proprietario conferma o cambia; poi la riga si sposta nelle decisioni.
+
+## 07/12/2026
+
+### 1. Pacchetto Android (.aab): firma non riuscita — SERVE IL PROPRIETARIO
+- `flutter build appbundle --release` fallisce due volte: *"keystore password was
+  incorrect"*. Il file `android/key.properties` è scritto bene (controllato SENZA
+  leggere le password: nessuno spazio, nessuna barra `\`, nessuna virgoletta, le due
+  password coincidono, percorso con `/`). Quindi la password nel file non è quella
+  con cui è stata creata la chiave.
+- Cosa fare (solo tu, le password non passano mai in chat):
+  1. Prova la password: `keytool -list -keystore C:\Users\UTENTE\AtlasLantern-chiavi\atlaslantern-upload.jks`
+     (chiede la password; se la accetta mostra l'alias `upload`).
+  2. Scrivi in `android/key.properties` la stessa password in `storePassword` e
+     `keyPassword` (con le chiavi PKCS12 di Java recenti devono essere uguali).
+  3. Dimmi "riprova l'aab": rifaccio il pacchetto e controllo che sia firmato con il
+     tuo SHA-1 (`00:87:74:…:89:FE`).
+- Se la password è persa: la chiave è nuova e mai caricata, quindi si può rifare
+  (nuova chiave → nuovo SHA-1 da registrare). Non l'ho cancellata.
+
+### 2. App Check solo sul sito (non ancora su Android)
+- Scelta prudente: Android si accende quando l'app è registrata in App Check con
+  Play Integrity (serve Play Console). `FeatureFlags.appCheckAndroidRegistered = false`.
+- Enforcement: SPENTO (lo accendiamo insieme dopo le metriche).
+
+### 3. Informativa privacy aggiornata (testo legale)
+- Aggiunti, perché ora sono veri: accesso con Discord (salviamo solo il collegamento
+  identificativo Discord ↔ account), reCAPTCHA Enterprise sul sito (App Check: Google
+  riceve dati tecnici del browser), funzioni del server in europe-west1, preferenze e
+  collegamento Discord cancellati con l'account. Data: "aggiornata il 7 dicembre 2026".
+- Scelta prudente: un'informativa incompleta è il rischio maggiore. Rileggila
+  (Impostazioni > Dati e privacy, o atlaslantern.web.app/privacy) e dimmi se cambiare
+  qualcosa: basta cambiare `privacyPolicyBody` e rigenerare la pagina.
+
+### 4. Pagina /privacy statica (non dentro l'app Flutter)
+- Pro: si legge senza account e senza scaricare l'app, va bene per Play Console e per
+  i motori di ricerca. Contro: è un file in più (generato, mai scritto a mano).
+- Reversibile: basta togliere `web/privacy/` e la riga in `firebase.json`.
+
+### 5. Contrasti (controllo accessibilità della notte) — APPLICATI il 08/12/2026 (ok del proprietario, v0.49.3)
+Misurati con la formula WCAG (minimo 4,5 per il testo normale). Cambiano l'aspetto di
+moduli approvati, quindi serve il tuo ok su questa tabella (regola 4). Sono una riga
+ciascuno in `atlas_palette.dart`, reversibili.
+
+| Tema | Token | Oggi | Proposta | Contrasto oggi → dopo |
+|---|---|---|---|---|
+| scuro | `onPrimary` (testo dei pulsanti blu) | #FFFFFF | #071321 (blu notte dello sfondo) | 2,78 → 6,73 |
+| chiaro | `textMuted` | #5D6F82 | #596A7C | 4,23 → 4,55 |
+| chiaro | `primary` (link, pulsanti) | #1E6FB8 | #1D6BB1 | 4,27 → 4,53 |
+| chiaro | `success` | #2E7D4F | #2B764A | 4,13 → 4,53 |
+| chiaro | `warning` | #A86B00 | #915C00 | 3,60 → 4,60 |
+| chiaro | `gold` | #8C6A10 | #83630F | 4,10 → 4,57 |
+
+- Il problema vero è il primo: nel tema scuro il testo bianco sui pulsanti azzurri
+  ("Accedi", "Conferma") si legge poco. Alternativa: blu del pulsante più scuro
+  (#1478D3) con testo bianco (4,51), ma allora serve un token a parte solo per i
+  pulsanti. **Consiglio: testo blu notte** (stesso pulsante, contrasto 6,73).
+- Le altre del tema chiaro sono ritocchi quasi invisibili (valori misurati sul punto
+  più scuro della sfumatura dello sfondo).
+- Già a posto: tutti i testi principali e secondari (8–18), errori, tema scuro.
+  `textFaint` è basso (1,6–2,1) ma serve solo per la griglia di ritaglio (decorativa).
+- Nel frattempo chi ne ha bisogno ha già **Alto contrasto** in Accessibilità.
+
+## 08/12/2026 — Tappa Database + Motore
+
+### 6. Nomi italiani senza i maghi famosi (licenza) — CONFERMATO 08/12 sera, con "Disco fluttuante" e "Piccolo rifugio" (v0.49.4)
+- 14 incantesimi della bozza avevano nel nome italiano un mago che **non è nell'SRD**
+  (es. "Disco fluttante di Tenser"). Il pacchetto pubblico non può contenerli: ora
+  sono "Disco fluttante", "Risata incontenibile", "Freccia acida", "Capanna",
+  "Santuario privato", "Scrigno segreto", "Segugio fedele", "Sfera elastica",
+  "Tentacoli neri", "Legame telepatico", "Danza irresistibile", "Evocazioni
+  istantanee", "Sfera congelante", "Reggia meravigliosa". Lo script ora rifiuta
+  questi nomi (`pack_validator.dart`).
+- Da decidere: i nomi esatti (es. "Capanna" per *Tiny Hut*). Si cambiano in
+  `tool/compendium/source/spells.json` e si rilancia lo script.
+
+### 7. Sorgente dei dati = JSON nel repository (non l'Excel) — CONFERMATO 08/12 sera: l'Excel resta solo archivio
+- Lo script legge `tool/compendium/source/*.json`, creati dalla bozza e confrontati
+  con `incantesimi_dnd_2024_SRD.xlsx`: 336 voci SRD, stessi ID, livelli e nomi
+  (tranne i 14 sopra). Le 55 voci "Solo manuale" NON sono nel repository.
+- Perché: leggere l'Excel in Dart richiede una libreria nuova; il JSON si controlla
+  riga per riga con Git. Reversibile: si può aggiungere un convertitore Excel → JSON.
+
+### 8. Pacchetti scaricati salvati in SharedPreferences — CONFERMATO per ora (08/12 sera)
+- Unica memoria già presente nell'app (niente librerie nuove). Va bene fino a
+  qualche MB; quando il compendio crescerà (oggetti, mostri) conviene passare a file
+  veri (`path_provider`): basta una classe nuova, il resto non cambia.
+
+### 9. Testi delle condizioni vuoti — IN ATTESA del PDF SRD 5.2 in `risorse/database/` (08/12 sera: non c'è ancora)
+- 08/12 notte: ancora nessun PDF. Servono quelli dell'SRD 5.2.1 in inglese e in italiano (dndbeyond.com/srd, CC-BY 4.0): testi IT dal PDF italiano, EN dall'inglese, nostro nome + nome SRD tra gli alias, Crediti con le due attribuzioni.
+- Le 15 condizioni hanno codici ed effetti verificati sull'SRD 5.2 ma **testo vuoto**
+  (IT ed EN): il testo SRD inglese esatto va copiato dal PDF ufficiale (la fonte letta
+  stanotte non permetteva di copiarlo parola per parola). A schermo: "testo in arrivo".
+
+### 10. Lista del gruppo e pacchetto privato — OK DEL PROPRIETARIO (08/12 sera); pubblicazione SOLO insieme
+**08/12 sera**: sorgenti private generate dalle 55 righe "Solo manuale" di
+`incantesimi_dnd_2024_SRD.xlsx` in `risorse/compendio_privato/sorgenti/spells.json` (fuori dal
+repository; stessi campi delle sorgenti SRD; testi vuoti = "testo in arrivo"; componente
+materiale in italiano, come nell'Excel). Pacchetto costruito in `risorse/compendio_privato/pacchetti/`
+(`spells_privato.json` + `manifest.json`). Prossimo passo, insieme: prova sull'emulatore e
+pubblicazione (punto 1 qui sotto).
+
+**Come funziona** (scelta più semplice e sicura):
+- **Firestore** `groupMembers/{uid}` = `{ username, addedAt }`: chi c'è può scaricare i
+  contenuti fuori SRD. Nessuna email né altro dato.
+- **Chi scrive la lista**: solo il server, con la funzione `groupMembers` (elenco,
+  aggiungi per username, togli). La funzione risponde solo al proprietario, con lo
+  stesso controllo della modalità sviluppatore. Dall'app nessuno può aggiungersi.
+- **Storage** `compendium/privato/*`: lo scarica solo chi ha il documento nella lista.
+  Nessuno carica dall'app: i file li carichi tu dalla console di Firebase.
+- **App**: dopo l'accesso controlla al massimo una volta al giorno e salva i pacchetti
+  sul dispositivo (offline). Chi viene tolto dalla lista perde anche la copia.
+- **Eliminazione dell'account**: `cleanupDeletedUser` toglie anche il posto in lista.
+
+**Impatto delle regole** (file `firestore.rules` e `storage.rules`):
+- Firestore: si aggiunge SOLO il blocco `groupMembers`. Ognuno legge solo il proprio
+  documento; elenco e scrittura sono chiusi a tutti. Nient'altro cambia.
+- Storage: si aggiunge SOLO il blocco `compendium/privato/`. Il ritratto e il resto
+  non cambiano. La regola legge Firestore: al primo `firebase deploy --only storage`
+  Firebase chiede di dare a Storage il permesso di leggere Firestore. Rispondi sì,
+  altrimenti nessuno scarica.
+- Prove sull'emulatore: **Firestore 65/65, Storage 17/17** come atteso. 6 prove nuove
+  per la lista (leggo il mio sì; quello di un altro, l'elenco, aggiungermi e togliermi
+  no) e 6 per il pacchetto (membro sì; non membro, senza accesso, scrivere, cancellare
+  e altri file no).
+
+**Costi**:
+- una lettura Firestore per controllo al giorno per persona;
+- una lettura Firestore per ogni download (fatta dalla regola);
+- Storage in europe-west1 per pochi MB: centesimi.
+- Dettagli in COSTI.md.
+
+**Per accenderla (insieme, con il tuo ok)**:
+1. `firebase deploy --only firestore:rules,storage,functions:groupMembers,functions:cleanupDeletedUser`.
+2. Genera il pacchetto privato fuori dal repository:
+   `dart run tool/build_compendium.dart --private <sorgenti in risorse> --out <cartella in risorse>`.
+   FATTO il 08/12 sera (vedi sopra). Per rigenerarle: `risorse/compendio_privato/xlsx_rows.mjs`
+   (legge il foglio dell'Excel estratto) + `mk_private.cjs`
+   → poi lo script qui sopra.
+3. Carica `manifest.json` e i pacchetti in Storage, in `compendium/privato/`.
+4. Metti `FeatureFlags.groupListPublished = true` e aggiungi gli username dalla
+   Modalità sviluppatore > Lista del gruppo.
+
+### 13. Colori con un significato nelle tavolozze del daltonismo: sotto 4,5 su alcune tinte (08/12/2026 sera) — APPROVATO il 08/12 notte, con errore #5E0B16 (non #8F4700: simulando la protanopia si confondeva con l'avviso)
+- Il nuovo controllo (test/style_test.dart) misura successo, errore, avviso e oro su tutte le
+  tinte di tutti gli stili, anche con le tavolozze di Accessibilità. Passano: normale, alto
+  contrasto, tritanopia. **Non passano** (non cambiate, come chiesto: "dimmelo prima"):
+
+| Tavolozza | Colore | Oggi | Peggior caso | Proposta (stessa tinta, scurita/schiarita) | Peggior caso dopo |
+|---|---|---|---|---|---|
+| Protanopia e deuteranopia, chiaro | successo | #1A5FA8 | 4,32 (Barbaro) | #195BA1 | 4,58 |
+| Protanopia e deuteranopia, chiaro | errore | #B35900 | 3,22 (Barbaro) | #8F4700 | 4,55 |
+| Protanopia e deuteranopia, chiaro | avviso | #7A6400 | 3,84 (Barbaro) | #6B5800 | 4,63 |
+| Acromatopsia, scuro | errore (grigio) | #777777 | 3,28 (Druido) | #8F8F8F | 4,57 |
+
+- Le tre prove sono "saltate" (non rotte) finché non decidi: `skip` in test/style_test.dart.
+- Se dici sì: i valori vanno in `lib/core/theme/atlas_palette_adapt.dart` (per l'acromatopsia
+  il grigio dell'errore si schiarisce solo nel tema scuro) e si tolgono gli `skip`.
+- Nota: l'errore del tema scuro sul Druido vale 4,4996 (arrotondato 4,5): la prova lo accetta
+  con una tolleranza di 0,005.
+
+### 14. Icone degli elementi di gioco registrate nell'app (08/12/2026 sera) — APPROVATO il 08/12 notte
+- Prima `assets/models/items/` era nel repository ma NON nell'app ("si aggiungono con il
+  compendio"). Per far funzionare ItemIcon, la versione chiara e la pagina "Prova icone e
+  contrasti" ora sono registrate in `pubspec.yaml` sia `items/` sia `items_light/`.
+- Peso: +5,0 MB (items) +2,9 MB (items_light) +2,5 MB (spells_light) ≈ **+10,4 MB** nell'app
+  Android. Sul sito ogni icona si scarica solo quando compare (il primo caricamento non
+  cambia); su Hosting occupano 10,4 MB in più (gratis fino a 10 GB).
+- Reversibile: togliere le due righe `assets/models/items...` da `pubspec.yaml`.
+- Script delle icone chiare in Dart (`tool/make_light_icons.dart`, usa `package:image`, già
+  tra le dipendenze): sul computer non c'è Python.
+
+### 15. Daltonismo: errore e avviso poco distinti simulando la visione (08/12/2026 notte) — SERVE IL PROPRIETARIO
+- Nuovo test `test/color_vision_delta_test.dart`: simulando la visione della tavolozza
+  (Machado 2009; protanopia per protanopia/deuteranopia, tritanopia per tritanopia)
+  successo, errore e avviso devono avere ΔE (CIEDE2000) ≥ 20 tra loro.
+- Passano: protanopia/deuteranopia chiaro (con i valori del n. 13). **Non passano** (non
+  cambiati, prove "saltate" finché non decidi), sempre la coppia errore–avviso:
+
+| Tavolozza | ΔE oggi | Proposta (cambio più piccolo) | ΔE dopo | Contrasto peggiore |
+|---|---|---|---|---|
+| Protanopia/deuteranopia, scuro | 13,5 | errore #FF9F1C → **#DE8A18** (13 % più scuro) | 20,2 | 5,3 |
+| Tritanopia, scuro | 14,0 | avviso #FF6FCF → **#FF92DB** (24 % più chiaro) | 20,1 | 7,1 |
+| Tritanopia, chiaro | 12,2 | avviso #A3127A → **#630B4A** (39 % più scuro) | 20,1 | 8,3 |
+
+- Alternative: protanopia scuro avviso #FFEFAE; tritanopia chiaro errore #460F0C (60 % più
+  scuro). Nel tritanopia l'errore è quello normale (#FF5252 / #AF251D): nello scuro
+  schiarirlo non basta mai, per questo la proposta cambia l'avviso.
+
+### 16. Unione in main e pacchetto .aab (08/12/2026 notte) — SERVE IL PROPRIETARIO
+- **Unione in main**: il prompt delle correzioni dava l'ok, ma il permesso del computer ha
+  bloccato il comando (`git merge` + `git push origin main`). Non l'ho aggirato. Il lavoro
+  continua su `feat/correzioni-prove-0812`, nato da `feat/database-motore` (che contiene
+  tutto fino alla v0.55.1). Per unire: dare il permesso a Claude, oppure da VS Code
+  unire `feat/database-motore` (o il branch più recente) in `main`.
+- **.aab**: `flutter build appbundle --release` dà ancora "keystore password was incorrect".
+  `android/key.properties` non è cambiato dal 07/12 alle 23:35: va scritta lì la password
+  giusta (storePassword e keyPassword), poi "riprova l'aab".
+
+### 17. Q11-1: acromatopsia, errore del tema scuro sotto 4,5 sulle card (08/12/2026 notte) — SERVE IL PROPRIETARIO
+- Con le card piene (Q11-1) l'errore grigio dell'acromatopsia nel tema scuro (#8F8F8F)
+  scende fino a 4,15 (Druido). Proposta: **#969696** (peggior caso 4,52). Non cambiato:
+  la prova è "saltata" in test/style_test.dart finché non decidi.
+- Tutto il resto delle tavolozze per il daltonismo e l'alto contrasto passa i minimi AAA
+  (testi 7 sulle card e sugli sfondi, colori con un significato 4,5).
+
+### 18. Q11-2: dove si ricorda "guida già vista" e testi della guida (08/12/2026 notte) — SCELTA PRUDENTE, DA CONFERMARE
+- "Una volta per account": salvato **solo sul dispositivo** (chiave `mascot.v1`, con l'identificativo
+  dell'account, mai l'email). Così niente dati nuovi su Firestore e nessuna regola da pubblicare.
+  Effetto: su un telefono nuovo la guida ricompare una volta. Se la vuoi legata all'account
+  ovunque, serve un campo nelle preferenze dell'account (e le regole: con il tuo ok).
+- I testi dei passi 2-4 parlano della barra di navigazione di oggi; con la Home a mappa (Q11-4)
+  si aggiornano per i luoghi del mockup.
+- Palpebre e bocca sperimentali: non convincono (foto in `risorse/verifica_q11/q11-2/`), restano
+  spente dietro l'interruttore sviluppatore. Si possono togliere del tutto se vuoi.
+- Le immagini di Lucien sono generate con AI: prima di una pubblicazione sugli store servono
+  immagini con diritti chiari (nota anche nella scaletta di STATO-DEL-PROGETTO).
+
+### 19. Q11-3: schede, preferiti e bozze del compendio (08/12/2026 notte) — SCELTA PRUDENTE, DA CONFERMARE
+- **Consigliati** = incantesimi della classe scelta con il filtro Classe (senza classe: invito a sceglierla).
+  Quando ci saranno i personaggi, la classe verrà dal personaggio. Il filtro Classe vale solo lì:
+  in "Tutti" e "Scelti da me" non restringe.
+- **Preferiti e scelte sull'account in un solo campo** delle preferenze (`compendium`): le regole di oggi
+  (massimo 40 chiavi) bastano, niente regole nuove da pubblicare. Massimo 500 preferiti.
+  "NEW" e "aperti di recente" restano solo sul dispositivo.
+- **Bozze**: tutte le 351 voci dei pacchetti sono bozze, quindi gli utenti normali vedono "In arrivo"
+  finché non le approvi in Revisione. Non ho cambiato questa regola.
+- Testi italiani: senza i PDF dell'SRD 5.2.1 in italiano resta "Testo italiano in arrivo" con il testo inglese.
+- Con il testo al 200 % il titolo "Incantesimi" va a capo a metà parola: è l'intestazione comune
+  (modulo approvato), non l'ho toccata. Se vuoi, si può rimpicciolire il titolo quando non sta.
+
+### 20. Q11-4: Home a mappa (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
+- Senza personaggi la barra in alto mostra foto del profilo, nome utente e "Nessun personaggio attivo":
+  niente punti ferita né livello (il riquadro PF del mockup arriverà con i personaggi).
+- La riga dell'avviso del DM del mockup non c'è: c'è solo la campanella "in arrivo", per non mostrare
+  un avviso finto. Prossima sessione: "In arrivo".
+- "Continua" è salvato solo sul dispositivo (niente dati nuovi sull'account).
+- La Fucina apre "Scegli il dado" (come Impostazioni > Gameplay): non c'è ancora una pagina Dadi.
+- I simboli delle 12 classi sulla mappa sono semplici disegni a linee: in Q11-5 diventano il simbolo grande
+  animato degli stili (stesso modulo, si possono rifinire lì).
+
+### 21. Testi SRD 5.2.1 dai PDF (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
+- **Nomi con i maghi** (es. quelli inglesi con il nome del mago davanti a Mano arcana, Spada arcana, Capanna):
+  NON li ho messi come alias nel repository, perché non fanno parte dell'SRD e il repository è pubblico (Q9).
+  Proposta: metterli come alias nel **pacchetto privato** (solo per il gruppo). Dimmi se va bene.
+- **Tutte le 354 voci SRD sono "approvate"** in `tool/compendium/reviews.json`, come hai detto: ora anche gli
+  utenti normali vedono tutto il compendio SRD (non più "In arrivo").
+- **3 incantesimi spostati dal privato al pubblico** (stesso ID, nomi e testi SRD): Mano arcana, Spada arcana,
+  Aura magica dell'arcanista. Il pacchetto privato (ora 52 incantesimi) va ricaricato su Storage insieme al punto 10.
+- **Forma animale → Forme animali**: l'ho trattato come refuso (nome SRD); "Forma animale" resta cercabile.
+- Le **schede statistiche** dentro gli incantesimi (es. creature evocate) non sono state importate: arriveranno con i mostri.
+- **Spruzzo prismatico**: il testo italiano dell'SRD ha una menzione di "1d8" in meno dell'inglese. È così nel PDF: non l'ho toccato.
+- Tabella dei nomi: `docs/decisioni/SRD-NOMI.md`.
+
+### 22. Correzioni Home e Biblioteca (09/12/2026) — SCELTA PRUDENTE, DA CONFERMARE
+- **Novità (punto 7), solo analisi, NON ho cambiato niente.** Come funziona oggi: dopo un aggiornamento la Home
+  mostra una volta il pannello "Novità della versione" (non solo in Informazioni > Versione; la decisione N2 non
+  l'ha tolto). **Perché probabilmente non l'hai visto (DA VERIFICARE):** il controllo si fa una volta sola al primo
+  disegno della Home; in quell'istante l'account sta ancora caricando, l'app crede che debba partire la guida di
+  Lucien e spegne le Novità per quel controllo, ma segna comunque la versione come "vista". Così il pannello
+  non torna più.
+  **Proposta:** Lucien presenta le Novità una volta per versione con il suo fumetto (testo fisso del changelog,
+  pulsanti "Salta" e "Leggi tutto"), dopo la guida iniziale e mai insieme; la versione si segna come vista solo
+  quando il fumetto è stato davvero mostrato o saltato. Dimmi sì/no e lo faccio.
+- **Percorsi nei testi**: nelle FAQ e negli avvisi resta "Impostazioni > Aspetto" ecc. (il titolo della pagina è
+  "Torre · Impostazioni", quindi si ritrova). L'informativa privacy non l'ho toccata. Se vuoi "Torre > Aspetto"
+  ovunque, lo cambio.
+- **"Mappa a elenco"**: le card hanno ancora le icone di prima (funzione), non quelle dei luoghi, per non cambiare
+  la card comune delle impostazioni oltre al riscontro del mouse.
+- **Voci private** (52 incantesimi del gruppo): sono ancora bozze, quindi non si contano finché non le approvi in
+  Revisione. Se vuoi, le segno tutte approvate.
+- Sul telefono il titolo "Biblioteca · Compendio delle regole 2024" va su due righe.
+- Colori delle categorie della Biblioteca: quelli del mockup per il tema scuro; per il chiaro ho scelto versioni
+  più scure degli stessi colori (`atlas_category_colors.dart`).
+
+### 23. Guide di Lucien per pagina (09/12/2026) — APPROVATO il 09/12 come proposto
+- **"Salta"** chiude la guida fino alla prossima apertura dell'app; **"Non mostrare più"** la spegne per sempre (torna con "Ripristina i suggerimenti"). Vale anche per la guida iniziale: prima "Salta la guida" la segnava già vista.
+- **"Rivedi la guida di questa pagina"** compare dal 2° passo (al 1° non serve) e c'è sempre il "?" accanto alla ricerca della Biblioteca. L'intestazione comune delle pagine non ha pulsanti: per le altre pagine decideremo dove mettere il "?".
+- La guida iniziale resta di 4 passi (testi approvati in Q11-2), anche se le guide delle pagine ne hanno al massimo 3.
+- Le guide delle pagine seguono l'interruttore "Suggerimenti di Lucien".
+
+### 24. Stili delle classi Q11-5 (09/12/2026) — APPROVATO il 09/12: bordi fermi per ora; animati forse più avanti, uno stile alla volta
+- **Bordi e texture fermi** (disegnati una volta sola): il movimento resta quello delle scene già approvate, così la fluidità non cambia (60 fotogrammi al secondo per tutti gli stili, anche col processore rallentato 4 volte). Se vuoi i bordi animati (braci che salgono, tentacoli che si muovono) si può fare dopo, uno stile alla volta.
+- **Bagliore al tocco dentro il pulsante**: Flutter taglia il disegno del tocco alla forma del pulsante, quindi l'alone parte dal bordo ed entra, invece di uscire come nel modello. Sui pulsanti pieni (già del colore della classe) il bagliore usa il colore del testo, altrimenti non si vedrebbe. Solo pulsanti principali (pieni, rialzati, con contorno), non pulsanti di testo e icone.
+- **Simbolo grande**: nelle pagine principali con l'intestazione comune (Biblioteca, Torre e le altre senza freccia indietro). La Home no: la mappa mostra già il simbolo della classe sulla torre.
+- **Bardo**: nessuna novità (texture, bordi, simbolo e bagliore restano come approvati). Pietra, Pergamena e Nessuno invariati.
+- I bordi stanno in una striscia di 12 px (telefono) o 20 px (tablet e computer), sempre fuori dal margine dove iniziano i testi.
+
+### 25. Traguardi Q11-6 (09/12/2026) — APPROVATO il 09/12: solo sul dispositivo per ora; sull'account insieme alle prossime regole Firestore
+- **Salvati solo sul dispositivo** (come le preferenze di Lucien): metterli sull'account vorrebbe dire un campo nuovo nel documento delle preferenze e quindi toccare le regole Firestore, che non pubblico senza di te. Se li vuoi su ogni dispositivo, lo facciamo insieme alle prossime regole.
+- **Interruttore spento** = niente avvisi di Lucien, ma i traguardi si segnano lo stesso (così riaccendendolo non hai perso niente). La pagina resta raggiungibile da Profilo, con una nota.
+- **Primo 20 naturale**: conta il tiro di prova in Gameplay (anche con il dado fisico, se scrivi 20). Con vantaggio/svantaggio conta il dado scelto. Quando ci saranno le schede, conterà anche lì.
+- **Guida completata**: solo arrivando in fondo alla guida iniziale ("Iniziamo"), non con "Non mostrare più".
+- **Topo di biblioteca**: 50 voci DIVERSE aperte (contano anche quelle aperte prima di oggi).
+- Interruttore in Torre > Gameplay, sotto Lucien.
+
+### 26. Domande frequenti con Lucien (09/12/2026) — APPROVATO il 09/12 come proposto
+- **Frasi d'apertura**: 4 frasi fisse ("Ah, una domanda sensata.", "Te lo spiego in breve.", "Bella domanda, avventuriero.", "Lo so, lo so. Ascolta."), una per domanda a turno (sempre la stessa per la stessa domanda). Cambiale pure nei file di traduzione.
+- **Battute**: al massimo ~220 caratteri, divise solo tra una frase e l'altra (mai a metà frase).
+- Espressione di Lucien: "neutro" (con il set mascotte_v3 "sereno" non c'è più).
+- Il pulsante dice "Avanti" tra le battute e "Ho capito" all'ultima; toccare fuori dal fumetto: prima mostra tutto, poi chiude.
+
+### 27. Lucien fermo + set mascotte_v3 (09/12/2026) — APPROVATO il 09/12. Lucien "serio": sintonia oltre 3, carico oltre il limite, conferma prima di cancellare, errori di salvataggio/connessione (fatto in v0.69.0 dove l'avviso esiste già)
+- **Nomi dei file**: `lucien_<espressione>.webp` senza "busto_" (come il set di prima), es. `lucien_serio.webp`, `lucien_grimorio_legge.webp`.
+- **Espressioni tolte** (non ci sono nel set nuovo): pensieroso, sbalordito, sereno, grimorio. Dove si usavano: guida e Novità → grimorio_legge; riquadri della Biblioteca → grimorio_studia; domande frequenti → neutro.
+- **Abbinamenti** in un solo posto (`LucienMoods` in lucien_mood.dart). Già usati: confuso nella ricerca della Biblioteca senza risultati; grimorio_legge/studia nella guida della Biblioteca. **Ancora da collegare** (Lucien oggi non compare lì): serio → avvisi importanti; grimorio_magia → incantesimi; grimorio_studia → regole cambiate nel 2024. Dimmi in quali avvisi vuoi Lucien serio.
+- **Allineamento**: ogni immagine è spostata perché testa e corna coincidano con "neutro" (al massimo 32 px su 1024) e la base del busto tocchi il bordo in basso.
+- **Guida**: quando l'elemento illuminato è in basso sale solo il fumetto; Lucien resta in basso a sinistra (può coprire un angolo dell'elemento).
+- **Palpebre e bocca sperimentali** (modalità sviluppatore): spente, le misure del set vecchio non valgono più.
+
+### 28. TAPPA 0+1 — F0 PROPOSTA TECNICA (09/12/2026) — APPROVATA il 09/12 (F1→F4; F5 no). Pozione, pergamene e munizioni entrano ora come oggetti; dotazioni alla tappa 5 con l'SRD EN convertito; forziere 12,5 kg; revisioni da reviews.json + contatore "da riportare" con test
+Unisce le richieste "motore: un file per regola", "scheletro degli oggetti" e "revisione unica". Branch: `tappa-fondamenta-oggetti`.
+
+#### A. Un file per regola (codici REG)
+- Cartelle per argomento in `lib/rules/`, nomi minuscoli senza accenti: `caratteristiche/`, `tiri/`, `condizioni/`, `danni/`, `punti_ferita/`, `riposo/`, `scheda/`, `monete/`, `carico/`, `oggetti/`, più `base/` per gli strumenti comuni (il "perché" di `explain.dart`: non è una regola, niente codice REG).
+- Un file per regola: `regNNN_nome.dart`. Intestazione: cosa fa, fonte "SRD 5.2.1 p. N", 1–2 esempi. Ogni file ha il suo test con lo stesso nome (`test/rules/<cartella>/regNNN_nome_test.dart`).
+- `lib/rules/rules.dart` = solo raccolta (`export`), niente logica. I file di oggi (ability.dart ecc.) spariscono: gli `import` dell'app puntano ai file nuovi. **I risultati non cambiano**: i test di oggi restano e devono passare uguali, compresa la prova Lucien.
+- Ogni regola ha una scheda `RuleInfo` (codice, nome e spiegazione IT/EN nei file di traduzione, formula, esempio calcolato, test collegati): serve alla revisione (punto D).
+
+| Codice | Regola | Cartella | Da dove viene |
+|---|---|---|---|
+| REG001 | Limiti del punteggio (1–30) | caratteristiche | ability.dart |
+| REG002 | Modificatore di caratteristica | caratteristiche | ability.dart |
+| REG003 | Bonus di competenza | caratteristiche | ability.dart |
+| REG004 | Vantaggio e svantaggio (si annullano) | tiri | advantage.dart |
+| REG005 | Dado tenuto con vantaggio/svantaggio | tiri | advantage.dart |
+| REG006 | Ispirazione eroica (ritira un dado) | tiri | advantage.dart |
+| REG007 | Test d20 (prova, tiro salvezza, attacco) | tiri | d20_test.dart |
+| REG008 | Esito contro CD/CA, 20 e 1 naturali | tiri | outcome.dart |
+| REG009 | CD tipiche (5–30) | tiri | outcome.dart |
+| REG010 | Bonus del tiro salvezza | tiri | bonuses.dart |
+| REG011 | Bonus di attacco con arma | tiri | bonuses.dart |
+| REG012 | Prove passive (10 + bonus; Percezione passiva in evidenza) | tiri | bonuses.dart (oggi solo Percezione) |
+| REG013 | Effetti delle condizioni attive | condizioni | conditions.dart |
+| REG014 | Condizioni sui tiri d20 | condizioni | conditions.dart |
+| REG015 | Velocità con le condizioni | condizioni | conditions.dart |
+| REG016 | Indebolimento (−2 per livello, 6 = morte) | condizioni | conditions.dart |
+| REG017 | Dadi di danno (e critico) | danni | damage.dart |
+| REG018 | Resistenza, vulnerabilità, immunità | danni | resistance.dart |
+| REG019 | Punti ferita: danni, cure, PF temporanei | punti_ferita | hit_points.dart |
+| REG020 | Tiri salvezza contro la morte | punti_ferita | death_saves.dart |
+| REG021 | Riposo breve (dadi vita) | riposo | rest.dart |
+| REG022 | Riposo lungo (16 ore tra due) | riposo | rest.dart |
+| REG023 | Livelli dei talenti (4, 8, 12, 16) | scheda | sheet_checks.dart |
+| REG024 | Livello della sottoclasse (3) | scheda | sheet_checks.dart |
+| REG025 | Controlli della scheda (valori, preparati, presenti) | scheda | sheet_checks.dart |
+| REG026 | Serie standard (15, 14, 13, 12, 10, 8) | caratteristiche | nuova (F2) |
+| REG027 | 4d6 tenendo i 3 più alti | caratteristiche | nuova (F2) |
+| REG028 | Acquisto a punti (27 punti, 8–15) | caratteristiche | nuova (F2) |
+| REG029 | Cambio monete (sempre visibile, "Cambia in MO" su richiesta) | monete | nuova (F2) |
+| REG030 | Peso delle monete (50 = 0,5 kg; conta solo se il DM lo attiva) | monete | nuova (F2) |
+| REG031 | Carico (Forza × 7,5 kg, solo avviso) | carico | nuova (F2) |
+| REG032 | Contenitori (capacità, avviso se pieno) | carico | nuova (F2) |
+| REG033 | Usi e cariche (scalano, si ricaricano al riposo) | oggetti | nuova (F2) |
+| REG034 | Consumabili (scendono con conferma e Annulla) | oggetti | nuova (F2) |
+| REG035 | Sintonia (massimo 3, avviso al DM) | oggetti | nuova (F2) |
+| REG036 | Oggetti non identificati (il DM nasconde) | oggetti | nuova (F2) |
+| REG037 | Luci: durata e contatore manuale | oggetti | nuova (F2) |
+
+**Da spostare più avanti (tappa 9, restano dove sono)**: CD del tiro salvezza degli incantesimi e bonus di attacco con incantesimo (ability.dart), progressione dei trucchetti (bonuses.dart), CD di concentrazione (hit_points.dart). Le segno nella revisione come "tappa 9".
+
+**I codici usati davvero.** Le caratteristiche diventano voci codificate; le regole ricevono la voce, non sigle scritte a mano:
+```dart
+// PRIMA (ability.dart)
+enum Ability { str, dex, con, int_, wis, cha }
+savingThrowBonus(abilityMod: 2, proficient: true, proficiency: 3)   // quale caratteristica? non si sa
+// DOPO (caratteristiche/ast.dart + tiri/reg010_bonus_tiro_salvezza.dart)
+enum Ast { str('AST001'), dex('AST002'), con('AST003'), int_('AST004'), wis('AST005'), cha('AST006') }
+reg010BonusTiroSalvezza(ast: Ast.dex, scores: {Ast.dex: 14}, proficient: {Ast.dex}, level: 5)
+// spiegazione: "Destrezza (AST002): modificatore +2 (REG002) + competenza +3 (REG003) = +5"
+```
+Stesso schema per ABL (18 abilità, ognuna punta alla sua AST), DMG (13 tipi di danno, al posto di `DamageType`), CND (le 15 condizioni, testi approvati invariati: aggiungo solo il codice). **Una fonte per ogni informazione**: in Dart solo l'elenco dei codici (serve alle regole); nomi, sigle, spiegazioni, icone e colori nei file di traduzione e nei dati; un test controlla che codici e dati coincidano.
+
+#### B. Una cartella per oggetto
+```
+tool/compendium/source/objects/obj003_acciarino_e_pietra_focaia/
+  testi.json    nome e descrizione IT/EN (testo ufficiale SRD 5.2.1), alias
+  dati.json     codice OBJ003, categoria, prezzo (in mr), peso (in libbre), proprietà,
+                usi/cariche, consumabile, sintonia, rarità (null per i non magici)
+lib/rules/oggetti/obj003_acciarino_e_pietra_focaia.dart   solo se l'oggetto ha un "Usa"
+test/rules/oggetti/obj003_acciarino_e_pietra_focaia_test.dart
+```
+- Perché non tutto nella stessa cartella: Flutter usa solo il codice in `lib/` e i test in `test/`; i dati devono stare dove li legge lo script. Le tre parti hanno lo **stesso nome** (`objNNN_nome`), così si ritrovano subito.
+- Pacchetto: `tool/build_compendium.dart` legge tutte le cartelle `objects/*/`, unisce testi + dati e scrive `assets/compendium/objects_srd.json` + la riga in `manifest.json` (versione e sha256), come per `spells_srd.json`. Le voci private: stessa struttura in `risorse/compendio_privato/sorgenti/objects/` (senza testo).
+- Pronta anche per TLS, WPN, ARM (stesse cartelle `tls001_…`, `wpn001_…`).
+- **Elenco dei due gruppi** (dai file vecchi: le 94 icone OBJ001–OBJ094 = `tblOggetti.csv`):
+  - **SRD: tutti i 94.** 76 hanno lo stesso nome dell'SRD italiano; 18 sono varianti che nell'SRD stanno in tabelle interne: focus arcani (OBJ039–043), focus druidici (OBJ044–046), munizioni (OBJ058–062), simboli sacri (OBJ082–084), fuoco dell'alchimista (OBJ048: nell'SRD "Fuoco dell'alchimista", nel vecchio file "fuoco da alchimista"), veleno base (OBJ093: SRD "Veleno, base").
+  - **Privati: nessuno** fra questi 94.
+  - **Esclusi da questa tappa** (decisione dell'ordine): dotazioni OBJ029–OBJ035 → tappa 5. **Da decidere tu**: pozione di guarigione (OBJ072) e pergamene magiche (OBJ068–069) sono nella tabella dell'equipaggiamento SRD ma sono magiche; munizioni (OBJ058–062) sono nell'equipaggiamento ma servono alle armi (tappa 3). Proposta prudente: entrano ora come oggetti (sono nella tabella "Equipaggiamento d'avventura").
+  - Un errore nel file vecchio: forziere 12,58 kg → SRD 12,5 kg.
+
+#### C. Peso
+- **Un solo valore ufficiale in libbre** (quello dell'SRD EN) e conversione fissa **1 lb = 0,5 kg**, come il manuale italiano. In libbre perché l'app converte già da lì (`formatWeight`, scelta kg/lb in Torre > Gameplay).
+- **Controllo SRD IT ↔ EN fatto** su tutta la tabella dell'equipaggiamento (76 righe): coincidono tutte con la conversione ÷2, tranne 3 dotazioni (tappa 5):
+  - dotazione da scassinatore: EN 42 lb (= 21 kg), IT 19 kg;
+  - dotazione da sacerdote: EN 29 lb (= 14,5 kg), IT 14 kg;
+  - dotazione da intrattenitore: EN 58,5 lb (= 29,25 kg), IT 29 kg (arrotondato).
+  Proposta: vale l'EN convertito (21 / 14,5 / 29,25 kg), segnalato in revisione.
+- Altre differenze di nome nell'SRD IT: "Veleno, base" (tabella) / "Veleno base" (descrizione); "Dungeoneer's Pack" = "Dotazione da avventuriero".
+
+#### D. Scheda di revisione unica
+- Un solo componente per tutti i tipi: la scheda di oggi diventa generica (una "voce da rivedere" con codice, tipo, titolo e contenuto). Spell, condizioni, oggetti mostrano la carta; **le regole** mostrano codice, nome, spiegazione in italiano, formula, un esempio calcolato e i test collegati; **AST/ABL/DMG/monete** i loro dati.
+- Stessi filtri (stato e **tipo**), approvazione multipla con conferma, nota per "Da correggere". **Un solo `reviews.json`** (i codici REG/AST/OBJ… non si sovrappongono a SPL/CND).
+- Salvataggio: oggi le revisioni restano sul dispositivo finché non le copi con "Copia le revisioni" e lo script le unisce. Per non perderle più: all'apertura la scheda **parte da quelle già in reviews.json** (dentro il pacchetto) e mostra quante sono "da riportare". DA VERIFICARE: se il bug che ricordi era un altro, descrivimelo in una riga.
+
+#### E. Cosa c'è già nella scheda personaggio
+- **Non c'è ancora una scheda personaggio**: niente inventario, monete né carico nel codice di oggi (c'è solo lo storico dei tiri). Quindi **F5 non si fa ora**: nel rapporto finale proporrò come costruirla quando arriverà la scheda. Le regole di F2 (carico, contenitori, usi, monete…) si fanno comunque come regole pure con i loro test, pronte da collegare.
+
+#### F. Già controllato per F2
+- Le 3 tabelle `tblPunteggi*.csv` coincidono con l'SRD 5.2.1: serie standard per classe (12 classi, tutte uguali), costi dell'acquisto a punti (8 = 0 … 15 = 9, 27 punti), metodi (standard, a punti, casuale).
+
+### 29. F1 Fondamenta (09/12/2026, v0.69.0) — SCELTA PRUDENTE, DA CONFERMARE
+- **Dove stanno**: caratteristiche, abilità, tipi di danno e monete sono **voci del compendio** (pacchetto `rules_srd.json`, categoria "Regole" della Biblioteca), come incantesimi e condizioni: così riusano carte, ricerca, preferiti e la scheda di revisione. Sono **bozze**: compaiono a tutti dopo la tua approvazione in Revisione compendio.
+- **Testi ufficiali invece di testi nostri**: l'SRD 5.2.1 ha già una riga per ognuna (abilità: "Esempio d'uso"; danni: "Esempi"; caratteristiche: "Il punteggio misura…"; monete: valore in mo). Ho usato quelle, niente testi scritti da noi.
+- **Furtività e Sopravvivenza**: nella tabella delle abilità dell'**SRD italiano mancano** (c'è solo nell'inglese). Per ora mostrano il testo inglese con "Testo italiano in arrivo". Se vuoi, scrivo io la traduzione segnata come "testo nostro".
+- **Codici delle monete**: MON001–MON005 (mr, ma, me, mo, mp), perché tutti i codici hanno 3 lettere + 3 cifre; le icone MR/MA/ME/MO/MP sono state **rinominate** (non copiate) in MON001–MON005.
+- **Nomi e sigle**: nomi IT/EN nel compendio; sigle (FOR/STR, mr/cp…) e nomi delle caratteristiche anche nei file di traduzione, perché servono all'interfaccia; un test controlla che coincidano.
+- **Tipi di danno**: colore + simbolo (goccia acido, martello contundente, fiocco freddo, fiamma fuoco, scintille forza, fulmine, cuore spezzato necrotico, freccia perforante, provetta veleno, testa psichico, sole radioso, forbici tagliente, onde sonore tuono). Contrasto minimo 5,1 (richiesto 4,5) in tutti gli stili, tavolozze e alto contrasto.
+- **Nomi delle funzioni del motore**: restano quelli di oggi (abilityModifier…), per non toccare il resto dell'app; il codice REG sta nel nome del file e nella scheda della regola (F2).
+- **Lucien serio**: compare nei pop-up che chiedono conferma per cancellare (tutti quelli segnati come "distruttivi") e nei riquadri di errore di caricamento del compendio, della revisione, del salvataggio della biografia e quando il codice d'errore parla di rete. Sintonia e carico: quando ci sarà la scheda.
+
+### 30. F2 Regole un file per regola (09/12/2026, v0.70.0) — APPROVATA il 09/12/2026
+- **Decisione del proprietario**: approvate le 4 scelte (prove passive, carico per taglia, ricarica "riposo breve", contenitori solo a peso); il carico per taglia segue il 2024 (Minuscola ×0,5, Grande ×2, Enorme ×4, Mastodontica ×8), come già nel codice.
+- **Cartelle e codici come approvati** (#28 A): 37 file `lib/rules/<cartella>/regNNN_nome.dart`, ognuno con il suo test `test/rules/<cartella>/regNNN_nome_test.dart`; `lib/rules/rules.dart` contiene solo `export`; elenco in `lib/rules/base/rule_catalog.dart`. I 12 file vecchi sono stati tolti; i loro test sono rimasti uguali e passano.
+- **Incantesimi (tappa 9)**: CD del TS, attacco con incantesimo, trucchetti e concentrazione sono in `lib/rules/incantesimi/`, **senza codice REG**, con la nota "da rivedere alla tappa 9". Codice invariato.
+- **Riposo lungo** (REG022) è un'estensione dello stato del riposo breve (REG021), così ogni regola ha il suo file senza cambiare come si usa.
+- **Prove passive**: l'SRD 2024 definisce solo la **Percezione passiva** (con +5 vantaggio / −5 svantaggio, novità 2024 rispetto al 2014). Per le altre abilità uso la stessa formula ("prova passiva" del 2014): segnato nel testo della regola.
+- **Carico (REG031)**: la regola 2024 per le altre taglie è **diversa** da Piccola/Media: Minuscola ×0,5, Grande ×2, Enorme ×4, Mastodontica ×8; trascinare/sollevare/spingere = il doppio. Oltre il carico: Velocità al massimo 1,5 m (5 piedi). Solo avviso, nessuna penalità automatica.
+- **Cambio monete (REG029)**: "Cambia in MO" trasforma tutto (anche mp e me) in mo, e il resto in ma e mr: il valore totale non cambia mai.
+- **Usi e cariche (REG033)**: una ricarica "riposo breve" vale anche con il riposo lungo; "alba" solo all'alba. Il tiro di 1d6 dei maghi (Charges, privilegio di classe) non c'entra.
+- **Contenitori (REG032)**: controllo solo il **peso**; la capacità in volume (es. "1 piede cubo") resta scritta nella descrizione.
+- **Luci (REG037)**: promemoria a 10 minuti dalla fine (si cambia in un punto solo).
+- **Testi inglesi delle 37 regole**: per ora solo il nome; la spiegazione inglese arriva dopo (regola "IT ora, EN dopo"). In inglese la scheda dice "testo in arrivo".
+- **Le regole non hanno ancora un'interfaccia** (manca la scheda personaggio, F5): sono pronte e provate.
+
+### 31. F3 Revisione unica (09/12/2026, v0.71.0) — SCELTA PRUDENTE, DA CONFERMARE
+- **Un solo componente**: la Revisione compendio di prima, con in più il filtro **Tipo** (Incantesimo, Condizione, Caratteristica, Abilità, Tipo di danno, Moneta, Regola; Oggetto quando arriva). Le regole mostrano fonte (pagina SRD), cartella, test collegato, regola ed esempio.
+- **Salvataggio**: lo script copia `tool/compendium/reviews.json` in `assets/compendium/reviews.json` (stesso contenuto, già pubblico nel repository, oggi senza note); la revisione parte da lì e il dispositivo aggiunge solo le decisioni nuove, segnate "(da riportare)" e contate in "Copia le revisioni". Una decisione uguale a quella già riportata non conta.
+- **Il bug che hai descritto**: le approvazioni stavano solo nella memoria del browser. Se il browser la perdeva (dati del sito cancellati, finestra anonima, altro dispositivo o altro indirizzo del sito) tutto tornava "da rivedere". Ora quelle già riportate non possono più sparire; quelle nuove restano sul dispositivo finché non le copi e le riporto io. Test: `test/compendium/review_saved_test.dart`.
+- Le regole Firestore non sono toccate (salvare le revisioni sull'account richiederebbe regole nuove: si può fare insieme alle prossime).
+
+### 32. F4 Oggetti SRD (09/12/2026, v0.72.0 e seguenti) — SCELTA PRUDENTE, DA CONFERMARE
+- **Una cartella per oggetto**: `tool/compendium/source/objects/objNNN_nome/` con `testi.json` (nomi, alias, testo ufficiale IT/EN) e `dati.json` (codice, categoria, prezzo in mr, peso in libbre, dati di gioco). Lo script le unisce nel pacchetto `objects_srd.json`. Gli oggetti sono **bozze**: compaiono a tutti dopo la tua approvazione in Revisione (filtro Tipo = Oggetto).
+- **87 oggetti in 6 categorie**, una pubblicazione per categoria: Contenitori 16, Luce e fuoco 7, Consumabili 14 (con pozione di guarigione, 2 pergamene magiche e 5 munizioni), Focus da incantatore 12, Attrezzatura 24, Vestiti e campo 14. **Esclusi**: le 7 dotazioni OBJ029–035 (tappa 5), strumenti (tappa 2), armi (3), armature (4), oggetti magici veri e propri, cavalcature, veicoli e servizi.
+- **Fuori SRD**: tutti gli 87 oggetti sono nell'SRD 5.2.1 (anche focus, simboli sacri, munizioni, fuoco dell'alchimista e veleno base, che il vecchio elenco segnava "non SRD" solo perché il nome non coincideva). Nel pacchetto privato per ora non serve nulla.
+- **Pesi e prezzi**: dalla tabella SRD inglese (libbre), mostrati in kg o lb secondo Impostazioni > Lingua (1 lb = 0,5 kg). Forziere 25 lb = 12,5 kg come hai chiesto.
+- **Colori**: 6 per categoria e 6 per rarità (comune … artefatto, già pronti), contrasto **AAA (≥ 7)** su tutte le card, stili, tavolozze e alto contrasto; distanza ≥ 10 tra i colori della stessa serie anche con protanopia, deuteranopia e tritanopia. Per riuscirci i colori sono **chiari/pastello nel tema scuro e scuri nel chiaro**, non i classici verde/blu/viola delle rarità. Il nome della categoria o della rarità è sempre scritto sulla carta.
+- **Prezzo**: nella moneta del manuale (25 mo, 5 ma, 2 mr) + "Cambio" nelle altre (mp, mo, ma, mr; l'electrum si salta, come nelle tabelle SRD).
+- **Fasce dei filtri**: Prezzo fino a 1 mo / fino a 25 mo / oltre; Peso senza peso / fino a 1 kg / fino a 5 kg / oltre (soglie in `compendium/domain/item_price.dart`).
+- **Pulsante Usa**: solo per gli oggetti che hanno un uso. Luci: "Accendi" apre un contatore (regola REG037) che si scala a mano ("Passano 10 minuti", il DM decide) e **non si salva**; gli altri ("Usa", "Usa una carica") e "Aggiungi all'inventario" dicono "in arrivo con la scheda del personaggio".
+- **Varianti**: focus arcani (5), druidici (3), simboli sacri (3), munizioni (5) e pergamene (2) sono oggetti separati con il testo del gruppo; la forma (es. "Anche bastone ferrato", "Indossato o tenuto in mano") è aggiunta in fondo dalla tabella SRD.
+- **Ordinamento**: con "livello" gli oggetti stanno in gruppi per categoria; la scritta resta "ordinate per livello" (è la stessa scelta per tutte le categorie). Se preferisci, la rinomino "livello o tipo".
+
+### 33. Correzioni dalle prove del 09/12 — parte 1 (v0.72.2) — DECISA il 09/12/2026
+- **Decisione del proprietario**: la via di mezzo. Dalla v0.73.0 Lucien chiede UNA volta sola se ridurre le animazioni quando il sistema lo chiede e l'interruttore è spento (`mascot/presentation/lucien_motion_ask.dart`, dopo guida e Novità, mai insieme). Poi comanda solo l'interruttore. "Ripristina i suggerimenti" fa tornare anche questa domanda.
+- **Uscita ed eliminazione dell'account**: l'app cancella tutto ciò che ha salvato sul dispositivo e riparte pulita senza chiudersi (anche lo stato in memoria). **Unica eccezione**: le revisioni del compendio ancora "da riportare" (modalità sviluppatore). Sono uno strumento tuo, non dati personali, e cancellarle le perderebbe per sempre. Se vuoi cancellare anche quelle, basta togliere una riga in `core/storage/device_wipe.dart`. La lingua torna all'italiano finché non si entra di nuovo.
+- **"Riduci animazioni"**: ora comanda **solo l'interruttore dell'app**. Prima contava anche l'impostazione di Windows o del browser: è per questo che su un PC gli sfondi erano fermi. È sparita anche la scritta "Già attivo nelle impostazioni del dispositivo".
+- **Proposta (NON attivata)**: seguire anche il sistema.
+  - Pro: chi ha attivato "riduci movimento" in Windows, Android o iPhone per motivi di salute (nausea, vertigini) lo trova già rispettato senza cercare l'interruttore.
+  - Contro: è proprio quello che è successo sul tuo PC. Molti computer hanno le animazioni di sistema spente senza saperlo (risparmio energetico, Desktop remoto, impostazioni aziendali) e l'app sembra rotta.
+  - Via di mezzo possibile: al primo avvio, se il sistema chiede meno animazioni, Lucien chiede una volta sola "Vuoi ridurre le animazioni anche qui?"; poi comanda solo l'interruttore.
+  - Consiglio: la via di mezzo. Dimmi tu.
+
+### 34. Correzioni dalle prove del 09/12 — parte 2 (v0.72.3) — DECISA il 09/12/2026
+- **Decisione del proprietario**: Lucien **trasparente** (non nascosto) quando coprirebbe un elemento illuminato, come nel passo 2 sul telefono (v0.73.0, opacità in `lucien_scene.dart`).
+- **Card uniformi**: in Biblioteca e nelle categorie (anche Regole) le card hanno sempre la misura predefinita. Con il testo grande il testo dentro la card cresce al massimo del 130% (`AtlasLayout.cardMaxTextScale`); oltre va a capo o si accorcia con "…", la card non cambia misura. Il testo completo resta nella scheda aperta.
+- **Novità**: a pezzi. Il primo ha titolo e presentazione, poi una riga per volta (le righe lunghe divise in battute), con "Avanti" e "Salta". Il fumetto non è mai più alto dello schermo: se serve il testo scorre dentro, dall'inizio. Ora le Novità stanno sopra anche la barra di navigazione, come la guida.
+- **Guida della Mappa**: passo 2 illumina Taverna e Tavolo (sulla mappa e nella barra), passo 3 Biblioteca, Torre e "Continua". Il fumetto va nella striscia libera della sua colonna (la barra laterale del computer non conta, il fumetto non ci arriva).
+- **Lucien non si sposta** (come avevi chiesto): se in un passo coprirebbe una parte illuminata (sul telefono la voce Taverna della barra in basso), per quel passo **non si vede**; resta il fumetto con il suo nome. Alternativa: farlo diventare trasparente. Dimmi se preferisci.

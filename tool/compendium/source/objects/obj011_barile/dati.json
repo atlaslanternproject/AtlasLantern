@@ -1,0 +1,18 @@
+{
+ "id": "OBJ011",
+ "slug": "item.barrel",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "container",
+  "priceCp": 200,
+  "weightLb": 70,
+  "consumable": false,
+  "attunement": false,
+  "capacity": {
+   "gallons": 40,
+   "cubicFt": 4
+  }
+ },
+ "links": []
+}

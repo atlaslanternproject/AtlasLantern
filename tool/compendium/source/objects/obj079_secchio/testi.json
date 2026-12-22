@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Secchio",
+  "en": "Bucket"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Un secchio ha una capacità di 14 litri.",
+  "en": "A Bucket holds up to half a cubic foot of contents."
+ }
+}

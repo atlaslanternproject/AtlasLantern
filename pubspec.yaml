@@ -17,7 +17,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
 # Regola delle versioni in CLAUDE.md (MAGGIORE.MINORE.CORREZIONE+BUILD). Unica fonte della versione.
-version: 0.23.0+24
+version: 0.75.1+107
 
 environment:
   sdk: ^3.12.2
@@ -52,6 +52,12 @@ dependencies:
   image_picker: ^1.2.4
   crop_your_image: ^2.0.1
   image: ^4.13.1
+  cloud_functions: ^6.5.1
+  firebase_app_check: ^0.4.9
+  # Compendio (08/12/2026): impronta sha256 dei pacchetti e scaricamento degli
+  # aggiornamenti. Erano già presenti come librerie indirette (nessun download nuovo).
+  crypto: ^3.0.7
+  http: ^1.6.0
 
 dev_dependencies:
   flutter_launcher_icons: ^0.13.1
@@ -78,16 +84,33 @@ flutter:
   assets:
     # Novità per versione (IT/EN): si aggiunge una voce a ogni sotto-passo completato.
     - assets/changelog/
+    # Compendio pubblico SRD 5.2 (generato da tool/build_compendium.dart, mai a mano)
+    - assets/compendium/
     - assets/icons/
+    # Icone dell'interfaccia del proprietario (bianche, colorate dal tema: AtlasIcon).
+    - assets/icons/ui/
+    # Icone degli incantesimi (v2 a colori, nome = ID: CAN001 trucchetti, SPL001 incantesimi).
+    # Percorso da lib/core/widgets/icons/spell_icon.dart.
+    - assets/icons/spells/
+    # Versione per il tema chiaro (creata da tool/make_light_icons.dart, stesso nome).
+    - assets/icons/spells_light/
+    # Icone degli elementi di gioco (nome = ID) e versione per il tema chiaro.
+    # Percorso da lib/core/widgets/icons/item_icon.dart.
+    - assets/models/items/
+    - assets/models/items_light/
     - assets/artwork/
     - assets/models/dice/
     # Licenza del carattere Lexend (mostrata in Informazioni > Licenze).
     - assets/fonts/lexend/OFL.txt
     - assets/fonts/cinzel/OFL.txt
+    - assets/fonts/alegreya/OFL.txt
     # Ritratto di riserva (come AmaterasuTrip), copiato da risorse/grafica/avatar_fallback.png.
     - assets/images/profile/
     # Immagini d'ingresso (accesso, registrazione), copiate da risorse/grafica/.
     - assets/images/hero/
+    # Lucien, la mascotte (Q11-2): 15 espressioni WebP 512 px. Immagini generate con AI,
+    # del proprietario: per una pubblicazione futura servono immagini con diritti chiari.
+    - assets/mascot/
 
   # Carattere per la dislessia (Impostazioni > Aspetto), licenza SIL OFL 1.1.
   fonts:
@@ -95,6 +118,16 @@ flutter:
       fonts:
         - asset: assets/fonts/lexend/Lexend-400.ttf
         - asset: assets/fonts/lexend/Lexend-700.ttf
+          weight: 700
+    # Carattere di tutti gli altri testi (approvato il 03/12/2026), licenza SIL OFL 1.1.
+    - family: Alegreya
+      fonts:
+        - asset: assets/fonts/alegreya/Alegreya-400.ttf
+        - asset: assets/fonts/alegreya/Alegreya-500.ttf
+          weight: 500
+        - asset: assets/fonts/alegreya/Alegreya-600.ttf
+          weight: 600
+        - asset: assets/fonts/alegreya/Alegreya-700.ttf
           weight: 700
     # Carattere dei titoli (approvato il 02/12/2026), licenza SIL OFL 1.1.
     - family: Cinzel
@@ -129,7 +162,17 @@ flutter:
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
 
+# Icona dell'app (logo approvato il 03/12/2026): dart run flutter_launcher_icons.
+# Sorgenti in assets/branding/ (create dagli SVG del logo; non entrano nell'app).
+# Sito (web/icons, favicon): creati dagli SVG, non da qui. iOS: non previsto.
 flutter_launcher_icons:
   android: true
-  ios: true
-  image_path: "assets/icons/atlas_logo.jpeg"
+  ios: false
+  image_path: "assets/branding/atlas_icona_app.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#0B1220"
+  adaptive_icon_foreground: "assets/branding/atlas_icona_adattiva.png"
+  windows:
+    generate: true
+    image_path: "assets/branding/atlas_icona_app.png"
+    icon_size: 256

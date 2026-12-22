@@ -1,0 +1,14 @@
+{
+ "id": "OBJ056",
+ "slug": "item.manacles",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 200,
+  "weightLb": 6,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

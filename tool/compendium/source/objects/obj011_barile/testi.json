@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Barile",
+  "en": "Barrel"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Un barile può contenere fino a 16 litri di liquido o 4 cubi con spigolo di 30 centimetri di merci essiccate.",
+  "en": "A Barrel holds up to 40 gallons of liquid or up to 4 cubic feet of dry goods."
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "id": "OBJ070",
+ "slug": "item.parchment",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "camp",
+  "priceCp": 10,
+  "weightLb": 0,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

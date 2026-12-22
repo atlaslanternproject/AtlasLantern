@@ -1,0 +1,15 @@
+{
+ "id": "OBJ004",
+ "slug": "item.acid",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "consumable",
+  "priceCp": 2500,
+  "weightLb": 1,
+  "consumable": true,
+  "attunement": false,
+  "use": "consume"
+ },
+ "links": []
+}

@@ -1,0 +1,16 @@
+{
+ "name": {
+  "it": "Spuntoni di ferro",
+  "en": "Iron Spikes"
+ },
+ "aliases": {
+  "it": [],
+  "en": [
+   "Spikes, Iron"
+  ]
+ },
+ "text": {
+  "it": "Gli spuntoni di ferro sono ottenibili in gruppi di dieci. Come azione di Utilizzo, il personaggio può usare un oggetto contundente come un martello leggero per conficcare gli spuntoni nel legno, nel terreno o in altri materiali simili. Tale azione è utile per bloccare una porta o per avere un supporto a cui legare una corda o una catena.",
+  "en": "Iron Spikes come in bundles of ten. As a Utilize action, you can use a blunt object, such as a Light Hammer, to hammer a spike into wood, earth, or a similar material. You can do so to jam a door shut or to then tie a Rope or Chain to the Spike."
+ }
+}

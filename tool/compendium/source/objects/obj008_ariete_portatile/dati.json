@@ -1,0 +1,14 @@
+{
+ "id": "OBJ008",
+ "slug": "item.portable_ram",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 400,
+  "weightLb": 35,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

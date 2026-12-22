@@ -1,0 +1,20 @@
+{
+ "id": "OBJ040",
+ "slug": "item.arcane_focus_staff",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "focus",
+  "priceCp": 500,
+  "weightLb": 4,
+  "consumable": false,
+  "attunement": false,
+  "focusFor": [
+   "sorcerer",
+   "warlock",
+   "wizard"
+  ],
+  "alsoWeapon": "quarterstaff"
+ },
+ "links": []
+}

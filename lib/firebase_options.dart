@@ -49,7 +49,7 @@ class DefaultFirebaseOptions {
   );
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyD8gHvyd1mO5yMKpZ8BWAO2ZS82LgvjKcs',
-    appId: '1:960894262813:android:699928efbb7cc7e101b0f4',
+    appId: '1:960894262813:android:08fd23b2c4fa318d01b0f4',
     messagingSenderId: '960894262813',
     projectId: 'atlaslantern-533e8',
     storageBucket: 'atlaslantern-533e8.firebasestorage.app',

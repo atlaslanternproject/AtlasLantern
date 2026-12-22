@@ -1,0 +1,18 @@
+{
+ "id": "OBJ069",
+ "slug": "item.spell_scroll_cantrip",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "consumable",
+  "priceCp": 3000,
+  "weightLb": 0,
+  "consumable": true,
+  "attunement": false,
+  "use": "consume",
+  "magic": true,
+  "rarity": "common",
+  "spellLevel": 0
+ },
+ "links": []
+}

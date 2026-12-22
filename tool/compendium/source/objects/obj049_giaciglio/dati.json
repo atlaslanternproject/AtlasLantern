@@ -1,0 +1,14 @@
+{
+ "id": "OBJ049",
+ "slug": "item.bedroll",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "camp",
+  "priceCp": 100,
+  "weightLb": 7,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

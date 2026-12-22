@@ -5,11 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:atlaslantern_flutter/app/app_routes.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/storage/remember_me_storage.dart';
+import '../../data/remember_me_choice.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/buttons/atlas_discord_button.dart';
 import '../../../../core/widgets/buttons/atlas_google_button.dart';
 import '../../../../core/widgets/common/atlas_divider.dart';
+import '../../data/discord_oauth.dart';
+import '../../data/discord_start.dart';
 
 class RegisterSocialFooter extends StatelessWidget {
   const RegisterSocialFooter({super.key, required this.rememberMe});
@@ -27,14 +29,21 @@ class RegisterSocialFooter extends StatelessWidget {
         const SizedBox(height: AtlasSpacing.lg),
         AtlasGoogleButton(
           onPressed: () async {
-            await RememberMeStorage.save(rememberMe);
+            await saveRememberMeChoice(rememberMe);
             if (!context.mounted) return;
             context.go(AppRoutes.googleAuth);
           },
         ),
         const SizedBox(height: AtlasSpacing.sm2),
         // Senza onPressed mostra "Funzionalità in arrivo".
-        const AtlasDiscordButton(),
+        AtlasDiscordButton(
+          onPressed: discordAvailable
+              ? () async {
+                  await saveRememberMeChoice(rememberMe);
+                  await startDiscord(DiscordMode.signin);
+                }
+              : null,
+        ),
         const SizedBox(height: AtlasSpacing.md),
         TextButton(
           onPressed: () => context.go('/'),

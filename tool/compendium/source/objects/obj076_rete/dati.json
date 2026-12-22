@@ -1,0 +1,14 @@
+{
+ "id": "OBJ076",
+ "slug": "item.net",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 100,
+  "weightLb": 3,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

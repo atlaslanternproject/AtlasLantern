@@ -1,0 +1,14 @@
+{
+ "id": "OBJ074",
+ "slug": "item.grappling_hook",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 200,
+  "weightLb": 4,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

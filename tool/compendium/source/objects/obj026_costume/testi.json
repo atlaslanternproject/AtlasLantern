@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Costume",
+  "en": "Costume"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Quando il personaggio indossa un costume, dispone di vantaggio a qualsiasi prova di caratteristica effettuata per impersonare qualcuno o una specifica tipologia di persona.",
+  "en": "While wearing a Costume, you have Advantage on any ability check you make to impersonate the person or type of person it represents."
+ }
+}

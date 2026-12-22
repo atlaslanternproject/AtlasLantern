@@ -1,9 +1,8 @@
 // Stili dei testi di AtlasLantern: UNICA fonte di misure e pesi dei testi
 // (approvati nella tabella di coerenza del 02/12/2026, stessi valori di prima).
 // Il colore NON è qui: si aggiunge con .copyWith(color: context.atlas.<ruolo>).
-// Il carattere (normale o Lexend per la dislessia) arriva dal tema, quindi vale
+// Il carattere (Alegreya, o Lexend per la dislessia) arriva dal tema, quindi vale
 // per tutti gli stili. Se un testo è troppo grande o piccolo: cambiarlo qui.
-// I numeri dei dadi restano calcolati nel modulo dei dadi (modulo approvato).
 // Titoli (pageTitle, cardTitle): carattere Cinzel (approvato il 02/12/2026), da
 // applicare con .withTitleFont(context). Con Lexend attivo vince Lexend: la
 // leggibilità viene prima dello stile.
@@ -15,6 +14,9 @@ const atlasDyslexiaFont = 'Lexend';
 /// Carattere dei titoli, dichiarato nel pubspec.
 const atlasTitleFont = 'Cinzel';
 
+/// Carattere di tutti gli altri testi (decisione del 03/12/2026), dichiarato nel pubspec.
+const atlasBodyFont = 'Alegreya';
+
 class AtlasText {
   AtlasText._();
 
@@ -23,6 +25,18 @@ class AtlasText {
 
   /// Titolo di un riquadro (accesso, registrazione, verifica email, nome del dado).
   static const cardTitle = TextStyle(fontSize: 26, fontWeight: FontWeight.bold);
+
+  /// Titolo di una sezione dentro una pagina (es. "Modalità lancio dei dadi").
+  static const sectionTitle = TextStyle(fontSize: 20, fontWeight: FontWeight.bold);
+
+  /// Titolo di una scelta a card (es. "Manuale", "Automatico").
+  static const optionTitle = TextStyle(fontSize: 18, fontWeight: FontWeight.bold);
+
+  /// Numero grande del risultato di un tiro.
+  static const rollResult = TextStyle(fontSize: 42, fontWeight: FontWeight.bold);
+
+  /// Scritta "ATLAS" del marchio (Cinzel con .withTitleFont, lettere spaziate).
+  static const brandName = TextStyle(fontSize: 28, letterSpacing: 5);
 
   /// Testo dei pulsanti principali.
   static const button = TextStyle(fontSize: 18, fontWeight: FontWeight.w600);

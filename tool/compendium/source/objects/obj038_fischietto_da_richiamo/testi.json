@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Fischietto da richiamo",
+  "en": "Signal Whistle"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Se il personaggio soffia al suo interno con un'azione di Utilizzo, il fischietto da richiamo produce un suono udibile fino a 180 metri di distanza.",
+  "en": "When blown as a Utilize action, a Signal Whistle produces a sound that can be heard up to 600 feet away."
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "id": "OBJ014",
+ "slug": "item.pouch",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "container",
+  "priceCp": 50,
+  "weightLb": 1,
+  "consumable": false,
+  "attunement": false,
+  "capacityLb": 6,
+  "capacity": {
+   "cubicFt": 0.2
+  }
+ },
+ "links": []
+}

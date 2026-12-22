@@ -1,0 +1,19 @@
+{
+ "id": "OBJ041",
+ "slug": "item.arcane_focus_crystal",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "focus",
+  "priceCp": 1000,
+  "weightLb": 1,
+  "consumable": false,
+  "attunement": false,
+  "focusFor": [
+   "sorcerer",
+   "warlock",
+   "wizard"
+  ]
+ },
+ "links": []
+}

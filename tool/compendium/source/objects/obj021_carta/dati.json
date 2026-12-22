@@ -1,0 +1,14 @@
+{
+ "id": "OBJ021",
+ "slug": "item.paper",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "camp",
+  "priceCp": 20,
+  "weightLb": 0,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

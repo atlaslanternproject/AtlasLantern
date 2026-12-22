@@ -1,0 +1,19 @@
+{
+ "id": "OBJ058",
+ "slug": "item.arrows",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "consumable",
+  "priceCp": 100,
+  "weightLb": 1,
+  "consumable": true,
+  "attunement": false,
+  "quantity": 20,
+  "storage": "OBJ036",
+  "ammo": "arrow"
+ },
+ "links": [
+  "OBJ036"
+ ]
+}

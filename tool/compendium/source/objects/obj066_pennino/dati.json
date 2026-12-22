@@ -1,0 +1,14 @@
+{
+ "id": "OBJ066",
+ "slug": "item.ink_pen",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "camp",
+  "priceCp": 2,
+  "weightLb": 0,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

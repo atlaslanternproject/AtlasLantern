@@ -1,0 +1,16 @@
+{
+ "name": {
+  "it": "Custodia per quadrelli da balestra",
+  "en": "Crossbow Bolt Case"
+ },
+ "aliases": {
+  "it": [],
+  "en": [
+   "Case, Crossbow Bolt"
+  ]
+ },
+ "text": {
+  "it": "Una custodia per quadrelli da balestra può contenerne fino a 20 unità.",
+  "en": "A Crossbow Bolt Case holds up to 20 Bolts."
+ }
+}

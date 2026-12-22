@@ -32,6 +32,11 @@ class AtlasLayout {
   /// Area toccabile minima (regola fissa di CLAUDE.md).
   static const double minTouchTarget = 48;
 
+  /// Testo massimo DENTRO le schede a misura fissa (carte e riquadri della Biblioteca,
+  /// prove del 09/12/2026): il 130 % scelto in Aspetto; oltre (sistema al 200 %) la
+  /// scheda non cresce e il testo resta al 130 %.
+  static const double cardMaxTextScale = 1.3;
+
   static AtlasFormFactor formFactor(double width) {
     if (width >= computerMinWidth) return AtlasFormFactor.computer;
     if (width >= tabletMinWidth) return AtlasFormFactor.tablet;
@@ -71,5 +76,33 @@ class AtlasLayout {
     final natural = width / heroAspectRatio;
     if (formFactor(width) == AtlasFormFactor.phone) return natural;
     return math.min(natural, screenHeight * heroMaxHeightShare);
+  }
+
+  // --- Biblioteca (correzioni del 09/12/2026, punto 5) ---
+
+  /// Larghezza massima del contenuto della Biblioteca su tablet e computer.
+  static const double libraryMaxWidth = 1100;
+
+  /// Lato dei riquadri delle categorie su tablet e computer (al telefono: 3 colonne).
+  static const double libraryTile = 180;
+
+  /// Colonne sul telefono (come il mockup).
+  static const int libraryPhoneColumns = 3;
+
+  /// Griglia della Biblioteca in [available] (larghezza della pagina senza barra
+  /// laterale): numero di colonne, lato dei riquadri e larghezza totale della griglia,
+  /// che serve anche ad allineare titolo e ricerca. [gap] = spazio tra i riquadri.
+  static ({int columns, double tile, double width}) libraryGrid(
+    double available, {
+    required double screenWidth,
+    required double gap,
+  }) {
+    final inner = math.min(available - 2 * pageMargin(screenWidth), libraryMaxWidth);
+    if (formFactor(screenWidth) == AtlasFormFactor.phone) {
+      final tile = (inner - gap * (libraryPhoneColumns - 1)) / libraryPhoneColumns;
+      return (columns: libraryPhoneColumns, tile: tile, width: inner);
+    }
+    final columns = math.max(1, ((inner + gap) / (libraryTile + gap)).floor());
+    return (columns: columns, tile: libraryTile, width: columns * libraryTile + (columns - 1) * gap);
   }
 }

@@ -27,7 +27,7 @@ void main() {
   });
 
   test('nessun riquadro di errore scritto a mano nelle pagine', () {
-    final allowed = {'atlas_palette.dart', 'atlas_error_box.dart', 'atlas_colors.dart'};
+    final allowed = {'atlas_palette.dart', 'atlas_palette_adapt.dart', 'atlas_error_box.dart', 'atlas_colors.dart'};
     final offenders = Directory('lib')
         .listSync(recursive: true)
         .whereType<File>()

@@ -1,222 +1,76 @@
-// Impostazioni → Gioco: scelta del modo di tiro (automatico o manuale).
-// Nota: oltre le 200 righe; da dividere nel Riordino dadi.
+// Impostazioni → Gameplay: scelta della modalità di tiro (Manuale o Automatico),
+// salvata con il controller delle impostazioni. Ogni scelta è una DiceModeTile
+// (dice_mode_tile.dart); qui solo l'elenco e l'animazione dell'alone (300 ms).
 import 'package:flutter/material.dart';
-import '../../../../../core/theme/atlas_spacing.dart';
-import '../../../../../core/l10n/l10n_extension.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/dice/dice_mode.dart';
+import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_palette.dart';
-import '../../../../../core/theme/atlas_radius.dart';
+import '../../../../../core/theme/atlas_spacing.dart';
+import '../../../../../core/theme/atlas_typography.dart';
 import '../../../provider/settings_provider.dart';
+import 'dice_mode_tile.dart';
+
 class DiceModeSelector extends ConsumerStatefulWidget {
-  const DiceModeSelector({
-    super.key,
-  });
+  const DiceModeSelector({super.key});
+
   @override
-  ConsumerState<DiceModeSelector> createState() =>
-      _DiceModeSelectorState();
+  ConsumerState<DiceModeSelector> createState() => _DiceModeSelectorState();
 }
-class _DiceModeSelectorState
-    extends ConsumerState<DiceModeSelector>
+
+class _DiceModeSelectorState extends ConsumerState<DiceModeSelector>
     with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  DiceMode get selectedMode {
-      return ref.watch(
-          settingsControllerProvider
-          );
-  }
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(
-        milliseconds: 300,
-      ),
-    );
-  }
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 300),
+  );
+
+  DiceMode get selectedMode => ref.watch(settingsControllerProvider);
+
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
-  Future<void> _changeMode(
-    DiceMode mode,
-  ) async {
-    if(mode == selectedMode) return;
-    await ref
-        .read(settingsControllerProvider.notifier)
-        .setDiceMode(mode);
-    _controller.forward(
-      from: 0,
-    );
+
+  Future<void> _changeMode(DiceMode mode) async {
+    if (mode == selectedMode) return;
+    await ref.read(settingsControllerProvider.notifier).setDiceMode(mode);
+    _controller.forward(from: 0);
   }
-  Widget _modeTile({
-    required DiceMode mode,
-    required String title,
-    required String description,
-    required IconData icon,
-  }) {
-    final selected =
-        selectedMode == mode;
+
+  Widget _tile(DiceMode mode, String title, String description, IconData icon) {
+    final selected = selectedMode == mode;
     return AnimatedBuilder(
       animation: _controller,
-      builder: (context, child) {
-        final glow =
-            selected
-            ? 0.25 +
-              (_controller.value * 0.35)
-            : 0.0;
-        return GestureDetector(
-          onTap: () {
-            _changeMode(mode);
-          },
-          child: Container(
-            padding:
-                const EdgeInsets.all(AtlasSpacing.md),
-            decoration:
-                BoxDecoration(
-              color:
-                  selected
-                  ? context.atlas.primary
-                      .withValues(
-                        alpha: 0.25,
-                      )
-                  : context.atlas.surface,
-              borderRadius:
-                  BorderRadius.circular(
-                    AtlasRadius.md,
-                  ),
-              border:
-                  Border.all(
-                    color:
-                        selected
-                        ? context.atlas.primary
-                        : context.atlas.border,
-                    width:
-                        selected
-                        ? 2
-                        : 1,
-                  ),
-              boxShadow:
-                  selected
-                  ? [
-                      BoxShadow(
-                        color:
-                            context.atlas.primary
-                            .withValues(
-                              alpha: glow,
-                            ),
-                        blurRadius:
-                            18,
-                        spreadRadius:
-                            2,
-                      )
-                    ]
-                  : null,
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  icon,
-                  color:
-                      context.atlas.textPrimary,
-                  size:
-                      30,
-                ),
-                const SizedBox(width: AtlasSpacing.md),
-                Expanded(
-                  child:
-                      Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style:
-                            TextStyle(
-                          color:
-                              context.atlas.textPrimary,
-                          fontSize:
-                              18,
-                          fontWeight:
-                              FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(
-                        height:
-                            6,
-                      ),
-                      Text(
-                        description,
-                        style:
-                            TextStyle(
-                          color:
-                              context.atlas.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                if(selected)
-                  Icon(
-                    Icons.check_circle,
-                    color:
-                        context.atlas.textPrimary,
-                  ),
-              ],
-            ),
-          ),
-        );
-      },
+      builder: (context, _) => DiceModeTile(
+        title: title,
+        description: description,
+        icon: icon,
+        selected: selected,
+        // L'alone cresce da 0,25 a 0,60 quando si cambia scelta.
+        glow: selected ? 0.25 + (_controller.value * 0.35) : 0.0,
+        onTap: () => _changeMode(mode),
+      ),
     );
   }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
-      crossAxisAlignment:
-          CrossAxisAlignment.stretch,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          context.l10n.diceModeTitle,
-          style:
-              TextStyle(
-            color:
-                context.atlas.textPrimary,
-            fontSize:
-                20,
-            fontWeight:
-                FontWeight.bold,
-          ),
+          l10n.diceModeTitle,
+          style: AtlasText.sectionTitle.copyWith(color: context.atlas.textPrimary),
         ),
-        const SizedBox(
-          height:
-              12,
-        ),
-        _modeTile(
-          mode:
-              DiceMode.manual,
-          title:
-              context.l10n.diceModeManual,
-          description:
-              context.l10n.diceModeManualDescription,
-          icon:
-              Icons.back_hand,
-        ),
-        const SizedBox(
-          height:
-              12,
-        ),
-        _modeTile(
-          mode:
-              DiceMode.automatic,
-          title:
-              context.l10n.diceModeAutomatic,
-          description:
-              context.l10n.diceModeAutomaticDescription,
-          icon:
-              Icons.casino,
-        ),
+        const SizedBox(height: AtlasSpacing.sm2),
+        _tile(DiceMode.manual, l10n.diceModeManual, l10n.diceModeManualDescription,
+            Icons.back_hand),
+        const SizedBox(height: AtlasSpacing.sm2),
+        _tile(DiceMode.automatic, l10n.diceModeAutomatic,
+            l10n.diceModeAutomaticDescription, Icons.casino),
       ],
     );
   }

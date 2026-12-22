@@ -3,6 +3,7 @@
 Ripartenza: leggere prima `CLAUDE.md`, poi l'ultima tappa qui sotto.
 
 ## Stato attuale
+- **04/12/2026 — SCALETTA AGGIORNATA (prevale sulle roadmap più vecchie qui sotto):** Uniformità (fatta) → 2. Riordino dadi (fatto) → 2b. Impostazioni complete (in corso: correzioni delle prove del 04/12) → 3. Normative → 4. Progetto database → 5. Motore di base → 6. Struttura del compendio → 7. Contenuti dal basso verso l'alto → personaggi. Stato in parole semplici: `docs/manuale/STATO-DEL-PROGETTO.md`; manuale `docs/manuale/MANUALE.md`; guida di stile `docs/manuale/GUIDA-STILE.md`; decisioni del Questionario 7: `docs/decisioni/QUESTIONARIO-7.md`.
 - **01/12/2026 — NUOVO ORDINE DI LAVORO e passaggio dalla chat: leggere `docs/decisioni/PASSAGGIO-2026-12-01.md`** (impostazioni → compendio con motore delle regole → resto; icone create in `assets/models/items/`; percorso Flutter di VS Code da correggere). Prevale su "Prossima tappa proposta" qui sotto.
 - Branch di lavoro: `setup/base-lavoro` (da `main`, commit `d3cd794`).
 - **PROGETTO IN PAUSA dal 24/11/2026**: il proprietario chiude prima Amaterasu Trip. Si riparte dal Passo 1 (meglio dall'estensione Claude di VS Code).
@@ -497,3 +498,861 @@ Fatto:
 Google dal telefono: confermato funzionante dal proprietario (origine e URI aggiunti in console).
 Unione in `main`: in attesa dell'esito delle prove 1, 2, 4–8 (non ancora comunicato).
 Verifica: analyze pulito, test superati, `git diff --check` pulito.
+
+
+## Unione in main della tappa Uniformità (03/12/2026)
+Prove del proprietario: tutte superate (Google dal telefono compreso). `feat/uniformita` unito in `main` (commit `1b1579d`) e caricato su GitHub, dopo analyze e test su `main`. Il sito aveva già la v0.23.0, identica a `main`.
+Nuovo branch di lavoro: `feat/lotto-2026-12-03`.
+
+## Navigazione: barra laterale sempre visibile e scelta in Aspetto (03/12/2026, v0.24.0+25)
+Decisione del proprietario: barra laterale approvata; deve restare nelle sottopagine e in "Scegli il dado"; nuova scelta "Navigazione" in Aspetto (solo tablet e computer).
+Valutazione: la navigazione era dentro la Home e le sottopagine si aprivano sopra di lei → MODULO CONDIVISO `app/main_shell.dart` (cornice comune, ShellRoute di go_router) che contiene Home, sottopagine e dadi. `AtlasNavigation` MODIFICATO (parametri `mainPage`, `preferSideBar`). Voce scelta in `navIndexProvider`. Test: `main_shell_test.dart`.
+Fatto:
+- Tablet e computer: barra laterale sempre visibile; nelle sottopagine resta evidenziata "Impostazioni"; toccando una voce da una sottopagina si torna alla pagina principale.
+- Telefono: come prima (barra in basso solo sulle pagine principali).
+- Aspetto → Navigazione: "Barra laterale" (predefinita) o "Barra in basso"; la card compare solo dove c'è la barra laterale. Salvata sul dispositivo come le altre preferenze di Aspetto.
+Verifica: analyze pulito, test superati, screenshot a 1440 e 820 px (sottopagina, "Scegli il dado", barra in basso).
+
+
+## Icone dell'interfaccia del proprietario (03/12/2026, v0.24.1+26)
+Decisione del proprietario: sostituire le icone con quelle in `risorse/grafica/icone_ui/` (nav_* navigazione, set_* card delle impostazioni, set_permessi, set_in_arrivo), colorate dal tema.
+Valutazione: le icone erano di Flutter, scritte in ogni card → MODULO CONDIVISO `core/widgets/icons/atlas_icon.dart` (`AtlasIcons` = percorsi, `AtlasIcon` = icona colorata). `AtlasSettingsCard` MODIFICATA (`iconAsset`). Nessuna libreria: si usano i PNG (gli SVG richiederebbero `flutter_svg`, non serve). Test: `atlas_icons_test.dart`.
+Fatto: 18 PNG in `assets/icons/ui/`; navigazione (barra in basso e laterale), card del menu Impostazioni, Permessi, Novità, Crediti, Logout e segno "in arrivo". Colori: spente/attive dal tema, anche nel tema chiaro. Le icone dentro le sottopagine (es. Tema, Password) restano quelle di Flutter: non c'erano file per loro.
+Regola delle versioni corretta in CLAUDE.md (decisione del 03/12/2026): pulizie, correzioni, ritocchi e riordini → solo CORREZIONE; MINORE solo per funzioni nuove. Applicata da questa versione.
+Nota: i file grafici (icone, logo, immagini d'ingresso) contengono la firma "fatto con Claude" (metadati C2PA). La regola "niente AI" riguarda le funzioni dell'app; con la decisione "Claude scrive, io approvo" non è un blocco.
+Verifica: analyze pulito, test superati, screenshot tema scuro, chiaro, telefono e computer.
+
+
+## Carattere Alegreya per i testi (03/12/2026, v0.24.2+27)
+Decisione del proprietario: Cinzel per i titoli, Alegreya per tutti gli altri testi, dentro l'app (nessuna chiamata a Google), licenza OFL in Informazioni → Licenze; Lexend prevale sempre.
+Valutazione: il carattere dei testi arriva da un solo punto (`app_theme.dart`) → MODIFICATO lì; costante `atlasBodyFont` in `atlas_typography.dart`. Test: `typography_test.dart`.
+Fatto:
+- Alegreya 400/500/600/700 in `assets/fonts/alegreya/` con la licenza; Lexend (se attivo) vale per tutto, titoli compresi.
+- Cifre "allineate" in tutta l'app: Alegreya di serie scrive i numeri all'antica (altezze diverse), meno leggibili in punteggi e dadi.
+- Controllo leggibilità: screenshot sul telefono a 100% e 130% e ingrandimento a densità reale (DPR 3) di sottotitoli e voci della barra: leggibili. Misure dei testi invariate.
+Uniformità, audit finale: restano 4 errori scritti in rosso semplice (cambio password, eliminazione account, ritratto, reset password): passano al riquadro unico nelle card Account e Profilo (impostazioni complete, 6b). Manifest del sito: con il logo (punto 5).
+Verifica: analyze pulito, test superati.
+
+
+## Riordino dadi – sotto-passo 1: cancellazioni (03/12/2026, v0.24.3+28)
+Decisione del proprietario: piano dei 6 punti approvato; punto 3 = A (cancellare regole d4–d20, dice_engine, dice_state); angolo di "Scegli il dado" 24; posizione del pulsante dadi invariata.
+Valutazione: ogni file controllato prima (nessuno lo usava); dopo la cancellazione analyze e test superati. Le eccezioni nei test di colori, testi, pop-up e misure sono state tolte: i dadi rispettano le stesse regole del resto dell'app.
+Cancellati (restano nella storia di Git): 13 file vuoti; `dice_selector_dialog.dart` (vecchia finestra), `dice_theme.dart`, `dice_colors.dart`, `dice_shadow.dart`, `dice_mode_extension.dart` (testi italiani nel codice), `dice_type_controller.dart` (doppione); regole d4–d20, `dice_engine.dart`, `dice_state.dart` e di conseguenza `rules/dice_rules.dart` (base delle sole regole cancellate). Il numero di facce resta in `dice_service.dart`.
+Nota animazioni: critico → il dado brilla; fallimento critico → il dado si rompe. Il messaggio del 03/12 (punto 6b, Gameplay) chiede di farle ORA nel motore dei dadi, rispettando "Riduci animazioni": si fanno nella card Gameplay delle impostazioni complete.
+Verifica: analyze pulito, test superati.
+
+
+## Riordino dadi – sotto-passo 2: misure, divisioni, angolo (03/12/2026, v0.24.4+29)
+Valutazione: le misure dei testi dei dadi erano scritte a mano → 3 stili nuovi nel tema (`AtlasText.sectionTitle` 20, `optionTitle` 18, `rollResult` 42, stesse misure di prima). Il numero di facce era scritto in 2 posti → MODULO UNICO `DiceTypeSides.sides` in `dice_type.dart`. Test: `dice_test.dart`, `typography_test.dart`.
+Fatto:
+- `dice_mode_selector.dart` (222 righe) → + `dice_mode_tile.dart` (la card della singola modalità).
+- `dice_test_section.dart` (214 righe) → + `manual_roll_popup.dart` (pop-up del dado fisico).
+- Spazi e angoli dei dadi con i token approvati (20→24, 16→14, 12→12, 6→8); angolo del lucchetto in "Scegli il dado" 28→24.
+- Note "da riordinare" tolte dalle intestazioni dei dadi; eccezioni dei test tolte.
+Posizione del pulsante dadi: invariata. Tutti i file dei dadi sotto le 200 righe.
+Verifica: analyze pulito, test superati, screenshot della pagina Gameplay sul telefono (aspetto invariato).
+
+
+## Logo, nome breve e motto (03/12/2026, v0.24.5+30)
+Decisione del proprietario: logo approvato (bussola + lanterna, azzurro con fiamma oro) per icona dell'app (sito, Android, Windows), avvio e intestazione; scritta ATLAS in Cinzel; nome breve "Atlas"; motto nei file di traduzione.
+Valutazione: nessun logo nell'app → MODULO CONDIVISO `core/widgets/brand/`: `atlas_emblem_painter.dart` (simbolo disegnato con il codice, stessa geometria dell'SVG, colori dal tema; servirà anche ad AtlasLoader) e `atlas_brand.dart` (`AtlasEmblem`, `AtlasBrand`, `atlasShortName`). Nuovi colori del tema `emblemLine`/`emblemFlame` (scuro = colori del logo; chiaro = scuriti). Test: `brand_test.dart`.
+Fatto:
+- Icone: create dagli SVG con Chrome (nitide): sito (favicon, 192/512, "maskable" con il simbolo nella zona sicura), Android (icona normale + adattiva con fondo #0B1220), Windows (app_icon.ico) con `flutter_launcher_icons`. iOS: no. Vecchio `atlas_logo.jpeg` tolto.
+- Nome "Atlas": titolo della scheda del browser, app installata dal sito, etichetta Android, finestra e descrizione Windows. Il nome completo AtlasLantern resta in manifest, licenze e testi legali.
+- Marchio: barra laterale (computer simbolo + ATLAS, tablet simbolo), Home (simbolo grande, ATLAS e motto: la Home è ancora un segnaposto), Informazioni (logo + motto).
+- Manifest del sito (U11 dell'audit): nome, nome breve e colori di Atlas.
+Verifica: analyze pulito, test superati, screenshot tema scuro e chiaro, telefono, tablet e computer.
+
+
+### 5b — AtlasLoader e Riduci animazioni (v0.25.0)
+- Valutazione: esisteva solo la rotellina di Flutter in 4 punti → MODULO UNICO `lib/core/widgets/brand/atlas_loader.dart` (+ regole in `atlas_loader_look.dart`), riusa AtlasEmblem. Tocca: pulsante principale, ritaglio immagini, accesso Google, pagina di avvio, impostazioni Aspetto, app.dart, web/index.html, avvio Android. Test: `test/atlas_loader_test.dart`.
+- Fatto: AtlasLoader (versione B normale, versione A con Riduci animazioni; avanzamento noto/non noto; compare dopo 0,5 s; niente barra). Usato al posto di tutte le rotelline (non c'erano scheletri). "Riduci animazioni" in Aspetto è un interruttore vero, salvato con le altre preferenze; vale anche l'impostazione del dispositivo (app.dart → MediaQuery.disableAnimations). Schermata di avvio del sito (SVG nel file, punte che girano, ferma con prefers-reduced-motion, sparisce al primo disegno) e di Android (sfondo #0B1220 + simbolo; da Android 12 il sistema mostra l'icona).
+- Controlli: analyze ok, 104 test ok, diff --check ok.
+
+
+### 6 — Icone degli incantesimi (v0.25.1)
+- Valutazione: non esisteva niente → nuova cartella `assets/icons/spells/` + piccolo modulo `lib/core/widgets/icons/spell_icon.dart` (percorso dall'ID, widget SpellIcon). Nessuna pagina nuova (come chiesto). Test: `test/spell_icons_test.dart`.
+- Fatto: estratti i due zip in `risorse/grafica/incantesimi/png` e `/svg` (fuori da Git); copiati i 391 PNG (256×256, CAN001–CAN034 + SPL001–SPL357, nessun buco); registrati in pubspec. Versione solo CORREZIONE: nessuna funzione visibile.
+- Nota per il compendio: le icone hanno parti bianche, sul tema chiaro serviranno su un fondo scuro (da decidere con l'aspetto del compendio).
+- Controlli: analyze ok, 106 test ok, diff --check ok.
+
+
+### 6b-0 — Impostazioni: struttura, ricerca e ripristino (v0.26.0)
+- Valutazione: menu esistente (settings_page.dart) → modificato, non rifatto. Nuovi moduli piccoli: `settings_search.dart` (indice + filtro), `settings_search_field.dart`, `settings_search_results.dart`, `reset_settings_button.dart`, `provider/settings_reset.dart` (UNICO ripristino), pagina `accessibility_settings_page.dart`. Test: settings_menu_test (ordine, ricerca, ripristino), appearance_test.
+- Fatto: ordine Account, Profilo, Lingua, Aspetto, Accessibilità, Gameplay, Notifiche, Dati e privacy, Permessi, Informazioni; in fondo Ripristina ed Esci (rosso, con conferma). Lexend spostato in Accessibilità (stesso dato). Permessi tolto da Dati e privacy. Daltonismo e Alto contrasto "in arrivo" fino al sotto-passo di Accessibilità.
+- Manca: icona del proprietario `set_accessibilita` (per ora quella di Flutter).
+- Controlli: analyze ok, 109 test ok, diff --check ok; foto telefono e computer ok.
+
+
+### 6b-1 — Impostazioni > Account (v0.27.0)
+- Valutazione: pagina esistente → modificata. Nuovi moduli: `core/format/atlas_formats.dart` (date UNICHE, il formato si sceglierà in Lingua), `auth/data/repositories/account_methods_repository.dart` (cambio email, collega/scollega), widget `change_email_form`, `sign_in_methods_section`, `sign_in_method_row`, `add_password_form`, `account_method_message`. Tolto `account_info_rows.dart` (non più usato) e 5 testi inutili. Test: `test/account_methods_test.dart`.
+- Fatto: date in alto; cambio email con verifica al nuovo indirizzo; password + "Dimenticata?"; metodi di accesso con Aggiungi/Rimuovi (mai l'ultimo) e messaggio "appartiene già a un altro profilo Atlas"; eliminazione subito con conferma (già c'era). I 4 errori in rosso semplice ora usano AtlasErrorBox.
+- In arrivo (serve la funzione sul server, da pubblicare con ok): Discord ed "Esci da tutti i dispositivi".
+- Da ricordare: dopo un cambio email il campo `email` del profilo (players) resta quello vecchio; si sistema con le regole nuove (pacchetto unico da approvare).
+- Controlli: analyze ok, 115 test ok, diff --check ok.
+
+
+### 6b-1b — Funzioni sul server (pronte, NON pubblicate) e Discord nell'app (spento) (v0.27.1)
+- Valutazione: non esisteva niente → nuova cartella `functions/` (Node 22, firebase-functions 6, europe-west1, max 2 istanze): `discordAuth` (entrare/collegare/scollegare; collegamenti in `discordLinks/{discordId}`, solo server), `revokeSessions`, `devModeCheck` (solo proprietario con email verificata: nessuna regola Firestore), `cleanupDeletedUser`. Decisioni pure in `src/discord_logic.js`, 6 prove (`npm test`). Nell'app: `discord_oauth.dart`, `discord_start.dart`, `discord_redirect_startup.dart`, `server_functions.dart`, `discord_provider.dart`, `sign_out_all_card.dart`; nuova libreria `cloud_functions`. Test: `test/discord_oauth_test.dart`.
+- Interruttore: `FeatureFlags.serverFunctionsPublished = false` → Discord ed "Esci ovunque" restano "in arrivo".
+- Segreto: `DISCORD_CLIENT_SECRET` presente in Secret Manager (versione 1 attiva, controllato solo l'elenco versioni, mai il valore).
+- Sicurezza: email di Discord già di un profilo Atlas NON collegato → nessuna unione automatica; collegamento già di un altro profilo → errore chiaro; mai togliere l'ultimo metodo; "state" casuale contro i link falsi.
+- Android (da fare alla pubblicazione dell'app): indirizzo di ritorno che apra l'app (App Links + assetlinks.json o schema atlas://) registrato anche su Discord.
+- npm audit (functions): 8 avvisi "moderate" da `uuid` dentro firebase-admin, parte non usata da noi → nel report Normative.
+- Controlli: analyze ok, 120 test ok, prove server 6 ok, diff --check ok.
+
+
+### 6b-2 — Impostazioni > Profilo (v0.27.2)
+- Valutazione: pagina esistente → modificata. Ritaglio stile WhatsApp: esisteva già (atlas_image_cropper.dart) e tutte le immagini passano da pick_image_flow.dart → riusato. Nuovi: `profile_details_repository.dart` (bio), `bio_editor.dart`, `bioProvider`. Test: prove regole 41-54 sull'emulatore.
+- Regole Firestore V2 (firestore.rules, NON pubblicate): bio ≤150, email del profilo allineata a quella vera dell'accesso, `players/{uid}/settings/preferences` (solo il proprietario, max 40 voci). Emulatore: 59/59 Firestore + 11/11 Storage come atteso.
+- Interruttore `FeatureFlags.accountRulesV2Published = false`: Biografia "in arrivo"; l'eliminazione account cancella anche le impostazioni salvate solo quando le regole V2 sono pubblicate (prima verrebbe bloccata).
+- In arrivo: Personaggio principale (con i personaggi), Anteprima del profilo.
+- Controlli: analyze ok, 120 test ok, diff --check ok.
+
+
+### 6b-3 — Impostazioni > Lingua: unità e formato data (v0.28.0)
+- Valutazione: pagina Lingua esistente → aggiunta una sezione. Nuovi moduli: `domain/regional_settings.dart`, `provider/regional_provider.dart` (salvataggio regional.v1 letto in main.dart prima dell'avvio + `atlasFormatsProvider`, formattatore UNICO), `regional_settings_section.dart`; `core/format/atlas_formats.dart` esteso con distanze e pesi. Test: `test/regional_test.dart`.
+- Fatto: metri/piedi (predefinito m), kg/libbre (predefinito kg), data gg/mm/aaaa (predefinita), mm/dd/yyyy, aaaa-mm-gg; esempi veri nei sottotitoli. Conversione come i manuali italiani: 5 ft = 1,5 m, 1 lb = 0,5 kg. Date dell'Account già dal formattatore unico. Ripristina rimette anche questi. Tolta la voce doppia "Unità di misura" da Gameplay.
+- Salvataggio sull'account: con le regole V2 (in attesa di ok); per ora sul dispositivo.
+- Controlli: analyze ok, 124 test ok, diff --check ok.
+
+
+### 6b-4 — Impostazioni > Aspetto (v0.29.0)
+- Valutazione: pagina esistente → modificata. Nuovi moduli: `core/widgets/layout/atlas_texture.dart` (texture disegnata dal codice, seme fisso, una volta sola), `core/theme/atlas_texture_kinds.dart` (codici), token `textureInk` nella palette, `settings_preview_card.dart` (anteprima UNICA per Aspetto e Accessibilità). AtlasBackground: texture + modo `fillPage: false`. Test: suite esistente (124 ok).
+- Fatto: texture pergamena (predefinita) / pietra / nessuna, salvata con Aspetto e ripristinata con Ripristina; anteprima dal vivo; "Compendio: elenco o griglia" in arrivo. Nessuna scelta del colore d'accento (come deciso).
+- Corretto prima della pubblicazione: lo sfondo nell'anteprima chiedeva altezza infinita dentro l'elenco (pagina rotta nei test) → modo fillPage.
+- Anteprime per il proprietario: `Desktop/AtlasLantern_v2/risorse/anteprime/` (pergamena scuro/chiaro, pietra scuro/telefono).
+- Controlli: analyze ok, 124 test ok, diff --check ok, foto senza errori in console.
+
+
+### 6b-5 — Impostazioni > Accessibilità (v0.30.0)
+- Valutazione: pagina esistente → modificata. Nuovo modulo `core/theme/atlas_palette_adapt.dart` (tavolozze che cambiano SOLO i colori con significato + alto contrasto), `copyWith` completo nella palette, `buildAppTheme(colorVision, highContrast)`. Dati salvati con Aspetto (`colorVision`, `highContrast`), azzerati da Ripristina. Test: nuovo `accessibility_test.dart` + aggiornati 2 test (ora 2 interruttori).
+- Fatto: daltonismo (5 scelte), alto contrasto (anche quello del dispositivo, con highContrastTheme), etichette per i lettori di schermo (occhio della password, lucchetto del dado, schede modalità dadi); controllo automatico: ogni IconButton deve avere un tooltip.
+- Controllo simboli accanto ai colori: errori (icona di avviso), dado bloccato (lucchetto), scelte (spunta), uscita (icona): già presenti. Il "18" oro dell'anteprima non ha significato.
+- Controlli: analyze ok, 131 test ok, diff --check ok, foto (normale, acromatopsia, alto contrasto chiaro) senza errori in console.
+
+
+### 6b-6 — Impostazioni > Gameplay (v0.31.0)
+- Valutazione: modulo dadi approvato → toccato SOLO per le richieste del proprietario. Nuovi moduli UNICI: `core/dice/dice_roll_format.dart` (dettaglio "14 + 5 = 19"), `core/dice/widgets/dice_roll_result_view.dart` + `dice_roll_effects.dart` (risultato, critico/fallimento), `gameplay/dice_roll_action.dart` (rollDice: dado fisico per tiro, vibrazione, storico), `gameplay/confirm_before_apply.dart`, `gameplay_settings.dart` + `gameplay_provider.dart` (gameplay.v1), `roll_history_*` (rollHistory.v1, max 50, solo dispositivo). Dice3DViewer: ora rispetta `autoRotate` (gli altri usi passano false: invariati). Test: nuovo `gameplay_test.dart`.
+- Decisioni prese da me (modificabili): animazione predefinita "2D veloce" (leggera su telefono e sito); modificatore di prova da −10 a +20; Ripristina non cancella lo storico. Vibrazione con HapticFeedback di Flutter (nessuna dipendenza nuova; sul sito non vibra).
+- La conferma prima di applicare è pronta ma nessuna funzione applica ancora danni: la useranno personaggi e combattimento. Regole opzionali personali, Suoni e Principiante: in arrivo.
+- Controlli: analyze ok, 137 test ok, diff --check ok, foto della pagina e di un tiro senza errori in console.
+
+
+### 6b-7 — Impostazioni > Notifiche (v0.32.0)
+- Valutazione: voce "in arrivo" → pagina nuova. Riusati: WhatsNewGate (ora con scelte e controllo al ritorno sulla scheda), pagina Novità. Nuovi: `notification_settings.dart` + `notification_provider.dart` (notifications.v1), `core/update/` (version.json con dart:js_interop, nessuna dipendenza nuova; telefono: niente). COSTI.md aggiornato. Test: nuovo `notifications_test.dart`, 2 test del menu aggiornati.
+- Funziona: Novità dopo un aggiornamento (sì/no), Leggi tutte le novità, Nuova versione disponibile (solo sito, max ogni 30 min). In arrivo: notifiche push. Email di sicurezza: restano i modelli di Firebase (email personalizzate: da fare più avanti, serve un dominio/servizio di invio → DA VERIFICARE costi).
+- Controlli: analyze ok, 139 test ok, diff --check ok.
+
+
+### 6b-8 — Impostazioni > Dati e privacy (v0.33.0)
+- Valutazione: pagina esistente → modificata. Nuovi moduli: `core/files/save_text_file*.dart` (sito: scaricamento con dart:js_interop; computer: Download; telefono: null → appunti), `settings/data/data_export.dart` (JSON, 1 lettura del profilo solo al tocco), `widgets/data/` (esportazione, dispositivo/cache), `legal_text_page.dart` (pagina UNICA per Informativa e Termini; l'Informativa ora la usa). Riusato `showAtlasConfirm` anche in storico, conferma danni e nuova versione (prima erano pop-up fatti a mano). AtlasSettingsCard: niente freccia se la card non fa nulla. Test: nuovo `data_export_test.dart`.
+- In attesa del proprietario: bozza dei Termini (`docs/decisioni/TERMINI-BOZZA.md`, voce "in arrivo"); l'Informativa approvata non cita ancora storico dei tiri/gameplay/notifiche sul dispositivo (serve ok sul nuovo testo). Su telefono il file non si salva ancora (servirebbe un plugin: per ora appunti).
+- Controlli: analyze ok, 142 test ok, diff --check ok, foto senza errori in console.
+
+
+### 6b-9 — Impostazioni > Permessi (v0.34.0)
+- Valutazione: pagina esistente → modificata (stesse card aperte). Nuovi: `core/platform/device_settings.dart` (Android: canale nativo in MainActivity.kt; iPhone `app-settings:`; Windows `ms-settings:privacy`; sito: impossibile → spiegazione del lucchetto), `core/platform/browser_permissions*.dart` (navigator.permissions: legge lo stato, non chiede mai), `widgets/permissions/permission_status_row.dart` (icona + testo). Nessun plugin nuovo, nessun permesso nuovo nel manifest.
+- Nell'app lo stato è quello che l'app chiede davvero (foto: nessun permesso, si sceglie dal sistema; fotocamera: solo allo scatto; notifiche: non usate; vibrazione: nessun permesso). Leggere lo stato reale del telefono richiederebbe il plugin permission_handler: non aggiunto (DA VALUTARE se servirà con le notifiche push).
+- Controlli: analyze ok, 142 test ok, diff --check ok. MainActivity.kt si verifica con la build Android (punto 9).
+
+
+### 6b-10 — Impostazioni > Informazioni (v0.35.0)
+- Valutazione: pagina esistente → modificata. Nuovi: `widgets/information/support_form.dart` (modulo UNICO per problema/idea/sicurezza, prepara l'email; sicurezza con avviso "niente password"), `faq_page.dart` (10 domande IT/EN), rotta `/settings/faq`, `SupportKind.security`. Crediti: SRD 5.2 CC-BY-4.0, "non affiliata con Wizards of the Coast", caratteri OFL, "Team AtlasLantern" (servirà per la modalità sviluppatore). Regola FAQ aggiunta in CLAUDE.md. Test: nuovo `faq_credits_test.dart`.
+- Corretto: lo script di chiusura scriveva sempre la data 02/12 nelle Novità → ora usa la data del giorno; sistemate le 19 voci dalla 0.24.0 (03/12/2026).
+- Controlli: analyze ok, 146 test ok, diff --check ok.
+
+
+### 6b-11 — Modalità sviluppatore (v0.36.0)
+- Valutazione: funzione server `devModeCheck` già pronta (non pubblicata) → nuovo client. Nuovi: `dev_mode_provider.dart` (solo in memoria), `widgets/information/dev_mode_tap.dart` (7 tocchi sul LOGO, come chiesto il 04/12), `developer_page.dart` (info tecniche, griglia, prove Novità/critico/fallimento, spegni), `core/widgets/layout/dev_grid_overlay.dart` (griglia 8/48 px in app.dart). Decide SEMPRE il server: finché `serverFunctionsPublished` è false compare "in arrivo". Test: nuovo `dev_mode_test.dart`.
+- Controlli: analyze ok, 147 test ok, diff --check ok.
+
+
+### 9 + C — Android pronto al test interno, logo Λ (v0.36.1)
+- Valutazione: AtlasBrand è l'unico punto che scrive ATLAS (avvio web = solo simbolo) → nuovo `atlas_wordmark.dart` + `atlas_wordmark_path.dart` (forme di Cinzel-400 generate con lo script `risorse/grafica/Logo/genera_scritta_atlas.mjs`, barra della A tolta); vettoriale in `risorse/grafica/Logo/atlas_scritta_lambda.svg`. Testi Cinzel normali invariati. Test: `wordmark_test.dart`.
+- Android: `build.gradle.kts` firma con `key.properties` se presente (altrimenti chiave di prova); firebase_auth 6.5.6 → 6.7.1 (non compilava con firebase_core 4.15.2); `.kotlin/` escluso da Git. AAB 67 MB ok. Windows: manca Visual Studio C++ (proprietario). Guida: `docs/decisioni/PLAY-STORE-TEST-INTERNO.md`.
+- Controlli: analyze ok, test ok, diff --check ok.
+
+### Fine lotto 03/12 — prove per il proprietario (04/12/2026, v0.36.1)
+1. Home, barra laterale e Informazioni: la scritta ATLAS ha la A senza barra (Λ), tema scuro e chiaro.
+2. Impostazioni → Accessibilità: daltonismo e alto contrasto cambiano i colori con significato.
+3. Gameplay: Lancia con modificatore, storico dei tiri, Cancella storico con conferma.
+4. Notifiche: spegni "Novità" e ricarica: il pannello non compare più.
+5. Dati e privacy: Esporta i miei dati (scarica un file sul computer); Svuota cache.
+6. Permessi: stato di foto/fotocamera/notifiche sul sito.
+7. Informazioni: FAQ, Crediti, Segnala un problema di sicurezza (apre l'email).
+8. Informazioni: 7 tocchi sul logo → "in arrivo" (modalità sviluppatore spenta finché il server non è pubblicato).
+Report Normative: `docs/audit/NORMATIVE-2026-12-04.md`. Play Store: `docs/decisioni/PLAY-STORE-TEST-INTERNO.md`.
+
+
+### Approvazioni del 04/12 — server, regole V2, normative, Android (v0.37.0)
+- Valutazione: interruttori già pronti (`serverFunctionsPublished`, `accountRulesV2Published`) → accesi dopo la pubblicazione; riusato `resetAllSettings` (ora anche con il container) per `clearDeviceDataAfterDeletion`; nuovo `_alignEmail` dentro l'ascolto del profilo esistente (scrive solo se diversa). Test: nuovo `delete_device_data_test.dart`, regole 59/59 + Storage 11/11 sull'emulatore.
+- Pubblicato: 4 funzioni (europe-west1, max 2 istanze anche per `cleanupDeletedUser`), pulizia immagini a 1 giorno, regole Firestore V2. Sito con `--no-web-resources-cdn` (regola in CLAUDE.md). LICENSE "tutti i diritti riservati" (Amaterasu non ha il file: stessa sostanza).
+- Android: `com.atlaslantern.app`, nuova app Firebase, `google-services.json` aggiornato, MainActivity spostata. Manca lo SHA-1 della chiave del proprietario (accesso Google su Android). Guida: `docs/decisioni/PLAY-STORE-TEST-INTERNO.md`.
+- App Check: quota reCAPTCHA 10.000 verifiche/mese gratis, poi 8 $ fissi fino a 100.000 → in attesa dell'ok.
+- Controlli: analyze ok, 150 test ok, diff --check ok.
+
+
+### 04/12 A–B (parte 1) — Impostazioni riordinate (v0.38.0)
+- Valutazione: tutto con i componenti esistenti (AtlasSettingsCard, SettingsOptionTile, SettingsSearchField riusato in Lingua, RegionalSettingsSection con `kinds`); nuovi moduli unici: `appearance_draft.dart` (bozza + anteprima + Conferma/Annulla per Aspetto E Accessibilità), `color_vision_samples.dart`, `remember_me_choice.dart`, `auth_language.dart`. Test aggiornati (appearance, language, settings_menu, accessibility) + nuovi casi.
+- Spostati: Distanze/Pesi → Gameplay; Formato data → Aspetto; Compendio offline → Gameplay (in arrivo). Tolti e annotati qui: vista lista/griglia del compendio (→ filtri del compendio), "Conferma prima di applicare" (ora sempre attiva), Regole opzionali (→ impostazioni della campagna), "Leggi novità" in Notifiche (resta in Informazioni > Versione), "Questa volta uso il dado fisico".
+- Regole: freccia solo se il tocco fa qualcosa (giù = espande, destra = apre); Permessi chiusi all'apertura; 36 icone nuove in `assets/icons/ui`. Mancano icone per: elimina account, modalità principiante, termini d'uso, cestino, backup, importa, nuova versione, idea, loghi Google/Discord.
+- Corretti: barra in basso su tablet/computer anche nelle sottopagine; Rimani connesso (sul sito persistenza Firebase LOCAL/SESSION); errori dell'invio della verifica con codice; email di Firebase nella lingua dell'app; lingua al primo avvio dal dispositivo (it/en, altrimenti en).
+- Texture: costanti `_Ink` in atlas_texture.dart, ×1,5 nel tema chiaro.
+- Controlli: analyze ok, 151 test ok, IT/EN 443 = 443, diff --check ok.
+
+
+### 04/12 B — Vibrazione e Suoni in Notifiche (v0.39.0)
+- Valutazione: nuova preferenza `feedback.v1` (feedback_settings.dart + feedback_provider.dart, solo dispositivo) al posto di `GameplaySettings.vibration` (tolto; la vecchia scelta si riprende e si salva una volta); schemi UNICI in `core/feedback/atlas_haptics.dart` (nessuna libreria); UNA pagina `feedback_settings_page.dart` per Vibrazione e Suoni. `rollDice` usa i tipi (critico, fallimento, pulsanti). Test: nuovo `feedback_test.dart`.
+- Suoni: niente file audio né libreria (da decidere: licenza dei file) → "Prova" in arrivo, scelte già salvate. Tipi futuri in arrivo: Il tuo turno, Livello su.
+- Controlli: analyze ok, 154 test ok, IT/EN 465 = 465, diff --check ok.
+
+
+### 04/12 A7 — Preferenze sull'account (v0.40.0)
+- Valutazione: nessun modulo esistente sincronizzava le preferenze; riusati i `toMap/fromMap` già presenti. Nuovi moduli: `domain/account_preferences.dart` (cosa va nel documento) e `data/account_preferences_sync.dart` (1 lettura all'accesso, 1 scrittura 2 s dopo l'ultima modifica). Regole V2 già pronte (`settings/preferences`, solo il proprietario, max 40 voci): nessuna modifica alle regole. Test: nuovo `account_preferences_test.dart`; `widget_test` senza accesso.
+- Sull'account: aspetto (senza navigazione), lingua, unità/data, gameplay, avvisi, modalità dei dadi. Sul dispositivo: navigazione, vibrazione, suoni, cache, storico dei tiri. Account già salvato → vince l'account; prima volta → si caricano le scelte del dispositivo; lettura fallita → nessuna scrittura in quella sessione.
+- Eliminazione account: il documento era già cancellato da `deleteProfile`. Testi aggiornati: Cosa salviamo, Su questo dispositivo, FAQ 6 e nuova FAQ 14, informativa privacy (ancora da approvare). COSTI.md aggiornato.
+- Controlli: analyze ok, 159 test ok, IT/EN 467 = 467, diff --check ok.
+
+
+### 07/12 — Verifica dei punti del 04/12, daltonismo, icone, App Check (v0.40.1)
+- Valutazione: correzione in un solo punto (`adaptScheme` in atlas_palette_adapt.dart, usato da buildAppTheme); loghi in un modulo unico (`atlas_brand_logos.dart`, mai ricolorati); App Check in `core/firebase/app_check_startup.dart` (nuova dipendenza firebase_app_check, ok del proprietario). Test: nuovo `accessibility_theme_test.dart`.
+- Causa del daltonismo "che non cambia": la tavolozza Atlas cambiava, ma i componenti Material (campi, interruttori, pulsanti, focus) usavano uno schema generato dal colore di base: errori sempre rossi, acromatopsia ancora colorata (saturazione 0,42), bordi dell'alto contrasto invariati. Ora lo schema segue le scelte; senza scelte resta identico (test).
+- Verificati e già fatti: sezioni ripetute (nessuna), telefono/computer (stesse schede e misure, cambia solo la navigazione), verifica email (indirizzo + Cambialo + set_verifica_email; l'arrivo dell'email lo prova il proprietario), +/− 48 px con il vero meno, nota sulle immagini sotto il daltonismo.
+- Icone del proprietario: 8 nuove in assets/icons/ui. Loghi ufficiali: Google (kit "Sign in with Google", icona quadrata neutra), Discord (simbolo bianco sui pulsanti, blurple nelle schede).
+- App Check: codice pronto, SPENTO (`FeatureFlags.appCheckEnabled=false`, chiave del sito vuota) finché il proprietario non registra il sito in console.
+- Da decidere: Home e pagine segnaposto senza texture; icone simili tra "Su questo dispositivo" e "Cestino".
+- Controlli: analyze ok, 164 test ok, IT/EN 469 = 469, diff --check ok.
+
+
+### 07/12 — App Check acceso sul sito, texture nelle pagine principali, Android firmato (v0.41.0)
+- Valutazione: nessun modulo nuovo; riusati AtlasBackground (Home e 3 segnaposto), app_check_startup.dart (chiave del sito + `appCheckEnabled=true`, nuovo `appCheckAndroidRegistered=false`), AtlasIcons.setDevice. Test esistenti.
+- App Check: solo controllo (enforcement SPENTO, si accende insieme dopo le metriche). Android escluso finché non è registrato con Play Integrity.
+- Android: SHA-1 e SHA-256 della chiave di caricamento registrati in Firebase (CLI), `google-services.json` aggiornato (solo il client OAuth Android cambia). `key.properties` presente e ignorato da Git; nessuna chiave nel repository.
+- FAQ 16 (reCAPTCHA). COSTI.md e PLAY-STORE-TEST-INTERNO.md aggiornati.
+- Controlli: analyze ok, 164 test ok, IT/EN 471 = 471, diff --check ok.
+
+
+### 07/12 notte — Pagina pubblica /privacy (v0.42.0)
+- Valutazione: nessuna pagina pubblica esisteva; nuovo modulo `lib/core/legal/privacy_web_page.dart` che genera `web/privacy/index.html` dai testi (`privacyPolicyBody` IT/EN, unica fonte) con colori e misure dai token; `test/privacy_web_page_test.dart` la rigenera (PRIVACY_UPDATE=1) e fallisce se non coincide. `firebase.json`: rewrite `/privacy` prima di `**`. Impatto e passi Play Console in PLAY-STORE-TEST-INTERNO.md.
+- Informativa aggiornata (Discord, reCAPTCHA/App Check, funzioni europe-west1): da rileggere (DA-CONFERMARE.md n. 3). FAQ 17.
+- Pacchetto .aab: firma fallita 2 volte (password di key.properties non corrisponde alla chiave). Annotato in DA-CONFERMARE.md n. 1; si riprova dopo la correzione del proprietario.
+- Controlli: analyze ok, 166 test ok, IT/EN 474 = 474, diff --check ok.
+
+
+### 07/12 notte — Prototipo dadi 3D disegnati (v0.43.0)
+- Valutazione: il lancio 3D di oggi (`model_viewer` + .glb) non può fermarsi su una faccia né rimbalzare; nuovo modulo separato `lib/core/dice/prototype/` (matematica, forme d6/d20, fisica, disegno, schermata), nessuna libreria nuova; il risultato resta di `DiceService`. Solo in Modalità sviluppatore (card nuova); il lancio normale NON cambia. Test: nuovo `dice_prototype_test.dart` (forme, 40 lanci per dado sempre sul risultato e dentro lo schermo, Riduci animazioni).
+- Confronto (a) .glb + fisica vs (b) disegnati, con consiglio (b): `docs/decisioni/DADI-3D.md`.
+- Corretto durante i test: il ticker creato solo alla chiusura con "Riduci animazioni" (errore); numeri delle facce con lo stile del tema (regola tipografia).
+- FAQ: nessuna nuova (funzione visibile solo al proprietario).
+- Controlli: analyze ok, 172 test ok, IT/EN 478 = 478, diff --check ok.
+
+
+### 08/12 notte — Documenti e controllo accessibilità (v0.43.1)
+- a) `docs/manuale/` aggiornati a v0.43.0: MANUALE, STATO-DEL-PROGETTO, GUIDA-STILE (adaptScheme, loghi ufficiali, anteprima con Conferma, testi generati, dati delle scelte, prototipi).
+- b) Contrasti misurati (WCAG) nei due temi: testi principali e secondari 8–18 ok; sotto 4,5: testo bianco sui pulsanti blu nello scuro (2,78) e 5 colori del tema chiaro (3,6–4,3). Cambiano moduli approvati → tabella con le proposte in DA-CONFERMARE.md n. 5, NON applicata. Nomi per i lettori di schermo: ritratto = "Ritratto"; loghi e immagine della pagina d'accesso decorativi. Gli elementi toccabili hanno tutti un testo accanto; gli IconButton hanno il tooltip (test già esistente).
+- Test: nuovo `accessibility_audit_test.dart`.
+- Controlli: analyze ok, 178 test ok, IT/EN 478 = 478, diff --check ok.
+
+
+## v0.43.2 — test di base + due proposte (08/12/2026, notte)
+- Valutazione: test nuovi in un file dedicato (`test/core_basics_test.dart`), nessun codice dell'app toccato; le proposte sono solo documenti.
+- Fatto: 5 test (RememberMeStorage, modalità dadi, DiceService su d3–d100, provider del tipo di dado); `docs/decisioni/PROPOSTA-DATABASE.md`; `docs/decisioni/PIANO-MOTORE-BASE.md`.
+- Controlli: analyze ok, 183 test ok, diff --check ok, IT/EN 478 = 478.
+- Da decidere (proprietario): le domande in fondo ai due documenti.
+
+
+# TAPPA DATABASE + MOTORE DI BASE (08/12/2026) — branch `feat/database-motore`
+Branch nuovo (staccato da `feat/lotto-2026-12-03`, non ancora in main): tappa grande e separata, si può provare e unire a parte.
+
+Piano dei sotto-passi:
+1. v0.43.3 decisioni (Q9, Q10, CLAUDE.md);
+2. Motore 1: caratteristiche, prova d20, vantaggio/svantaggio, successo/fallimento, CD nascosta → `rollDice` (solo modalità sviluppatore) + prova Lucien;
+3. Motore 2: danni, resistenze, PF; riposi;
+4. Compendio: modello, script, pacchetti SRD (336 incantesimi bozza, 15 condizioni), caricamento, ricerca, test;
+5. Revisione compendio (modalità sviluppatore);
+6. Condizioni nel motore; aggiornamenti da Hosting;
+7. Pacchetto privato + lista del gruppo (regole preparate, NON pubblicate);
+8. /privacy in stile Atlas; screenshot contrasti.
+
+### v0.43.3 — decisioni registrate
+- Valutazione: solo documenti. Nuovi `docs/decisioni/QUESTIONARIO-9.md` e `QUESTIONARIO-10.md`; CLAUDE.md: frase guida, regola contenuti/licenze, fase v1, errori, prova Lucien.
+- Icone condizioni: le 15 `CND001–015.png` seguono l'**ordine alfabetico italiano** del database originale (`tblCondizioni.csv`), non quello inglese della bozza: controllate a occhio una per una, tutte corrispondono (001 occhio barrato = Accecato … 015 corde = Trattenuto). Nessuna icona senza condizione.
+- Tappe successive annotate (non da fare ora): v1 ricerca rapida ovunque, etichetta "cambiato rispetto al 2014", PDF scheda, scelte consigliate, "?" nella creazione, condizioni sui ritratti; v2 personaggi pronti, registro tiri DM, homebrew con automazioni, diario campagna, sessione offline con sincronizzazione, Stato del servizio, "la tua prima sessione", "Perché Atlas".
+- Controlli: analyze ok, test ok, diff --check ok.
+
+
+### v0.44.0 — Motore di base 1 (caratteristiche, prova d20, vantaggio/svantaggio, esito)
+- Valutazione: `lib/rules/` non esisteva; bozza di `risorse/bozze` adattata (nessuna copia alla cieca): `explain.dart` (passaggi + `formula` "14 + 5 = 19"), `ability.dart` (anche CD tiri salvezza 8+mod+comp), `advantage.dart` (+ Ispirazione eroica), `d20_test.dart` (+ Indebolimento), `outcome.dart` (+ CD nascosta e `withDmOverride`). Collegato al tiro unico: `DiceService` (generatore fissabile, `fromDice`), `DiceRollResult` (dadi, modalità, CD), `rollDice` (vantaggio/svantaggio + CD; con il dado fisico si scrivono i due d20), storico (campi nuovi facoltativi: le voci vecchie si leggono come prima), riquadro risultato (`dice_roll_outcome_line.dart`: "Con vantaggio", "Contro CD 15: Successo", con CD nascosta solo "Successo"; icona + parola). Opzioni visibili SOLO in modalità sviluppatore e con il d20 (`roll_engine_dev_options.dart`).
+- Verifiche SRD 5.2 (08/12/2026, testo SRD 5.2.1 CC-BY 4.0 letto su rules.omnisgm.com, glossario + "Playing the Game"): D20 Test = prove, tiri salvezza, attacchi ✔; vantaggio/svantaggio non si sommano e si annullano ✔; Ispirazione eroica = ritira un dado e usa il nuovo, con vantaggio uno solo ✔; 20/1 naturali automatici SOLO per i tiri per colpire (prove e salvezza no) ✔; critico = dadi dei danni due volte ✔; Indebolimento −2×livello ai d20, −5 ft×livello, morte al 6, riposo lungo −1 ✔; concentrazione CD 10 o metà danno, massimo 30 ✔; resistenza/vulnerabilità una volta sola ✔; riposo lungo: tutti i PF e tutti i Dadi Vita, 16 ore di attesa (non 24), interruzioni ✔; Dado Vita cura minimo 1 ✔; tiri contro la morte ✔. Ancora DA VERIFICARE sul PDF ufficiale: PF temporanei che non si sommano e ordine delle modifiche al danno (testo non leggibile in quella fonte).
+- Prova fissa "Lucien": `test/regression/lucien_test.dart` con valori PROVVISORI (sostituire con la scheda vera).
+- Test: `test/rules/ability_test.dart`, `d20_outcome_test.dart`, `roll_engine_link_test.dart`, 2 nuovi in `gameplay_test.dart`.
+- Controlli: analyze ok, test ok, IT/EN ok, diff --check ok.
+
+
+### v0.45.0 — Motore di base 2 (danni, resistenze, PF, tiri contro la morte, riposi)
+- Valutazione: nuovi file in `lib/rules/` dalla bozza, corretti dove l'SRD 5.2 dice altro: `damage.dart` (critico = dadi doppi, minimo 0, lettura "2d6+3"), `resistance.dart` (spiegato passo passo), `hit_points.dart` (temporanei, morte istantanea, concentrazione max 30), `death_saves.dart` (nuovo: separato dai PF, un concetto per file), `rest.dart` (Dado Vita minimo 1 — la bozza diceva 0 —; attesa 16 ore — la bozza diceva 24 —; riposo breve solo con almeno 1 PF).
+- Nessuna schermata: il Motore 2 si vede con la scheda del personaggio (prima in modalità sviluppatore).
+- DA VERIFICARE sul PDF SRD 5.2 ufficiale: ordine modifiche→resistenza→vulnerabilità; PF temporanei che non si sommano e che finiscono con il riposo lungo.
+- Prova Lucien: aggiunto il caso "palla di fuoco 23 con resistenza al fuoco del Tiefling".
+- Test: `test/rules/damage_hp_rest_test.dart`.
+- Controlli: analyze ok, test ok, diff --check ok.
+
+
+### v0.46.0 — Compendio: modello, script, pacchetti SRD, caricamento, ricerca
+- Valutazione: `lib/compendium/` non esisteva; bozza adattata. Dominio: `compendium_entry.dart` (+ testo/nome con ripiego, toJson), `entry_instance.dart` (ref + overrides + conflitti: mai sovrascritto in silenzio), `compendium_pack.dart` (+ attribuzione CC-BY), `pack_validator.dart` (controlli UNICI per script, app e test, errori con voce e motivo), `search_index.dart` (IT+EN+alias+ID, accenti, 1–2 errori di battitura). Dati: `pack_store.dart`, `pack_updater.dart` (manifest max 1/giorno, sha256 + controlli, se fallisce resta il vecchio; non sul sito), `compendium_repository.dart` (asset → aggiornamenti → privato; pacchetto rovinato saltato). Provider: solo approvate, bozze in modalità sviluppatore.
+- Script `tool/build_compendium.dart` (+ `tool/compendium/pack_builder.dart`): sorgenti `tool/compendium/source/` → `assets/compendium/` + `manifest.json`; `--check`; `--private` solo fuori dal repository. Versioni per voce automatiche. `.gitattributes`: pacchetti senza conversione degli a-capo (impronte stabili).
+- Dati: 336 incantesimi SRD (confrontati con l'Excel: stessi ID/livelli/nomi) tutti `bozza`; 14 nomi IT senza i maghi non SRD (DA-CONFERMARE n. 6); 15 condizioni con ID = icone (ordine alfabetico italiano) ed effetti verificati sull'SRD 5.2, testo vuoto (n. 9).
+- Guardia del privato: `.gitignore` (`*_privato.json`, `**/privato/`) + `test/compendium/private_guard_test.dart`.
+- Librerie: `crypto` e `http` da indirette a dirette (nessun download nuovo). COSTI.md aggiornato.
+- Test: `test/compendium/packs_test.dart`, `search_instance_test.dart`, `private_guard_test.dart`.
+- Controlli: analyze ok, test ok, diff --check ok.
+
+
+### v0.47.0 — Revisione compendio (modalità sviluppatore)
+- Valutazione: nessuna schermata del compendio esisteva. Scheda UNICA `lib/compendium/presentation/entry_view.dart` (+ `entry_facts.dart`: dati di regola, gittata in metri/piedi da AtlasFormats, scuole e classi tradotte), riusabile poi per tutti. Revisione in `lib/compendium/presentation/review/`: elenco con filtri Da rivedere/Approvate/Da correggere e ricerca (`compendium_review_page.dart`, `review_entry_tile.dart`), scheda con Approva / Da correggere (nota) / Togli (`review_entry_page.dart`), dopo ogni scelta si apre la prossima bozza (`review_logic.dart`). Card in Modalità sviluppatore; rotte `/settings/developer/compendium[/:id]`.
+- **Dove si salvano le approvazioni** (proposta semplice, niente regole Firestore nuove): sul dispositivo (`review_store.dart`); "Copia le revisioni" → JSON negli appunti → si incolla a Claude → `dart run tool/build_compendium.dart --reviews-in <file>` le unisce in `tool/compendium/reviews.json` e rigenera i pacchetti → con la pubblicazione del sito le voci approvate si vedono. Le revisioni restano nel repository (storia in Git).
+- Icone delle condizioni (`assets/models/items/`, 5,6 MB) non ancora registrate negli asset: per ora un'icona generica (si aggiungono con il compendio visibile a tutti).
+- FAQ 18 (dove trovo incantesimi e condizioni).
+- Test: `test/compendium/review_test.dart` (filtri, prossima voce, esporta + unione nello script, scheda con testo inglese, metri, Approva → voce successiva).
+- Controlli: analyze ok, 241 test ok, IT/EN ok, diff --check ok.
+
+
+### v0.48.0 — Motore di base 3: condizioni
+- Valutazione: nuovo `lib/rules/conditions.dart` che LEGGE i codici di effetto del pacchetto `conditions_srd.json` (dati e regole separati): effetti attivi con le condizioni incluse (Privo di sensi → Incapacitato + Prono), effetto sulle prove d20 (vantaggio/svantaggio/fallimento automatico), effetto su chi attacca (vicino/lontano, critico entro 1,5 m), velocità con Indebolimento. Collegamento `lib/compendium/domain/condition_effects.dart` (`modeWithConditions`). In modalità sviluppatore: scelta delle condizioni nel tiro di prova (`roll_conditions_dev.dart`; senza modalità sviluppatore il tiro non carica il compendio).
+- Verifica SRD 5.2: le 15 condizioni lette una per una (vedi v0.44.0 per la fonte); un test controlla che il pacchetto usi solo codici che il motore conosce.
+- Prova Lucien: avvelenato + Indebolimento 1.
+- Test: `test/rules/conditions_test.dart` (un caso per condizione), `conditions_link_test.dart`.
+- Controlli: analyze ok, 254 test ok, IT/EN ok, diff --check ok.
+
+
+### v0.49.0 — Lista del gruppo + pacchetto privato (PRONTI, SPENTI)
+- Valutazione: nessuna lista esisteva. Scelta: documento `groupMembers/{uid}` scritto SOLO dal server (funzione `groupMembers`, solo il proprietario: `functions/src/group.js` + `group_logic.js`), regola Storage che legge Firestore. Pulizia all'eliminazione dell'account (`cleanup.js`).
+- Regole preparate in `firestore.rules` e `storage.rules`, provate sull'emulatore: Firestore 65/65, Storage 17/17. **NON pubblicate** (DA-CONFERMARE.md n. 10 con impatto, costi e passi).
+- App: `lib/compendium/data/private_pack.dart` (membro? → manifest + pacchetti con sha256 e controlli, max 1/giorno; chi esce perde la copia), `PackStore` con più ambiti e l'elenco dei pacchetti, caricamento di tutti i `privato.*`. Pagina `lib/compendium/presentation/group/group_list_page.dart` (aggiungi per username, togli; errori nel riquadro unico con perché e cosa fare). Tutto spento con `FeatureFlags.groupListPublished = false` (card "in arrivo").
+- Errore della revisione ora nel riquadro unico `AtlasErrorBox`.
+- Lo script rifiuta `--out` dentro il repository (provato).
+- Test: `test/compendium/private_pack_test.dart`, `functions/test/group_logic.test.js` (11/11 funzioni), emulatore.
+- Controlli: analyze ok, 257 test ok, IT/EN ok, diff --check ok.
+
+
+### v0.49.1 — /privacy in stile Atlas
+- Valutazione: stessa pagina generata dai testi (mai a mano); aspetto spostato in `lib/core/legal/privacy_web_style.dart`: logo (icona dell'app), scritta ATLAS in Cinzel, testo in Alegreya (caratteri serviti dal nostro sito), texture pergamena come rumore SVG nel colore `textureInk`, card con bordo e angoli del tema, titoletti in oro, tema scuro/chiaro dal dispositivo, margini ridotti sotto 720 px. Rigenerata con `PRIVACY_UPDATE=1`.
+- Screenshot (telefono/computer, scuro/chiaro): cartella s08 della scratchpad.
+- Controlli: analyze ok, test ok, diff --check ok.
+
+
+### v0.49.2 — Verifica delle note del 04/12 (Parte 1 del messaggio del 08/12 sera)
+- Valutazione: controllate le 30 righe (G, A, P, L, AS, AC, GP, N, D, I, LG) nel codice e nella copia di prova (telefono 412 px, computer 1440 px, scuro/chiaro, barra in basso). Quasi tutto c'era già; sistemate 3 cose nei moduli esistenti, senza moduli nuovi.
+- G6 era a metà (preferenze lette dall'account solo all'accesso): ora `account_preferences_sync.dart` ascolta il documento dal vivo (`PreferencesRemote.changes`); le proprie scritture non tornano indietro, una modifica locale in attesa vince. Costo in COSTI.md.
+- GP1: la FAQ 5 parlava ancora di "Questa volta uso il dado fisico" → corretta (IT/EN). D2: spazio usato con il separatore della lingua (0,5 KB).
+- Test: 2 nuovi in `test/account_preferences_test.dart`. Controlli: analyze ok, 259 test ok, IT/EN ok, diff --check ok.
+
+
+### v0.49.3 — Contrasti applicati (DA-CONFERMARE n. 5, ok del 08/12)
+- Valutazione: una riga per colore in `atlas_palette.dart` (tabella del n. 5). Il blu notte va bene sul pulsante azzurro ma non sui pulsanti rossi né sulle facce scure del dado: nuovo aiuto unico `readableOn` (stesso file) che sceglie tra i due testi del tema il più leggibile; usato dal pulsante rosso del pop-up, da "Elimina account" e dai numeri del dado.
+- /privacy rigenerata (usa i colori della palette). Test: un caso nuovo in `test/palette_test.dart`. Controlli: analyze ok, 260 test ok, diff --check ok.
+
+
+### v0.49.4 — Decisioni del 08/12 sera sul compendio (DA-CONFERMARE 6–10)
+- Valutazione: nomi cambiati SOLO nella sorgente `tool/compendium/source/spells.json` e pacchetto rigenerato dallo script (spells versione 2, 2 voci cambiate). 7 e 8 confermati, 9 in attesa del PDF (non c'è in `risorse/database/`).
+- 10: sorgenti private generate dalle 55 righe "Solo manuale" in `risorse/compendio_privato/` (fuori dal repository), pacchetto privato costruito lì. Corretto il controllo "dentro il repository" dello script: con `../risorse` dava un falso allarme (ora risolve i `..`; `./build/x` e `../app/assets` restano rifiutati, provato).
+- Controlli: analyze ok, test ok, diff --check ok.
+
+
+### v0.49.5 — Prototipo dadi 3D: correzioni dalle prove del proprietario
+- Valutazione: stessi file del prototipo (`lib/core/dice/prototype/`), nessun modulo nuovo; il risultato usa il riquadro UNICO `DiceRollResultView` (senza la sua animazione: il dado l'ha già fatta).
+- "Tocca per chiudere" enorme e sottolineato = mancava il `Material` sopra il testo → ora stile del tema, piccolo. Risultato in un riquadro sotto il dado, spazio tenuto fin dall'inizio: il dado non ci passa sopra e si ferma al centro dell'area (`DicePhysics.rest`).
+- d6: posa finale con 3 facce in vista (sopra + lato), numero del risultato dritto, numeri "stampati" su ogni faccia visibile anche mentre rotola (`_numberOnFace`). d20 invariato (approvato).
+- "Griglia del layout": icona del proprietario (quella della navigazione).
+- Test: `test/dice_prototype_test.dart` (centro, 3 facce, riquadro). Controlli: analyze ok, test ok, diff --check ok.
+
+
+### v0.50.0 — Stili per classe, passo 1: struttura "Stile" + Pietra/Pergamena
+- Valutazione: esisteva la "texture" (pergamena/pietra/nessuna) con `AtlasTextureScope` e `AtlasBackground`: ESTESA, non duplicata. Stesso campo salvato (`texture`), ora contiene lo stile. Nuovi: dati `lib/core/theme/atlas_style.dart`, colori `atlas_style_palette.dart` (applicati prima di daltonismo/alto contrasto, che vincono), strato `lib/core/widgets/layout/atlas_style_layer.dart` (texture fissa + scena animata), scene in `style_scenes/` (dipendono solo dal tempo: niente scatti, ferme con "Riduci animazioni"; max 30 disegni/s, solo dello strato).
+- Leggibilità calcolata: accento e testi tenui si scuriscono/schiariscono finché il contrasto è ≥ 4,5 (`ensureContrast`); `contrastRatio` ora misura anche i testi trasparenti come appaiono.
+- Le prove automatiche fermano le scene (`test/flutter_test_config.dart`), altrimenti `pumpAndSettle` non finisce mai.
+- Nomi delle classi: stessa lista del compendio (`compClassName`, aggiunte le 4 classi senza incantesimi). Decisione prudente su Pietra/Pergamena: DA-CONFERMARE n. 11.
+- Test: `test/style_test.dart` (contrasti di ogni stile, colori con significato invariati, precedenza dell'accessibilità, scelte salvate). Controlli: analyze ok, test ok, IT/EN ok, diff --check ok.
+
+
+### v0.51.0 — Stili per classe, passo 2: Barbaro, Bardo, Chierico, Druido
+- Valutazione: solo dati (`atlas_style.dart`) + scene (`style_scenes/scenes_a.dart`) sul sistema del passo 1, nessun modulo nuovo. Colori e movimenti dall'anteprima approvata, riscritti in funzione del tempo.
+- Contrasti (tutti ≥ 4,5, tabella da `STYLE_TABLE=1 flutter test test/style_test.dart`) e foto scuro/chiaro in `risorse/stili_classe_08-12/`.
+- Controlli: analyze ok, test ok, IT/EN ok, diff --check ok.
+
+
+### v0.52.0 — Stili per classe, passo 3: Guerriero, Ladro, Mago, Monaco
+- Valutazione: dati + `style_scenes/scenes_b.dart`. Scintille e luccichio hanno colori propri: nuovo campo `AtlasStyle.extra` (nel tema, mai colori a mano nei widget). Rune del Mago disegnate a linee: i caratteri runici sul sito avrebbero fatto scaricare un font da Google (decisione del 04/12: niente richieste a Google).
+- Contrasti tutti ≥ 4,5 (test). Foto in `risorse/stili_classe_08-12/`.
+- Controlli: analyze ok, test ok, IT/EN ok, diff --check ok.
+
+
+### v0.53.0 — Prova Lucien con la scheda vera + avvisi delle regole
+- Valutazione: mancavano nel Motore i bonus della scheda e un modo per segnalare le differenze senza toccare i valori. Nuovi (un file per concetto): `lib/rules/bonuses.dart` (tiro salvezza, attacco con arma, Percezione passiva, crescita dei trucchetti 5/11/17) e `lib/rules/sheet_checks.dart` (`RuleNotice`: codice, tipo suggestion/choice, valore della scheda e delle regole; i controlli non modificano mai nulla).
+- Verifica SRD 5.2: Percezione passiva = 10 + bonus della prova; trucchetti con il livello del personaggio; talenti di classe a 4/8/12/16; sottoclasse al 3°; Warlock 5 prepara 6 incantesimi.
+- `test/regression/lucien_test.dart` riscritto con i dati veri (solo numeri e codici: il repository è pubblico). Sezione C = risultati attesi; sezioni B/D = avvisi. DA-CONFERMARE n. 12 (Percezione passiva 16).
+- Test: anche `test/rules/bonuses_checks_test.dart`. Controlli: analyze ok, test ok, IT/EN ok, diff --check ok.
+
+
+### v0.54.0 — Stili per classe, passo 4: Paladino, Ranger, Stregone, Warlock
+- Valutazione: dati + `style_scenes/scenes_c.dart`, stesso sistema. Scaglie dello Stregone raggruppate in 6 disegni per luminosità (prima migliaia di archi a fotogramma: pesante su computer).
+- 12 classi complete. Contrasti tutti ≥ 4,5: tabella in `risorse/stili_classe_08-12/contrasti.md`, foto scuro/chiaro per stile nella stessa cartella. FAQ 19 (stili).
+- Controlli: analyze ok, test ok, IT/EN 557 = 557, diff --check ok.
+
+### Prove da fare (08/12 sera, v0.49.2–v0.54.0)
+1. Cambia il tema sul computer: dopo pochi secondi deve cambiare anche sul telefono.
+2. Aspetto > Stile: scegli una classe, guarda l'anteprima e Conferma; poi attiva "Riduci animazioni" e controlla che lo sfondo si fermi.
+3. Usa uno stile di classe con Accessibilità > Acromatopsia: tutto deve diventare grigio.
+4. Nel tema scuro i pulsanti azzurri hanno il testo blu notte; "Elimina account" resta con il testo bianco.
+5. In modalità sviluppatore, nel prototipo dadi lancia d6 e d20: il cubo, il centro e il riquadro.
+6. Registra un account nuovo: arriva l'email di verifica? (riga A2)
+7. In Dati e privacy, "Su questo dispositivo" mostra lo spazio con la virgola.
+8. Sul telefono scorri una pagina lunga con lo stile Stregone o Chierico: deve restare fluida.
+
+### Decisioni del 08/12 sera (DA-CONFERMARE 11 e 12 chiuse)
+- 11: Pietra e Pergamena tengono i colori approvati, solo l'animazione. Confermato.
+- 12: Percezione passiva = 16 (10 + SAG 2 + competenza 3 + collana +1 a tutte le prove; il mantello no, vale solo per i tiri salvezza). La scheda resta 14 e la prova Lucien controlla l'avviso "secondo le regole 2024: 16".
+
+### v0.54.1 — Card piene e scelta attiva leggibile in tutti gli stili; colori con un significato più scuri nel chiaro
+- Valutazione: le scelte attive erano due copie (SettingsOptionTile, DiceModeTile) → MODULO UNICO `core/widgets/cards/atlas_choice_card.dart`; colori in `core/theme/atlas_selection.dart` (fondo delle card, tinta della scelta, voce attiva della barra laterale). Test: `test/selection_test.dart`, `test/style_test.dart`.
+- Card del tema scuro piene al 91 % (il valore più basso che passa per tutti gli stili): la scena si vede tra le card, non sotto il testo. Tinta della scelta attiva: dal 25 % scende finché titolo e descrizione arrivano a 4,5 sul caso peggiore (tinta + scena al massimo); la descrizione usa il testo secondario. Voce attiva della barra laterale: stessa regola (prima 4,05 nel chiaro).
+- Tema chiaro: successo #256740, errore #AF251D, avviso #805100, oro #73570D (ok del proprietario): ≥ 4,5 su tutte le tinte. Daltonismo: 3 casi sotto 4,5 in attesa (DA-CONFERMARE n. 13).
+- Foto prima/dopo (Chierico, Paladino, Stregone): `risorse/verifica_08-12/card_prima_dopo/`.
+
+### v0.55.0 — Icone per il tema chiaro + "Prova icone e contrasti"
+- Valutazione: SpellIcon esisteva, l'icona degli elementi no → MODULO CONDIVISO `core/widgets/icons/themed_picture_icon.dart` (sceglie la cartella dal tema, se manca il file chiaro usa lo scuro) usato da `spell_icon.dart` e dal nuovo `item_icon.dart`. Test: `light_icons_test.dart`, `themed_icons_test.dart`.
+- `tool/make_light_icons.dart` (Dart, dal prototipo della chat): bianco → blu notte #16263A, colori scuriti fino a 3,2 sulla tinta chiara più scura; legge le tinte da `atlas_style.dart` e `atlas_palette.dart`. Create `assets/icons/spells_light/` (391) e `assets/models/items_light/` (348).
+- Controllo: per ogni icona e ogni fondo di ogni stile ≥ 60 % dei pixel visibili a contrasto ≥ 3 (scure sul tema scuro, chiare sul chiaro), anche in grigio (luminanza vera). Peggiore: 62 % (incantesimi chiari), 65 % (elementi chiari).
+- Modalità sviluppatore > "Prova icone e contrasti" (`dev_contrast_page.dart`): card normale e selezionata, 4 colori con un significato su fondo e card, campione di icone.
+- Peso: ≈ +10,4 MB nell'app (DA-CONFERMARE n. 14); sul sito le icone si scaricano solo quando compaiono. FAQ 20.
+- Foto e tabella: `risorse/stili_classe_08-12/` (`<stile>_<tema>.png`, `<stile>_<tema>_prova.png`, `contrasti.md`).
+
+### Prove da fare (contrasti e icone, v0.54.1–v0.55.0)
+1. Gameplay con lo stile Chierico, scuro: la scelta "Manuale" si legge bene, la descrizione compresa.
+2. Stessa pagina con Paladino e Stregone, scuro e chiaro: i raggi, lo scudo e le squame non passano sotto il testo delle card, ma si vedono tra una card e l'altra.
+3. Barra laterale del computer nel tema chiaro: la voce attiva si legge bene.
+4. Modalità sviluppatore > Prova icone e contrasti: cambia stile in Aspetto e torna; Successo, Errore, Avviso e Oro si leggono su fondo e card.
+5. Stessa pagina nel tema chiaro: le icone degli incantesimi e degli oggetti sono blu notte con i colori più scuri; nel tema scuro restano quelle di prima.
+6. Stessa pagina con Accessibilità > Acromatopsia: le icone si distinguono ancora dal fondo.
+7. Impostazioni > Domande frequenti: c'è la nuova domanda sulle icone del tema chiaro.
+8. Dimmi se approvi i valori del daltonismo (DA-CONFERMARE n. 13) e le icone degli elementi nell'app (n. 14).
+
+### v0.55.1 — Daltonismo: valori approvati (n. 13) + controllo ΔE
+- Protanopia/deuteranopia chiaro: successo #195BA1, errore #5E0B16, avviso #6B5800; acromatopsia scuro: errore #8F8F8F. Prove riattivate. Icone degli oggetti nell'app: confermato (n. 14).
+- Nuovo `test/color_vision_delta_test.dart` (simulazione Machado 2009, ΔE CIEDE2000 ≥ 20): 4 casi errore–avviso in attesa (DA-CONFERMARE n. 15, prove saltate).
+
+### v0.56.0 — Correzioni dalle prove del 08/12 (branch feat/correzioni-prove-0812)
+- Valutazione: tutto esisteva; moduli condivisi nuovi solo dove servivano (errore sotto il campo `atlas_field_error.dart`, testo legale diviso in sezioni `core/legal/legal_sections.dart`, icona della voce `compendium/presentation/entry_icon.dart`, regolatore delle scene `style_scenes/scene_governor.dart`).
+- Registrazione: il controllo guardava già solo l'username, ma l'errore compariva nel riquadro comune in fondo e mancavano i suggerimenti di autocompletamento (il browser poteva mettere la password altrove). Ora ogni errore è sotto il suo campo, la password accetta qualunque carattere, `AutofillGroup` con username/email/password nuova. Test: `register_form_test.dart`.
+- Icone delle condizioni: `EntryIcon` (icona = ID della voce) nella revisione, nella scheda, nel tiro di prova e nella pagina di prova. Test: `compendium/entry_icons_test.dart`.
+- Informativa nell'app con titolo e data, sezioni in card, "Apri la versione pubblica"; stessa divisione della pagina pubblica; test `privacy_in_app_test.dart`.
+- Scene nel tema chiaro: inchiostro scurito finché il segno tipico arriva a 1,6 (prima 1,00–1,57; nello scuro 1,67–2,35). Foto in `risorse/verifica_08-12/scene_chiaro/`. Test `scene_visibility_test.dart`.
+- Fluidità: regola in CLAUDE.md; regolatore che rallenta la scena se i fotogrammi sono lenti; Stregone disegnato da un'immagine (prima 53–56 fps con la CPU ×4, ora 60). Tabella: `risorse/verifica_08-12/fluidita.md`.
+- Revisione compendio: bug dell'approvata che spariva (revisione salvata prima del caricamento → sovrascritta); filtri fonte/livello/scuola/classe/testo italiano mancante; "Approva tutti quelli filtrati" con conferma e annulla. Test `compendium/review_filters_test.dart`.
+- Non fatti: unione in main (bloccata dal permesso del computer) e .aab (password ancora sbagliata in key.properties): DA-CONFERMARE n. 16. PDF SRD 5.2.1 non presenti (n. 9). FAQ 21.
+
+### Prove da rifare (correzioni del 08/12)
+1. Registrazione con una password con simboli (es. "!", "?", spazio): nessun errore sull'username, poi arriva l'email di verifica.
+2. Registrazione con un username sbagliato: l'errore compare sotto il campo Username.
+3. Modalità sviluppatore > Prova icone e contrasti: le condizioni hanno le loro icone (anche in Revisione compendio e nel tiro di prova).
+4. Impostazioni > Dati e privacy > Informativa: titolo con la data, sezioni in card, "Apri la versione pubblica" apre /privacy.
+5. Tema chiaro con lo stile Paladino: la scena (scudo, scintille) si vede tra le card.
+6. Stile Stregone sul telefono: le scaglie si muovono fluide.
+7. Revisione compendio: approva una voce, chiudi e riapri: resta tra le approvate.
+8. Revisione compendio: filtra (es. Livello 1 + Mago), "Approva tutti quelli filtrati", poi "Annulla".
+
+## Questionario 11 (branch feat/q11-home-compendio, da feat/correzioni-prove-0812) — decisioni in docs/decisioni/QUESTIONARIO-11.md
+
+### v0.57.0 — Q11-1 Contrasto AAA
+- Valutazione: esisteva già tutto (ensureContrast, styledPalette, test): esteso con un minimo per ruolo (`textStrongContrast` 7 per testo principale e secondario; 4,5 per tenue, accento, colori con un significato) e un passaggio unico `readablePalette` che vale per TUTTI gli stili, sugli sfondi e sulle card.
+- Card piene (`cardCover` 1,0): con la scena dietro, al 91 % l'errore e il testo secondario non arrivavano ai minimi. Scelta attiva: titolo e descrizione ≥ 7.
+- Errore del tema scuro #FF6363 (era #FF5252), uguale in tutti gli stili. Acromatopsia scuro: proposta #969696 (DA-CONFERMARE n. 17), non cambiata.
+- Tabella: `risorse/verifica_q11/q11-1/contrasti.md` (anche in `stili_classe_08-12/`); foto prima/dopo di Pergamena, Chierico, Paladino, Warlock a 412 e 1440 px, scuro e chiaro. FAQ 22.
+
+### Prove da fare (Q11-1)
+1. Tema scuro, stile Warlock e Chierico: i testi delle card si leggono bene; lo sfondo animato si vede solo tra le card.
+2. Tema chiaro, stile Barbaro e Bardo: il testo secondario delle card è più scuro di prima.
+3. Gameplay: la scelta "Manuale" selezionata si legge bene in tutti gli stili.
+4. Un errore (es. registrazione con un campo vuoto) nel tema scuro: il rosso è un po' più chiaro e si legge sulla card.
+5. Accessibilità > Alto contrasto con uno stile di classe: tutto resta leggibile.
+
+### v0.58.0 — Q11-2 Lucien, mascotte di Atlas
+- Valutazione: non esisteva niente di simile (nessuna mascotte, nessun fumetto, nessuna guida). Creati moduli NUOVI e condivisi: `core/widgets/mascot/` (AtlasMascot, AtlasSpeechBubble, effetti, palpebre sperimentali) e `features/mascot/` (preferenze, guida, suggerimenti). Toccati solo per agganciarli: Home, Impostazioni (pagina principale, Gameplay, Informazioni, Sviluppatore), ripristina, main.dart. Test: `mascot_test.dart` + menu delle impostazioni.
+- Immagini: 15 espressioni in `assets/mascot/lucien_<espressione>.webp` (512 px, fondo trasparente, 676 KB in tutto); "occhi chiusi" lasciata fuori (solo riferimento). **Generate con AI, del proprietario**: per una pubblicazione futura servono immagini con diritti chiari (anche nella scaletta). Crediti invariati.
+- AtlasMascot: respiro 4 s, dissolvenza 180 ms, effetti disegnati (scintille, !, ?, puntini, groviglio, goccia, aura); fermo con "Riduci animazioni".
+- Guida alla prima apertura: 4 passi, una volta per account (salvato solo sul dispositivo, con l'identificativo dell'account), si rivede da Informazioni > "Guida di Lucien". Testi adatti alla Home di oggi: con la mappa (Q11-4) i passi 2-4 parleranno dei luoghi.
+- Suggerimenti una volta sola (Impostazioni, Gameplay); interruttore "Suggerimenti di Lucien" e "Ripristina i suggerimenti" in Gameplay; anche "Ripristina impostazioni" li rimette.
+- Palpebre e bocca: provate (Sviluppatore > Prova Lucien) ma **non convincono** (le palpebre coprono le ciocche sopra gli occhi): restano spente. Foto `risorse/verifica_q11/q11-2/palpebre_aperte_meta_chiuse.png`.
+- Foto: `risorse/verifica_q11/q11-2/` (guida, suggerimento, prova; 412 e 1440 px, scuro e chiaro; guida anche a 320 px con testo al 130 %). FAQ 23.
+
+### Prove da fare (Q11-2)
+1. Accedi con un account: compare Lucien con la guida (4 passi); "Iniziamo" la chiude e non torna più riaprendo l'app.
+2. Impostazioni > Informazioni > "Guida di Lucien": la guida si riapre sulla Home; "Salta la guida" la chiude.
+3. Impostazioni: in alto il suggerimento di Lucien; "Ho capito" lo chiude per sempre.
+4. Impostazioni > Gameplay: suggerimento sui dadi; spegni "Suggerimenti di Lucien" e poi "Ripristina i suggerimenti": tornano.
+5. Aspetto > Riduci animazioni: Lucien resta fermo (niente respiro), la guida funziona uguale.
+6. Sviluppatore > Prova Lucien: tocca le 15 espressioni, il cambio è in dissolvenza e gli effetti si muovono.
+
+### v0.59.0 — Q11-3 Compendio: Biblioteca, carte, filtri, carta aperta
+- Valutazione: esistevano il visore delle voci (`entry_view.dart`) e la Revisione con i suoi filtri. I filtri sono stati **estratti in un MODULO CONDIVISO** (`domain/entry_filters.dart` + `browse/entry_filters_bar.dart`): la Revisione usa gli stessi (`review_filters_bar.dart` tolto). Nuovi: dominio (`compendium_category/choices/browse`, `entry_sort`), pagine in `presentation/browse/`, colori delle scuole in `core/theme/atlas_school_colors.dart`. Toccati: router, barra di navigazione (Compendio), preferenze dell'account, ripristina, AtlasLoader (errore vecchio alla chiusura sistemato). Test: `browse_test`, `category_page_test`, `school_colors_test`, filtri della Revisione.
+- **Biblioteca** (Compendio nella barra): ricerca su tutto (IT, EN, alias), riquadri per categoria con il numero di voci ("In arrivo" se non ci sono), aperti di recente.
+- **Elenco di categoria**: carte (cornice del colore della scuola, nome scritto sempre) o elenco compatto; filtri a icone (scuola, livello, classe, fonte, "Altri filtri"); ordine (nome, livello, scuola, recenti, preferiti prima); schede Consigliati / Scelti da me / Tutti; NEW finché non apri la voce (per voce e versione, sul dispositivo). Con il testo grande le carte si allargano (2 per riga al 200 %).
+- **Carta aperta**: si gira in 340 ms; ‹ › e scorrimento tra le voci; Preferito; "Aggiungi al personaggio" (in arrivo); riga "Cambiato dal 2014" quando c'è.
+- Scelte (vista, ordine, scheda, filtri, preferiti) salvate sull'account in **un solo campo** delle preferenze: nessuna regola nuova (n. 19 in DA-CONFERMARE).
+- 8 colori delle scuole distinguibili anche con il daltonismo (ΔE ≥ 8 in 4 visioni, contrasto ≥ 3 sulle card di tutti gli stili: `test/school_colors_test.dart`).
+- **Attenzione**: tutte le voci dei pacchetti sono "bozze": un utente normale vede "In arrivo" finché non le approvi in Revisione; in modalità sviluppatore si vedono (336 incantesimi, 15 condizioni).
+- Fluidità: 60 fps; con CPU ×4 51–54 al primo passaggio (caricamento delle icone), 60 dopo. Tabella `risorse/verifica_q11/q11-3/fluidita.md`. Foto in `risorse/verifica_q11/q11-3/`. FAQ 24.
+
+### Prove da fare (Q11-3)
+1. Compendio (barra in basso): Biblioteca con i riquadri; cerca "fireball" e "palla di fuoco": stessa voce.
+2. Incantesimi: carte con la cornice della scuola; tocca la vista per passare all'elenco compatto e ritorno.
+3. Filtri: Scuola = Invocazione, poi Livello = 3; "Altri filtri" > Concentrazione; la X li toglie tutti.
+4. Ordina per scuola e per nome; esci e rientra: ordine e vista restano.
+5. Apri una carta: si gira; ‹ › e scorrimento laterale; Preferito; "Aggiungi al personaggio" dice "in arrivo".
+6. Scheda "Scelti da me": c'è il preferito appena messo. "Consigliati": scegli una classe (es. Warlock).
+7. NEW: le voci mai aperte hanno NEW; dopo averne aperta una, il NEW sparisce solo su quella.
+8. Aspetto > testo al 200 %: le carte diventano 2 per riga e niente esce dai bordi.
+
+### v0.60.0 — Q11-4 Home a mappa
+- Valutazione: la Home mostrava solo il marchio di Atlas con il motto (**tolto dalla Home**; `AtlasBrand` resta per le altre pagine). "Continua da dove eri" in realtà non esisteva: creato. Nuovi moduli: `features/home/` (luoghi, mappa, card, elenco, "Continua") e il MODULO CONDIVISO `core/widgets/class_symbols/` (simbolo di ognuna delle 12 classi, da riusare in Q11-5). Riusati: motore delle scene (ticker, regolatore, Riduci animazioni), ProfileAvatar, AtlasSettingsCard, "Scegli il dado". Toccati: Home, cornice comune (ricorda l'ultima pagina), Aspetto (nuovo interruttore), preferenze di Aspetto, ripristina, main.dart, testi della guida di Lucien. Test: `home_map_test.dart` + testo grande.
+- **Mappa** disegnata (niente immagini): Taverna = Personaggi, Biblioteca = Compendio, Tavolo da gioco = Campagne, Fucina = Dadi, Torre = Impostazioni, strada dorata che scorre. Animazioni leggere: finestre che tremolano, fumo, scintille della Fucina, aloni che pulsano. Segue lo stile: colori dello stile e simbolo della classe (Warlock: occhio e tentacoli; Chierico: raggi).
+- Entrare in un luogo: il luogo si ingrandisce e si apre la pagina (300 ms); con Riduci animazioni dissolvenza di 150 ms.
+- In alto: ritratto e nome (finché non ci sono i personaggi: foto del profilo e "Nessun personaggio attivo"; il tocco apre Personaggi "in arrivo" con il ritratto che si allarga), avvisi del DM e Prossima sessione "in arrivo", **Continua** (ultima pagina aperta, salvata sul dispositivo).
+- Aspetto > **Home a elenco**: gli stessi cinque luoghi in card. Ogni luogo ha il nome per i lettori di schermo; al 200 % le etichette non escono e non si coprono (la pagina scorre).
+- Fluidità: 60 fps anche con CPU ×4 (`risorse/verifica_q11/q11-4/fluidita.md`). Foto in `risorse/verifica_q11/q11-4/`. FAQ 25.
+
+### Prove da fare (Q11-4)
+1. Apri l'app: la Home è la mappa con i cinque luoghi e la strada dorata che si muove.
+2. Tocca la Biblioteca (il disegno o il nome): si ingrandisce e si apre il Compendio. Prova anche Torre, Taverna, Tavolo e Fucina (si apre "Scegli il dado").
+3. Apri una categoria del compendio, torna alla Home: "Continua" mostra quella pagina e la riapre.
+4. Tocca il tuo ritratto: si allarga nella pagina Personaggi "in arrivo".
+5. Aspetto > Stile Warlock e poi Chierico: la mappa prende i colori, l'occhio e i tentacoli (Warlock), i raggi (Chierico).
+6. Aspetto > Riduci animazioni: la mappa sta ferma e i luoghi si aprono con una dissolvenza.
+7. Aspetto > "Home a elenco": al posto della mappa cinque card con gli stessi luoghi.
+8. Testo al 130 % (o 200 % del telefono): le etichette restano leggibili e non si coprono.
+
+### v0.61.0 — Testi ufficiali SRD 5.2.1 (italiano e inglese)
+- Valutazione: i testi c'erano solo in inglese e in parte. Nessun modulo nuovo nell'app: cambiano i dati (sorgenti → `tool/build_compendium.dart` → pacchetti), l'attribuzione nei Crediti, il controllo dei nomi non SRD e un'uscita sicura dalla Revisione. Script di estrazione (fuori dal repository): `risorse/database/estrazione_srd/`.
+- **339 incantesimi e 15 condizioni** con testo italiano e inglese presi dai PDF ufficiali, senza tradurre nulla (grassetti, corsivi e tabelle compresi). Tutte le voci SRD approvate (come chiesto): gli utenti vedono tutto il compendio.
+- Nomi: il nostro nome italiano resta il principale, quello SRD diverso è un alias cercabile (Capanna, Salto); 4 refusi corretti; 3 incantesimi che sono nell'SRD spostati dal pacchetto privato al pubblico. Tabella: `docs/decisioni/SRD-NOMI.md`. Da confermare: DA-CONFERMARE 21.
+- Crediti: attribuzione CC-BY-4.0 italiana e inglese, esattamente come nei PDF.
+- Controllo dei pacchetti: i nomi dei maghi non passano; "Otto raggi" (otto = 8) sì.
+- Revisione: se non ci sono altre bozze e la scheda era aperta da un link diretto, torna alla lista invece di dare errore.
+- FAQ 18 aggiornata, FAQ 26 nuova (perché un incantesimo ha due nomi).
+
+### Prove da fare (testi SRD)
+1. Biblioteca > Incantesimi > Palla di fuoco: testo italiano completo, niente "Testo italiano in arrivo".
+2. Cambia lingua in inglese: lo stesso incantesimo ha il testo inglese ufficiale.
+3. Cerca "Capanna": esce Piccolo rifugio. Cerca "Tiny Hut": stesso risultato.
+4. Cerca "Mano arcana": c'è, anche senza essere nel gruppo.
+5. Apri un incantesimo con una tabella (es. Spruzzo prismatico): la tabella si legge bene.
+6. Biblioteca > Condizioni > Prono: testo italiano dell'SRD.
+7. Impostazioni > Informazioni > Crediti: le due attribuzioni CC-BY (italiano e inglese).
+8. Domande frequenti: c'è la nuova domanda sui due nomi.
+
+### v0.62.0 — Correzioni Home e Biblioteca (prove del 09/12)
+- Valutazione: numeri dei riquadri già letti dai pacchetti (mancava solo l'approvazione, arrivata in v0.61.0) → test nuovo. Riscontro del mouse: MODULO CONDIVISO nuovo `core/widgets/common/atlas_hover.dart` (card, riquadri, voci della barra, luoghi della mappa) + `core/theme/atlas_interaction_theme.dart` (tutti i pulsanti Material). Icone dei luoghi: modulo condiviso `core/widgets/navigation/place_glyphs.dart`. Misure della Biblioteca in `atlas_layout.dart` (libraryGrid), colori delle categorie in `atlas_category_colors.dart`. Toccati: barra di navigazione, intestazione fissa (larghezza del contenuto, facoltativa), Biblioteca, Home, mappa, testi. Test: `correzioni_0912_test.dart`, `compendium/library_counts_test.dart`, `home_map_test.dart`.
+1. Riquadri della Biblioteca: 339 incantesimi e 15 condizioni, "In arrivo" solo dove non c'è niente (le voci private contano quando sono approvate).
+2. Sul computer ogni elemento cliccabile ha la mano, un alone del colore dello stile, un leggero ingrandimento e l'etichetta più chiara (150 ms); con Tab un contorno ben visibile.
+3. Mappa: tolta la Fucina; quattro luoghi a rombo con la strada ad anello. I dadi restano dove sono.
+4. Nomi dei luoghi ovunque: barra Mappa, Taverna, Tavolo, Biblioteca, Torre con le icone dei luoghi; titoli "Torre · Impostazioni", "Biblioteca · Compendio delle regole 2024", "Taverna · Personaggi", "Tavolo · Campagne" (presi dagli stessi testi della barra: non possono divergere); il lettore di schermo legge "Taverna, Personaggi". FAQ 25 aggiornata, FAQ 27 nuova, "Mappa a elenco" nella ricerca delle impostazioni.
+5. Biblioteca sul computer: contenuto centrato largo al massimo 1100, riquadri fissi da 180 con icona grande e alone del colore della categoria (mockup), titolo e ricerca allineati alla griglia. Corretto anche il margine che prima non veniva letto.
+6. Home sul computer: barra e card in alto larghe al massimo come gli elenchi e centrate; la mappa cresce in proporzione (fino a 2,4 volte).
+7. Novità: analisi e proposta in DA-CONFERMARE 22, niente cambiato.
+8. Stile del Bardo: non toccato.
+- Corretto anche: con il compendio vuoto la Biblioteca si ridisegnava senza fine.
+- Foto prima/dopo (1440, 820, 412 e tema chiaro): `risorse/verifica_q11/correzioni_0912/`.
+
+### Prove da fare (correzioni 09/12)
+1. Biblioteca: Incantesimi 339 e Condizioni 15; le altre "In arrivo".
+2. Computer: passa con il mouse su un riquadro, una card delle impostazioni, un luogo della mappa e una voce della barra: mano, alone e leggero ingrandimento.
+3. Computer: premi più volte Tab: l'elemento raggiunto ha un contorno ben visibile; Invio lo apre.
+4. Mappa: quattro luoghi a rombo (Torre in alto, Biblioteca a sinistra, Tavolo a destra, Taverna in basso), niente Fucina.
+5. Barra: Mappa, Taverna, Tavolo, Biblioteca, Torre con le icone dei luoghi; apri Torre e Biblioteca: il titolo comincia con lo stesso nome.
+6. Con il lettore di schermo (TalkBack o l'Assistente vocale) una voce della barra si legge "Taverna, Personaggi".
+7. Biblioteca su computer: griglia centrata con riquadri quadrati; titolo e ricerca allineati al bordo della griglia; prova anche telefono e tablet.
+8. Home su computer: le due card in alto non vanno da un bordo all'altro; la mappa è al centro e più grande su uno schermo grande.
+
+**09/12/2026 — Le 8 prove di v0.61.0 (testi SRD) e le 8 di v0.62.0 (correzioni Home e Biblioteca) sono APPROVATE dal proprietario.**
+Risposte a DA-CONFERMARE 21–22: Novità con Lucien sì; alias con i maghi sì ma solo nel pacchetto privato; i 52 incantesimi privati li approva il proprietario in Revisione; nelle FAQ "Torre (Impostazioni) > …" la prima volta, poi "Torre".
+
+### v0.63.0 — Novità con Lucien, alias privati, percorsi nelle FAQ
+- Valutazione: le Novità c'erano già (pannello): ora le presenta Lucien con lo stesso schema della guida, estratto nel MODULO CONDIVISO `features/mascot/presentation/lucien_scene.dart` (servirà anche alle guide delle pagine). Gli alias privati usano il pacchetto privato esistente con un campo nuovo (`extraAliases`). Test: `whats_new_test.dart`, `search_instance_test.dart`.
+- **Novità**: una volta per versione, nel fumetto di Lucien, con "Salta" e "Avanti, avventuriero!"; dopo la guida e mai insieme. **Difetto corretto**: la versione si segna come vista solo quando l'utente chiude o salta il fumetto (prima si segnava al primo disegno della Home anche se le Novità non comparivano).
+- **Alias con i maghi** (17 incantesimi SRD, es. il nome con il mago di Piccolo rifugio): solo nella sorgente privata (`risorse/compendio_privato/sorgenti/spells.json`, campo `extraAliases`; script `risorse/database/estrazione_srd/alias_maghi.cjs`). Il pacchetto privato (versione 3) va ricaricato su Storage insieme al punto 10. I nomi italiani con il mago sono "nostro nome + di <mago>": DA VERIFICARE. Il controllo dei pacchetti rifiuta questi alias nei pacchetti pubblici.
+- **FAQ**: "Torre (Impostazioni) > …" la prima volta in ogni risposta, poi "Torre > …".
+
+### Prove da fare (v0.63.0)
+1. Modalità sviluppatore > "Prova Novità": si apre la Mappa e Lucien presenta le novità nel fumetto; "Salta" lo chiude.
+2. Dopo il prossimo aggiornamento del sito: alla prima apertura Lucien presenta le Novità una volta sola; riaprendo non tornano.
+3. Con un account nuovo: prima la guida di Lucien, poi (se c'è un aggiornamento) le Novità, mai insieme.
+4. Domande frequenti: le risposte dicono "Torre (Impostazioni) > …" e poi "Torre > …".
+
+### v0.64.0 — Guide di Lucien per pagina (nota a Q11-2)
+- Valutazione: la guida iniziale esisteva (4 passi, senza evidenziare niente). Nuovo sistema riusabile in `features/mascot/presentation/guide/`: passi (`guide_steps.dart`), elementi evidenziabili (`guide_target.dart`), strato con il "faro" (`guide_overlay.dart`, `spotlight_painter.dart`), guida di una pagina (`page_guide_gate.dart`); scelte della sessione in `provider/guide_session_provider.dart`. Riusati: LucienScene, fumetto comune, preferenze di Lucien. Test: `page_guide_test.dart`.
+- Ogni pagina può avere 1–3 passi; ogni passo: testo fisso IT/EN, espressione di Lucien, elemento evidenziato (il resto si scurisce, l'elemento ha un riquadro luminoso). Pulsanti: "Salta" (torna alla prossima apertura dell'app), "Non mostrare più", "Rivedi la guida di questa pagina" (dal 2° passo) e "Avanti"/"Ho capito"; in più il "?" accanto alla ricerca per rivederla.
+- Collegate: la guida iniziale (passo 2 evidenzia la mappa, passo 3 le card in alto) e la Biblioteca (2 passi: ricerca e riquadri). Le altre pagine dopo.
+- Mai insieme: prima la guida iniziale, poi le Novità, poi la guida della pagina. Con i suggerimenti spenti le guide delle pagine non compaiono. FAQ 28.
+
+### Prove da fare (v0.64.0)
+1. Apri la Biblioteca per la prima volta: Lucien spiega la ricerca (illuminata) e poi i riquadri.
+2. Al 2° passo tocca "Rivedi la guida di questa pagina": riparte dal primo.
+3. Tocca "Salta", poi il "?" accanto alla ricerca: la guida ricompare.
+4. "Non mostrare più": riaprendo la Biblioteca non compare più (torna con Torre > Gameplay > "Ripristina i suggerimenti").
+5. Torre > Informazioni > "Guida di Lucien": al passo 2 la mappa è illuminata, al passo 3 le card in alto.
+
+### v0.65.0 — Q11-5 Stili delle classi
+- Valutazione: gli stili delle classi esistevano già (colori, scena animata, simbolo della mappa). Aggiunti moduli nuovi in `core/widgets/layout/class_decor/` (texture `class_textures.dart`, bordi `class_borders.dart`, strato fermo `class_decor_layer.dart`), il simbolo grande `core/widgets/class_symbols/class_symbol_badge.dart` (riusa i disegni dei simboli della mappa) e il bagliore `core/theme/class_glow_splash.dart` (nel tema di tutti i pulsanti principali). Il Bardo non è toccato. Test: `class_style_test.dart`.
+- Ogni classe tranne il Bardo: texture propria (legno bruciato, marmo, corteccia, metallo spazzolato, cuoio, pergamena runica, carta di riso, metallo lucido, mappa, pietra vulcanica, velluto), bordi ai lati (braci, raggi, rami, rivetti e catene, fumo, rune, nuvole, aura, foglie e piume, scaglie, tentacoli), simbolo grande animato in alto a destra nelle pagine principali, bagliore della classe al tocco (500 ms).
+- Fluidità: 60 fps per tutti i 15 stili, anche col processore rallentato 4 volte (tabella nel resoconto). Contrasti: titoli ≥ 10 e sottotitoli ≥ 6,3 sopra la texture più forte (AAA). FAQ 29. Scelte prudenti in DA-CONFERMARE #24.
+
+### Prove da fare (v0.65.0)
+1. Torre > Aspetto > Stile Warlock: fondo a puntini di velluto, tentacoli ai lati, occhio in alto a destra che si apre, si chiude e guarda.
+2. Prova 2–3 altre classi in tema scuro e chiaro: ogni classe ha fondo, bordi e simbolo suoi; i testi si leggono bene.
+3. Stile Bardo: tutto come prima (niente simbolo in alto, niente bordi nuovi).
+4. Con uno stile di classe tocca un pulsante pieno (es. "Avanti" della guida): un bagliore breve parte dal bordo.
+5. Accendi "Riduci animazioni": il simbolo resta fermo e il bagliore non c'è più.
+
+### v0.66.0 — Q11-6 Traguardi
+- Valutazione: non esisteva niente. Nuovo modulo `features/achievements/` (elenco fisso `domain/achievement.dart`, stato e coda degli avvisi `provider/achievements_provider.dart`, pagina, riga, avviso, interruttore). Agganci in tre punti già esistenti: tiro di prova (`dice_roll_action.dart`), voci aperte (`entry_viewer.dart`), fine della guida (`lucien_guide.dart`). Test: `achievements_test.dart`.
+- Pagina Torre > Profilo > Traguardi (modello Traguardi.dc.html): ottenuti in oro con la data, "Topo di biblioteca" con barra (x di 50), quattro "in arrivo" (prima sessione, un eroe è nato, per un soffio, veterano del tavolo).
+- Avviso: Lucien compiaciuto scende dall'alto con il nome del traguardo, ~4 secondi, un tocco lo chiude. Corretto durante le prove: con "Riduci animazioni" del dispositivo l'avviso spariva subito.
+- Interruttore "Avvisi dei traguardi" in Gameplay. FAQ 30. Scelte prudenti in DA-CONFERMARE #25.
+
+### Prove da fare (v0.66.0)
+1. Torre > Profilo > Traguardi: 7 voci, 4 "in arrivo"; "Topo di biblioteca" mostra quante voci hai aperto.
+2. Torre > Gameplay, tira il d20 finché esce 20: Lucien scende dall'alto con "Primo 20 naturale"; in Traguardi c'è la data.
+3. Torre > Informazioni > "Guida di Lucien", arriva fino a "Iniziamo": traguardo "Guida completata".
+4. Spegni "Avvisi dei traguardi" in Gameplay: niente più avvisi; la pagina Traguardi lo dice.
+
+### v0.67.0 — Domande frequenti presentate da Lucien
+- Valutazione: la pagina FAQ esisteva (risposte a tendina). Riusati gli stessi componenti della guida: LucienScene e AtlasSpeechBubble (aggiunto solo `visibleChars`, il testo "che parla" senza che il fumetto cambi misura). Nuovi: `mascot/presentation/lucien_faq.dart` e `mascot/domain/battute.dart`. Test: `faq_lucien_test.dart`.
+- Toccando una domanda Lucien compare con la risposta, che scorre come se parlasse; un tocco mostra tutto, un altro chiude; risposte lunghe in battute ("1 di 3", "Avanti"). Con "Riduci animazioni" o la lettura dello schermo: tutto subito. FAQ 31. DA-CONFERMARE #26.
+
+### Prove da fare (v0.67.0)
+1. Torre > Informazioni > Domande frequenti: tocca una domanda, Lucien la dice un po' alla volta; tocca una volta (tutto il testo) e un'altra (chiude).
+2. Apri "Cosa sono i traguardi?": la risposta è divisa in pezzi con "Avanti".
+3. Con "Riduci animazioni" acceso il testo compare subito intero.
+
+### v0.68.0 — Lucien fermo + set mascotte_v3
+- Valutazione: componenti esistenti (AtlasMascot, LucienScene, LucienMood) corretti, niente moduli nuovi. Cause dello spostamento: (1) la scena portava Lucien in alto quando l'elemento illuminato era in basso; (2) il cambio di espressione si ingrandiva dal centro; (3) immagini con margini diversi. Ora Lucien ha un solo posto, il cambio parte dal punto d'appoggio in basso e tutte le immagini sono allineate. Test: `lucien_position_test.dart` (ha trovato 3 immagini 2 px sopra il bordo, corrette).
+- 16 immagini nuove (WebP 512 px, 740 kB in tutto). Abbinamenti in `LucienMoods`; Lucien confuso nella ricerca senza risultati. DA-CONFERMARE #27.
+
+### Prove da fare (v0.68.0)
+1. Torre > Informazioni > "Guida di Lucien": in tutti e 4 i passi Lucien resta nello stesso punto in basso; al passo 2 sale solo il fumetto.
+2. Biblioteca, cerca "zzzz": Lucien confuso dice che non ha trovato niente.
+3. Prova Novità e domande frequenti su telefono e computer: Lucien sempre nello stesso posto, con il disegno nuovo.
+
+## Tappa 0+1 — Fondamenta e Oggetti (09/12/2026, branch `tappa-fondamenta-oggetti`)
+Proposta F0 approvata (DA-CONFERMARE #28). Q11 era già dentro il branch (nessuna unione necessaria).
+
+### v0.69.0 — F1 Fondamenta + Lucien serio
+- Valutazione: esistevano solo elenchi senza codice (`Ability`, `DamageType`, `Condition` in lib/rules) e le icone AST/ABL/monete. Ora voci codificate in `lib/rules/caratteristiche/ast.dart`, `abl.dart`, `danni/dmg.dart`, `monete/mon.dart`, `condizioni/cnd.dart` (le regole usano queste); testi SRD nel pacchetto nuovo `rules_srd.json` (sorgente `tool/compendium/source/rules.json`). Colori `core/theme/atlas_damage_colors.dart`, simboli `core/widgets/icons/damage_symbol.dart`. Test con lo stesso nome in `test/rules/<cartella>/`, più `damage_colors_test.dart` e `lucien_serio_test.dart`. Risultati delle regole invariati (prova Lucien verde).
+- Lucien serio: pop-up "distruttivi" (AtlasPopup.lucien) e riquadri di errore di rete/salvataggio (AtlasErrorBox.lucien). FAQ 32. DA-CONFERMARE #29.
+- NEW uniformato (richiesta del proprietario): un solo componente `core/widgets/feedback/atlas_new_badge.dart`, rosso come sulla mappa, usato da mappa, riquadri, carte ed elenco della Biblioteca.
+
+### Prove da fare (v0.69.0)
+1. Torre > Gameplay > Modalità sviluppatore accesa, Biblioteca > Regole: 42 voci in ordine caratteristiche, abilità, tipi di danno, monete; le carte dicono il tipo e la sigla (es. "Abilità · DES").
+2. Apri "Furtività": caratteristica Destrezza (DES) e testo inglese con "Testo italiano in arrivo"; apri "Fuoco": simbolo fiamma arancione e cornice dello stesso colore.
+3. Tema chiaro e 2 tavolozze per il daltonismo: i simboli dei danni si leggono e si distinguono.
+4. Torre > Gameplay > cronologia dei tiri > cancella: nel pop-up c'è Lucien serio.
+5. Biblioteca: il NEW sui riquadri, sulle carte e nell'elenco è rosso come sulla mappa della Home.
+
+### v0.70.0 — F2 Regole, un file per regola
+- Valutazione: 12 file del motore con più regole ciascuno → 37 file REG nelle cartelle per argomento (stesso codice, generato e controllato), `rules.dart` solo raccolta, catalogo `base/rule_catalog.dart`, scheda `base/rule_info.dart`. Le 12 regole nuove (REG026–REG037) sono Dart puro con i loro test. Voci REG nel pacchetto `rules_srd.json` (spiegazione, esempio, pagina, test collegato). Test: 37 nuovi + `rule_catalog_test.dart`; i vecchi test e la prova Lucien passano uguali. FAQ 33. DA-CONFERMARE #30.
+
+### Prove da fare (v0.70.0)
+1. Modalità sviluppatore, Biblioteca > Regole: dopo le monete ci sono 37 regole (icona del libro, sigla REG001…).
+2. Apri "Acquisto a punti" (REG028): regola con i costi 8→0 … 15→9, esempio, "SRD 5.2.1, p. 22", cartella e test collegato.
+3. Torre > Gameplay, tira il d20 con vantaggio e una CD: risultati come prima (il motore è stato solo riordinato).
+
+### v0.71.0 — F3 Revisione unica
+- Valutazione: la Revisione compendio lavorava già su qualunque voce: estesa, non duplicata. Nuovi: `data/shipped_reviews.dart` (revisioni del pacchetto), filtro Tipo e "da riportare" in `review_logic.dart`; lo script scrive `assets/compendium/reviews.json`. Test `review_saved_test.dart` (bug delle approvazioni perse). FAQ 34. DA-CONFERMARE #31.
+
+### Prove da fare (v0.71.0)
+1. Modalità sviluppatore > Revisione compendio: "Copia le revisioni" dice "Niente da riportare"; i 354 incantesimi e condizioni sono tra le Approvate.
+2. Filtro Tipo = Regola: 37 voci; apri REG028 e premi Approva: si apre la prossima da rivedere.
+3. Chiudi e riapri il sito: REG028 è ancora approvata, con "(da riportare)"; "Copia le revisioni" ne conta 1.
+4. Approva tutte le fondamenta e le regole che ti convincono, poi "Copia le revisioni" e incollami il testo: le pubblico e compariranno a tutti.
+
+### v0.72.0 — F4 Oggetti: infrastruttura + Contenitori (16)
+- Valutazione: il compendio sapeva già mostrare qualunque voce; aggiunti solo il tipo `item` (validatore), le sorgenti a cartelle (`readDirSource` in `tool/compendium/pack_builder.dart`), il pacchetto `objects`, i colori `core/theme/atlas_item_colors.dart`, il colore unico della cornice `presentation/entry_color.dart` (carta, riga, carta aperta), dati `item_facts.dart`, prezzi e fasce `domain/item_price.dart`, filtri in `EntryFilters` + `item_filter_buttons.dart`, pulsanti `entry_viewer_actions.dart` e `light_timer_popup.dart`. Test: `item_colors_test`, `objects_test`, `item_ui_test`. FAQ 35. DA-CONFERMARE #32.
+
+### Prove da fare (v0.72.0)
+1. Modalità sviluppatore, Biblioteca > Oggetti: 16 contenitori con cornice chiara color sabbia, "Contenitore" e il prezzo in alto (es. Forziere 5 mo).
+2. Apri Forziere: prezzo 5 mo, cambio "0,5 mp · 50 ma · 500 mr", peso 12,5 kg; Torre > Lingua > libbre: 25 lb.
+3. Filtro Peso "Oltre 5 kg": restano Barile e Forziere; aggiungi Prezzo "Fino a 1 mo": resta niente o solo quelli giusti; "Togli i filtri" li toglie tutti.
+4. Nella carta aperta: "Aggiungi all'inventario" dice che arriva con la scheda; il Preferito funziona.
+5. Revisione compendio, filtro Tipo = Oggetto: le 16 voci da approvare.
+
+### v0.72.1 — F4 Oggetti: Luce e fuoco (7)
+- Solo dati (stesso generatore e stesse schede): candela, torcia, lampada, 2 lanterne, olio, acciarino. Lampade e lanterne collegate all'olio (6 ore). Test luci in `objects_test.dart`.
+
+### Prove da fare (v0.72.1)
+1. Modalità sviluppatore, Biblioteca > Oggetti, filtro Categoria = Luce e fuoco: 7 voci con cornice gialla chiara.
+2. Apri Torcia > "Accendi": "Resta: 1 ora"; tocca 5 volte "Passano 10 minuti": compare "Sta per esaurirsi"; ancora una: "Si è spenta".
+3. Apri Lanterna a lente sporgente: durata 6 ore, luce in un cono di 18 m (o 60 ft con i piedi).
+
+### v0.72.2 — Correzioni dalle prove del 09/12 (parte 1)
+- Valutazione: l'uscita chiudeva solo l'accesso; ora `AuthController` chiama la pulizia comune `core/storage/device_wipe.dart` e il riavvio `app/restartable_app.dart` (valori iniziali in `app/startup_overrides.dart`, prima in main.dart). "Riduci animazioni": `app.dart` e `class_glow_splash.dart` non leggono più il sistema. Test `device_wipe_test.dart` e `reduce_motion_switch_test.dart`. FAQ 36. DA-CONFERMARE #33.
+
+### Prove da fare (v0.72.2)
+1. Entra, aggiungi un preferito in Biblioteca e cambia lo stile; Torre > Account > Esci: si torna al login, e con un altro account niente preferito e stile iniziale.
+2. Rientra con il primo account: le scelte salvate sull'account tornano.
+3. Sul PC dove gli sfondi erano fermi: con "Riduci animazioni" spento lo sfondo si muove; acceso si ferma.
+
+### v0.72.3 — Correzioni dalle prove del 09/12 (parte 2)
+- Valutazione: card a misura fissa (`category_page.dart`, `library_grid.dart`, testo interno al massimo 130% con `AtlasLayout.cardMaxTextScale`). Novità a pezzi (`lucien_news.dart`, `newsParts`) e fumetto mai più alto dello schermo (`lucien_scene.dart`). Guida: più elementi per passo (`guide_steps.dart`), striscia libera nella colonna del fumetto (`guide/guide_layout.dart`), voci della barra (`atlas_navigation.dart` wrapItem) e luoghi della mappa (`map/map_place_targets.dart`) evidenziabili, guida e Novità sopra la barra (`lucien_guide_gate.dart`). Test `guide_layout_test.dart`, `lucien_news_parts_test.dart`, `category_page_test.dart`. FAQ 37. DA-CONFERMARE #34.
+
+### Prove da fare (v0.72.3)
+1. Biblioteca e Regole con testo al 200%: tutte le card della stessa misura.
+2. Telefono: le Novità stanno nello schermo, si leggono a pezzi con Avanti, Lucien accanto.
+3. Computer, guida della Mappa (Torre > Informazioni > Guida di Lucien): passo 2 illumina Taverna e Tavolo (mappa e barra), passo 3 Biblioteca, Torre e Continua; il fumetto non li copre.
+4. Telefono, passo 2: Lucien non copre la voce Taverna illuminata.
+
+### v0.72.4 — F4 Oggetti: Consumabili (14)
+- Solo dati (stesso generatore e stesse schede): acido, acqua santa, antitossina, fuoco dell'alchimista, veleno base, razioni, pozione di guarigione (comune, magica), pergamena magica trucchetto e livello 1, frecce, quadrelli, aghi, proiettili per fionda e per arma da fuoco. Munizioni a lotti (es. 20 frecce) collegate al loro contenitore (faretra, custodia, borsa). Test consumabili in `objects_test.dart`.
+
+### Prove da fare (v0.72.4)
+1. Modalità sviluppatore, Biblioteca > Oggetti, filtro Categoria = Consumabili: 14 voci.
+2. Apri Pozione di guarigione: rarità Comune, 50 mo, cornice del colore della rarità.
+3. Apri Frecce: quantità 20, 1 mo; Faretra e Frecce si collegano a vicenda.
+
+### v0.72.5 — F4 Oggetti: Focus da incantatore (12)
+- Solo dati: focus arcani (cristallo, globo, bacchetta, verga, bastone), druidici (rametto di vischio, bacchetta in legno di tasso, bastone di legno), simboli sacri (amuleto, emblema, reliquiario) e borsa per componenti. Ognuno ha "Focus per" (classi); bastoni anche bastone ferrato. Test focus in `objects_test.dart`.
+
+### Prove da fare (v0.72.5)
+1. Biblioteca > Oggetti, Categoria = Focus da incantatore: 12 voci.
+2. Apri Focus arcano, bastone: "Focus per: Stregone, Warlock, Mago" e in fondo "Anche bastone ferrato".
+3. Apri Simbolo sacro, amuleto: Chierico, Paladino; "Indossato o tenuto in mano".
+
+### v0.72.6 — F4 Oggetti: Attrezzatura (24)
+- Solo dati: ariete portatile, asta, attrezzi da scalatore, borsa del guaritore (10 usi), campana, cannocchiale, carrucola e paranco, catena, corda, fischietto, lente, manette, pala, piede di porco, rampino, rete, scala a pioli, serratura, sfere metalliche, spago, specchio, spuntoni di ferro (10), tagliola, triboli. Test in `objects_test.dart`.
+
+### Prove da fare (v0.72.6)
+1. Biblioteca > Oggetti, Categoria = Attrezzatura: 24 voci.
+2. Apri Borsa del guaritore: "Usi: 10", pulsante "Usa una carica" (in arrivo con la scheda).
+3. Filtro Peso = senza peso insieme a Categoria = Attrezzatura: solo gli oggetti senza peso.
+
+### v0.72.7 — F4 Oggetti: Vestiti e campo (14) — F4 completata
+- Solo dati: abiti da viaggiatore, abiti eleganti, costume, tunica, coperta, giaciglio, tenda, carta, pergamena, inchiostro, pennino, libro, mappa, profumo. La custodia per mappe ora si collega a carta e pergamena. In tutto 87 oggetti (16 + 7 + 14 + 12 + 24 + 14), tutti bozze da approvare in Revisione. Test in `objects_test.dart`.
+
+### Prove da fare (v0.72.7)
+1. Biblioteca > Oggetti: "87 voci"; filtro Categoria = Vestiti e campo: 14.
+2. Apri Tenda: 2 mo, 10 kg (o 20 lb con le libbre).
+3. Revisione compendio, filtro Tipo = Oggetto: 87 voci da rivedere.
+
+### v0.73.0 — Decisioni del 09/12 (#30, #33, #34)
+- Valutazione: domanda nuova in `mascot/presentation/lucien_motion_ask.dart` (riusa LucienScene e i suggerimenti "visti una volta" di mascot_provider), mostrata da `lucien_guide_gate.dart` dopo guida e Novità. Lucien trasparente: `lucien_scene.dart` (mascotFaded) e `guide_overlay.dart`. #30 approvata senza modifiche al codice. Test `motion_ask_test.dart`. FAQ 38 e FAQ 37 aggiornata. Unione in main: in attesa dell'ok dopo le prove.
+
+### Prove da fare (v0.73.0)
+1. Telefono, guida della Mappa, passo 2: Lucien trasparente sopra la voce Taverna illuminata, che si vede sotto.
+2. Sul PC con le animazioni di Windows spente e "Riduci animazioni" spento nell'app: dopo guida e Novità Lucien chiede se ridurle; "No, lasciale": gli sfondi si muovono e la domanda non torna più.
+3. Stessa prova su un altro browser, rispondendo "Sì, riducile": l'interruttore in Torre > Aspetto risulta acceso.
+
+## Ripresa del 22/12/2026 (cartelle spostate in `Documents\Progetti`, branch `tappa-fondamenta-oggetti`)
+Ordine deciso dal proprietario: 1 percorsi → 3 margini e "Ordina" → 2 revisione → controllo testi IT → 4 FAQ di Lucien → 5 file delle icone → 6 prove (poi STOP: pubblicazione solo con ok) → 7 unione in main → 8 proposta F5.
+
+### Passo 1 — Percorsi (solo documenti, nessuna versione nuova)
+- Corretti `CLAUDE.md` (cartelle del progetto e di Amaterasu), `docs/decisioni/PLAY-STORE-TEST-INTERNO.md` (key.properties), `docs/decisioni/CARATTERE-TITOLI.md` (anteprima). Note storiche (AUDIT.md, PASSAGGIO-2026-12-01.md) lasciate com'erano.
+- I file generati di iOS e macOS con il vecchio percorso non sono nel repository: si rifanno con `flutter clean`. Chiave Android (`C:\Users\UTENTE\AtlasLantern-chiavi`) e Flutter non sono cambiati.
+- `.claude/worktrees/loving-hypatia-610953`: copia pulita, il suo commit `1b1579d` è già su GitHub e nel branch. Lasciata com'è.
+
+### Passo 3 — Margini e "Ordina" (v0.73.1, correzione)
+- Valutazione: esisteva già tutto (AtlasFixedHeaderPage + AtlasPageInset, misure di atlas_layout.dart). Il difetto: `category_page.dart` leggeva il margine FUORI dalla pagina, quindi valeva quello del telefono (16) anche sul computer. Ora lo legge dentro (Builder), come la home della Biblioteca (`library_grid.dart`, già giusta). Tutte le categorie, Regole compresa, usano CategoryPage: una correzione vale per tutte, a griglia e a elenco. Stesso margine anche per errore e "nessun risultato" in `compendium_home_page.dart`.
+- "Ordina": niente fumetto che copriva la riga sotto; scritta "Ordina: nome" (`compSortBy` IT/EN, tolta `compSort`); in `category_toolbar.dart` la scritta si accorcia con "…" su telefono stretto e testo grande.
+- Test nuovi in `test/compendium/category_page_test.dart`: margini su telefono e computer a griglia e a elenco (sul codice vecchio fallisce: 16 invece di 280), Regole, "Ordina" a 320 px con testo al 200%.
+
+### Prove da fare (v0.73.1)
+1. Computer, Biblioteca > Incantesimi, a carte e poi a elenco: le carte non arrivano ai bordi, stessi margini di Torre > Impostazioni.
+2. Stessa prova in Biblioteca > Oggetti e Biblioteca > Regole.
+3. Il pulsante dice "Ordina: nome"; passandoci sopra con il mouse non compare niente sopra la riga sotto.
+4. Telefono con testo al 200%: scegli "preferiti prima": la scritta si accorcia con "…" e il pulsante carte/elenco resta visibile a destra.
+
+### Passo 2 — Revisione (v0.73.2, correzione)
+- Decisione del proprietario del 10/12/2026 (ripetuta il 22/12): approvati tutti i contenuti SRD fino alla v0.73.0, comprese ABL005 e ABL017 (il motivo del "da correggere" non era nelle voci: nessuna misura in metri dentro). I 52 incantesimi privati restano al proprietario.
+- Fatto con lo script, mai a mano: `dart run tool/build_compendium.dart --reviews-in <file>` con 166 voci (87 oggetti, 6 AST, 18 ABL, 13 DMG, 5 MON, 37 REG). Ora 520 voci SRD su 520 approvate; contenuti invariati (0 cambiate). Effetto: Oggetti e Regole si vedono a tutti, non solo in modalità sviluppatore.
+- Test aggiornati ai numeri nuovi: `library_counts_test.dart`, `search_instance_test.dart` (520 visibili), `review_saved_test.dart` (le REG si guardano tra le Approvate).
+
+### Prove da fare (v0.73.2)
+1. Senza modalità sviluppatore: Biblioteca mostra Oggetti 87 e Regole 79 (non più "In arrivo").
+2. Modalità sviluppatore > Revisione compendio: "Da rivedere" vuoto per le voci SRD; filtro Tipo = Oggetto tra le Approvate: 87.
+
+### Passo 4 — Domanda nella vignetta delle FAQ (v0.73.3, ritocco)
+- Valutazione: il fumetto è unico (`core/widgets/mascot/atlas_speech_bubble.dart`): aggiunto solo un campo facoltativo `header` (chi non lo usa resta identico). `lucien_faq.dart` ci mette la domanda in grassetto (textSecondary), uguale in tutte le battute; `faq_page.dart` passa la domanda. Lucien resta fermo in basso (LucienScene, invariata).
+- Test `test/faq_lucien_test.dart`: domanda nel fumetto; dopo "Avanti" stessa domanda e Lucien nello stesso posto.
+
+### Prove da fare (v0.73.3)
+1. Torre > Informazioni > Domande frequenti, tocca una domanda: nel fumetto, sotto "Lucien", la domanda in grassetto, poi la risposta.
+2. Una risposta lunga (es. la 30): premi "Avanti": la domanda resta in cima, Lucien non si muove dal basso.
+
+### Controllo testi italiani (solo controllo, nessuna modifica)
+- Su 520 voci SRD solo 2 hanno il solo testo inglese: ABL005 Furtività e ABL017 Sopravvivenza (le altre 16 abilità e tutte le altre voci hanno l'italiano). Quasi certamente è il motivo del vecchio "da correggere".
+- Il PDF ufficiale `risorse/database/IT_SRD_CC_v5.2.1.pdf`, p. 9, tabella Abilità: 16 righe invece di 18. **Furtività e Sopravvivenza mancano nell'SRD italiano** (l'inglese, p. 8, le ha). In nessun altro punto del PDF c'è il loro "Esempio d'uso". Proposta al proprietario nel resoconto; in attesa.
+
+### Passo 5 — File delle icone (solo documento)
+- `docs/audit/ICONE.md`: compendio senza icone mancanti (520 SRD + 52 privati, scure e chiare, nessun duplicato); generiche o imprecise: REG (libro unico), riquadri Mostri, Regole e Oggetti; 16 icone dell'interfaccia che mancano; 14 punti dove c'è già un'icona del proprietario ma l'app usa un simbolo di sistema (serve un piccolo cambio nel pop-up comune, da chiedere).
+
+### Passo 6 — Controlli e prove (22/12/2026, v0.73.3+104)
+- `flutter analyze` pulito, `flutter test` 529 superati (prova "Lucien" compresa), `build_compendium --check` superato, `git diff --check` pulito, chiavi IT/EN uguali. Branch inviato su GitHub. **Sito NON pubblicato: in attesa dell'ok del proprietario.**
+
+### ELENCO UNICO DELLE PROVE (sostituisce gli elenchi da v0.69.0 a v0.73.3)
+Novità di oggi
+1. Computer, Biblioteca > Incantesimi, Oggetti e Regole, a carte e a elenco: stessi margini di Torre, le carte non toccano i bordi.
+2. Pulsante "Ordina: nome": passandoci sopra niente fumetto sulla riga sotto. Telefono, testo al 200%, "preferiti prima": si accorcia con "…", il pulsante carte/elenco resta a destra.
+3. Senza modalità sviluppatore: Biblioteca mostra Oggetti 87 e Regole 79. Revisione compendio: "Copia le revisioni" dice "Niente da riportare".
+4. Domande frequenti: la domanda in grassetto sopra la risposta; nella 30, dopo "Avanti", la domanda resta e Lucien non si muove dal basso.
+v0.73.0
+5. Telefono, guida della Mappa, passo 2: Lucien trasparente sopra la voce Taverna illuminata.
+6. PC con animazioni di Windows spente e "Riduci animazioni" spento: dopo guida e Novità Lucien chiede; "No, lasciale": gli sfondi si muovono e la domanda non torna. Altro browser, "Sì, riducile": l'interruttore in Torre > Aspetto è acceso.
+Oggetti (v0.72.0–v0.72.7)
+7. Forziere: 5 mo, cambio "0,5 mp · 50 ma · 500 mr", 12,5 kg (25 lb con le libbre). Filtro Peso "Oltre 5 kg": Barile e Forziere; "Togli i filtri" li toglie tutti.
+8. Torcia > Accendi: "Resta: 1 ora"; 5 volte "Passano 10 minuti": "Sta per esaurirsi"; ancora una: "Si è spenta". Lanterna a lente sporgente: 6 ore, cono di 18 m (60 ft).
+9. Pozione di guarigione: Comune, 50 mo. Frecce: 20, 1 mo, collegata alla Faretra. Focus arcano, bastone: "Focus per: Stregone, Warlock, Mago" e "Anche bastone ferrato". Tenda: 2 mo, 10 kg.
+10. Borsa del guaritore: "Usi: 10"; "Usa una carica" e "Aggiungi all'inventario" dicono che arrivano con la scheda; il Preferito funziona.
+Correzioni (v0.72.2–v0.72.3)
+11. Esci, entra con un altro account: niente preferito, stile iniziale; rientra con il primo: le scelte tornano.
+12. PC dove gli sfondi erano fermi: "Riduci animazioni" spento → si muovono; acceso → fermi.
+13. Testo al 200%: in Biblioteca e Regole tutte le carte della stessa misura. Telefono: Novità a pezzi con Avanti, dentro lo schermo.
+14. Computer, guida della Mappa: passo 2 illumina Taverna e Tavolo, passo 3 Biblioteca, Torre e Continua; il fumetto non li copre.
+Fondamenta e regole (v0.69.0–v0.71.0)
+15. Biblioteca > Regole: caratteristiche, abilità, tipi di danno, monete, poi REG001–REG037; carte con tipo e sigla (es. "Abilità · DES"). "Fuoco": fiamma arancione e cornice uguale; tema chiaro e 2 tavolozze del daltonismo leggibili.
+16. "Acquisto a punti" (REG028): costi, esempio, "SRD 5.2.1, p. 22", cartella e test. Torre > Gameplay, d20 con vantaggio e CD: risultati come prima.
+17. Torre > Gameplay > cronologia dei tiri > cancella: Lucien serio nel pop-up. Il NEW è rosso su riquadri, carte, elenco e mappa.
+
+### v0.74.0 — Testi di Furtività e Sopravvivenza, icone del proprietario (22/12/2026)
+- **Testi (strada B, decisione del proprietario)**: ABL005 e ABL017 hanno il testo italiano dato dal proprietario, con "**Esempio d'uso.**" come le altre abilità. Segnate con `data.unofficialText: ["it"]` in `tool/compendium/source/rules.json`; la carta aperta (`entry_view.dart`) scrive sotto "Traduzione non ufficiale, non dall'SRD italiano" (`compUnofficialText`). Citazione nei Crediti (`infoCreditsBody` IT/EN). FAQ 39. Test `test/compendium/unofficial_text_test.dart` e `abl_test.dart` aggiornato.
+- **Icone**: il pop-up comune (`atlas_popup.dart`) e la riga dei metodi di accesso accettano `iconAsset` (stessa misura 40 e colore; chi non lo passa resta identico). Usate le icone già pronte nei 14 punti di `docs/audit/ICONE.md` (sezione D). Nei 4 pop-up distruttivi si vede Lucien serio, come prima. Test `test/popup_icon_test.dart`.
+- **Percorso fuori dal repository**: corretto `risorse/database/estrazione_srd/extract.mjs` (nessun commit: `risorse` non è in Git). Nella stessa cartella hanno ancora il vecchio percorso del Desktop `aggiorna_sorgenti.cjs` e `join.cjs` (non toccati: da correggere se servono).
+- Controlli: analyze pulito, 536 test superati (prova Lucien compresa), compendio ok, chiavi IT/EN uguali.
+
+### IDEA DA FARE DOPO F5 (segnata il 22/12/2026, NON iniziata)
+- Biblioteca visibile **in sola lettura anche a chi non ha fatto l'accesso**: solo i contenuti SRD (pacchetti pubblici), **mai quelli privati**. Da valutare prima: rotte e schermata d'ingresso, preferiti e "aperti di recente" senza account, nessun cambio alle regole di Firestore (i pacchetti SRD sono già negli asset dell'app).
+
+### Prove da fare (v0.74.0), in aggiunta all'elenco unico qui sopra
+1. Biblioteca > Regole > Furtività e Sopravvivenza: testo italiano con "Esempio d'uso." e sotto "Traduzione non ufficiale…"; in inglese niente dicitura.
+2. Torre > Informazioni > Crediti: la riga sulla traduzione non ufficiale. Domande frequenti: c'è la 39.
+3. Le tue icone nei pop-up: "In arrivo", Novità, nuova versione, scegli un'immagine, Ripristina impostazioni; card Domande frequenti e Ripristina i suggerimenti; riga Email nei metodi di accesso.
+
+### v0.75.0 — Biblioteca: comandi nell'intestazione e ricerca (22/12/2026, pubblicata su Hosting con l'ok del proprietario)
+- Valutazione (riuso, niente doppioni): intestazione unica `AtlasSettingsHeader`/`AtlasFixedHeaderPage` + due campi facoltativi (`trailing`, `titleReplacement`; senza, le altre pagine sono identiche); campo di ricerca `SettingsSearchField` + `autofocus`/`onClose`; filtri `EntryFiltersBar` (stessa barra, ora nel pop-up Filtri `category_filters_popup.dart` e, con `onlyActive`, nella riga dei filtri attivi); "nessun risultato" estratto in `search_empty.dart` e usato anche dalla home; ricerca in `browseEntries(query:)` con `normalize` di search_index.dart (Dart puro, offline).
+- Nuovo `category_header_actions.dart`: Cerca (icona del proprietario `set_ricerca`), Filtri con il numerino, Ordina, carte/elenco. Titolo e "Ordina: …" misurati con il carattere vero: se non ci stanno, Ordina e vista nel menu ⋮ (icone sempre da 48). Sul telefono il titolo sta su una riga (si rimpicciolisce, mai spezzato) e il sottotitolo va sotto. `category_toolbar.dart` ora ha solo le schede.
+- Barra comandi approvata modificata con l'ok del proprietario. Icone mancanti in `docs/audit/ICONE.md` (sezione E). FAQ 40. Test `test/compendium/category_header_test.dart` + `category_page_test.dart` aggiornato. Foto prima/dopo in `risorse/verifica_q11/biblioteca_intestazione_2212/`.
+
+### Prove da fare (v0.75.0)
+1. Telefono, Biblioteca > Incantesimi: in alto lente, Filtri e ⋮ (Ordina e carte/elenco dentro); Regole: quattro icone.
+2. Tocca la lente: il campo prende il posto del titolo; scrivi "PALLA" o "fireball": restano le voci giuste; "x" chiude e torna tutto.
+3. Filtri > Scuola > Invocazione > Fatto: numerino 1 sull'icona e riga "Invocazione · Togli i filtri" sotto l'intestazione; "Togli i filtri" la fa sparire.
+4. Cerca "zzzz": Lucien confuso con il messaggio di sempre.
+5. Computer: lente, Filtri, "Ordina: livello" scritto e carte/elenco; telefono stretto con testo al 200%: niente esce dallo schermo.
+
+### v0.75.1 — Icone del proprietario nelle sezioni B ed E di ICONE.md (22/12/2026, pubblicata su Hosting con l'ok del proprietario)
+- Valutazione: nessun componente nuovo; 24 costanti in `AtlasIcons` (15 `set_*`, 9 `dev_*`, anche in `all`), sostituite solo nei punti B ed E con `iconAsset`/`AtlasIcon`, stessa misura, stesso colore del tema, stessi nomi per il lettore di schermo. Icone non modificate (tutte 96×96).
+- Non toccata: la carta "Suoni" in Torre > Gameplay (non elencata in B, resta l'altoparlante di sistema). Sezione A (4 riquadri del compendio) resta aperta.
+- Foto scuro/chiaro di Biblioteca, Torre e modalità sviluppatore in `risorse/verifica_q11/icone_2212/`.
+
+### Prove da fare (v0.75.1)
+1. Torre > Profilo, Notifiche, Gameplay, Informazioni: icone nuove al posto dei simboli (Traguardi, Personaggio principale, Anteprima, Suoni, Lucien, Guida, Turno, Livello).
+2. Biblioteca: Filtri, ⋮, Ordina, carte/elenco con le icone nuove, in tema scuro e chiaro.
+3. Modalità sviluppatore e Revisione compendio: icone dev nuove (Copia, Approva, Annulla, Spegni, critico, fallimento).

@@ -1,0 +1,24 @@
+{
+ "id": "OBJ013",
+ "slug": "item.component_pouch",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "focus",
+  "priceCp": 2500,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false,
+  "focusFor": [
+   "bard",
+   "cleric",
+   "druid",
+   "paladin",
+   "ranger",
+   "sorcerer",
+   "warlock",
+   "wizard"
+  ]
+ },
+ "links": []
+}

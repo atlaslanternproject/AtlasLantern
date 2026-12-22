@@ -1,0 +1,17 @@
+{
+ "id": "OBJ067",
+ "slug": "item.iron_pot",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "container",
+  "priceCp": 200,
+  "weightLb": 10,
+  "consumable": false,
+  "attunement": false,
+  "capacity": {
+   "gallons": 1
+  }
+ },
+ "links": []
+}

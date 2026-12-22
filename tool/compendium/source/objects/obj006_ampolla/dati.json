@@ -1,0 +1,17 @@
+{
+ "id": "OBJ006",
+ "slug": "item.flask",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "container",
+  "priceCp": 2,
+  "weightLb": 1,
+  "consumable": false,
+  "attunement": false,
+  "capacity": {
+   "pints": 1
+  }
+ },
+ "links": []
+}

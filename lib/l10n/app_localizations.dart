@@ -125,12 +125,6 @@ abstract class AppLocalizations {
   /// **'Coming in a future version: the scribes are still at work.'**
   String get commonComingSoon;
 
-  /// No description provided for @settingsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get settingsTitle;
-
   /// No description provided for @settingsAccount.
   ///
   /// In en, this message translates to:
@@ -152,8 +146,68 @@ abstract class AppLocalizations {
   /// No description provided for @settingsProfileSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Your adventurer name and portrait'**
+  /// **'Adventurer name, portrait and bio'**
   String get settingsProfileSubtitle;
+
+  /// No description provided for @profileBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio'**
+  String get profileBio;
+
+  /// No description provided for @profileBioSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A couple of lines about you (up to 150 characters)'**
+  String get profileBioSubtitle;
+
+  /// No description provided for @profileBioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your bio'**
+  String get profileBioHint;
+
+  /// No description provided for @profileBioSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save bio'**
+  String get profileBioSave;
+
+  /// No description provided for @profileBioSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio saved.'**
+  String get profileBioSaved;
+
+  /// No description provided for @profileMainCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Main character'**
+  String get profileMainCharacter;
+
+  /// No description provided for @profileMainCharacterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The character that represents your profile'**
+  String get profileMainCharacterSubtitle;
+
+  /// No description provided for @profileMainCharacterComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'It will arrive together with characters.'**
+  String get profileMainCharacterComingSoon;
+
+  /// No description provided for @profilePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile preview'**
+  String get profilePreview;
+
+  /// No description provided for @profilePreviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How other players see you'**
+  String get profilePreviewSubtitle;
 
   /// Settings card and Language page title.
   ///
@@ -164,8 +218,56 @@ abstract class AppLocalizations {
   /// Settings card subtitle for Language (fantasy tone).
   ///
   /// In en, this message translates to:
-  /// **'Choose the tongue of your scrolls'**
+  /// **'Choose the language of your scrolls'**
   String get settingsLanguageSubtitle;
+
+  /// No description provided for @regionalLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Distances'**
+  String get regionalLength;
+
+  /// No description provided for @regionalWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weights'**
+  String get regionalWeight;
+
+  /// No description provided for @regionalDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date format'**
+  String get regionalDate;
+
+  /// No description provided for @regionalMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'Metres'**
+  String get regionalMeters;
+
+  /// No description provided for @regionalFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Feet'**
+  String get regionalFeet;
+
+  /// No description provided for @regionalKilograms.
+  ///
+  /// In en, this message translates to:
+  /// **'Kilograms'**
+  String get regionalKilograms;
+
+  /// No description provided for @regionalPounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Pounds'**
+  String get regionalPounds;
+
+  /// No description provided for @regionalExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: {value}'**
+  String regionalExample(String value);
 
   /// No description provided for @settingsAppearance.
   ///
@@ -176,7 +278,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAppearanceSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Theme, text size and font'**
+  /// **'Theme, text, navigation and motion'**
   String get settingsAppearanceSubtitle;
 
   /// No description provided for @settingsGameplay.
@@ -200,14 +302,80 @@ abstract class AppLocalizations {
   /// No description provided for @settingsNotificationsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Messages from your campaigns'**
+  /// **'In-app notices and, later, from your campaigns'**
   String get settingsNotificationsSubtitle;
 
-  /// No description provided for @settingsNotificationsComingSoon.
+  /// No description provided for @notifyWhatsNew.
   ///
   /// In en, this message translates to:
-  /// **'Notifications will arrive with the campaigns.'**
-  String get settingsNotificationsComingSoon;
+  /// **'What\'s new after an update'**
+  String get notifyWhatsNew;
+
+  /// No description provided for @notifyWhatsNewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows once what changed in the new version'**
+  String get notifyWhatsNewSubtitle;
+
+  /// No description provided for @notifyUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'New version available'**
+  String get notifyUpdate;
+
+  /// No description provided for @notifyUpdateSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On the website, tells you when a newer version is ready to load'**
+  String get notifyUpdateSubtitle;
+
+  /// No description provided for @notifyPush.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications'**
+  String get notifyPush;
+
+  /// No description provided for @notifyPushSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions and campaign messages'**
+  String get notifyPushSubtitle;
+
+  /// No description provided for @notifySecurityEmails.
+  ///
+  /// In en, this message translates to:
+  /// **'Security emails'**
+  String get notifySecurityEmails;
+
+  /// No description provided for @notifySecurityEmailsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Email verification, forgotten password and email change always arrive: they protect your account'**
+  String get notifySecurityEmailsSubtitle;
+
+  /// No description provided for @updateNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New version available'**
+  String get updateNoticeTitle;
+
+  /// No description provided for @updateNoticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A newer version of AtlasLantern is ready. Reload to use it: your saved choices stay.'**
+  String get updateNoticeBody;
+
+  /// No description provided for @updateNoticeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateNoticeLater;
+
+  /// No description provided for @updateNoticeReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get updateNoticeReload;
 
   /// No description provided for @settingsDataPrivacy.
   ///
@@ -218,7 +386,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsDataPrivacySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Backups and privacy notice'**
+  /// **'Your data, backups and privacy notice'**
   String get settingsDataPrivacySubtitle;
 
   /// No description provided for @settingsInformation.
@@ -233,17 +401,179 @@ abstract class AppLocalizations {
   /// **'Version, news, credits and licences'**
   String get settingsInformationSubtitle;
 
+  /// No description provided for @settingsAccessibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility'**
+  String get settingsAccessibility;
+
+  /// No description provided for @settingsAccessibilitySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Font, colours and contrast'**
+  String get settingsAccessibilitySubtitle;
+
+  /// No description provided for @accessibilityColorBlind.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour blindness'**
+  String get accessibilityColorBlind;
+
+  /// No description provided for @accessibilityColorBlindSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suitable palette: symbols always stay next to colors'**
+  String get accessibilityColorBlindSubtitle;
+
+  /// No description provided for @colorSampleSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get colorSampleSuccess;
+
+  /// No description provided for @colorSampleError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get colorSampleError;
+
+  /// No description provided for @colorSampleWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get colorSampleWarning;
+
+  /// No description provided for @colorSampleRare.
+  ///
+  /// In en, this message translates to:
+  /// **'Rare'**
+  String get colorSampleRare;
+
+  /// No description provided for @colorSampleChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get colorSampleChoice;
+
+  /// No description provided for @colorSamplesLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage types, rarities and schools of magic will appear here with the compendium.'**
+  String get colorSamplesLater;
+
+  /// No description provided for @accessibilityImagesUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Images loaded from outside (maps, portraits) are not changed.'**
+  String get accessibilityImagesUnchanged;
+
+  /// No description provided for @accessibilityHighContrast.
+  ///
+  /// In en, this message translates to:
+  /// **'High contrast'**
+  String get accessibilityHighContrast;
+
+  /// No description provided for @accessibilityHighContrastSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stronger text and borders'**
+  String get accessibilityHighContrastSubtitle;
+
+  /// No description provided for @accessibilityVisionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None (standard colors)'**
+  String get accessibilityVisionNone;
+
+  /// No description provided for @accessibilityVisionProtanopia.
+  ///
+  /// In en, this message translates to:
+  /// **'Protanopia (red hard to see)'**
+  String get accessibilityVisionProtanopia;
+
+  /// No description provided for @accessibilityVisionDeuteranopia.
+  ///
+  /// In en, this message translates to:
+  /// **'Deuteranopia (green hard to see)'**
+  String get accessibilityVisionDeuteranopia;
+
+  /// No description provided for @accessibilityVisionTritanopia.
+  ///
+  /// In en, this message translates to:
+  /// **'Tritanopia (blue and yellow hard to see)'**
+  String get accessibilityVisionTritanopia;
+
+  /// No description provided for @accessibilityVisionAchromatopsia.
+  ///
+  /// In en, this message translates to:
+  /// **'Achromatopsia (no colors)'**
+  String get accessibilityVisionAchromatopsia;
+
+  /// No description provided for @passwordShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get passwordShow;
+
+  /// No description provided for @passwordHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get passwordHide;
+
+  /// No description provided for @diceLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked die'**
+  String get diceLocked;
+
+  /// No description provided for @settingsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search settings'**
+  String get settingsSearchHint;
+
+  /// No description provided for @settingsSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get settingsSearchClear;
+
+  /// No description provided for @settingsSearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching settings.'**
+  String get settingsSearchEmpty;
+
+  /// No description provided for @settingsReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore default settings'**
+  String get settingsReset;
+
+  /// No description provided for @settingsResetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance, accessibility and gameplay go back to how they were at the start. Language, account and profile stay as they are.'**
+  String get settingsResetBody;
+
+  /// No description provided for @settingsResetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get settingsResetConfirm;
+
+  /// No description provided for @settingsResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings restored.'**
+  String get settingsResetDone;
+
   /// No description provided for @accountEmail.
   ///
   /// In en, this message translates to:
   /// **'Email'**
   String get accountEmail;
-
-  /// No description provided for @accountEmailSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your current email'**
-  String get accountEmailSubtitle;
 
   /// No description provided for @accountEmailVerified.
   ///
@@ -359,18 +689,6 @@ abstract class AppLocalizations {
   /// **'not linked'**
   String get accountLinkedNotActive;
 
-  /// No description provided for @accountSessionLastSignIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Last sign-in on this device'**
-  String get accountSessionLastSignIn;
-
-  /// No description provided for @accountSessionCreated.
-  ///
-  /// In en, this message translates to:
-  /// **'Account created'**
-  String get accountSessionCreated;
-
   /// No description provided for @accountPassword.
   ///
   /// In en, this message translates to:
@@ -386,26 +704,14 @@ abstract class AppLocalizations {
   /// No description provided for @accountLinkedAccounts.
   ///
   /// In en, this message translates to:
-  /// **'Linked accounts'**
+  /// **'Sign-in methods'**
   String get accountLinkedAccounts;
 
   /// No description provided for @accountLinkedAccountsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Email and Google access'**
+  /// **'Email and password, Google, Discord'**
   String get accountLinkedAccountsSubtitle;
-
-  /// No description provided for @accountSession.
-  ///
-  /// In en, this message translates to:
-  /// **'Session'**
-  String get accountSession;
-
-  /// No description provided for @accountSessionSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Where you are signed in'**
-  String get accountSessionSubtitle;
 
   /// No description provided for @accountDelete.
   ///
@@ -460,6 +766,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not delete the account. Try again.'**
   String get accountDeleteError;
+
+  /// No description provided for @accountDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created on {created} · Last sign-in {last}'**
+  String accountDates(String created, String last);
+
+  /// No description provided for @accountEmailNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New email'**
+  String get accountEmailNew;
+
+  /// No description provided for @accountEmailChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change email'**
+  String get accountEmailChange;
+
+  /// No description provided for @accountEmailChangeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'We wrote to {email}: open the link to confirm. Until then your current email stays valid.'**
+  String accountEmailChangeSent(String email);
+
+  /// No description provided for @accountEmailNeedsPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'To change your email, first add a password under \"Sign-in methods\".'**
+  String get accountEmailNeedsPassword;
+
+  /// No description provided for @accountLinkedDiscord.
+  ///
+  /// In en, this message translates to:
+  /// **'Discord'**
+  String get accountLinkedDiscord;
+
+  /// No description provided for @accountMethodAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get accountMethodAdd;
+
+  /// No description provided for @accountMethodRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get accountMethodRemove;
+
+  /// No description provided for @accountMethodAddPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the password'**
+  String get accountMethodAddPassword;
+
+  /// No description provided for @accountMethodLast.
+  ///
+  /// In en, this message translates to:
+  /// **'It is your only sign-in method: add another one before removing it.'**
+  String get accountMethodLast;
+
+  /// No description provided for @accountMethodRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {method}?'**
+  String accountMethodRemoveTitle(String method);
+
+  /// No description provided for @accountMethodRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer be able to sign in with {method}. The other methods stay active.'**
+  String accountMethodRemoveBody(String method);
+
+  /// No description provided for @accountMethodAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Done: you can now also sign in with {method}.'**
+  String accountMethodAdded(String method);
+
+  /// No description provided for @accountMethodRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Done: {method} is no longer linked.'**
+  String accountMethodRemoved(String method);
+
+  /// No description provided for @accountDiscordComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Discord sign-in is coming soon: it first needs a service on the Atlas server.'**
+  String get accountDiscordComingSoon;
+
+  /// No description provided for @accountErrOtherProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'It already belongs to another Atlas profile: sign in with that one.'**
+  String get accountErrOtherProfile;
+
+  /// No description provided for @accountErrInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email: check it and try again.'**
+  String get accountErrInvalidEmail;
+
+  /// No description provided for @accountErrSameEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'That is already your current email.'**
+  String get accountErrSameEmail;
+
+  /// No description provided for @accountErrRecentLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'For your safety, sign out, sign back in and try again.'**
+  String get accountErrRecentLogin;
+
+  /// No description provided for @accountErrPopupBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser blocked the window: allow pop-ups and try again.'**
+  String get accountErrPopupBlocked;
+
+  /// No description provided for @accountErrGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Try again shortly.'**
+  String get accountErrGeneric;
+
+  /// No description provided for @discordErrCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Discord sign-in cancelled.'**
+  String get discordErrCancelled;
+
+  /// No description provided for @discordErrInvalidReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'The return from Discord is not valid: try again from the button.'**
+  String get discordErrInvalidReturn;
+
+  /// No description provided for @discordErrEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This email already belongs to an Atlas profile: sign in the usual way and link Discord in Settings > Account.'**
+  String get discordErrEmailTaken;
+
+  /// No description provided for @accountSignOutAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of all devices?'**
+  String get accountSignOutAllTitle;
+
+  /// No description provided for @accountSignOutAllBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session ends on phones, tablets and computers (within one hour at most). You will need to sign in again here too.'**
+  String get accountSignOutAllBody;
+
+  /// No description provided for @accountSignOutAllConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out everywhere'**
+  String get accountSignOutAllConfirm;
+
+  /// No description provided for @accountSignOutAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of all devices'**
+  String get accountSignOutAll;
+
+  /// No description provided for @accountSignOutAllSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends your session on phones, tablets and computers'**
+  String get accountSignOutAllSubtitle;
+
+  /// No description provided for @accountSignOutAllComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'It will arrive together with the service on the Atlas server.'**
+  String get accountSignOutAllComingSoon;
+
+  /// No description provided for @commonComingSoonShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get commonComingSoonShort;
 
   /// No description provided for @profileUsername.
   ///
@@ -569,6 +1061,24 @@ abstract class AppLocalizations {
   /// **'Same as the device'**
   String get appearanceThemeSystem;
 
+  /// No description provided for @appearanceNavigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigation'**
+  String get appearanceNavigation;
+
+  /// No description provided for @appearanceNavigationSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Side bar'**
+  String get appearanceNavigationSide;
+
+  /// No description provided for @appearanceNavigationBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom bar'**
+  String get appearanceNavigationBottom;
+
   /// No description provided for @appearanceTextSize.
   ///
   /// In en, this message translates to:
@@ -611,17 +1121,59 @@ abstract class AppLocalizations {
   /// **'Fewer moving effects'**
   String get appearanceReduceMotionSubtitle;
 
-  /// No description provided for @gameplayUnits.
+  /// No description provided for @appearanceTexture.
   ///
   /// In en, this message translates to:
-  /// **'Units of measure'**
-  String get gameplayUnits;
+  /// **'Style'**
+  String get appearanceTexture;
 
-  /// No description provided for @gameplayUnitsSubtitle.
+  /// No description provided for @appearanceTextureParchment.
   ///
   /// In en, this message translates to:
-  /// **'Metres or feet'**
-  String get gameplayUnitsSubtitle;
+  /// **'Parchment'**
+  String get appearanceTextureParchment;
+
+  /// No description provided for @appearanceTextureStone.
+  ///
+  /// In en, this message translates to:
+  /// **'Stone'**
+  String get appearanceTextureStone;
+
+  /// No description provided for @appearanceTextureNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get appearanceTextureNone;
+
+  /// No description provided for @previewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview of the current choices'**
+  String get previewLabel;
+
+  /// No description provided for @previewPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview: changes apply only after Confirm.'**
+  String get previewPending;
+
+  /// No description provided for @previewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get previewTitle;
+
+  /// No description provided for @previewCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The Lazy Dragon Tavern'**
+  String get previewCardTitle;
+
+  /// No description provided for @previewCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Perception check'**
+  String get previewCardBody;
 
   /// No description provided for @gameplaySounds.
   ///
@@ -635,17 +1187,137 @@ abstract class AppLocalizations {
   /// **'Dice and table sounds'**
   String get gameplaySoundsSubtitle;
 
+  /// No description provided for @feedbackVibrationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A different pattern for each moment of play'**
+  String get feedbackVibrationSubtitle;
+
+  /// No description provided for @feedbackSoundsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default: choose which ones to hear'**
+  String get feedbackSoundsSubtitle;
+
+  /// No description provided for @feedbackAllVibrations.
+  ///
+  /// In en, this message translates to:
+  /// **'All vibrations'**
+  String get feedbackAllVibrations;
+
+  /// No description provided for @feedbackAllSounds.
+  ///
+  /// In en, this message translates to:
+  /// **'All sounds'**
+  String get feedbackAllSounds;
+
+  /// No description provided for @feedbackOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get feedbackOn;
+
+  /// No description provided for @feedbackOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get feedbackOff;
+
+  /// No description provided for @feedbackCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical hit'**
+  String get feedbackCritical;
+
+  /// No description provided for @feedbackCriticalPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Two strong pulses'**
+  String get feedbackCriticalPattern;
+
+  /// No description provided for @feedbackFumble.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical failure'**
+  String get feedbackFumble;
+
+  /// No description provided for @feedbackFumblePattern.
+  ///
+  /// In en, this message translates to:
+  /// **'One long buzz'**
+  String get feedbackFumblePattern;
+
+  /// No description provided for @feedbackDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage taken'**
+  String get feedbackDamage;
+
+  /// No description provided for @feedbackDamagePattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Three medium pulses'**
+  String get feedbackDamagePattern;
+
+  /// No description provided for @feedbackTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmations and buttons'**
+  String get feedbackTap;
+
+  /// No description provided for @feedbackTapPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'One light tap'**
+  String get feedbackTapPattern;
+
+  /// No description provided for @feedbackSoundPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Dedicated sound'**
+  String get feedbackSoundPattern;
+
+  /// No description provided for @feedbackTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try: {name}'**
+  String feedbackTry(String name);
+
+  /// No description provided for @feedbackFutureTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn'**
+  String get feedbackFutureTurn;
+
+  /// No description provided for @feedbackFutureLevelUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up'**
+  String get feedbackFutureLevelUp;
+
+  /// No description provided for @feedbackFutureSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming with campaigns and characters'**
+  String get feedbackFutureSubtitle;
+
+  /// No description provided for @feedbackVibrationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This device can\'t vibrate (computer, Windows app, iPhone from the website). Your choices stay saved for when you use your phone.'**
+  String get feedbackVibrationUnavailable;
+
+  /// No description provided for @feedbackSoundsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds will arrive once the files are chosen: meanwhile you can already decide which ones you want.'**
+  String get feedbackSoundsLater;
+
   /// No description provided for @gameplayVibration.
   ///
   /// In en, this message translates to:
   /// **'Vibration'**
   String get gameplayVibration;
-
-  /// No description provided for @gameplayVibrationSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Feel the dice roll'**
-  String get gameplayVibrationSubtitle;
 
   /// No description provided for @gameplayBeginnerMode.
   ///
@@ -658,6 +1330,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Extra guidance for new adventurers'**
   String get gameplayBeginnerModeSubtitle;
+
+  /// No description provided for @gameplayAnimation.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice animation'**
+  String get gameplayAnimation;
+
+  /// No description provided for @gameplayAnimation3d.
+  ///
+  /// In en, this message translates to:
+  /// **'3D'**
+  String get gameplayAnimation3d;
+
+  /// No description provided for @gameplayAnimation3dSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The 3D die spins before the result'**
+  String get gameplayAnimation3dSubtitle;
+
+  /// No description provided for @gameplayAnimationFast2d.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast 2D'**
+  String get gameplayAnimationFast2d;
+
+  /// No description provided for @gameplayAnimationFast2dSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick numbers, light on every device'**
+  String get gameplayAnimationFast2dSubtitle;
+
+  /// No description provided for @applyConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply?'**
+  String get applyConfirmTitle;
+
+  /// No description provided for @applyConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get applyConfirmButton;
+
+  /// No description provided for @rollModifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Modifier'**
+  String get rollModifier;
+
+  /// No description provided for @rollModifierDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower the modifier by 1'**
+  String get rollModifierDown;
+
+  /// No description provided for @rollModifierUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise the modifier by 1'**
+  String get rollModifierUp;
+
+  /// No description provided for @rollPhysical.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical die'**
+  String get rollPhysical;
+
+  /// No description provided for @rollCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical!'**
+  String get rollCritical;
+
+  /// No description provided for @rollFumble.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical failure'**
+  String get rollFumble;
+
+  /// No description provided for @rollModeAdvantage.
+  ///
+  /// In en, this message translates to:
+  /// **'With advantage'**
+  String get rollModeAdvantage;
+
+  /// No description provided for @rollModeDisadvantage.
+  ///
+  /// In en, this message translates to:
+  /// **'With disadvantage'**
+  String get rollModeDisadvantage;
+
+  /// No description provided for @rollSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get rollSuccess;
+
+  /// No description provided for @rollFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Failure'**
+  String get rollFailure;
+
+  /// No description provided for @rollOutcomeVsDc.
+  ///
+  /// In en, this message translates to:
+  /// **'Against DC {dc}: {outcome}'**
+  String rollOutcomeVsDc(int dc, String outcome);
+
+  /// No description provided for @rollDevTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine test (developer)'**
+  String get rollDevTitle;
+
+  /// No description provided for @rollModeNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get rollModeNormal;
+
+  /// No description provided for @rollModeAdvantageShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Advantage'**
+  String get rollModeAdvantageShort;
+
+  /// No description provided for @rollModeDisadvantageShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Disadvantage'**
+  String get rollModeDisadvantageShort;
+
+  /// No description provided for @rollDc.
+  ///
+  /// In en, this message translates to:
+  /// **'DC'**
+  String get rollDc;
+
+  /// No description provided for @rollDcNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get rollDcNone;
+
+  /// No description provided for @rollDcDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower the DC'**
+  String get rollDcDown;
+
+  /// No description provided for @rollDcUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise the DC'**
+  String get rollDcUp;
+
+  /// No description provided for @rollDcHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden DC (as the DM may choose)'**
+  String get rollDcHidden;
+
+  /// No description provided for @rollDcHiddenSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The result shows only Success or Failure'**
+  String get rollDcHiddenSubtitle;
+
+  /// No description provided for @rollDevConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions of the roller (ability check)'**
+  String get rollDevConditions;
+
+  /// No description provided for @rollSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'{dice} roll: {detail}. {tag}'**
+  String rollSemantic(String dice, String detail, String tag);
+
+  /// No description provided for @rollHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll history'**
+  String get rollHistory;
+
+  /// No description provided for @rollHistoryCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No saved rolls} =1{1 roll, on this device only} other{{count} rolls, on this device only}}'**
+  String rollHistoryCount(int count);
+
+  /// No description provided for @rollHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No rolls yet. Try a roll above.'**
+  String get rollHistoryEmpty;
+
+  /// No description provided for @rollHistoryClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get rollHistoryClear;
+
+  /// No description provided for @rollHistoryClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The rolls saved on this device will be deleted.'**
+  String get rollHistoryClearBody;
 
   /// No description provided for @dataPrivacyPolicy.
   ///
@@ -680,7 +1562,7 @@ abstract class AppLocalizations {
   /// No description provided for @dataBackupSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Save a copy of your characters'**
+  /// **'A copy of your characters (coming with characters)'**
   String get dataBackupSubtitle;
 
   /// No description provided for @dataImport.
@@ -694,6 +1576,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bring back a saved copy'**
   String get dataImportSubtitle;
+
+  /// No description provided for @dataWhatWeStore.
+  ///
+  /// In en, this message translates to:
+  /// **'What we store and where'**
+  String get dataWhatWeStore;
+
+  /// No description provided for @dataWhatWeStoreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In plain words'**
+  String get dataWhatWeStoreSubtitle;
+
+  /// No description provided for @dataWhatWeStoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On the server (Google Firebase, in the European Union):\n• email and how you sign in (password, Google or Discord);\n• username, profile creation date and portrait, if you upload one;\n• your preferences: language, appearance, accessibility, gameplay, alerts and dice mode (so you find them on every device).\n\nOnly on this device:\n• navigation, vibration and sounds;\n• roll history, cached images and \"Stay signed in\".\n\nNo ads, no selling of data, no artificial intelligence.'**
+  String get dataWhatWeStoreBody;
+
+  /// No description provided for @dataExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my data'**
+  String get dataExport;
+
+  /// No description provided for @dataExportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A file with your account, profile and the choices on this device'**
+  String get dataExportSubtitle;
+
+  /// No description provided for @dataExportBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the file…'**
+  String get dataExportBusy;
+
+  /// No description provided for @dataExportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'File saved: {file}'**
+  String dataExportSaved(String file);
+
+  /// No description provided for @dataExportCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'On phones the file can\'t be saved yet: your data was copied to the clipboard, paste it into a note or an email.'**
+  String get dataExportCopied;
+
+  /// No description provided for @dataExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t prepare the file. Check your connection and try again.'**
+  String get dataExportFailed;
+
+  /// No description provided for @dataDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get dataDevice;
+
+  /// No description provided for @dataDeviceSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Space used: {kb} KB'**
+  String dataDeviceSpace(String kb);
+
+  /// No description provided for @dataDevicePrefs.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences (appearance, language, gameplay, notifications)'**
+  String get dataDevicePrefs;
+
+  /// No description provided for @dataDeviceHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll history'**
+  String get dataDeviceHistory;
+
+  /// No description provided for @dataDeviceImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Images in memory (portraits)'**
+  String get dataDeviceImages;
+
+  /// No description provided for @dataSizeKb.
+  ///
+  /// In en, this message translates to:
+  /// **'{kb} KB'**
+  String dataSizeKb(String kb);
+
+  /// No description provided for @dataDeviceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences and roll history take little space; your preferences also have a copy on your account. \"Clear cache\" frees images already loaded (like portraits): your choices and data stay.'**
+  String get dataDeviceBody;
+
+  /// No description provided for @dataOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online: your data is up to date'**
+  String get dataOnline;
+
+  /// No description provided for @dataOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: some features wait for a connection'**
+  String get dataOffline;
+
+  /// No description provided for @dataClearCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cache'**
+  String get dataClearCache;
+
+  /// No description provided for @dataCacheCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Cache cleared.'**
+  String get dataCacheCleared;
+
+  /// No description provided for @dataTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get dataTerms;
+
+  /// No description provided for @dataTermsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The rules for using AtlasLantern'**
+  String get dataTermsSubtitle;
+
+  /// No description provided for @dataOfflineCompendium.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline compendium'**
+  String get dataOfflineCompendium;
+
+  /// No description provided for @dataOfflineCompendiumSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the compendium to use it without a connection'**
+  String get dataOfflineCompendiumSubtitle;
+
+  /// No description provided for @dataTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get dataTrash;
+
+  /// No description provided for @dataTrashSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you delete stays here for 30 days'**
+  String get dataTrashSubtitle;
+
+  /// No description provided for @termsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'AtlasLantern terms of use (draft, 3 December 2026)\n\nWhat it is\nAtlasLantern is a free app that helps groups play tabletop role-playing games in person. It does not replace the table: decisions stay with the players and the DM.\n\nYour account\nYou are responsible for your account and what you write. Choose a respectful username. You can delete your account at any time from Settings > Account.\n\nFair use\nDo not use the app to harass others, for illegal content or to try to break its security.\n\nGame content\nThe base rules come from the System Reference Document 5.2 (CC-BY-4.0). AtlasLantern is not affiliated with Wizards of the Coast.\n\nAs is\nThe app is offered for free and as is: we do our best, but there may be errors or interruptions.\n\nChanges\nIf these terms change, we will say so in What\'s new.\n\nContact\natlaslanternproject@gmail.com'**
+  String get termsBody;
 
   /// No description provided for @dataPermissions.
   ///
@@ -791,17 +1835,107 @@ abstract class AppLocalizations {
   /// **'If you denied a permission'**
   String get permissionsReenable;
 
-  /// No description provided for @permissionsReenableSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'How to turn it back on'**
-  String get permissionsReenableSubtitle;
-
   /// No description provided for @permissionsReenableBody.
   ///
   /// In en, this message translates to:
   /// **'Android: phone Settings → Apps → AtlasLantern → Permissions.\niPhone: Settings → AtlasLantern → Photos / Camera.\nWebsite: padlock icon next to the address → Site permissions.'**
   String get permissionsReenableBody;
+
+  /// No description provided for @permissionsVibration.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get permissionsVibration;
+
+  /// No description provided for @permissionsVibrationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Used when you roll dice'**
+  String get permissionsVibrationSubtitle;
+
+  /// No description provided for @permissionsVibrationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A short vibration on each roll, stronger on crits and fumbles. Turn it off in Settings > Gameplay > Vibration.'**
+  String get permissionsVibrationBody;
+
+  /// No description provided for @permissionsOpenDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Open device settings'**
+  String get permissionsOpenDevice;
+
+  /// No description provided for @permissionsOpenDeviceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To grant or remove AtlasLantern\'s permissions'**
+  String get permissionsOpenDeviceSubtitle;
+
+  /// No description provided for @permissionsBrowserLock.
+  ///
+  /// In en, this message translates to:
+  /// **'On the website: lock icon next to the address → Site permissions'**
+  String get permissionsBrowserLock;
+
+  /// No description provided for @permStateGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed by the browser'**
+  String get permStateGranted;
+
+  /// No description provided for @permStateDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked by the browser'**
+  String get permStateDenied;
+
+  /// No description provided for @permStatePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser will ask only if needed'**
+  String get permStatePrompt;
+
+  /// No description provided for @permStateUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser doesn\'t show the status'**
+  String get permStateUnknown;
+
+  /// No description provided for @permStatePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'No permission: you pick the image from the system window'**
+  String get permStatePicker;
+
+  /// No description provided for @permStateFileWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'No permission: you pick the file from the browser window'**
+  String get permStateFileWindow;
+
+  /// No description provided for @permStateAskedWhenUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked only when you take a photo'**
+  String get permStateAskedWhenUsed;
+
+  /// No description provided for @permStateNotUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not used'**
+  String get permStateNotUsed;
+
+  /// No description provided for @permStateNoneNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'No permission needed'**
+  String get permStateNoneNeeded;
+
+  /// No description provided for @permStateBrowserDepends.
+  ///
+  /// In en, this message translates to:
+  /// **'Depends on the browser: most computers don\'t vibrate'**
+  String get permStateBrowserDepends;
 
   /// No description provided for @imageSourceTitle.
   ///
@@ -914,7 +2048,7 @@ abstract class AppLocalizations {
   /// No description provided for @infoCreditsBody.
   ///
   /// In en, this message translates to:
-  /// **'AtlasLantern is forged by a small fellowship of players for their own table.\n\nIdea, design, logo and icons: the AtlasLantern team.\n\n3D dice: \"Dungeons and Dragons Dice Set\" by JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, licence CC Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified for AtlasLantern (colours and numbers).\n\nBuilt with Flutter and Firebase.'**
+  /// **'AtlasLantern is forged by a small company of players for their own table.\n\nIdea, design, logo and icons: Team AtlasLantern.\n\nRules (CC-BY-4.0):\nQuest\'opera include materiale tratto dal System Reference Document 5.2.1 (\"SRD 5.2.1\") di Wizards of the Coast LLC, disponibile all\'indirizzo https://www.dndbeyond.com/srd. Il SRD 5.2.1 è concesso in licenza ai sensi della licenza di attribuzione 4.0 Internazionale di Creative Commons, disponibile all\'indirizzo https://creativecommons.org/licenses/by/4.0/legalcode.\nThis work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.\nUnofficial translation: the Italian SRD 5.2.1 does not contain the example uses of the Stealth and Survival skills. Their Italian texts are a translation by Team AtlasLantern from the English SRD 5.2.1.\n\nAtlasLantern is not affiliated with or endorsed by Wizards of the Coast.\n\n3D dice: \"Dungeons and Dragons Dice Set\" by JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, CC Attribution 4.0 license (https://creativecommons.org/licenses/by/4.0/). Modified for AtlasLantern (colours and numbers).\n\nFonts: Alegreya, Cinzel and Lexend, SIL Open Font License 1.1.\n\nMade with Flutter and Firebase; the libraries used are listed in Licenses.'**
   String get infoCreditsBody;
 
   /// No description provided for @infoLicenses.
@@ -983,6 +2117,2166 @@ abstract class AppLocalizations {
   /// **'No mail app found. Write to {address}'**
   String supportNoMailApp(String address);
 
+  /// No description provided for @infoVersionDated.
+  ///
+  /// In en, this message translates to:
+  /// **'{version} (build {build}) · {date} · tap for what\'s new'**
+  String infoVersionDated(String version, String build, String date);
+
+  /// No description provided for @infoFaq.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently asked questions'**
+  String get infoFaq;
+
+  /// No description provided for @infoFaqSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers to the most common questions'**
+  String get infoFaqSubtitle;
+
+  /// No description provided for @faqTapToRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to read the answer'**
+  String get faqTapToRead;
+
+  /// No description provided for @infoContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get infoContact;
+
+  /// No description provided for @supportSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a security issue'**
+  String get supportSecurity;
+
+  /// No description provided for @supportSecuritySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Found a weak spot? Tell us privately'**
+  String get supportSecuritySubtitle;
+
+  /// No description provided for @supportSecuritySubject.
+  ///
+  /// In en, this message translates to:
+  /// **'[AtlasLantern] Security'**
+  String get supportSecuritySubject;
+
+  /// No description provided for @supportSecurityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you found:\n\nHow to repeat it:\n\nWhat could happen:'**
+  String get supportSecurityBody;
+
+  /// No description provided for @supportSecurityWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Never write passwords or codes: they are not needed.'**
+  String get supportSecurityWarning;
+
+  /// No description provided for @supportPrepareEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare the email'**
+  String get supportPrepareEmail;
+
+  /// No description provided for @devMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer mode'**
+  String get devMode;
+
+  /// No description provided for @devModeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check tools for the app developer'**
+  String get devModeSubtitle;
+
+  /// No description provided for @devModeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer mode is off.'**
+  String get devModeOff;
+
+  /// No description provided for @devModeComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer mode will come once the server check is active.'**
+  String get devModeComingSoon;
+
+  /// No description provided for @devModeDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer mode is reserved for the team.'**
+  String get devModeDenied;
+
+  /// No description provided for @devTechInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical information'**
+  String get devTechInfo;
+
+  /// No description provided for @devTechInfoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Version, platform, screen and switches'**
+  String get devTechInfoSubtitle;
+
+  /// No description provided for @devGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout grid'**
+  String get devGrid;
+
+  /// No description provided for @devGridSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines every 8 px, stronger every 48 px (touch targets)'**
+  String get devGridSubtitle;
+
+  /// No description provided for @devTestWhatsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Test: What\'s new'**
+  String get devTestWhatsNew;
+
+  /// No description provided for @devTestCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Test: critical roll'**
+  String get devTestCritical;
+
+  /// No description provided for @devTestFumble.
+  ///
+  /// In en, this message translates to:
+  /// **'Test: critical failure'**
+  String get devTestFumble;
+
+  /// No description provided for @devTestSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the element without changing data'**
+  String get devTestSubtitle;
+
+  /// No description provided for @devDice3d.
+  ///
+  /// In en, this message translates to:
+  /// **'Prototype: drawn 3D dice'**
+  String get devDice3d;
+
+  /// No description provided for @devDice3dSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll across the whole screen, with the result on the face. The normal roll does not change.'**
+  String get devDice3dSubtitle;
+
+  /// No description provided for @devDice3dResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{dice}: {value}'**
+  String devDice3dResult(String dice, int value);
+
+  /// No description provided for @devDice3dClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to close'**
+  String get devDice3dClose;
+
+  /// No description provided for @devCompendiumReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Compendium review'**
+  String get devCompendiumReview;
+
+  /// No description provided for @devCompendiumReviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check drafts one by one: everyone sees only what you approve'**
+  String get devCompendiumReviewSubtitle;
+
+  /// No description provided for @reviewFilterToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'To review'**
+  String get reviewFilterToReview;
+
+  /// No description provided for @reviewFilterApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get reviewFilterApproved;
+
+  /// No description provided for @reviewFilterToFix.
+  ///
+  /// In en, this message translates to:
+  /// **'To fix'**
+  String get reviewFilterToFix;
+
+  /// No description provided for @reviewFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'all'**
+  String get reviewFilterAll;
+
+  /// No description provided for @reviewFilterSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get reviewFilterSource;
+
+  /// No description provided for @reviewSourceName.
+  ///
+  /// In en, this message translates to:
+  /// **'{source, select, srd52{SRD 5.2} privato{Private} homebrew{Homebrew} other{{source}}}'**
+  String reviewSourceName(String source);
+
+  /// No description provided for @reviewFilterClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get reviewFilterClass;
+
+  /// No description provided for @reviewFilterMissingIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Italian text missing'**
+  String get reviewFilterMissingIt;
+
+  /// No description provided for @reviewFilterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get reviewFilterType;
+
+  /// No description provided for @reviewApproveAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve all filtered ({count})'**
+  String reviewApproveAll(int count);
+
+  /// No description provided for @reviewApproveAllSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on this device, then \"Copy reviews\"'**
+  String get reviewApproveAllSubtitle;
+
+  /// No description provided for @reviewApproveAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve {count} entries?'**
+  String reviewApproveAllTitle(int count);
+
+  /// No description provided for @reviewApproveAllMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The {count} entries in the filtered list become approved. You can undo right after with \"Undo last multiple approval\".'**
+  String reviewApproveAllMessage(int count);
+
+  /// No description provided for @reviewUndoBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo last multiple approval ({count})'**
+  String reviewUndoBatch(int count);
+
+  /// No description provided for @reviewUndoBatchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The entries go back to how they were'**
+  String get reviewUndoBatchSubtitle;
+
+  /// No description provided for @reviewSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in Italian or English, also by code'**
+  String get reviewSearchHint;
+
+  /// No description provided for @reviewEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries in this list.'**
+  String get reviewEmpty;
+
+  /// No description provided for @reviewCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 entry} other{{count} entries}}'**
+  String reviewCount(int count);
+
+  /// No description provided for @reviewApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get reviewApprove;
+
+  /// No description provided for @reviewToFix.
+  ///
+  /// In en, this message translates to:
+  /// **'To fix'**
+  String get reviewToFix;
+
+  /// No description provided for @reviewUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove my review'**
+  String get reviewUndo;
+
+  /// No description provided for @reviewNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs fixing?'**
+  String get reviewNoteTitle;
+
+  /// No description provided for @reviewNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a note for the fix'**
+  String get reviewNoteHint;
+
+  /// No description provided for @reviewNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {note}'**
+  String reviewNoteLabel(String note);
+
+  /// No description provided for @reviewExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the reviews'**
+  String get reviewExport;
+
+  /// No description provided for @reviewExportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing to report: everything is already in the pack} =1{1 decision to report} other{{count} decisions to report}}'**
+  String reviewExportSubtitle(int count);
+
+  /// No description provided for @reviewExportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews copied. Paste them to Claude: they are published with the compendium script.'**
+  String get reviewExportDone;
+
+  /// No description provided for @reviewStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get reviewStatusDraft;
+
+  /// No description provided for @reviewStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get reviewStatusApproved;
+
+  /// No description provided for @reviewStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{status} (to report)'**
+  String reviewStatusPending(String status);
+
+  /// No description provided for @reviewLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The compendium did not load: a pack is damaged. The rest of the app works; run the compendium script again and republish.'**
+  String get reviewLoadError;
+
+  /// No description provided for @devGroupList.
+  ///
+  /// In en, this message translates to:
+  /// **'Group list'**
+  String get devGroupList;
+
+  /// No description provided for @devGroupListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can download the private compendium content (non-SRD)'**
+  String get devGroupListSubtitle;
+
+  /// No description provided for @devGroupListComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Available once we publish together the Firestore and Storage rules and the server function (DA-CONFERMARE no. 10).'**
+  String get devGroupListComingSoon;
+
+  /// No description provided for @devContrast.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon and contrast check'**
+  String get devContrast;
+
+  /// No description provided for @devContrastSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards, meaning colours and icons with the current style and theme'**
+  String get devContrastSubtitle;
+
+  /// No description provided for @devContrastCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get devContrastCards;
+
+  /// No description provided for @devContrastCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal card'**
+  String get devContrastCardTitle;
+
+  /// No description provided for @devContrastCardSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected card'**
+  String get devContrastCardSelected;
+
+  /// No description provided for @devContrastCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Description: it must stay readable over the animated background too.'**
+  String get devContrastCardBody;
+
+  /// No description provided for @devContrastMeanings.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning colours'**
+  String get devContrastMeanings;
+
+  /// No description provided for @devContrastSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get devContrastSuccess;
+
+  /// No description provided for @devContrastError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get devContrastError;
+
+  /// No description provided for @devContrastWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get devContrastWarning;
+
+  /// No description provided for @devContrastGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get devContrastGold;
+
+  /// No description provided for @devContrastSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell icons'**
+  String get devContrastSpells;
+
+  /// No description provided for @devContrastItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Game element icons'**
+  String get devContrastItems;
+
+  /// No description provided for @devContrastConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition icons'**
+  String get devContrastConditions;
+
+  /// No description provided for @devContrastUi.
+  ///
+  /// In en, this message translates to:
+  /// **'Interface icons'**
+  String get devContrastUi;
+
+  /// No description provided for @groupAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Username to add'**
+  String get groupAddHint;
+
+  /// No description provided for @groupAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get groupAdd;
+
+  /// No description provided for @groupRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from the list'**
+  String groupRemove(String name);
+
+  /// No description provided for @groupEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody on the list: add your group\'s usernames.'**
+  String get groupEmpty;
+
+  /// No description provided for @groupErrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This username does not exist: check the spelling (without @) and try again.'**
+  String get groupErrNotFound;
+
+  /// No description provided for @groupErrBadUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid username: 3 to 20 characters, only letters, numbers and _.'**
+  String get groupErrBadUsername;
+
+  /// No description provided for @groupErrNotOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner can change the list: turn developer mode on again with your account.'**
+  String get groupErrNotOwner;
+
+  /// No description provided for @groupErrGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'The list was not updated, maybe because of the connection: check the internet and try again.'**
+  String get groupErrGeneric;
+
+  /// No description provided for @compItalianComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Italian text coming soon. Meanwhile, here is the SRD 5.2.1 English text:'**
+  String get compItalianComing;
+
+  /// No description provided for @compUnofficialText.
+  ///
+  /// In en, this message translates to:
+  /// **'Unofficial translation, not from the Italian SRD (which lacks this entry).'**
+  String get compUnofficialText;
+
+  /// No description provided for @compTextComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Text coming soon.'**
+  String get compTextComing;
+
+  /// No description provided for @compItalianNameMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Italian name missing'**
+  String get compItalianNameMissing;
+
+  /// No description provided for @compLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get compLevel;
+
+  /// No description provided for @compCantrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrip'**
+  String get compCantrip;
+
+  /// No description provided for @compSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School'**
+  String get compSchool;
+
+  /// No description provided for @compClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get compClasses;
+
+  /// No description provided for @compCastingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Casting time'**
+  String get compCastingTime;
+
+  /// No description provided for @compRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Range'**
+  String get compRange;
+
+  /// No description provided for @compComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'Components'**
+  String get compComponents;
+
+  /// No description provided for @compDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get compDuration;
+
+  /// No description provided for @compConcentration.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentration'**
+  String get compConcentration;
+
+  /// No description provided for @compRitual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ritual'**
+  String get compRitual;
+
+  /// No description provided for @compHigherLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'At higher levels'**
+  String get compHigherLevels;
+
+  /// No description provided for @compEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule effects'**
+  String get compEffects;
+
+  /// No description provided for @compTypeName.
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} other{{type}}}'**
+  String compTypeName(String type);
+
+  /// No description provided for @ruleAbilityName.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, AST001{Strength} AST002{Dexterity} AST003{Constitution} AST004{Intelligence} AST005{Wisdom} AST006{Charisma} other{{code}}}'**
+  String ruleAbilityName(String code);
+
+  /// No description provided for @ruleAbilityAbbr.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, AST001{STR} AST002{DEX} AST003{CON} AST004{INT} AST005{WIS} AST006{CHA} other{{code}}}'**
+  String ruleAbilityAbbr(String code);
+
+  /// No description provided for @ruleCoinAbbr.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, MON001{cp} MON002{sp} MON003{ep} MON004{gp} MON005{pp} other{{code}}}'**
+  String ruleCoinAbbr(String code);
+
+  /// No description provided for @compAbbr.
+  ///
+  /// In en, this message translates to:
+  /// **'Abbreviation'**
+  String get compAbbr;
+
+  /// No description provided for @compCoinValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get compCoinValue;
+
+  /// No description provided for @compItemCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, container{Container} light{Light and fire} consumable{Consumable} focus{Spellcasting focus} utility{Gear} camp{Clothes and camp} other{Item}}'**
+  String compItemCategory(String category);
+
+  /// No description provided for @compItemRarity.
+  ///
+  /// In en, this message translates to:
+  /// **'{rarity, select, common{Common} uncommon{Uncommon} rare{Rare} veryRare{Very rare} legendary{Legendary} artifact{Artifact} other{{rarity}}}'**
+  String compItemRarity(String rarity);
+
+  /// No description provided for @compItemCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get compItemCategoryLabel;
+
+  /// No description provided for @compItemRarityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rarity'**
+  String get compItemRarityLabel;
+
+  /// No description provided for @compItemPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get compItemPrice;
+
+  /// No description provided for @compItemExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange'**
+  String get compItemExchange;
+
+  /// No description provided for @compItemWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get compItemWeight;
+
+  /// No description provided for @compItemWeightFull.
+  ///
+  /// In en, this message translates to:
+  /// **'{weight} (full)'**
+  String compItemWeightFull(String weight);
+
+  /// No description provided for @compItemQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get compItemQuantity;
+
+  /// No description provided for @compItemCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity'**
+  String get compItemCapacity;
+
+  /// No description provided for @compItemLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get compItemLight;
+
+  /// No description provided for @compItemLightRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'bright light in a {bright} radius, dim light for {dim} more'**
+  String compItemLightRadius(String bright, String dim);
+
+  /// No description provided for @compItemLightCone.
+  ///
+  /// In en, this message translates to:
+  /// **'bright light in a {bright} cone, dim light for {dim} more'**
+  String compItemLightCone(String bright, String dim);
+
+  /// No description provided for @compItemHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
+  String compItemHours(int count);
+
+  /// No description provided for @compItemMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute} other{{count} minutes}}'**
+  String compItemMinutes(int count);
+
+  /// No description provided for @compItemUses.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses'**
+  String get compItemUses;
+
+  /// No description provided for @compItemConsumable.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumable'**
+  String get compItemConsumable;
+
+  /// No description provided for @compItemAttunement.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires attunement'**
+  String get compItemAttunement;
+
+  /// No description provided for @compItemFocusFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus for'**
+  String get compItemFocusFor;
+
+  /// No description provided for @compUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {value}'**
+  String compUpTo(String value);
+
+  /// No description provided for @compOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over {value}'**
+  String compOver(String value);
+
+  /// No description provided for @compNoWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weightless'**
+  String get compNoWeight;
+
+  /// No description provided for @compItemUseLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light it'**
+  String get compItemUseLight;
+
+  /// No description provided for @compItemUseConsume.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get compItemUseConsume;
+
+  /// No description provided for @compItemUseCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a charge'**
+  String get compItemUseCharge;
+
+  /// No description provided for @compItemUseSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Using up an item or spending a charge will come with the character sheet inventory: the scribes are working on it.'**
+  String get compItemUseSoon;
+
+  /// No description provided for @compItemAddInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to inventory'**
+  String get compItemAddInventory;
+
+  /// No description provided for @compItemInventorySoon.
+  ///
+  /// In en, this message translates to:
+  /// **'The inventory will come with the character sheet: the scribes are working on it.'**
+  String get compItemInventorySoon;
+
+  /// No description provided for @compLightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: lit'**
+  String compLightTitle(String name);
+
+  /// No description provided for @compLightLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Time left: {time}'**
+  String compLightLeft(String time);
+
+  /// No description provided for @compLightReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost out.'**
+  String get compLightReminder;
+
+  /// No description provided for @compLightOut.
+  ///
+  /// In en, this message translates to:
+  /// **'It has gone out.'**
+  String get compLightOut;
+
+  /// No description provided for @compLightPass.
+  ///
+  /// In en, this message translates to:
+  /// **'10 minutes pass'**
+  String get compLightPass;
+
+  /// No description provided for @compLightManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is counted by hand: the DM decides how much passes. The counter is not saved.'**
+  String get compLightManual;
+
+  /// No description provided for @compClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get compClose;
+
+  /// No description provided for @compRuleSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get compRuleSource;
+
+  /// No description provided for @compRuleSourcePage.
+  ///
+  /// In en, this message translates to:
+  /// **'SRD 5.2.1, p. {page}'**
+  String compRuleSourcePage(int page);
+
+  /// No description provided for @compRuleFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine folder'**
+  String get compRuleFolder;
+
+  /// No description provided for @compRuleTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked test'**
+  String get compRuleTest;
+
+  /// No description provided for @compYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get compYes;
+
+  /// No description provided for @compNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get compNo;
+
+  /// No description provided for @compRangeSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Self'**
+  String get compRangeSelf;
+
+  /// No description provided for @compRangeTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch'**
+  String get compRangeTouch;
+
+  /// No description provided for @compRangeSpecial.
+  ///
+  /// In en, this message translates to:
+  /// **'Special'**
+  String get compRangeSpecial;
+
+  /// No description provided for @compActionAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Action'**
+  String get compActionAction;
+
+  /// No description provided for @compActionBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus action'**
+  String get compActionBonus;
+
+  /// No description provided for @compActionReaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reaction'**
+  String get compActionReaction;
+
+  /// No description provided for @compVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'{id} · version {version}'**
+  String compVersion(String id, int version);
+
+  /// No description provided for @compFactLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: '**
+  String compFactLabel(String label);
+
+  /// No description provided for @compSchoolName.
+  ///
+  /// In en, this message translates to:
+  /// **'{school, select, abjuration{Abjuration} conjuration{Conjuration} divination{Divination} enchantment{Enchantment} evocation{Evocation} illusion{Illusion} necromancy{Necromancy} transmutation{Transmutation} other{{school}}}'**
+  String compSchoolName(String school);
+
+  /// No description provided for @compClassName.
+  ///
+  /// In en, this message translates to:
+  /// **'{cls, select, barbarian{Barbarian} bard{Bard} cleric{Cleric} druid{Druid} fighter{Fighter} monk{Monk} paladin{Paladin} ranger{Ranger} rogue{Rogue} sorcerer{Sorcerer} warlock{Warlock} wizard{Wizard} other{{cls}}}'**
+  String compClassName(String cls);
+
+  /// No description provided for @compSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the whole compendium (IT / EN)'**
+  String get compSearchHint;
+
+  /// No description provided for @compSearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No entry found. Try the English name or fewer letters.'**
+  String get compSearchEmpty;
+
+  /// No description provided for @compLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The compendium didn\'t load: a pack is damaged or missing. Close and reopen the app; if it stays like this, report it from Information.'**
+  String get compLoadError;
+
+  /// No description provided for @compRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently opened'**
+  String get compRecent;
+
+  /// No description provided for @compCategoryName.
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, spells{Spells} items{Items} conditions{Conditions} classes{Classes} species{Species} backgrounds{Backgrounds} feats{Feats} monsters{Monsters} rules{Rules} other{{category}}}'**
+  String compCategoryName(String category);
+
+  /// No description provided for @compEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 entry} other{{count} entries}}'**
+  String compEntries(int count);
+
+  /// No description provided for @compCategoryCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 entry} other{{count} entries}} · sorted by {sort}'**
+  String compCategoryCount(int count, String sort);
+
+  /// No description provided for @compLevelShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Lv. {level}'**
+  String compLevelShort(int level);
+
+  /// No description provided for @compNew.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW'**
+  String get compNew;
+
+  /// No description provided for @compFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourite'**
+  String get compFavorite;
+
+  /// No description provided for @compFavoriteOn.
+  ///
+  /// In en, this message translates to:
+  /// **'My pick'**
+  String get compFavoriteOn;
+
+  /// No description provided for @compMoreFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'More filters'**
+  String get compMoreFilters;
+
+  /// No description provided for @compMoreFiltersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'More filters ({count})'**
+  String compMoreFiltersCount(int count);
+
+  /// No description provided for @compClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get compClearFilters;
+
+  /// No description provided for @compDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get compDone;
+
+  /// No description provided for @compSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'{sort, select, name{name} level{level} school{school} recent{recently opened} favoritesFirst{favourites first} other{{sort}}}'**
+  String compSortName(String sort);
+
+  /// No description provided for @compSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: {sort}'**
+  String compSortBy(String sort);
+
+  /// No description provided for @compViewList.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to list'**
+  String get compViewList;
+
+  /// No description provided for @compViewGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to cards'**
+  String get compViewGrid;
+
+  /// No description provided for @compSearchIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in {category}'**
+  String compSearchIn(String category);
+
+  /// No description provided for @compSearchClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close search'**
+  String get compSearchClose;
+
+  /// No description provided for @compFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get compFilters;
+
+  /// No description provided for @compFiltersActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Filters} =1{Filters, 1 active} other{Filters, {count} active}}'**
+  String compFiltersActive(int count);
+
+  /// No description provided for @compSortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get compSortTitle;
+
+  /// No description provided for @compMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions: sort and view'**
+  String get compMoreActions;
+
+  /// No description provided for @compTabRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get compTabRecommended;
+
+  /// No description provided for @compTabRecommendedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended for {cls}'**
+  String compTabRecommendedFor(String cls);
+
+  /// No description provided for @compTabMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My picks'**
+  String get compTabMine;
+
+  /// No description provided for @compTabAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get compTabAll;
+
+  /// No description provided for @compEmptyChooseClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a class with the Class filter: the spells recommended for it appear here.'**
+  String get compEmptyChooseClass;
+
+  /// No description provided for @compEmptyFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'No favourites yet: open a card and tap Favourite.'**
+  String get compEmptyFavorites;
+
+  /// No description provided for @compEmptyFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'No entry matches these filters.'**
+  String get compEmptyFilters;
+
+  /// No description provided for @compAddToCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to character'**
+  String get compAddToCharacter;
+
+  /// No description provided for @compAddToCharacterSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding to a character will come with characters: the scribes are working on it.'**
+  String get compAddToCharacterSoon;
+
+  /// No description provided for @compPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous entry'**
+  String get compPrevious;
+
+  /// No description provided for @compNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next entry'**
+  String get compNext;
+
+  /// No description provided for @compCloseSwipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Close · {current} of {total}'**
+  String compCloseSwipe(int current, int total);
+
+  /// No description provided for @compChanged2014.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed from 2014'**
+  String get compChanged2014;
+
+  /// No description provided for @homePlaceName.
+  ///
+  /// In en, this message translates to:
+  /// **'{place, select, tower{Tower} library{Library} tavern{Tavern} table{Table} other{{place}}}'**
+  String homePlaceName(String place);
+
+  /// No description provided for @homePlacePage.
+  ///
+  /// In en, this message translates to:
+  /// **'{place, select, tower{Settings} library{Compendium} tavern{Characters} table{Campaigns} other{{place}}}'**
+  String homePlacePage(String place);
+
+  /// No description provided for @homePlaceSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: open {page}'**
+  String homePlaceSpoken(String name, String page);
+
+  /// No description provided for @homeAvatarSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: open characters'**
+  String homeAvatarSpoken(String name);
+
+  /// No description provided for @homeNoCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'No active character'**
+  String get homeNoCharacter;
+
+  /// No description provided for @homeDmNotices.
+  ///
+  /// In en, this message translates to:
+  /// **'DM notices'**
+  String get homeDmNotices;
+
+  /// No description provided for @homeDmNoticesSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'DM notices will arrive together with campaigns.'**
+  String get homeDmNoticesSoon;
+
+  /// No description provided for @homeNextSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Next session'**
+  String get homeNextSession;
+
+  /// No description provided for @homeComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get homeComingSoon;
+
+  /// No description provided for @homeNextSessionSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Comes with campaigns'**
+  String get homeNextSessionSoon;
+
+  /// No description provided for @homeContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get homeContinue;
+
+  /// No description provided for @homeContinueNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet'**
+  String get homeContinueNone;
+
+  /// No description provided for @homeCharactersSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'The character sheet is coming soon: here you will see your active hero, with hit points and level.'**
+  String get homeCharactersSoon;
+
+  /// No description provided for @devModeTurnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off developer mode'**
+  String get devModeTurnOff;
+
+  /// No description provided for @devModeTurnOffSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It also turns off when the app restarts'**
+  String get devModeTurnOffSubtitle;
+
+  /// No description provided for @faqQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'What is AtlasLantern?'**
+  String get faqQ1;
+
+  /// No description provided for @faqA1.
+  ///
+  /// In en, this message translates to:
+  /// **'An app to create and manage D&D 2024 characters and campaigns. It helps the table with rules and math, but the game and the decisions stay with you and the DM.'**
+  String get faqA1;
+
+  /// No description provided for @faqQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it free?'**
+  String get faqQ2;
+
+  /// No description provided for @faqA2.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. No ads and no subscriptions.'**
+  String get faqA2;
+
+  /// No description provided for @faqQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'Does it use artificial intelligence?'**
+  String get faqQ3;
+
+  /// No description provided for @faqA3.
+  ///
+  /// In en, this message translates to:
+  /// **'No. No generated texts, images or stories: everything is written by hand or computed with the rules.'**
+  String get faqA3;
+
+  /// No description provided for @faqQ4.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it an official D&D product?'**
+  String get faqQ4;
+
+  /// No description provided for @faqA4.
+  ///
+  /// In en, this message translates to:
+  /// **'No. AtlasLantern uses the System Reference Document 5.2 (CC-BY-4.0 license) and is not affiliated with Wizards of the Coast.'**
+  String get faqA4;
+
+  /// No description provided for @faqQ5.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I use my real dice?'**
+  String get faqQ5;
+
+  /// No description provided for @faqA5.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. In Gameplay choose \"Manual\": when you tap \"Roll\" a box opens where you type the number you rolled.'**
+  String get faqA5;
+
+  /// No description provided for @faqQ6.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is my data stored?'**
+  String get faqQ6;
+
+  /// No description provided for @faqA6.
+  ///
+  /// In en, this message translates to:
+  /// **'Account, profile and preferences on Google Firebase, in the European Union; navigation, vibration, sounds and roll history only on this device. You\'ll find a summary in Data and privacy, where you can also export them.'**
+  String get faqA6;
+
+  /// No description provided for @faqQ7.
+  ///
+  /// In en, this message translates to:
+  /// **'Does it work offline?'**
+  String get faqQ7;
+
+  /// No description provided for @faqA7.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly: choices and dice yes; sign-in and profile need a connection. The offline compendium will come later.'**
+  String get faqA7;
+
+  /// No description provided for @faqQ8.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I change language, theme or font?'**
+  String get faqQ8;
+
+  /// No description provided for @faqA8.
+  ///
+  /// In en, this message translates to:
+  /// **'In Settings: Language for language and units, Appearance for theme and texture, Accessibility for the Lexend font, colors and contrast.'**
+  String get faqA8;
+
+  /// No description provided for @faqQ9.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I delete my account?'**
+  String get faqQ9;
+
+  /// No description provided for @faqA9.
+  ///
+  /// In en, this message translates to:
+  /// **'Tower (Settings) > Account > Delete account. Profile, username and portrait are deleted.'**
+  String get faqA9;
+
+  /// No description provided for @faqQ10.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I report a problem?'**
+  String get faqQ10;
+
+  /// No description provided for @faqA10.
+  ///
+  /// In en, this message translates to:
+  /// **'Tower (Settings) > Information > Report a problem: write what happened and an email for us is prepared.'**
+  String get faqA10;
+
+  /// No description provided for @faqQ11.
+  ///
+  /// In en, this message translates to:
+  /// **'I changed the theme but the app stayed the same: why?'**
+  String get faqQ11;
+
+  /// No description provided for @faqA11.
+  ///
+  /// In en, this message translates to:
+  /// **'In Appearance and Accessibility your choices first change only the preview: press «Confirm» to apply them, «Cancel» to go back.'**
+  String get faqA11;
+
+  /// No description provided for @faqQ12.
+  ///
+  /// In en, this message translates to:
+  /// **'The verification email doesn\'t arrive: what should I do?'**
+  String get faqQ12;
+
+  /// No description provided for @faqA12.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the address shown on the verification page and look in your spam folder. If the address is wrong press «Change it»; otherwise «Resend email». If an error appears, the code in the box helps us understand.'**
+  String get faqA12;
+
+  /// No description provided for @faqQ13.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I turn off vibration, or only some vibrations?'**
+  String get faqQ13;
+
+  /// No description provided for @faqA13.
+  ///
+  /// In en, this message translates to:
+  /// **'Tower (Settings) > Notifications > Vibration: one switch for all and one for each type (critical, failure, damage, buttons), with «Try» to feel them. The same for Sounds, off by default.'**
+  String get faqA13;
+
+  /// No description provided for @faqQ14.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do I find my theme on another device?'**
+  String get faqQ14;
+
+  /// No description provided for @faqA14.
+  ///
+  /// In en, this message translates to:
+  /// **'Language, appearance, accessibility, gameplay, alerts and dice mode are saved to your account: when you sign in on another device you find them there. Navigation, vibration, sounds and roll history stay on each device instead, because they depend on the screen or the phone.'**
+  String get faqA14;
+
+  /// No description provided for @faqQ15.
+  ///
+  /// In en, this message translates to:
+  /// **'What changes with colour blindness or high contrast?'**
+  String get faqQ15;
+
+  /// No description provided for @faqA15.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour blindness changes the colours that carry a meaning (success, error, warning) and those of buttons, switches and fields; achromatopsia removes all colours. High contrast makes secondary texts and borders stronger. Symbols always stay next to the colours. Images uploaded from outside (maps, portraits) are not changed.'**
+  String get faqA15;
+
+  /// No description provided for @faqQ16.
+  ///
+  /// In en, this message translates to:
+  /// **'Why does the website use reCAPTCHA?'**
+  String get faqQ16;
+
+  /// No description provided for @faqA16.
+  ///
+  /// In en, this message translates to:
+  /// **'It is used by Firebase App Check: it invisibly checks that requests really come from Atlas and not from copied programs. It never asks you to solve an \"I\'m not a robot\" test and has nothing to do with your game data.'**
+  String get faqA16;
+
+  /// No description provided for @privacyWebOpenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open AtlasLantern'**
+  String get privacyWebOpenApp;
+
+  /// No description provided for @legalOpenPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the public version'**
+  String get legalOpenPublic;
+
+  /// No description provided for @faqQ17.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I read the privacy notice without an account?'**
+  String get faqQ17;
+
+  /// No description provided for @faqA17.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes: it is public at atlaslantern.web.app/privacy, in Italian and English. It is the same one you find in Tower (Settings) > Data and privacy.'**
+  String get faqA17;
+
+  /// No description provided for @faqQ18.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do I find spells and conditions?'**
+  String get faqQ18;
+
+  /// No description provided for @faqA18.
+  ///
+  /// In en, this message translates to:
+  /// **'The compendium holds the 339 spells and 15 conditions of the SRD 5.2.1, with the official Italian and English text, even offline. Search by our name, the SRD name or the English name.'**
+  String get faqA18;
+
+  /// No description provided for @faqQ19.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I give the app the style of my class?'**
+  String get faqQ19;
+
+  /// No description provided for @faqA19.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes: Tower (Settings) > Appearance > Style. Besides Stone and Parchment there are styles for the 12 classes, each with its own animated background and colour, in dark and light theme. The style applies to the whole app and follows your account; it never changes by itself with your character. With \"Reduce motion\" the background stays still, and colour-vision and high-contrast settings always come first.'**
+  String get faqA19;
+
+  /// No description provided for @faqQ20.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are spell icons dark blue in the light theme?'**
+  String get faqQ20;
+
+  /// No description provided for @faqA20.
+  ///
+  /// In en, this message translates to:
+  /// **'The icons are drawn light for the dark theme: on a light background they would be hard to see. In the light theme the app uses a second version of the same icon, with the white parts in night blue and slightly darker colours. The drawing and its meaning stay the same.'**
+  String get faqA20;
+
+  /// No description provided for @faqQ21.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the animated background slow down my phone?'**
+  String get faqQ21;
+
+  /// No description provided for @faqA21.
+  ///
+  /// In en, this message translates to:
+  /// **'No: the scenes are light and redraw at most 30 times per second. If the phone struggles, the scene simplifies itself and moves less often, but the app stays smooth. With \"Reduce motion\" the background stays still.'**
+  String get faqA21;
+
+  /// No description provided for @faqQ22.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do cards now have a solid background?'**
+  String get faqQ22;
+
+  /// No description provided for @faqA22.
+  ///
+  /// In en, this message translates to:
+  /// **'For easier reading: main texts reach at least the highest recommended contrast (AAA, 7:1) in every style, in dark and light theme. The animated background stays visible between cards.'**
+  String get faqA22;
+
+  /// No description provided for @faqQ23.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is Lucien?'**
+  String get faqQ23;
+
+  /// No description provided for @faqA23.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucien is Atlas\'s mascot: he welcomes you with a short guide the first time you open the app and now and then leaves a tip, only once. He doesn\'t play for you and doesn\'t write anything of his own: his texts are fixed. You can turn tips off in Tower (Settings) > Gameplay and see the guide again in Tower > Information.'**
+  String get faqA23;
+
+  /// No description provided for @faqQ24.
+  ///
+  /// In en, this message translates to:
+  /// **'How does the compendium work?'**
+  String get faqQ24;
+
+  /// No description provided for @faqA24.
+  ///
+  /// In en, this message translates to:
+  /// **'From the Library you search the whole compendium (in English too) or open a category. Cards have the colour of their school and its name written on them; you can filter, sort and switch to a list. Tap a card to open it and swipe for the next one. With Favourite you\'ll find it in \"My picks\"; your choices follow you on your other devices. NEW marks new or changed entries you haven\'t opened yet. Entries appear once they\'ve been checked: the others are \"coming soon\".'**
+  String get faqA24;
+
+  /// No description provided for @faqQ25.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I use the Map?'**
+  String get faqQ25;
+
+  /// No description provided for @faqA25.
+  ///
+  /// In en, this message translates to:
+  /// **'The Map is the main page. Each place opens a part of the app: the Tavern your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The same places are in the navigation bar. Tap the place or its name. At the top you find your portrait, the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Tower (Settings) > Appearance > \"Map as a list\".'**
+  String get faqA25;
+
+  /// No description provided for @faqQ26.
+  ///
+  /// In en, this message translates to:
+  /// **'Why can some spells be found under another name too?'**
+  String get faqQ26;
+
+  /// No description provided for @faqA26.
+  ///
+  /// In en, this message translates to:
+  /// **'We use our own Italian name, but the official SRD 5.2.1 text sometimes uses a different one (for example Piccolo rifugio, called \"Capanna\" in the Italian SRD). You can search with either name, and with the English one too: you always find the same entry.'**
+  String get faqA26;
+
+  /// No description provided for @faqQ27.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are the sections named after places (Tavern, Table, Library, Tower)?'**
+  String get faqQ27;
+
+  /// No description provided for @faqA27.
+  ///
+  /// In en, this message translates to:
+  /// **'They are the places on the Map of Atlas: the Tavern is your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The bar and the title of each page use the same name, with the function next to it (for example \"Tower · Settings\"). The screen reader always reads both names.'**
+  String get faqA27;
+
+  /// No description provided for @faqQ28.
+  ///
+  /// In en, this message translates to:
+  /// **'Does Lucien also explain single pages?'**
+  String get faqQ28;
+
+  /// No description provided for @faqA28.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. The first time you open a page with a guide (for now the Library), Lucien explains it in a few steps and lights up the part he is talking about. \"Skip\" closes it until the next time you open the app, \"Don\'t show again\" turns it off. To see it again tap the \"?\" at the top. Guides don\'t appear if you turn tips off in Tower (Settings) > Gameplay, and they come back with \"Restore tips\".'**
+  String get faqA28;
+
+  /// No description provided for @faqQ29.
+  ///
+  /// In en, this message translates to:
+  /// **'What changes when I pick a class style?'**
+  String get faqQ29;
+
+  /// No description provided for @faqA29.
+  ///
+  /// In en, this message translates to:
+  /// **'You pick it in Tower (Settings) > Appearance > Style. Each class has its own background (for example velvet for the Warlock, metal for the Fighter), decorated borders on the sides of the page, its big symbol at the top of the main pages and a glow in its colour when you tap the main buttons. Texts always stay on solid, easy-to-read cards. With \"Reduce animations\" the symbol stays still and the glow does not appear. The Bard stays as it was.'**
+  String get faqA29;
+
+  /// No description provided for @achievementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get achievementsTitle;
+
+  /// No description provided for @achievementsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for memories: no rewards, no deadlines.'**
+  String get achievementsSubtitle;
+
+  /// No description provided for @achievementsProfileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your memories at the table'**
+  String get achievementsProfileSubtitle;
+
+  /// No description provided for @achievementsOffNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement notices are off: turn them back on in Tower > Gameplay. Achievements are still recorded.'**
+  String get achievementsOffNote;
+
+  /// No description provided for @achievementsSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement notices'**
+  String get achievementsSwitch;
+
+  /// No description provided for @achievementsSwitchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucien tells you when you earn one'**
+  String get achievementsSwitchSubtitle;
+
+  /// No description provided for @achievementNoticeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement'**
+  String get achievementNoticeLabel;
+
+  /// No description provided for @achievementGotOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned on {date}'**
+  String achievementGotOn(String date);
+
+  /// No description provided for @achievementGot.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get achievementGot;
+
+  /// No description provided for @achievementNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get achievementNotYet;
+
+  /// No description provided for @achievementProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {goal}'**
+  String achievementProgress(int done, int goal);
+
+  /// No description provided for @achFirstNat20.
+  ///
+  /// In en, this message translates to:
+  /// **'First natural 20'**
+  String get achFirstNat20;
+
+  /// No description provided for @achFirstNat20Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll a 20 on the d20, before modifiers'**
+  String get achFirstNat20Desc;
+
+  /// No description provided for @achBookworm.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookworm'**
+  String get achBookworm;
+
+  /// No description provided for @achBookwormDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Open 50 compendium entries'**
+  String get achBookwormDesc;
+
+  /// No description provided for @achGuideDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide completed'**
+  String get achGuideDone;
+
+  /// No description provided for @achGuideDoneDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the end of Lucien\'s guide'**
+  String get achGuideDoneDesc;
+
+  /// No description provided for @achFirstSession.
+  ///
+  /// In en, this message translates to:
+  /// **'First session'**
+  String get achFirstSession;
+
+  /// No description provided for @achFirstSessionDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the first session of a campaign'**
+  String get achFirstSessionDesc;
+
+  /// No description provided for @achHeroBorn.
+  ///
+  /// In en, this message translates to:
+  /// **'A hero is born'**
+  String get achHeroBorn;
+
+  /// No description provided for @achHeroBornDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first character'**
+  String get achHeroBornDesc;
+
+  /// No description provided for @achCloseCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Close call'**
+  String get achCloseCall;
+
+  /// No description provided for @achCloseCallDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Succeed on 3 death saving throws'**
+  String get achCloseCallDesc;
+
+  /// No description provided for @achVeteran.
+  ///
+  /// In en, this message translates to:
+  /// **'Table veteran'**
+  String get achVeteran;
+
+  /// No description provided for @achVeteranDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Play 10 sessions'**
+  String get achVeteranDesc;
+
+  /// No description provided for @faqQ30.
+  ///
+  /// In en, this message translates to:
+  /// **'What are achievements?'**
+  String get faqQ30;
+
+  /// No description provided for @faqA30.
+  ///
+  /// In en, this message translates to:
+  /// **'Small memories of your games, with no rewards or deadlines: for example your first natural 20 or 50 compendium entries opened. You find them in Tower (Settings) > Profile > Achievements; when you earn one, Lucien announces it from the top. Notices can be turned off in Tower > Gameplay. They stay only on this device. The ones marked \"coming soon\" will be available when characters and campaigns arrive.'**
+  String get faqA30;
+
+  /// No description provided for @faqLucienOpen1.
+  ///
+  /// In en, this message translates to:
+  /// **'Ah, a sensible question.'**
+  String get faqLucienOpen1;
+
+  /// No description provided for @faqLucienOpen2.
+  ///
+  /// In en, this message translates to:
+  /// **'Let me keep it short.'**
+  String get faqLucienOpen2;
+
+  /// No description provided for @faqLucienOpen3.
+  ///
+  /// In en, this message translates to:
+  /// **'Good question, adventurer.'**
+  String get faqLucienOpen3;
+
+  /// No description provided for @faqLucienOpen4.
+  ///
+  /// In en, this message translates to:
+  /// **'I know, I know. Listen.'**
+  String get faqLucienOpen4;
+
+  /// No description provided for @faqLucienPart.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total}'**
+  String faqLucienPart(int n, int total);
+
+  /// No description provided for @faqQ31.
+  ///
+  /// In en, this message translates to:
+  /// **'Why does Lucien give the answers?'**
+  String get faqQ31;
+
+  /// No description provided for @faqA31.
+  ///
+  /// In en, this message translates to:
+  /// **'To make them easier to read: the text appears a little at a time, as if he were speaking. Tap once to see it all and again to close; long answers are split into parts with \"Next\". The answers are always the ones we wrote. With \"Reduce animations\" the whole text appears at once.'**
+  String get faqA31;
+
+  /// No description provided for @faqQ32.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s in Rules, in the Library?'**
+  String get faqQ32;
+
+  /// No description provided for @faqA32.
+  ///
+  /// In en, this message translates to:
+  /// **'The basics of the game from the SRD 5.2.1: the six abilities (with their abbreviation, e.g. STR · Strength), the 18 skills with their ability, the 13 damage types and the 5 coins with their value. Each damage type has its own colour and symbol, so you can tell them apart even without telling colours apart. They appear once the owner has approved them in the review.'**
+  String get faqA32;
+
+  /// No description provided for @faqQ33.
+  ///
+  /// In en, this message translates to:
+  /// **'How does Atlas do the rules maths?'**
+  String get faqQ33;
+
+  /// No description provided for @faqA33.
+  ///
+  /// In en, this message translates to:
+  /// **'Every game rule has its own code (e.g. REG002 = ability modifier), its own file in the program and an automatic test that checks the SRD 5.2.1 example. In the Library, Rules section, every rule shows its formula, an example and the SRD page. Atlas warns but doesn\'t decide: the GM always has the final say.'**
+  String get faqA33;
+
+  /// No description provided for @faqQ34.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are some Library entries not visible yet?'**
+  String get faqQ34;
+
+  /// No description provided for @faqA34.
+  ///
+  /// In en, this message translates to:
+  /// **'Every new entry (rules, items…) starts as a draft: the owner checks it in the Review and approves it. Only after approval does it appear for everyone, with the next site update. Approvals already published are never lost, not even when changing device.'**
+  String get faqA34;
+
+  /// No description provided for @faqQ35.
+  ///
+  /// In en, this message translates to:
+  /// **'What do the frame colours of items mean?'**
+  String get faqQ35;
+
+  /// No description provided for @faqA35.
+  ///
+  /// In en, this message translates to:
+  /// **'Mundane items use the colour of their category (containers, light and fire, consumables, foci, gear, clothes and camp); magic items use the colour of their rarity, from common to artifact. The category or rarity name is always written on the card, so you never need the colour to tell them apart. Price and weight come from the rules: weight follows the unit chosen in Settings > Language.'**
+  String get faqA35;
+
+  /// No description provided for @faqQ36.
+  ///
+  /// In en, this message translates to:
+  /// **'What stays on the device when I sign out?'**
+  String get faqQ36;
+
+  /// No description provided for @faqA36.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing: when you sign out or delete your account, the app erases everything it had saved on that device (preferences, favourites, recently opened, achievements, roll history, cached images) and starts fresh. Whoever signs in next with another account sees nothing of yours. The choices saved on your account come back the next time you sign in.'**
+  String get faqA36;
+
+  /// No description provided for @faqQ37.
+  ///
+  /// In en, this message translates to:
+  /// **'Why does Lucien sometimes become see-through during the guide?'**
+  String get faqQ37;
+
+  /// No description provided for @faqA37.
+  ///
+  /// In en, this message translates to:
+  /// **'During the guide Lucien always stays at the bottom left and the bubble goes where it does not cover what is highlighted. If in a step Lucien would cover a highlighted part (for example an item of the bottom bar on a phone), he becomes see-through for that step, so you can see what he is talking about. Long News arrive in parts with \"Next\" and the bubble never leaves the screen.'**
+  String get faqA37;
+
+  /// No description provided for @motionAskText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your device asks for less motion. Shall I reduce animations here too? You can change your mind any time in Tower > Appearance > Reduce motion.'**
+  String get motionAskText;
+
+  /// No description provided for @motionAskYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, reduce them'**
+  String get motionAskYes;
+
+  /// No description provided for @motionAskNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, keep them'**
+  String get motionAskNo;
+
+  /// No description provided for @faqQ38.
+  ///
+  /// In en, this message translates to:
+  /// **'Why did Lucien ask me about animations?'**
+  String get faqQ38;
+
+  /// No description provided for @faqA38.
+  ///
+  /// In en, this message translates to:
+  /// **'Your device or browser asks for reduced motion (sometimes it is on without you knowing, for example with power saving). Lucien asks only once: \"Yes\" turns on Reduce motion in the app, \"No\" leaves everything as it is. From then on only the switch in Tower > Appearance decides.'**
+  String get faqA38;
+
+  /// No description provided for @faqQ39.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do Stealth and Survival say \"unofficial translation\"?'**
+  String get faqQ39;
+
+  /// No description provided for @faqA39.
+  ///
+  /// In en, this message translates to:
+  /// **'The Italian System Reference Document 5.2.1 does not contain the example uses of these two skills: they are missing from its table. So that they are not left in English, we translated them ourselves from the English SRD, and we say so on the card and in the Credits. All other entries use the official text.'**
+  String get faqA39;
+
+  /// No description provided for @faqQ40.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I search for an entry inside a Library section?'**
+  String get faqQ40;
+
+  /// No description provided for @faqA40.
+  ///
+  /// In en, this message translates to:
+  /// **'In each section (Spells, Items, Rules…) tap the magnifying glass at the top: the field takes the place of the title. Type the Italian or English name, even without capitals or accents: the list updates as you type, together with the chosen filters and sorting, even offline. The x closes the search. The small number on the Filters icon tells you how many filters are active; below the header you see them and can remove them with \"Clear filters\". On phones, if there is not enough room, Sort and cards/list are in the three-dot menu.'**
+  String get faqA40;
+
+  /// No description provided for @mascotName.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucien'**
+  String get mascotName;
+
+  /// No description provided for @mascotLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucien, Atlas\'s mascot'**
+  String get mascotLabel;
+
+  /// No description provided for @guideStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Atlas. I\'m Lucien Vael, warlock by trade and, from today, your guide.'**
+  String get guideStep1;
+
+  /// No description provided for @guideStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the map of Atlas. The Tavern takes you to your characters, the Table to your campaigns. You\'ll find the same places in the bar. No rush, they won\'t run away.'**
+  String get guideStep2;
+
+  /// No description provided for @guideStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Library you\'ll find the 2024 rules. In the Tower you choose the look, the language and how to roll dice. At the top, \"Continue\" reopens the last page.'**
+  String get guideStep3;
+
+  /// No description provided for @guideStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll come back when needed. To see this guide again: Settings > Information.'**
+  String get guideStep4;
+
+  /// No description provided for @pageGuideSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get pageGuideSkip;
+
+  /// No description provided for @pageGuideNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t show again'**
+  String get pageGuideNever;
+
+  /// No description provided for @pageGuideReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'See this page\'s guide again'**
+  String get pageGuideReplay;
+
+  /// No description provided for @pageGuideDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get pageGuideDone;
+
+  /// No description provided for @libraryGuide1.
+  ///
+  /// In en, this message translates to:
+  /// **'From here you search the whole Library: Italian, English or SRD name, even with a typo or two.'**
+  String get libraryGuide1;
+
+  /// No description provided for @libraryGuide2.
+  ///
+  /// In en, this message translates to:
+  /// **'Each tile is a section, with its number of entries. Where it says \"Coming soon\" the shelves are still empty.'**
+  String get libraryGuide2;
+
+  /// No description provided for @guideStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String guideStepOf(int step, int total);
+
+  /// No description provided for @guideSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip the guide'**
+  String get guideSkip;
+
+  /// No description provided for @guideNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get guideNext;
+
+  /// No description provided for @guideStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s start'**
+  String get guideStart;
+
+  /// No description provided for @tipGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get tipGotIt;
+
+  /// No description provided for @tipSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Here you set everything up: look, language, dice and account. Search for an item with the field at the top.'**
+  String get tipSettings;
+
+  /// No description provided for @tipDice.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a roll below: you can roll your real dice and type the result, or let the app roll.'**
+  String get tipDice;
+
+  /// No description provided for @lucienTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucien\'s tips'**
+  String get lucienTips;
+
+  /// No description provided for @lucienTipsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Small help bubbles, each shown only once'**
+  String get lucienTipsSubtitle;
+
+  /// No description provided for @lucienTipsReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore tips'**
+  String get lucienTipsReset;
+
+  /// No description provided for @lucienTipsResetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Brings back all the tips you already closed'**
+  String get lucienTipsResetSubtitle;
+
+  /// No description provided for @lucienTipsResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done: Lucien\'s tips will come back, once each.'**
+  String get lucienTipsResetDone;
+
+  /// No description provided for @infoLucienGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucien\'s guide'**
+  String get infoLucienGuide;
+
+  /// No description provided for @infoLucienGuideSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See the short first-launch guide again'**
+  String get infoLucienGuideSubtitle;
+
+  /// No description provided for @devMascot.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucien test'**
+  String get devMascot;
+
+  /// No description provided for @devMascotSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The 15 expressions, the speech bubble and the effects'**
+  String get devMascotSubtitle;
+
+  /// No description provided for @devMascotLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Eyelids and mouth (experimental)'**
+  String get devMascotLive;
+
+  /// No description provided for @devMascotLiveSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawn over the image; only on some expressions'**
+  String get devMascotLiveSubtitle;
+
+  /// No description provided for @devMascotTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk'**
+  String get devMascotTalk;
+
+  /// No description provided for @devMascotTalkSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves the experimental mouth'**
+  String get devMascotTalkSubtitle;
+
   /// No description provided for @whatsNewTitle.
   ///
   /// In en, this message translates to:
@@ -995,10 +4289,22 @@ abstract class AppLocalizations {
   /// **'Onward!'**
   String get whatsNewClose;
 
+  /// No description provided for @newsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve just leafed through the workshop ledger. Here\'s what changed:'**
+  String get newsIntro;
+
+  /// No description provided for @newsSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get newsSkip;
+
   /// Full privacy notice text. DRAFT to be approved by the owner.
   ///
   /// In en, this message translates to:
-  /// **'AtlasLantern privacy notice (2 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by Tommaso Dal Santo (AtlasLantern), the data controller. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, or Google).\n• Your username and the date your profile was created.\n• The portrait you choose to upload, if any (resized by the app, at most 1 MB).\nOn your device only: language, appearance choices, dice mode, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Storage, Hosting). Google may keep technical logs (for example the IP address) to run the service. Data location: European Union — profile and username in Firestore region eur3 (Europe), portraits in Cloud Storage region europe-west1 (Belgium).\n\nWhy we use it\nTo let you sign in and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. You can delete it from Settings > Account: your profile, username and portrait are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.'**
+  /// **'AtlasLantern privacy notice (updated 7 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by Tommaso Dal Santo (AtlasLantern), the data controller. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, Google or Discord). If you use Discord we only keep the link between your Discord ID and your account.\n• Your username and the date your profile was created.\n• The portrait you choose to upload, if any (resized by the app, at most 1 MB).\n• Your app preferences (language, appearance, accessibility, gameplay, alerts, dice mode), so you find them on every device.\nOn your device only: navigation, vibration, sounds, roll history, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Storage, Hosting and server functions in europe-west1, Belgium). On the website we use Google reCAPTCHA Enterprise (Firebase App Check) to block automated requests: Google receives technical data about the browser and device, with no \"I\'m not a robot\" test. Google may keep technical logs (for example the IP address) to run the service. Data location: European Union — profile and username in Firestore region eur3 (Europe), portraits in Cloud Storage region europe-west1 (Belgium).\n\nWhy we use it\nTo let you sign in, to protect the service from abuse and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. You can delete it from Settings > Account: your profile, username, preferences, portrait and Discord link are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.'**
   String get privacyPolicyBody;
 
   /// No description provided for @commonContinue.
@@ -1012,6 +4318,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get commonRetry;
+
+  /// No description provided for @commonLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get commonLoading;
+
+  /// No description provided for @appearanceHomeList.
+  ///
+  /// In en, this message translates to:
+  /// **'Map as a list'**
+  String get appearanceHomeList;
+
+  /// No description provided for @appearanceHomeListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The Map places as cards, without the drawing'**
+  String get appearanceHomeListSubtitle;
 
   /// No description provided for @commonExit.
   ///
@@ -1034,32 +4358,80 @@ abstract class AppLocalizations {
   /// No description provided for @navHome.
   ///
   /// In en, this message translates to:
-  /// **'Home'**
+  /// **'Map'**
   String get navHome;
 
   /// No description provided for @navCharacters.
   ///
   /// In en, this message translates to:
-  /// **'Characters'**
+  /// **'Tavern'**
   String get navCharacters;
 
   /// No description provided for @navCampaigns.
   ///
   /// In en, this message translates to:
-  /// **'Campaigns'**
+  /// **'Table'**
   String get navCampaigns;
 
   /// No description provided for @navCompendium.
   ///
   /// In en, this message translates to:
-  /// **'Compendium'**
+  /// **'Library'**
   String get navCompendium;
 
   /// No description provided for @navSettings.
   ///
   /// In en, this message translates to:
-  /// **'Settings'**
+  /// **'Tower'**
   String get navSettings;
+
+  /// No description provided for @navHomePage.
+  ///
+  /// In en, this message translates to:
+  /// **'main page'**
+  String get navHomePage;
+
+  /// No description provided for @navCharactersPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters'**
+  String get navCharactersPage;
+
+  /// No description provided for @navCampaignsPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaigns'**
+  String get navCampaignsPage;
+
+  /// No description provided for @navCompendiumPage.
+  ///
+  /// In en, this message translates to:
+  /// **'2024 rules compendium'**
+  String get navCompendiumPage;
+
+  /// No description provided for @navSettingsPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettingsPage;
+
+  /// No description provided for @navSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{place}, {page}'**
+  String navSpoken(String place, String page);
+
+  /// No description provided for @navPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} · {page}'**
+  String navPageTitle(String place, String page);
+
+  /// No description provided for @appMotto.
+  ///
+  /// In en, this message translates to:
+  /// **'Light the lantern: adventure awaits.'**
+  String get appMotto;
 
   /// No description provided for @authWelcomeBack.
   ///
@@ -1186,6 +4558,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some fields are empty: fill in username, email and both passwords.'**
   String get authErrorFillAll;
+
+  /// No description provided for @authErrorFieldEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in this field.'**
+  String get authErrorFieldEmpty;
 
   /// No description provided for @authErrorPasswordsMismatch.
   ///
@@ -1319,10 +4697,34 @@ abstract class AppLocalizations {
   /// **'Verify your email address'**
   String get verifyTitle;
 
+  /// No description provided for @verifySentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent an email to {email}.'**
+  String verifySentTo(String email);
+
+  /// No description provided for @verifyWrongAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong address? Change it'**
+  String get verifyWrongAddress;
+
+  /// No description provided for @verifyChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change email address'**
+  String get verifyChangeTitle;
+
+  /// No description provided for @verifySignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Your address has changed: sign in again with the new email.'**
+  String get verifySignInAgain;
+
   /// No description provided for @verifyBody.
   ///
   /// In en, this message translates to:
-  /// **'We have sent a verification email to your address.\n\nOpen it and confirm your account before entering the Tavern.'**
+  /// **'Open it and confirm your account before entering the Tavern. If you can\'t find it, check your spam folder too.'**
   String get verifyBody;
 
   /// No description provided for @verifyDone.
@@ -1457,17 +4859,23 @@ abstract class AppLocalizations {
   /// **'Roll {dice}'**
   String diceTestRoll(String dice);
 
-  /// No description provided for @diceTestNaturalResult.
-  ///
-  /// In en, this message translates to:
-  /// **'Natural result'**
-  String get diceTestNaturalResult;
-
   /// Intro text on the Language page.
   ///
   /// In en, this message translates to:
-  /// **'Choose the language of AtlasLantern. Your choice is kept on this device.'**
+  /// **'Choose the language of AtlasLantern: it applies to the whole app and to the emails we send you.'**
   String get languageIntro;
+
+  /// No description provided for @languageSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a language'**
+  String get languageSearchHint;
+
+  /// No description provided for @languageNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No language found.'**
+  String get languageNoResults;
 
   /// Name of a language, always written in that language.
   ///

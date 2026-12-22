@@ -24,9 +24,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonComingSoon => 'Coming in a future version: the scribes are still at work.';
 
   @override
-  String get settingsTitle => 'Settings';
-
-  @override
   String get settingsAccount => 'Account';
 
   @override
@@ -36,19 +33,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsProfile => 'Profile';
 
   @override
-  String get settingsProfileSubtitle => 'Your adventurer name and portrait';
+  String get settingsProfileSubtitle => 'Adventurer name, portrait and bio';
+
+  @override
+  String get profileBio => 'Bio';
+
+  @override
+  String get profileBioSubtitle => 'A couple of lines about you (up to 150 characters)';
+
+  @override
+  String get profileBioHint => 'Write your bio';
+
+  @override
+  String get profileBioSave => 'Save bio';
+
+  @override
+  String get profileBioSaved => 'Bio saved.';
+
+  @override
+  String get profileMainCharacter => 'Main character';
+
+  @override
+  String get profileMainCharacterSubtitle => 'The character that represents your profile';
+
+  @override
+  String get profileMainCharacterComingSoon => 'It will arrive together with characters.';
+
+  @override
+  String get profilePreview => 'Profile preview';
+
+  @override
+  String get profilePreviewSubtitle => 'How other players see you';
 
   @override
   String get settingsLanguage => 'Language';
 
   @override
-  String get settingsLanguageSubtitle => 'Choose the tongue of your scrolls';
+  String get settingsLanguageSubtitle => 'Choose the language of your scrolls';
+
+  @override
+  String get regionalLength => 'Distances';
+
+  @override
+  String get regionalWeight => 'Weights';
+
+  @override
+  String get regionalDate => 'Date format';
+
+  @override
+  String get regionalMeters => 'Metres';
+
+  @override
+  String get regionalFeet => 'Feet';
+
+  @override
+  String get regionalKilograms => 'Kilograms';
+
+  @override
+  String get regionalPounds => 'Pounds';
+
+  @override
+  String regionalExample(String value) {
+    return 'Example: $value';
+  }
 
   @override
   String get settingsAppearance => 'Appearance';
 
   @override
-  String get settingsAppearanceSubtitle => 'Theme, text size and font';
+  String get settingsAppearanceSubtitle => 'Theme, text, navigation and motion';
 
   @override
   String get settingsGameplay => 'Gameplay';
@@ -60,16 +113,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsNotifications => 'Notifications';
 
   @override
-  String get settingsNotificationsSubtitle => 'Messages from your campaigns';
+  String get settingsNotificationsSubtitle => 'In-app notices and, later, from your campaigns';
 
   @override
-  String get settingsNotificationsComingSoon => 'Notifications will arrive with the campaigns.';
+  String get notifyWhatsNew => 'What\'s new after an update';
+
+  @override
+  String get notifyWhatsNewSubtitle => 'Shows once what changed in the new version';
+
+  @override
+  String get notifyUpdate => 'New version available';
+
+  @override
+  String get notifyUpdateSubtitle => 'On the website, tells you when a newer version is ready to load';
+
+  @override
+  String get notifyPush => 'Push notifications';
+
+  @override
+  String get notifyPushSubtitle => 'Sessions and campaign messages';
+
+  @override
+  String get notifySecurityEmails => 'Security emails';
+
+  @override
+  String get notifySecurityEmailsSubtitle => 'Email verification, forgotten password and email change always arrive: they protect your account';
+
+  @override
+  String get updateNoticeTitle => 'New version available';
+
+  @override
+  String get updateNoticeBody => 'A newer version of AtlasLantern is ready. Reload to use it: your saved choices stay.';
+
+  @override
+  String get updateNoticeLater => 'Later';
+
+  @override
+  String get updateNoticeReload => 'Reload';
 
   @override
   String get settingsDataPrivacy => 'Data and privacy';
 
   @override
-  String get settingsDataPrivacySubtitle => 'Backups and privacy notice';
+  String get settingsDataPrivacySubtitle => 'Your data, backups and privacy notice';
 
   @override
   String get settingsInformation => 'Information';
@@ -78,10 +164,91 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsInformationSubtitle => 'Version, news, credits and licences';
 
   @override
-  String get accountEmail => 'Email';
+  String get settingsAccessibility => 'Accessibility';
 
   @override
-  String get accountEmailSubtitle => 'Your current email';
+  String get settingsAccessibilitySubtitle => 'Font, colours and contrast';
+
+  @override
+  String get accessibilityColorBlind => 'Colour blindness';
+
+  @override
+  String get accessibilityColorBlindSubtitle => 'Suitable palette: symbols always stay next to colors';
+
+  @override
+  String get colorSampleSuccess => 'Success';
+
+  @override
+  String get colorSampleError => 'Error';
+
+  @override
+  String get colorSampleWarning => 'Warning';
+
+  @override
+  String get colorSampleRare => 'Rare';
+
+  @override
+  String get colorSampleChoice => 'Selected';
+
+  @override
+  String get colorSamplesLater => 'Damage types, rarities and schools of magic will appear here with the compendium.';
+
+  @override
+  String get accessibilityImagesUnchanged => 'Images loaded from outside (maps, portraits) are not changed.';
+
+  @override
+  String get accessibilityHighContrast => 'High contrast';
+
+  @override
+  String get accessibilityHighContrastSubtitle => 'Stronger text and borders';
+
+  @override
+  String get accessibilityVisionNone => 'None (standard colors)';
+
+  @override
+  String get accessibilityVisionProtanopia => 'Protanopia (red hard to see)';
+
+  @override
+  String get accessibilityVisionDeuteranopia => 'Deuteranopia (green hard to see)';
+
+  @override
+  String get accessibilityVisionTritanopia => 'Tritanopia (blue and yellow hard to see)';
+
+  @override
+  String get accessibilityVisionAchromatopsia => 'Achromatopsia (no colors)';
+
+  @override
+  String get passwordShow => 'Show password';
+
+  @override
+  String get passwordHide => 'Hide password';
+
+  @override
+  String get diceLocked => 'Locked die';
+
+  @override
+  String get settingsSearchHint => 'Search settings';
+
+  @override
+  String get settingsSearchClear => 'Clear search';
+
+  @override
+  String get settingsSearchEmpty => 'No matching settings.';
+
+  @override
+  String get settingsReset => 'Restore default settings';
+
+  @override
+  String get settingsResetBody => 'Appearance, accessibility and gameplay go back to how they were at the start. Language, account and profile stay as they are.';
+
+  @override
+  String get settingsResetConfirm => 'Restore';
+
+  @override
+  String get settingsResetDone => 'Settings restored.';
+
+  @override
+  String get accountEmail => 'Email';
 
   @override
   String get accountEmailVerified => 'verified';
@@ -141,28 +308,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountLinkedNotActive => 'not linked';
 
   @override
-  String get accountSessionLastSignIn => 'Last sign-in on this device';
-
-  @override
-  String get accountSessionCreated => 'Account created';
-
-  @override
   String get accountPassword => 'Password';
 
   @override
   String get accountPasswordSubtitle => 'Change your secret word';
 
   @override
-  String get accountLinkedAccounts => 'Linked accounts';
+  String get accountLinkedAccounts => 'Sign-in methods';
 
   @override
-  String get accountLinkedAccountsSubtitle => 'Email and Google access';
-
-  @override
-  String get accountSession => 'Session';
-
-  @override
-  String get accountSessionSubtitle => 'Where you are signed in';
+  String get accountLinkedAccountsSubtitle => 'Email and password, Google, Discord';
 
   @override
   String get accountDelete => 'Delete account';
@@ -190,6 +345,111 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountDeleteError => 'Could not delete the account. Try again.';
+
+  @override
+  String accountDates(String created, String last) {
+    return 'Account created on $created · Last sign-in $last';
+  }
+
+  @override
+  String get accountEmailNew => 'New email';
+
+  @override
+  String get accountEmailChange => 'Change email';
+
+  @override
+  String accountEmailChangeSent(String email) {
+    return 'We wrote to $email: open the link to confirm. Until then your current email stays valid.';
+  }
+
+  @override
+  String get accountEmailNeedsPassword => 'To change your email, first add a password under \"Sign-in methods\".';
+
+  @override
+  String get accountLinkedDiscord => 'Discord';
+
+  @override
+  String get accountMethodAdd => 'Add';
+
+  @override
+  String get accountMethodRemove => 'Remove';
+
+  @override
+  String get accountMethodAddPassword => 'Add the password';
+
+  @override
+  String get accountMethodLast => 'It is your only sign-in method: add another one before removing it.';
+
+  @override
+  String accountMethodRemoveTitle(String method) {
+    return 'Remove $method?';
+  }
+
+  @override
+  String accountMethodRemoveBody(String method) {
+    return 'You will no longer be able to sign in with $method. The other methods stay active.';
+  }
+
+  @override
+  String accountMethodAdded(String method) {
+    return 'Done: you can now also sign in with $method.';
+  }
+
+  @override
+  String accountMethodRemoved(String method) {
+    return 'Done: $method is no longer linked.';
+  }
+
+  @override
+  String get accountDiscordComingSoon => 'Discord sign-in is coming soon: it first needs a service on the Atlas server.';
+
+  @override
+  String get accountErrOtherProfile => 'It already belongs to another Atlas profile: sign in with that one.';
+
+  @override
+  String get accountErrInvalidEmail => 'Invalid email: check it and try again.';
+
+  @override
+  String get accountErrSameEmail => 'That is already your current email.';
+
+  @override
+  String get accountErrRecentLogin => 'For your safety, sign out, sign back in and try again.';
+
+  @override
+  String get accountErrPopupBlocked => 'The browser blocked the window: allow pop-ups and try again.';
+
+  @override
+  String get accountErrGeneric => 'That did not work. Try again shortly.';
+
+  @override
+  String get discordErrCancelled => 'Discord sign-in cancelled.';
+
+  @override
+  String get discordErrInvalidReturn => 'The return from Discord is not valid: try again from the button.';
+
+  @override
+  String get discordErrEmailTaken => 'This email already belongs to an Atlas profile: sign in the usual way and link Discord in Settings > Account.';
+
+  @override
+  String get accountSignOutAllTitle => 'Sign out of all devices?';
+
+  @override
+  String get accountSignOutAllBody => 'Your session ends on phones, tablets and computers (within one hour at most). You will need to sign in again here too.';
+
+  @override
+  String get accountSignOutAllConfirm => 'Sign out everywhere';
+
+  @override
+  String get accountSignOutAll => 'Sign out of all devices';
+
+  @override
+  String get accountSignOutAllSubtitle => 'Ends your session on phones, tablets and computers';
+
+  @override
+  String get accountSignOutAllComingSoon => 'It will arrive together with the service on the Atlas server.';
+
+  @override
+  String get commonComingSoonShort => 'Coming soon';
 
   @override
   String get profileUsername => 'Username';
@@ -248,6 +508,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceThemeSystem => 'Same as the device';
 
   @override
+  String get appearanceNavigation => 'Navigation';
+
+  @override
+  String get appearanceNavigationSide => 'Side bar';
+
+  @override
+  String get appearanceNavigationBottom => 'Bottom bar';
+
+  @override
   String get appearanceTextSize => 'Text size';
 
   @override
@@ -271,10 +540,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceReduceMotionSubtitle => 'Fewer moving effects';
 
   @override
-  String get gameplayUnits => 'Units of measure';
+  String get appearanceTexture => 'Style';
 
   @override
-  String get gameplayUnitsSubtitle => 'Metres or feet';
+  String get appearanceTextureParchment => 'Parchment';
+
+  @override
+  String get appearanceTextureStone => 'Stone';
+
+  @override
+  String get appearanceTextureNone => 'None';
+
+  @override
+  String get previewLabel => 'Preview of the current choices';
+
+  @override
+  String get previewPending => 'Preview: changes apply only after Confirm.';
+
+  @override
+  String get previewTitle => 'Preview';
+
+  @override
+  String get previewCardTitle => 'The Lazy Dragon Tavern';
+
+  @override
+  String get previewCardBody => 'Perception check';
 
   @override
   String get gameplaySounds => 'Sounds';
@@ -283,16 +573,196 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gameplaySoundsSubtitle => 'Dice and table sounds';
 
   @override
-  String get gameplayVibration => 'Vibration';
+  String get feedbackVibrationSubtitle => 'A different pattern for each moment of play';
 
   @override
-  String get gameplayVibrationSubtitle => 'Feel the dice roll';
+  String get feedbackSoundsSubtitle => 'Off by default: choose which ones to hear';
+
+  @override
+  String get feedbackAllVibrations => 'All vibrations';
+
+  @override
+  String get feedbackAllSounds => 'All sounds';
+
+  @override
+  String get feedbackOn => 'On';
+
+  @override
+  String get feedbackOff => 'Off';
+
+  @override
+  String get feedbackCritical => 'Critical hit';
+
+  @override
+  String get feedbackCriticalPattern => 'Two strong pulses';
+
+  @override
+  String get feedbackFumble => 'Critical failure';
+
+  @override
+  String get feedbackFumblePattern => 'One long buzz';
+
+  @override
+  String get feedbackDamage => 'Damage taken';
+
+  @override
+  String get feedbackDamagePattern => 'Three medium pulses';
+
+  @override
+  String get feedbackTap => 'Confirmations and buttons';
+
+  @override
+  String get feedbackTapPattern => 'One light tap';
+
+  @override
+  String get feedbackSoundPattern => 'Dedicated sound';
+
+  @override
+  String feedbackTry(String name) {
+    return 'Try: $name';
+  }
+
+  @override
+  String get feedbackFutureTurn => 'Your turn';
+
+  @override
+  String get feedbackFutureLevelUp => 'Level up';
+
+  @override
+  String get feedbackFutureSubtitle => 'Coming with campaigns and characters';
+
+  @override
+  String get feedbackVibrationUnavailable => 'This device can\'t vibrate (computer, Windows app, iPhone from the website). Your choices stay saved for when you use your phone.';
+
+  @override
+  String get feedbackSoundsLater => 'Sounds will arrive once the files are chosen: meanwhile you can already decide which ones you want.';
+
+  @override
+  String get gameplayVibration => 'Vibration';
 
   @override
   String get gameplayBeginnerMode => 'Beginner mode';
 
   @override
   String get gameplayBeginnerModeSubtitle => 'Extra guidance for new adventurers';
+
+  @override
+  String get gameplayAnimation => 'Dice animation';
+
+  @override
+  String get gameplayAnimation3d => '3D';
+
+  @override
+  String get gameplayAnimation3dSubtitle => 'The 3D die spins before the result';
+
+  @override
+  String get gameplayAnimationFast2d => 'Fast 2D';
+
+  @override
+  String get gameplayAnimationFast2dSubtitle => 'Quick numbers, light on every device';
+
+  @override
+  String get applyConfirmTitle => 'Apply?';
+
+  @override
+  String get applyConfirmButton => 'Apply';
+
+  @override
+  String get rollModifier => 'Modifier';
+
+  @override
+  String get rollModifierDown => 'Lower the modifier by 1';
+
+  @override
+  String get rollModifierUp => 'Raise the modifier by 1';
+
+  @override
+  String get rollPhysical => 'Physical die';
+
+  @override
+  String get rollCritical => 'Critical!';
+
+  @override
+  String get rollFumble => 'Critical failure';
+
+  @override
+  String get rollModeAdvantage => 'With advantage';
+
+  @override
+  String get rollModeDisadvantage => 'With disadvantage';
+
+  @override
+  String get rollSuccess => 'Success';
+
+  @override
+  String get rollFailure => 'Failure';
+
+  @override
+  String rollOutcomeVsDc(int dc, String outcome) {
+    return 'Against DC $dc: $outcome';
+  }
+
+  @override
+  String get rollDevTitle => 'Engine test (developer)';
+
+  @override
+  String get rollModeNormal => 'Normal';
+
+  @override
+  String get rollModeAdvantageShort => 'Advantage';
+
+  @override
+  String get rollModeDisadvantageShort => 'Disadvantage';
+
+  @override
+  String get rollDc => 'DC';
+
+  @override
+  String get rollDcNone => 'none';
+
+  @override
+  String get rollDcDown => 'Lower the DC';
+
+  @override
+  String get rollDcUp => 'Raise the DC';
+
+  @override
+  String get rollDcHidden => 'Hidden DC (as the DM may choose)';
+
+  @override
+  String get rollDcHiddenSubtitle => 'The result shows only Success or Failure';
+
+  @override
+  String get rollDevConditions => 'Conditions of the roller (ability check)';
+
+  @override
+  String rollSemantic(String dice, String detail, String tag) {
+    return '$dice roll: $detail. $tag';
+  }
+
+  @override
+  String get rollHistory => 'Roll history';
+
+  @override
+  String rollHistoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rolls, on this device only',
+      one: '1 roll, on this device only',
+      zero: 'No saved rolls',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rollHistoryEmpty => 'No rolls yet. Try a roll above.';
+
+  @override
+  String get rollHistoryClear => 'Clear history';
+
+  @override
+  String get rollHistoryClearBody => 'The rolls saved on this device will be deleted.';
 
   @override
   String get dataPrivacyPolicy => 'Privacy notice';
@@ -304,13 +774,100 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataBackup => 'Backup and export';
 
   @override
-  String get dataBackupSubtitle => 'Save a copy of your characters';
+  String get dataBackupSubtitle => 'A copy of your characters (coming with characters)';
 
   @override
   String get dataImport => 'Import';
 
   @override
   String get dataImportSubtitle => 'Bring back a saved copy';
+
+  @override
+  String get dataWhatWeStore => 'What we store and where';
+
+  @override
+  String get dataWhatWeStoreSubtitle => 'In plain words';
+
+  @override
+  String get dataWhatWeStoreBody => 'On the server (Google Firebase, in the European Union):\n• email and how you sign in (password, Google or Discord);\n• username, profile creation date and portrait, if you upload one;\n• your preferences: language, appearance, accessibility, gameplay, alerts and dice mode (so you find them on every device).\n\nOnly on this device:\n• navigation, vibration and sounds;\n• roll history, cached images and \"Stay signed in\".\n\nNo ads, no selling of data, no artificial intelligence.';
+
+  @override
+  String get dataExport => 'Export my data';
+
+  @override
+  String get dataExportSubtitle => 'A file with your account, profile and the choices on this device';
+
+  @override
+  String get dataExportBusy => 'Preparing the file…';
+
+  @override
+  String dataExportSaved(String file) {
+    return 'File saved: $file';
+  }
+
+  @override
+  String get dataExportCopied => 'On phones the file can\'t be saved yet: your data was copied to the clipboard, paste it into a note or an email.';
+
+  @override
+  String get dataExportFailed => 'I can\'t prepare the file. Check your connection and try again.';
+
+  @override
+  String get dataDevice => 'On this device';
+
+  @override
+  String dataDeviceSpace(String kb) {
+    return 'Space used: $kb KB';
+  }
+
+  @override
+  String get dataDevicePrefs => 'Preferences (appearance, language, gameplay, notifications)';
+
+  @override
+  String get dataDeviceHistory => 'Roll history';
+
+  @override
+  String get dataDeviceImages => 'Images in memory (portraits)';
+
+  @override
+  String dataSizeKb(String kb) {
+    return '$kb KB';
+  }
+
+  @override
+  String get dataDeviceBody => 'Preferences and roll history take little space; your preferences also have a copy on your account. \"Clear cache\" frees images already loaded (like portraits): your choices and data stay.';
+
+  @override
+  String get dataOnline => 'Online: your data is up to date';
+
+  @override
+  String get dataOffline => 'Offline: some features wait for a connection';
+
+  @override
+  String get dataClearCache => 'Clear cache';
+
+  @override
+  String get dataCacheCleared => 'Cache cleared.';
+
+  @override
+  String get dataTerms => 'Terms of use';
+
+  @override
+  String get dataTermsSubtitle => 'The rules for using AtlasLantern';
+
+  @override
+  String get dataOfflineCompendium => 'Offline compendium';
+
+  @override
+  String get dataOfflineCompendiumSubtitle => 'Download the compendium to use it without a connection';
+
+  @override
+  String get dataTrash => 'Trash';
+
+  @override
+  String get dataTrashSubtitle => 'What you delete stays here for 30 days';
+
+  @override
+  String get termsBody => 'AtlasLantern terms of use (draft, 3 December 2026)\n\nWhat it is\nAtlasLantern is a free app that helps groups play tabletop role-playing games in person. It does not replace the table: decisions stay with the players and the DM.\n\nYour account\nYou are responsible for your account and what you write. Choose a respectful username. You can delete your account at any time from Settings > Account.\n\nFair use\nDo not use the app to harass others, for illegal content or to try to break its security.\n\nGame content\nThe base rules come from the System Reference Document 5.2 (CC-BY-4.0). AtlasLantern is not affiliated with Wizards of the Coast.\n\nAs is\nThe app is offered for free and as is: we do our best, but there may be errors or interruptions.\n\nChanges\nIf these terms change, we will say so in What\'s new.\n\nContact\natlaslanternproject@gmail.com';
 
   @override
   String get dataPermissions => 'Permissions';
@@ -361,10 +918,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get permissionsReenable => 'If you denied a permission';
 
   @override
-  String get permissionsReenableSubtitle => 'How to turn it back on';
+  String get permissionsReenableBody => 'Android: phone Settings → Apps → AtlasLantern → Permissions.\niPhone: Settings → AtlasLantern → Photos / Camera.\nWebsite: padlock icon next to the address → Site permissions.';
 
   @override
-  String get permissionsReenableBody => 'Android: phone Settings → Apps → AtlasLantern → Permissions.\niPhone: Settings → AtlasLantern → Photos / Camera.\nWebsite: padlock icon next to the address → Site permissions.';
+  String get permissionsVibration => 'Vibration';
+
+  @override
+  String get permissionsVibrationSubtitle => 'Used when you roll dice';
+
+  @override
+  String get permissionsVibrationBody => 'A short vibration on each roll, stronger on crits and fumbles. Turn it off in Settings > Gameplay > Vibration.';
+
+  @override
+  String get permissionsOpenDevice => 'Open device settings';
+
+  @override
+  String get permissionsOpenDeviceSubtitle => 'To grant or remove AtlasLantern\'s permissions';
+
+  @override
+  String get permissionsBrowserLock => 'On the website: lock icon next to the address → Site permissions';
+
+  @override
+  String get permStateGranted => 'Allowed by the browser';
+
+  @override
+  String get permStateDenied => 'Blocked by the browser';
+
+  @override
+  String get permStatePrompt => 'The browser will ask only if needed';
+
+  @override
+  String get permStateUnknown => 'The browser doesn\'t show the status';
+
+  @override
+  String get permStatePicker => 'No permission: you pick the image from the system window';
+
+  @override
+  String get permStateFileWindow => 'No permission: you pick the file from the browser window';
+
+  @override
+  String get permStateAskedWhenUsed => 'Asked only when you take a photo';
+
+  @override
+  String get permStateNotUsed => 'Not used';
+
+  @override
+  String get permStateNoneNeeded => 'No permission needed';
+
+  @override
+  String get permStateBrowserDepends => 'Depends on the browser: most computers don\'t vibrate';
 
   @override
   String get imageSourceTitle => 'Choose a picture';
@@ -425,7 +1027,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get infoCreditsSubtitle => 'Who forged AtlasLantern';
 
   @override
-  String get infoCreditsBody => 'AtlasLantern is forged by a small fellowship of players for their own table.\n\nIdea, design, logo and icons: the AtlasLantern team.\n\n3D dice: \"Dungeons and Dragons Dice Set\" by JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, licence CC Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified for AtlasLantern (colours and numbers).\n\nBuilt with Flutter and Firebase.';
+  String get infoCreditsBody => 'AtlasLantern is forged by a small company of players for their own table.\n\nIdea, design, logo and icons: Team AtlasLantern.\n\nRules (CC-BY-4.0):\nQuest\'opera include materiale tratto dal System Reference Document 5.2.1 (\"SRD 5.2.1\") di Wizards of the Coast LLC, disponibile all\'indirizzo https://www.dndbeyond.com/srd. Il SRD 5.2.1 è concesso in licenza ai sensi della licenza di attribuzione 4.0 Internazionale di Creative Commons, disponibile all\'indirizzo https://creativecommons.org/licenses/by/4.0/legalcode.\nThis work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.\nUnofficial translation: the Italian SRD 5.2.1 does not contain the example uses of the Stealth and Survival skills. Their Italian texts are a translation by Team AtlasLantern from the English SRD 5.2.1.\n\nAtlasLantern is not affiliated with or endorsed by Wizards of the Coast.\n\n3D dice: \"Dungeons and Dragons Dice Set\" by JayDesigns3D (https://sketchfab.com/JayDesigns), https://sketchfab.com/3d-models/dungeons-and-dragons-dice-set-163950cff9694fe1a686d22fe7737236, CC Attribution 4.0 license (https://creativecommons.org/licenses/by/4.0/). Modified for AtlasLantern (colours and numbers).\n\nFonts: Alegreya, Cinzel and Lexend, SIL Open Font License 1.1.\n\nMade with Flutter and Firebase; the libraries used are listed in Licenses.';
 
   @override
   String get infoLicenses => 'Licences';
@@ -463,6 +1065,1392 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String infoVersionDated(String version, String build, String date) {
+    return '$version (build $build) · $date · tap for what\'s new';
+  }
+
+  @override
+  String get infoFaq => 'Frequently asked questions';
+
+  @override
+  String get infoFaqSubtitle => 'Answers to the most common questions';
+
+  @override
+  String get faqTapToRead => 'Tap to read the answer';
+
+  @override
+  String get infoContact => 'Contact';
+
+  @override
+  String get supportSecurity => 'Report a security issue';
+
+  @override
+  String get supportSecuritySubtitle => 'Found a weak spot? Tell us privately';
+
+  @override
+  String get supportSecuritySubject => '[AtlasLantern] Security';
+
+  @override
+  String get supportSecurityBody => 'What you found:\n\nHow to repeat it:\n\nWhat could happen:';
+
+  @override
+  String get supportSecurityWarning => 'Never write passwords or codes: they are not needed.';
+
+  @override
+  String get supportPrepareEmail => 'Prepare the email';
+
+  @override
+  String get devMode => 'Developer mode';
+
+  @override
+  String get devModeSubtitle => 'Check tools for the app developer';
+
+  @override
+  String get devModeOff => 'Developer mode is off.';
+
+  @override
+  String get devModeComingSoon => 'Developer mode will come once the server check is active.';
+
+  @override
+  String get devModeDenied => 'Developer mode is reserved for the team.';
+
+  @override
+  String get devTechInfo => 'Technical information';
+
+  @override
+  String get devTechInfoSubtitle => 'Version, platform, screen and switches';
+
+  @override
+  String get devGrid => 'Layout grid';
+
+  @override
+  String get devGridSubtitle => 'Lines every 8 px, stronger every 48 px (touch targets)';
+
+  @override
+  String get devTestWhatsNew => 'Test: What\'s new';
+
+  @override
+  String get devTestCritical => 'Test: critical roll';
+
+  @override
+  String get devTestFumble => 'Test: critical failure';
+
+  @override
+  String get devTestSubtitle => 'Shows the element without changing data';
+
+  @override
+  String get devDice3d => 'Prototype: drawn 3D dice';
+
+  @override
+  String get devDice3dSubtitle => 'Roll across the whole screen, with the result on the face. The normal roll does not change.';
+
+  @override
+  String devDice3dResult(String dice, int value) {
+    return '$dice: $value';
+  }
+
+  @override
+  String get devDice3dClose => 'Tap to close';
+
+  @override
+  String get devCompendiumReview => 'Compendium review';
+
+  @override
+  String get devCompendiumReviewSubtitle => 'Check drafts one by one: everyone sees only what you approve';
+
+  @override
+  String get reviewFilterToReview => 'To review';
+
+  @override
+  String get reviewFilterApproved => 'Approved';
+
+  @override
+  String get reviewFilterToFix => 'To fix';
+
+  @override
+  String get reviewFilterAll => 'all';
+
+  @override
+  String get reviewFilterSource => 'Source';
+
+  @override
+  String reviewSourceName(String source) {
+    String _temp0 = intl.Intl.selectLogic(
+      source,
+      {
+        'srd52': 'SRD 5.2',
+        'privato': 'Private',
+        'homebrew': 'Homebrew',
+        'other': '$source',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewFilterClass => 'Class';
+
+  @override
+  String get reviewFilterMissingIt => 'Italian text missing';
+
+  @override
+  String get reviewFilterType => 'Type';
+
+  @override
+  String reviewApproveAll(int count) {
+    return 'Approve all filtered ($count)';
+  }
+
+  @override
+  String get reviewApproveAllSubtitle => 'Only on this device, then \"Copy reviews\"';
+
+  @override
+  String reviewApproveAllTitle(int count) {
+    return 'Approve $count entries?';
+  }
+
+  @override
+  String reviewApproveAllMessage(int count) {
+    return 'The $count entries in the filtered list become approved. You can undo right after with \"Undo last multiple approval\".';
+  }
+
+  @override
+  String reviewUndoBatch(int count) {
+    return 'Undo last multiple approval ($count)';
+  }
+
+  @override
+  String get reviewUndoBatchSubtitle => 'The entries go back to how they were';
+
+  @override
+  String get reviewSearchHint => 'Search in Italian or English, also by code';
+
+  @override
+  String get reviewEmpty => 'No entries in this list.';
+
+  @override
+  String reviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewApprove => 'Approve';
+
+  @override
+  String get reviewToFix => 'To fix';
+
+  @override
+  String get reviewUndo => 'Remove my review';
+
+  @override
+  String get reviewNoteTitle => 'What needs fixing?';
+
+  @override
+  String get reviewNoteHint => 'Write a note for the fix';
+
+  @override
+  String reviewNoteLabel(String note) {
+    return 'Note: $note';
+  }
+
+  @override
+  String get reviewExport => 'Copy the reviews';
+
+  @override
+  String reviewExportSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count decisions to report',
+      one: '1 decision to report',
+      zero: 'Nothing to report: everything is already in the pack',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewExportDone => 'Reviews copied. Paste them to Claude: they are published with the compendium script.';
+
+  @override
+  String get reviewStatusDraft => 'Draft';
+
+  @override
+  String get reviewStatusApproved => 'Approved';
+
+  @override
+  String reviewStatusPending(String status) {
+    return '$status (to report)';
+  }
+
+  @override
+  String get reviewLoadError => 'The compendium did not load: a pack is damaged. The rest of the app works; run the compendium script again and republish.';
+
+  @override
+  String get devGroupList => 'Group list';
+
+  @override
+  String get devGroupListSubtitle => 'Who can download the private compendium content (non-SRD)';
+
+  @override
+  String get devGroupListComingSoon => 'Available once we publish together the Firestore and Storage rules and the server function (DA-CONFERMARE no. 10).';
+
+  @override
+  String get devContrast => 'Icon and contrast check';
+
+  @override
+  String get devContrastSubtitle => 'Cards, meaning colours and icons with the current style and theme';
+
+  @override
+  String get devContrastCards => 'Cards';
+
+  @override
+  String get devContrastCardTitle => 'Normal card';
+
+  @override
+  String get devContrastCardSelected => 'Selected card';
+
+  @override
+  String get devContrastCardBody => 'Description: it must stay readable over the animated background too.';
+
+  @override
+  String get devContrastMeanings => 'Meaning colours';
+
+  @override
+  String get devContrastSuccess => 'Success';
+
+  @override
+  String get devContrastError => 'Error';
+
+  @override
+  String get devContrastWarning => 'Warning';
+
+  @override
+  String get devContrastGold => 'Gold';
+
+  @override
+  String get devContrastSpells => 'Spell icons';
+
+  @override
+  String get devContrastItems => 'Game element icons';
+
+  @override
+  String get devContrastConditions => 'Condition icons';
+
+  @override
+  String get devContrastUi => 'Interface icons';
+
+  @override
+  String get groupAddHint => 'Username to add';
+
+  @override
+  String get groupAdd => 'Add';
+
+  @override
+  String groupRemove(String name) {
+    return 'Remove $name from the list';
+  }
+
+  @override
+  String get groupEmpty => 'Nobody on the list: add your group\'s usernames.';
+
+  @override
+  String get groupErrNotFound => 'This username does not exist: check the spelling (without @) and try again.';
+
+  @override
+  String get groupErrBadUsername => 'Invalid username: 3 to 20 characters, only letters, numbers and _.';
+
+  @override
+  String get groupErrNotOwner => 'Only the owner can change the list: turn developer mode on again with your account.';
+
+  @override
+  String get groupErrGeneric => 'The list was not updated, maybe because of the connection: check the internet and try again.';
+
+  @override
+  String get compItalianComing => 'Italian text coming soon. Meanwhile, here is the SRD 5.2.1 English text:';
+
+  @override
+  String get compUnofficialText => 'Unofficial translation, not from the Italian SRD (which lacks this entry).';
+
+  @override
+  String get compTextComing => 'Text coming soon.';
+
+  @override
+  String get compItalianNameMissing => 'Italian name missing';
+
+  @override
+  String get compLevel => 'Level';
+
+  @override
+  String get compCantrip => 'Cantrip';
+
+  @override
+  String get compSchool => 'School';
+
+  @override
+  String get compClasses => 'Classes';
+
+  @override
+  String get compCastingTime => 'Casting time';
+
+  @override
+  String get compRange => 'Range';
+
+  @override
+  String get compComponents => 'Components';
+
+  @override
+  String get compDuration => 'Duration';
+
+  @override
+  String get compConcentration => 'Concentration';
+
+  @override
+  String get compRitual => 'Ritual';
+
+  @override
+  String get compHigherLevels => 'At higher levels';
+
+  @override
+  String get compEffects => 'Rule effects';
+
+  @override
+  String compTypeName(String type) {
+    String _temp0 = intl.Intl.selectLogic(
+      type,
+      {
+        'spell': 'Spell',
+        'condition': 'Condition',
+        'ability': 'Ability',
+        'skill': 'Skill',
+        'damage_type': 'Damage type',
+        'coin': 'Coin',
+        'rule': 'Rule',
+        'item': 'Item',
+        'other': '$type',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ruleAbilityName(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'AST001': 'Strength',
+        'AST002': 'Dexterity',
+        'AST003': 'Constitution',
+        'AST004': 'Intelligence',
+        'AST005': 'Wisdom',
+        'AST006': 'Charisma',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ruleAbilityAbbr(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'AST001': 'STR',
+        'AST002': 'DEX',
+        'AST003': 'CON',
+        'AST004': 'INT',
+        'AST005': 'WIS',
+        'AST006': 'CHA',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ruleCoinAbbr(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'MON001': 'cp',
+        'MON002': 'sp',
+        'MON003': 'ep',
+        'MON004': 'gp',
+        'MON005': 'pp',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compAbbr => 'Abbreviation';
+
+  @override
+  String get compCoinValue => 'Value';
+
+  @override
+  String compItemCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(
+      category,
+      {
+        'container': 'Container',
+        'light': 'Light and fire',
+        'consumable': 'Consumable',
+        'focus': 'Spellcasting focus',
+        'utility': 'Gear',
+        'camp': 'Clothes and camp',
+        'other': 'Item',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compItemRarity(String rarity) {
+    String _temp0 = intl.Intl.selectLogic(
+      rarity,
+      {
+        'common': 'Common',
+        'uncommon': 'Uncommon',
+        'rare': 'Rare',
+        'veryRare': 'Very rare',
+        'legendary': 'Legendary',
+        'artifact': 'Artifact',
+        'other': '$rarity',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compItemCategoryLabel => 'Category';
+
+  @override
+  String get compItemRarityLabel => 'Rarity';
+
+  @override
+  String get compItemPrice => 'Price';
+
+  @override
+  String get compItemExchange => 'Exchange';
+
+  @override
+  String get compItemWeight => 'Weight';
+
+  @override
+  String compItemWeightFull(String weight) {
+    return '$weight (full)';
+  }
+
+  @override
+  String get compItemQuantity => 'Quantity';
+
+  @override
+  String get compItemCapacity => 'Capacity';
+
+  @override
+  String get compItemLight => 'Light';
+
+  @override
+  String compItemLightRadius(String bright, String dim) {
+    return 'bright light in a $bright radius, dim light for $dim more';
+  }
+
+  @override
+  String compItemLightCone(String bright, String dim) {
+    return 'bright light in a $bright cone, dim light for $dim more';
+  }
+
+  @override
+  String compItemHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compItemMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compItemUses => 'Uses';
+
+  @override
+  String get compItemConsumable => 'Consumable';
+
+  @override
+  String get compItemAttunement => 'Requires attunement';
+
+  @override
+  String get compItemFocusFor => 'Focus for';
+
+  @override
+  String compUpTo(String value) {
+    return 'Up to $value';
+  }
+
+  @override
+  String compOver(String value) {
+    return 'Over $value';
+  }
+
+  @override
+  String get compNoWeight => 'Weightless';
+
+  @override
+  String get compItemUseLight => 'Light it';
+
+  @override
+  String get compItemUseConsume => 'Use';
+
+  @override
+  String get compItemUseCharge => 'Use a charge';
+
+  @override
+  String get compItemUseSoon => 'Using up an item or spending a charge will come with the character sheet inventory: the scribes are working on it.';
+
+  @override
+  String get compItemAddInventory => 'Add to inventory';
+
+  @override
+  String get compItemInventorySoon => 'The inventory will come with the character sheet: the scribes are working on it.';
+
+  @override
+  String compLightTitle(String name) {
+    return '$name: lit';
+  }
+
+  @override
+  String compLightLeft(String time) {
+    return 'Time left: $time';
+  }
+
+  @override
+  String get compLightReminder => 'Almost out.';
+
+  @override
+  String get compLightOut => 'It has gone out.';
+
+  @override
+  String get compLightPass => '10 minutes pass';
+
+  @override
+  String get compLightManual => 'Time is counted by hand: the DM decides how much passes. The counter is not saved.';
+
+  @override
+  String get compClose => 'Close';
+
+  @override
+  String get compRuleSource => 'Source';
+
+  @override
+  String compRuleSourcePage(int page) {
+    return 'SRD 5.2.1, p. $page';
+  }
+
+  @override
+  String get compRuleFolder => 'Engine folder';
+
+  @override
+  String get compRuleTest => 'Linked test';
+
+  @override
+  String get compYes => 'Yes';
+
+  @override
+  String get compNo => 'No';
+
+  @override
+  String get compRangeSelf => 'Self';
+
+  @override
+  String get compRangeTouch => 'Touch';
+
+  @override
+  String get compRangeSpecial => 'Special';
+
+  @override
+  String get compActionAction => 'Action';
+
+  @override
+  String get compActionBonus => 'Bonus action';
+
+  @override
+  String get compActionReaction => 'Reaction';
+
+  @override
+  String compVersion(String id, int version) {
+    return '$id · version $version';
+  }
+
+  @override
+  String compFactLabel(String label) {
+    return '$label: ';
+  }
+
+  @override
+  String compSchoolName(String school) {
+    String _temp0 = intl.Intl.selectLogic(
+      school,
+      {
+        'abjuration': 'Abjuration',
+        'conjuration': 'Conjuration',
+        'divination': 'Divination',
+        'enchantment': 'Enchantment',
+        'evocation': 'Evocation',
+        'illusion': 'Illusion',
+        'necromancy': 'Necromancy',
+        'transmutation': 'Transmutation',
+        'other': '$school',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compClassName(String cls) {
+    String _temp0 = intl.Intl.selectLogic(
+      cls,
+      {
+        'barbarian': 'Barbarian',
+        'bard': 'Bard',
+        'cleric': 'Cleric',
+        'druid': 'Druid',
+        'fighter': 'Fighter',
+        'monk': 'Monk',
+        'paladin': 'Paladin',
+        'ranger': 'Ranger',
+        'rogue': 'Rogue',
+        'sorcerer': 'Sorcerer',
+        'warlock': 'Warlock',
+        'wizard': 'Wizard',
+        'other': '$cls',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compSearchHint => 'Search the whole compendium (IT / EN)';
+
+  @override
+  String get compSearchEmpty => 'No entry found. Try the English name or fewer letters.';
+
+  @override
+  String get compLoadError => 'The compendium didn\'t load: a pack is damaged or missing. Close and reopen the app; if it stays like this, report it from Information.';
+
+  @override
+  String get compRecent => 'Recently opened';
+
+  @override
+  String compCategoryName(String category) {
+    String _temp0 = intl.Intl.selectLogic(
+      category,
+      {
+        'spells': 'Spells',
+        'items': 'Items',
+        'conditions': 'Conditions',
+        'classes': 'Classes',
+        'species': 'Species',
+        'backgrounds': 'Backgrounds',
+        'feats': 'Feats',
+        'monsters': 'Monsters',
+        'rules': 'Rules',
+        'other': '$category',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compEntries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compCategoryCount(int count, String sort) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return '$_temp0 · sorted by $sort';
+  }
+
+  @override
+  String compLevelShort(int level) {
+    return 'Lv. $level';
+  }
+
+  @override
+  String get compNew => 'NEW';
+
+  @override
+  String get compFavorite => 'Favourite';
+
+  @override
+  String get compFavoriteOn => 'My pick';
+
+  @override
+  String get compMoreFilters => 'More filters';
+
+  @override
+  String compMoreFiltersCount(int count) {
+    return 'More filters ($count)';
+  }
+
+  @override
+  String get compClearFilters => 'Clear filters';
+
+  @override
+  String get compDone => 'Done';
+
+  @override
+  String compSortName(String sort) {
+    String _temp0 = intl.Intl.selectLogic(
+      sort,
+      {
+        'name': 'name',
+        'level': 'level',
+        'school': 'school',
+        'recent': 'recently opened',
+        'favoritesFirst': 'favourites first',
+        'other': '$sort',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compSortBy(String sort) {
+    return 'Sort: $sort';
+  }
+
+  @override
+  String get compViewList => 'Switch to list';
+
+  @override
+  String get compViewGrid => 'Switch to cards';
+
+  @override
+  String compSearchIn(String category) {
+    return 'Search in $category';
+  }
+
+  @override
+  String get compSearchClose => 'Close search';
+
+  @override
+  String get compFilters => 'Filters';
+
+  @override
+  String compFiltersActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filters, $count active',
+      one: 'Filters, 1 active',
+      zero: 'Filters',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compSortTitle => 'Sort';
+
+  @override
+  String get compMoreActions => 'More actions: sort and view';
+
+  @override
+  String get compTabRecommended => 'Recommended';
+
+  @override
+  String compTabRecommendedFor(String cls) {
+    return 'Recommended for $cls';
+  }
+
+  @override
+  String get compTabMine => 'My picks';
+
+  @override
+  String get compTabAll => 'All';
+
+  @override
+  String get compEmptyChooseClass => 'Choose a class with the Class filter: the spells recommended for it appear here.';
+
+  @override
+  String get compEmptyFavorites => 'No favourites yet: open a card and tap Favourite.';
+
+  @override
+  String get compEmptyFilters => 'No entry matches these filters.';
+
+  @override
+  String get compAddToCharacter => 'Add to character';
+
+  @override
+  String get compAddToCharacterSoon => 'Adding to a character will come with characters: the scribes are working on it.';
+
+  @override
+  String get compPrevious => 'Previous entry';
+
+  @override
+  String get compNext => 'Next entry';
+
+  @override
+  String compCloseSwipe(int current, int total) {
+    return 'Close · $current of $total';
+  }
+
+  @override
+  String get compChanged2014 => 'Changed from 2014';
+
+  @override
+  String homePlaceName(String place) {
+    String _temp0 = intl.Intl.selectLogic(
+      place,
+      {
+        'tower': 'Tower',
+        'library': 'Library',
+        'tavern': 'Tavern',
+        'table': 'Table',
+        'other': '$place',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homePlacePage(String place) {
+    String _temp0 = intl.Intl.selectLogic(
+      place,
+      {
+        'tower': 'Settings',
+        'library': 'Compendium',
+        'tavern': 'Characters',
+        'table': 'Campaigns',
+        'other': '$place',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homePlaceSpoken(String name, String page) {
+    return '$name: open $page';
+  }
+
+  @override
+  String homeAvatarSpoken(String name) {
+    return '$name: open characters';
+  }
+
+  @override
+  String get homeNoCharacter => 'No active character';
+
+  @override
+  String get homeDmNotices => 'DM notices';
+
+  @override
+  String get homeDmNoticesSoon => 'DM notices will arrive together with campaigns.';
+
+  @override
+  String get homeNextSession => 'Next session';
+
+  @override
+  String get homeComingSoon => 'Coming soon';
+
+  @override
+  String get homeNextSessionSoon => 'Comes with campaigns';
+
+  @override
+  String get homeContinue => 'Continue';
+
+  @override
+  String get homeContinueNone => 'Nothing yet';
+
+  @override
+  String get homeCharactersSoon => 'The character sheet is coming soon: here you will see your active hero, with hit points and level.';
+
+  @override
+  String get devModeTurnOff => 'Turn off developer mode';
+
+  @override
+  String get devModeTurnOffSubtitle => 'It also turns off when the app restarts';
+
+  @override
+  String get faqQ1 => 'What is AtlasLantern?';
+
+  @override
+  String get faqA1 => 'An app to create and manage D&D 2024 characters and campaigns. It helps the table with rules and math, but the game and the decisions stay with you and the DM.';
+
+  @override
+  String get faqQ2 => 'Is it free?';
+
+  @override
+  String get faqA2 => 'Yes. No ads and no subscriptions.';
+
+  @override
+  String get faqQ3 => 'Does it use artificial intelligence?';
+
+  @override
+  String get faqA3 => 'No. No generated texts, images or stories: everything is written by hand or computed with the rules.';
+
+  @override
+  String get faqQ4 => 'Is it an official D&D product?';
+
+  @override
+  String get faqA4 => 'No. AtlasLantern uses the System Reference Document 5.2 (CC-BY-4.0 license) and is not affiliated with Wizards of the Coast.';
+
+  @override
+  String get faqQ5 => 'Can I use my real dice?';
+
+  @override
+  String get faqA5 => 'Yes. In Gameplay choose \"Manual\": when you tap \"Roll\" a box opens where you type the number you rolled.';
+
+  @override
+  String get faqQ6 => 'Where is my data stored?';
+
+  @override
+  String get faqA6 => 'Account, profile and preferences on Google Firebase, in the European Union; navigation, vibration, sounds and roll history only on this device. You\'ll find a summary in Data and privacy, where you can also export them.';
+
+  @override
+  String get faqQ7 => 'Does it work offline?';
+
+  @override
+  String get faqA7 => 'Partly: choices and dice yes; sign-in and profile need a connection. The offline compendium will come later.';
+
+  @override
+  String get faqQ8 => 'How do I change language, theme or font?';
+
+  @override
+  String get faqA8 => 'In Settings: Language for language and units, Appearance for theme and texture, Accessibility for the Lexend font, colors and contrast.';
+
+  @override
+  String get faqQ9 => 'How do I delete my account?';
+
+  @override
+  String get faqA9 => 'Tower (Settings) > Account > Delete account. Profile, username and portrait are deleted.';
+
+  @override
+  String get faqQ10 => 'How do I report a problem?';
+
+  @override
+  String get faqA10 => 'Tower (Settings) > Information > Report a problem: write what happened and an email for us is prepared.';
+
+  @override
+  String get faqQ11 => 'I changed the theme but the app stayed the same: why?';
+
+  @override
+  String get faqA11 => 'In Appearance and Accessibility your choices first change only the preview: press «Confirm» to apply them, «Cancel» to go back.';
+
+  @override
+  String get faqQ12 => 'The verification email doesn\'t arrive: what should I do?';
+
+  @override
+  String get faqA12 => 'Check the address shown on the verification page and look in your spam folder. If the address is wrong press «Change it»; otherwise «Resend email». If an error appears, the code in the box helps us understand.';
+
+  @override
+  String get faqQ13 => 'How do I turn off vibration, or only some vibrations?';
+
+  @override
+  String get faqA13 => 'Tower (Settings) > Notifications > Vibration: one switch for all and one for each type (critical, failure, damage, buttons), with «Try» to feel them. The same for Sounds, off by default.';
+
+  @override
+  String get faqQ14 => 'Why do I find my theme on another device?';
+
+  @override
+  String get faqA14 => 'Language, appearance, accessibility, gameplay, alerts and dice mode are saved to your account: when you sign in on another device you find them there. Navigation, vibration, sounds and roll history stay on each device instead, because they depend on the screen or the phone.';
+
+  @override
+  String get faqQ15 => 'What changes with colour blindness or high contrast?';
+
+  @override
+  String get faqA15 => 'Colour blindness changes the colours that carry a meaning (success, error, warning) and those of buttons, switches and fields; achromatopsia removes all colours. High contrast makes secondary texts and borders stronger. Symbols always stay next to the colours. Images uploaded from outside (maps, portraits) are not changed.';
+
+  @override
+  String get faqQ16 => 'Why does the website use reCAPTCHA?';
+
+  @override
+  String get faqA16 => 'It is used by Firebase App Check: it invisibly checks that requests really come from Atlas and not from copied programs. It never asks you to solve an \"I\'m not a robot\" test and has nothing to do with your game data.';
+
+  @override
+  String get privacyWebOpenApp => 'Open AtlasLantern';
+
+  @override
+  String get legalOpenPublic => 'Open the public version';
+
+  @override
+  String get faqQ17 => 'Can I read the privacy notice without an account?';
+
+  @override
+  String get faqA17 => 'Yes: it is public at atlaslantern.web.app/privacy, in Italian and English. It is the same one you find in Tower (Settings) > Data and privacy.';
+
+  @override
+  String get faqQ18 => 'Where do I find spells and conditions?';
+
+  @override
+  String get faqA18 => 'The compendium holds the 339 spells and 15 conditions of the SRD 5.2.1, with the official Italian and English text, even offline. Search by our name, the SRD name or the English name.';
+
+  @override
+  String get faqQ19 => 'Can I give the app the style of my class?';
+
+  @override
+  String get faqA19 => 'Yes: Tower (Settings) > Appearance > Style. Besides Stone and Parchment there are styles for the 12 classes, each with its own animated background and colour, in dark and light theme. The style applies to the whole app and follows your account; it never changes by itself with your character. With \"Reduce motion\" the background stays still, and colour-vision and high-contrast settings always come first.';
+
+  @override
+  String get faqQ20 => 'Why are spell icons dark blue in the light theme?';
+
+  @override
+  String get faqA20 => 'The icons are drawn light for the dark theme: on a light background they would be hard to see. In the light theme the app uses a second version of the same icon, with the white parts in night blue and slightly darker colours. The drawing and its meaning stay the same.';
+
+  @override
+  String get faqQ21 => 'Does the animated background slow down my phone?';
+
+  @override
+  String get faqA21 => 'No: the scenes are light and redraw at most 30 times per second. If the phone struggles, the scene simplifies itself and moves less often, but the app stays smooth. With \"Reduce motion\" the background stays still.';
+
+  @override
+  String get faqQ22 => 'Why do cards now have a solid background?';
+
+  @override
+  String get faqA22 => 'For easier reading: main texts reach at least the highest recommended contrast (AAA, 7:1) in every style, in dark and light theme. The animated background stays visible between cards.';
+
+  @override
+  String get faqQ23 => 'Who is Lucien?';
+
+  @override
+  String get faqA23 => 'Lucien is Atlas\'s mascot: he welcomes you with a short guide the first time you open the app and now and then leaves a tip, only once. He doesn\'t play for you and doesn\'t write anything of his own: his texts are fixed. You can turn tips off in Tower (Settings) > Gameplay and see the guide again in Tower > Information.';
+
+  @override
+  String get faqQ24 => 'How does the compendium work?';
+
+  @override
+  String get faqA24 => 'From the Library you search the whole compendium (in English too) or open a category. Cards have the colour of their school and its name written on them; you can filter, sort and switch to a list. Tap a card to open it and swipe for the next one. With Favourite you\'ll find it in \"My picks\"; your choices follow you on your other devices. NEW marks new or changed entries you haven\'t opened yet. Entries appear once they\'ve been checked: the others are \"coming soon\".';
+
+  @override
+  String get faqQ25 => 'How do I use the Map?';
+
+  @override
+  String get faqA25 => 'The Map is the main page. Each place opens a part of the app: the Tavern your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The same places are in the navigation bar. Tap the place or its name. At the top you find your portrait, the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Tower (Settings) > Appearance > \"Map as a list\".';
+
+  @override
+  String get faqQ26 => 'Why can some spells be found under another name too?';
+
+  @override
+  String get faqA26 => 'We use our own Italian name, but the official SRD 5.2.1 text sometimes uses a different one (for example Piccolo rifugio, called \"Capanna\" in the Italian SRD). You can search with either name, and with the English one too: you always find the same entry.';
+
+  @override
+  String get faqQ27 => 'Why are the sections named after places (Tavern, Table, Library, Tower)?';
+
+  @override
+  String get faqA27 => 'They are the places on the Map of Atlas: the Tavern is your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The bar and the title of each page use the same name, with the function next to it (for example \"Tower · Settings\"). The screen reader always reads both names.';
+
+  @override
+  String get faqQ28 => 'Does Lucien also explain single pages?';
+
+  @override
+  String get faqA28 => 'Yes. The first time you open a page with a guide (for now the Library), Lucien explains it in a few steps and lights up the part he is talking about. \"Skip\" closes it until the next time you open the app, \"Don\'t show again\" turns it off. To see it again tap the \"?\" at the top. Guides don\'t appear if you turn tips off in Tower (Settings) > Gameplay, and they come back with \"Restore tips\".';
+
+  @override
+  String get faqQ29 => 'What changes when I pick a class style?';
+
+  @override
+  String get faqA29 => 'You pick it in Tower (Settings) > Appearance > Style. Each class has its own background (for example velvet for the Warlock, metal for the Fighter), decorated borders on the sides of the page, its big symbol at the top of the main pages and a glow in its colour when you tap the main buttons. Texts always stay on solid, easy-to-read cards. With \"Reduce animations\" the symbol stays still and the glow does not appear. The Bard stays as it was.';
+
+  @override
+  String get achievementsTitle => 'Achievements';
+
+  @override
+  String get achievementsSubtitle => 'Just for memories: no rewards, no deadlines.';
+
+  @override
+  String get achievementsProfileSubtitle => 'Your memories at the table';
+
+  @override
+  String get achievementsOffNote => 'Achievement notices are off: turn them back on in Tower > Gameplay. Achievements are still recorded.';
+
+  @override
+  String get achievementsSwitch => 'Achievement notices';
+
+  @override
+  String get achievementsSwitchSubtitle => 'Lucien tells you when you earn one';
+
+  @override
+  String get achievementNoticeLabel => 'Achievement';
+
+  @override
+  String achievementGotOn(String date) {
+    return 'Earned on $date';
+  }
+
+  @override
+  String get achievementGot => 'Earned';
+
+  @override
+  String get achievementNotYet => 'Not yet';
+
+  @override
+  String achievementProgress(int done, int goal) {
+    return '$done of $goal';
+  }
+
+  @override
+  String get achFirstNat20 => 'First natural 20';
+
+  @override
+  String get achFirstNat20Desc => 'Roll a 20 on the d20, before modifiers';
+
+  @override
+  String get achBookworm => 'Bookworm';
+
+  @override
+  String get achBookwormDesc => 'Open 50 compendium entries';
+
+  @override
+  String get achGuideDone => 'Guide completed';
+
+  @override
+  String get achGuideDoneDesc => 'Reach the end of Lucien\'s guide';
+
+  @override
+  String get achFirstSession => 'First session';
+
+  @override
+  String get achFirstSessionDesc => 'Play the first session of a campaign';
+
+  @override
+  String get achHeroBorn => 'A hero is born';
+
+  @override
+  String get achHeroBornDesc => 'Create your first character';
+
+  @override
+  String get achCloseCall => 'Close call';
+
+  @override
+  String get achCloseCallDesc => 'Succeed on 3 death saving throws';
+
+  @override
+  String get achVeteran => 'Table veteran';
+
+  @override
+  String get achVeteranDesc => 'Play 10 sessions';
+
+  @override
+  String get faqQ30 => 'What are achievements?';
+
+  @override
+  String get faqA30 => 'Small memories of your games, with no rewards or deadlines: for example your first natural 20 or 50 compendium entries opened. You find them in Tower (Settings) > Profile > Achievements; when you earn one, Lucien announces it from the top. Notices can be turned off in Tower > Gameplay. They stay only on this device. The ones marked \"coming soon\" will be available when characters and campaigns arrive.';
+
+  @override
+  String get faqLucienOpen1 => 'Ah, a sensible question.';
+
+  @override
+  String get faqLucienOpen2 => 'Let me keep it short.';
+
+  @override
+  String get faqLucienOpen3 => 'Good question, adventurer.';
+
+  @override
+  String get faqLucienOpen4 => 'I know, I know. Listen.';
+
+  @override
+  String faqLucienPart(int n, int total) {
+    return '$n of $total';
+  }
+
+  @override
+  String get faqQ31 => 'Why does Lucien give the answers?';
+
+  @override
+  String get faqA31 => 'To make them easier to read: the text appears a little at a time, as if he were speaking. Tap once to see it all and again to close; long answers are split into parts with \"Next\". The answers are always the ones we wrote. With \"Reduce animations\" the whole text appears at once.';
+
+  @override
+  String get faqQ32 => 'What\'s in Rules, in the Library?';
+
+  @override
+  String get faqA32 => 'The basics of the game from the SRD 5.2.1: the six abilities (with their abbreviation, e.g. STR · Strength), the 18 skills with their ability, the 13 damage types and the 5 coins with their value. Each damage type has its own colour and symbol, so you can tell them apart even without telling colours apart. They appear once the owner has approved them in the review.';
+
+  @override
+  String get faqQ33 => 'How does Atlas do the rules maths?';
+
+  @override
+  String get faqA33 => 'Every game rule has its own code (e.g. REG002 = ability modifier), its own file in the program and an automatic test that checks the SRD 5.2.1 example. In the Library, Rules section, every rule shows its formula, an example and the SRD page. Atlas warns but doesn\'t decide: the GM always has the final say.';
+
+  @override
+  String get faqQ34 => 'Why are some Library entries not visible yet?';
+
+  @override
+  String get faqA34 => 'Every new entry (rules, items…) starts as a draft: the owner checks it in the Review and approves it. Only after approval does it appear for everyone, with the next site update. Approvals already published are never lost, not even when changing device.';
+
+  @override
+  String get faqQ35 => 'What do the frame colours of items mean?';
+
+  @override
+  String get faqA35 => 'Mundane items use the colour of their category (containers, light and fire, consumables, foci, gear, clothes and camp); magic items use the colour of their rarity, from common to artifact. The category or rarity name is always written on the card, so you never need the colour to tell them apart. Price and weight come from the rules: weight follows the unit chosen in Settings > Language.';
+
+  @override
+  String get faqQ36 => 'What stays on the device when I sign out?';
+
+  @override
+  String get faqA36 => 'Nothing: when you sign out or delete your account, the app erases everything it had saved on that device (preferences, favourites, recently opened, achievements, roll history, cached images) and starts fresh. Whoever signs in next with another account sees nothing of yours. The choices saved on your account come back the next time you sign in.';
+
+  @override
+  String get faqQ37 => 'Why does Lucien sometimes become see-through during the guide?';
+
+  @override
+  String get faqA37 => 'During the guide Lucien always stays at the bottom left and the bubble goes where it does not cover what is highlighted. If in a step Lucien would cover a highlighted part (for example an item of the bottom bar on a phone), he becomes see-through for that step, so you can see what he is talking about. Long News arrive in parts with \"Next\" and the bubble never leaves the screen.';
+
+  @override
+  String get motionAskText => 'Your device asks for less motion. Shall I reduce animations here too? You can change your mind any time in Tower > Appearance > Reduce motion.';
+
+  @override
+  String get motionAskYes => 'Yes, reduce them';
+
+  @override
+  String get motionAskNo => 'No, keep them';
+
+  @override
+  String get faqQ38 => 'Why did Lucien ask me about animations?';
+
+  @override
+  String get faqA38 => 'Your device or browser asks for reduced motion (sometimes it is on without you knowing, for example with power saving). Lucien asks only once: \"Yes\" turns on Reduce motion in the app, \"No\" leaves everything as it is. From then on only the switch in Tower > Appearance decides.';
+
+  @override
+  String get faqQ39 => 'Why do Stealth and Survival say \"unofficial translation\"?';
+
+  @override
+  String get faqA39 => 'The Italian System Reference Document 5.2.1 does not contain the example uses of these two skills: they are missing from its table. So that they are not left in English, we translated them ourselves from the English SRD, and we say so on the card and in the Credits. All other entries use the official text.';
+
+  @override
+  String get faqQ40 => 'How do I search for an entry inside a Library section?';
+
+  @override
+  String get faqA40 => 'In each section (Spells, Items, Rules…) tap the magnifying glass at the top: the field takes the place of the title. Type the Italian or English name, even without capitals or accents: the list updates as you type, together with the chosen filters and sorting, even offline. The x closes the search. The small number on the Filters icon tells you how many filters are active; below the header you see them and can remove them with \"Clear filters\". On phones, if there is not enough room, Sort and cards/list are in the three-dot menu.';
+
+  @override
+  String get mascotName => 'Lucien';
+
+  @override
+  String get mascotLabel => 'Lucien, Atlas\'s mascot';
+
+  @override
+  String get guideStep1 => 'Welcome to Atlas. I\'m Lucien Vael, warlock by trade and, from today, your guide.';
+
+  @override
+  String get guideStep2 => 'This is the map of Atlas. The Tavern takes you to your characters, the Table to your campaigns. You\'ll find the same places in the bar. No rush, they won\'t run away.';
+
+  @override
+  String get guideStep3 => 'In the Library you\'ll find the 2024 rules. In the Tower you choose the look, the language and how to roll dice. At the top, \"Continue\" reopens the last page.';
+
+  @override
+  String get guideStep4 => 'I\'ll come back when needed. To see this guide again: Settings > Information.';
+
+  @override
+  String get pageGuideSkip => 'Skip';
+
+  @override
+  String get pageGuideNever => 'Don\'t show again';
+
+  @override
+  String get pageGuideReplay => 'See this page\'s guide again';
+
+  @override
+  String get pageGuideDone => 'Got it';
+
+  @override
+  String get libraryGuide1 => 'From here you search the whole Library: Italian, English or SRD name, even with a typo or two.';
+
+  @override
+  String get libraryGuide2 => 'Each tile is a section, with its number of entries. Where it says \"Coming soon\" the shelves are still empty.';
+
+  @override
+  String guideStepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get guideSkip => 'Skip the guide';
+
+  @override
+  String get guideNext => 'Next';
+
+  @override
+  String get guideStart => 'Let\'s start';
+
+  @override
+  String get tipGotIt => 'Got it';
+
+  @override
+  String get tipSettings => 'Here you set everything up: look, language, dice and account. Search for an item with the field at the top.';
+
+  @override
+  String get tipDice => 'Try a roll below: you can roll your real dice and type the result, or let the app roll.';
+
+  @override
+  String get lucienTips => 'Lucien\'s tips';
+
+  @override
+  String get lucienTipsSubtitle => 'Small help bubbles, each shown only once';
+
+  @override
+  String get lucienTipsReset => 'Restore tips';
+
+  @override
+  String get lucienTipsResetSubtitle => 'Brings back all the tips you already closed';
+
+  @override
+  String get lucienTipsResetDone => 'Done: Lucien\'s tips will come back, once each.';
+
+  @override
+  String get infoLucienGuide => 'Lucien\'s guide';
+
+  @override
+  String get infoLucienGuideSubtitle => 'See the short first-launch guide again';
+
+  @override
+  String get devMascot => 'Lucien test';
+
+  @override
+  String get devMascotSubtitle => 'The 15 expressions, the speech bubble and the effects';
+
+  @override
+  String get devMascotLive => 'Eyelids and mouth (experimental)';
+
+  @override
+  String get devMascotLiveSubtitle => 'Drawn over the image; only on some expressions';
+
+  @override
+  String get devMascotTalk => 'Talk';
+
+  @override
+  String get devMascotTalkSubtitle => 'Moves the experimental mouth';
+
+  @override
   String whatsNewTitle(String version) {
     return 'What\'s new in $version';
   }
@@ -471,13 +2459,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsNewClose => 'Onward!';
 
   @override
-  String get privacyPolicyBody => 'AtlasLantern privacy notice (2 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by Tommaso Dal Santo (AtlasLantern), the data controller. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, or Google).\n• Your username and the date your profile was created.\n• The portrait you choose to upload, if any (resized by the app, at most 1 MB).\nOn your device only: language, appearance choices, dice mode, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Storage, Hosting). Google may keep technical logs (for example the IP address) to run the service. Data location: European Union — profile and username in Firestore region eur3 (Europe), portraits in Cloud Storage region europe-west1 (Belgium).\n\nWhy we use it\nTo let you sign in and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. You can delete it from Settings > Account: your profile, username and portrait are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.';
+  String get newsIntro => 'I\'ve just leafed through the workshop ledger. Here\'s what changed:';
+
+  @override
+  String get newsSkip => 'Skip';
+
+  @override
+  String get privacyPolicyBody => 'AtlasLantern privacy notice (updated 7 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by Tommaso Dal Santo (AtlasLantern), the data controller. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, Google or Discord). If you use Discord we only keep the link between your Discord ID and your account.\n• Your username and the date your profile was created.\n• The portrait you choose to upload, if any (resized by the app, at most 1 MB).\n• Your app preferences (language, appearance, accessibility, gameplay, alerts, dice mode), so you find them on every device.\nOn your device only: navigation, vibration, sounds, roll history, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Storage, Hosting and server functions in europe-west1, Belgium). On the website we use Google reCAPTCHA Enterprise (Firebase App Check) to block automated requests: Google receives technical data about the browser and device, with no \"I\'m not a robot\" test. Google may keep technical logs (for example the IP address) to run the service. Data location: European Union — profile and username in Firestore region eur3 (Europe), portraits in Cloud Storage region europe-west1 (Belgium).\n\nWhy we use it\nTo let you sign in, to protect the service from abuse and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. You can delete it from Settings > Account: your profile, username, preferences, portrait and Discord link are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.';
 
   @override
   String get commonContinue => 'Continue';
 
   @override
   String get commonRetry => 'Try again';
+
+  @override
+  String get commonLoading => 'Loading';
+
+  @override
+  String get appearanceHomeList => 'Map as a list';
+
+  @override
+  String get appearanceHomeListSubtitle => 'The Map places as cards, without the drawing';
 
   @override
   String get commonExit => 'Leave';
@@ -491,19 +2494,47 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get navHome => 'Home';
+  String get navHome => 'Map';
 
   @override
-  String get navCharacters => 'Characters';
+  String get navCharacters => 'Tavern';
 
   @override
-  String get navCampaigns => 'Campaigns';
+  String get navCampaigns => 'Table';
 
   @override
-  String get navCompendium => 'Compendium';
+  String get navCompendium => 'Library';
 
   @override
-  String get navSettings => 'Settings';
+  String get navSettings => 'Tower';
+
+  @override
+  String get navHomePage => 'main page';
+
+  @override
+  String get navCharactersPage => 'Characters';
+
+  @override
+  String get navCampaignsPage => 'Campaigns';
+
+  @override
+  String get navCompendiumPage => '2024 rules compendium';
+
+  @override
+  String get navSettingsPage => 'Settings';
+
+  @override
+  String navSpoken(String place, String page) {
+    return '$place, $page';
+  }
+
+  @override
+  String navPageTitle(String place, String page) {
+    return '$place · $page';
+  }
+
+  @override
+  String get appMotto => 'Light the lantern: adventure awaits.';
 
   @override
   String get authWelcomeBack => 'Welcome back';
@@ -567,6 +2598,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authErrorFillAll => 'Some fields are empty: fill in username, email and both passwords.';
+
+  @override
+  String get authErrorFieldEmpty => 'Fill in this field.';
 
   @override
   String get authErrorPasswordsMismatch => 'The two passwords are different: type the same one twice.';
@@ -639,7 +2673,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verifyTitle => 'Verify your email address';
 
   @override
-  String get verifyBody => 'We have sent a verification email to your address.\n\nOpen it and confirm your account before entering the Tavern.';
+  String verifySentTo(String email) {
+    return 'We sent an email to $email.';
+  }
+
+  @override
+  String get verifyWrongAddress => 'Wrong address? Change it';
+
+  @override
+  String get verifyChangeTitle => 'Change email address';
+
+  @override
+  String get verifySignInAgain => 'Your address has changed: sign in again with the new email.';
+
+  @override
+  String get verifyBody => 'Open it and confirm your account before entering the Tavern. If you can\'t find it, check your spam folder too.';
 
   @override
   String get verifyDone => 'I have verified it';
@@ -718,10 +2766,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get diceTestNaturalResult => 'Natural result';
+  String get languageIntro => 'Choose the language of AtlasLantern: it applies to the whole app and to the emails we send you.';
 
   @override
-  String get languageIntro => 'Choose the language of AtlasLantern. Your choice is kept on this device.';
+  String get languageSearchHint => 'Search a language';
+
+  @override
+  String get languageNoResults => 'No language found.';
 
   @override
   String languageName(String languageCode) {

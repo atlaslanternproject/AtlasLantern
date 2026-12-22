@@ -1,10 +1,12 @@
 // Test di Aspetto: valori ammessi, salvataggio/lettura all'avvio, e la pagina
 // che cambia davvero carattere (Lexend) e dimensione del testo dell'app.
 // Se fallisce: domain/appearance_settings.dart, provider/appearance_provider.dart,
-// pages/appearance_settings_page.dart, app/app.dart.
+// pages/appearance_settings_page.dart,
+// pages/accessibility_settings_page.dart, app/app.dart.
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
 import 'package:atlaslantern_flutter/features/settings/data/local_settings_storage.dart';
 import 'package:atlaslantern_flutter/features/settings/domain/appearance_settings.dart';
+import 'package:atlaslantern_flutter/features/settings/presentation/pages/accessibility_settings_page.dart';
 import 'package:atlaslantern_flutter/features/settings/presentation/pages/appearance_settings_page.dart';
 import 'package:atlaslantern_flutter/features/settings/provider/appearance_provider.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
@@ -62,7 +64,11 @@ void main() {
           home: Builder(builder: (context) {
             scale = MediaQuery.textScalerOf(context).scale(10) / 10;
             font = Theme.of(context).textTheme.bodyMedium?.fontFamily;
-            return const AppearanceSettingsPage();
+            // Lexend è in Accessibilità, la dimensione del testo in Aspetto.
+            return Column(children: const [
+              Expanded(child: AccessibilitySettingsPage()),
+              Expanded(child: AppearanceSettingsPage()),
+            ]);
           }),
         );
       }),
@@ -71,13 +77,27 @@ void main() {
     expect(scale, 1.0);
     expect(font, isNot('Lexend'));
 
-    await tester.tap(find.byType(Switch));
+    // 04/12/2026: le scelte cambiano solo l'anteprima; l'app cambia con Conferma.
+    // Primo interruttore = Lexend (Accessibilità, in alto).
+    await tester.tap(find.byType(Switch).first);
+    await tester.pumpAndSettle();
+    expect(font, isNot('Lexend'));
+    await tester.tap(find.text('Conferma').first);
     await tester.pumpAndSettle();
     expect(font, 'Lexend');
 
     await tester.tap(find.text('Dimensione del testo'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('130 %').last);
+    await tester.pumpAndSettle();
+    expect(scale, 1.0);
+    // Annulla: la bozza torna com'era, l'app non cambia.
+    await tester.tap(find.text('Annulla').last);
+    await tester.pumpAndSettle();
+    expect(scale, 1.0);
+    await tester.tap(find.text('130 %').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Conferma').last);
     await tester.pumpAndSettle();
     expect(scale, closeTo(1.3, 0.001));
   });

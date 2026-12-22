@@ -4,7 +4,7 @@
       "android": {
         "default": {
           "projectId": "atlaslantern-533e8",
-          "appId": "1:960894262813:android:699928efbb7cc7e101b0f4",
+          "appId": "1:960894262813:android:08fd23b2c4fa318d01b0f4",
           "fileOutput": "android/app/google-services.json"
         }
       },
@@ -12,7 +12,7 @@
         "lib/firebase_options.dart": {
           "projectId": "atlaslantern-533e8",
           "configurations": {
-            "android": "1:960894262813:android:699928efbb7cc7e101b0f4",
+            "android": "1:960894262813:android:08fd23b2c4fa318d01b0f4",
             "ios": "1:960894262813:ios:dbe4c9e776813d5901b0f4",
             "macos": "1:960894262813:ios:dbe4c9e776813d5901b0f4",
             "web": "1:960894262813:web:ac0c847365e399f401b0f4",
@@ -28,6 +28,18 @@
   "storage": {
     "rules": "storage.rules"
   },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "test",
+        "firebase-debug.log"
+      ]
+    }
+  ],
   "hosting": {
     "site": "atlaslantern",
     "public": "build/web",
@@ -38,6 +50,10 @@
     ],
     "rewrites": [
       {
+        "source": "/privacy",
+        "destination": "/privacy/index.html"
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }
@@ -45,15 +61,30 @@
     "headers": [
       {
         "source": "/",
-        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       },
       {
         "source": "**/*.@(html|js|mjs|json|wasm)",
-        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       },
       {
         "source": "**/*.@(png|jpg|jpeg|gif|webp|ico|svg|ttf|otf|woff|woff2|glb)",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
       }
     ]
   }

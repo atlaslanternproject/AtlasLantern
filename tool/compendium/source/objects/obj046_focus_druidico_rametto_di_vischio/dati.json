@@ -1,0 +1,18 @@
+{
+ "id": "OBJ046",
+ "slug": "item.druidic_focus_sprig_of_mistletoe",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "focus",
+  "priceCp": 100,
+  "weightLb": 0,
+  "consumable": false,
+  "attunement": false,
+  "focusFor": [
+   "druid",
+   "ranger"
+  ]
+ },
+ "links": []
+}

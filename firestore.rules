@@ -5,7 +5,8 @@
 // (3-20 caratteri, solo lettere senza accenti, numeri e _; maiuscole = minuscole; uno per utente).
 // Nome e profilo si creano/cambiano/cancellano INSIEME in un'unica operazione (batch):
 // per questo si usano getAfter() / existsAfter() (stato DOPO l'operazione).
-// S13 (02/12/2026, DA PUBBLICARE solo con ok): cambio username ed eliminazione dell'account.
+// S13 (02/12/2026, pubblicate): cambio username ed eliminazione dell'account.
+// V2 (03/12/2026, DA PUBBLICARE solo con ok): bio, email allineata, impostazioni sull'account.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -47,6 +48,28 @@ service cloud.firestore {
         && (request.resource.data.usernameLower == resource.data.usernameLower
             || !existsAfter(docPath('usernames', resource.data.usernameLower)));
 
+      // V2 (03/12/2026, DA PUBBLICARE solo con ok) - biografia del profilo:
+      // cambia SOLO "bio", testo di massimo 150 caratteri (come l'app).
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bio'])
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 150;
+
+      // V2 - email del profilo allineata dopo un cambio email (Account):
+      // cambia SOLO "email" e deve essere quella vera dell'accesso.
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['email'])
+        && request.resource.data.email == request.auth.token.email;
+
+      // V2 - impostazioni salvate sull'account (un solo documento "preferences"):
+      // le legge e scrive solo il proprietario; al massimo 40 voci.
+      match /settings/{docId} {
+        allow read, delete: if signedIn() && request.auth.uid == uid;
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && docId == 'preferences'
+          && request.resource.data.keys().size() <= 40;
+      }
+
       // S13 - eliminazione dell'account: solo il proprietario, e il suo nome viene
       // liberato nella stessa operazione (niente nomi "orfani").
       allow delete: if signedIn() && request.auth.uid == uid
@@ -78,6 +101,16 @@ service cloud.firestore {
             || getAfter(docPath('players', request.auth.uid)).data.usernameLower != name);
 
       allow update: if false;
+    }
+
+    // LISTA DEL GRUPPO (Questionario 9, 08/12/2026 — DA PUBBLICARE solo con ok):
+    // chi c'è può scaricare il pacchetto privato del compendio (storage.rules).
+    // Ognuno legge SOLO il proprio documento (per sapere se è nel gruppo);
+    // nessuno scrive dall'app: aggiunte e rimozioni solo dal server (funzioni
+    // groupAdd/groupRemove, solo per il proprietario).
+    match /groupMembers/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, write: if false;
     }
 
     // Tutto il resto: chiuso

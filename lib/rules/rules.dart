@@ -1,0 +1,54 @@
+// MOTORE DELLE REGOLE — RACCOLTA (F2, 09/12/2026): solo `export`, nessuna regola qui.
+// Un file per regola nelle cartelle per argomento (codici REG in base/rule_catalog.dart);
+// fondamenta codificate: caratteristiche/ast.dart, abl.dart, danni/dmg.dart,
+// monete/mon.dart, condizioni/cnd.dart; incantesimi/ = da rivedere alla tappa 9.
+// Il resto dell'app importa solo questo file.
+export 'base/explain.dart';
+export 'base/rule_catalog.dart';
+export 'base/rule_info.dart';
+export 'caratteristiche/abl.dart';
+export 'caratteristiche/ast.dart';
+export 'caratteristiche/reg001_limiti_punteggio.dart';
+export 'caratteristiche/reg002_modificatore.dart';
+export 'caratteristiche/reg003_bonus_competenza.dart';
+export 'caratteristiche/reg026_serie_standard.dart';
+export 'caratteristiche/reg027_quattro_d6.dart';
+export 'caratteristiche/reg028_acquisto_punti.dart';
+export 'carico/reg031_carico.dart';
+export 'carico/reg032_contenitori.dart';
+export 'condizioni/cnd.dart';
+export 'condizioni/reg013_effetti_condizioni.dart';
+export 'condizioni/reg014_condizioni_tiri_d20.dart';
+export 'condizioni/reg015_velocita_condizioni.dart';
+export 'condizioni/reg016_indebolimento.dart';
+export 'danni/dmg.dart';
+export 'danni/reg017_dadi_danno.dart';
+export 'danni/reg018_resistenze.dart';
+export 'incantesimi/attacco_incantesimo.dart';
+export 'incantesimi/cd_tiro_salvezza.dart';
+export 'incantesimi/concentrazione.dart';
+export 'incantesimi/trucchetti.dart';
+export 'monete/mon.dart';
+export 'monete/reg029_cambio_monete.dart';
+export 'monete/reg030_peso_monete.dart';
+export 'oggetti/reg033_usi_cariche.dart';
+export 'oggetti/reg034_consumabili.dart';
+export 'oggetti/reg035_sintonia.dart';
+export 'oggetti/reg036_non_identificati.dart';
+export 'oggetti/reg037_luci.dart';
+export 'punti_ferita/reg019_punti_ferita.dart';
+export 'punti_ferita/reg020_tiri_contro_morte.dart';
+export 'riposo/reg021_riposo_breve.dart';
+export 'riposo/reg022_riposo_lungo.dart';
+export 'scheda/reg023_livelli_talenti.dart';
+export 'scheda/reg024_livello_sottoclasse.dart';
+export 'scheda/reg025_controlli_scheda.dart';
+export 'tiri/reg004_vantaggio_svantaggio.dart';
+export 'tiri/reg005_dado_tenuto.dart';
+export 'tiri/reg006_ispirazione_eroica.dart';
+export 'tiri/reg007_test_d20.dart';
+export 'tiri/reg008_esito.dart';
+export 'tiri/reg009_cd_tipiche.dart';
+export 'tiri/reg010_bonus_tiro_salvezza.dart';
+export 'tiri/reg011_bonus_attacco_arma.dart';
+export 'tiri/reg012_prove_passive.dart';

@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
+import '../../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../../../core/media/pick_image_flow.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
@@ -75,7 +76,7 @@ class _ProfilePhotoSectionState extends ConsumerState<ProfilePhotoSection> {
         ProfileAvatar(url: url, size: 96),
         if (_error != null) ...[
           const SizedBox(height: AtlasSpacing.sm),
-          Text(_error!, style: TextStyle(color: context.atlas.error)),
+          AtlasErrorBox(message: _error!),
         ],
         const SizedBox(height: AtlasSpacing.md),
         Wrap(

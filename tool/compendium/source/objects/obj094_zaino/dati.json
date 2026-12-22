@@ -1,0 +1,18 @@
+{
+ "id": "OBJ094",
+ "slug": "item.backpack",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "container",
+  "priceCp": 200,
+  "weightLb": 5,
+  "consumable": false,
+  "attunement": false,
+  "capacityLb": 30,
+  "capacity": {
+   "cubicFt": 1
+  }
+ },
+ "links": []
+}

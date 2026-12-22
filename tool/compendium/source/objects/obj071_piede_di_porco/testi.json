@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Piede di porco",
+  "en": "Crowbar"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Utilizzando un piede di porco, il personaggio ottiene vantaggio alle prove di Forza in cui è possibile applicare la sua leva.",
+  "en": "Using a Crowbar gives you Advantage on Strength checks where the Crowbar’s leverage can be applied."
+ }
+}

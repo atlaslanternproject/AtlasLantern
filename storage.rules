@@ -21,6 +21,17 @@ service firebase.storage {
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
 
+    // PACCHETTO PRIVATO del compendio (Questionario 9, 08/12/2026 — DA PUBBLICARE solo
+    // con l'ok del proprietario): contenuti fuori SRD, li scarica SOLO chi è nella
+    // lista del gruppo (documento groupMembers/{uid} in Firestore, scritto solo dal
+    // server). Nessuno scrive dall'app: il proprietario carica i file dalla console.
+    // Ogni download costa 1 lettura Firestore (il controllo della lista).
+    match /compendium/privato/{file} {
+      allow read: if request.auth != null
+        && firestore.exists(/databases/(default)/documents/groupMembers/$(request.auth.uid));
+      allow write: if false;
+    }
+
     // Tutto il resto: chiuso.
     match /{allPaths=**} {
       allow read, write: if false;

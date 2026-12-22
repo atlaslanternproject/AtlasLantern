@@ -1,0 +1,14 @@
+{
+ "id": "OBJ050",
+ "slug": "item.ink",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "camp",
+  "priceCp": 1000,
+  "weightLb": 0,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

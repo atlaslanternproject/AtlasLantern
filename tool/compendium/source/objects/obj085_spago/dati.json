@@ -1,0 +1,15 @@
+{
+ "id": "OBJ085",
+ "slug": "item.string",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "utility",
+  "priceCp": 10,
+  "weightLb": 0,
+  "consumable": false,
+  "attunement": false,
+  "lengthFt": 10
+ },
+ "links": []
+}

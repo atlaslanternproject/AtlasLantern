@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Cannocchiale",
+  "en": "Spyglass"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Gli oggetti osservati attraverso un cannocchiale appaiono grandi il doppio della loro taglia.",
+  "en": "Objects viewed through a Spyglass are magnified to twice their size."
+ }
+}

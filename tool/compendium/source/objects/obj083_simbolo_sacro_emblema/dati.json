@@ -1,0 +1,19 @@
+{
+ "id": "OBJ083",
+ "slug": "item.holy_symbol_emblem",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "focus",
+  "priceCp": 500,
+  "weightLb": 0,
+  "consumable": false,
+  "attunement": false,
+  "focusFor": [
+   "cleric",
+   "paladin"
+  ],
+  "carry": "fabricOrShield"
+ },
+ "links": []
+}

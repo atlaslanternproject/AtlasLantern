@@ -1,0 +1,15 @@
+{
+ "id": "OBJ075",
+ "slug": "item.rations",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "consumable",
+  "priceCp": 50,
+  "weightLb": 2,
+  "consumable": true,
+  "attunement": false,
+  "use": "consume"
+ },
+ "links": []
+}

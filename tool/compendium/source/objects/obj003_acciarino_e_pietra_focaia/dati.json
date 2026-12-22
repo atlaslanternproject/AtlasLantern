@@ -1,0 +1,14 @@
+{
+ "id": "OBJ003",
+ "slug": "item.tinderbox",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "light",
+  "priceCp": 50,
+  "weightLb": 1,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

@@ -11,15 +11,33 @@ class AppRoutes {
   static const String verifyEmail = '/verify-email';
   static const String createUsername = '/create-username';
   static const String home = '/home';
+  // Compendio (Q11-3): l'ingresso è una scheda della Home; le categorie sono pagine.
+  static const String compendium = '/compendium';
+  static String compendiumCategory(String category) => '$compendium/$category';
   // Sottopagine delle impostazioni (menu a card come AmaterasuTrip).
   static const String accountSettings = '/settings/account';
   static const String profileSettings = '/settings/profile';
+  static const String achievements = '/settings/profile/achievements'; // Q11-6
   static const String languageSettings = '/settings/language';
   static const String appearanceSettings = '/settings/appearance';
+  static const String accessibilitySettings = '/settings/accessibility';
   static const String gameplaySettings = '/settings/gameplay';
+  static const String notificationSettings = '/settings/notifications';
+  static const String vibrationSettings = '/settings/notifications/vibration';
+  static const String soundSettings = '/settings/notifications/sounds';
   static const String dataPrivacySettings = '/settings/data-privacy';
   static const String informationSettings = '/settings/information';
   static const String newsSettings = '/settings/news';
   static const String privacyPolicy = '/settings/privacy-policy';
+  static const String terms = '/settings/terms';
+  static const String faq = '/settings/faq';
+  static const String developer = '/settings/developer';
+  // Revisione compendio (modalità sviluppatore, 08/12/2026).
+  static const String compendiumReview = '/settings/developer/compendium';
+  static String compendiumReviewEntry(String id) => '$compendiumReview/$id';
+  static const String groupList = '/settings/developer/group';
+  // Prova icone e contrasti (modalità sviluppatore, 08/12/2026 sera).
+  static const String devContrast = '/settings/developer/contrast';
+  static const String devMascot = '/settings/developer/mascot';
   static const String permissionsSettings = '/settings/permissions';
 }

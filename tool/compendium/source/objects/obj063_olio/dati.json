@@ -1,0 +1,15 @@
+{
+ "id": "OBJ063",
+ "slug": "item.oil",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "light",
+  "priceCp": 10,
+  "weightLb": 1,
+  "consumable": true,
+  "attunement": false,
+  "use": "consume"
+ },
+ "links": []
+}

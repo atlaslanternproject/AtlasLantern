@@ -1,0 +1,21 @@
+{
+ "id": "OBJ090",
+ "slug": "item.torch",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "light",
+  "priceCp": 1,
+  "weightLb": 1,
+  "consumable": true,
+  "attunement": false,
+  "light": {
+   "minutes": 60,
+   "brightFt": 20,
+   "dimFt": 20,
+   "shape": "radius"
+  },
+  "use": "light"
+ },
+ "links": []
+}
