@@ -1356,3 +1356,12 @@ Fondamenta e regole (v0.69.0–v0.71.0)
 1. Torre > Profilo, Notifiche, Gameplay, Informazioni: icone nuove al posto dei simboli (Traguardi, Personaggio principale, Anteprima, Suoni, Lucien, Guida, Turno, Livello).
 2. Biblioteca: Filtri, ⋮, Ordina, carte/elenco con le icone nuove, in tema scuro e chiaro.
 3. Modalità sviluppatore e Revisione compendio: icone dev nuove (Copia, Approva, Annulla, Spegni, critico, fallimento).
+
+### Passo 7 — Unione in main (22/12/2026, con l'ok del proprietario)
+- Prove del proprietario sulla v0.75.1 superate (icone, ricerca in Biblioteca, cambio account); le altre prove restano aperte qui sopra.
+- Controlli: nessuna modifica in sospeso, analyze pulito, 544 test passati, nessun conflitto (main era già contenuto nel branch). Commit di unione `0bc7f14`, main inviato su GitHub. Branch `tappa-fondamenta-oggetti` NON cancellato.
+- Fuori da Git: percorsi corretti in `risorse/database/estrazione_srd/aggiorna_sorgenti.cjs` e `join.cjs` (da Desktop a Documents\Progetti).
+
+### Passo 8 — F5 Inventario: proposta (22/12/2026, branch `tappa-f5-inventario`, NIENTE CODICE, attende l'ok)
+- Valutazione: la scheda del personaggio NON esiste (la pagina Personaggi dice "in arrivo"); esistono le regole REG029–REG037 (monete, carico, contenitori, usi, consumabili, sintonia, non identificati, luci), 87 oggetti SRD e i pulsanti "Usa"/"Aggiungi all'inventario" che dicono "in arrivo". Il prompt F5 dice: senza scheda non crearlo, proponi come farlo.
+- Proposta: uno "scheletro" di personaggio (nome, Forza, taglia) con la sola scheda Inventario, salvato in `players/{uid}/characters/{id}` (servono regole Firestore nuove: da provare sull'emulatore e pubblicare solo con ok; l'eliminazione dell'account deve cancellare anche i personaggi). Passi F5.1–F5.7 e dubbi nella risposta al proprietario del 22/12/2026.
