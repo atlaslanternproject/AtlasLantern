@@ -8,8 +8,8 @@
   },
   "objects": {
    "file": "objects_srd.json",
-   "version": 7,
-   "sha256": "4c71592e6871bc1d8f38f3dc4133f0cbe6620da1d0129cfdbdefb677d281dafc",
+   "version": 8,
+   "sha256": "ea202d61f0a72a207afb92c94d76c4b3e48070e66e2fd2084363f9f2e32118ea",
    "entries": 87
   },
   "rules": {

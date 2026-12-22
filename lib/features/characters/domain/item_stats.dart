@@ -21,6 +21,7 @@ class ItemStats {
     this.recharge = Recharge.none,
     this.lightMinutes,
     this.consumable = false,
+    this.healingDice,
   });
 
   /// Peso di UN pezzo, in libbre (a schermo kg o lb secondo le Impostazioni). Per gli
@@ -43,6 +44,10 @@ class ItemStats {
   /// Si consuma usandolo (REG034).
   final bool consumable;
 
+  /// Dadi di guarigione mostrati quando lo usi (es. "2d4+2" della Pozione di guarigione,
+  /// campo "healing" dei dati): l'app li MOSTRA, non li tira. Null se non cura.
+  final String? healingDice;
+
   bool get isContainer => capacityLb != null;
 }
 
@@ -64,6 +69,7 @@ ItemStats? statsOf(InventoryItem item, CatalogLookup lookup) {
     recharge: _recharge(v('recharge')),
     lightMinutes: n('light.minutes')?.toInt(),
     consumable: v('consumable') == true,
+    healingDice: v('healing') is String ? v('healing')! as String : null,
   );
 }
 

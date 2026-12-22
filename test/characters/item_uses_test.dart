@@ -2,6 +2,7 @@
 // Se fallisce: lib/features/characters/domain/inventory_uses.dart.
 import 'package:atlaslantern_flutter/features/characters/domain/inventory_actions.dart';
 import 'package:atlaslantern_flutter/features/characters/domain/inventory_uses.dart';
+import 'package:atlaslantern_flutter/features/characters/domain/item_stats.dart';
 import 'package:atlaslantern_flutter/rules/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -37,6 +38,15 @@ void main() {
     final after = consumeOne(before, id);
     expect(after.play.items, isEmpty);
     expect(before.play.items[id]!.quantity, 1); // "Annulla" = rimettere `before`
+  });
+
+  test('pozione: i dadi "2d4+2" vengono dai dati della voce, gli altri oggetti non curano', () {
+    // Spostati dal codice ai dati il 22/12/2026 (DA-CONFERMARE n. 37): campo "healing".
+    expect(obj(potion).data['healing'], '2d4+2');
+    var c = addFromCatalog(hero(), obj(potion), random: seeded());
+    c = addFromCatalog(c, obj(healersKit), random: seeded());
+    final dice = {for (final i in c.play.items.values) i.ref: statsOf(i, catalog)?.healingDice};
+    expect(dice, {potion: '2d4+2', healersKit: null});
   });
 
   test('frecce: una usata → 19', () {

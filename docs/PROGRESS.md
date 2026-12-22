@@ -1472,3 +1472,10 @@ In attesa dell'ok del proprietario: prove sul sito, unione in `main`, DA-CONFERM
 6. Senza rete: modifica un personaggio, chiudi e riapri con la rete: la modifica c'è (o compare l'avviso "Modifica non salvata").
 7. Telefono con testo al massimo: scheda e pop-up senza pezzi fuori dallo schermo; tema chiaro e scuro.
 8. Oggetto personale: nome, peso, quantità; scritta "Oggetto personale"; non compare nella Biblioteca.
+
+## Notte 2 (22/12/2026) — scelte confermate, pozione nei dati, Biblioteca per gli ospiti
+Richiesta del proprietario: confermate le scelte DA-CONFERMARE n. 36, 37 (tranne la formula della pozione) e 38; formula della pozione dal codice ai dati; nuovo branch `tappa-biblioteca-ospiti` (NON da pubblicare, NON da unire).
+
+### Pozione nei dati (v0.81.3+116, riordino) — branch `tappa-f5-inventario`
+- Valutazione: i dati degli oggetti si leggono già da `item_stats.dart` (`statsOf`, come luce e cariche) → **riusato**: nuovo campo `healingDice` letto da `data.healing`; tolta la mappa scritta a mano in `item_effects.dart`. Tocca la voce OBJ072 (solo `dati.json`, testo SRD identico), il pacchetto `objects_srd.json` (versione 8, voce versione 2, ancora approvata: 87 su 87) e il pop-up "Usa". Test: `item_uses_test.dart` (+1), `objects_test.dart` (+1 controllo).
+- Controlli: analyze pulito, tutti i test passati (647), `build_compendium --check` superato.

@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.81.3",
+      "date": "2026-12-22",
+      "it": [
+        "La formula della Pozione di guarigione (2d4+2) ora viene dai dati della voce della Biblioteca e non più dal codice: il testo SRD della voce non cambia e la voce resta approvata."
+      ],
+      "en": [
+        "The Potion of Healing formula (2d4+2) now comes from the Library entry's data instead of the code: the entry's SRD text is unchanged and the entry stays approved."
+      ]
+    },
+    {
       "version": "0.81.2",
       "date": "2026-12-22",
       "it": [

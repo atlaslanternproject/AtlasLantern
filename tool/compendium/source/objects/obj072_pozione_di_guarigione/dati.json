@@ -11,7 +11,8 @@
   "attunement": false,
   "use": "consume",
   "magic": true,
-  "rarity": "common"
+  "rarity": "common",
+  "healing": "2d4+2"
  },
  "links": []
 }

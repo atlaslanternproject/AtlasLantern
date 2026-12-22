@@ -103,6 +103,7 @@ void main() {
     expect(c['OBJ062']!.data['quantity'], 50); // aghi
     expect(c['OBJ072']!.data['rarity'], 'common'); // pozione di guarigione
     expect(c['OBJ072']!.text['en'], contains('2d4 + 2'));
+    expect(c['OBJ072']!.data['healing'], '2d4+2'); // la formula mostrata quando la usi
     expect(c['OBJ068']!.data['spellLevel'], 1);
     expect(c['OBJ069']!.data['spellLevel'], 0);
     expect(c['OBJ069']!.text['en'], contains('DC is 13'));

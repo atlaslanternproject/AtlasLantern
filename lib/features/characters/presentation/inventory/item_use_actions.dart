@@ -1,7 +1,7 @@
 // PERSONAGGI — i comandi d'USO nel pop-up di una riga (F5.6, 22/12/2026).
 // - Cariche (REG033): "Usi rimasti: 7 di 10" e "Usa una carica";
 // - Consumabili (REG034): "Usa" toglie un pezzo (all'ultimo la riga sparisce); la Pozione
-//   di guarigione mostra "Recuperi 2d4+2 punti ferita" (item_effects.dart): l'app NON tira
+//   di guarigione mostra "Recuperi 2d4+2 punti ferita" (dato "healing" della voce): l'app NON tira
 //   i dadi e non cambia i PF;
 // - Luci (REG037): Accendi, "Passano 10 minuti", Spegni; il tempo resta salvato nel
 //   personaggio; quando si spegne, "Butta via quella consumata".
@@ -117,7 +117,8 @@ class ItemUseActions extends ConsumerWidget {
     final row = after.play.items[itemId];
     final lookup = ref.read(catalogLookupProvider);
     final max = row == null ? null : statsOf(row, lookup)?.maxCharges;
-    final dice = healingDice[before.play.items[itemId]?.ref];
+    final used = before.play.items[itemId];
+    final dice = used == null ? null : statsOf(used, lookup)?.healingDice;
     final lines = [
       if (row == null) l10n.itemUsedLast
       else if (max != null && row.quantity == before.play.items[itemId]!.quantity)
