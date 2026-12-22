@@ -1827,9 +1827,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get compDone => 'Fatto';
 
   @override
-  String get compSort => 'Ordina';
-
-  @override
   String compSortName(String sort) {
     String _temp0 = intl.Intl.selectLogic(
       sort,
@@ -1843,6 +1840,11 @@ class AppLocalizationsIt extends AppLocalizations {
       },
     );
     return '$_temp0';
+  }
+
+  @override
+  String compSortBy(String sort) {
+    return 'Ordina: $sort';
   }
 
   @override

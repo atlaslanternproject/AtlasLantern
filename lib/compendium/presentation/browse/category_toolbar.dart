@@ -31,7 +31,9 @@ class CategoryToolbar extends ConsumerWidget {
         ButtonSegment(
           value: CompendiumTab.recommended,
           label: Text(
-            cls == null ? l10n.compTabRecommended : l10n.compTabRecommendedFor(l10n.compClassName(cls)),
+            cls == null
+                ? l10n.compTabRecommended
+                : l10n.compTabRecommendedFor(l10n.compClassName(cls)),
           ),
         ),
       ButtonSegment(
@@ -46,33 +48,43 @@ class CategoryToolbar extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween, // Ordina a sinistra, vista a destra
           children: [
-            PopupMenuButton<EntrySort>(
-              key: const Key('compendium-sort'),
-              tooltip: l10n.compSort,
-              initialValue: c.sort,
-              color: p.raisedSurface,
-              onSelected: (s) => save(c.copyWith(sort: s)),
-              itemBuilder: (_) => [
-                for (final s in EntrySort.values)
-                  PopupMenuItem(value: s, child: Text(l10n.compSortName(s.name))),
-              ],
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.sort, color: p.primary),
-                    const SizedBox(width: AtlasSpacing.xs),
-                    Text(
-                      l10n.compSortName(c.sort.name),
-                      style: AtlasText.body.copyWith(color: p.textPrimary),
-                    ),
-                  ],
+            // Flexible + "…": su un telefono stretto con il testo grande la scritta
+            // "Ordina: …" si accorcia invece di uscire dalla riga (22/12/2026).
+            Flexible(
+              child: PopupMenuButton<EntrySort>(
+                key: const Key('compendium-sort'),
+                // Niente fumetto al passaggio del mouse: copriva la riga sotto (prove del
+                // 09/12/2026). La parola "Ordina" è scritta nel pulsante.
+                tooltip: '',
+                initialValue: c.sort,
+                color: p.raisedSurface,
+                onSelected: (s) => save(c.copyWith(sort: s)),
+                itemBuilder: (_) => [
+                  for (final s in EntrySort.values)
+                    PopupMenuItem(value: s, child: Text(l10n.compSortName(s.name))),
+                ],
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.sort, color: p.primary),
+                      const SizedBox(width: AtlasSpacing.xs),
+                      Flexible(
+                        child: Text(
+                          l10n.compSortBy(l10n.compSortName(c.sort.name)),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AtlasText.body.copyWith(color: p.textPrimary),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-            const Spacer(),
             IconButton(
               key: const Key('compendium-view'),
               tooltip: c.grid ? l10n.compViewList : l10n.compViewGrid,

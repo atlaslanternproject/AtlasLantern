@@ -34,87 +34,107 @@ class CategoryPage extends ConsumerWidget {
     final l10n = context.l10n;
     final p = context.atlas;
     final lang = Localizations.localeOf(context).languageCode;
-    final all = (ref.watch(visibleCompendiumProvider).value ?? const []).where(category.contains).toList();
+    final all = (ref.watch(visibleCompendiumProvider).value ?? const [])
+        .where(category.contains)
+        .toList();
     final choices = ref.watch(compendiumChoicesProvider);
     final history = ref.watch(compendiumHistoryProvider);
     final shown = browseEntries(all, category, choices, history, lang: lang);
-    final hasClasses = all.any((e) => (e.data['classes'] as List?)?.isNotEmpty == true);
-    final inset = AtlasPageInset.of(context);
+    final hasClasses = all.any(
+      (e) => (e.data['classes'] as List?)?.isNotEmpty == true,
+    );
     void open(int i) => openEntryViewer(context, shown, i);
     final empty = switch (choices.tab) {
-      CompendiumTab.recommended when choices.filters.cls == null && hasClasses => l10n.compEmptyChooseClass,
+      CompendiumTab.recommended
+          when choices.filters.cls == null && hasClasses =>
+        l10n.compEmptyChooseClass,
       CompendiumTab.mine => l10n.compEmptyFavorites,
       _ => l10n.compEmptyFilters,
     };
-    final pad = EdgeInsets.symmetric(horizontal: inset);
     return AtlasFixedHeaderPage(
       title: l10n.compCategoryName(category.name),
-      subtitle: l10n.compCategoryCount(shown.length, l10n.compSortName(choices.sort.name)),
+      subtitle: l10n.compCategoryCount(
+        shown.length,
+        l10n.compSortName(choices.sort.name),
+      ),
       onBack: () => context.pop(),
-      body: CustomScrollView(
-        slivers: [
-          SliverPadding(
-            padding: pad,
-            sliver: SliverToBoxAdapter(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  CategoryToolbar(hasClasses: hasClasses),
-                  const SizedBox(height: AtlasSpacing.sm),
-                  EntryFiltersBar(
-                    all: all,
-                    filters: choices.filters,
-                    onChanged: (f) =>
-                        ref.read(compendiumChoicesProvider.notifier).update(choices.copyWith(filters: f)),
-                  ),
-                  const SizedBox(height: AtlasSpacing.md),
-                  if (shown.isEmpty)
-                    Padding(
-                      padding: const EdgeInsets.all(AtlasSpacing.lg),
-                      child: Text(
-                        empty,
-                        textAlign: TextAlign.center,
-                        style: AtlasText.body.copyWith(color: p.textSecondary),
+      // Il margine si legge DENTRO la pagina (Builder): fuori valeva quello del telefono e
+      // sul computer le carte arrivavano ai bordi (prove del 09/12/2026, v0.73.0).
+      body: Builder(
+        builder: (context) {
+          final pad = EdgeInsets.symmetric(
+            horizontal: AtlasPageInset.of(context),
+          );
+          return CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: pad,
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      CategoryToolbar(hasClasses: hasClasses),
+                      const SizedBox(height: AtlasSpacing.sm),
+                      EntryFiltersBar(
+                        all: all,
+                        filters: choices.filters,
+                        onChanged: (f) => ref
+                            .read(compendiumChoicesProvider.notifier)
+                            .update(choices.copyWith(filters: f)),
                       ),
-                    ),
-                ],
-              ),
-            ),
-          ),
-          SliverPadding(
-            padding: pad.copyWith(bottom: AtlasSpacing.lg),
-            sliver: choices.grid
-                ? SliverGrid.builder(
-                    gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                      // Misura FISSA per tutte le carte (prove del 09/12/2026), anche con
-                      // il testo grande: i testi lunghi si accorciano con "…".
-                      maxCrossAxisExtent: entryCardExtent,
-                      mainAxisExtent: entryCardHeight,
-                      mainAxisSpacing: AtlasSpacing.sm,
-                      crossAxisSpacing: AtlasSpacing.sm,
-                    ),
-                    itemCount: shown.length,
-                    itemBuilder: (context, i) => EntryCard(
-                      key: ValueKey(shown[i].id),
-                      entry: shown[i],
-                      favorite: choices.favorites.contains(shown[i].id),
-                      isNew: history.isNew(shown[i]),
-                      onTap: () => open(i),
-                    ),
-                  )
-                : SliverList.separated(
-                    itemCount: shown.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: AtlasSpacing.sm),
-                    itemBuilder: (context, i) => EntryRow(
-                      key: ValueKey(shown[i].id),
-                      entry: shown[i],
-                      favorite: choices.favorites.contains(shown[i].id),
-                      isNew: history.isNew(shown[i]),
-                      onTap: () => open(i),
-                    ),
+                      const SizedBox(height: AtlasSpacing.md),
+                      if (shown.isEmpty)
+                        Padding(
+                          padding: const EdgeInsets.all(AtlasSpacing.lg),
+                          child: Text(
+                            empty,
+                            textAlign: TextAlign.center,
+                            style: AtlasText.body.copyWith(
+                              color: p.textSecondary,
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
-          ),
-        ],
+                ),
+              ),
+              SliverPadding(
+                padding: pad.copyWith(bottom: AtlasSpacing.lg),
+                sliver: choices.grid
+                    ? SliverGrid.builder(
+                        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                          // Misura FISSA per tutte le carte (prove del 09/12/2026), anche con
+                          // il testo grande: i testi lunghi si accorciano con "…".
+                          maxCrossAxisExtent: entryCardExtent,
+                          mainAxisExtent: entryCardHeight,
+                          mainAxisSpacing: AtlasSpacing.sm,
+                          crossAxisSpacing: AtlasSpacing.sm,
+                        ),
+                        itemCount: shown.length,
+                        itemBuilder: (context, i) => EntryCard(
+                          key: ValueKey(shown[i].id),
+                          entry: shown[i],
+                          favorite: choices.favorites.contains(shown[i].id),
+                          isNew: history.isNew(shown[i]),
+                          onTap: () => open(i),
+                        ),
+                      )
+                    : SliverList.separated(
+                        itemCount: shown.length,
+                        separatorBuilder: (_, _) =>
+                            const SizedBox(height: AtlasSpacing.sm),
+                        itemBuilder: (context, i) => EntryRow(
+                          key: ValueKey(shown[i].id),
+                          entry: shown[i],
+                          favorite: choices.favorites.contains(shown[i].id),
+                          isNew: history.isNew(shown[i]),
+                          onTap: () => open(i),
+                        ),
+                      ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

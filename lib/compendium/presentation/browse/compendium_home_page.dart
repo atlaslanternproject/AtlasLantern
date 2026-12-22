@@ -49,23 +49,26 @@ class _CompendiumHomePageState extends ConsumerState<CompendiumHomePage> {
     }
     Widget body;
     if (data.hasError) {
-      body = Padding(
-        padding: const EdgeInsets.all(AtlasSpacing.md),
-        child: AtlasErrorBox(message: l10n.compLoadError, lucien: true),
+      // Stessi margini della pagina (dentro l'intestazione: Builder).
+      body = Builder(
+        builder: (context) => Padding(
+          padding: EdgeInsets.symmetric(horizontal: AtlasPageInset.of(context), vertical: AtlasSpacing.md),
+          child: AtlasErrorBox(message: l10n.compLoadError, lucien: true),
+        ),
       );
     } else if (visible == null) {
       body = const Center(child: AtlasLoader());
     } else if (_query.trim().isNotEmpty) {
       final results = ref.watch(compendiumSearchProvider)?.search(_query) ?? const [];
       body = results.isEmpty
-          ? Padding(
-              padding: const EdgeInsets.all(AtlasSpacing.lg),
+          ? Builder(builder: (context) => Padding(
+              padding: EdgeInsets.symmetric(horizontal: AtlasPageInset.of(context), vertical: AtlasSpacing.lg),
               // Ricerca senza risultati: lo dice Lucien confuso (mascotte_v3, 09/12/2026).
               child: Row(key: const Key('search-empty'), crossAxisAlignment: CrossAxisAlignment.end, children: [
                 const AtlasMascot(mood: LucienMoods.searchEmpty, size: 96),
                 Expanded(child: AtlasSpeechBubble(speaker: l10n.mascotName, text: l10n.compSearchEmpty)),
               ]),
-            )
+            ))
           : Builder(
               builder: (context) {
                 final inset = AtlasPageInset.of(context); // margine della pagina (sotto l'intestazione)

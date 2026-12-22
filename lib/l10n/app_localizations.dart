@@ -3161,17 +3161,17 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get compDone;
 
-  /// No description provided for @compSort.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort'**
-  String get compSort;
-
   /// No description provided for @compSortName.
   ///
   /// In en, this message translates to:
   /// **'{sort, select, name{name} level{level} school{school} recent{recently opened} favoritesFirst{favourites first} other{{sort}}}'**
   String compSortName(String sort);
+
+  /// No description provided for @compSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: {sort}'**
+  String compSortBy(String sort);
 
   /// No description provided for @compViewList.
   ///

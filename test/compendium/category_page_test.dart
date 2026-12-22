@@ -4,6 +4,7 @@
 import 'package:atlaslantern_flutter/compendium/data/compendium_repository.dart';
 import 'package:atlaslantern_flutter/compendium/domain/compendium_category.dart';
 import 'package:atlaslantern_flutter/compendium/domain/compendium_entry.dart';
+import 'package:atlaslantern_flutter/compendium/domain/entry_sort.dart';
 import 'package:atlaslantern_flutter/compendium/domain/compendium_pack.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/browse/category_page.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/browse/compendium_home_page.dart';
@@ -12,6 +13,7 @@ import 'package:atlaslantern_flutter/compendium/presentation/browse/entry_row.da
 import 'package:atlaslantern_flutter/compendium/providers/compendium_choices_providers.dart';
 import 'package:atlaslantern_flutter/compendium/providers/compendium_providers.dart';
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
+import 'package:atlaslantern_flutter/core/theme/atlas_layout.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,9 +25,10 @@ Future<ProviderContainer> _pump(
   WidgetTester t,
   Widget page, {
   double text = 1,
+  Size size = const Size(412, 900),
 }) async {
   SharedPreferences.setMockInitialValues({});
-  t.view.physicalSize = const Size(412, 900);
+  t.view.physicalSize = size;
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
   await t.pumpWidget(
@@ -137,4 +140,55 @@ void main() {
       expect(find.text('Palla di fuoco'), findsOneWidget);
     },
   );
+
+  // Margini e larghezza massima uguali alle altre pagine (atlas_layout.dart), a griglia
+  // e a elenco, su telefono e computer (Passo 3 del 22/12/2026). Vale per tutte le
+  // categorie, Regole compresa: usano tutte CategoryPage.
+  for (final (name, size) in [('telefono', Size(412, 900)), ('computer', Size(1400, 900))]) {
+    testWidgets('margini delle liste sul $name, a griglia e a elenco', (t) async {
+      await _pump(t, const CategoryPage(category: CompendiumCategory.spells), size: size);
+      final inset = AtlasLayout.sideInset(
+        size.width,
+        AtlasLayout.listMaxWidth(size.width),
+        screenWidth: size.width,
+      );
+      void check(Finder f) {
+        expect(t.getTopLeft(f.first).dx, moreOrLessEquals(inset));
+        for (final e in f.evaluate()) {
+          expect(t.getRect(find.byWidget(e.widget)).right, lessThanOrEqualTo(size.width - inset + 0.01));
+        }
+      }
+
+      check(find.byKey(const Key('compendium-sort')));
+      check(find.byType(EntryCard));
+      await t.tap(find.byKey(const Key('compendium-view')));
+      await t.pumpAndSettle();
+      check(find.byType(EntryRow));
+      if (name == 'computer') expect(inset, greaterThan(AtlasLayout.pageMargin(size.width)));
+    });
+  }
+
+  testWidgets('Regole: stessi margini delle altre categorie', (t) async {
+    const size = Size(1400, 900);
+    await _pump(t, const CategoryPage(category: CompendiumCategory.rules), size: size);
+    final inset = AtlasLayout.sideInset(size.width, AtlasLayout.listMaxWidth(size.width), screenWidth: size.width);
+    expect(t.getTopLeft(find.byKey(const Key('compendium-sort'))).dx, moreOrLessEquals(inset));
+  });
+
+  testWidgets('"Ordina: …" su telefono stretto e testo al 200%: niente trabocchi', (t) async {
+    final c = await _pump(
+      t,
+      const CategoryPage(category: CompendiumCategory.spells),
+      size: const Size(320, 700),
+      text: 2,
+    );
+    final notifier = c.read(compendiumChoicesProvider.notifier);
+    for (final s in EntrySort.values) {
+      notifier.update(c.read(compendiumChoicesProvider).copyWith(sort: s));
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
+      // Il pulsante della vista resta dentro lo schermo, a destra.
+      expect(t.getRect(find.byKey(const Key('compendium-view'))).right, lessThanOrEqualTo(320));
+    }
+  });
 }

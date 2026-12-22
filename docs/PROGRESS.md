@@ -1258,3 +1258,14 @@ Ordine deciso dal proprietario: 1 percorsi → 3 margini e "Ordina" → 2 revisi
 - Corretti `CLAUDE.md` (cartelle del progetto e di Amaterasu), `docs/decisioni/PLAY-STORE-TEST-INTERNO.md` (key.properties), `docs/decisioni/CARATTERE-TITOLI.md` (anteprima). Note storiche (AUDIT.md, PASSAGGIO-2026-12-01.md) lasciate com'erano.
 - I file generati di iOS e macOS con il vecchio percorso non sono nel repository: si rifanno con `flutter clean`. Chiave Android (`C:\Users\UTENTE\AtlasLantern-chiavi`) e Flutter non sono cambiati.
 - `.claude/worktrees/loving-hypatia-610953`: copia pulita, il suo commit `1b1579d` è già su GitHub e nel branch. Lasciata com'è.
+
+### Passo 3 — Margini e "Ordina" (v0.73.1, correzione)
+- Valutazione: esisteva già tutto (AtlasFixedHeaderPage + AtlasPageInset, misure di atlas_layout.dart). Il difetto: `category_page.dart` leggeva il margine FUORI dalla pagina, quindi valeva quello del telefono (16) anche sul computer. Ora lo legge dentro (Builder), come la home della Biblioteca (`library_grid.dart`, già giusta). Tutte le categorie, Regole compresa, usano CategoryPage: una correzione vale per tutte, a griglia e a elenco. Stesso margine anche per errore e "nessun risultato" in `compendium_home_page.dart`.
+- "Ordina": niente fumetto che copriva la riga sotto; scritta "Ordina: nome" (`compSortBy` IT/EN, tolta `compSort`); in `category_toolbar.dart` la scritta si accorcia con "…" su telefono stretto e testo grande.
+- Test nuovi in `test/compendium/category_page_test.dart`: margini su telefono e computer a griglia e a elenco (sul codice vecchio fallisce: 16 invece di 280), Regole, "Ordina" a 320 px con testo al 200%.
+
+### Prove da fare (v0.73.1)
+1. Computer, Biblioteca > Incantesimi, a carte e poi a elenco: le carte non arrivano ai bordi, stessi margini di Torre > Impostazioni.
+2. Stessa prova in Biblioteca > Oggetti e Biblioteca > Regole.
+3. Il pulsante dice "Ordina: nome"; passandoci sopra con il mouse non compare niente sopra la riga sotto.
+4. Telefono con testo al 200%: scegli "preferiti prima": la scritta si accorcia con "…" e il pulsante carte/elenco resta visibile a destra.

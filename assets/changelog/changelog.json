@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.73.1",
+      "date": "2026-12-22",
+      "it": [
+        "Biblioteca e Regole sul computer: gli elenchi, a carte e a righe, hanno gli stessi margini e la stessa larghezza delle altre pagine e non arrivano più ai bordi dello schermo.",
+        "Il pulsante per ordinare ora dice \"Ordina: nome\" (o livello, scuola…) e non copre più la riga sotto; sul telefono con il testo grande si accorcia invece di uscire."
+      ],
+      "en": [
+        "Library and Rules on computers: lists, as cards or rows, have the same margins and width as the other pages and no longer reach the edges of the screen.",
+        "The sort button now reads \"Sort: name\" (or level, school…) and no longer covers the line below; on phones with large text it shortens instead of spilling out."
+      ]
+    },
+    {
       "version": "0.73.0",
       "date": "2026-12-09",
       "it": [
