@@ -13,6 +13,7 @@ import '../../../core/widgets/brand/atlas_loader.dart';
 import '../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../core/widgets/layout/atlas_fixed_header_page.dart';
 import '../../../core/widgets/layout/atlas_page_inset.dart';
+import '../../../features/auth/providers/guest_provider.dart';
 import '../../../features/settings/presentation/widgets/settings_search_field.dart';
 import '../../providers/compendium_choices_providers.dart';
 import '../../providers/compendium_providers.dart';
@@ -39,10 +40,11 @@ class _CompendiumHomePageState extends ConsumerState<CompendiumHomePage> {
     final l10n = context.l10n;
     final data = ref.watch(compendiumProvider);
     final visible = ref.watch(visibleCompendiumProvider).value;
-    final history = ref.watch(compendiumHistoryProvider);
-    final favorites = ref.watch(compendiumChoicesProvider.select((c) => c.favorites));
+    final history = ref.watch(shownHistoryProvider);
+    final favorites = ref.watch(shownFavoritesProvider);
     // Solo se ci sono voci: con il compendio vuoto "seen" resterebbe vuoto e si rifarebbe a ogni disegno.
-    if (data.value != null && data.value!.byId.isNotEmpty && history.seen.isEmpty) {
+    // Ospite (22/12/2026): niente si salva, quindi neanche le voci già viste.
+    if (!ref.watch(isGuestProvider) && data.value != null && data.value!.byId.isNotEmpty && history.seen.isEmpty) {
       Future.microtask(() => ref.read(compendiumHistoryProvider.notifier).baseline(data.value!.byId.values));
     }
     Widget body;

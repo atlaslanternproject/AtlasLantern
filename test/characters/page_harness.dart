@@ -26,6 +26,7 @@ import 'package:atlaslantern_flutter/features/settings/provider/language_provide
 import 'package:atlaslantern_flutter/features/mascot/provider/mascot_provider.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:atlaslantern_flutter/features/auth/providers/guest_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -135,6 +136,7 @@ Future<ProviderContainer> pumpCharacterApp(
     overrides: [
       characterRepositoryProvider.overrideWithValue(repo),
       currentUidProvider.overrideWithValue('u1'),
+      isGuestProvider.overrideWithValue(false), // accesso fatto (ospiti: guest_library_test.dart)
       initialLanguageProvider.overrideWithValue(const Locale('it')), // numeri all'italiana (3,5)
       mascotAccountProvider.overrideWithValue('acc'),
       initialMascotProvider.overrideWithValue(const MascotSettings(tips: false, guideSeenBy: {'acc'})),

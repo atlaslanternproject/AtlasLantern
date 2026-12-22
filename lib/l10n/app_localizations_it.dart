@@ -3300,4 +3300,51 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA47 => 'Niente di grave: l\'account si cancella per ultimo, quindi puoi ancora entrare. Se l\'interruzione è arrivata dopo il profilo, rientrando su questo dispositivo vedi \"Eliminazione da finire\": conferma per finire, oppure scegli di tenere l\'account con un nuovo username. Su un altro dispositivo l\'app ti chiede l\'username: puoi ripetere l\'eliminazione da Impostazioni > Account.';
+
+  @override
+  String get guestBrowseLibrary => 'Sfoglia la Biblioteca senza accesso';
+
+  @override
+  String get guestBarBody => 'Sei ospite: vedi solo i contenuti SRD 5.2.1 (CC-BY-4.0). Per personaggi, dadi e preferiti:';
+
+  @override
+  String get guestSignIn => 'Entra';
+
+  @override
+  String get guestRegister => 'Registrati';
+
+  @override
+  String get guestEntrySource => 'Fonte: System Reference Document 5.2.1 di Wizards of the Coast LLC, licenza CC-BY-4.0.';
+
+  @override
+  String get signInNeededTitle => 'Serve l\'accesso';
+
+  @override
+  String signInNeededBody(String reason) {
+    return 'Per $reason entra con il tuo account o registrati: è gratis. Intanto puoi continuare a sfogliare la Biblioteca.';
+  }
+
+  @override
+  String get signInNeededLater => 'Non ora';
+
+  @override
+  String get signInReasonFavorite => 'salvare i preferiti';
+
+  @override
+  String get signInReasonInventory => 'aggiungere oggetti all\'inventario dei tuoi personaggi';
+
+  @override
+  String get signInReasonCharacter => 'aggiungere voci ai tuoi personaggi';
+
+  @override
+  String get guestJoin => 'Entra o registrati';
+
+  @override
+  String get signInReasonGuest => 'usare personaggi, dadi e preferiti';
+
+  @override
+  String get faqQ48 => 'Posso usare AtlasLantern senza account?';
+
+  @override
+  String get faqA48 => 'Sì, per sfogliare la Biblioteca: nella pagina di accesso tocca \"Sfoglia la Biblioteca senza accesso\". Da ospite vedi solo i contenuti dell\'SRD 5.2.1 approvati, con la fonte citata, e non si salva niente (né preferiti né aperti di recente). Per personaggi, dadi, preferiti e tutto ciò che si salva tocca \"Entra\" o \"Registrati\": è gratis.';
 }

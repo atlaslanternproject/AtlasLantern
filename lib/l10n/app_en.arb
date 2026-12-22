@@ -1074,5 +1074,21 @@
   "deletionInterruptedBody": "Deleting your account stopped halfway (for example with no connection or with the app closed): profile, username and characters are already deleted, but the account still exists. To finish, confirm below.",
   "deletionInterruptedKeep": "Keep the account: choose a new username",
   "faqQ47": "Deleting my account was interrupted: what happens?",
-  "faqA47": "Nothing serious: the account is deleted last, so you can still sign in. If it stopped after the profile, signing back in on this device shows \"Deletion to finish\": confirm to finish, or keep the account with a new username. On another device the app asks for a username: you can repeat the deletion from Settings > Account."
+  "faqA47": "Nothing serious: the account is deleted last, so you can still sign in. If it stopped after the profile, signing back in on this device shows \"Deletion to finish\": confirm to finish, or keep the account with a new username. On another device the app asks for a username: you can repeat the deletion from Settings > Account.",
+  "guestBrowseLibrary": "Browse the Library without signing in",
+  "guestBarBody": "You're a guest: you only see SRD 5.2.1 content (CC-BY-4.0). For characters, dice and favorites:",
+  "guestSignIn": "Sign in",
+  "guestRegister": "Sign up",
+  "guestEntrySource": "Source: System Reference Document 5.2.1 by Wizards of the Coast LLC, CC-BY-4.0 license.",
+  "signInNeededTitle": "Sign-in needed",
+  "signInNeededBody": "To {reason}, sign in with your account or sign up: it's free. Meanwhile you can keep browsing the Library.",
+  "@signInNeededBody": {"placeholders":{"reason":{"type":"String"}}},
+  "signInNeededLater": "Not now",
+  "signInReasonFavorite": "save favorites",
+  "signInReasonInventory": "add items to your characters' inventory",
+  "signInReasonCharacter": "add entries to your characters",
+  "guestJoin": "Sign in or sign up",
+  "signInReasonGuest": "use characters, dice and favorites",
+  "faqQ48": "Can I use AtlasLantern without an account?",
+  "faqA48": "Yes, to browse the Library: on the sign-in page tap \"Browse the Library without signing in\". As a guest you only see approved SRD 5.2.1 content, with its source credited, and nothing is saved (no favorites, no recently opened). For characters, dice, favorites and anything that is saved, tap \"Sign in\" or \"Sign up\": it's free."
 }

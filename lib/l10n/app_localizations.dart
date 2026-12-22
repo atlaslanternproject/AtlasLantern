@@ -5698,6 +5698,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing serious: the account is deleted last, so you can still sign in. If it stopped after the profile, signing back in on this device shows \"Deletion to finish\": confirm to finish, or keep the account with a new username. On another device the app asks for a username: you can repeat the deletion from Settings > Account.'**
   String get faqA47;
+
+  /// No description provided for @guestBrowseLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse the Library without signing in'**
+  String get guestBrowseLibrary;
+
+  /// No description provided for @guestBarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re a guest: you only see SRD 5.2.1 content (CC-BY-4.0). For characters, dice and favorites:'**
+  String get guestBarBody;
+
+  /// No description provided for @guestSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get guestSignIn;
+
+  /// No description provided for @guestRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get guestRegister;
+
+  /// No description provided for @guestEntrySource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: System Reference Document 5.2.1 by Wizards of the Coast LLC, CC-BY-4.0 license.'**
+  String get guestEntrySource;
+
+  /// No description provided for @signInNeededTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in needed'**
+  String get signInNeededTitle;
+
+  /// No description provided for @signInNeededBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To {reason}, sign in with your account or sign up: it\'s free. Meanwhile you can keep browsing the Library.'**
+  String signInNeededBody(String reason);
+
+  /// No description provided for @signInNeededLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get signInNeededLater;
+
+  /// No description provided for @signInReasonFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'save favorites'**
+  String get signInReasonFavorite;
+
+  /// No description provided for @signInReasonInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'add items to your characters\' inventory'**
+  String get signInReasonInventory;
+
+  /// No description provided for @signInReasonCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'add entries to your characters'**
+  String get signInReasonCharacter;
+
+  /// No description provided for @guestJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in or sign up'**
+  String get guestJoin;
+
+  /// No description provided for @signInReasonGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'use characters, dice and favorites'**
+  String get signInReasonGuest;
+
+  /// No description provided for @faqQ48.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I use AtlasLantern without an account?'**
+  String get faqQ48;
+
+  /// No description provided for @faqA48.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, to browse the Library: on the sign-in page tap \"Browse the Library without signing in\". As a guest you only see approved SRD 5.2.1 content, with its source credited, and nothing is saved (no favorites, no recently opened). For characters, dice, favorites and anything that is saved, tap \"Sign in\" or \"Sign up\": it\'s free.'**
+  String get faqA48;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

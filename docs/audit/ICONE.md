@@ -109,3 +109,9 @@ Dove c'è già una tua icona l'ho usata (Taverna `nav_personaggi`, cestino `set_
 | Avviso "Modifica non salvata" | cloud_off_outlined | (si può usare set_offline) |
 | − e + dei numeri (Forza, monete, quantità) | remove / add | set_meno, set_piu |
 | Avviso carico superato / contenitore pieno | warning_amber_rounded | (lo stesso dei riquadri di errore) |
+
+## G. Biblioteca per gli ospiti (22/12/2026) — DA FARE: per ora simboli di sistema
+| Dove | Simbolo di sistema di oggi | Nome proposto |
+|---|---|---|
+| Pagina di accesso, "Sfoglia la Biblioteca senza accesso" | menu_book_outlined | (si può usare nav_compendio) |
+| Pop-up "Serve l'accesso" | lock_open_outlined | set_accesso |

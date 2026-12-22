@@ -1480,3 +1480,19 @@ Richiesta del proprietario: confermate le scelte DA-CONFERMARE n. 36, 37 (tranne
 - Valutazione: i dati degli oggetti si leggono già da `item_stats.dart` (`statsOf`, come luce e cariche) → **riusato**: nuovo campo `healingDice` letto da `data.healing`; tolta la mappa scritta a mano in `item_effects.dart`. Tocca la voce OBJ072 (solo `dati.json`, testo SRD identico), il pacchetto `objects_srd.json` (versione 8, voce versione 2, ancora approvata: 87 su 87) e il pop-up "Usa". Test: `item_uses_test.dart` (+1), `objects_test.dart` (+1 controllo).
 - Controlli: analyze pulito, tutti i test passati (647), `build_compendium --check` superato.
 - **Pubblicato** su Hosting: v0.81.3+116 (verificato `version.json`).
+
+### Biblioteca per gli ospiti (v0.82.0+117, funzione nuova) — branch `tappa-biblioteca-ospiti` (da `tappa-f5-inventario`)
+**NON pubblicata e NON unita** (richiesta del proprietario): solo commit e push del branch.
+- Valutazione: l'accesso si decide in un solo punto (`access_rules.dart`) → **esteso** con `isGuestRoute` (`/compendium` e categorie); tutte le pagine della Biblioteca leggono da `visibleCompendiumProvider` → **un solo filtro** per l'ospite (`CompendiumData.guestVisible`: solo voci SRD approvate prese dai pacchetti SRD); pop-up comune `AtlasPopup` **riusato** per "Serve l'accesso". Nuovi: `app/guest_shell.dart` (cornice con fonte, Registrati, Entra), `auth/providers/guest_provider.dart`, `auth/presentation/widgets/sign_in_prompt.dart`. Pagina di accesso: "Sfoglia la Biblioteca senza accesso".
+- Contenuti privati per l'ospite: pacchetto privato rimasto sul dispositivo cancellato e non letto (`forgetPrivatePacks`); niente nomi in più del pacchetto privato; preferiti e recenti rimasti non mostrati; Revisione, schede e account con indirizzo diretto → accesso. Regole Firestore/Storage: **nessuna nuova** (quelle già scritte chiedono accesso + lista del gruppo; prove S12–S17 sull'emulatore superate, emulatore spento).
+- Test nuovi: `test/guest_private_content_test.dart` (ricerca, link diretto, dati rimasti sul dispositivo, file pubblici del sito: 5), `test/guest_library_test.dart` (pagine dell'ospite, telefono stretto al 200%: 6). I test delle pagine con l'accesso ora lo dichiarano (`isGuestProvider` = false): controlli invariati.
+- Trovato e NON toccato (modulo approvato): Biblioteca al 200% su 320 px esce dallo schermo (DA-CONFERMARE n. 40). Scelte: DA-CONFERMARE n. 39. Icone: ICONE.md sezione G. FAQ 48.
+- Controlli: analyze pulito, tutti i test passati (658, 5 saltati come prima), `git diff --check` ok. Foto (telefono e computer, tema scuro e chiaro): `../risorse/verifica_q11/ospiti/`.
+
+### Prove da fare (Biblioteca per gli ospiti, solo dopo la pubblicazione che deciderai tu)
+1. Esci dall'account: nella pagina di accesso tocca "Sfoglia la Biblioteca senza accesso": si apre la Biblioteca con la barra "Sei ospite…".
+2. Cerca una voce e aprila: sotto la carta c'è la fonte (SRD 5.2.1, CC-BY-4.0).
+3. Tocca Preferito e "Aggiungi all'inventario": compare "Serve l'accesso" con Entra, Registrati e Non ora.
+4. Da ospite scrivi a mano un indirizzo come /characters/qualcosa o /settings/account: si va alla pagina di accesso.
+5. Con l'accesso tutto è come prima (Biblioteca, preferiti, aperti di recente).
+6. Telefono con testo grande: la barra dell'ospite diventa un solo pulsante "Entra o registrati".

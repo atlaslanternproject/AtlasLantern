@@ -946,5 +946,20 @@
   "deletionInterruptedBody": "L'eliminazione del tuo account si è fermata a metà (per esempio senza rete o con l'app chiusa): profilo, username e personaggi sono già stati cancellati, ma l'account esiste ancora. Per finire, conferma qui sotto.",
   "deletionInterruptedKeep": "Tengo l'account: scelgo un nuovo username",
   "faqQ47": "L'eliminazione del mio account si è interrotta: cosa succede?",
-  "faqA47": "Niente di grave: l'account si cancella per ultimo, quindi puoi ancora entrare. Se l'interruzione è arrivata dopo il profilo, rientrando su questo dispositivo vedi \"Eliminazione da finire\": conferma per finire, oppure scegli di tenere l'account con un nuovo username. Su un altro dispositivo l'app ti chiede l'username: puoi ripetere l'eliminazione da Impostazioni > Account."
+  "faqA47": "Niente di grave: l'account si cancella per ultimo, quindi puoi ancora entrare. Se l'interruzione è arrivata dopo il profilo, rientrando su questo dispositivo vedi \"Eliminazione da finire\": conferma per finire, oppure scegli di tenere l'account con un nuovo username. Su un altro dispositivo l'app ti chiede l'username: puoi ripetere l'eliminazione da Impostazioni > Account.",
+  "guestBrowseLibrary": "Sfoglia la Biblioteca senza accesso",
+  "guestBarBody": "Sei ospite: vedi solo i contenuti SRD 5.2.1 (CC-BY-4.0). Per personaggi, dadi e preferiti:",
+  "guestSignIn": "Entra",
+  "guestRegister": "Registrati",
+  "guestEntrySource": "Fonte: System Reference Document 5.2.1 di Wizards of the Coast LLC, licenza CC-BY-4.0.",
+  "signInNeededTitle": "Serve l'accesso",
+  "signInNeededBody": "Per {reason} entra con il tuo account o registrati: è gratis. Intanto puoi continuare a sfogliare la Biblioteca.",
+  "signInNeededLater": "Non ora",
+  "signInReasonFavorite": "salvare i preferiti",
+  "signInReasonInventory": "aggiungere oggetti all'inventario dei tuoi personaggi",
+  "signInReasonCharacter": "aggiungere voci ai tuoi personaggi",
+  "guestJoin": "Entra o registrati",
+  "signInReasonGuest": "usare personaggi, dadi e preferiti",
+  "faqQ48": "Posso usare AtlasLantern senza account?",
+  "faqA48": "Sì, per sfogliare la Biblioteca: nella pagina di accesso tocca \"Sfoglia la Biblioteca senza accesso\". Da ospite vedi solo i contenuti dell'SRD 5.2.1 approvati, con la fonte citata, e non si salva niente (né preferiti né aperti di recente). Per personaggi, dadi, preferiti e tutto ciò che si salva tocca \"Entra\" o \"Registrati\": è gratis."
 }

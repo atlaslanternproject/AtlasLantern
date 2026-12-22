@@ -46,7 +46,7 @@ class LibraryGrid extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final p = context.atlas;
-    final history = ref.watch(compendiumHistoryProvider);
+    final history = ref.watch(shownHistoryProvider); // ospite: niente recenti
     final inset = AtlasPageInset.of(context);
     final screen = MediaQuery.sizeOf(context).width;
     final phone = AtlasLayout.formFactor(screen) == AtlasFormFactor.phone;

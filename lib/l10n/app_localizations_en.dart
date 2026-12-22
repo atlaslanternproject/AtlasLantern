@@ -3300,4 +3300,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA47 => 'Nothing serious: the account is deleted last, so you can still sign in. If it stopped after the profile, signing back in on this device shows \"Deletion to finish\": confirm to finish, or keep the account with a new username. On another device the app asks for a username: you can repeat the deletion from Settings > Account.';
+
+  @override
+  String get guestBrowseLibrary => 'Browse the Library without signing in';
+
+  @override
+  String get guestBarBody => 'You\'re a guest: you only see SRD 5.2.1 content (CC-BY-4.0). For characters, dice and favorites:';
+
+  @override
+  String get guestSignIn => 'Sign in';
+
+  @override
+  String get guestRegister => 'Sign up';
+
+  @override
+  String get guestEntrySource => 'Source: System Reference Document 5.2.1 by Wizards of the Coast LLC, CC-BY-4.0 license.';
+
+  @override
+  String get signInNeededTitle => 'Sign-in needed';
+
+  @override
+  String signInNeededBody(String reason) {
+    return 'To $reason, sign in with your account or sign up: it\'s free. Meanwhile you can keep browsing the Library.';
+  }
+
+  @override
+  String get signInNeededLater => 'Not now';
+
+  @override
+  String get signInReasonFavorite => 'save favorites';
+
+  @override
+  String get signInReasonInventory => 'add items to your characters\' inventory';
+
+  @override
+  String get signInReasonCharacter => 'add entries to your characters';
+
+  @override
+  String get guestJoin => 'Sign in or sign up';
+
+  @override
+  String get signInReasonGuest => 'use characters, dice and favorites';
+
+  @override
+  String get faqQ48 => 'Can I use AtlasLantern without an account?';
+
+  @override
+  String get faqA48 => 'Yes, to browse the Library: on the sign-in page tap \"Browse the Library without signing in\". As a guest you only see approved SRD 5.2.1 content, with its source credited, and nothing is saved (no favorites, no recently opened). For characters, dice, favorites and anything that is saved, tap \"Sign in\" or \"Sign up\": it\'s free.';
 }

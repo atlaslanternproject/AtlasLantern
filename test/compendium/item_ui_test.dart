@@ -6,6 +6,7 @@ import 'package:atlaslantern_flutter/compendium/domain/compendium_entry.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/browse/entry_viewer_actions.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/item_facts.dart';
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
+import 'package:atlaslantern_flutter/features/auth/providers/guest_provider.dart';
 import 'package:atlaslantern_flutter/features/characters/providers/character_providers.dart';
 import 'package:atlaslantern_flutter/features/settings/domain/regional_settings.dart';
 import 'package:atlaslantern_flutter/features/settings/provider/regional_provider.dart';
@@ -24,9 +25,12 @@ CompendiumEntry _torch() => CompendiumEntry(
         'light': {'minutes': 60, 'brightFt': 20, 'dimFt': 20, 'shape': 'radius'}, 'use': 'light',
       });
 
-// Nessun account entrato: l'elenco dei personaggi è vuoto (senza Firebase).
+// Accesso fatto ma nessun personaggio: l'elenco dei personaggi è vuoto (senza Firebase).
 Widget _app(Widget child) => ProviderScope(
-      overrides: [currentUidProvider.overrideWithValue(null)],
+      overrides: [
+        currentUidProvider.overrideWithValue(null),
+        isGuestProvider.overrideWithValue(false), // accesso fatto (ospiti: guest_library_test.dart)
+      ],
       child: MaterialApp(
         theme: buildAppTheme(),
         locale: const Locale('it'),

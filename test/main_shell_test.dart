@@ -9,6 +9,7 @@ import 'package:atlaslantern_flutter/app/main_shell.dart';
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
 import 'package:atlaslantern_flutter/core/widgets/navigation/atlas_bottom_bar.dart';
 import 'package:atlaslantern_flutter/core/widgets/navigation/atlas_side_bar.dart';
+import 'package:atlaslantern_flutter/features/auth/providers/guest_provider.dart';
 import 'package:atlaslantern_flutter/features/settings/domain/appearance_settings.dart';
 import 'package:atlaslantern_flutter/features/settings/provider/appearance_provider.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
@@ -43,7 +44,10 @@ Widget _app(AppearanceSettings appearance) {
     ],
   );
   return ProviderScope(
-    overrides: [initialAppearanceProvider.overrideWithValue(appearance)],
+    overrides: [
+      initialAppearanceProvider.overrideWithValue(appearance),
+      isGuestProvider.overrideWithValue(false), // accesso fatto (ospiti: guest_library_test.dart)
+    ],
     child: MaterialApp.router(
       theme: appTheme,
       locale: const Locale('it'),
