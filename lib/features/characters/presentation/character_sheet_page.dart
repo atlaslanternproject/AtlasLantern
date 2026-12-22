@@ -26,6 +26,7 @@ import 'inventory/inventory_section.dart';
 import 'sheet/base_section.dart';
 import 'sheet/load_section.dart';
 import 'sheet/purse_section.dart';
+import 'sheet/rest_section.dart';
 
 class CharacterSheetPage extends ConsumerWidget {
   const CharacterSheetPage({super.key, required this.characterId});
@@ -37,6 +38,7 @@ class CharacterSheetPage extends ConsumerWidget {
         PurseSection(character: c, editable: editable), // F5.4
         LoadSection(character: c), // F5.4
         InventorySection(character: c, editable: editable), // F5.5
+        if (editable) RestSection(character: c), // F5.6
       ];
 
   @override

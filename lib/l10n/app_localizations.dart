@@ -2924,7 +2924,7 @@ abstract class AppLocalizations {
   /// No description provided for @compItemUseSoon.
   ///
   /// In en, this message translates to:
-  /// **'Using up an item or spending a charge will come with the character sheet inventory: the scribes are working on it.'**
+  /// **'To use it (charges or consuming it), add it to a character\'s inventory and tap it in their sheet: there the use stays saved.'**
   String get compItemUseSoon;
 
   /// No description provided for @compItemAddInventory.
@@ -5468,7 +5468,7 @@ abstract class AppLocalizations {
   /// No description provided for @characterSheetGuide3.
   ///
   /// In en, this message translates to:
-  /// **'In the Inventory tap an item to change the quantity, move it into a container or remove it. New items come from the Library with \"Add to inventory\".'**
+  /// **'In the Inventory tap an item to use it (a charge, a potion, a torch), change its quantity, move it or remove it; if you make a mistake there\'s \"Undo\". Items come from the Library, or you write them yourself as a \"Personal item\". Rests, for now, recharge only items.'**
   String get characterSheetGuide3;
 
   /// No description provided for @faqQ43.
@@ -5525,12 +5525,6 @@ abstract class AppLocalizations {
   /// **'Write a weight from 0 to {max}, for example 0.5.'**
   String personalItemWeightWrong(String max);
 
-  /// No description provided for @characterSheetGuide4.
-  ///
-  /// In en, this message translates to:
-  /// **'Got something the Library doesn\'t know, like a letter or a family keepsake? \"Add personal item\" lets you write name, weight and quantity: it stays only with this character.'**
-  String get characterSheetGuide4;
-
   /// No description provided for @faqQ44.
   ///
   /// In en, this message translates to:
@@ -5542,6 +5536,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It\'s an item you write yourself because it isn\'t in the Library: a letter, a keepsake, a trophy. In the sheet tap \"Add personal item\", write the name, the weight of one piece (in kg or lb as in Settings, even 0.5) and the quantity. It counts towards your load and can go inside a container, but it isn\'t a container and has no uses. It stays only in that character\'s inventory: it never appears in the Library.'**
   String get faqA44;
+
+  /// No description provided for @itemChargesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses left: {left} of {max}'**
+  String itemChargesLeft(int left, int max);
+
+  /// No description provided for @itemChargesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No uses left.'**
+  String get itemChargesNone;
+
+  /// No description provided for @itemUsedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You used: {item}'**
+  String itemUsedTitle(String item);
+
+  /// No description provided for @itemUsedCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'One charge less: {left} of {max} left.'**
+  String itemUsedCharge(int left, int max);
+
+  /// No description provided for @itemUsedConsume.
+  ///
+  /// In en, this message translates to:
+  /// **'One piece less: {left} left.'**
+  String itemUsedConsume(int left);
+
+  /// No description provided for @itemUsedLast.
+  ///
+  /// In en, this message translates to:
+  /// **'It was the last one: the row was removed from the inventory.'**
+  String get itemUsedLast;
+
+  /// No description provided for @itemHealing.
+  ///
+  /// In en, this message translates to:
+  /// **'You regain {dice} hit points: roll the dice and add them up. For now you track hit points yourself: they\'ll come with the full sheet.'**
+  String itemHealing(String dice);
+
+  /// No description provided for @itemUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get itemUndo;
+
+  /// No description provided for @itemUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone.'**
+  String get itemUndone;
+
+  /// No description provided for @itemLightOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Put out'**
+  String get itemLightOff;
+
+  /// No description provided for @itemLightSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is counted by hand (the DM decides) and stays saved in the character.'**
+  String get itemLightSaved;
+
+  /// No description provided for @itemLightBurntOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Throw away the burnt one'**
+  String get itemLightBurntOut;
+
+  /// No description provided for @restTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rests'**
+  String get restTitle;
+
+  /// No description provided for @restShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short rest'**
+  String get restShort;
+
+  /// No description provided for @restLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long rest'**
+  String get restLong;
+
+  /// No description provided for @restDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s dawn'**
+  String get restDawn;
+
+  /// No description provided for @restOnlyItems.
+  ///
+  /// In en, this message translates to:
+  /// **'For now these buttons recharge ONLY items with uses. Hit points, Hit Dice and abilities will come with the full sheet: track them yourself, as always the DM decides.'**
+  String get restOnlyItems;
+
+  /// No description provided for @restDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items to recharge.} =1{1 item recharged.} other{{count} items recharged.}}'**
+  String restDone(int count);
+
+  /// No description provided for @faqQ45.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I use an item and what do the Rest buttons do?'**
+  String get faqQ45;
+
+  /// No description provided for @faqA45.
+  ///
+  /// In en, this message translates to:
+  /// **'In the sheet tap the item: if it has uses you see how many are left and \"Use a charge\"; if it\'s a consumable \"Use\" removes one piece (the last one disappears). The Potion of Healing reminds you that you regain 2d4+2 hit points: you roll the dice. Lights can be lit, \"10 minutes pass\" counts time by hand and stays saved. After a use there\'s always \"Undo\", which undoes only that action. \"Short rest\", \"Long rest\" and \"It\'s dawn\" for now recharge ONLY the items that recharge that way: hit points and Hit Dice will come with the full sheet.'**
+  String get faqA45;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

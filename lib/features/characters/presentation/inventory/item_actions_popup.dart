@@ -3,7 +3,8 @@
 // sparisce da un altro dispositivo, si chiude). Comandi: quantità con − e + (o scritta),
 // "Sposta" (Addosso o un contenitore valido, mai dentro sé stesso), "Apri nella
 // Biblioteca", "Togli dall'inventario" (Lucien serio; il contenuto di un contenitore
-// resta), "Modifica" per gli oggetti personali (F5.5b). I comandi d'uso (cariche, consumabili, luce) arrivano da item_use_actions.dart.
+// resta), "Modifica" per gli oggetti personali (F5.5b). Usi (cariche, consumabili con
+// Annulla, luci) in item_use_actions.dart (F5.6).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../compendium/presentation/browse/entry_viewer.dart';
@@ -21,6 +22,7 @@ import '../../providers/character_providers.dart';
 import '../sheet/sheet_edit.dart';
 import 'item_label.dart';
 import 'item_move_popup.dart';
+import 'item_use_actions.dart';
 import 'personal_item_popup.dart';
 
 Future<void> showItemActions(BuildContext context, WidgetRef ref, Character character, String itemId,
@@ -43,9 +45,11 @@ class _ItemActions extends ConsumerWidget {
     final c = ref.watch(characterListProvider).value?.byId(characterId);
     final item = c?.play.items[itemId];
     if (c == null || item == null) {
-      // La riga non c'è più (tolta qui o da un altro dispositivo): si chiude.
+      // La riga non c'è più (tolta qui, consumata o da un altro dispositivo): si chiude
+      // QUESTO pop-up (non quello in cima, es. "Hai usato…" con Annulla).
+      final route = ModalRoute.of(context);
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (context.mounted) Navigator.of(context).maybePop();
+        if (route != null && route.isActive) route.navigator?.removeRoute(route);
       });
       return const SizedBox.shrink();
     }
@@ -91,6 +95,7 @@ class _ItemActions extends ConsumerWidget {
               },
             ),
           ),
+          if (editable) ItemUseActions(character: c, itemId: itemId), // F5.6
           if (canMove) ...[
             const SizedBox(height: AtlasSpacing.sm),
             OutlinedButton.icon(

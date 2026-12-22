@@ -1624,7 +1624,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get compItemUseCharge => 'Usa una carica';
 
   @override
-  String get compItemUseSoon => 'Consumare un oggetto o togliere una carica arriverà con l\'inventario della scheda del personaggio: gli scribi ci stanno lavorando.';
+  String get compItemUseSoon => 'Per usarlo (cariche o consumo), aggiungilo all\'inventario di un personaggio e toccalo nella sua scheda: lì l\'uso resta salvato.';
 
   @override
   String get compItemAddInventory => 'Aggiungi all\'inventario';
@@ -3162,7 +3162,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get inventoryReadOnly => 'Solo da guardare';
 
   @override
-  String get characterSheetGuide3 => 'Nell\'Inventario tocchi un oggetto per cambiare la quantità, spostarlo in un contenitore o toglierlo. Gli oggetti nuovi arrivano dalla Biblioteca con \"Aggiungi all\'inventario\".';
+  String get characterSheetGuide3 => 'Nell\'Inventario tocca un oggetto per usarlo (una carica, una pozione, una torcia), cambiarne la quantità, spostarlo o toglierlo; se sbagli c\'è \"Annulla\". Gli oggetti arrivano dalla Biblioteca, oppure li scrivi tu come \"Oggetto personale\". I Riposi, per ora, ricaricano solo gli oggetti.';
 
   @override
   String get faqQ43 => 'Come aggiungo e sistemo gli oggetti di un personaggio?';
@@ -3196,11 +3196,87 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get characterSheetGuide4 => 'Hai qualcosa che la Biblioteca non conosce, come una lettera o un ricordo di famiglia? Con \"Aggiungi oggetto personale\" scrivi nome, peso e quantità: resta solo in questo personaggio.';
-
-  @override
   String get faqQ44 => 'Cos\'è un \"Oggetto personale\"?';
 
   @override
   String get faqA44 => 'È un oggetto che scrivi tu perché non c\'è nella Biblioteca: una lettera, un ricordo, un trofeo. Nella scheda tocca \"Aggiungi oggetto personale\", scrivi nome, peso di un pezzo (in kg o lb come nelle Impostazioni, anche 0,5) e quantità. Pesa nel carico e può stare in un contenitore, ma non è un contenitore e non ha usi. Resta solo nell\'inventario di quel personaggio: non compare mai nella Biblioteca.';
+
+  @override
+  String itemChargesLeft(int left, int max) {
+    return 'Usi rimasti: $left di $max';
+  }
+
+  @override
+  String get itemChargesNone => 'Usi finiti.';
+
+  @override
+  String itemUsedTitle(String item) {
+    return 'Hai usato: $item';
+  }
+
+  @override
+  String itemUsedCharge(int left, int max) {
+    return 'Una carica in meno: ne restano $left di $max.';
+  }
+
+  @override
+  String itemUsedConsume(int left) {
+    return 'Un pezzo in meno: ne restano $left.';
+  }
+
+  @override
+  String get itemUsedLast => 'Era l\'ultimo: la riga è stata tolta dall\'inventario.';
+
+  @override
+  String itemHealing(String dice) {
+    return 'Recuperi $dice punti ferita: tira i dadi e somma. Per ora i punti ferita li segni tu: arriveranno con la scheda completa.';
+  }
+
+  @override
+  String get itemUndo => 'Annulla';
+
+  @override
+  String get itemUndone => 'Annullato.';
+
+  @override
+  String get itemLightOff => 'Spegni';
+
+  @override
+  String get itemLightSaved => 'Il tempo si scala a mano (decide il DM) e resta salvato nel personaggio.';
+
+  @override
+  String get itemLightBurntOut => 'Butta via quella consumata';
+
+  @override
+  String get restTitle => 'Riposi';
+
+  @override
+  String get restShort => 'Riposo breve';
+
+  @override
+  String get restLong => 'Riposo lungo';
+
+  @override
+  String get restDawn => 'È l\'alba';
+
+  @override
+  String get restOnlyItems => 'Per ora questi pulsanti ricaricano SOLO gli oggetti con usi. Punti ferita, Dadi Vita e capacità arriveranno con la scheda completa: segnali tu, come sempre decide il DM.';
+
+  @override
+  String restDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count oggetti ricaricati.',
+      one: '1 oggetto ricaricato.',
+      zero: 'Nessun oggetto da ricaricare.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get faqQ45 => 'Come uso un oggetto e cosa fanno i pulsanti dei Riposi?';
+
+  @override
+  String get faqA45 => 'Nella scheda tocca l\'oggetto: se ha usi vedi quanti ne restano e \"Usa una carica\"; se è un consumabile \"Usa\" ne toglie un pezzo (all\'ultimo sparisce). La Pozione di guarigione ti ricorda che recuperi 2d4+2 punti ferita: i dadi li tiri tu. Le luci si accendono, \"Passano 10 minuti\" scala il tempo a mano e resta salvato. Dopo un uso c\'è sempre \"Annulla\", che annulla solo quell\'azione. \"Riposo breve\", \"Riposo lungo\" ed \"È l\'alba\" per ora ricaricano SOLO gli oggetti che si ricaricano così: punti ferita e Dadi Vita arriveranno con la scheda completa.';
 }

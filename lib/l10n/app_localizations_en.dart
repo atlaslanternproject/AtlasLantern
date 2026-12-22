@@ -1624,7 +1624,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compItemUseCharge => 'Use a charge';
 
   @override
-  String get compItemUseSoon => 'Using up an item or spending a charge will come with the character sheet inventory: the scribes are working on it.';
+  String get compItemUseSoon => 'To use it (charges or consuming it), add it to a character\'s inventory and tap it in their sheet: there the use stays saved.';
 
   @override
   String get compItemAddInventory => 'Add to inventory';
@@ -3162,7 +3162,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inventoryReadOnly => 'View only';
 
   @override
-  String get characterSheetGuide3 => 'In the Inventory tap an item to change the quantity, move it into a container or remove it. New items come from the Library with \"Add to inventory\".';
+  String get characterSheetGuide3 => 'In the Inventory tap an item to use it (a charge, a potion, a torch), change its quantity, move it or remove it; if you make a mistake there\'s \"Undo\". Items come from the Library, or you write them yourself as a \"Personal item\". Rests, for now, recharge only items.';
 
   @override
   String get faqQ43 => 'How do I add and arrange a character\'s items?';
@@ -3196,11 +3196,87 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get characterSheetGuide4 => 'Got something the Library doesn\'t know, like a letter or a family keepsake? \"Add personal item\" lets you write name, weight and quantity: it stays only with this character.';
-
-  @override
   String get faqQ44 => 'What is a \"Personal item\"?';
 
   @override
   String get faqA44 => 'It\'s an item you write yourself because it isn\'t in the Library: a letter, a keepsake, a trophy. In the sheet tap \"Add personal item\", write the name, the weight of one piece (in kg or lb as in Settings, even 0.5) and the quantity. It counts towards your load and can go inside a container, but it isn\'t a container and has no uses. It stays only in that character\'s inventory: it never appears in the Library.';
+
+  @override
+  String itemChargesLeft(int left, int max) {
+    return 'Uses left: $left of $max';
+  }
+
+  @override
+  String get itemChargesNone => 'No uses left.';
+
+  @override
+  String itemUsedTitle(String item) {
+    return 'You used: $item';
+  }
+
+  @override
+  String itemUsedCharge(int left, int max) {
+    return 'One charge less: $left of $max left.';
+  }
+
+  @override
+  String itemUsedConsume(int left) {
+    return 'One piece less: $left left.';
+  }
+
+  @override
+  String get itemUsedLast => 'It was the last one: the row was removed from the inventory.';
+
+  @override
+  String itemHealing(String dice) {
+    return 'You regain $dice hit points: roll the dice and add them up. For now you track hit points yourself: they\'ll come with the full sheet.';
+  }
+
+  @override
+  String get itemUndo => 'Undo';
+
+  @override
+  String get itemUndone => 'Undone.';
+
+  @override
+  String get itemLightOff => 'Put out';
+
+  @override
+  String get itemLightSaved => 'Time is counted by hand (the DM decides) and stays saved in the character.';
+
+  @override
+  String get itemLightBurntOut => 'Throw away the burnt one';
+
+  @override
+  String get restTitle => 'Rests';
+
+  @override
+  String get restShort => 'Short rest';
+
+  @override
+  String get restLong => 'Long rest';
+
+  @override
+  String get restDawn => 'It\'s dawn';
+
+  @override
+  String get restOnlyItems => 'For now these buttons recharge ONLY items with uses. Hit points, Hit Dice and abilities will come with the full sheet: track them yourself, as always the DM decides.';
+
+  @override
+  String restDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items recharged.',
+      one: '1 item recharged.',
+      zero: 'No items to recharge.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get faqQ45 => 'How do I use an item and what do the Rest buttons do?';
+
+  @override
+  String get faqA45 => 'In the sheet tap the item: if it has uses you see how many are left and \"Use a charge\"; if it\'s a consumable \"Use\" removes one piece (the last one disappears). The Potion of Healing reminds you that you regain 2d4+2 hit points: you roll the dice. Lights can be lit, \"10 minutes pass\" counts time by hand and stays saved. After a use there\'s always \"Undo\", which undoes only that action. \"Short rest\", \"Long rest\" and \"It\'s dawn\" for now recharge ONLY the items that recharge that way: hit points and Hit Dice will come with the full sheet.';
 }

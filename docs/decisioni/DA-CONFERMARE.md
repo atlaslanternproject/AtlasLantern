@@ -489,3 +489,9 @@ Scelte prese al posto tuo durante la "modalità notte", tutte facili da cambiare
 - **"Aggiungi all'inventario"**: propone l'ultimo personaggio aperto nella sessione (o il primo per nome); la quantità di partenza è una confezione del manuale (20 frecce); a fine aggiunta un messaggio con "Ho capito" (niente barre dal basso, come da regola dei pop-up).
 - **Oggetto personale**: non può essere un contenitore e non ha usi (cariche, consumo, luce); si può mettere dentro un contenitore. Peso massimo di un pezzo 10.000 lb. Icona generica finché non c'è la tua (ICONE.md, sezione F).
 - **Togliere un oggetto**: chiede conferma con Lucien serio (anche se è solo un oggetto, non un personaggio). Alternativa: senza conferma ma con "Annulla".
+
+### 37. Usi degli oggetti (F5.6, 22/12/2026) — SCELTA SEMPLICE, DA CONFERMARE
+- **Pozione di guarigione**: la formula "2d4+2" è scritta nel codice (`lib/features/characters/domain/item_effects.dart`), verificata sul testo SRD della voce OBJ072. Non l'ho messa nei dati del compendio perché cambiare la voce la farebbe tornare "da rivedere" nella Revisione (e sparirebbe dalla Biblioteca finché non la riapprovi). Proposta: spostarla nei dati (`data.healing`) alla prossima revisione degli oggetti. L'app mostra solo la formula: **non tira i dadi e non cambia i punti ferita** (non ci sono ancora).
+- **Borsa del guaritore e altri oggetti con usi senza ricarica**: gli usi non tornano con i Riposi (il manuale non lo prevede). Per "ricomprarla" si toglie e si aggiunge di nuovo. Alternativa: un pulsante "Riempi" a mano.
+- **Torce in pila** (es. 3 torce in una riga): una sola torcia accesa per riga, con un solo tempo; quando si spegne, "Butta via quella consumata" toglie un pezzo e spegne la riga.
+- **"Annulla"** c'è dopo una carica, un consumo e un Riposo, in un pop-up (niente barre dal basso). Accendere, spegnere e far passare il tempo della luce non hanno "Annulla": si correggono con gli stessi pulsanti.
