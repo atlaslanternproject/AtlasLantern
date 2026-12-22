@@ -47,5 +47,5 @@ class FeatureFlags {
   /// true SOLO dopo l'ok del proprietario E `firebase deploy --only firestore:rules`.
   /// Finché è false: l'esportazione e l'eliminazione dell'account non leggono i
   /// personaggi (con le regole vecchie verrebbero rifiutate e bloccherebbero tutto).
-  static const bool characterRulesPublished = false;
+  static const bool characterRulesPublished = true; // regole F5.2 pubblicate il 22/12/2026 (emulatore 99/99)
 }
