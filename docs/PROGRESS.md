@@ -1496,3 +1496,9 @@ Richiesta del proprietario: confermate le scelte DA-CONFERMARE n. 36, 37 (tranne
 4. Da ospite scrivi a mano un indirizzo come /characters/qualcosa o /settings/account: si va alla pagina di accesso.
 5. Con l'accesso tutto è come prima (Biblioteca, preferiti, aperti di recente).
 6. Telefono con testo grande: la barra dell'ospite diventa un solo pulsante "Entra o registrati".
+
+### Correzione 40 — Biblioteca al 200% su telefono stretto (v0.82.1+118, correzione) — branch `tappa-biblioteca-ospiti`
+Ok del proprietario (23/12/2026): scelta 39 confermata, correzione 40 autorizzata, pubblicazione su Hosting autorizzata (anche la Biblioteca per gli ospiti).
+- Valutazione: l'intestazione fissa è il componente comune `AtlasFixedHeaderPage` → **esteso** con `scrollsWithBody` (spento di default: le altre pagine identiche); la Biblioteca lo accende solo con `AtlasLayout.isCramped` (stessa soglia di F5.7). Riquadri: nuovo `library_tile_layout.dart` (misura nome e numero con il carattere vero; cambia colonne e altezza solo se non ci stanno). Tocca `compendium_home_page.dart`, `library_grid.dart`.
+- Test: `test/compendium/library_large_text_test.dart` (8, con i caratteri veri dell'app): 320 px al 200% tema scuro e chiaro, ricerca, categorie e carta aperta; testo normale identico a 320, 360, 412 px e computer. Il test della barra dell'ospite ora usa la Biblioteca vera al 200%.
+- Controlli: analyze pulito, tutti i test passati (666, 5 saltati come prima), `git diff --check` ok.

@@ -5,9 +5,12 @@
 // (library_grid.dart, centrati e allineati a titolo e ricerca).
 // L'app normale conta solo le voci APPROVATE; in modalità sviluppatore anche le bozze.
 // Al primo avvio segna tutte le voci di oggi come già viste (niente NEW ovunque).
+// Testo grande su telefono stretto (AtlasLayout.isCramped, DA-CONFERMARE n. 40, 23/12/2026):
+// titolo e ricerca scorrono con i riquadri (scrollsWithBody), così non coprono la pagina.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/l10n_extension.dart';
+import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/widgets/brand/atlas_loader.dart';
 import '../../../core/widgets/feedback/atlas_error_box.dart';
@@ -47,6 +50,8 @@ class _CompendiumHomePageState extends ConsumerState<CompendiumHomePage> {
     if (!ref.watch(isGuestProvider) && data.value != null && data.value!.byId.isNotEmpty && history.seen.isEmpty) {
       Future.microtask(() => ref.read(compendiumHistoryProvider.notifier).baseline(data.value!.byId.values));
     }
+    // Spazio stretto: tutta la pagina scorre insieme (con il testo normale non succede mai).
+    final reflow = AtlasLayout.isCramped(MediaQuery.sizeOf(context).width, MediaQuery.textScalerOf(context).scale(1));
     Widget body;
     if (data.hasError) {
       // Stessi margini della pagina (dentro l'intestazione: Builder).
@@ -69,6 +74,8 @@ class _CompendiumHomePageState extends ConsumerState<CompendiumHomePage> {
               builder: (context) {
                 final inset = AtlasPageInset.of(context); // margine della pagina (sotto l'intestazione)
                 return ListView.separated(
+                  shrinkWrap: reflow,
+                  physics: reflow ? const NeverScrollableScrollPhysics() : null,
                   padding: EdgeInsets.fromLTRB(inset, 0, inset, AtlasSpacing.lg),
                   itemCount: results.length,
                   separatorBuilder: (_, _) => const SizedBox(height: AtlasSpacing.sm),
@@ -82,7 +89,7 @@ class _CompendiumHomePageState extends ConsumerState<CompendiumHomePage> {
               },
             );
     } else {
-      body = LibraryGrid(visible: visible);
+      body = LibraryGrid(visible: visible, embedded: reflow);
     }
     // Guida della Biblioteca (Lucien): la prima volta, e di nuovo con il "?" accanto alla ricerca.
     return PageGuideGate(
@@ -90,6 +97,7 @@ class _CompendiumHomePageState extends ConsumerState<CompendiumHomePage> {
       child: AtlasFixedHeaderPage(
         title: l10n.navPageTitle(l10n.navCompendium, l10n.navCompendiumPage), // come la barra
         contentWidth: (available) => libraryContentWidth(context, available),
+        scrollsWithBody: reflow,
         body: Column(
           children: [
             Builder(
@@ -113,7 +121,7 @@ class _CompendiumHomePageState extends ConsumerState<CompendiumHomePage> {
               ),
             ),
             const SizedBox(height: AtlasSpacing.sm),
-            Expanded(child: body),
+            if (reflow) body else Expanded(child: body),
           ],
         ),
       ),

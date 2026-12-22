@@ -5,6 +5,9 @@
 // 180, quante colonne ci stanno, contenuto centrato largo al massimo 1100).
 // Misura dei riquadri FISSA anche con il testo grande (prove del 09/12/2026): i testi
 // lunghi si accorciano. Se i riquadri sono troppo bassi: cambiare _height.
+// Eccezione (DA-CONFERMARE n. 40, 23/12/2026): se nome e numero non ci stanno (telefono
+// stretto, testo grande) meno colonne e riquadri più alti (library_tile_layout.dart).
+// [embedded]: dentro una pagina che scorre già tutta (compendium_home_page.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -22,6 +25,7 @@ import '../../domain/compendium_entry.dart';
 import '../../providers/compendium_choices_providers.dart';
 import '../entry_icon.dart';
 import 'category_tile.dart';
+import 'library_tile_layout.dart';
 import 'entry_viewer.dart';
 import '../../../features/mascot/presentation/guide/guide_steps.dart';
 import '../../../features/mascot/presentation/guide/guide_target.dart';
@@ -34,9 +38,12 @@ double libraryContentWidth(BuildContext context, double available) =>
     AtlasLayout.libraryGrid(available, screenWidth: MediaQuery.sizeOf(context).width, gap: libraryGap).width;
 
 class LibraryGrid extends ConsumerWidget {
-  const LibraryGrid({super.key, required this.visible});
+  const LibraryGrid({super.key, required this.visible, this.embedded = false});
 
   final List<CompendiumEntry> visible;
+
+  /// true = non scorre da sola: scorre la pagina intera (testo grande, telefono stretto).
+  final bool embedded;
 
   // Altezza dei riquadri: quadrati su tablet e computer, un po' più alti al telefono
   // (mockup); uguale con qualunque dimensione del testo.
@@ -56,7 +63,19 @@ class LibraryGrid extends ConsumerWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final grid = AtlasLayout.libraryGrid(constraints.maxWidth, screenWidth: screen, gap: libraryGap);
+        final tiles = libraryTileLayout(
+          context,
+          grid: grid,
+          normalHeight: _height(context, grid.tile, phone),
+          gap: libraryGap,
+          labels: [
+            for (final c in CompendiumCategory.values)
+              (l10n.compCategoryName(c.name), counts[c]! > 0 ? '${counts[c]}' : l10n.commonComingSoonShort),
+          ],
+        );
         return ListView(
+          shrinkWrap: embedded,
+          physics: embedded ? const NeverScrollableScrollPhysics() : null,
           padding: EdgeInsets.fromLTRB(inset, AtlasSpacing.xs, inset, AtlasSpacing.lg),
           children: [
             GuideTarget(
@@ -66,10 +85,10 @@ class LibraryGrid extends ConsumerWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 clipBehavior: Clip.none, // l'alone del passaggio del mouse esce dal riquadro
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: grid.columns,
+                  crossAxisCount: tiles.columns,
                   mainAxisSpacing: libraryGap,
                   crossAxisSpacing: libraryGap,
-                  mainAxisExtent: _height(context, grid.tile, phone),
+                  mainAxisExtent: tiles.height,
                 ),
                 children: [
                   for (final c in CompendiumCategory.values)

@@ -10,6 +10,9 @@
 // Biblioteca), centrata; titolo e contenuto restano allineati.
 // [trailing] e [titleReplacement] (22/12/2026): comandi nell'intestazione e campo al posto
 // del titolo (vedi atlas_settings_header.dart); senza, la pagina è identica a prima.
+// [scrollsWithBody] (23/12/2026, DA-CONFERMARE n. 40): l'intestazione scorre con il
+// contenuto, per quando non resterebbe spazio sotto (testo grande su telefono stretto).
+// Il contenuto allora non deve scorrere da solo (altezza propria). Spento = come prima.
 import 'package:flutter/material.dart';
 import '../navigation/atlas_settings_header.dart';
 import 'atlas_background.dart';
@@ -27,6 +30,7 @@ class AtlasFixedHeaderPage extends StatelessWidget {
     this.contentWidth,
     this.trailing,
     this.titleReplacement,
+    this.scrollsWithBody = false,
   });
 
   final String title;
@@ -47,6 +51,9 @@ class AtlasFixedHeaderPage extends StatelessWidget {
   /// Al posto di titolo e sottotitolo (facoltativo, es. campo di ricerca).
   final Widget? titleReplacement;
 
+  /// true = intestazione e contenuto scorrono insieme (vedi sopra).
+  final bool scrollsWithBody;
+
   @override
   Widget build(BuildContext context) {
     final content = SafeArea(
@@ -55,18 +62,17 @@ class AtlasFixedHeaderPage extends StatelessWidget {
           inset: contentWidth == null
               ? AtlasPageInset.compute(context, constraints.maxWidth, fullWidth: fullWidth)
               : (constraints.maxWidth - contentWidth!(constraints.maxWidth)) / 2,
-          child: Column(
-            children: [
-              AtlasSettingsHeader(
-                title: title,
-                subtitle: subtitle,
-                onBack: onBack,
-                trailing: trailing,
-                titleReplacement: titleReplacement,
-              ),
-              Expanded(child: body),
-            ],
-          ),
+          child: Builder(builder: (context) {
+            final header = AtlasSettingsHeader(
+              title: title,
+              subtitle: subtitle,
+              onBack: onBack,
+              trailing: trailing,
+              titleReplacement: titleReplacement,
+            );
+            if (scrollsWithBody) return SingleChildScrollView(child: Column(children: [header, body]));
+            return Column(children: [header, Expanded(child: body)]);
+          }),
         ),
       ),
     );

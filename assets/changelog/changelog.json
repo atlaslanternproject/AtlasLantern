@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.82.1",
+      "date": "2026-12-23",
+      "it": [
+        "Biblioteca con il testo molto grande su un telefono stretto: titolo e ricerca scorrono insieme ai riquadri e i riquadri diventano più alti (e meno per riga) quando il nome non ci sta. Niente esce più dallo schermo; con il testo normale è tutto come prima."
+      ],
+      "en": [
+        "Library with very large text on a narrow phone: title and search scroll together with the tiles, and the tiles get taller (and fewer per row) when the name doesn't fit. Nothing goes off screen any more; with normal text everything is as before."
+      ]
+    },
+    {
       "version": "0.82.0",
       "date": "2026-12-23",
       "it": [

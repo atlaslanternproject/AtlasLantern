@@ -34,8 +34,7 @@ Future<ProviderContainer> _pump(WidgetTester t, String start,
     {Size size = const Size(412, 900),
     double text = 1,
     CompendiumChoices choices = const CompendiumChoices(),
-    CompendiumHistory history = const CompendiumHistory(),
-    bool emptyPage = false}) async {
+    CompendiumHistory history = const CompendiumHistory()}) async {
   SharedPreferences.setMockInitialValues({});
   t.view.physicalSize = size;
   t.view.devicePixelRatio = 1;
@@ -49,11 +48,7 @@ Future<ProviderContainer> _pump(WidgetTester t, String start,
       GoRoute(path: AppRoutes.register, builder: (_, _) => const Scaffold(body: Text('REGISTRAZIONE'))),
       ShellRoute(
         builder: (_, s, child) => MainShell(location: s.uri.path, child: child),
-        routes: [
-          if (emptyPage) GoRoute(path: '/compendium/__vuota', builder: (_, _) => const SizedBox.expand()),
-          ...compendiumRoutes,
-          ...characterRoutes,
-        ],
+        routes: [...compendiumRoutes, ...characterRoutes],
       ),
     ],
   );
@@ -148,10 +143,8 @@ void main() {
   });
 
   testWidgets('telefono stretto con testo al 200%: barra dell\'ospite senza pezzi fuori e pulsanti da 48', (t) async {
-    // Solo la cornice nuova su una pagina vuota: la pagina della Biblioteca (modulo approvato,
-    // NON di questa tappa) al 200% su 320 px esce già dallo schermo da sola (intestazione e
-    // riquadri): problema segnalato a parte (DA-CONFERMARE n. 40).
-    await _pump(t, '/compendium/__vuota', size: const Size(320, 700), text: 2, emptyPage: true);
+    // La Biblioteca vera con la barra dell'ospite (dal 23/12/2026 ci sta: DA-CONFERMARE n. 40).
+    await _pump(t, AppRoutes.compendium, size: const Size(320, 700), text: 2);
     expect(t.takeException(), isNull);
     expect(t.getSize(find.byType(GuestBar)).height, lessThan(160));
     await expectLater(t, meetsGuideline(androidTapTargetGuideline));
