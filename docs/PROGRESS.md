@@ -1403,3 +1403,11 @@ Fondamenta e regole (v0.69.0–v0.71.0)
 
 ### DA SISTEMARE (segnato il 22/12/2026, NON iniziato)
 - Se l'eliminazione dell'account si interrompe tra il profilo e l'account, al rientro l'app chiede di nuovo l'username: non dovrebbe (dovrebbe proporre di finire l'eliminazione).
+- **Pubblicato** (22/12/2026): regole Firestore alle 16:19 UTC (solo `firestore:rules`; Storage e funzioni NON toccate), rilette online e **uguali** a `firestore.rules` del progetto; interruttore `characterRulesPublished` acceso; sito v0.76.0+108 su Hosting dopo `flutter clean` + `flutter build web --no-web-resources-cdn` (analyze pulito, 608 test). Branch `tappa-f5-inventario`, NON unito in main. Prossimo: F5.3 solo con ok.
+
+### Prove da fare sul sito (v0.76.0)
+1. Esci con il Wi-Fi spento (Impostazioni > Account > Esci): avviso con "Resta", "Riconnettiti e riprova", "Esci comunque"; "Resta" non esce.
+2. Esci con la rete: nessun avviso, la pagina si ricarica sull'accesso; entra con un altro account: niente del primo.
+3. Sito aperto in due schede: nessun errore; esci da una, chiudi l'altra, riapri il sito: si apre normalmente.
+4. Elimina account senza rete: "Serve la connessione…", account e dati intatti (non serve eliminarlo davvero).
+5. Esporta i miei dati: nel file c'è "characters": [] e tutto il resto come prima.
