@@ -7,9 +7,6 @@
 // Al primo avvio segna tutte le voci di oggi come già viste (niente NEW ovunque).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../core/widgets/mascot/atlas_mascot.dart';
-import '../../../core/widgets/mascot/atlas_speech_bubble.dart';
-import '../../../core/widgets/mascot/lucien_mood.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/widgets/brand/atlas_loader.dart';
@@ -22,6 +19,7 @@ import '../../providers/compendium_providers.dart';
 import 'entry_row.dart';
 import 'entry_viewer.dart';
 import 'library_grid.dart';
+import 'search_empty.dart';
 import '../../../features/mascot/presentation/guide/guide_steps.dart';
 import '../../../features/mascot/presentation/guide/guide_target.dart';
 import '../../../features/mascot/presentation/guide/page_guide_gate.dart';
@@ -63,11 +61,7 @@ class _CompendiumHomePageState extends ConsumerState<CompendiumHomePage> {
       body = results.isEmpty
           ? Builder(builder: (context) => Padding(
               padding: EdgeInsets.symmetric(horizontal: AtlasPageInset.of(context), vertical: AtlasSpacing.lg),
-              // Ricerca senza risultati: lo dice Lucien confuso (mascotte_v3, 09/12/2026).
-              child: Row(key: const Key('search-empty'), crossAxisAlignment: CrossAxisAlignment.end, children: [
-                const AtlasMascot(mood: LucienMoods.searchEmpty, size: 96),
-                Expanded(child: AtlasSpeechBubble(speaker: l10n.mascotName, text: l10n.compSearchEmpty)),
-              ]),
+              child: const CompendiumSearchEmpty(), // Lucien confuso (search_empty.dart)
             ))
           : Builder(
               builder: (context) {

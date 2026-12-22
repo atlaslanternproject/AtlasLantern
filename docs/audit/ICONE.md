@@ -79,3 +79,14 @@ tutti i dispositivi, Elimina account, Cancella storico) si vede Lucien serio, co
 
 Non elencati: i comandi standard (frecce, chiudi, stella dei preferiti, ordina, carte/elenco,
 avanti/indietro). Restano simboli di sistema per scelta: tutti li riconoscono.
+
+## E. Comandi nell'intestazione della Biblioteca (aggiunti il 22/12/2026)
+Ogni sottopagina della Biblioteca (Regole compresa) ha in alto Cerca, Filtri, Ordina e carte/elenco
+(`lib/compendium/presentation/browse/category_header_actions.dart`). Cerca usa già la tua `set_ricerca`.
+| Codice | Nome (file proposto) | Dove si usa | Formato | Problema |
+|---|---|---|---|---|
+| ICO-E1 | Filtri (`set_filtri`) | Intestazione delle sottopagine della Biblioteca (con il numerino) | PNG 96×96 bianco | Manca: c'è il simbolo di sistema "filtro" |
+| ICO-E2 | Ordina (`set_ordina`) | Intestazione; sul computer accanto a "Ordina: nome" | PNG 96×96 bianco | Manca: simbolo di sistema "ordina" |
+| ICO-E3 | Vista a carte (`set_carte`) | Intestazione, quando l'elenco è a righe | PNG 96×96 bianco | Manca: simbolo di sistema "griglia" |
+| ICO-E4 | Vista a elenco (`set_elenco`) | Intestazione, quando l'elenco è a carte | PNG 96×96 bianco | Manca: simbolo di sistema "elenco" |
+| ICO-E5 | Altre azioni (`set_altro`) | Intestazione, menu ⋮ sul telefono stretto o con il testo grande | PNG 96×96 bianco | Manca: tre puntini di sistema. Bassa priorità: è un comando standard |

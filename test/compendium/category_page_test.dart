@@ -64,6 +64,19 @@ Future<ProviderContainer> _pump(
   return ProviderScope.containerOf(t.element(find.byWidget(page)));
 }
 
+/// Carte ↔ elenco: dal pulsante nell'intestazione o, se non ci sta, dal menu ⋮ (22/12/2026).
+Future<void> toggleView(WidgetTester t) async {
+  final direct = find.byKey(const Key('compendium-view'));
+  if (direct.evaluate().isNotEmpty) {
+    await t.tap(direct);
+  } else {
+    await t.tap(find.byKey(const Key('compendium-more')));
+    await t.pumpAndSettle();
+    await t.tap(find.textContaining('Passa ').last);
+  }
+  await t.pumpAndSettle();
+}
+
 void main() {
   testWidgets(
     'carte ed elenco; carta aperta con ‹ ›, scorrimento e Preferito',
@@ -73,8 +86,7 @@ void main() {
         const CategoryPage(category: CompendiumCategory.spells),
       );
       expect(find.byType(EntryCard), findsNWidgets(5));
-      await t.tap(find.byKey(const Key('compendium-view')));
-      await t.pumpAndSettle();
+      await toggleView(t);
       expect(find.byType(EntryRow), findsNWidgets(5));
       await t.tap(
         find.byType(EntryRow).first,
@@ -159,10 +171,9 @@ void main() {
         }
       }
 
-      check(find.byKey(const Key('compendium-sort')));
+      check(find.byKey(const Key('compendium-tabs')));
       check(find.byType(EntryCard));
-      await t.tap(find.byKey(const Key('compendium-view')));
-      await t.pumpAndSettle();
+      await toggleView(t);
       check(find.byType(EntryRow));
       if (name == 'computer') expect(inset, greaterThan(AtlasLayout.pageMargin(size.width)));
     });
@@ -172,23 +183,30 @@ void main() {
     const size = Size(1400, 900);
     await _pump(t, const CategoryPage(category: CompendiumCategory.rules), size: size);
     final inset = AtlasLayout.sideInset(size.width, AtlasLayout.listMaxWidth(size.width), screenWidth: size.width);
-    expect(t.getTopLeft(find.byKey(const Key('compendium-sort'))).dx, moreOrLessEquals(inset));
+    expect(t.getTopLeft(find.byKey(const Key('compendium-tabs'))).dx, moreOrLessEquals(inset));
   });
 
-  testWidgets('"Ordina: …" su telefono stretto e testo al 200%: niente trabocchi', (t) async {
+  testWidgets('telefono stretto e testo al 200%: comandi da 48 px nello schermo, Ordina nel menu ⋮', (t) async {
     final c = await _pump(
       t,
       const CategoryPage(category: CompendiumCategory.spells),
       size: const Size(320, 700),
       text: 2,
     );
-    final notifier = c.read(compendiumChoicesProvider.notifier);
-    for (final s in EntrySort.values) {
-      notifier.update(c.read(compendiumChoicesProvider).copyWith(sort: s));
-      await t.pumpAndSettle();
-      expect(t.takeException(), isNull);
-      // Il pulsante della vista resta dentro lo schermo, a destra.
-      expect(t.getRect(find.byKey(const Key('compendium-view'))).right, lessThanOrEqualTo(320));
+    expect(t.takeException(), isNull);
+    expect(find.byKey(const Key('compendium-more')), findsOneWidget); // non ci stanno: menu ⋮
+    for (final k in ['compendium-search', 'compendium-filters', 'compendium-more']) {
+      final r = t.getRect(find.byKey(Key(k)));
+      expect(r.width, greaterThanOrEqualTo(48), reason: k);
+      expect(r.height, greaterThanOrEqualTo(48), reason: k);
+      expect(r.right, lessThanOrEqualTo(320), reason: k);
     }
+    // Dal menu ⋮ si sceglie l'ordinamento.
+    await t.tap(find.byKey(const Key('compendium-more')));
+    await t.pumpAndSettle();
+    await t.tap(find.text('nome').last);
+    await t.pumpAndSettle();
+    expect(c.read(compendiumChoicesProvider).sort, EntrySort.name);
+    expect(t.takeException(), isNull);
   });
 }

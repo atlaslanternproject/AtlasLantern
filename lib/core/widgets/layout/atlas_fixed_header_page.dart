@@ -8,6 +8,8 @@
 // [fullWidth]: contenuto a tutta larghezza (dadi, ritaglio), senza il massimo degli elenchi.
 // [contentWidth]: larghezza del contenuto calcolata dalla pagina (es. griglia della
 // Biblioteca), centrata; titolo e contenuto restano allineati.
+// [trailing] e [titleReplacement] (22/12/2026): comandi nell'intestazione e campo al posto
+// del titolo (vedi atlas_settings_header.dart); senza, la pagina è identica a prima.
 import 'package:flutter/material.dart';
 import '../navigation/atlas_settings_header.dart';
 import 'atlas_background.dart';
@@ -23,6 +25,8 @@ class AtlasFixedHeaderPage extends StatelessWidget {
     this.backgroundColor,
     this.fullWidth = false,
     this.contentWidth,
+    this.trailing,
+    this.titleReplacement,
   });
 
   final String title;
@@ -37,6 +41,12 @@ class AtlasFixedHeaderPage extends StatelessWidget {
   /// Larghezza del contenuto data la larghezza disponibile (null = misure degli elenchi).
   final double Function(double available)? contentWidth;
 
+  /// Comandi a destra del titolo (facoltativi).
+  final HeaderTrailingBuilder? trailing;
+
+  /// Al posto di titolo e sottotitolo (facoltativo, es. campo di ricerca).
+  final Widget? titleReplacement;
+
   @override
   Widget build(BuildContext context) {
     final content = SafeArea(
@@ -47,7 +57,13 @@ class AtlasFixedHeaderPage extends StatelessWidget {
               : (constraints.maxWidth - contentWidth!(constraints.maxWidth)) / 2,
           child: Column(
             children: [
-              AtlasSettingsHeader(title: title, subtitle: subtitle, onBack: onBack),
+              AtlasSettingsHeader(
+                title: title,
+                subtitle: subtitle,
+                onBack: onBack,
+                trailing: trailing,
+                titleReplacement: titleReplacement,
+              ),
               Expanded(child: body),
             ],
           ),

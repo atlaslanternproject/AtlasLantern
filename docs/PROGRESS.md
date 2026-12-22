@@ -1334,3 +1334,15 @@ Fondamenta e regole (v0.69.0–v0.71.0)
 1. Biblioteca > Regole > Furtività e Sopravvivenza: testo italiano con "Esempio d'uso." e sotto "Traduzione non ufficiale…"; in inglese niente dicitura.
 2. Torre > Informazioni > Crediti: la riga sulla traduzione non ufficiale. Domande frequenti: c'è la 39.
 3. Le tue icone nei pop-up: "In arrivo", Novità, nuova versione, scegli un'immagine, Ripristina impostazioni; card Domande frequenti e Ripristina i suggerimenti; riga Email nei metodi di accesso.
+
+### v0.75.0 — Biblioteca: comandi nell'intestazione e ricerca (22/12/2026, NON pubblicata: in attesa dell'ok)
+- Valutazione (riuso, niente doppioni): intestazione unica `AtlasSettingsHeader`/`AtlasFixedHeaderPage` + due campi facoltativi (`trailing`, `titleReplacement`; senza, le altre pagine sono identiche); campo di ricerca `SettingsSearchField` + `autofocus`/`onClose`; filtri `EntryFiltersBar` (stessa barra, ora nel pop-up Filtri `category_filters_popup.dart` e, con `onlyActive`, nella riga dei filtri attivi); "nessun risultato" estratto in `search_empty.dart` e usato anche dalla home; ricerca in `browseEntries(query:)` con `normalize` di search_index.dart (Dart puro, offline).
+- Nuovo `category_header_actions.dart`: Cerca (icona del proprietario `set_ricerca`), Filtri con il numerino, Ordina, carte/elenco. Titolo e "Ordina: …" misurati con il carattere vero: se non ci stanno, Ordina e vista nel menu ⋮ (icone sempre da 48). Sul telefono il titolo sta su una riga (si rimpicciolisce, mai spezzato) e il sottotitolo va sotto. `category_toolbar.dart` ora ha solo le schede.
+- Barra comandi approvata modificata con l'ok del proprietario. Icone mancanti in `docs/audit/ICONE.md` (sezione E). FAQ 40. Test `test/compendium/category_header_test.dart` + `category_page_test.dart` aggiornato. Foto prima/dopo in `risorse/verifica_q11/biblioteca_intestazione_2212/`.
+
+### Prove da fare (v0.75.0)
+1. Telefono, Biblioteca > Incantesimi: in alto lente, Filtri e ⋮ (Ordina e carte/elenco dentro); Regole: quattro icone.
+2. Tocca la lente: il campo prende il posto del titolo; scrivi "PALLA" o "fireball": restano le voci giuste; "x" chiude e torna tutto.
+3. Filtri > Scuola > Invocazione > Fatto: numerino 1 sull'icona e riga "Invocazione · Togli i filtri" sotto l'intestazione; "Togli i filtri" la fa sparire.
+4. Cerca "zzzz": Lucien confuso con il messaggio di sempre.
+5. Computer: lente, Filtri, "Ordina: livello" scritto e carte/elenco; telefono stretto con testo al 200%: niente esce dallo schermo.

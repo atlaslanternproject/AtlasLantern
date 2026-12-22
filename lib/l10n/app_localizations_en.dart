@@ -1857,6 +1857,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compViewGrid => 'Switch to cards';
 
   @override
+  String compSearchIn(String category) {
+    return 'Search in $category';
+  }
+
+  @override
+  String get compSearchClose => 'Close search';
+
+  @override
+  String get compFilters => 'Filters';
+
+  @override
+  String compFiltersActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filters, $count active',
+      one: 'Filters, 1 active',
+      zero: 'Filters',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compSortTitle => 'Sort';
+
+  @override
+  String get compMoreActions => 'More actions: sort and view';
+
+  @override
   String get compTabRecommended => 'Recommended';
 
   @override
@@ -2316,6 +2345,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA39 => 'The Italian System Reference Document 5.2.1 does not contain the example uses of these two skills: they are missing from its table. So that they are not left in English, we translated them ourselves from the English SRD, and we say so on the card and in the Credits. All other entries use the official text.';
+
+  @override
+  String get faqQ40 => 'How do I search for an entry inside a Library section?';
+
+  @override
+  String get faqA40 => 'In each section (Spells, Items, Rules…) tap the magnifying glass at the top: the field takes the place of the title. Type the Italian or English name, even without capitals or accents: the list updates as you type, together with the chosen filters and sorting, even offline. The x closes the search. The small number on the Filters icon tells you how many filters are active; below the header you see them and can remove them with \"Clear filters\". On phones, if there is not enough room, Sort and cards/list are in the three-dot menu.';
 
   @override
   String get mascotName => 'Lucien';

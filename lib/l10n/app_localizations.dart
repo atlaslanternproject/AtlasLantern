@@ -3191,6 +3191,42 @@ abstract class AppLocalizations {
   /// **'Switch to cards'**
   String get compViewGrid;
 
+  /// No description provided for @compSearchIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in {category}'**
+  String compSearchIn(String category);
+
+  /// No description provided for @compSearchClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close search'**
+  String get compSearchClose;
+
+  /// No description provided for @compFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get compFilters;
+
+  /// No description provided for @compFiltersActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Filters} =1{Filters, 1 active} other{Filters, {count} active}}'**
+  String compFiltersActive(int count);
+
+  /// No description provided for @compSortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get compSortTitle;
+
+  /// No description provided for @compMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions: sort and view'**
+  String get compMoreActions;
+
   /// No description provided for @compTabRecommended.
   ///
   /// In en, this message translates to:
@@ -4036,6 +4072,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The Italian System Reference Document 5.2.1 does not contain the example uses of these two skills: they are missing from its table. So that they are not left in English, we translated them ourselves from the English SRD, and we say so on the card and in the Credits. All other entries use the official text.'**
   String get faqA39;
+
+  /// No description provided for @faqQ40.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I search for an entry inside a Library section?'**
+  String get faqQ40;
+
+  /// No description provided for @faqA40.
+  ///
+  /// In en, this message translates to:
+  /// **'In each section (Spells, Items, Rules…) tap the magnifying glass at the top: the field takes the place of the title. Type the Italian or English name, even without capitals or accents: the list updates as you type, together with the chosen filters and sorting, even offline. The x closes the search. The small number on the Filters icon tells you how many filters are active; below the header you see them and can remove them with \"Clear filters\". On phones, if there is not enough room, Sort and cards/list are in the three-dot menu.'**
+  String get faqA40;
 
   /// No description provided for @mascotName.
   ///

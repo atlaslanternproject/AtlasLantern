@@ -1857,6 +1857,35 @@ class AppLocalizationsIt extends AppLocalizations {
   String get compViewGrid => 'Passa alle carte';
 
   @override
+  String compSearchIn(String category) {
+    return 'Cerca in $category';
+  }
+
+  @override
+  String get compSearchClose => 'Chiudi la ricerca';
+
+  @override
+  String get compFilters => 'Filtri';
+
+  @override
+  String compFiltersActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filtri, $count attivi',
+      one: 'Filtri, 1 attivo',
+      zero: 'Filtri',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compSortTitle => 'Ordina';
+
+  @override
+  String get compMoreActions => 'Altre azioni: ordina e vista';
+
+  @override
   String get compTabRecommended => 'Consigliati';
 
   @override
@@ -2316,6 +2345,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA39 => 'Il System Reference Document 5.2.1 in italiano non contiene gli esempi d\'uso di queste due abilità: mancano proprio nella sua tabella. Per non lasciarle in inglese le abbiamo tradotte noi dal testo inglese dell\'SRD, e lo diciamo sulla carta e nei Crediti. Tutte le altre voci usano il testo ufficiale.';
+
+  @override
+  String get faqQ40 => 'Come cerco una voce dentro una sezione della Biblioteca?';
+
+  @override
+  String get faqA40 => 'In ogni sezione (Incantesimi, Oggetti, Regole…) tocca la lente in alto: il campo prende il posto del titolo. Scrivi il nome italiano o inglese, anche senza maiuscole e accenti: l\'elenco si aggiorna mentre scrivi, insieme ai filtri e all\'ordinamento scelti, anche senza connessione. La x chiude la ricerca. Il numerino sull\'icona Filtri dice quanti filtri sono attivi; sotto l\'intestazione li vedi e li togli con \"Togli i filtri\". Sul telefono, se lo spazio non basta, Ordina e carte/elenco stanno nel menu con i tre puntini.';
 
   @override
   String get mascotName => 'Lucien';

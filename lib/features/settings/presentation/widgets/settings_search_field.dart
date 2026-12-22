@@ -1,6 +1,8 @@
 // Campo di ricerca fisso in cima alle impostazioni (stile di AtlasTextField),
 // con i margini della pagina (AtlasPageInset) e la "x" per svuotarlo.
 // Riusato in Lingua (04/12/2026): [hintText] diverso e [padded] = false dentro le sottopagine.
+// Biblioteca (22/12/2026), facoltativi: [autofocus] e [onClose] = la "x" c'è sempre e, oltre a
+// svuotare, chiude la ricerca; [closeLabel] = suo nome per il lettore di schermo.
 import 'package:flutter/material.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
@@ -13,6 +15,9 @@ class SettingsSearchField extends StatefulWidget {
     required this.onChanged,
     this.hintText,
     this.padded = true,
+    this.autofocus = false,
+    this.onClose,
+    this.closeLabel,
   });
 
   final ValueChanged<String> onChanged;
@@ -22,6 +27,10 @@ class SettingsSearchField extends StatefulWidget {
 
   /// false = senza margini (la sottopagina li ha già).
   final bool padded;
+
+  final bool autofocus;
+  final VoidCallback? onClose;
+  final String? closeLabel;
 
   @override
   State<SettingsSearchField> createState() => _SettingsSearchFieldState();
@@ -39,6 +48,7 @@ class _SettingsSearchFieldState extends State<SettingsSearchField> {
   void _clear() {
     _controller.clear();
     widget.onChanged('');
+    widget.onClose?.call();
     setState(() {});
   }
 
@@ -53,6 +63,7 @@ class _SettingsSearchFieldState extends State<SettingsSearchField> {
       padding: EdgeInsets.symmetric(horizontal: inset),
       child: TextField(
         controller: _controller,
+        autofocus: widget.autofocus,
         onChanged: (q) {
           widget.onChanged(q);
           setState(() {});
@@ -62,10 +73,11 @@ class _SettingsSearchFieldState extends State<SettingsSearchField> {
           hintText: widget.hintText ?? context.l10n.settingsSearchHint,
           hintStyle: TextStyle(color: context.atlas.textMuted),
           prefixIcon: Icon(Icons.search, color: context.atlas.textMuted),
-          suffixIcon: _controller.text.isEmpty
+          suffixIcon: _controller.text.isEmpty && widget.onClose == null
               ? null
               : IconButton(
-                  tooltip: context.l10n.settingsSearchClear,
+                  key: const Key('search-close'),
+                  tooltip: widget.closeLabel ?? context.l10n.settingsSearchClear,
                   icon: Icon(Icons.close, color: context.atlas.textMuted),
                   onPressed: _clear,
                 ),
