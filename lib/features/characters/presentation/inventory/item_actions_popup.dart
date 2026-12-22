@@ -3,7 +3,7 @@
 // sparisce da un altro dispositivo, si chiude). Comandi: quantità con − e + (o scritta),
 // "Sposta" (Addosso o un contenitore valido, mai dentro sé stesso), "Apri nella
 // Biblioteca", "Togli dall'inventario" (Lucien serio; il contenuto di un contenitore
-// resta). I comandi d'uso (cariche, consumabili, luce) arrivano da item_use_actions.dart.
+// resta), "Modifica" per gli oggetti personali (F5.5b). I comandi d'uso (cariche, consumabili, luce) arrivano da item_use_actions.dart.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../compendium/presentation/browse/entry_viewer.dart';
@@ -21,6 +21,7 @@ import '../../providers/character_providers.dart';
 import '../sheet/sheet_edit.dart';
 import 'item_label.dart';
 import 'item_move_popup.dart';
+import 'personal_item_popup.dart';
 
 Future<void> showItemActions(BuildContext context, WidgetRef ref, Character character, String itemId,
         {required bool editable}) =>
@@ -100,7 +101,17 @@ class _ItemActions extends ConsumerWidget {
               label: Text(l10n.inventoryMove),
             ),
           ],
-          if (original != null) ...[
+          if (editable && item.personal != null) ...[
+            const SizedBox(height: AtlasSpacing.sm),
+            OutlinedButton.icon(
+              key: const Key('item-edit-personal'),
+              style: OutlinedButton.styleFrom(minimumSize: wide),
+              onPressed: () => showPersonalItemForm(context, c, itemId: itemId),
+              icon: const Icon(Icons.edit_outlined),
+              label: Text(l10n.personalItemEdit),
+            ),
+          ],
+          if (original != null && item.personal == null) ...[
             const SizedBox(height: AtlasSpacing.sm),
             OutlinedButton.icon(
               key: const Key('item-open'),

@@ -8,6 +8,7 @@ import '../../../rules/rules.dart';
 import 'character.dart';
 import 'character_limits.dart';
 import 'item_ids.dart';
+import 'personal_item.dart';
 
 /// Codici dei problemi (tradotti a schermo con characterProblem…).
 const String problemName = 'name';
@@ -17,6 +18,7 @@ const String problemQuantity = 'quantity';
 const String problemCoins = 'coins';
 const String problemItemId = 'item_id';
 const String problemContainer = 'container';
+const String problemPersonal = 'personal';
 
 /// Problemi del personaggio [c]; vuoto se si può salvare.
 List<String> validateCharacter(Character c) {
@@ -30,6 +32,7 @@ List<String> validateCharacter(Character c) {
   for (final e in c.play.items.entries) {
     if (!isValidItemId(e.key)) problems.add(problemItemId);
     if (e.value.quantity < 1 || e.value.quantity > maxItemQuantity) problems.add(problemQuantity);
+    if (e.value.personal case final p? when !isValidPersonal(p)) problems.add(problemPersonal);
     final box = e.value.containerId;
     if (box != null && (box == e.key || !c.play.items.containsKey(box))) problems.add(problemContainer);
   }

@@ -3169,4 +3169,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA43 => 'Open an item in the Library and tap \"Add to inventory\": choose the character, where to put it (on you or inside a backpack, a pouch…) and how many. It starts with one pack from the manual, for example 20 arrows. If the same item is already in the same place, the quantity adds up. In the sheet, tap an item to change the quantity, move it (never inside itself) or remove it: if you remove a container, what\'s inside stays. If a container is too full you see a warning, but nothing is blocked: the DM decides.';
+
+  @override
+  String get personalItemLabel => 'Personal item';
+
+  @override
+  String get personalItemAdd => 'Add personal item';
+
+  @override
+  String get personalItemEdit => 'Edit personal item';
+
+  @override
+  String get personalItemHelp => 'An item that isn\'t in the Library (a keepsake, a letter…). It stays only in this character\'s inventory.';
+
+  @override
+  String get personalItemName => 'Item name';
+
+  @override
+  String personalItemWeight(String unit) {
+    return 'Weight of one piece ($unit)';
+  }
+
+  @override
+  String personalItemWeightWrong(String max) {
+    return 'Write a weight from 0 to $max, for example 0.5.';
+  }
+
+  @override
+  String get characterSheetGuide4 => 'Got something the Library doesn\'t know, like a letter or a family keepsake? \"Add personal item\" lets you write name, weight and quantity: it stays only with this character.';
+
+  @override
+  String get faqQ44 => 'What is a \"Personal item\"?';
+
+  @override
+  String get faqA44 => 'It\'s an item you write yourself because it isn\'t in the Library: a letter, a keepsake, a trophy. In the sheet tap \"Add personal item\", write the name, the weight of one piece (in kg or lb as in Settings, even 0.5) and the quantity. It counts towards your load and can go inside a container, but it isn\'t a container and has no uses. It stays only in that character\'s inventory: it never appears in the Library.';
 }

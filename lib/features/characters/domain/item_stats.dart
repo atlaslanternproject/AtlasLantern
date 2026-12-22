@@ -48,6 +48,9 @@ class ItemStats {
 
 /// Dati di gioco della riga [item]; null se l'oggetto non è nel catalogo.
 ItemStats? statsOf(InventoryItem item, CatalogLookup lookup) {
+  // Oggetto personale (F5.5b): solo il peso scritto dal giocatore.
+  final personal = item.personal;
+  if (personal != null) return ItemStats(weightLb: personal.weightLb);
   final original = lookup(item.ref);
   if (original == null) return null;
   Object? v(String path) => item.entry.valueOf(original, 'data.$path');

@@ -21,3 +21,6 @@ const int maxCoinsPerType = 9999999;
 
 /// Lunghezza degli identificativi delle righe dell'inventario (vedi item_ids.dart).
 const int itemIdLength = 10;
+
+/// Peso massimo di un pezzo di un "Oggetto personale", in libbre (F5.5b).
+const double maxPersonalWeightLb = 10000;

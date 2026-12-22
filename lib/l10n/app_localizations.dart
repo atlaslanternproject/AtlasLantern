@@ -5482,6 +5482,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open an item in the Library and tap \"Add to inventory\": choose the character, where to put it (on you or inside a backpack, a pouch…) and how many. It starts with one pack from the manual, for example 20 arrows. If the same item is already in the same place, the quantity adds up. In the sheet, tap an item to change the quantity, move it (never inside itself) or remove it: if you remove a container, what\'s inside stays. If a container is too full you see a warning, but nothing is blocked: the DM decides.'**
   String get faqA43;
+
+  /// No description provided for @personalItemLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal item'**
+  String get personalItemLabel;
+
+  /// No description provided for @personalItemAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add personal item'**
+  String get personalItemAdd;
+
+  /// No description provided for @personalItemEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit personal item'**
+  String get personalItemEdit;
+
+  /// No description provided for @personalItemHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'An item that isn\'t in the Library (a keepsake, a letter…). It stays only in this character\'s inventory.'**
+  String get personalItemHelp;
+
+  /// No description provided for @personalItemName.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name'**
+  String get personalItemName;
+
+  /// No description provided for @personalItemWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight of one piece ({unit})'**
+  String personalItemWeight(String unit);
+
+  /// No description provided for @personalItemWeightWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a weight from 0 to {max}, for example 0.5.'**
+  String personalItemWeightWrong(String max);
+
+  /// No description provided for @characterSheetGuide4.
+  ///
+  /// In en, this message translates to:
+  /// **'Got something the Library doesn\'t know, like a letter or a family keepsake? \"Add personal item\" lets you write name, weight and quantity: it stays only with this character.'**
+  String get characterSheetGuide4;
+
+  /// No description provided for @faqQ44.
+  ///
+  /// In en, this message translates to:
+  /// **'What is a \"Personal item\"?'**
+  String get faqQ44;
+
+  /// No description provided for @faqA44.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s an item you write yourself because it isn\'t in the Library: a letter, a keepsake, a trophy. In the sheet tap \"Add personal item\", write the name, the weight of one piece (in kg or lb as in Settings, even 0.5) and the quantity. It counts towards your load and can go inside a container, but it isn\'t a container and has no uses. It stays only in that character\'s inventory: it never appears in the Library.'**
+  String get faqA44;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

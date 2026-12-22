@@ -1030,5 +1030,17 @@
   "inventoryReadOnly": "View only",
   "characterSheetGuide3": "In the Inventory tap an item to change the quantity, move it into a container or remove it. New items come from the Library with \"Add to inventory\".",
   "faqQ43": "How do I add and arrange a character's items?",
-  "faqA43": "Open an item in the Library and tap \"Add to inventory\": choose the character, where to put it (on you or inside a backpack, a pouch…) and how many. It starts with one pack from the manual, for example 20 arrows. If the same item is already in the same place, the quantity adds up. In the sheet, tap an item to change the quantity, move it (never inside itself) or remove it: if you remove a container, what's inside stays. If a container is too full you see a warning, but nothing is blocked: the DM decides."
+  "faqA43": "Open an item in the Library and tap \"Add to inventory\": choose the character, where to put it (on you or inside a backpack, a pouch…) and how many. It starts with one pack from the manual, for example 20 arrows. If the same item is already in the same place, the quantity adds up. In the sheet, tap an item to change the quantity, move it (never inside itself) or remove it: if you remove a container, what's inside stays. If a container is too full you see a warning, but nothing is blocked: the DM decides.",
+  "personalItemLabel": "Personal item",
+  "personalItemAdd": "Add personal item",
+  "personalItemEdit": "Edit personal item",
+  "personalItemHelp": "An item that isn't in the Library (a keepsake, a letter…). It stays only in this character's inventory.",
+  "personalItemName": "Item name",
+  "personalItemWeight": "Weight of one piece ({unit})",
+  "@personalItemWeight": {"placeholders":{"unit":{"type":"String"}}},
+  "personalItemWeightWrong": "Write a weight from 0 to {max}, for example 0.5.",
+  "@personalItemWeightWrong": {"placeholders":{"max":{"type":"String"}}},
+  "characterSheetGuide4": "Got something the Library doesn't know, like a letter or a family keepsake? \"Add personal item\" lets you write name, weight and quantity: it stays only with this character.",
+  "faqQ44": "What is a \"Personal item\"?",
+  "faqA44": "It's an item you write yourself because it isn't in the Library: a letter, a keepsake, a trophy. In the sheet tap \"Add personal item\", write the name, the weight of one piece (in kg or lb as in Settings, even 0.5) and the quantity. It counts towards your load and can go inside a container, but it isn't a container and has no uses. It stays only in that character's inventory: it never appears in the Library."
 }

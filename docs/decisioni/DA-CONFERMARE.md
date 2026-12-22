@@ -477,3 +477,15 @@ test/rules/oggetti/obj003_acciarino_e_pietra_focaia_test.dart
 - **Pro**: il sito funziona al tavolo anche senza rete; dopo la prima visita si apre più in fretta; nessun costo (anzi meno download da Hosting).
 - **Contro**: rischio di restare su una versione vecchia se il controllo della versione sbaglia (si risolve con il "Nuova versione disponibile" che c'è già, ma va provato bene); spazio sul dispositivo fino a circa 75 MB (misurato il 22/12/2026: il sito intero pesa 74 MB, di cui 37 MB di motore grafico in più versioni e 30 MB di immagini e modelli; tenendo solo il necessario si scende); su iPhone (Safari) lo spazio è limitato e il browser può cancellare tutto dopo qualche settimana senza visite; più cose da provare a ogni pubblicazione. Alternativa senza lavoro: l'app Android, che offline funziona già.
 - **Stima**: 2-3 sotto-passi (service worker + versioni, Biblioteca SRD senza rete, prove su telefono e computer), nessuna regola Firestore, nessuna dipendenza nuova, costo 0 €. Da fare solo dopo F5 e con il tuo ok.
+
+### 36. Scelte fatte di notte in F5.3–F5.7 (22/12/2026) — SCELTA SEMPLICE, DA CONFERMARE
+Scelte prese al posto tuo durante la "modalità notte", tutte facili da cambiare:
+- **Ordine dei personaggi**: per nome (senza maiuscole e accenti). Alternativa: per data di creazione o ultimo usato.
+- **Dopo "Crea"** si apre subito la scheda del personaggio nuovo. Alternativa: restare nella Taverna.
+- **Forza** di partenza 10, taglia di partenza Media.
+- **Personaggio salvato da una versione più nuova dell'app**: si vede ma non si modifica, per non rovinare campi che questa versione non conosce.
+- **Avviso "Modifica non salvata"**: il pop-up compare da solo una volta per sessione dalla pagina in primo piano; poi resta la riga "N modifiche non salvate online: tocca per decidere" nella Taverna e nella scheda.
+- **Avatar della Home** (anteprima del personaggio "in arrivo"): non toccato. Diventerà il "personaggio principale" quando decideremo come sceglierlo.
+- **"Aggiungi all'inventario"**: propone l'ultimo personaggio aperto nella sessione (o il primo per nome); la quantità di partenza è una confezione del manuale (20 frecce); a fine aggiunta un messaggio con "Ho capito" (niente barre dal basso, come da regola dei pop-up).
+- **Oggetto personale**: non può essere un contenitore e non ha usi (cariche, consumo, luce); si può mettere dentro un contenitore. Peso massimo di un pezzo 10.000 lb. Icona generica finché non c'è la tua (ICONE.md, sezione F).
+- **Togliere un oggetto**: chiede conferma con Lucien serio (anche se è solo un oggetto, non un personaggio). Alternativa: senza conferma ma con "Annulla".

@@ -5,7 +5,8 @@
 //     play: { countCoinWeight, purse: { MON004: 12, … },
 //             items: { <id>: { ref, refVersion, quantity, containerId?, chargesLeft?,
 //                              lightMinutesLeft?, attuned?, identified?, hiddenByDm?,
-//                              overrides?: [ {path, value, base} ], note? } } } }
+//                              overrides?: [ {path, value, base} ], note?,
+//                              personal?: { name, weightLb } } } } }   (F5.5b)
 // Solo numeri, testi, sì/no, mappe e liste: va bene per Firestore e per un file JSON.
 // LETTURA TOLLERANTE: un campo rovinato prende il valore normale e una riga illeggibile si
 // salta, senza bloccare il resto (Q10). Le righe saltate non vengono mai cancellate dal
@@ -18,6 +19,7 @@ import 'character.dart';
 import 'character_limits.dart';
 import 'inventory_item.dart';
 import 'item_ids.dart';
+import 'personal_item.dart';
 
 typedef Json = Map<String, Object?>;
 
@@ -49,6 +51,7 @@ Json encodeItem(InventoryItem i) => {
             {'path': e.key, 'value': e.value, 'base': i.entry.baseValues[e.key]},
         ],
       if (i.entry.note != null) 'note': i.entry.note,
+      if (i.personal case final p?) 'personal': {'name': p.name, 'weightLb': p.weightLb},
     };
 
 /// Il documento è stato scritto da una versione dell'app più nuova di questa.
@@ -96,6 +99,11 @@ InventoryItem? decodeItem(Json m) {
     overrides[path] = _map(o)['value'];
     baseValues[path] = _map(o)['base'];
   }
+  final p = _map(m['personal']);
+  final w = p['weightLb'];
+  final personal = ref == personalItemRef
+      ? PersonalItem(name: _str(p['name']) ?? '', weightLb: w is num && w.isFinite && w >= 0 ? w.toDouble() : 0)
+      : null;
   final charges = m['chargesLeft'];
   final light = m['lightMinutesLeft'];
   return InventoryItem(
@@ -112,6 +120,7 @@ InventoryItem? decodeItem(Json m) {
     lightMinutesLeft: light is num && light >= 0 ? light.toInt() : null,
     attuned: m['attuned'] == true,
     identity: ItemIdentity(identified: m['identified'] == true, hiddenByDm: m['hiddenByDm'] == true),
+    personal: personal,
   );
 }
 

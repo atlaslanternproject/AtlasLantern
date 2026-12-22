@@ -3169,4 +3169,38 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA43 => 'Apri un oggetto nella Biblioteca e tocca \"Aggiungi all\'inventario\": scegli il personaggio, dove metterlo (addosso o dentro uno zaino, una borsa…) e quanti pezzi. Di partenza c\'è una confezione del manuale, per esempio 20 frecce. Se c\'è già lo stesso oggetto nello stesso posto, la quantità si somma. Nella scheda, tocca un oggetto per cambiare la quantità, spostarlo (mai dentro sé stesso) o toglierlo: se togli un contenitore, quello che c\'è dentro resta. Se un contenitore è troppo pieno vedi un avviso, ma niente viene bloccato: decide il DM.';
+
+  @override
+  String get personalItemLabel => 'Oggetto personale';
+
+  @override
+  String get personalItemAdd => 'Aggiungi oggetto personale';
+
+  @override
+  String get personalItemEdit => 'Modifica oggetto personale';
+
+  @override
+  String get personalItemHelp => 'Un oggetto che non c\'è nella Biblioteca (un ricordo, una lettera…). Resta solo nell\'inventario di questo personaggio.';
+
+  @override
+  String get personalItemName => 'Nome dell\'oggetto';
+
+  @override
+  String personalItemWeight(String unit) {
+    return 'Peso di un pezzo ($unit)';
+  }
+
+  @override
+  String personalItemWeightWrong(String max) {
+    return 'Scrivi un peso da 0 a $max, per esempio 0,5.';
+  }
+
+  @override
+  String get characterSheetGuide4 => 'Hai qualcosa che la Biblioteca non conosce, come una lettera o un ricordo di famiglia? Con \"Aggiungi oggetto personale\" scrivi nome, peso e quantità: resta solo in questo personaggio.';
+
+  @override
+  String get faqQ44 => 'Cos\'è un \"Oggetto personale\"?';
+
+  @override
+  String get faqA44 => 'È un oggetto che scrivi tu perché non c\'è nella Biblioteca: una lettera, un ricordo, un trofeo. Nella scheda tocca \"Aggiungi oggetto personale\", scrivi nome, peso di un pezzo (in kg o lb come nelle Impostazioni, anche 0,5) e quantità. Pesa nel carico e può stare in un contenitore, ma non è un contenitore e non ha usi. Resta solo nell\'inventario di quel personaggio: non compare mai nella Biblioteca.';
 }

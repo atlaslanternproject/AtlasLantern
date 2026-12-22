@@ -2,7 +2,10 @@
 // Le righe ad albero (inventory_tree.dart): ogni contenitore con il suo contenuto rientrato,
 // "Contenuto: 3 kg di 15 kg" e l'avviso se è troppo pieno (REG032, solo avviso). Tocco su
 // una riga = pop-up con quantità, Sposta, Togli, Apri nella Biblioteca
-// (item_actions_popup.dart). "Aggiungi dalla Biblioteca" apre la sezione Oggetti.
+// (item_actions_popup.dart). "Aggiungi dalla Biblioteca" apre la sezione Oggetti;
+// "Aggiungi oggetto personale" (F5.5b) apre personal_item_popup.dart. Le righe personali
+// hanno la scritta "Oggetto personale" e un'icona generica (manca quella del proprietario:
+// docs/audit/ICONE.md).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -23,6 +26,7 @@ import '../../providers/character_providers.dart';
 import '../sheet/sheet_section.dart';
 import 'item_actions_popup.dart';
 import 'item_label.dart';
+import 'personal_item_popup.dart';
 
 /// Rientro di ogni livello dentro un contenitore (se troppo: cambiare qui).
 const double _indent = AtlasSpacing.lg;
@@ -62,11 +66,16 @@ class InventorySection extends ConsumerWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: AtlasSpacing.xs),
               child: Row(children: [
-                ItemIcon(itemId: r.item.ref, size: 32, semanticLabel: name),
+                if (r.item.personal != null)
+                  Icon(Icons.inventory_2_outlined, size: 32, color: p.primary, semanticLabel: name)
+                else
+                  ItemIcon(itemId: r.item.ref, size: 32, semanticLabel: name),
                 const SizedBox(width: AtlasSpacing.sm),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(name, style: AtlasText.body.copyWith(color: p.textPrimary)),
+                    if (r.item.personal != null)
+                      Text(l10n.personalItemLabel, style: AtlasText.subtitle.copyWith(color: p.gold)),
                     Text(details, style: muted),
                     if (cap != null) Text(l10n.inventoryContents(f.weight(contents), f.weight(cap)), style: muted),
                     if (cap != null && contents > cap)
@@ -98,6 +107,15 @@ class InventorySection extends ConsumerWidget {
               onPressed: () => context.push(AppRoutes.compendiumCategory(CompendiumCategory.items.name)),
               icon: const Icon(Icons.local_library_outlined),
               label: Text(l10n.inventoryAddFromLibrary),
+            ),
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              key: const Key('inventory-add-personal'),
+              onPressed: () => showPersonalItemForm(context, character),
+              icon: const Icon(Icons.edit_note),
+              label: Text(l10n.personalItemAdd),
             ),
           ),
         ],

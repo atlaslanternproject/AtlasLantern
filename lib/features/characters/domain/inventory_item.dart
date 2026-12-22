@@ -4,11 +4,12 @@
 // L'originale non si modifica mai (CLAUDE.md, regola 6): prezzo, peso, capacità e cariche
 // massime si leggono dal catalogo, o dai campi cambiati a mano nell'istanza.
 // Sintonia e "non identificato": solo il dato, niente a schermo per ora (decisione del
-// 22/12/2026). Gli "Oggetti personali" (nome, peso, quantità scritti dal giocatore)
-// arrivano in un passo separato dopo F5.5: si aggiungeranno qui come secondo tipo di riga.
+// 22/12/2026). "Oggetto personale" (F5.5b): [personal] non è null e il riferimento è
+// personalItemRef (personal_item.dart): nome e peso scritti dal giocatore.
 // Solo Dart puro.
 import '../../../compendium/domain/entry_instance.dart';
 import '../../../rules/rules.dart';
+import 'personal_item.dart';
 
 class InventoryItem {
   const InventoryItem({
@@ -19,6 +20,7 @@ class InventoryItem {
     this.lightMinutesLeft,
     this.attuned = false,
     this.identity = const ItemIdentity(),
+    this.personal,
   });
 
   /// Riferimento all'oggetto della Biblioteca (+ eventuali campi cambiati a mano).
@@ -42,6 +44,9 @@ class InventoryItem {
   /// Identificato / nascosto dal DM (solo dato per ora, REG036).
   final ItemIdentity identity;
 
+  /// Nome e peso di un "Oggetto personale"; null per gli oggetti della Biblioteca.
+  final PersonalItem? personal;
+
   String get ref => entry.ref;
 
   // Sentinella per copyWith: distingue "lascia com'è" da "metti null".
@@ -55,6 +60,7 @@ class InventoryItem {
     Object? lightMinutesLeft = _keep,
     bool? attuned,
     ItemIdentity? identity,
+    PersonalItem? personal,
   }) =>
       InventoryItem(
         entry: entry ?? this.entry,
@@ -65,5 +71,6 @@ class InventoryItem {
             identical(lightMinutesLeft, _keep) ? this.lightMinutesLeft : lightMinutesLeft as int?,
         attuned: attuned ?? this.attuned,
         identity: identity ?? this.identity,
+        personal: personal ?? this.personal,
       );
 }
