@@ -1389,3 +1389,17 @@ Fondamenta e regole (v0.69.0–v0.71.0)
 3. Sito aperto in due schede: nessun errore in nessuna delle due; esci da una: anche l'altra torna all'accesso.
 4. Elimina account senza rete: messaggio "Serve la connessione…", account e dati intatti.
 5. Esporta i miei dati: nel file c'è la voce "characters" (vuota finché non ci sono personaggi).
+
+### F5.2 — Pubblicazione delle regole dei personaggi (22/12/2026, ok del proprietario)
+- **Confronto prima di pubblicare**: le regole Firestore online (pubblicate il 04/12/2026 alle 17:06 UTC) sono IDENTICHE a `firestore.rules` del commit `0b42c4a` (regole V2), l'ultima versione pubblicata secondo questo diario. Copia di quelle online: `risorse/regole_online/firestore-online-prima-di-F5.2_2026-12-22.rules` (fuori da Git).
+- **Come tornare indietro** (se le regole nuove danno problemi):
+  1. `git show 0b42c4a:firestore.rules > firestore.rules` (oppure copiare il file salvato in `risorse/regole_online/`);
+  2. `firebase deploy --only firestore:rules` (solo le regole Firestore);
+  3. `git checkout -- firestore.rules` per riavere il file nuovo nel progetto;
+  4. rimettere `FeatureFlags.characterRulesPublished = false` e ripubblicare il sito (`flutter clean`, `flutter build web --no-web-resources-cdn`, `firebase deploy --only hosting`): senza, esportazione ed eliminazione dell'account cercherebbero i personaggi e verrebbero rifiutate.
+  In alternativa: Console Firebase > Firestore > Regole > cronologia, si riattiva la versione del 04/12/2026.
+- **Pulizia della copia locale non riuscita** (sito aperto in altre schede): ora si segna sul dispositivo e si riprova da sola alla prossima apertura, prima di ogni lettura (`retryPendingCacheClear` in `core/firebase/firestore_offline.dart`, chiamata in `main.dart`; il segno resta anche dopo la pulizia del dispositivo). Test in `test/firestore_offline_test.dart` (6 nuovi).
+- Controlli prima della pubblicazione: analyze pulito, 608 test passati, emulatore 99/99 + Storage 17/17.
+
+### DA SISTEMARE (segnato il 22/12/2026, NON iniziato)
+- Se l'eliminazione dell'account si interrompe tra il profilo e l'account, al rientro l'app chiede di nuovo l'username: non dovrebbe (dovrebbe proporre di finire l'eliminazione).

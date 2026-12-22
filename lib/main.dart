@@ -29,6 +29,8 @@ void main() async {
   );
   // Copia dei dati sul dispositivo, anche sul sito e in più schede (F5.2): PRIMA di ogni lettura.
   enableFirestoreOffline(FirebaseFirestore.instance);
+  // Se all'ultima uscita la copia non si era svuotata (altre schede aperte): si riprova ora.
+  await retryPendingCacheClear(FirebaseFirestore.instance.clearPersistence);
   // App Check: spento finché non c'è la chiave del sito (app_check_startup.dart).
   await startAppCheck();
   // Prima il ritorno da Google (sito da telefono), poi "Rimani connesso":
