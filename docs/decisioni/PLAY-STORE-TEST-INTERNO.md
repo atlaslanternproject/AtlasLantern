@@ -24,7 +24,7 @@ Git ignora già `key.properties`, `*.jks` e `*.keystore` (`android/.gitignore`),
    - Poi nome, organizzazione, città, paese: puoi scrivere "Team AtlasLantern", "IT"; il resto si può lasciare vuoto.
    - Alla domanda finale rispondi `sì` (o `yes`).
    - **Le password non vanno mai in chat, nel repository o in un file condiviso.**
-3. Crea il file `C:\Users\UTENTE\Desktop\AtlasLantern_v2\app\android\key.properties` con il Blocco note
+3. Crea il file `C:\Users\UTENTE\Documents\Progetti\AtlasLantern_v2\app\android\key.properties` con il Blocco note
    (4 righe; al posto di `<password>` scrivi la tua, stessa password per entrambe le righe):
    ```
    storeFile=C:/Users/UTENTE/AtlasLantern-chiavi/atlaslantern-upload.jks

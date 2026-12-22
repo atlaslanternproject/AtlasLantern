@@ -52,10 +52,10 @@ Decisioni prese: `docs/decisioni/`. Stato attuale: `docs/audit/`.
 - Indicare sempre quale file si modifica e perché. Avvisare prima delle modifiche rischiose.
 
 ## Amaterasu Trip
-L'altro progetto del proprietario (`Desktop\AmaterasuTrip`) è **SEMPRE E SOLO IN LETTURA**: si studiano e si riscrivono qui le soluzioni (vedi `docs/decisioni/DA-AMATERASU.md`), mai modificare i suoi file né copiarne chiavi o configurazioni Firebase.
+L'altro progetto del proprietario (`Documents\Progetti\AmaterasuTrip`) è **SEMPRE E SOLO IN LETTURA**: si studiano e si riscrivono qui le soluzioni (vedi `docs/decisioni/DA-AMATERASU.md`), mai modificare i suoi file né copiarne chiavi o configurazioni Firebase.
 
 ## Non fare ora
 Homebrew (solo predisporre i dati), motore universale, altri dadi prima dell'ok sul D20, nuove dipendenze senza motivo, riscritture di interi moduli.
 
 ## Cartelle sul computer
-`Desktop\AtlasLantern_v2\app` = questo repository. `Desktop\AtlasLantern_v2\risorse` = materiale fuori da Git (database originale, grafica, DiceMaker: **DiceMaker non va mai nel repository**, la sua licenza vieta di ridistribuirlo). La vecchia `Desktop\AtlasLantern` resta come copia di sicurezza.
+`Documents\Progetti\AtlasLantern_v2\app` = questo repository. `Documents\Progetti\AtlasLantern_v2\risorse` = materiale fuori da Git (database originale, grafica, DiceMaker: **DiceMaker non va mai nel repository**, la sua licenza vieta di ridistribuirlo). Le cartelle stavano sul Desktop fino al 22/12/2026, poi sono state spostate in `Documents\Progetti`; la vecchia `Desktop\AtlasLantern` non esiste più.

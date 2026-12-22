@@ -1250,3 +1250,11 @@ Proposta F0 approvata (DA-CONFERMARE #28). Q11 era già dentro il branch (nessun
 1. Telefono, guida della Mappa, passo 2: Lucien trasparente sopra la voce Taverna illuminata, che si vede sotto.
 2. Sul PC con le animazioni di Windows spente e "Riduci animazioni" spento nell'app: dopo guida e Novità Lucien chiede se ridurle; "No, lasciale": gli sfondi si muovono e la domanda non torna più.
 3. Stessa prova su un altro browser, rispondendo "Sì, riducile": l'interruttore in Torre > Aspetto risulta acceso.
+
+## Ripresa del 22/12/2026 (cartelle spostate in `Documents\Progetti`, branch `tappa-fondamenta-oggetti`)
+Ordine deciso dal proprietario: 1 percorsi → 3 margini e "Ordina" → 2 revisione → controllo testi IT → 4 FAQ di Lucien → 5 file delle icone → 6 prove (poi STOP: pubblicazione solo con ok) → 7 unione in main → 8 proposta F5.
+
+### Passo 1 — Percorsi (solo documenti, nessuna versione nuova)
+- Corretti `CLAUDE.md` (cartelle del progetto e di Amaterasu), `docs/decisioni/PLAY-STORE-TEST-INTERNO.md` (key.properties), `docs/decisioni/CARATTERE-TITOLI.md` (anteprima). Note storiche (AUDIT.md, PASSAGGIO-2026-12-01.md) lasciate com'erano.
+- I file generati di iOS e macOS con il vecchio percorso non sono nel repository: si rifanno con `flutter clean`. Chiave Android (`C:\Users\UTENTE\AtlasLantern-chiavi`) e Flutter non sono cambiati.
+- `.claude/worktrees/loving-hypatia-610953`: copia pulita, il suo commit `1b1579d` è già su GitHub e nel branch. Lasciata com'è.
