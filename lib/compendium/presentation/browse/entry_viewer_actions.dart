@@ -1,7 +1,7 @@
 // COMPENDIO — pulsanti sotto la carta aperta (Q11-3; oggetti F4 09/12/2026).
 // - Oggetti: "Usa" (solo se l'oggetto ha un uso: Accendi per le luci → pop-up REG037;
-//   Usa / Usa una carica → arriva con l'inventario), "Aggiungi all'inventario" (arriva
-//   con la scheda del personaggio) e Preferito.
+//   Usa / Usa una carica → arriva con l'inventario), "Aggiungi all'inventario" (da F5.5:
+//   pop-up add_to_inventory_popup.dart, personaggio + contenitore + quantità) e Preferito.
 // - Altre voci: "Aggiungi al personaggio" (in arrivo) e Preferito.
 // Aree da 48 px; colori dal tema.
 import 'package:flutter/material.dart';
@@ -13,6 +13,8 @@ import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/widgets/feedback/coming_soon.dart';
 import '../../domain/compendium_entry.dart';
 import '../../providers/compendium_choices_providers.dart';
+import '../../../features/characters/presentation/inventory/add_to_inventory_popup.dart';
+import '../../../features/characters/providers/character_providers.dart';
 import 'light_timer_popup.dart';
 
 class EntryViewerActions extends ConsumerWidget {
@@ -27,6 +29,8 @@ class EntryViewerActions extends ConsumerWidget {
     final lang = Localizations.localeOf(context).languageCode;
     final favorite = ref.watch(compendiumChoicesProvider.select((c) => c.favorites.contains(entry.id)));
     final item = entry.type == 'item';
+    // Tiene pronto l'elenco dei personaggi per "Aggiungi all'inventario" (F5.5).
+    if (item) ref.watch(characterListProvider);
     final use = item ? entry.data['use'] as String? : null;
     final tall = const Size.fromHeight(AtlasLayout.minTouchTarget);
     final outlined = OutlinedButton.styleFrom(
@@ -67,10 +71,9 @@ class EntryViewerActions extends ConsumerWidget {
             Expanded(
               child: FilledButton.icon(
                 key: const Key('viewer-add'),
-                onPressed: () => showComingSoon(
-                  context,
-                  message: item ? l10n.compItemInventorySoon : l10n.compAddToCharacterSoon,
-                ),
+                onPressed: () => item
+                    ? showAddToInventory(context, ref, entry)
+                    : showComingSoon(context, message: l10n.compAddToCharacterSoon),
                 icon: Icon(item ? Icons.backpack_outlined : Icons.person_add_alt),
                 label: Text(item ? l10n.compItemAddInventory : l10n.compAddToCharacter),
                 style: FilledButton.styleFrom(

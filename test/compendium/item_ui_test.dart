@@ -6,6 +6,7 @@ import 'package:atlaslantern_flutter/compendium/domain/compendium_entry.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/browse/entry_viewer_actions.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/item_facts.dart';
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
+import 'package:atlaslantern_flutter/features/characters/providers/character_providers.dart';
 import 'package:atlaslantern_flutter/features/settings/domain/regional_settings.dart';
 import 'package:atlaslantern_flutter/features/settings/provider/regional_provider.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
@@ -23,7 +24,9 @@ CompendiumEntry _torch() => CompendiumEntry(
         'light': {'minutes': 60, 'brightFt': 20, 'dimFt': 20, 'shape': 'radius'}, 'use': 'light',
       });
 
+// Nessun account entrato: l'elenco dei personaggi è vuoto (senza Firebase).
 Widget _app(Widget child) => ProviderScope(
+      overrides: [currentUidProvider.overrideWithValue(null)],
       child: MaterialApp(
         theme: buildAppTheme(),
         locale: const Locale('it'),
@@ -64,13 +67,14 @@ void main() {
     expect(find.byKey(const Key('light-pass')), findsNothing);
   });
 
-  testWidgets('oggetto senza uso: niente pulsante Usa; inventario in arrivo', (t) async {
+  // Da F5.5 "Aggiungi all'inventario" funziona: senza personaggi spiega di crearne uno.
+  testWidgets('oggetto senza uso: niente pulsante Usa; senza personaggi spiega di crearne uno', (t) async {
     SharedPreferences.setMockInitialValues({});
     final chest = packEntries('objects_srd.json', 'item').firstWhere((e) => e.id == 'OBJ047');
     await t.pumpWidget(_app(EntryViewerActions(entry: chest)));
     expect(find.byKey(const Key('viewer-use')), findsNothing);
     await t.tap(find.byKey(const Key('viewer-add')));
     await t.pumpAndSettle();
-    expect(find.textContaining('inventario arriverà'), findsOneWidget);
+    expect(find.textContaining('serve un personaggio'), findsOneWidget);
   });
 }

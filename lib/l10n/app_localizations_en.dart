@@ -3057,4 +3057,116 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA42 => 'In the character sheet, the Purse holds the manual\'s 5 coins: tap − and + or the number to type the amount. The total is always in gold pieces. \"Change to GP\" turns everything into gold and leaves the rest in silver and copper, without changing the value. The Load compares what you carry with the maximum (Strength × 15 lb for Small and Medium sizes): over the limit you see a warning, but the app never blocks anything, the DM decides. Coin weight (50 coins = 1 lb) counts only if you turn on the switch in the Purse.';
+
+  @override
+  String get inventoryTitle => 'Inventory';
+
+  @override
+  String get inventoryEmpty => 'The inventory is empty. Add items from the Library: open an item and tap \"Add to inventory\".';
+
+  @override
+  String get inventoryAddFromLibrary => 'Add from the Library';
+
+  @override
+  String inventoryRowQuantity(int count) {
+    return '× $count';
+  }
+
+  @override
+  String inventoryRowWeight(String weight) {
+    return '$weight';
+  }
+
+  @override
+  String inventoryContents(String contents, String capacity) {
+    return 'Contents: $contents of $capacity';
+  }
+
+  @override
+  String get inventoryContainerFull => 'Too full: the contents go over the capacity. It\'s only a warning: the DM decides.';
+
+  @override
+  String inventoryMissing(String code) {
+    return 'Item no longer in the Library ($code)';
+  }
+
+  @override
+  String get inventoryMissingHelp => 'This item is no longer in the Library (or it\'s in the private pack, not available): it stays in the inventory but without weight.';
+
+  @override
+  String get inventoryOnPerson => 'On you';
+
+  @override
+  String inventoryInside(String name) {
+    return 'Inside: $name';
+  }
+
+  @override
+  String get inventoryAddTitle => 'Add to inventory';
+
+  @override
+  String get inventoryAddCharacter => 'Character';
+
+  @override
+  String get inventoryAddWhere => 'Where';
+
+  @override
+  String get inventoryAddQuantity => 'Quantity';
+
+  @override
+  String get inventoryAddConfirm => 'Add';
+
+  @override
+  String inventoryAdded(int count, String item, String name) {
+    return 'Added: $count × $item to $name\'s inventory.';
+  }
+
+  @override
+  String get inventoryNoCharacters => 'To add items you need a character: create one in the Tavern (Characters).';
+
+  @override
+  String inventoryFull(String name) {
+    return '$name\'s inventory is full (300 rows at most) or the quantity goes over 9999.';
+  }
+
+  @override
+  String get inventoryLess => 'Remove one';
+
+  @override
+  String get inventoryMore => 'Add one';
+
+  @override
+  String get inventoryHowMany => 'How many?';
+
+  @override
+  String get inventoryMove => 'Move';
+
+  @override
+  String get inventoryMoveTitle => 'Where do you move it?';
+
+  @override
+  String get inventoryRemove => 'Remove from inventory';
+
+  @override
+  String inventoryRemoveTitle(String item) {
+    return 'Remove $item?';
+  }
+
+  @override
+  String get inventoryRemoveBody => 'The row disappears from the inventory. If it\'s a container, what\'s inside stays and goes where the container was.';
+
+  @override
+  String get inventoryOpenLibrary => 'Open in the Library';
+
+  @override
+  String get inventoryReadOnly => 'View only';
+
+  @override
+  String get characterSheetGuide3 => 'In the Inventory tap an item to change the quantity, move it into a container or remove it. New items come from the Library with \"Add to inventory\".';
+
+  @override
+  String get faqQ43 => 'How do I add and arrange a character\'s items?';
+
+  @override
+  String get faqA43 => 'Open an item in the Library and tap \"Add to inventory\": choose the character, where to put it (on you or inside a backpack, a pouch…) and how many. It starts with one pack from the manual, for example 20 arrows. If the same item is already in the same place, the quantity adds up. In the sheet, tap an item to change the quantity, move it (never inside itself) or remove it: if you remove a container, what\'s inside stays. If a container is too full you see a warning, but nothing is blocked: the DM decides.';
 }

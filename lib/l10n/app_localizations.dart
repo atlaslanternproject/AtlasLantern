@@ -5290,6 +5290,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In the character sheet, the Purse holds the manual\'s 5 coins: tap − and + or the number to type the amount. The total is always in gold pieces. \"Change to GP\" turns everything into gold and leaves the rest in silver and copper, without changing the value. The Load compares what you carry with the maximum (Strength × 15 lb for Small and Medium sizes): over the limit you see a warning, but the app never blocks anything, the DM decides. Coin weight (50 coins = 1 lb) counts only if you turn on the switch in the Purse.'**
   String get faqA42;
+
+  /// No description provided for @inventoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory'**
+  String get inventoryTitle;
+
+  /// No description provided for @inventoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The inventory is empty. Add items from the Library: open an item and tap \"Add to inventory\".'**
+  String get inventoryEmpty;
+
+  /// No description provided for @inventoryAddFromLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Add from the Library'**
+  String get inventoryAddFromLibrary;
+
+  /// No description provided for @inventoryRowQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'× {count}'**
+  String inventoryRowQuantity(int count);
+
+  /// No description provided for @inventoryRowWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'{weight}'**
+  String inventoryRowWeight(String weight);
+
+  /// No description provided for @inventoryContents.
+  ///
+  /// In en, this message translates to:
+  /// **'Contents: {contents} of {capacity}'**
+  String inventoryContents(String contents, String capacity);
+
+  /// No description provided for @inventoryContainerFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Too full: the contents go over the capacity. It\'s only a warning: the DM decides.'**
+  String get inventoryContainerFull;
+
+  /// No description provided for @inventoryMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Item no longer in the Library ({code})'**
+  String inventoryMissing(String code);
+
+  /// No description provided for @inventoryMissingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is no longer in the Library (or it\'s in the private pack, not available): it stays in the inventory but without weight.'**
+  String get inventoryMissingHelp;
+
+  /// No description provided for @inventoryOnPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'On you'**
+  String get inventoryOnPerson;
+
+  /// No description provided for @inventoryInside.
+  ///
+  /// In en, this message translates to:
+  /// **'Inside: {name}'**
+  String inventoryInside(String name);
+
+  /// No description provided for @inventoryAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to inventory'**
+  String get inventoryAddTitle;
+
+  /// No description provided for @inventoryAddCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Character'**
+  String get inventoryAddCharacter;
+
+  /// No description provided for @inventoryAddWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get inventoryAddWhere;
+
+  /// No description provided for @inventoryAddQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get inventoryAddQuantity;
+
+  /// No description provided for @inventoryAddConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get inventoryAddConfirm;
+
+  /// No description provided for @inventoryAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {count} × {item} to {name}\'s inventory.'**
+  String inventoryAdded(int count, String item, String name);
+
+  /// No description provided for @inventoryNoCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'To add items you need a character: create one in the Tavern (Characters).'**
+  String get inventoryNoCharacters;
+
+  /// No description provided for @inventoryFull.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s inventory is full (300 rows at most) or the quantity goes over 9999.'**
+  String inventoryFull(String name);
+
+  /// No description provided for @inventoryLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove one'**
+  String get inventoryLess;
+
+  /// No description provided for @inventoryMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one'**
+  String get inventoryMore;
+
+  /// No description provided for @inventoryHowMany.
+  ///
+  /// In en, this message translates to:
+  /// **'How many?'**
+  String get inventoryHowMany;
+
+  /// No description provided for @inventoryMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get inventoryMove;
+
+  /// No description provided for @inventoryMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you move it?'**
+  String get inventoryMoveTitle;
+
+  /// No description provided for @inventoryRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from inventory'**
+  String get inventoryRemove;
+
+  /// No description provided for @inventoryRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {item}?'**
+  String inventoryRemoveTitle(String item);
+
+  /// No description provided for @inventoryRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The row disappears from the inventory. If it\'s a container, what\'s inside stays and goes where the container was.'**
+  String get inventoryRemoveBody;
+
+  /// No description provided for @inventoryOpenLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in the Library'**
+  String get inventoryOpenLibrary;
+
+  /// No description provided for @inventoryReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'View only'**
+  String get inventoryReadOnly;
+
+  /// No description provided for @characterSheetGuide3.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Inventory tap an item to change the quantity, move it into a container or remove it. New items come from the Library with \"Add to inventory\".'**
+  String get characterSheetGuide3;
+
+  /// No description provided for @faqQ43.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I add and arrange a character\'s items?'**
+  String get faqQ43;
+
+  /// No description provided for @faqA43.
+  ///
+  /// In en, this message translates to:
+  /// **'Open an item in the Library and tap \"Add to inventory\": choose the character, where to put it (on you or inside a backpack, a pouch…) and how many. It starts with one pack from the manual, for example 20 arrows. If the same item is already in the same place, the quantity adds up. In the sheet, tap an item to change the quantity, move it (never inside itself) or remove it: if you remove a container, what\'s inside stays. If a container is too full you see a warning, but nothing is blocked: the DM decides.'**
+  String get faqA43;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

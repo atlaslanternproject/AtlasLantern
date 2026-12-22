@@ -19,8 +19,10 @@ import '../../mascot/presentation/guide/guide_steps.dart';
 import '../../mascot/presentation/guide/page_guide_gate.dart';
 import '../domain/character.dart';
 import '../providers/character_providers.dart';
+import '../providers/last_character_provider.dart';
 import 'character_delete.dart';
 import 'save_issue_watcher.dart';
+import 'inventory/inventory_section.dart';
 import 'sheet/base_section.dart';
 import 'sheet/load_section.dart';
 import 'sheet/purse_section.dart';
@@ -34,6 +36,7 @@ class CharacterSheetPage extends ConsumerWidget {
         BaseSection(character: c, editable: editable),
         PurseSection(character: c, editable: editable), // F5.4
         LoadSection(character: c), // F5.4
+        InventorySection(character: c, editable: editable), // F5.5
       ];
 
   @override
@@ -52,6 +55,8 @@ class CharacterSheetPage extends ConsumerWidget {
       body = AtlasPageList(children: [AtlasErrorBox(message: l10n.characterNotFound, info: true)]);
     } else {
       final editable = listing.canEdit(c.id);
+      // Ultimo personaggio aperto: "Aggiungi all'inventario" lo propone già scelto (F5.5).
+      Future.microtask(() => ref.read(lastCharacterProvider.notifier).opened(c.id));
       body = AtlasPageList(children: [
         const UnsavedChangesBanner(),
         if (!editable) AtlasErrorBox(message: l10n.characterNewerVersion, info: true),

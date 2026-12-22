@@ -3057,4 +3057,116 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA42 => 'Nella scheda del personaggio, la Borsa ha le 5 monete del manuale: tocca − e + oppure il numero per scrivere la quantità. Il totale è sempre in monete d\'oro. \"Cambia in MO\" trasforma tutto in oro e lascia il resto in argento e rame, senza cambiare il valore. Il Carico confronta il peso che porti con quello massimo (Forza × 7,5 kg per le taglie Piccola e Media): oltre il limite vedi un avviso, ma l\'app non blocca niente, decide il DM. Il peso delle monete (50 monete = 0,5 kg) conta solo se accendi l\'interruttore nella Borsa.';
+
+  @override
+  String get inventoryTitle => 'Inventario';
+
+  @override
+  String get inventoryEmpty => 'L\'inventario è vuoto. Aggiungi oggetti dalla Biblioteca: apri un oggetto e tocca \"Aggiungi all\'inventario\".';
+
+  @override
+  String get inventoryAddFromLibrary => 'Aggiungi dalla Biblioteca';
+
+  @override
+  String inventoryRowQuantity(int count) {
+    return '× $count';
+  }
+
+  @override
+  String inventoryRowWeight(String weight) {
+    return '$weight';
+  }
+
+  @override
+  String inventoryContents(String contents, String capacity) {
+    return 'Contenuto: $contents di $capacity';
+  }
+
+  @override
+  String get inventoryContainerFull => 'Troppo pieno: il contenuto supera la capacità. È solo un avviso: decide il DM.';
+
+  @override
+  String inventoryMissing(String code) {
+    return 'Oggetto non più nella Biblioteca ($code)';
+  }
+
+  @override
+  String get inventoryMissingHelp => 'Questo oggetto non c\'è più nella Biblioteca (o è nel pacchetto privato non disponibile): resta nell\'inventario ma senza peso.';
+
+  @override
+  String get inventoryOnPerson => 'Addosso';
+
+  @override
+  String inventoryInside(String name) {
+    return 'Dentro: $name';
+  }
+
+  @override
+  String get inventoryAddTitle => 'Aggiungi all\'inventario';
+
+  @override
+  String get inventoryAddCharacter => 'Personaggio';
+
+  @override
+  String get inventoryAddWhere => 'Dove';
+
+  @override
+  String get inventoryAddQuantity => 'Quantità';
+
+  @override
+  String get inventoryAddConfirm => 'Aggiungi';
+
+  @override
+  String inventoryAdded(int count, String item, String name) {
+    return 'Aggiunto: $count × $item nell\'inventario di $name.';
+  }
+
+  @override
+  String get inventoryNoCharacters => 'Per aggiungere oggetti serve un personaggio: creane uno nella Taverna (Personaggi).';
+
+  @override
+  String inventoryFull(String name) {
+    return 'L\'inventario di $name è pieno (300 righe al massimo) o la quantità supera 9999.';
+  }
+
+  @override
+  String get inventoryLess => 'Togli un pezzo';
+
+  @override
+  String get inventoryMore => 'Aggiungi un pezzo';
+
+  @override
+  String get inventoryHowMany => 'Quanti pezzi?';
+
+  @override
+  String get inventoryMove => 'Sposta';
+
+  @override
+  String get inventoryMoveTitle => 'Dove lo sposti?';
+
+  @override
+  String get inventoryRemove => 'Togli dall\'inventario';
+
+  @override
+  String inventoryRemoveTitle(String item) {
+    return 'Togliere $item?';
+  }
+
+  @override
+  String get inventoryRemoveBody => 'La riga sparisce dall\'inventario. Se è un contenitore, quello che c\'è dentro resta e va dove stava il contenitore.';
+
+  @override
+  String get inventoryOpenLibrary => 'Apri nella Biblioteca';
+
+  @override
+  String get inventoryReadOnly => 'Solo da guardare';
+
+  @override
+  String get characterSheetGuide3 => 'Nell\'Inventario tocchi un oggetto per cambiare la quantità, spostarlo in un contenitore o toglierlo. Gli oggetti nuovi arrivano dalla Biblioteca con \"Aggiungi all\'inventario\".';
+
+  @override
+  String get faqQ43 => 'Come aggiungo e sistemo gli oggetti di un personaggio?';
+
+  @override
+  String get faqA43 => 'Apri un oggetto nella Biblioteca e tocca \"Aggiungi all\'inventario\": scegli il personaggio, dove metterlo (addosso o dentro uno zaino, una borsa…) e quanti pezzi. Di partenza c\'è una confezione del manuale, per esempio 20 frecce. Se c\'è già lo stesso oggetto nello stesso posto, la quantità si somma. Nella scheda, tocca un oggetto per cambiare la quantità, spostarlo (mai dentro sé stesso) o toglierlo: se togli un contenitore, quello che c\'è dentro resta. Se un contenitore è troppo pieno vedi un avviso, ma niente viene bloccato: decide il DM.';
 }
