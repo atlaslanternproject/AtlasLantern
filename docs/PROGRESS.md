@@ -1286,3 +1286,10 @@ Ordine deciso dal proprietario: 1 percorsi → 3 margini e "Ordina" → 2 revisi
 ### Prove da fare (v0.73.3)
 1. Torre > Informazioni > Domande frequenti, tocca una domanda: nel fumetto, sotto "Lucien", la domanda in grassetto, poi la risposta.
 2. Una risposta lunga (es. la 30): premi "Avanti": la domanda resta in cima, Lucien non si muove dal basso.
+
+### Controllo testi italiani (solo controllo, nessuna modifica)
+- Su 520 voci SRD solo 2 hanno il solo testo inglese: ABL005 Furtività e ABL017 Sopravvivenza (le altre 16 abilità e tutte le altre voci hanno l'italiano). Quasi certamente è il motivo del vecchio "da correggere".
+- Il PDF ufficiale `risorse/database/IT_SRD_CC_v5.2.1.pdf`, p. 9, tabella Abilità: 16 righe invece di 18. **Furtività e Sopravvivenza mancano nell'SRD italiano** (l'inglese, p. 8, le ha). In nessun altro punto del PDF c'è il loro "Esempio d'uso". Proposta al proprietario nel resoconto; in attesa.
+
+### Passo 5 — File delle icone (solo documento)
+- `docs/audit/ICONE.md`: compendio senza icone mancanti (520 SRD + 52 privati, scure e chiare, nessun duplicato); generiche o imprecise: REG (libro unico), riquadri Mostri, Regole e Oggetti; 16 icone dell'interfaccia che mancano; 14 punti dove c'è già un'icona del proprietario ma l'app usa un simbolo di sistema (serve un piccolo cambio nel pop-up comune, da chiedere).

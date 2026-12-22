@@ -1,0 +1,80 @@
+# Icone mancanti o imprecise (controllo del 22/12/2026, v0.73.3)
+
+Solo elenco: nessuna icona creata o cambiata. Controllo fatto con uno script fuori dal repository
+(ogni voce del compendio → file atteso; ogni icona dell'interfaccia → file esistente; immagini
+uguali tra loro; codici confrontati con il vecchio elenco `risorse/database/csv`).
+
+## Formati usati oggi
+- **Compendio** (incantesimi, oggetti, condizioni, caratteristiche, abilità, monete): PNG 256×256,
+  nome del file = codice in MAIUSCOLO. Incantesimi in `assets/icons/spells/`, il resto in
+  `assets/models/items/`. La versione per il tema chiaro (`spells_light/`, `items_light/`) si crea
+  con `dart run tool/make_light_icons.dart`, non si disegna.
+- **Interfaccia**: PNG bianco a un colore, 96×96, in `assets/icons/ui/` (`nav_*` navigazione,
+  `set_*` impostazioni) + una costante in `lib/core/widgets/icons/atlas_icon.dart`.
+- Se un file del compendio manca, l'app mostra uno spazio vuoto (niente errore).
+
+## Risultato in breve
+- **Compendio: nessuna icona mancante.** 520 voci SRD e i 52 incantesimi privati hanno tutti il file,
+  scuro e chiaro. Nessuna immagine duplicata. I codici coincidono con il vecchio elenco da cui sono
+  nate le icone (cambiano solo piccole differenze di nome, vedi C).
+- Le icone mancanti sono **nell'interfaccia** (B) e in **4 riquadri o gruppi del compendio** (A).
+- In 14 punti c'è **già una tua icona pronta** ma l'app usa un simbolo di sistema (D).
+
+## A. Compendio: icone generiche o imprecise
+| Codice | Nome | Dove si usa | Formato | Problema |
+|---|---|---|---|---|
+| ICO-A1 | Regole REG001–REG037 | Biblioteca > Regole, carte, righe e carta aperta (`compendium/presentation/entry_icon.dart`) | PNG 256×256 compendio | Tutte e 37 hanno lo stesso libro di sistema. Basta un'icona "regola" unica (es. `REG000.png`) oppure una per argomento |
+| ICO-A2 | Riquadro Mostri | Biblioteca, riquadro della categoria (`category_tile.dart`, `compendium_category.dart`) | PNG 256×256 compendio | Manca: c'è la zampa di sistema (`Icons.pets`). Non esistono icone MST |
+| ICO-A3 | Riquadro Regole | Biblioteca, riquadro della categoria | PNG 256×256 compendio | Imprecisa: usa l'icona di AST002 Destrezza |
+| ICO-A4 | Riquadro Oggetti | Biblioteca, riquadro della categoria | PNG 256×256 compendio | Da confermare: usa OBJ001 Abiti da viaggiatore come simbolo di tutti gli oggetti |
+| — | Tipi di danno DMG001–DMG013 | Biblioteca > Regole | disegnati dal codice | Non mancano: simboli colorati per scelta (F1, `damage_symbol.dart`). Serve un PNG solo se vuoi cambiarli |
+
+## B. Interfaccia: icone che non hai ancora (oggi c'è un simbolo di sistema)
+| Codice | Nome (file proposto) | Dove si usa | Formato | Problema |
+|---|---|---|---|---|
+| ICO-B1 | Suoni (`set_suoni`) | Torre > Notifiche > Suoni | PNG 96×96 bianco | Manca (segnato anche nel codice) |
+| ICO-B2 | Traguardi (`set_traguardi`) | Torre > Profilo > Traguardi; Torre > Gameplay > Avvisi dei traguardi | PNG 96×96 bianco | Manca (coppa di sistema, 2 punti) |
+| ICO-B3 | Suggerimenti di Lucien (`set_lucien`) | Torre > Gameplay > Suggerimenti di Lucien | PNG 96×96 bianco | Manca |
+| ICO-B4 | Guida di Lucien (`set_guida`) | Torre > Informazioni > Guida di Lucien | PNG 96×96 bianco | Manca |
+| ICO-B5 | Personaggio principale (`set_personaggio_principale`) | Torre > Profilo | PNG 96×96 bianco | Manca |
+| ICO-B6 | Anteprima del profilo (`set_anteprima`) | Torre > Profilo | PNG 96×96 bianco | Manca |
+| ICO-B7 | Il tuo turno (`set_turno`) | Torre > Notifiche (in arrivo) | PNG 96×96 bianco | Manca |
+| ICO-B8 | Livello su (`set_livello`) | Torre > Notifiche (in arrivo) | PNG 96×96 bianco | Manca |
+| ICO-B9 | Conferma prima di applicare (`set_conferma`) | Torre > Gameplay, finestra "Applicare?" | PNG 96×96 bianco | Manca (punto di domanda di sistema) |
+| ICO-B10 | Risultato di ricerca (`set_sottovoce`) | Torre, ricerca nelle impostazioni | PNG 96×96 bianco | Manca (freccia di sistema). Bassa priorità |
+| ICO-B11 | Prova Lucien (`dev_lucien`) | Modalità sviluppatore (e pagina Prova Lucien) | PNG 96×96 bianco | Manca. Solo per te |
+| ICO-B12 | Revisione compendio (`dev_revisione`) | Modalità sviluppatore | PNG 96×96 bianco | Manca. Solo per te |
+| ICO-B13 | Lista del gruppo (`dev_gruppo`) | Modalità sviluppatore | PNG 96×96 bianco | Manca. Solo per te |
+| ICO-B14 | Prova tiro critico / fallimento critico (`dev_critico`, `dev_fallimento`) | Modalità sviluppatore | PNG 96×96 bianco | Mancano. Solo per te |
+| ICO-B15 | Spegni modalità sviluppatore (`dev_spegni`) | Modalità sviluppatore | PNG 96×96 bianco | Manca. Solo per te |
+| ICO-B16 | Copia revisioni, Approva tutti, Annulla (`dev_copia`, `dev_approva`, `dev_annulla`) | Revisione compendio | PNG 96×96 bianco | Mancano. Solo per te |
+
+## C. Nomi diversi tra il vecchio elenco (icona) e oggi: da guardare a occhio
+| Codice | Nome di oggi | Nome nel vecchio elenco | Problema |
+|---|---|---|---|
+| ICO-C1 | OBJ017 Campana | campanella | Controlla che il disegno vada bene per una campana |
+| ICO-C2 | OBJ040 Focus arcano, bastone · OBJ045 Focus druidico, bastone di legno | "... (anche bastone ferrato)" | Nessuno probabile: stesso oggetto |
+| — | OBJ048, OBJ084, ABL002, ABL005, ABL015 | solo grafia diversa | Nessun problema |
+
+## D. Hai già l'icona, ma qui l'app usa un simbolo di sistema
+Nei pop-up oggi l'app accetta solo simboli di sistema. Per usare le tue icone serve un piccolo
+cambio nel pop-up comune (`AtlasPopup` / `showAtlasMessage`): te lo chiedo prima di farlo.
+| Codice | Dove | Simbolo di oggi | Tua icona già pronta |
+|---|---|---|---|
+| ICO-D1 | Domande frequenti, ogni domanda | punto di domanda | `set_faq` |
+| ICO-D2 | Ripristina impostazioni predefinite; Ripristina i suggerimenti | freccia circolare | `set_ripristina` |
+| ICO-D3 | Finestra "In arrivo" | clessidra | `set_in_arrivo` |
+| ICO-D4 | Torre > Account > Esci da tutti i dispositivi | dispositivi | `set_esci_ovunque` |
+| ICO-D5 | Torre > Account > Metodi di accesso, riga Email | busta | `set_email` |
+| ICO-D6 | Torre > Gameplay > Cancella storico | cestino | `set_cestino` |
+| ICO-D7 | Messaggio "cache svuotata" | spazzola | `set_cache` |
+| ICO-D8 | Finestra Novità della versione | sigillo | `set_novita` |
+| ICO-D9 | Avviso "Nuova versione disponibile" | freccia verso il basso | `set_nuova_versione` |
+| ICO-D10 | Finestra "Scegli un'immagine" | foto | `set_galleria` |
+| ICO-D11 | Finestra "Lasciare il regno per sempre?" | triangolo di avviso | `set_elimina_account` |
+| ICO-D12 | Finestra "Uscire da AtlasLantern?" | porta con freccia | `set_logout` |
+| ICO-D13 | Modalità sviluppatore, prima riga; messaggio "accesso negato" | chip / lucchetto | `set_sviluppatore` / `set_sicurezza` |
+| ICO-D14 | Permessi, messaggio "riattiva dalle impostazioni" | ingranaggio | `set_permessi` |
+
+Non elencati: i comandi standard (frecce, chiudi, stella dei preferiti, ordina, carte/elenco,
+avanti/indietro). Restano simboli di sistema per scelta: tutti li riconoscono.
