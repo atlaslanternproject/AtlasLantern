@@ -5656,6 +5656,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In the sheet tap the item: if it has uses you see how many are left and \"Use a charge\"; if it\'s a consumable \"Use\" removes one piece (the last one disappears). The Potion of Healing reminds you that you regain 2d4+2 hit points: you roll the dice. Lights can be lit, \"10 minutes pass\" counts time by hand and stays saved. After a use there\'s always \"Undo\", which undoes only that action. \"Short rest\", \"Long rest\" and \"It\'s dawn\" for now recharge ONLY the items that recharge that way: hit points and Hit Dice will come with the full sheet.'**
   String get faqA45;
+
+  /// No description provided for @faqQ46.
+  ///
+  /// In en, this message translates to:
+  /// **'With very large text some sheet commands wrap to a new line: is that normal?'**
+  String get faqQ46;
+
+  /// No description provided for @faqA46.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. When the screen is narrow and the text is very large (for example 200%), commands such as \"Edit\" and the coin − and + buttons move below the name, so nothing goes off screen and everything stays easy to tap.'**
+  String get faqA46;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

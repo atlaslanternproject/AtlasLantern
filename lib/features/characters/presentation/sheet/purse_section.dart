@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../core/theme/atlas_layout.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
@@ -46,33 +47,60 @@ class PurseSection extends ConsumerWidget {
     Widget row(Coin coin) {
       final name = '${l10n.characterCoinName(coin.code)} (${l10n.ruleCoinAbbr(coin.code)})';
       final count = character.play.coins(coin);
-      return Row(children: [
-        ItemIcon(itemId: coin.code, size: 32),
-        const SizedBox(width: AtlasSpacing.sm),
-        Expanded(child: Text(name, style: AtlasText.body.copyWith(color: p.textPrimary))),
-        AtlasNumberStepper(
-          key: Key('coin-${coin.code}'),
-          value: count,
-          max: maxCoinsPerType,
-          enabled: editable,
-          decreaseLabel: l10n.characterCoinLess(name),
-          increaseLabel: l10n.characterCoinMore(name),
-          valueLabel: l10n.characterCoinCount(name, count),
-          onChanged: (v) => change((c) => addCoins(c, coin, v - count)),
-          onTapValue: () async {
-            final n = await showAtlasNumberInput(context,
-                title: l10n.characterCoinHowMany(name), initial: count, min: 0, max: maxCoinsPerType);
-            if (n != null) change((c) => addCoins(c, coin, n - c.play.coins(coin)));
-          },
-        ),
-      ]);
+      final label = Row(
+        children: [
+          ItemIcon(itemId: coin.code, size: 32),
+          const SizedBox(width: AtlasSpacing.sm),
+          Expanded(
+            child: Text(name, style: AtlasText.body.copyWith(color: p.textPrimary)),
+          ),
+        ],
+      );
+      final stepper = AtlasNumberStepper(
+        key: Key('coin-${coin.code}'),
+        value: count,
+        max: maxCoinsPerType,
+        enabled: editable,
+        decreaseLabel: l10n.characterCoinLess(name),
+        increaseLabel: l10n.characterCoinMore(name),
+        valueLabel: l10n.characterCoinCount(name, count),
+        onChanged: (v) => change((c) => addCoins(c, coin, v - count)),
+        onTapValue: () async {
+          final n = await showAtlasNumberInput(
+            context,
+            title: l10n.characterCoinHowMany(name),
+            initial: count,
+            min: 0,
+            max: maxCoinsPerType,
+          );
+          if (n != null) {
+            change((c) => addCoins(c, coin, n - c.play.coins(coin)));
+          }
+        },
+      );
+      // Righe strette (telefono piccolo, testo grande): − numero + sotto il nome.
+      return LayoutBuilder(
+        builder: (context, box) {
+          if (AtlasLayout.isCramped(box.maxWidth, MediaQuery.textScalerOf(context).scale(1))) {
+            return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [label, stepper]);
+          }
+          return Row(
+            children: [
+              Expanded(child: label),
+              stepper,
+            ],
+          );
+        },
+      );
     }
 
     Future<void> exchange() async {
-      final ok = await showAtlasConfirm(context,
-          title: l10n.characterExchangeTitle,
-          message: l10n.characterExchangeBody(gold),
-          confirmText: l10n.characterExchange);
+      final ok = await showAtlasConfirm(
+        context,
+        title: l10n.characterExchangeTitle,
+        message: l10n.characterExchangeBody(gold),
+        confirmText: l10n.characterExchange,
+      );
       if (ok) change(exchangePurseToGold);
     }
 
@@ -82,8 +110,11 @@ class PurseSection extends ConsumerWidget {
       children: [
         for (final coin in purseOrder) row(coin),
         const SizedBox(height: AtlasSpacing.sm),
-        Text(l10n.characterPurseTotal(gold),
-            key: const Key('purse-total'), style: AtlasText.optionTitle.copyWith(color: p.textPrimary)),
+        Text(
+          l10n.characterPurseTotal(gold),
+          key: const Key('purse-total'),
+          style: AtlasText.optionTitle.copyWith(color: p.textPrimary),
+        ),
         const SizedBox(height: AtlasSpacing.sm),
         Align(
           alignment: Alignment.centerLeft,

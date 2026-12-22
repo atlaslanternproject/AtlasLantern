@@ -3279,4 +3279,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA45 => 'Nella scheda tocca l\'oggetto: se ha usi vedi quanti ne restano e \"Usa una carica\"; se è un consumabile \"Usa\" ne toglie un pezzo (all\'ultimo sparisce). La Pozione di guarigione ti ricorda che recuperi 2d4+2 punti ferita: i dadi li tiri tu. Le luci si accendono, \"Passano 10 minuti\" scala il tempo a mano e resta salvato. Dopo un uso c\'è sempre \"Annulla\", che annulla solo quell\'azione. \"Riposo breve\", \"Riposo lungo\" ed \"È l\'alba\" per ora ricaricano SOLO gli oggetti che si ricaricano così: punti ferita e Dadi Vita arriveranno con la scheda completa.';
+
+  @override
+  String get faqQ46 => 'Con il testo molto grande alcuni comandi della scheda vanno a capo: è normale?';
+
+  @override
+  String get faqA46 => 'Sì. Se lo schermo è stretto e il testo è ingrandito molto (per esempio al 200 %), i comandi come \"Modifica\" e i pulsanti − e + delle monete vanno sotto il nome, così niente esce dallo schermo e tutto resta facile da toccare.';
 }

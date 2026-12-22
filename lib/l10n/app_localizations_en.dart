@@ -3279,4 +3279,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA45 => 'In the sheet tap the item: if it has uses you see how many are left and \"Use a charge\"; if it\'s a consumable \"Use\" removes one piece (the last one disappears). The Potion of Healing reminds you that you regain 2d4+2 hit points: you roll the dice. Lights can be lit, \"10 minutes pass\" counts time by hand and stays saved. After a use there\'s always \"Undo\", which undoes only that action. \"Short rest\", \"Long rest\" and \"It\'s dawn\" for now recharge ONLY the items that recharge that way: hit points and Hit Dice will come with the full sheet.';
+
+  @override
+  String get faqQ46 => 'With very large text some sheet commands wrap to a new line: is that normal?';
+
+  @override
+  String get faqA46 => 'Yes. When the screen is narrow and the text is very large (for example 200%), commands such as \"Edit\" and the coin − and + buttons move below the name, so nothing goes off screen and everything stays easy to tap.';
 }

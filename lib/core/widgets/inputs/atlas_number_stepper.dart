@@ -2,7 +2,9 @@
 // monete della borsa, quantità degli oggetti. Pulsanti da 48 px (AtlasLayout.minTouchTarget);
 // toccando il numero (se [onTapValue] c'è) si scrive il valore esatto
 // (atlas_number_popup.dart). Il lettore di schermo legge [valueLabel] e i due pulsanti.
-// Colori solo dal tema. Se i pulsanti sono troppo vicini: cambiare _gap.
+// Numeri lunghi con il testo grande (9.999.999 al 200 %): il numero si rimpicciolisce per
+// stare nella riga (F5.7), i pulsanti restano da 48. Colori solo dal tema. Se i pulsanti
+// sono troppo vicini: cambiare _gap.
 import 'package:flutter/material.dart';
 import '../../theme/atlas_layout.dart';
 import '../../theme/atlas_palette.dart';
@@ -46,7 +48,10 @@ class AtlasNumberStepper extends StatelessWidget {
     final number = ConstrainedBox(
       constraints: const BoxConstraints(minWidth: AtlasLayout.minTouchTarget, minHeight: AtlasLayout.minTouchTarget),
       child: Center(
-        child: Text('$value', style: AtlasText.optionTitle.copyWith(color: p.textPrimary)),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text('$value', style: AtlasText.optionTitle.copyWith(color: p.textPrimary)),
+        ),
       ),
     );
     return Row(
@@ -58,13 +63,15 @@ class AtlasNumberStepper extends StatelessWidget {
           icon: const Icon(Icons.remove),
         ),
         const SizedBox(width: _gap),
-        Semantics(
-          label: valueLabel,
-          button: onTapValue != null && enabled,
-          excludeSemantics: valueLabel != null,
-          child: onTapValue == null || !enabled
-              ? number
-              : InkWell(borderRadius: BorderRadius.circular(AtlasRadius.sm), onTap: onTapValue, child: number),
+        Flexible(
+          child: Semantics(
+            label: valueLabel,
+            button: onTapValue != null && enabled,
+            excludeSemantics: valueLabel != null,
+            child: onTapValue == null || !enabled
+                ? number
+                : InkWell(borderRadius: BorderRadius.circular(AtlasRadius.sm), onTap: onTapValue, child: number),
+          ),
         ),
         const SizedBox(width: _gap),
         IconButton(
