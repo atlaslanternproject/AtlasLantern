@@ -22,6 +22,7 @@ import 'package:atlaslantern_flutter/features/characters/domain/character_undo.d
 import 'package:atlaslantern_flutter/features/characters/presentation/characters_page.dart';
 import 'package:atlaslantern_flutter/features/characters/providers/character_providers.dart';
 import 'package:atlaslantern_flutter/features/mascot/domain/mascot_settings.dart';
+import 'package:atlaslantern_flutter/features/settings/provider/language_provider.dart';
 import 'package:atlaslantern_flutter/features/mascot/provider/mascot_provider.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -134,6 +135,7 @@ Future<ProviderContainer> pumpCharacterApp(
     overrides: [
       characterRepositoryProvider.overrideWithValue(repo),
       currentUidProvider.overrideWithValue('u1'),
+      initialLanguageProvider.overrideWithValue(const Locale('it')), // numeri all'italiana (3,5)
       mascotAccountProvider.overrideWithValue('acc'),
       initialMascotProvider.overrideWithValue(const MascotSettings(tips: false, guideSeenBy: {'acc'})),
       currentVersionProvider.overrideWith((ref) async => '0.1.0'),

@@ -5164,6 +5164,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the Tavern (Characters) and tap \"New character\": write the name, choose Strength (1 to 30, with − and + or by tapping the number) and size, then \"Create\". Their sheet opens. You can have up to 20 characters; from the sheet you change them with \"Edit\" or delete them with the bin. It also works offline: changes are saved online as soon as the network is back. If the server refuses one, \"Change not saved\" appears: you can retry or let it go.'**
   String get faqA41;
+
+  /// No description provided for @characterPurse.
+  ///
+  /// In en, this message translates to:
+  /// **'Purse'**
+  String get characterPurse;
+
+  /// No description provided for @characterCoinName.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, MON001{Copper} MON002{Silver} MON003{Electrum} MON004{Gold} MON005{Platinum} other{{code}}}'**
+  String characterCoinName(String code);
+
+  /// No description provided for @characterCoinLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove one coin: {coin}'**
+  String characterCoinLess(String coin);
+
+  /// No description provided for @characterCoinMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one coin: {coin}'**
+  String characterCoinMore(String coin);
+
+  /// No description provided for @characterCoinHowMany.
+  ///
+  /// In en, this message translates to:
+  /// **'How many coins: {coin}?'**
+  String characterCoinHowMany(String coin);
+
+  /// No description provided for @characterCoinCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{coin}: {count}'**
+  String characterCoinCount(String coin, int count);
+
+  /// No description provided for @characterPurseTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {value} gp'**
+  String characterPurseTotal(String value);
+
+  /// No description provided for @characterExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change to GP'**
+  String get characterExchange;
+
+  /// No description provided for @characterExchangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change everything to gold?'**
+  String get characterExchangeTitle;
+
+  /// No description provided for @characterExchangeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All coins become gold pieces; whatever is left stays in silver and copper. The total value doesn\'t change: {value} gp.'**
+  String characterExchangeBody(String value);
+
+  /// No description provided for @characterExchangeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Already all in gold'**
+  String get characterExchangeDone;
+
+  /// No description provided for @characterCoinWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Count the weight of coins'**
+  String get characterCoinWeight;
+
+  /// No description provided for @characterCoinWeightHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'50 coins weigh {weight}: now {coins} coins = {total}. Off at the start: the DM decides.'**
+  String characterCoinWeightHelp(String weight, int coins, String total);
+
+  /// No description provided for @characterLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Load'**
+  String get characterLoad;
+
+  /// No description provided for @characterLoadValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{load} of {capacity}'**
+  String characterLoadValue(String load, String capacity);
+
+  /// No description provided for @characterLoadHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You can carry up to {capacity} (Strength {strength}, size {size}). Drag, lift or push: up to {drag}.'**
+  String characterLoadHelp(String capacity, int strength, String size, String drag);
+
+  /// No description provided for @characterLoadOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over your load: you can only drag, lift or push up to {drag}, with Speed at most {speed}. It\'s only a warning: the DM decides.'**
+  String characterLoadOver(String drag, String speed);
+
+  /// No description provided for @characterLoadNoCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins don\'t count (switch off).'**
+  String get characterLoadNoCoins;
+
+  /// No description provided for @characterSheetGuide2.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Purse tap − and + for coins, or the number to type it. \"Change to GP\" changes them all to gold without losing anything. The Load bar warns you if you carry too much, but never blocks anything: the DM decides.'**
+  String get characterSheetGuide2;
+
+  /// No description provided for @faqQ42.
+  ///
+  /// In en, this message translates to:
+  /// **'How do the Purse and the Load work?'**
+  String get faqQ42;
+
+  /// No description provided for @faqA42.
+  ///
+  /// In en, this message translates to:
+  /// **'In the character sheet, the Purse holds the manual\'s 5 coins: tap − and + or the number to type the amount. The total is always in gold pieces. \"Change to GP\" turns everything into gold and leaves the rest in silver and copper, without changing the value. The Load compares what you carry with the maximum (Strength × 15 lb for Small and Medium sizes): over the limit you see a warning, but the app never blocks anything, the DM decides. Coin weight (50 coins = 1 lb) counts only if you turn on the switch in the Purse.'**
+  String get faqA42;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

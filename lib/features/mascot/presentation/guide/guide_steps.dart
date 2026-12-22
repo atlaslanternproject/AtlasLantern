@@ -68,5 +68,6 @@ final Map<String, List<GuideStep>> pageGuideSteps = {
   ],
   PageGuides.characterSheet: [
     GuideStep(LucienMood.indica, (l) => l.characterSheetGuide1),
+    GuideStep(LucienMood.compiaciuto, (l) => l.characterSheetGuide2),
   ],
 };

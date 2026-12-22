@@ -25,30 +25,44 @@ class SheetSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.atlas;
-    return Container(
-      padding: const EdgeInsets.all(AtlasSpacing.md),
-      decoration: BoxDecoration(
-        color: p.surface,
+    // Material (non un riquadro colorato): così interruttori e righe toccabili dentro
+    // mostrano l'effetto del tocco.
+    return Material(
+      color: p.surface,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AtlasRadius.md),
-        border: Border.all(color: p.border),
+        side: BorderSide(color: p.border),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(children: [
-            IconTheme(data: IconThemeData(color: p.primary), child: icon),
-            const SizedBox(width: AtlasSpacing.sm),
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: Text(title, style: AtlasText.optionTitle.copyWith(color: p.textPrimary)),
-              ),
+      child: Padding(
+        padding: const EdgeInsets.all(AtlasSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                IconTheme(
+                  data: IconThemeData(color: p.primary),
+                  child: icon,
+                ),
+                const SizedBox(width: AtlasSpacing.sm),
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      title,
+                      style: AtlasText.optionTitle.copyWith(
+                        color: p.textPrimary,
+                      ),
+                    ),
+                  ),
+                ),
+                ?action,
+              ],
             ),
-            ?action,
-          ]),
-          const SizedBox(height: AtlasSpacing.sm),
-          ...children,
-        ],
+            const SizedBox(height: AtlasSpacing.sm),
+            ...children,
+          ],
+        ),
       ),
     );
   }

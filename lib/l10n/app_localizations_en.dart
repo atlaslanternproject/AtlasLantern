@@ -2961,4 +2961,100 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA41 => 'Open the Tavern (Characters) and tap \"New character\": write the name, choose Strength (1 to 30, with − and + or by tapping the number) and size, then \"Create\". Their sheet opens. You can have up to 20 characters; from the sheet you change them with \"Edit\" or delete them with the bin. It also works offline: changes are saved online as soon as the network is back. If the server refuses one, \"Change not saved\" appears: you can retry or let it go.';
+
+  @override
+  String get characterPurse => 'Purse';
+
+  @override
+  String characterCoinName(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'MON001': 'Copper',
+        'MON002': 'Silver',
+        'MON003': 'Electrum',
+        'MON004': 'Gold',
+        'MON005': 'Platinum',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String characterCoinLess(String coin) {
+    return 'Remove one coin: $coin';
+  }
+
+  @override
+  String characterCoinMore(String coin) {
+    return 'Add one coin: $coin';
+  }
+
+  @override
+  String characterCoinHowMany(String coin) {
+    return 'How many coins: $coin?';
+  }
+
+  @override
+  String characterCoinCount(String coin, int count) {
+    return '$coin: $count';
+  }
+
+  @override
+  String characterPurseTotal(String value) {
+    return 'Total: $value gp';
+  }
+
+  @override
+  String get characterExchange => 'Change to GP';
+
+  @override
+  String get characterExchangeTitle => 'Change everything to gold?';
+
+  @override
+  String characterExchangeBody(String value) {
+    return 'All coins become gold pieces; whatever is left stays in silver and copper. The total value doesn\'t change: $value gp.';
+  }
+
+  @override
+  String get characterExchangeDone => 'Already all in gold';
+
+  @override
+  String get characterCoinWeight => 'Count the weight of coins';
+
+  @override
+  String characterCoinWeightHelp(String weight, int coins, String total) {
+    return '50 coins weigh $weight: now $coins coins = $total. Off at the start: the DM decides.';
+  }
+
+  @override
+  String get characterLoad => 'Load';
+
+  @override
+  String characterLoadValue(String load, String capacity) {
+    return '$load of $capacity';
+  }
+
+  @override
+  String characterLoadHelp(String capacity, int strength, String size, String drag) {
+    return 'You can carry up to $capacity (Strength $strength, size $size). Drag, lift or push: up to $drag.';
+  }
+
+  @override
+  String characterLoadOver(String drag, String speed) {
+    return 'Over your load: you can only drag, lift or push up to $drag, with Speed at most $speed. It\'s only a warning: the DM decides.';
+  }
+
+  @override
+  String get characterLoadNoCoins => 'Coins don\'t count (switch off).';
+
+  @override
+  String get characterSheetGuide2 => 'In the Purse tap − and + for coins, or the number to type it. \"Change to GP\" changes them all to gold without losing anything. The Load bar warns you if you carry too much, but never blocks anything: the DM decides.';
+
+  @override
+  String get faqQ42 => 'How do the Purse and the Load work?';
+
+  @override
+  String get faqA42 => 'In the character sheet, the Purse holds the manual\'s 5 coins: tap − and + or the number to type the amount. The total is always in gold pieces. \"Change to GP\" turns everything into gold and leaves the rest in silver and copper, without changing the value. The Load compares what you carry with the maximum (Strength × 15 lb for Small and Medium sizes): over the limit you see a warning, but the app never blocks anything, the DM decides. Coin weight (50 coins = 1 lb) counts only if you turn on the switch in the Purse.';
 }

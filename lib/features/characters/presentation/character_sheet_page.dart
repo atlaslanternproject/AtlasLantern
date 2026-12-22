@@ -22,6 +22,8 @@ import '../providers/character_providers.dart';
 import 'character_delete.dart';
 import 'save_issue_watcher.dart';
 import 'sheet/base_section.dart';
+import 'sheet/load_section.dart';
+import 'sheet/purse_section.dart';
 
 class CharacterSheetPage extends ConsumerWidget {
   const CharacterSheetPage({super.key, required this.characterId});
@@ -30,6 +32,8 @@ class CharacterSheetPage extends ConsumerWidget {
 
   List<Widget> _sections(Character c, bool editable) => [
         BaseSection(character: c, editable: editable),
+        PurseSection(character: c, editable: editable), // F5.4
+        LoadSection(character: c), // F5.4
       ];
 
   @override

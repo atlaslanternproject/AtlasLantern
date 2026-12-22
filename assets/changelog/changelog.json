@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.78.0",
+      "date": "2026-12-22",
+      "it": [
+        "Nella scheda del personaggio arrivano la Borsa e il Carico: le 5 monete con − e + (o scrivendo il numero), il totale in mo e \"Cambia in MO\" con conferma.",
+        "La barra del Carico mostra quanto porti rispetto al massimo per Forza e taglia; oltre il limite compare solo un avviso. Il peso delle monete conta solo se accendi l'interruttore (spento all'inizio)."
+      ],
+      "en": [
+        "The character sheet gets the Purse and the Load: the 5 coins with − and + (or by typing the number), the total in gp and \"Change to GP\" with confirmation.",
+        "The Load bar shows how much you carry against the maximum for your Strength and size; over the limit you only get a warning. Coin weight counts only if you turn the switch on (off at the start)."
+      ]
+    },
+    {
       "version": "0.77.0",
       "date": "2026-12-22",
       "it": [

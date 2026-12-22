@@ -2961,4 +2961,100 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA41 => 'Apri la Taverna (Personaggi) e tocca \"Nuovo personaggio\": scrivi il nome, scegli la Forza (da 1 a 30, con − e + o toccando il numero) e la taglia, poi \"Crea\". Si apre la sua scheda. Puoi avere fino a 20 personaggi; dalla scheda li modifichi con \"Modifica\" o li elimini con il cestino. Funziona anche senza connessione: le modifiche vengono salvate online appena torna la rete. Se il server ne rifiuta una, compare \"Modifica non salvata\": puoi riprovare o lasciarla stare.';
+
+  @override
+  String get characterPurse => 'Borsa';
+
+  @override
+  String characterCoinName(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'MON001': 'Rame',
+        'MON002': 'Argento',
+        'MON003': 'Electrum',
+        'MON004': 'Oro',
+        'MON005': 'Platino',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String characterCoinLess(String coin) {
+    return 'Togli una moneta: $coin';
+  }
+
+  @override
+  String characterCoinMore(String coin) {
+    return 'Aggiungi una moneta: $coin';
+  }
+
+  @override
+  String characterCoinHowMany(String coin) {
+    return 'Quante monete: $coin?';
+  }
+
+  @override
+  String characterCoinCount(String coin, int count) {
+    return '$coin: $count';
+  }
+
+  @override
+  String characterPurseTotal(String value) {
+    return 'Totale: $value mo';
+  }
+
+  @override
+  String get characterExchange => 'Cambia in MO';
+
+  @override
+  String get characterExchangeTitle => 'Cambiare tutto in monete d\'oro?';
+
+  @override
+  String characterExchangeBody(String value) {
+    return 'Tutte le monete diventano monete d\'oro; quello che avanza resta in argento e rame. Il valore totale non cambia: $value mo.';
+  }
+
+  @override
+  String get characterExchangeDone => 'Già tutto in monete d\'oro';
+
+  @override
+  String get characterCoinWeight => 'Conta il peso delle monete';
+
+  @override
+  String characterCoinWeightHelp(String weight, int coins, String total) {
+    return '50 monete pesano $weight: ora $coins monete = $total. Spento all\'inizio: lo decide il DM.';
+  }
+
+  @override
+  String get characterLoad => 'Carico';
+
+  @override
+  String characterLoadValue(String load, String capacity) {
+    return '$load di $capacity';
+  }
+
+  @override
+  String characterLoadHelp(String capacity, int strength, String size, String drag) {
+    return 'Puoi portare fino a $capacity (Forza $strength, taglia $size). Trascinare, sollevare o spingere: fino a $drag.';
+  }
+
+  @override
+  String characterLoadOver(String drag, String speed) {
+    return 'Oltre il carico: puoi solo trascinare, sollevare o spingere fino a $drag, con Velocità al massimo $speed. È solo un avviso: decide il DM.';
+  }
+
+  @override
+  String get characterLoadNoCoins => 'Le monete non contano (interruttore spento).';
+
+  @override
+  String get characterSheetGuide2 => 'Nella Borsa tocchi − e + per le monete, o il numero per scriverlo. \"Cambia in MO\" le cambia tutte in oro senza perdere niente. La barra del Carico ti avvisa se porti troppo, ma non blocca mai nulla: decide il DM.';
+
+  @override
+  String get faqQ42 => 'Come funzionano la Borsa e il Carico?';
+
+  @override
+  String get faqA42 => 'Nella scheda del personaggio, la Borsa ha le 5 monete del manuale: tocca − e + oppure il numero per scrivere la quantità. Il totale è sempre in monete d\'oro. \"Cambia in MO\" trasforma tutto in oro e lascia il resto in argento e rame, senza cambiare il valore. Il Carico confronta il peso che porti con quello massimo (Forza × 7,5 kg per le taglie Piccola e Media): oltre il limite vedi un avviso, ma l\'app non blocca niente, decide il DM. Il peso delle monete (50 monete = 0,5 kg) conta solo se accendi l\'interruttore nella Borsa.';
 }
