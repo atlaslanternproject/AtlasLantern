@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.74.0",
+      "date": "2026-12-22",
+      "it": [
+        "Nuovo: Furtività e Sopravvivenza hanno il testo in italiano. L'SRD italiano non lo contiene, quindi è una nostra traduzione e la carta lo dice.",
+        "Nei pop-up e in alcune voci delle impostazioni ora ci sono le icone di AtlasLantern al posto dei simboli generici."
+      ],
+      "en": [
+        "New: Stealth and Survival now have Italian text. The Italian SRD does not contain it, so it is our own translation and the card says so.",
+        "Pop-ups and some settings entries now show AtlasLantern icons instead of generic symbols."
+      ]
+    },
+    {
       "version": "0.73.3",
       "date": "2026-12-22",
       "it": [

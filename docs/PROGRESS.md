@@ -1320,3 +1320,17 @@ Fondamenta e regole (v0.69.0–v0.71.0)
 15. Biblioteca > Regole: caratteristiche, abilità, tipi di danno, monete, poi REG001–REG037; carte con tipo e sigla (es. "Abilità · DES"). "Fuoco": fiamma arancione e cornice uguale; tema chiaro e 2 tavolozze del daltonismo leggibili.
 16. "Acquisto a punti" (REG028): costi, esempio, "SRD 5.2.1, p. 22", cartella e test. Torre > Gameplay, d20 con vantaggio e CD: risultati come prima.
 17. Torre > Gameplay > cronologia dei tiri > cancella: Lucien serio nel pop-up. Il NEW è rosso su riquadri, carte, elenco e mappa.
+
+### v0.74.0 — Testi di Furtività e Sopravvivenza, icone del proprietario (22/12/2026)
+- **Testi (strada B, decisione del proprietario)**: ABL005 e ABL017 hanno il testo italiano dato dal proprietario, con "**Esempio d'uso.**" come le altre abilità. Segnate con `data.unofficialText: ["it"]` in `tool/compendium/source/rules.json`; la carta aperta (`entry_view.dart`) scrive sotto "Traduzione non ufficiale, non dall'SRD italiano" (`compUnofficialText`). Citazione nei Crediti (`infoCreditsBody` IT/EN). FAQ 39. Test `test/compendium/unofficial_text_test.dart` e `abl_test.dart` aggiornato.
+- **Icone**: il pop-up comune (`atlas_popup.dart`) e la riga dei metodi di accesso accettano `iconAsset` (stessa misura 40 e colore; chi non lo passa resta identico). Usate le icone già pronte nei 14 punti di `docs/audit/ICONE.md` (sezione D). Nei 4 pop-up distruttivi si vede Lucien serio, come prima. Test `test/popup_icon_test.dart`.
+- **Percorso fuori dal repository**: corretto `risorse/database/estrazione_srd/extract.mjs` (nessun commit: `risorse` non è in Git). Nella stessa cartella hanno ancora il vecchio percorso del Desktop `aggiorna_sorgenti.cjs` e `join.cjs` (non toccati: da correggere se servono).
+- Controlli: analyze pulito, 536 test superati (prova Lucien compresa), compendio ok, chiavi IT/EN uguali.
+
+### IDEA DA FARE DOPO F5 (segnata il 22/12/2026, NON iniziata)
+- Biblioteca visibile **in sola lettura anche a chi non ha fatto l'accesso**: solo i contenuti SRD (pacchetti pubblici), **mai quelli privati**. Da valutare prima: rotte e schermata d'ingresso, preferiti e "aperti di recente" senza account, nessun cambio alle regole di Firestore (i pacchetti SRD sono già negli asset dell'app).
+
+### Prove da fare (v0.74.0), in aggiunta all'elenco unico qui sopra
+1. Biblioteca > Regole > Furtività e Sopravvivenza: testo italiano con "Esempio d'uso." e sotto "Traduzione non ufficiale…"; in inglese niente dicitura.
+2. Torre > Informazioni > Crediti: la riga sulla traduzione non ufficiale. Domande frequenti: c'è la 39.
+3. Le tue icone nei pop-up: "In arrivo", Novità, nuova versione, scegli un'immagine, Ripristina impostazioni; card Domande frequenti e Ripristina i suggerimenti; riga Email nei metodi di accesso.

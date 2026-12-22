@@ -4025,6 +4025,18 @@ abstract class AppLocalizations {
   /// **'Your device or browser asks for reduced motion (sometimes it is on without you knowing, for example with power saving). Lucien asks only once: \"Yes\" turns on Reduce motion in the app, \"No\" leaves everything as it is. From then on only the switch in Tower > Appearance decides.'**
   String get faqA38;
 
+  /// No description provided for @faqQ39.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do Stealth and Survival say \"unofficial translation\"?'**
+  String get faqQ39;
+
+  /// No description provided for @faqA39.
+  ///
+  /// In en, this message translates to:
+  /// **'The Italian System Reference Document 5.2.1 does not contain the example uses of these two skills: they are missing from its table. So that they are not left in English, we translated them ourselves from the English SRD, and we say so on the card and in the Credits. All other entries use the official text.'**
+  String get faqA39;
+
   /// No description provided for @mascotName.
   ///
   /// In en, this message translates to:

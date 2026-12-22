@@ -2312,6 +2312,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA38 => 'Il tuo dispositivo o il browser chiede di ridurre il movimento (a volte è attivo senza saperlo, per esempio con il risparmio energetico). Lucien lo chiede una volta sola: \"Sì\" accende Riduci animazioni nell\'app, \"No\" lascia tutto com\'è. Da quel momento comanda solo l\'interruttore in Torre > Aspetto.';
 
   @override
+  String get faqQ39 => 'Perché Furtività e Sopravvivenza dicono \"traduzione non ufficiale\"?';
+
+  @override
+  String get faqA39 => 'Il System Reference Document 5.2.1 in italiano non contiene gli esempi d\'uso di queste due abilità: mancano proprio nella sua tabella. Per non lasciarle in inglese le abbiamo tradotte noi dal testo inglese dell\'SRD, e lo diciamo sulla carta e nei Crediti. Tutte le altre voci usano il testo ufficiale.';
+
+  @override
   String get mascotName => 'Lucien';
 
   @override
