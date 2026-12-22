@@ -1269,3 +1269,12 @@ Ordine deciso dal proprietario: 1 percorsi → 3 margini e "Ordina" → 2 revisi
 2. Stessa prova in Biblioteca > Oggetti e Biblioteca > Regole.
 3. Il pulsante dice "Ordina: nome"; passandoci sopra con il mouse non compare niente sopra la riga sotto.
 4. Telefono con testo al 200%: scegli "preferiti prima": la scritta si accorcia con "…" e il pulsante carte/elenco resta visibile a destra.
+
+### Passo 2 — Revisione (v0.73.2, correzione)
+- Decisione del proprietario del 10/12/2026 (ripetuta il 22/12): approvati tutti i contenuti SRD fino alla v0.73.0, comprese ABL005 e ABL017 (il motivo del "da correggere" non era nelle voci: nessuna misura in metri dentro). I 52 incantesimi privati restano al proprietario.
+- Fatto con lo script, mai a mano: `dart run tool/build_compendium.dart --reviews-in <file>` con 166 voci (87 oggetti, 6 AST, 18 ABL, 13 DMG, 5 MON, 37 REG). Ora 520 voci SRD su 520 approvate; contenuti invariati (0 cambiate). Effetto: Oggetti e Regole si vedono a tutti, non solo in modalità sviluppatore.
+- Test aggiornati ai numeri nuovi: `library_counts_test.dart`, `search_instance_test.dart` (520 visibili), `review_saved_test.dart` (le REG si guardano tra le Approvate).
+
+### Prove da fare (v0.73.2)
+1. Senza modalità sviluppatore: Biblioteca mostra Oggetti 87 e Regole 79 (non più "In arrivo").
+2. Modalità sviluppatore > Revisione compendio: "Da rivedere" vuoto per le voci SRD; filtro Tipo = Oggetto tra le Approvate: 87.

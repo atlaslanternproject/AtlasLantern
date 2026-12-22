@@ -8,14 +8,14 @@
   },
   "objects": {
    "file": "objects_srd.json",
-   "version": 6,
-   "sha256": "7b0d4d163b62b7091317f8e97cdd61a0dc0ac70947fed649fc8c3feb7d817ce1",
+   "version": 7,
+   "sha256": "4c71592e6871bc1d8f38f3dc4133f0cbe6620da1d0129cfdbdefb677d281dafc",
    "entries": 87
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 2,
-   "sha256": "e48574282f7e7964bf1018e67ab5ee8c1088a409019a80d07c3eac3da0cf1852",
+   "version": 3,
+   "sha256": "c1f5876412250b606bcaa699a08cb49af0fa01424b2628dbd94b95f25a632010",
    "entries": 79
   },
   "spells": {

@@ -1,6 +1,78 @@
 {
  "note": "Revisioni del proprietario (schermata Revisione compendio, modalità sviluppatore). Le legge tool/build_compendium.dart.",
  "reviews": {
+  "ABL001": {
+   "status": "approvata"
+  },
+  "ABL002": {
+   "status": "approvata"
+  },
+  "ABL003": {
+   "status": "approvata"
+  },
+  "ABL004": {
+   "status": "approvata"
+  },
+  "ABL005": {
+   "status": "approvata"
+  },
+  "ABL006": {
+   "status": "approvata"
+  },
+  "ABL007": {
+   "status": "approvata"
+  },
+  "ABL008": {
+   "status": "approvata"
+  },
+  "ABL009": {
+   "status": "approvata"
+  },
+  "ABL010": {
+   "status": "approvata"
+  },
+  "ABL011": {
+   "status": "approvata"
+  },
+  "ABL012": {
+   "status": "approvata"
+  },
+  "ABL013": {
+   "status": "approvata"
+  },
+  "ABL014": {
+   "status": "approvata"
+  },
+  "ABL015": {
+   "status": "approvata"
+  },
+  "ABL016": {
+   "status": "approvata"
+  },
+  "ABL017": {
+   "status": "approvata"
+  },
+  "ABL018": {
+   "status": "approvata"
+  },
+  "AST001": {
+   "status": "approvata"
+  },
+  "AST002": {
+   "status": "approvata"
+  },
+  "AST003": {
+   "status": "approvata"
+  },
+  "AST004": {
+   "status": "approvata"
+  },
+  "AST005": {
+   "status": "approvata"
+  },
+  "AST006": {
+   "status": "approvata"
+  },
   "CAN002": {
    "status": "approvata"
   },
@@ -125,6 +197,432 @@
    "status": "approvata"
   },
   "CND015": {
+   "status": "approvata"
+  },
+  "DMG001": {
+   "status": "approvata"
+  },
+  "DMG002": {
+   "status": "approvata"
+  },
+  "DMG003": {
+   "status": "approvata"
+  },
+  "DMG004": {
+   "status": "approvata"
+  },
+  "DMG005": {
+   "status": "approvata"
+  },
+  "DMG006": {
+   "status": "approvata"
+  },
+  "DMG007": {
+   "status": "approvata"
+  },
+  "DMG008": {
+   "status": "approvata"
+  },
+  "DMG009": {
+   "status": "approvata"
+  },
+  "DMG010": {
+   "status": "approvata"
+  },
+  "DMG011": {
+   "status": "approvata"
+  },
+  "DMG012": {
+   "status": "approvata"
+  },
+  "DMG013": {
+   "status": "approvata"
+  },
+  "MON001": {
+   "status": "approvata"
+  },
+  "MON002": {
+   "status": "approvata"
+  },
+  "MON003": {
+   "status": "approvata"
+  },
+  "MON004": {
+   "status": "approvata"
+  },
+  "MON005": {
+   "status": "approvata"
+  },
+  "OBJ001": {
+   "status": "approvata"
+  },
+  "OBJ002": {
+   "status": "approvata"
+  },
+  "OBJ003": {
+   "status": "approvata"
+  },
+  "OBJ004": {
+   "status": "approvata"
+  },
+  "OBJ005": {
+   "status": "approvata"
+  },
+  "OBJ006": {
+   "status": "approvata"
+  },
+  "OBJ007": {
+   "status": "approvata"
+  },
+  "OBJ008": {
+   "status": "approvata"
+  },
+  "OBJ009": {
+   "status": "approvata"
+  },
+  "OBJ010": {
+   "status": "approvata"
+  },
+  "OBJ011": {
+   "status": "approvata"
+  },
+  "OBJ012": {
+   "status": "approvata"
+  },
+  "OBJ013": {
+   "status": "approvata"
+  },
+  "OBJ014": {
+   "status": "approvata"
+  },
+  "OBJ015": {
+   "status": "approvata"
+  },
+  "OBJ016": {
+   "status": "approvata"
+  },
+  "OBJ017": {
+   "status": "approvata"
+  },
+  "OBJ018": {
+   "status": "approvata"
+  },
+  "OBJ019": {
+   "status": "approvata"
+  },
+  "OBJ020": {
+   "status": "approvata"
+  },
+  "OBJ021": {
+   "status": "approvata"
+  },
+  "OBJ022": {
+   "status": "approvata"
+  },
+  "OBJ023": {
+   "status": "approvata"
+  },
+  "OBJ024": {
+   "status": "approvata"
+  },
+  "OBJ025": {
+   "status": "approvata"
+  },
+  "OBJ026": {
+   "status": "approvata"
+  },
+  "OBJ027": {
+   "status": "approvata"
+  },
+  "OBJ028": {
+   "status": "approvata"
+  },
+  "OBJ036": {
+   "status": "approvata"
+  },
+  "OBJ037": {
+   "status": "approvata"
+  },
+  "OBJ038": {
+   "status": "approvata"
+  },
+  "OBJ039": {
+   "status": "approvata"
+  },
+  "OBJ040": {
+   "status": "approvata"
+  },
+  "OBJ041": {
+   "status": "approvata"
+  },
+  "OBJ042": {
+   "status": "approvata"
+  },
+  "OBJ043": {
+   "status": "approvata"
+  },
+  "OBJ044": {
+   "status": "approvata"
+  },
+  "OBJ045": {
+   "status": "approvata"
+  },
+  "OBJ046": {
+   "status": "approvata"
+  },
+  "OBJ047": {
+   "status": "approvata"
+  },
+  "OBJ048": {
+   "status": "approvata"
+  },
+  "OBJ049": {
+   "status": "approvata"
+  },
+  "OBJ050": {
+   "status": "approvata"
+  },
+  "OBJ051": {
+   "status": "approvata"
+  },
+  "OBJ052": {
+   "status": "approvata"
+  },
+  "OBJ053": {
+   "status": "approvata"
+  },
+  "OBJ054": {
+   "status": "approvata"
+  },
+  "OBJ055": {
+   "status": "approvata"
+  },
+  "OBJ056": {
+   "status": "approvata"
+  },
+  "OBJ057": {
+   "status": "approvata"
+  },
+  "OBJ058": {
+   "status": "approvata"
+  },
+  "OBJ059": {
+   "status": "approvata"
+  },
+  "OBJ060": {
+   "status": "approvata"
+  },
+  "OBJ061": {
+   "status": "approvata"
+  },
+  "OBJ062": {
+   "status": "approvata"
+  },
+  "OBJ063": {
+   "status": "approvata"
+  },
+  "OBJ064": {
+   "status": "approvata"
+  },
+  "OBJ065": {
+   "status": "approvata"
+  },
+  "OBJ066": {
+   "status": "approvata"
+  },
+  "OBJ067": {
+   "status": "approvata"
+  },
+  "OBJ068": {
+   "status": "approvata"
+  },
+  "OBJ069": {
+   "status": "approvata"
+  },
+  "OBJ070": {
+   "status": "approvata"
+  },
+  "OBJ071": {
+   "status": "approvata"
+  },
+  "OBJ072": {
+   "status": "approvata"
+  },
+  "OBJ073": {
+   "status": "approvata"
+  },
+  "OBJ074": {
+   "status": "approvata"
+  },
+  "OBJ075": {
+   "status": "approvata"
+  },
+  "OBJ076": {
+   "status": "approvata"
+  },
+  "OBJ077": {
+   "status": "approvata"
+  },
+  "OBJ078": {
+   "status": "approvata"
+  },
+  "OBJ079": {
+   "status": "approvata"
+  },
+  "OBJ080": {
+   "status": "approvata"
+  },
+  "OBJ081": {
+   "status": "approvata"
+  },
+  "OBJ082": {
+   "status": "approvata"
+  },
+  "OBJ083": {
+   "status": "approvata"
+  },
+  "OBJ084": {
+   "status": "approvata"
+  },
+  "OBJ085": {
+   "status": "approvata"
+  },
+  "OBJ086": {
+   "status": "approvata"
+  },
+  "OBJ087": {
+   "status": "approvata"
+  },
+  "OBJ088": {
+   "status": "approvata"
+  },
+  "OBJ089": {
+   "status": "approvata"
+  },
+  "OBJ090": {
+   "status": "approvata"
+  },
+  "OBJ091": {
+   "status": "approvata"
+  },
+  "OBJ092": {
+   "status": "approvata"
+  },
+  "OBJ093": {
+   "status": "approvata"
+  },
+  "OBJ094": {
+   "status": "approvata"
+  },
+  "REG001": {
+   "status": "approvata"
+  },
+  "REG002": {
+   "status": "approvata"
+  },
+  "REG003": {
+   "status": "approvata"
+  },
+  "REG004": {
+   "status": "approvata"
+  },
+  "REG005": {
+   "status": "approvata"
+  },
+  "REG006": {
+   "status": "approvata"
+  },
+  "REG007": {
+   "status": "approvata"
+  },
+  "REG008": {
+   "status": "approvata"
+  },
+  "REG009": {
+   "status": "approvata"
+  },
+  "REG010": {
+   "status": "approvata"
+  },
+  "REG011": {
+   "status": "approvata"
+  },
+  "REG012": {
+   "status": "approvata"
+  },
+  "REG013": {
+   "status": "approvata"
+  },
+  "REG014": {
+   "status": "approvata"
+  },
+  "REG015": {
+   "status": "approvata"
+  },
+  "REG016": {
+   "status": "approvata"
+  },
+  "REG017": {
+   "status": "approvata"
+  },
+  "REG018": {
+   "status": "approvata"
+  },
+  "REG019": {
+   "status": "approvata"
+  },
+  "REG020": {
+   "status": "approvata"
+  },
+  "REG021": {
+   "status": "approvata"
+  },
+  "REG022": {
+   "status": "approvata"
+  },
+  "REG023": {
+   "status": "approvata"
+  },
+  "REG024": {
+   "status": "approvata"
+  },
+  "REG025": {
+   "status": "approvata"
+  },
+  "REG026": {
+   "status": "approvata"
+  },
+  "REG027": {
+   "status": "approvata"
+  },
+  "REG028": {
+   "status": "approvata"
+  },
+  "REG029": {
+   "status": "approvata"
+  },
+  "REG030": {
+   "status": "approvata"
+  },
+  "REG031": {
+   "status": "approvata"
+  },
+  "REG032": {
+   "status": "approvata"
+  },
+  "REG033": {
+   "status": "approvata"
+  },
+  "REG034": {
+   "status": "approvata"
+  },
+  "REG035": {
+   "status": "approvata"
+  },
+  "REG036": {
+   "status": "approvata"
+  },
+  "REG037": {
    "status": "approvata"
   },
   "SPL001": {

@@ -1,7 +1,7 @@
 {
  "pack": "rules",
  "source": "srd52",
- "version": 2,
+ "version": 3,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -9,7 +9,7 @@
    "slug": "ability.strength",
    "type": "ability",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Forza",
@@ -37,7 +37,7 @@
    "slug": "ability.dexterity",
    "type": "ability",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Destrezza",
@@ -65,7 +65,7 @@
    "slug": "ability.constitution",
    "type": "ability",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Costituzione",
@@ -93,7 +93,7 @@
    "slug": "ability.intelligence",
    "type": "ability",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Intelligenza",
@@ -121,7 +121,7 @@
    "slug": "ability.wisdom",
    "type": "ability",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Saggezza",
@@ -149,7 +149,7 @@
    "slug": "ability.charisma",
    "type": "ability",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Carisma",
@@ -177,7 +177,7 @@
    "slug": "skill.acrobatics",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Acrobazia",
@@ -204,7 +204,7 @@
    "slug": "skill.animal_handling",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Addestrare animali",
@@ -231,7 +231,7 @@
    "slug": "skill.arcana",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Arcano",
@@ -258,7 +258,7 @@
    "slug": "skill.athletics",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Atletica",
@@ -285,7 +285,7 @@
    "slug": "skill.stealth",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Furtività",
@@ -311,7 +311,7 @@
    "slug": "skill.investigation",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Indagare",
@@ -338,7 +338,7 @@
    "slug": "skill.deception",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Inganno",
@@ -365,7 +365,7 @@
    "slug": "skill.intimidation",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Intimidire",
@@ -392,7 +392,7 @@
    "slug": "skill.performance",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Intrattenere",
@@ -419,7 +419,7 @@
    "slug": "skill.insight",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Intuizione",
@@ -446,7 +446,7 @@
    "slug": "skill.medicine",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Medicina",
@@ -473,7 +473,7 @@
    "slug": "skill.nature",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Natura",
@@ -500,7 +500,7 @@
    "slug": "skill.perception",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Percezione",
@@ -527,7 +527,7 @@
    "slug": "skill.persuasion",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Persuasione",
@@ -554,7 +554,7 @@
    "slug": "skill.sleight_of_hand",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Rapidità di mano",
@@ -581,7 +581,7 @@
    "slug": "skill.religion",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Religione",
@@ -608,7 +608,7 @@
    "slug": "skill.survival",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Sopravvivenza",
@@ -634,7 +634,7 @@
    "slug": "skill.history",
    "type": "skill",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Storia",
@@ -661,7 +661,7 @@
    "slug": "damage_type.acid",
    "type": "damage_type",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Acido",
@@ -685,7 +685,7 @@
    "slug": "damage_type.bludgeoning",
    "type": "damage_type",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Contundente",
@@ -709,7 +709,7 @@
    "slug": "damage_type.cold",
    "type": "damage_type",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Freddo",
@@ -733,7 +733,7 @@
    "slug": "damage_type.fire",
    "type": "damage_type",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Fuoco",
@@ -757,7 +757,7 @@
    "slug": "damage_type.force",
    "type": "damage_type",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Forza",
@@ -781,7 +781,7 @@
    "slug": "damage_type.lightning",
    "type": "damage_type",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Fulmine",
@@ -805,7 +805,7 @@
    "slug": "damage_type.necrotic",
    "type": "damage_type",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Necrotico",
@@ -829,7 +829,7 @@
    "slug": "damage_type.piercing",
    "type": "damage_type",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Perforante",
@@ -853,7 +853,7 @@
    "slug": "damage_type.poison",
    "type": "damage_type",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Veleno",
@@ -877,7 +877,7 @@
    "slug": "damage_type.psychic",
    "type": "damage_type",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Psichico",
@@ -901,7 +901,7 @@
    "slug": "damage_type.radiant",
    "type": "damage_type",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Radioso",
@@ -925,7 +925,7 @@
    "slug": "damage_type.slashing",
    "type": "damage_type",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tagliente",
@@ -949,7 +949,7 @@
    "slug": "damage_type.thunder",
    "type": "damage_type",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tuono",
@@ -973,7 +973,7 @@
    "slug": "coin.copper",
    "type": "coin",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Moneta di rame",
@@ -1002,7 +1002,7 @@
    "slug": "coin.silver",
    "type": "coin",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Moneta d'argento",
@@ -1031,7 +1031,7 @@
    "slug": "coin.electrum",
    "type": "coin",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Moneta di electrum",
@@ -1060,7 +1060,7 @@
    "slug": "coin.gold",
    "type": "coin",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Moneta d'oro",
@@ -1089,7 +1089,7 @@
    "slug": "coin.platinum",
    "type": "coin",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Moneta di platino",
@@ -1118,7 +1118,7 @@
    "slug": "rule.limiti_punteggio",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Limiti del punteggio di caratteristica",
@@ -1144,7 +1144,7 @@
    "slug": "rule.modificatore",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Modificatore di caratteristica",
@@ -1170,7 +1170,7 @@
    "slug": "rule.bonus_competenza",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Bonus di competenza",
@@ -1196,7 +1196,7 @@
    "slug": "rule.vantaggio_svantaggio",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Vantaggio e svantaggio",
@@ -1222,7 +1222,7 @@
    "slug": "rule.dado_tenuto",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dado tenuto con vantaggio o svantaggio",
@@ -1248,7 +1248,7 @@
    "slug": "rule.ispirazione_eroica",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Ispirazione eroica",
@@ -1274,7 +1274,7 @@
    "slug": "rule.test_d20",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Test d20 (prova, tiro salvezza, attacco)",
@@ -1300,7 +1300,7 @@
    "slug": "rule.esito",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Esito: successo, fallimento, 20 e 1 naturali",
@@ -1326,7 +1326,7 @@
    "slug": "rule.cd_tipiche",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Classi Difficoltà tipiche",
@@ -1352,7 +1352,7 @@
    "slug": "rule.bonus_tiro_salvezza",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Bonus del tiro salvezza",
@@ -1378,7 +1378,7 @@
    "slug": "rule.bonus_attacco_arma",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Bonus di attacco con un'arma",
@@ -1404,7 +1404,7 @@
    "slug": "rule.prove_passive",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Prove passive (Percezione passiva in evidenza)",
@@ -1430,7 +1430,7 @@
    "slug": "rule.effetti_condizioni",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Effetti delle condizioni attive",
@@ -1456,7 +1456,7 @@
    "slug": "rule.condizioni_tiri_d20",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Condizioni sui tiri d20",
@@ -1482,7 +1482,7 @@
    "slug": "rule.velocita_condizioni",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Velocità con le condizioni",
@@ -1508,7 +1508,7 @@
    "slug": "rule.indebolimento",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Indebolimento",
@@ -1534,7 +1534,7 @@
    "slug": "rule.dadi_danno",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dadi di danno e colpo critico",
@@ -1560,7 +1560,7 @@
    "slug": "rule.resistenze",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Resistenza, vulnerabilità, immunità",
@@ -1586,7 +1586,7 @@
    "slug": "rule.punti_ferita",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Punti ferita: danni, cure, PF temporanei",
@@ -1612,7 +1612,7 @@
    "slug": "rule.tiri_contro_morte",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tiri salvezza contro la morte",
@@ -1638,7 +1638,7 @@
    "slug": "rule.riposo_breve",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Riposo breve (Dadi Vita)",
@@ -1664,7 +1664,7 @@
    "slug": "rule.riposo_lungo",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Riposo lungo",
@@ -1690,7 +1690,7 @@
    "slug": "rule.livelli_talenti",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Livelli dei talenti di classe",
@@ -1716,7 +1716,7 @@
    "slug": "rule.livello_sottoclasse",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Livello della sottoclasse",
@@ -1742,7 +1742,7 @@
    "slug": "rule.controlli_scheda",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Controlli della scheda",
@@ -1768,7 +1768,7 @@
    "slug": "rule.serie_standard",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Serie standard (e metodi permessi dal DM)",
@@ -1794,7 +1794,7 @@
    "slug": "rule.quattro_d6",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tiro casuale: 4d6 tenendo i 3 più alti",
@@ -1820,7 +1820,7 @@
    "slug": "rule.acquisto_punti",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Acquisto a punti",
@@ -1846,7 +1846,7 @@
    "slug": "rule.cambio_monete",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Cambio monete",
@@ -1872,7 +1872,7 @@
    "slug": "rule.peso_monete",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Peso delle monete",
@@ -1898,7 +1898,7 @@
    "slug": "rule.carico",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Carico (capacità di trasporto)",
@@ -1924,7 +1924,7 @@
    "slug": "rule.contenitori",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Contenitori",
@@ -1950,7 +1950,7 @@
    "slug": "rule.usi_cariche",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Usi e cariche",
@@ -1976,7 +1976,7 @@
    "slug": "rule.consumabili",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Consumabili",
@@ -2002,7 +2002,7 @@
    "slug": "rule.sintonia",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Sintonia (massimo 3 oggetti)",
@@ -2028,7 +2028,7 @@
    "slug": "rule.non_identificati",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Oggetti non identificati",
@@ -2054,7 +2054,7 @@
    "slug": "rule.luci",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Torce, lanterne e luci",

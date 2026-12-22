@@ -1,7 +1,7 @@
 {
  "pack": "objects",
  "source": "srd52",
- "version": 6,
+ "version": 7,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -9,7 +9,7 @@
    "slug": "item.travelers_clothes",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Abiti da viaggiatore",
@@ -39,7 +39,7 @@
    "slug": "item.fine_clothes",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Abiti eleganti",
@@ -69,7 +69,7 @@
    "slug": "item.tinderbox",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Acciarino e pietra focaia",
@@ -99,7 +99,7 @@
    "slug": "item.acid",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Acido",
@@ -128,7 +128,7 @@
    "slug": "item.holy_water",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Acqua santa",
@@ -157,7 +157,7 @@
    "slug": "item.flask",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Ampolla",
@@ -188,7 +188,7 @@
    "slug": "item.antitoxin",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Antitossina",
@@ -217,7 +217,7 @@
    "slug": "item.portable_ram",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Ariete portatile",
@@ -247,7 +247,7 @@
    "slug": "item.pole",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Asta",
@@ -276,7 +276,7 @@
    "slug": "item.climbers_kit",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Attrezzi da scalatore",
@@ -304,7 +304,7 @@
    "slug": "item.barrel",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Barile",
@@ -336,7 +336,7 @@
    "slug": "item.healers_kit",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Borsa del guaritore",
@@ -366,7 +366,7 @@
    "slug": "item.component_pouch",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Borsa per componenti",
@@ -404,7 +404,7 @@
    "slug": "item.pouch",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Borsa",
@@ -436,7 +436,7 @@
    "slug": "item.glass_bottle",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Bottiglia di vetro",
@@ -469,7 +469,7 @@
    "slug": "item.jug",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Brocca",
@@ -500,7 +500,7 @@
    "slug": "item.bell",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Campana",
@@ -530,7 +530,7 @@
    "slug": "item.candle",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Candela",
@@ -565,7 +565,7 @@
    "slug": "item.spyglass",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Cannocchiale",
@@ -593,7 +593,7 @@
    "slug": "item.block_and_tackle",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Carrucola e paranco",
@@ -621,7 +621,7 @@
    "slug": "item.paper",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Carta",
@@ -649,7 +649,7 @@
    "slug": "item.chain",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Catena",
@@ -677,7 +677,7 @@
    "slug": "item.basket",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Cesto",
@@ -709,7 +709,7 @@
    "slug": "item.blanket",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Coperta",
@@ -737,7 +737,7 @@
    "slug": "item.rope",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Corda",
@@ -765,7 +765,7 @@
    "slug": "item.costume",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Costume",
@@ -793,7 +793,7 @@
    "slug": "item.map_or_scroll_case",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Custodia per mappe o pergamene",
@@ -838,7 +838,7 @@
    "slug": "item.crossbow_bolt_case",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Custodia per quadrelli da balestra",
@@ -878,7 +878,7 @@
    "slug": "item.quiver",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Faretra",
@@ -916,7 +916,7 @@
    "slug": "item.vial",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Fiala",
@@ -947,7 +947,7 @@
    "slug": "item.signal_whistle",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Fischietto da richiamo",
@@ -975,7 +975,7 @@
    "slug": "item.arcane_focus_wand",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Focus arcano, bacchetta",
@@ -1008,7 +1008,7 @@
    "slug": "item.arcane_focus_staff",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Focus arcano, bastone",
@@ -1042,7 +1042,7 @@
    "slug": "item.arcane_focus_crystal",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Focus arcano, cristallo",
@@ -1075,7 +1075,7 @@
    "slug": "item.arcane_focus_orb",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Focus arcano, globo",
@@ -1108,7 +1108,7 @@
    "slug": "item.arcane_focus_rod",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Focus arcano, verga",
@@ -1141,7 +1141,7 @@
    "slug": "item.druidic_focus_yew_wand",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Focus druidico, bacchetta in legno di tasso",
@@ -1173,7 +1173,7 @@
    "slug": "item.druidic_focus_wooden_staff",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Focus druidico, bastone di legno",
@@ -1206,7 +1206,7 @@
    "slug": "item.druidic_focus_sprig_of_mistletoe",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Focus druidico, rametto di vischio",
@@ -1238,7 +1238,7 @@
    "slug": "item.chest",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Forziere",
@@ -1269,7 +1269,7 @@
    "slug": "item.alchemists_fire",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Fuoco dell'alchimista",
@@ -1300,7 +1300,7 @@
    "slug": "item.bedroll",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Giaciglio",
@@ -1328,7 +1328,7 @@
    "slug": "item.ink",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Inchiostro",
@@ -1356,7 +1356,7 @@
    "slug": "item.lamp",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Lampada",
@@ -1394,7 +1394,7 @@
    "slug": "item.bullseye_lantern",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Lanterna a lente sporgente",
@@ -1434,7 +1434,7 @@
    "slug": "item.hooded_lantern",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Lanterna schermabile",
@@ -1474,7 +1474,7 @@
    "slug": "item.magnifying_glass",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Lente d'ingrandimento",
@@ -1502,7 +1502,7 @@
    "slug": "item.book",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Libro",
@@ -1530,7 +1530,7 @@
    "slug": "item.manacles",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Manette",
@@ -1558,7 +1558,7 @@
    "slug": "item.map",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Mappa",
@@ -1586,7 +1586,7 @@
    "slug": "item.arrows",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Frecce",
@@ -1619,7 +1619,7 @@
    "slug": "item.bolts",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Quadrelli",
@@ -1652,7 +1652,7 @@
    "slug": "item.firearm_bullets",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Proiettili per arma da fuoco",
@@ -1685,7 +1685,7 @@
    "slug": "item.sling_bullets",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Proiettili per fionda",
@@ -1718,7 +1718,7 @@
    "slug": "item.needles",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Aghi",
@@ -1751,7 +1751,7 @@
    "slug": "item.oil",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Olio",
@@ -1780,7 +1780,7 @@
    "slug": "item.waterskin",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Otre",
@@ -1812,7 +1812,7 @@
    "slug": "item.shovel",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Pala",
@@ -1840,7 +1840,7 @@
    "slug": "item.ink_pen",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Pennino",
@@ -1868,7 +1868,7 @@
    "slug": "item.iron_pot",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Pentola di ferro",
@@ -1901,7 +1901,7 @@
    "slug": "item.spell_scroll_level_1",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Pergamena magica (livello 1)",
@@ -1933,7 +1933,7 @@
    "slug": "item.spell_scroll_cantrip",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Pergamena magica (trucchetto)",
@@ -1965,7 +1965,7 @@
    "slug": "item.parchment",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Pergamena",
@@ -1993,7 +1993,7 @@
    "slug": "item.crowbar",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Piede di porco",
@@ -2021,7 +2021,7 @@
    "slug": "item.potion_of_healing",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Pozione di guarigione",
@@ -2052,7 +2052,7 @@
    "slug": "item.perfume",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Profumo",
@@ -2080,7 +2080,7 @@
    "slug": "item.grappling_hook",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Rampino",
@@ -2108,7 +2108,7 @@
    "slug": "item.rations",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Razioni",
@@ -2137,7 +2137,7 @@
    "slug": "item.net",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Rete",
@@ -2165,7 +2165,7 @@
    "slug": "item.sack",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Sacco",
@@ -2197,7 +2197,7 @@
    "slug": "item.ladder",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Scala a pioli",
@@ -2226,7 +2226,7 @@
    "slug": "item.bucket",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Secchio",
@@ -2257,7 +2257,7 @@
    "slug": "item.lock",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Serratura",
@@ -2285,7 +2285,7 @@
    "slug": "item.ball_bearings",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Sfere metalliche",
@@ -2313,7 +2313,7 @@
    "slug": "item.holy_symbol_amulet",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Simbolo sacro, amuleto",
@@ -2346,7 +2346,7 @@
    "slug": "item.holy_symbol_emblem",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Simbolo sacro, emblema",
@@ -2379,7 +2379,7 @@
    "slug": "item.holy_symbol_reliquary",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Simbolo sacro, reliquiario",
@@ -2412,7 +2412,7 @@
    "slug": "item.string",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Spago",
@@ -2441,7 +2441,7 @@
    "slug": "item.mirror",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Specchio",
@@ -2469,7 +2469,7 @@
    "slug": "item.iron_spikes",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Spuntoni di ferro",
@@ -2500,7 +2500,7 @@
    "slug": "item.hunting_trap",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tagliola",
@@ -2528,7 +2528,7 @@
    "slug": "item.tent",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tenda",
@@ -2556,7 +2556,7 @@
    "slug": "item.torch",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Torcia",
@@ -2591,7 +2591,7 @@
    "slug": "item.caltrops",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Triboli",
@@ -2619,7 +2619,7 @@
    "slug": "item.robe",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tunica",
@@ -2647,7 +2647,7 @@
    "slug": "item.basic_poison",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Veleno base",
@@ -2678,7 +2678,7 @@
    "slug": "item.backpack",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Zaino",

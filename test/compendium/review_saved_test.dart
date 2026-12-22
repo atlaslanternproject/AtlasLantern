@@ -99,6 +99,9 @@ void main() {
       ),
     ));
     await tester.pumpAndSettle();
+    // Le REG sono approvate (10/12/2026): si guardano tra le Approvate.
+    await tester.tap(find.text('Approvate'));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('review-type-rule')));
     await tester.pumpAndSettle();
     expect(find.textContaining('REG001', findRichText: true), findsOneWidget);

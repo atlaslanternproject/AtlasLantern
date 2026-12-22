@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.73.2",
+      "date": "2026-12-22",
+      "it": [
+        "Biblioteca: gli 87 oggetti SRD e le voci di Regole (caratteristiche, abilità, tipi di danno, monete e 37 regole) sono stati controllati e ora li vedono tutti, non solo in modalità sviluppatore."
+      ],
+      "en": [
+        "Library: the 87 SRD items and the Rules entries (abilities, skills, damage types, coins and 37 rules) have been checked and are now visible to everyone, not only in developer mode."
+      ]
+    },
+    {
       "version": "0.73.1",
       "date": "2026-12-22",
       "it": [

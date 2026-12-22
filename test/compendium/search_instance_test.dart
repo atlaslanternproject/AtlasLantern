@@ -60,10 +60,10 @@ void main() {
   });
 
   test('l\'app normale vede solo le approvate', () {
-    // 09/12/2026: incantesimi e condizioni approvati (decisione del proprietario); le 42
-    // fondamenta (F1), le 37 regole REG (F2) e gli oggetti (F4) sono bozze finché il
-    // proprietario non le approva nella revisione.
-    expect(data.visible(includeDrafts: false).length, 354);
+    // 10/12/2026: il proprietario ha approvato tutte le voci SRD fino alla v0.73.0
+    // (339 incantesimi, 15 condizioni, 42 fondamenta F1, 37 regole REG F2, 87 oggetti F4).
+    // Le voci nuove resteranno bozze finché non le approva nella revisione.
+    expect(data.visible(includeDrafts: false).length, 520);
     expect(data.visible(includeDrafts: true).length, _allEntries());
     expect(_allEntries(), greaterThan(433));
   });
