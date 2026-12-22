@@ -3285,4 +3285,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA46 => 'Yes. When the screen is narrow and the text is very large (for example 200%), commands such as \"Edit\" and the coin − and + buttons move below the name, so nothing goes off screen and everything stays easy to tap.';
+
+  @override
+  String get deletionInterruptedTitle => 'Deletion to finish';
+
+  @override
+  String get deletionInterruptedBody => 'Deleting your account stopped halfway (for example with no connection or with the app closed): profile, username and characters are already deleted, but the account still exists. To finish, confirm below.';
+
+  @override
+  String get deletionInterruptedKeep => 'Keep the account: choose a new username';
+
+  @override
+  String get faqQ47 => 'Deleting my account was interrupted: what happens?';
+
+  @override
+  String get faqA47 => 'Nothing serious: the account is deleted last, so you can still sign in. If it stopped after the profile, signing back in on this device shows \"Deletion to finish\": confirm to finish, or keep the account with a new username. On another device the app asks for a username: you can repeat the deletion from Settings > Account.';
 }

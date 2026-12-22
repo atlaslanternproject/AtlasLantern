@@ -6,6 +6,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import '../../../core/firebase/firestore_offline.dart';
 import '../../characters/data/save_issue_store.dart';
+import '../data/deletion_marker.dart';
+import 'deletion_pending_provider.dart';
 import '../domain/account_deletion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../profile/data/repositories/user_repository.dart';
@@ -35,11 +37,13 @@ final authControllerProvider = Provider<AuthController>((ref) {
     hasUnsynced: () async =>
         (await ref.read(saveIssuesProvider.notifier).loaded()).isNotEmpty ||
         await FirestoreLocalCache(FirebaseFirestore.instance).hasUnsyncedWrites(),
+    // Eliminazione interrotta tra profilo e account: segno sul dispositivo (22/12/2026).
+    deletionMarker: ref.watch(deletionMarkerProvider),
   );
 });
 
 class AuthController {
-  AuthController(this._repository, this._userRepository, {this.afterSignOut, this.hasUnsynced});
+  AuthController(this._repository, this._userRepository, {this.afterSignOut, this.hasUnsynced, this.deletionMarker});
 
   final AuthRepository _repository;
   final UserRepository _userRepository;
@@ -49,6 +53,9 @@ class AuthController {
 
   /// Ci sono modifiche non ancora online (o rifiutate)? Senza: sempre no.
   final Future<bool> Function()? hasUnsynced;
+
+  /// Segno "eliminazione a metà" (../data/deletion_marker.dart); null = nessun segno.
+  final DeletionMarker? deletionMarker;
 
   /// F5.2 — da chiedere PRIMA di uscire: se sì, l'interfaccia avvisa
   /// ("Riconnettiti e riprova" / "Esci comunque").
@@ -128,8 +135,16 @@ class AuthController {
         reauthenticate: () => _repository.reauthenticate(password: password),
         deleteCharacters: deleteCharacters ?? _nothing,
         deleteExtraData: deleteExtraData ?? _nothing,
-        deleteProfile: _userRepository.deleteProfile,
-        deleteUser: _repository.deleteCurrentUser,
+        // Prima del profilo il segno: se poi si interrompe, al rientro si propone di finire.
+        deleteProfile: () async {
+          final uid = deletionMarker == null ? null : _repository.currentUser?.uid;
+          if (uid != null) await deletionMarker!.mark(uid);
+          await _userRepository.deleteProfile();
+        },
+        deleteUser: () async {
+          await _repository.deleteCurrentUser();
+          await deletionMarker?.clear(); // account cancellato: il segno non serve più
+        },
         signOut: () async {
           await _repository.signOut();
           await afterSignOut?.call();

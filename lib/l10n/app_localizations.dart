@@ -5668,6 +5668,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yes. When the screen is narrow and the text is very large (for example 200%), commands such as \"Edit\" and the coin − and + buttons move below the name, so nothing goes off screen and everything stays easy to tap.'**
   String get faqA46;
+
+  /// No description provided for @deletionInterruptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion to finish'**
+  String get deletionInterruptedTitle;
+
+  /// No description provided for @deletionInterruptedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account stopped halfway (for example with no connection or with the app closed): profile, username and characters are already deleted, but the account still exists. To finish, confirm below.'**
+  String get deletionInterruptedBody;
+
+  /// No description provided for @deletionInterruptedKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the account: choose a new username'**
+  String get deletionInterruptedKeep;
+
+  /// No description provided for @faqQ47.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting my account was interrupted: what happens?'**
+  String get faqQ47;
+
+  /// No description provided for @faqA47.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing serious: the account is deleted last, so you can still sign in. If it stopped after the profile, signing back in on this device shows \"Deletion to finish\": confirm to finish, or keep the account with a new username. On another device the app asks for a username: you can repeat the deletion from Settings > Account.'**
+  String get faqA47;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

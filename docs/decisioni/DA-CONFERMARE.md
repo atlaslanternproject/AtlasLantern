@@ -495,3 +495,8 @@ Scelte prese al posto tuo durante la "modalità notte", tutte facili da cambiare
 - **Borsa del guaritore e altri oggetti con usi senza ricarica**: gli usi non tornano con i Riposi (il manuale non lo prevede). Per "ricomprarla" si toglie e si aggiunge di nuovo. Alternativa: un pulsante "Riempi" a mano.
 - **Torce in pila** (es. 3 torce in una riga): una sola torcia accesa per riga, con un solo tempo; quando si spegne, "Butta via quella consumata" toglie un pezzo e spegne la riga.
 - **"Annulla"** c'è dopo una carica, un consumo e un Riposo, in un pop-up (niente barre dal basso). Accendere, spegnere e far passare il tempo della luce non hanno "Annulla": si correggono con gli stessi pulsanti.
+
+### 38. Eliminazione dell'account interrotta (22/12/2026) — SCELTA SEMPLICE, DA CONFERMARE
+- **Come se ne accorge l'app**: prima di cancellare il profilo scrive sul dispositivo un segno con il codice dell'account (`lib/features/auth/data/deletion_marker.dart`); lo toglie appena l'account è cancellato. Il segno resta anche dopo "Esci" (è solo un codice tecnico). Niente cambi alle regole Firestore e niente funzioni sul server.
+- **Cosa si vede al rientro**: al posto di "Crea username" il riquadro "Eliminazione da finire" con lo stesso "Elimina il mio account per sempre" delle Impostazioni (password o Google, conferma) e, sotto, "Tengo l'account: scelgo un nuovo username" (profilo e personaggi sono già cancellati: si riparte da capo). "Esci" resta.
+- **Limite**: su un altro dispositivo il segno non c'è e l'app chiede di nuovo l'username (poi si può ripetere l'eliminazione dalle Impostazioni). Per coprire anche quel caso servirebbe un segno sul server (regole Firestore nuove): da decidere.

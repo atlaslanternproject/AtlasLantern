@@ -3285,4 +3285,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA46 => 'Sì. Se lo schermo è stretto e il testo è ingrandito molto (per esempio al 200 %), i comandi come \"Modifica\" e i pulsanti − e + delle monete vanno sotto il nome, così niente esce dallo schermo e tutto resta facile da toccare.';
+
+  @override
+  String get deletionInterruptedTitle => 'Eliminazione da finire';
+
+  @override
+  String get deletionInterruptedBody => 'L\'eliminazione del tuo account si è fermata a metà (per esempio senza rete o con l\'app chiusa): profilo, username e personaggi sono già stati cancellati, ma l\'account esiste ancora. Per finire, conferma qui sotto.';
+
+  @override
+  String get deletionInterruptedKeep => 'Tengo l\'account: scelgo un nuovo username';
+
+  @override
+  String get faqQ47 => 'L\'eliminazione del mio account si è interrotta: cosa succede?';
+
+  @override
+  String get faqA47 => 'Niente di grave: l\'account si cancella per ultimo, quindi puoi ancora entrare. Se l\'interruzione è arrivata dopo il profilo, rientrando su questo dispositivo vedi \"Eliminazione da finire\": conferma per finire, oppure scegli di tenere l\'account con un nuovo username. Su un altro dispositivo l\'app ti chiede l\'username: puoi ripetere l\'eliminazione da Impostazioni > Account.';
 }

@@ -11,11 +11,14 @@ import 'package:flutter/painting.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../compendium/data/review_store.dart';
 import '../firebase/firestore_offline.dart';
+import '../../features/auth/data/deletion_marker.dart';
 
 /// Chiavi che restano (vedi sopra). Se si aggiunge una chiave qui: spiegare perché.
 /// F5.2: [cacheClearPendingKey] resta perché dice all'app di riprovare a svuotare la
 /// copia di Firestore alla prossima apertura (non è un dato personale).
-const Set<String> keepOnWipe = {reviewStoreKey, cacheClearPendingKey};
+/// 22/12/2026: [deletionPendingKey] resta perché, se l'eliminazione dell'account si è
+/// fermata a metà, al rientro l'app propone di finirla (solo il codice dell'account).
+const Set<String> keepOnWipe = {reviewStoreKey, cacheClearPendingKey, deletionPendingKey};
 
 Future<void> wipeDeviceData() async {
   final prefs = await SharedPreferences.getInstance();
