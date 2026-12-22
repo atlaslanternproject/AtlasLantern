@@ -29,7 +29,7 @@ class _RollHistoryCardState extends ConsumerState<RollHistoryCard> {
     // Domanda di conferma comune (atlas_popup.dart).
     final ok = await showAtlasConfirm(
       context,
-      icon: Icons.delete_outline,
+      iconAsset: AtlasIcons.setTrash,
       title: context.l10n.rollHistoryClear,
       message: context.l10n.rollHistoryClearBody,
       confirmText: context.l10n.rollHistoryClear,

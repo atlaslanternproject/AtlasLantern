@@ -19,7 +19,7 @@ class LogoutButton extends ConsumerWidget {
     final controller = ref.read(authControllerProvider);
     final ok = await showAtlasConfirm(
       context,
-      icon: Icons.logout,
+      iconAsset: AtlasIcons.setLogout,
       title: l10n.logoutTitle,
       message: l10n.logoutBody,
       confirmText: l10n.commonExit,

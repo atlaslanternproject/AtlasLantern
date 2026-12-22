@@ -9,6 +9,7 @@
 // La regola è in decideWhatsNew (pura, coperta da test/whats_new_test.dart).
 // WhatsNewGate controlla anche la nuova versione del sito al ritorno sulla scheda.
 import 'package:flutter/material.dart';
+import '../widgets/icons/atlas_icon.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n/l10n_extension.dart';
@@ -64,7 +65,7 @@ Future<void> showWhatsNewDialog(BuildContext context, ChangelogEntry entry) {
   return showAtlasPopup<void>(
     context,
     (popupContext) => AtlasPopup(
-      icon: Icons.new_releases_outlined,
+      iconAsset: AtlasIcons.setNews,
       title: l10n.whatsNewTitle(entry.version),
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

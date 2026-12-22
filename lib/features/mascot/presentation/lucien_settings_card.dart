@@ -3,6 +3,7 @@
 // - "Ripristina i suggerimenti": tornano tutti, una volta ciascuno.
 // La guida della prima apertura si rivede da Informazioni ("Guida di Lucien").
 import 'package:flutter/material.dart';
+import '../../../core/widgets/icons/atlas_icon.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_palette.dart';
@@ -35,7 +36,7 @@ class LucienSettingsCard extends ConsumerWidget {
         ),
         const SizedBox(height: AtlasSpacing.sm),
         AtlasSettingsCard(
-          icon: Icons.restart_alt,
+          iconAsset: AtlasIcons.setReset,
           title: l10n.lucienTipsReset,
           subtitle: l10n.lucienTipsResetSubtitle,
           onTap: () async {

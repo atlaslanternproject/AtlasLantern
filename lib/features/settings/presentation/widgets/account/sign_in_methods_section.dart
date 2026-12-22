@@ -7,6 +7,7 @@
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../../../../../core/widgets/icons/atlas_icon.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
@@ -113,7 +114,7 @@ class _SignInMethodsSectionState extends ConsumerState<SignInMethodsSection> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SignInMethodRow(
-          icon: Icons.mail_outline,
+          iconAsset: AtlasIcons.setEmail,
           name: l10n.accountLinkedEmail,
           linked: hasPassword,
           canRemove: canRemove,

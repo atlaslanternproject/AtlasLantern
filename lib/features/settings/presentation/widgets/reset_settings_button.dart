@@ -15,7 +15,7 @@ class ResetSettingsButton extends ConsumerWidget {
     final l10n = context.l10n;
     final ok = await showAtlasConfirm(
       context,
-      icon: Icons.restart_alt,
+      iconAsset: AtlasIcons.setReset,
       title: l10n.settingsReset,
       message: l10n.settingsResetBody,
       confirmText: l10n.settingsResetConfirm,

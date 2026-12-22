@@ -3,6 +3,7 @@
 // Rimuovi è spento se è l'ultimo metodo. Pulsanti alti almeno 48 px.
 // [logoAsset]: logo ufficiale del servizio (Google, Discord: atlas_brand_logos.dart),
 // mai ricolorato (regole dei loro kit del marchio); se non collegato è attenuato.
+// [iconAsset] (22/12/2026): icona del proprietario (AtlasIcons), colorata come [icon].
 import 'package:flutter/material.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_layout.dart';
@@ -10,11 +11,13 @@ import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/widgets/feedback/coming_soon.dart';
 import '../../../../../core/widgets/icons/atlas_brand_logos.dart';
+import '../../../../../core/widgets/icons/atlas_icon.dart';
 
 class SignInMethodRow extends StatelessWidget {
   const SignInMethodRow({
     super.key,
     this.icon,
+    this.iconAsset,
     this.logoAsset,
     required this.name,
     required this.linked,
@@ -25,6 +28,7 @@ class SignInMethodRow extends StatelessWidget {
   });
 
   final IconData? icon;
+  final String? iconAsset;
   final String? logoAsset;
   final String name;
   final bool linked;
@@ -48,6 +52,8 @@ class SignInMethodRow extends StatelessWidget {
         children: [
           if (logoAsset case final logo?)
             AtlasBrandLogo(logo, dimmed: !linked)
+          else if (iconAsset case final asset?)
+            AtlasIcon(asset, size: 24, color: linked ? context.atlas.primary : context.atlas.textMuted)
           else
             Icon(icon, color: linked ? context.atlas.primary : context.atlas.textMuted),
           const SizedBox(width: AtlasSpacing.sm),

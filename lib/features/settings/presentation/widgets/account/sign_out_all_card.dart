@@ -20,7 +20,7 @@ class SignOutAllCard extends ConsumerWidget {
     final controller = ref.read(authControllerProvider);
     final ok = await showAtlasConfirm(
       context,
-      icon: Icons.devices_outlined,
+      iconAsset: AtlasIcons.setSignOutAll,
       title: l10n.accountSignOutAllTitle,
       message: l10n.accountSignOutAllBody,
       confirmText: l10n.accountSignOutAllConfirm,

@@ -5,6 +5,7 @@
 // La regola è in decideUpdate (pura, coperta da test).
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import '../widgets/icons/atlas_icon.dart';
 import '../l10n/l10n_extension.dart';
 import '../utils/app_info.dart';
 import '../widgets/feedback/atlas_popup.dart';
@@ -33,7 +34,7 @@ Future<void> checkForUpdate(BuildContext context) async {
   // Domanda di conferma comune (atlas_popup.dart).
   final reload = await showAtlasConfirm(
     context,
-    icon: Icons.system_update_alt,
+    iconAsset: AtlasIcons.setNewVersion,
     title: l10n.updateNoticeTitle,
     message: l10n.updateNoticeBody,
     confirmText: l10n.updateNoticeReload,

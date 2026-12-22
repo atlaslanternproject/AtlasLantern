@@ -3,6 +3,7 @@
 // toccando una domanda la risposta la presenta Lucien (mascot/presentation/lucien_faq.dart). REGOLA (CLAUDE.md): a ogni tappa si aggiungono qui le domande
 // nuove (nuova coppia di testi IT/EN + una riga in _faq).
 import 'package:flutter/material.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -65,7 +66,7 @@ class FaqPage extends StatelessWidget {
         for (var i = 0; i < items.length; i++)
           AtlasSettingsCard(
             key: Key('faq-$i'),
-            icon: Icons.help_outline,
+            iconAsset: AtlasIcons.setFaq,
             title: items[i].$1,
             subtitle: l10n.faqTapToRead,
             onTap: () => showLucienAnswer(context, question: items[i].$1, answer: items[i].$2, index: i),

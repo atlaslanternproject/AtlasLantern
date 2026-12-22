@@ -18,7 +18,7 @@ uguali tra loro; codici confrontati con il vecchio elenco `risorse/database/csv`
   scuro e chiaro. Nessuna immagine duplicata. I codici coincidono con il vecchio elenco da cui sono
   nate le icone (cambiano solo piccole differenze di nome, vedi C).
 - Le icone mancanti sono **nell'interfaccia** (B) e in **4 riquadri o gruppi del compendio** (A).
-- In 14 punti c'è **già una tua icona pronta** ma l'app usa un simbolo di sistema (D).
+- In 14 punti c'era **già una tua icona pronta** ma l'app usava un simbolo di sistema (D, ora usate).
 
 ## A. Compendio: icone generiche o imprecise
 | Codice | Nome | Dove si usa | Formato | Problema |
@@ -56,9 +56,10 @@ uguali tra loro; codici confrontati con il vecchio elenco `risorse/database/csv`
 | ICO-C2 | OBJ040 Focus arcano, bastone · OBJ045 Focus druidico, bastone di legno | "... (anche bastone ferrato)" | Nessuno probabile: stesso oggetto |
 | — | OBJ048, OBJ084, ABL002, ABL005, ABL015 | solo grafia diversa | Nessun problema |
 
-## D. Hai già l'icona, ma qui l'app usa un simbolo di sistema
-Nei pop-up oggi l'app accetta solo simboli di sistema. Per usare le tue icone serve un piccolo
-cambio nel pop-up comune (`AtlasPopup` / `showAtlasMessage`): te lo chiedo prima di farlo.
+## D. Hai già l'icona, ma qui l'app usava un simbolo di sistema — FATTO il 22/12/2026
+Con l'ok del proprietario: il pop-up comune accetta `iconAsset` (stessa misura e colore; gli altri
+pop-up identici) e anche la riga dei metodi di accesso. Nei 4 pop-up "distruttivi" (Esci, Esci da
+tutti i dispositivi, Elimina account, Cancella storico) si vede Lucien serio, come deciso il 09/12.
 | Codice | Dove | Simbolo di oggi | Tua icona già pronta |
 |---|---|---|---|
 | ICO-D1 | Domande frequenti, ogni domanda | punto di domanda | `set_faq` |

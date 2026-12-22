@@ -7,6 +7,7 @@
 // l'app fotocamera. Se un permesso è negato: messaggio con come riattivarlo.
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../widgets/icons/atlas_icon.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import '../l10n/l10n_extension.dart';
@@ -37,7 +38,7 @@ Future<Uint8List?> pickAndCropImage(
           ),
         );
     return AtlasPopup(
-      icon: Icons.add_photo_alternate_outlined,
+      iconAsset: AtlasIcons.setGallery,
       title: l10n.imageSourceTitle,
       message: kIsWeb ? l10n.imageSourceBodyWeb : l10n.imageSourceBodyPhone,
       actions: [

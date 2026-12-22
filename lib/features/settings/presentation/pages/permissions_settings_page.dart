@@ -32,7 +32,7 @@ class _PermissionsSettingsPageState extends State<PermissionsSettingsPage> {
   Future<void> _openSettings(BuildContext context) async {
     final l10n = context.l10n;
     if (!await openDeviceSettings() && context.mounted) {
-      await showAtlasMessage(context, l10n.permissionsReenableBody, icon: Icons.settings_outlined);
+      await showAtlasMessage(context, l10n.permissionsReenableBody, iconAsset: AtlasIcons.setPermissions);
     }
   }
 

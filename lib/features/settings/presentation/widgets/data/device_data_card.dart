@@ -55,7 +55,7 @@ class _DeviceDataCardState extends ConsumerState<DeviceDataCard> {
     ref.invalidate(profilePhotoUrlProvider);
     ref.invalidate(changelogProvider);
     setState(() {}); // aggiorna lo spazio delle immagini
-    await showAtlasMessage(context, context.l10n.dataCacheCleared, icon: Icons.cleaning_services);
+    await showAtlasMessage(context, context.l10n.dataCacheCleared, iconAsset: AtlasIcons.setCache);
   }
 
   @override

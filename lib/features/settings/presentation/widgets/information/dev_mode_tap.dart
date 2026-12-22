@@ -5,6 +5,7 @@
 // - altrimenti il SERVER decide (devModeCheck): solo il proprietario la apre.
 // Nessun controllo dell'email nell'app: decide sempre il server.
 import 'package:flutter/material.dart';
+import '../../../../../core/widgets/icons/atlas_icon.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../app/app_routes.dart';
@@ -54,7 +55,7 @@ class _DevModeTapState extends ConsumerState<DevModeTap> {
     }
     if (!mounted) return;
     if (!allowed) {
-      await showAtlasMessage(context, l10n.devModeDenied, icon: Icons.lock_outline);
+      await showAtlasMessage(context, l10n.devModeDenied, iconAsset: AtlasIcons.setSecurity);
       return;
     }
     ref.read(devModeProvider.notifier).enable();

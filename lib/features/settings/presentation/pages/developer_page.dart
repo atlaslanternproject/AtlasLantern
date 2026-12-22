@@ -63,7 +63,7 @@ class DeveloperPage extends ConsumerWidget {
       subtitle: l10n.devModeSubtitle,
       children: [
         AtlasSettingsCard(
-          icon: Icons.memory,
+          iconAsset: AtlasIcons.setDeveloper,
           title: l10n.devTechInfo,
           subtitle: l10n.devTechInfoSubtitle,
           expanded: true,

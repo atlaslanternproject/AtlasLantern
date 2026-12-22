@@ -4,6 +4,7 @@
 // Visibile solo con le regole S13 pubblicate (FeatureFlags.accountRulesPublished).
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../../../../../core/widgets/icons/atlas_icon.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/widgets/feedback/atlas_error_box.dart';
@@ -41,7 +42,7 @@ class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
     final l10n = context.l10n;
     return showAtlasConfirm(
       context,
-      icon: Icons.warning_amber_rounded,
+      iconAsset: AtlasIcons.setDeleteAccount,
       title: l10n.accountDeleteConfirmTitle,
       message: l10n.accountDeleteConfirmBody,
       confirmText: l10n.accountDeleteConfirmYes,
