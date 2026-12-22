@@ -1458,3 +1458,17 @@ Regole della notte: un passo alla volta su `tappa-f5-inventario`; a fine passo a
 - Valutazione: i passi dell'eliminazione (F5.2, `account_deletion.dart`) e il riquadro "Elimina account" delle Impostazioni esistevano → **riusati identici**; nuovo solo un segno sul dispositivo (`auth/data/deletion_marker.dart`, provider in `auth/providers/deletion_pending_provider.dart`) e il riquadro `auth/presentation/widgets/interrupted_deletion_card.dart` nella pagina "Crea username". Nessun cambio alle regole Firestore. Test `test/deletion_interrupted_test.dart` (5).
 - Fatto: prima del profilo il segno con il codice dell'account; tolto appena l'account è cancellato; resta dopo "Esci" (`keepOnWipe`). Al rientro, se manca il profilo e c'è il segno di quell'account: "Eliminazione da finire" con "Elimina il mio account per sempre" e "Tengo l'account: scelgo un nuovo username". Limite noto (a) di F5.2 risolto su questo dispositivo; su un altro dispositivo resta (DA-CONFERMARE n. 38). FAQ 47.
 - Controlli: analyze pulito, tutti i test passati.
+- **Pubblicato** su Hosting: v0.81.2+115 (verificato `version.json`).
+
+### Fine della notte (22/12/2026) — ci si ferma qui, nessuna tappa nuova
+In attesa dell'ok del proprietario: prove sul sito, unione in `main`, DA-CONFERMARE n. 36–38, icone mancanti (`docs/audit/ICONE.md`, sezione F).
+
+### Prove da fare sul sito (F5, v0.81.2)
+1. Taverna: "Nuovo personaggio" (nome, Forza, taglia), modifica, elimina con conferma; al 20° il pulsante si ferma.
+2. Biblioteca → un oggetto → "Aggiungi all'inventario": scegli personaggio e contenitore; nella scheda compare nel posto giusto.
+3. Borsa: monete con − e +, "Cambia in MO" con conferma, interruttore del peso delle monete spento all'inizio; carico oltre il limite = solo avviso.
+4. Usa una pozione: "Recuperi 2d4+2", poi "Annulla" la rimette. Torcia: Accendi, chiudi e riapri il sito: resta accesa.
+5. Riposo breve / lungo / È l'alba: ricaricano solo gli oggetti, con la scritta che lo dice.
+6. Senza rete: modifica un personaggio, chiudi e riapri con la rete: la modifica c'è (o compare l'avviso "Modifica non salvata").
+7. Telefono con testo al massimo: scheda e pop-up senza pezzi fuori dallo schermo; tema chiaro e scuro.
+8. Oggetto personale: nome, peso, quantità; scritta "Oggetto personale"; non compare nella Biblioteca.
