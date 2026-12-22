@@ -79,7 +79,7 @@ class _InformationSettingsPageState
         ),
         // Q11-2: rivedere la guida di Lucien (si apre sopra la Home).
         AtlasSettingsCard(
-          icon: Icons.school_outlined,
+          iconAsset: AtlasIcons.setGuide,
           title: l10n.infoLucienGuide,
           subtitle: l10n.infoLucienGuideSubtitle,
           onTap: () {

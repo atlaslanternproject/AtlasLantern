@@ -4,6 +4,7 @@
 // memoria) e "parla" (muove la bocca sperimentale). Nessun dato salvato.
 // [initial] serve alle foto di prova (banco tool/layout_main.dart).
 import 'package:flutter/material.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
@@ -39,7 +40,7 @@ class _DevMascotPageState extends ConsumerState<DevMascotPage> {
     }
     final live = ref.watch(mascotLiveFaceProvider);
     Widget toggle(String title, String subtitle, bool value, ValueChanged<bool> set) => AtlasSettingsCard(
-      icon: Icons.science_outlined,
+      iconAsset: AtlasIcons.devLucien,
       title: title,
       subtitle: subtitle,
       onTap: () => set(!value),

@@ -23,7 +23,7 @@ class LucienSettingsCard extends ConsumerWidget {
     return Column(
       children: [
         AtlasSettingsCard(
-          icon: Icons.chat_bubble_outline,
+          iconAsset: AtlasIcons.setLucien,
           title: l10n.lucienTips,
           subtitle: l10n.lucienTipsSubtitle,
           onTap: () => c.setTips(!tips),

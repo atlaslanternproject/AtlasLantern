@@ -115,7 +115,7 @@ class CategoryHeaderActions extends ConsumerWidget {
           label: ExcludeSemantics(child: Text('$active')), // il numero è già nel nome
           backgroundColor: p.primary,
           textColor: p.onPrimary,
-          child: Icon(Icons.filter_list, color: p.primary),
+          child: AtlasIcon(AtlasIcons.setFilters, color: p.primary, size: 24),
         ),
       ),
       if (layout.compact)
@@ -123,7 +123,7 @@ class CategoryHeaderActions extends ConsumerWidget {
           key: const Key('compendium-more'),
           tooltip: '',
           color: p.raisedSurface,
-          icon: Icon(Icons.more_vert, color: p.primary, semanticLabel: l10n.compMoreActions),
+          icon: AtlasIcon(AtlasIcons.setMore, color: p.primary, size: 24, semanticLabel: l10n.compMoreActions),
           onSelected: (v) => v is EntrySort ? save(c.copyWith(sort: v)) : toggleView(),
           itemBuilder: (_) => [
             PopupMenuItem<Object>(enabled: false, child: Text(l10n.compSortTitle)),
@@ -149,7 +149,7 @@ class CategoryHeaderActions extends ConsumerWidget {
               minHeight: AtlasLayout.minTouchTarget,
             ),
             child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
-              Icon(Icons.sort, color: p.primary, semanticLabel: layout.sortLabel ? null : sortName),
+              AtlasIcon(AtlasIcons.setSort, color: p.primary, size: 24, semanticLabel: layout.sortLabel ? null : sortName),
               if (layout.sortLabel) ...[
                 const SizedBox(width: AtlasSpacing.xs),
                 Text(sortName, style: AtlasText.body.copyWith(color: p.textPrimary)),
@@ -162,7 +162,7 @@ class CategoryHeaderActions extends ConsumerWidget {
           key: const Key('compendium-view'),
           tooltip: viewName,
           onPressed: toggleView,
-          icon: Icon(c.grid ? Icons.view_list : Icons.grid_view, color: p.primary),
+          icon: AtlasIcon(c.grid ? AtlasIcons.setList : AtlasIcons.setCards, color: p.primary, size: 24),
         ),
       ],
     ]);

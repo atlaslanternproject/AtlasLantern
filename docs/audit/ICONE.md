@@ -17,7 +17,7 @@ uguali tra loro; codici confrontati con il vecchio elenco `risorse/database/csv`
 - **Compendio: nessuna icona mancante.** 520 voci SRD e i 52 incantesimi privati hanno tutti il file,
   scuro e chiaro. Nessuna immagine duplicata. I codici coincidono con il vecchio elenco da cui sono
   nate le icone (cambiano solo piccole differenze di nome, vedi C).
-- Le icone mancanti sono **nell'interfaccia** (B) e in **4 riquadri o gruppi del compendio** (A).
+- Le icone dell'interfaccia (B) e dei comandi della Biblioteca (E) sono FATTE il 22/12/2026. Restano aperti i **4 riquadri o gruppi del compendio** (A).
 - In 14 punti c'era **già una tua icona pronta** ma l'app usava un simbolo di sistema (D, ora usate).
 
 ## A. Compendio: icone generiche o imprecise
@@ -29,7 +29,7 @@ uguali tra loro; codici confrontati con il vecchio elenco `risorse/database/csv`
 | ICO-A4 | Riquadro Oggetti | Biblioteca, riquadro della categoria | PNG 256×256 compendio | Da confermare: usa OBJ001 Abiti da viaggiatore come simbolo di tutti gli oggetti |
 | — | Tipi di danno DMG001–DMG013 | Biblioteca > Regole | disegnati dal codice | Non mancano: simboli colorati per scelta (F1, `damage_symbol.dart`). Serve un PNG solo se vuoi cambiarli |
 
-## B. Interfaccia: icone che non hai ancora (oggi c'è un simbolo di sistema)
+## B. Interfaccia: icone che mancavano — FATTO il 22/12/2026 (tue icone set_* e dev_*, in AtlasIcons)
 | Codice | Nome (file proposto) | Dove si usa | Formato | Problema |
 |---|---|---|---|---|
 | ICO-B1 | Suoni (`set_suoni`) | Torre > Notifiche > Suoni | PNG 96×96 bianco | Manca (segnato anche nel codice) |
@@ -80,7 +80,7 @@ tutti i dispositivi, Elimina account, Cancella storico) si vede Lucien serio, co
 Non elencati: i comandi standard (frecce, chiudi, stella dei preferiti, ordina, carte/elenco,
 avanti/indietro). Restano simboli di sistema per scelta: tutti li riconoscono.
 
-## E. Comandi nell'intestazione della Biblioteca (aggiunti il 22/12/2026)
+## E. Comandi nell'intestazione della Biblioteca (aggiunti il 22/12/2026) — FATTO il 22/12/2026 (tue icone)
 Ogni sottopagina della Biblioteca (Regole compresa) ha in alto Cerca, Filtri, Ordina e carte/elenco
 (`lib/compendium/presentation/browse/category_header_actions.dart`). Cerca usa già la tua `set_ricerca`.
 | Codice | Nome (file proposto) | Dove si usa | Formato | Problema |
@@ -90,3 +90,6 @@ Ogni sottopagina della Biblioteca (Regole compresa) ha in alto Cerca, Filtri, Or
 | ICO-E3 | Vista a carte (`set_carte`) | Intestazione, quando l'elenco è a righe | PNG 96×96 bianco | Manca: simbolo di sistema "griglia" |
 | ICO-E4 | Vista a elenco (`set_elenco`) | Intestazione, quando l'elenco è a carte | PNG 96×96 bianco | Manca: simbolo di sistema "elenco" |
 | ICO-E5 | Altre azioni (`set_altro`) | Intestazione, menu ⋮ sul telefono stretto o con il testo grande | PNG 96×96 bianco | Manca: tre puntini di sistema. Bassa priorità: è un comando standard |
+
+### Nota del 22/12/2026 (fuori da B ed E, NON toccato)
+- Torre > Gameplay, card "Suoni" (`feedback_settings_page.dart`): usa ancora il simbolo di sistema dell'altoparlante. Non era tra i punti di B (B1 è Torre > Notifiche > Suoni). Se vuoi, si può usare anche lì `set_suoni`.

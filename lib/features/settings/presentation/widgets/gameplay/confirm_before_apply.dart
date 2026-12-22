@@ -5,6 +5,7 @@
 // DM decide (regola di CLAUDE.md).
 // Restituisce true se si può applicare (conferma data).
 import 'package:flutter/material.dart';
+import '../../../../../core/widgets/icons/atlas_icon.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/widgets/feedback/atlas_popup.dart';
@@ -17,7 +18,7 @@ Future<bool> confirmBeforeApply(
   // Domanda di conferma comune (atlas_popup.dart).
   return showAtlasConfirm(
     context,
-    icon: Icons.help_outline,
+    iconAsset: AtlasIcons.setConfirm,
     title: context.l10n.applyConfirmTitle,
     message: description,
     confirmText: context.l10n.applyConfirmButton,

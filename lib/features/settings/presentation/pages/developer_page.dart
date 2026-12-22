@@ -89,21 +89,21 @@ class DeveloperPage extends ConsumerWidget {
         ),
         // Prova Lucien (Q11-2): espressioni, fumetto, palpebre e bocca sperimentali.
         AtlasSettingsCard(
-          icon: Icons.face_retouching_natural,
+          iconAsset: AtlasIcons.devLucien,
           title: l10n.devMascot,
           subtitle: l10n.devMascotSubtitle,
           onTap: () => context.push(AppRoutes.devMascot),
         ),
         // Revisione del compendio (08/12/2026): bozze una alla volta.
         AtlasSettingsCard(
-          icon: Icons.menu_book_outlined,
+          iconAsset: AtlasIcons.devReview,
           title: l10n.devCompendiumReview,
           subtitle: l10n.devCompendiumReviewSubtitle,
           onTap: () => context.push(AppRoutes.compendiumReview),
         ),
         // Lista del gruppo (08/12/2026): spenta finché regole e funzione non sono pubblicate.
         AtlasSettingsCard(
-          icon: Icons.groups_outlined,
+          iconAsset: AtlasIcons.devGroup,
           title: l10n.devGroupList,
           subtitle: l10n.devGroupListSubtitle,
           comingSoon: !FeatureFlags.groupListPublished,
@@ -123,13 +123,13 @@ class DeveloperPage extends ConsumerWidget {
           },
         ),
         AtlasSettingsCard(
-          icon: Icons.auto_awesome,
+          iconAsset: AtlasIcons.devCritical,
           title: l10n.devTestCritical,
           subtitle: l10n.devTestSubtitle,
           onTap: () => showRoll(20),
         ),
         AtlasSettingsCard(
-          icon: Icons.heart_broken_outlined,
+          iconAsset: AtlasIcons.devFumble,
           title: l10n.devTestFumble,
           subtitle: l10n.devTestSubtitle,
           onTap: () => showRoll(1),
@@ -154,7 +154,7 @@ class DeveloperPage extends ConsumerWidget {
           ],
         ),
         AtlasSettingsCard(
-          icon: Icons.power_settings_new,
+          iconAsset: AtlasIcons.devTurnOff,
           title: l10n.devModeTurnOff,
           subtitle: l10n.devModeTurnOffSubtitle,
           onTap: () {

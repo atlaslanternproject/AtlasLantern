@@ -1346,3 +1346,13 @@ Fondamenta e regole (v0.69.0–v0.71.0)
 3. Filtri > Scuola > Invocazione > Fatto: numerino 1 sull'icona e riga "Invocazione · Togli i filtri" sotto l'intestazione; "Togli i filtri" la fa sparire.
 4. Cerca "zzzz": Lucien confuso con il messaggio di sempre.
 5. Computer: lente, Filtri, "Ordina: livello" scritto e carte/elenco; telefono stretto con testo al 200%: niente esce dallo schermo.
+
+### v0.75.1 — Icone del proprietario nelle sezioni B ed E di ICONE.md (22/12/2026, NON pubblicata: attende l'ok)
+- Valutazione: nessun componente nuovo; 24 costanti in `AtlasIcons` (15 `set_*`, 9 `dev_*`, anche in `all`), sostituite solo nei punti B ed E con `iconAsset`/`AtlasIcon`, stessa misura, stesso colore del tema, stessi nomi per il lettore di schermo. Icone non modificate (tutte 96×96).
+- Non toccata: la carta "Suoni" in Torre > Gameplay (non elencata in B, resta l'altoparlante di sistema). Sezione A (4 riquadri del compendio) resta aperta.
+- Foto scuro/chiaro di Biblioteca, Torre e modalità sviluppatore in `risorse/verifica_q11/icone_2212/`.
+
+### Prove da fare (v0.75.1)
+1. Torre > Profilo, Notifiche, Gameplay, Informazioni: icone nuove al posto dei simboli (Traguardi, Personaggio principale, Anteprima, Suoni, Lucien, Guida, Turno, Livello).
+2. Biblioteca: Filtri, ⋮, Ordina, carte/elenco con le icone nuove, in tema scuro e chiaro.
+3. Modalità sviluppatore e Revisione compendio: icone dev nuove (Copia, Approva, Annulla, Spegni, critico, fallimento).

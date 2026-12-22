@@ -9,6 +9,7 @@
 // - tocco su una voce → scheda con Approva / Da correggere.
 // Fuori dalla modalità sviluppatore la pagina è vuota (come la pagina sviluppatore).
 import 'package:flutter/material.dart';
+import '../../../core/widgets/icons/atlas_icon.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -58,7 +59,7 @@ class _CompendiumReviewPageState extends ConsumerState<CompendiumReviewPage> {
         title: l10n.reviewApproveAllTitle(ids.length),
         message: l10n.reviewApproveAllMessage(ids.length),
         confirmText: l10n.reviewApproveAll(ids.length),
-        icon: Icons.done_all);
+        iconAsset: AtlasIcons.devApprove);
     if (!ok) return;
     final before = await ref.read(compendiumReviewsProvider.notifier).setMany(ids, reviewApproved);
     if (mounted) setState(() => _lastBatch = before);
@@ -113,7 +114,7 @@ class _CompendiumReviewPageState extends ConsumerState<CompendiumReviewPage> {
       subtitle: l10n.devCompendiumReviewSubtitle,
       children: [
         AtlasSettingsCard(
-          icon: Icons.content_copy,
+          iconAsset: AtlasIcons.devCopy,
           title: l10n.reviewExport,
           subtitle: l10n.reviewExportSubtitle(pendingReportCount(local, shipped)),
           onTap: local.isEmpty
@@ -148,14 +149,14 @@ class _CompendiumReviewPageState extends ConsumerState<CompendiumReviewPage> {
         EntryFiltersBar(all: _all, filters: _more, review: true, onChanged: (f) => setState(() => _more = f)),
         if (_shown.isNotEmpty && _filter != ReviewFilter.approved)
           AtlasSettingsCard(
-            icon: Icons.done_all,
+            iconAsset: AtlasIcons.devApprove,
             title: l10n.reviewApproveAll(_shown.length),
             subtitle: l10n.reviewApproveAllSubtitle,
             onTap: _approveAll,
           ),
         if (_lastBatch != null)
           AtlasSettingsCard(
-            icon: Icons.undo,
+            iconAsset: AtlasIcons.devUndo,
             title: l10n.reviewUndoBatch(_lastBatch!.length),
             subtitle: l10n.reviewUndoBatchSubtitle,
             onTap: _undoBatch,

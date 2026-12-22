@@ -81,13 +81,13 @@ class FeedbackSettingsPage extends ConsumerWidget {
             ]),
           ),
         AtlasSettingsCard(
-          icon: Icons.flag_outlined,
+          iconAsset: AtlasIcons.setTurn,
           title: l10n.feedbackFutureTurn,
           subtitle: l10n.feedbackFutureSubtitle,
           comingSoon: true,
         ),
         AtlasSettingsCard(
-          icon: Icons.trending_up,
+          iconAsset: AtlasIcons.setLevelUp,
           title: l10n.feedbackFutureLevelUp,
           subtitle: l10n.feedbackFutureSubtitle,
           comingSoon: true,

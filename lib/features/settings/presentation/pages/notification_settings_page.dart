@@ -59,7 +59,7 @@ class NotificationSettingsPage extends ConsumerWidget {
           onTap: () => context.push(AppRoutes.vibrationSettings),
         ),
         AtlasSettingsCard(
-          icon: Icons.volume_up_outlined, // icona "suoni": manca tra quelle del proprietario
+          iconAsset: AtlasIcons.setSounds,
           title: l10n.gameplaySounds,
           subtitle: l10n.feedbackSoundsSubtitle,
           onTap: () => context.push(AppRoutes.soundSettings),

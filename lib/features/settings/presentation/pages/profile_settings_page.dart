@@ -69,20 +69,20 @@ class _ProfileSettingsPageState extends ConsumerState<ProfileSettingsPage> {
         ),
         AtlasSettingsCard(
           key: const Key('profile-achievements'),
-          icon: Icons.emoji_events_outlined,
+          iconAsset: AtlasIcons.setAchievements,
           title: l10n.achievementsTitle,
           subtitle: l10n.achievementsProfileSubtitle,
           onTap: () => context.push(AppRoutes.achievements),
         ),
         AtlasSettingsCard(
-          icon: Icons.person_pin_outlined,
+          iconAsset: AtlasIcons.setMainCharacter,
           title: l10n.profileMainCharacter,
           subtitle: l10n.profileMainCharacterSubtitle,
           comingSoon: true,
           comingSoonMessage: l10n.profileMainCharacterComingSoon,
         ),
         AtlasSettingsCard(
-          icon: Icons.preview_outlined,
+          iconAsset: AtlasIcons.setPreview,
           title: l10n.profilePreview,
           subtitle: l10n.profilePreviewSubtitle,
           comingSoon: true,

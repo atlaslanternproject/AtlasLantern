@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.75.1",
+      "date": "2026-12-22",
+      "it": [
+        "Nuove icone di AtlasLantern nella Torre (Profilo, Notifiche, Gameplay, Informazioni), nei comandi della Biblioteca e nella modalità sviluppatore, al posto dei simboli generici."
+      ],
+      "en": [
+        "New AtlasLantern icons in the Tower (Profile, Notifications, Gameplay, Information), in the Library commands and in developer mode, replacing the generic symbols."
+      ]
+    },
+    {
       "version": "0.75.0",
       "date": "2026-12-22",
       "it": [

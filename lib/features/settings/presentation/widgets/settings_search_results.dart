@@ -2,6 +2,7 @@
 // cui si trova (es. "Tema" · Aspetto); al tocco apre quella pagina.
 // Nessun risultato: un testo semplice (file di traduzione).
 import 'package:flutter/material.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
@@ -29,7 +30,7 @@ class SettingsSearchResults extends StatelessWidget {
     return AtlasPageList(children: [
       for (final entry in found)
         AtlasSettingsCard(
-          icon: Icons.subdirectory_arrow_right,
+          iconAsset: AtlasIcons.setSubItem,
           title: entry.title,
           subtitle: entry.page,
           onTap: () => context.push(entry.route),

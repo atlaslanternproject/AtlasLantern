@@ -6,7 +6,7 @@
 // Per aggiungere un'icona: file PNG in assets/icons/ui/ + una costante qui.
 import 'package:flutter/material.dart';
 
-/// Percorsi delle icone (nav_* = navigazione, set_* = card delle impostazioni).
+/// Percorsi delle icone (nav_* = navigazione, set_* = impostazioni e comandi, dev_* = modalità sviluppatore).
 class AtlasIcons {
   AtlasIcons._();
 
@@ -80,6 +80,32 @@ class AtlasIcons {
   static const setNewVersion = '$_dir/set_nuova_versione.png';
   static const setIdea = '$_dir/set_idea.png';
   static const setDevice = '$_dir/set_dispositivo.png';
+  // Aggiunte il 22/12/2026 (docs/audit/ICONE.md, sezioni B ed E).
+  static const setSounds = '$_dir/set_suoni.png';
+  static const setAchievements = '$_dir/set_traguardi.png';
+  static const setLucien = '$_dir/set_lucien.png';
+  static const setGuide = '$_dir/set_guida.png';
+  static const setMainCharacter = '$_dir/set_personaggio_principale.png';
+  static const setPreview = '$_dir/set_anteprima.png';
+  static const setTurn = '$_dir/set_turno.png';
+  static const setLevelUp = '$_dir/set_livello.png';
+  static const setConfirm = '$_dir/set_conferma.png';
+  static const setSubItem = '$_dir/set_sottovoce.png';
+  static const setFilters = '$_dir/set_filtri.png';
+  static const setSort = '$_dir/set_ordina.png';
+  static const setCards = '$_dir/set_carte.png';
+  static const setList = '$_dir/set_elenco.png';
+  static const setMore = '$_dir/set_altro.png';
+  // Modalità sviluppatore (dev_*), 22/12/2026.
+  static const devLucien = '$_dir/dev_lucien.png';
+  static const devReview = '$_dir/dev_revisione.png';
+  static const devGroup = '$_dir/dev_gruppo.png';
+  static const devCritical = '$_dir/dev_critico.png';
+  static const devFumble = '$_dir/dev_fallimento.png';
+  static const devTurnOff = '$_dir/dev_spegni.png';
+  static const devCopy = '$_dir/dev_copia.png';
+  static const devApprove = '$_dir/dev_approva.png';
+  static const devUndo = '$_dir/dev_annulla.png';
 
   /// Segno delle voci "in arrivo".
   static const comingSoon = '$_dir/set_in_arrivo.png';
@@ -98,6 +124,11 @@ class AtlasIcons {
     setHistory, setDeveloper, setTheme, setTexture, setVerifyEmail,
     setVibration, setDeleteAccount, setBeginner, setTerms, setTrash,
     setBackup, setImport, setNewVersion, setIdea, setDevice,
+    setSounds, setAchievements, setLucien, setGuide, setMainCharacter,
+    setPreview, setTurn, setLevelUp, setConfirm, setSubItem,
+    setFilters, setSort, setCards, setList, setMore,
+    devLucien, devReview, devGroup, devCritical, devFumble,
+    devTurnOff, devCopy, devApprove, devUndo,
   ];
 }
 

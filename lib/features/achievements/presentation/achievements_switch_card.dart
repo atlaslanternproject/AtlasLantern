@@ -2,6 +2,7 @@
 // Spento = Lucien non annuncia più i traguardi; si segnano lo stesso (si vedono in
 // Profilo > Traguardi). Salvato sul dispositivo (achievements_provider.dart).
 import 'package:flutter/material.dart';
+import '../../../core/widgets/icons/atlas_icon.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_palette.dart';
@@ -17,7 +18,7 @@ class AchievementsSwitchCard extends ConsumerWidget {
     final on = ref.watch(achievementsProvider.select((s) => s.enabled));
     final c = ref.read(achievementsProvider.notifier);
     return AtlasSettingsCard(
-      icon: Icons.emoji_events_outlined,
+      iconAsset: AtlasIcons.setAchievements,
       title: l.achievementsSwitch,
       subtitle: l.achievementsSwitchSubtitle,
       onTap: () => c.setEnabled(!on),
