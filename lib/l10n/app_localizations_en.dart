@@ -2789,4 +2789,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageSaved => 'Language changed: the scrolls have been rewritten.';
+
+  @override
+  String get accountDeleteOffline => 'You need a connection to delete the account: nothing was deleted. Try again when you are online.';
+
+  @override
+  String get logoutUnsyncedTitle => 'Changes not saved online yet';
+
+  @override
+  String get logoutUnsyncedBody => 'This device has changes that have not reached the server yet, or that the server refused. If you sign out now they are lost. Reconnect and try again, or sign out anyway.';
+
+  @override
+  String get logoutUnsyncedRetry => 'Reconnect and try again';
+
+  @override
+  String get logoutUnsyncedExit => 'Sign out anyway';
+
+  @override
+  String get characterSaveIssueTitle => 'Change not saved';
+
+  @override
+  String characterSaveIssueBody(String name, String reason) {
+    return 'The change to $name was not saved online: $reason It is still on this device: you can try again or let it go.';
+  }
+
+  @override
+  String get characterSaveReasonInvalid => 'the data goes beyond the app\'s limits (for example more than 300 items).';
+
+  @override
+  String get characterSaveReasonDenied => 'the server refused it (your sign-in may have expired: sign out and back in).';
+
+  @override
+  String get characterSaveReasonOther => 'the server or the network returned an error.';
+
+  @override
+  String get characterUndoPartial => 'Partly undone: some data had already been changed on another device and stays as that device left it.';
+
+  @override
+  String get characterSaveDiscard => 'Let it go';
 }

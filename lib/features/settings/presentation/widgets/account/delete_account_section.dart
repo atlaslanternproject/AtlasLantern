@@ -13,7 +13,9 @@ import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/widgets/inputs/atlas_password_field.dart';
 import '../../../../../core/config/feature_flags.dart';
+import '../../../../auth/domain/account_deletion.dart';
 import '../../../../auth/providers/auth_controller.dart';
+import '../../../../characters/providers/character_providers.dart';
 import '../../../../profile/providers/profile_photo_provider.dart';
 import '../../../domain/account_access.dart';
 import '../../../provider/settings_reset.dart';
@@ -61,6 +63,10 @@ class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
     try {
       await ref.read(authControllerProvider).deleteAccount(
             password: widget.hasPassword ? _password.text : null,
+            // F5.2: prima del profilo si cancellano i personaggi (regole pubblicate).
+            deleteCharacters: FeatureFlags.characterRulesPublished
+                ? ref.read(deleteMyCharactersProvider)
+                : null,
             // Con il ritratto attivo si cancella anche la foto su Storage.
             deleteExtraData: FeatureFlags.profilePhotoEnabled
                 ? ref.read(profilePhotoRepositoryProvider).deletePhoto
@@ -69,6 +75,9 @@ class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
       // Anche le preferenze e lo storico sul dispositivo (scelta del 04/12/2026).
       await clearDeviceDataAfterDeletion(container);
       // Il router porta al login appena l'utente non c'è più.
+    } on AccountOfflineException {
+      // F5.2: senza rete non si parte e non si cancella niente.
+      if (mounted) setState(() => _error = context.l10n.accountDeleteOffline);
     } on FirebaseAuthException catch (e) {
       debugPrint('ELIMINA ACCOUNT ERRORE: ${e.code}');
       if (!mounted) return;

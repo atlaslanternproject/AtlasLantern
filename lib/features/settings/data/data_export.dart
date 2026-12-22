@@ -1,6 +1,8 @@
 // "Esporta i miei dati" (Dati e privacy, 03/12/2026): un file JSON leggibile con
 // - account: email, verifica, metodi di accesso, date (da Firebase Authentication);
 // - profilo: il documento players/{uid} (1 lettura, solo quando si preme il pulsante);
+// - personaggi (F5.2): i documenti players/{uid}/characters, così come sono salvati
+//   (solo con le regole F5.2 pubblicate: FeatureFlags.characterRulesPublished);
 // - dispositivo: tutte le preferenze salvate qui (aspetto, lingua, gameplay,
 //   notifiche, storico dei tiri...).
 // Mai segreti: niente token o password (Firebase non li dà comunque).
@@ -9,6 +11,8 @@ import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../core/config/feature_flags.dart';
+import '../../characters/data/character_repository.dart';
 
 /// Nome del file (con la data, es. atlaslantern-dati-2026-12-03.json).
 String dataExportFileName(DateTime now) =>
@@ -19,6 +23,7 @@ String buildDataExport({
   required String appVersion,
   Map<String, Object?>? account,
   Map<String, Object?>? profile,
+  List<Map<String, Object?>> characters = const [],
   required Map<String, Object?> device,
 }) {
   Object? clean(Object? v) => switch (v) {
@@ -35,6 +40,7 @@ String buildDataExport({
     'exportedAt': now.toUtc().toIso8601String(),
     'account': clean(account),
     'profile': clean(profile),
+    'characters': clean(characters),
     'device': clean(device),
   });
 }
@@ -56,8 +62,12 @@ Future<String> collectDataExport({
 }) async {
   final user = auth.currentUser;
   Map<String, Object?>? profile;
+  var characters = <Map<String, Object?>>[];
   if (user != null) {
     profile = (await firestore.collection('players').doc(user.uid).get()).data();
+    if (FeatureFlags.characterRulesPublished) {
+      characters = await CharacterRepository(firestore).exportAll(user.uid);
+    }
   }
   final prefs = await SharedPreferences.getInstance();
   return buildDataExport(
@@ -74,6 +84,7 @@ Future<String> collectDataExport({
             'lastSignInAt': user.metadata.lastSignInTime,
           },
     profile: profile,
+    characters: characters,
     device: {for (final k in prefs.getKeys()) k: prefs.get(k)},
   );
 }

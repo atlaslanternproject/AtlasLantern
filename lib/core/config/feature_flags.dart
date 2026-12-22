@@ -42,4 +42,10 @@ class FeatureFlags {
   /// true SOLO dopo l'ok del proprietario e la pubblicazione di regole Firestore e
   /// Storage + funzione groupMembers (docs/decisioni/DA-CONFERMARE.md n. 10).
   static const bool groupListPublished = false;
+
+  /// Personaggi (F5.2, 22/12/2026): regole Firestore di players/{uid}/characters.
+  /// true SOLO dopo l'ok del proprietario E `firebase deploy --only firestore:rules`.
+  /// Finché è false: l'esportazione e l'eliminazione dell'account non leggono i
+  /// personaggi (con le regole vecchie verrebbero rifiutate e bloccherebbero tutto).
+  static const bool characterRulesPublished = false;
 }

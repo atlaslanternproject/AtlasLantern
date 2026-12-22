@@ -7,7 +7,7 @@
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
 import {
   doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, writeBatch,
-  collection, query, where, serverTimestamp,
+  collection, query, where, serverTimestamp, increment, deleteField,
 } from 'firebase/firestore';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -197,6 +197,86 @@ await check('59. G mi tolgo / cambio il mio documento', false,
   () => deleteDoc(doc(user('u10'), 'groupMembers', 'u10')));
 await check('60. G senza accesso non leggo nulla', false,
   () => getDoc(doc(anon, 'groupMembers', 'u10')));
+
+// --- F5.2 (22/12/2026): personaggi in players/{uid}/characters/{id} ---
+// Le scritture imitano CharacterRepository: creazione intera, poi solo i campi cambiati
+// (monete come incremento, righe per identificativo) + updatedAt dal server.
+const pc = (who, owner = who, id = 'pg1') => doc(user(who), 'players', owner, 'characters', id);
+const newPg = (over = {}) => ({
+  schema: 1,
+  base: { name: 'Lucien', strength: 10, size: 'medium', ...(over.base ?? {}) },
+  play: { countCoinWeight: false, purse: {}, items: {}, ...(over.play ?? {}) },
+  createdAt: serverTimestamp(), updatedAt: serverTimestamp(), ...(over.top ?? {}),
+});
+const row = { ref: 'OBJ058', refVersion: 1, quantity: 20 };
+await check('61. F5 creo il mio personaggio', true, () => setDoc(pc('u1'), newPg()));
+await check('62. F5 rileggo il mio personaggio', true, () => getDoc(pc('u1')));
+await check('63. F5 elenco i miei personaggi', true,
+  () => getDocs(collection(user('u1'), 'players', 'u1', 'characters')));
+await check('64. F5 un altro utente legge il mio personaggio', false, () => getDoc(pc('u2', 'u1')));
+await check('65. F5 un altro utente elenca i miei personaggi', false,
+  () => getDocs(collection(user('u2'), 'players', 'u1', 'characters')));
+await check('66. F5 un altro utente modifica il mio personaggio', false,
+  () => updateDoc(pc('u2', 'u1'), { 'base.name': 'Rubato', updatedAt: serverTimestamp() }));
+await check('67. F5 un altro utente crea un personaggio nel mio spazio', false,
+  () => setDoc(pc('u2', 'u1', 'pg9'), newPg()));
+await check('68. F5 un altro utente cancella il mio personaggio', false, () => deleteDoc(pc('u2', 'u1')));
+await check('69. F5 senza accesso leggo un personaggio', false,
+  () => getDoc(doc(anon, 'players', 'u1', 'characters', 'pg1')));
+await check('70. F5 senza accesso scrivo un personaggio', false,
+  () => setDoc(doc(anon, 'players', 'u1', 'characters', 'pg8'), newPg()));
+await check('71. F5 aggiungo 20 frecce e 5 mo (solo i campi cambiati)', true,
+  () => updateDoc(pc('u1'), {
+    'play.items.abcdefghij': row, 'play.purse.MON004': increment(5), updatedAt: serverTimestamp() }));
+await check('72. F5 monete sotto zero (due dispositivi senza rete) accettate', true,
+  () => updateDoc(pc('u1'), { 'play.purse.MON004': increment(-50), updatedAt: serverTimestamp() }));
+await check('73. F5 dopo le monete sotto zero i salvataggi continuano', true,
+  () => updateDoc(pc('u1'), { 'base.name': 'Lucien Vael', updatedAt: serverTimestamp() }));
+await check('74. F5 una freccia usata (incremento) e la riga tolta (cancellazione)', true, async () => {
+  await updateDoc(pc('u1'), { 'play.items.abcdefghij.quantity': increment(-1), updatedAt: serverTimestamp() });
+  return updateDoc(pc('u1'), { 'play.items.abcdefghij': deleteField(), updatedAt: serverTimestamp() });
+});
+await check('75. F5 avanzo di una riga tolta su un altro dispositivo accettato', true,
+  () => updateDoc(pc('u1'), { 'play.items.abcdefghij.quantity': increment(-1), updatedAt: serverTimestamp() }));
+await check('76. F5 nome di 41 caratteri', false, () => setDoc(pc('u1', 'u1', 'pg2'), newPg({ base: { name: 'x'.repeat(41) } })));
+await check('77. F5 nome di 40 caratteri', true, () => setDoc(pc('u1', 'u1', 'pg2'), newPg({ base: { name: 'x'.repeat(40) } })));
+await check('78. F5 Forza 0', false, () => updateDoc(pc('u1'), { 'base.strength': 0, updatedAt: serverTimestamp() }));
+await check('79. F5 Forza 31', false, () => updateDoc(pc('u1'), { 'base.strength': 31, updatedAt: serverTimestamp() }));
+await check('80. F5 Forza 30', true, () => updateDoc(pc('u1'), { 'base.strength': 30, updatedAt: serverTimestamp() }));
+await check('81. F5 taglia sconosciuta', false, () => updateDoc(pc('u1'), { 'base.size': 'enorme', updatedAt: serverTimestamp() }));
+await check('82. F5 campo in più in cima', false, () => setDoc(pc('u1', 'u1', 'pg3'), newPg({ top: { admin: true } })));
+await check('83. F5 campo in più in "base"', false, () => updateDoc(pc('u1'), { 'base.level': 20, updatedAt: serverTimestamp() }));
+await check('84. F5 moneta sconosciuta', false, () => updateDoc(pc('u1'), { 'play.purse.MON999': 1, updatedAt: serverTimestamp() }));
+await check('85. F5 moneta non intera', false, () => updateDoc(pc('u1'), { 'play.purse.MON001': 1.5, updatedAt: serverTimestamp() }));
+const rows = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`r${String(i).padStart(9, '0')}`, row]));
+await check('86. F5 300 righe nell\'inventario', true, () => setDoc(pc('u1', 'u1', 'pg4'), newPg({ play: { items: rows(300) } })));
+await check('87. F5 301 righe nell\'inventario', false, () => setDoc(pc('u1', 'u1', 'pg5'), newPg({ play: { items: rows(301) } })));
+await check('88. F5 data scritta dal telefono invece che dal server', false,
+  () => updateDoc(pc('u1'), { 'base.name': 'X', updatedAt: new Date() }));
+await check('89. F5 modifica senza la data di aggiornamento', false, () => updateDoc(pc('u1'), { 'base.name': 'X' }));
+await check('90. F5 cambio la data di creazione', false,
+  () => updateDoc(pc('u1'), { createdAt: serverTimestamp(), updatedAt: serverTimestamp() }));
+await check('91. F5 identificativo del personaggio di 41 caratteri', false,
+  () => setDoc(pc('u1', 'u1', 'p'.repeat(41)), newPg()));
+await check('92. F5 cancello un mio personaggio', true, () => deleteDoc(pc('u1', 'u1', 'pg4')));
+// Eliminazione dell'account come AccountDeletion: personaggi, poi profilo + nome insieme.
+await check('93. F5 elimino l\'account: prima i personaggi, poi profilo e nome', true, async () => {
+  const db = user('u10');
+  await setDoc(doc(db, 'players', 'u10', 'characters', 'a'), newPg());
+  await setDoc(doc(db, 'players', 'u10', 'characters', 'b'), newPg());
+  const all = await getDocs(collection(db, 'players', 'u10', 'characters'));
+  const del = writeBatch(db);
+  all.docs.forEach((d) => del.delete(d.ref));
+  await del.commit();
+  const b = writeBatch(db);
+  b.delete(doc(db, 'usernames', 'abc'));
+  b.delete(doc(db, 'players', 'u10'));
+  return b.commit();
+});
+await check('94. F5 dopo l\'eliminazione non resta nessun personaggio', true, async () => {
+  const left = await getDocs(collection(user('u10'), 'players', 'u10', 'characters'));
+  if (left.size !== 0) throw new Error(`restano ${left.size} personaggi`);
+});
 await env.cleanup();
 
 // --- Risultato ---

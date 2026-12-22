@@ -9,6 +9,7 @@ import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../auth/providers/auth_controller.dart';
+import 'unsynced_logout.dart';
 
 class LogoutButton extends ConsumerWidget {
   const LogoutButton({super.key});
@@ -26,7 +27,9 @@ class LogoutButton extends ConsumerWidget {
       cancelText: l10n.logoutStay,
       destructive: true,
     );
-    if (ok) await controller.logout();
+    // F5.2: avviso se ci sono modifiche non ancora online (unsynced_logout.dart).
+    if (!ok || !context.mounted || !await confirmUnsyncedLogout(context, controller)) return;
+    await controller.logout();
   }
 
   @override

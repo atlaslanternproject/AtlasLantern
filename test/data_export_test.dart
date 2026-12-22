@@ -36,5 +36,19 @@ void main() {
     )) as Map<String, dynamic>;
     expect(json['account'], isNull);
     expect(json['profile'], isNull);
+    expect(json['characters'], isEmpty);
+  });
+
+  test('F5.2: i personaggi entrano nel file, con le date leggibili', () {
+    final json = jsonDecode(buildDataExport(
+      now: DateTime.utc(2026, 12, 22),
+      appVersion: '0.76.0',
+      device: const {},
+      characters: [
+        {'id': 'pg1', 'base': {'name': 'Lucien'}, 'updatedAt': Timestamp.fromDate(DateTime.utc(2026, 12, 22))},
+      ],
+    )) as Map<String, dynamic>;
+    expect(json['characters'][0]['base']['name'], 'Lucien');
+    expect(json['characters'][0]['updatedAt'], '2026-12-22T00:00:00.000Z');
   });
 }

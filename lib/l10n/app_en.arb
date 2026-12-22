@@ -904,5 +904,18 @@
     "placeholders": { "languageCode": { "type": "String" } }
   },
   "languageSaved": "Language changed: the scrolls have been rewritten.",
-  "@languageSaved": { "description": "Message after saving a new language (fantasy tone)." }
+  "@languageSaved": { "description": "Message after saving a new language (fantasy tone)." },
+  "accountDeleteOffline": "You need a connection to delete the account: nothing was deleted. Try again when you are online.",
+  "logoutUnsyncedTitle": "Changes not saved online yet",
+  "logoutUnsyncedBody": "This device has changes that have not reached the server yet, or that the server refused. If you sign out now they are lost. Reconnect and try again, or sign out anyway.",
+  "logoutUnsyncedRetry": "Reconnect and try again",
+  "logoutUnsyncedExit": "Sign out anyway",
+  "characterSaveIssueTitle": "Change not saved",
+  "characterSaveIssueBody": "The change to {name} was not saved online: {reason} It is still on this device: you can try again or let it go.",
+  "@characterSaveIssueBody": {"placeholders":{"name":{"type":"String"},"reason":{"type":"String"}}},
+  "characterSaveReasonInvalid": "the data goes beyond the app's limits (for example more than 300 items).",
+  "characterSaveReasonDenied": "the server refused it (your sign-in may have expired: sign out and back in).",
+  "characterSaveReasonOther": "the server or the network returned an error.",
+  "characterUndoPartial": "Partly undone: some data had already been changed on another device and stays as that device left it.",
+  "characterSaveDiscard": "Let it go"
 }

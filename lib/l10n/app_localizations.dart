@@ -4888,6 +4888,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language changed: the scrolls have been rewritten.'**
   String get languageSaved;
+
+  /// No description provided for @accountDeleteOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You need a connection to delete the account: nothing was deleted. Try again when you are online.'**
+  String get accountDeleteOffline;
+
+  /// No description provided for @logoutUnsyncedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes not saved online yet'**
+  String get logoutUnsyncedTitle;
+
+  /// No description provided for @logoutUnsyncedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has changes that have not reached the server yet, or that the server refused. If you sign out now they are lost. Reconnect and try again, or sign out anyway.'**
+  String get logoutUnsyncedBody;
+
+  /// No description provided for @logoutUnsyncedRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect and try again'**
+  String get logoutUnsyncedRetry;
+
+  /// No description provided for @logoutUnsyncedExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out anyway'**
+  String get logoutUnsyncedExit;
+
+  /// No description provided for @characterSaveIssueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change not saved'**
+  String get characterSaveIssueTitle;
+
+  /// No description provided for @characterSaveIssueBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The change to {name} was not saved online: {reason} It is still on this device: you can try again or let it go.'**
+  String characterSaveIssueBody(String name, String reason);
+
+  /// No description provided for @characterSaveReasonInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'the data goes beyond the app\'s limits (for example more than 300 items).'**
+  String get characterSaveReasonInvalid;
+
+  /// No description provided for @characterSaveReasonDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'the server refused it (your sign-in may have expired: sign out and back in).'**
+  String get characterSaveReasonDenied;
+
+  /// No description provided for @characterSaveReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'the server or the network returned an error.'**
+  String get characterSaveReasonOther;
+
+  /// No description provided for @characterUndoPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly undone: some data had already been changed on another device and stays as that device left it.'**
+  String get characterUndoPartial;
+
+  /// No description provided for @characterSaveDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Let it go'**
+  String get characterSaveDiscard;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

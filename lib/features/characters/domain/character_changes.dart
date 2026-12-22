@@ -54,7 +54,7 @@ void _diff(String prefix, Map<String, Object?> b, Map<String, Object?> a, Map<St
       out[path] = fieldDelete;
     } else if (was is Map<String, Object?> && now is Map<String, Object?>) {
       _diff(path, was, now, out);
-    } else if (!_same(was, now)) {
+    } else if (!sameValue(was, now)) {
       out[path] = (_isCounter(path) && was is int && now is int) ? FieldIncrement(now - was) : now;
     }
   }
@@ -63,17 +63,18 @@ void _diff(String prefix, Map<String, Object?> b, Map<String, Object?> a, Map<St
 // Contatori salvati come differenza: le quantità delle righe (le monete sono sopra).
 bool _isCounter(String path) => path.startsWith('play.items.') && path.endsWith('.quantity');
 
-bool _same(Object? x, Object? y) {
+/// Stesso valore (anche mappe e liste, in qualsiasi ordine delle chiavi).
+bool sameValue(Object? x, Object? y) {
   if (x is List && y is List) {
     if (x.length != y.length) return false;
     for (var i = 0; i < x.length; i++) {
-      if (!_same(x[i], y[i])) return false;
+      if (!sameValue(x[i], y[i])) return false;
     }
     return true;
   }
   if (x is Map && y is Map) {
     if (x.length != y.length) return false;
-    return x.keys.every((k) => y.containsKey(k) && _same(x[k], y[k]));
+    return x.keys.every((k) => y.containsKey(k) && sameValue(x[k], y[k]));
   }
   return x == y;
 }

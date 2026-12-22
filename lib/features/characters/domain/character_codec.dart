@@ -80,10 +80,14 @@ Character decodeCharacter(String id, Json data) {
   );
 }
 
-/// Una riga; null se manca il riferimento all'oggetto (la riga si salta).
+/// Una riga; null se manca il riferimento all'oggetto o se i pezzi sono finiti (0 o meno:
+/// due dispositivi senza rete hanno usato gli stessi pezzi). La riga si salta e
+/// character_repair.dart la toglie dal server.
 InventoryItem? decodeItem(Json m) {
   final ref = _str(m['ref']);
   if (ref == null || ref.isEmpty) return null;
+  final quantity = _int(m['quantity'], 1);
+  if (quantity <= 0) return null;
   final overrides = <String, Object?>{};
   final baseValues = <String, Object?>{};
   for (final o in (m['overrides'] is List ? m['overrides'] as List : const [])) {
@@ -102,7 +106,7 @@ InventoryItem? decodeItem(Json m) {
       baseValues: baseValues,
       note: _str(m['note']),
     ),
-    quantity: _int(m['quantity'], 1).clamp(1, maxItemQuantity),
+    quantity: quantity.clamp(1, maxItemQuantity),
     containerId: _str(m['containerId']),
     chargesLeft: charges is num && charges >= 0 ? charges.toInt() : null,
     lightMinutesLeft: light is num && light >= 0 ? light.toInt() : null,

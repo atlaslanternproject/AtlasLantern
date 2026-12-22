@@ -6,7 +6,8 @@
 // Nome e profilo si creano/cambiano/cancellano INSIEME in un'unica operazione (batch):
 // per questo si usano getAfter() / existsAfter() (stato DOPO l'operazione).
 // S13 (02/12/2026, pubblicate): cambio username ed eliminazione dell'account.
-// V2 (03/12/2026, DA PUBBLICARE solo con ok): bio, email allineata, impostazioni sull'account.
+// V2 (03/12/2026, pubblicate il 04/12/2026): bio, email allineata, impostazioni sull'account.
+// F5.2 (22/12/2026, DA PUBBLICARE solo con ok): personaggi in players/{uid}/characters.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -23,6 +24,40 @@ service cloud.firestore {
       return data.username is string
         && data.username.matches('^[A-Za-z0-9_]{3,20}$')
         && data.usernameLower == data.username.lower();
+    }
+
+    // F5.2 (22/12/2026, DA PUBBLICARE solo con ok) - forma di un personaggio.
+    // Stessi controlli di lib/features/characters/domain/character_validation.dart e
+    // stessi limiti di character_limits.dart: se ne cambi uno, cambia anche l'altro.
+    // Le righe dell'inventario NON si controllano una per una (le regole non sanno
+    // scorrere una lista): le controlla l'app; qui solo quante sono (massimo 300).
+    // Monete: solo numeri interi, anche sotto zero (due dispositivi senza connessione
+    // possono spendere le stesse monete): l'app lo mostra come 0 e lo sistema da sola.
+    function coinOk(purse, code) {
+      return !(code in purse) || purse[code] is int;
+    }
+
+    function validCharacter(d) {
+      return d.keys().hasOnly(['schema', 'base', 'play', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['schema', 'base', 'play', 'createdAt', 'updatedAt'])
+        && d.updatedAt == request.time
+        && d.schema is int && d.schema >= 1
+        && d.base is map
+        && d.base.keys().hasOnly(['name', 'strength', 'size'])
+        && d.base.keys().hasAll(['name', 'strength', 'size'])
+        && d.base.name is string && d.base.name.size() <= 40
+        && d.base.strength is int && d.base.strength >= 1 && d.base.strength <= 30
+        && d.base.size in ['tiny', 'small', 'medium', 'large', 'huge', 'gargantuan']
+        && d.play is map
+        && d.play.keys().hasOnly(['countCoinWeight', 'purse', 'items'])
+        && d.play.keys().hasAll(['countCoinWeight', 'purse', 'items'])
+        && d.play.countCoinWeight is bool
+        && d.play.purse is map
+        && d.play.purse.keys().hasOnly(['MON001', 'MON002', 'MON003', 'MON004', 'MON005'])
+        && coinOk(d.play.purse, 'MON001') && coinOk(d.play.purse, 'MON002')
+        && coinOk(d.play.purse, 'MON003') && coinOk(d.play.purse, 'MON004')
+        && coinOk(d.play.purse, 'MON005')
+        && d.play.items is map && d.play.items.size() <= 300;
     }
 
     // Profilo giocatore: lo legge solo il proprietario.
@@ -68,6 +103,20 @@ service cloud.firestore {
         allow create, update: if signedIn() && request.auth.uid == uid
           && docId == 'preferences'
           && request.resource.data.keys().size() <= 40;
+      }
+
+      // F5.2 (22/12/2026, DA PUBBLICARE solo con ok) - personaggi del giocatore.
+      // Solo il proprietario legge, crea, modifica e cancella i suoi personaggi.
+      // Il massimo di 20 personaggi lo controlla l'app (le regole non sanno contare).
+      match /characters/{charId} {
+        allow read, delete: if signedIn() && request.auth.uid == uid;
+        allow create: if signedIn() && request.auth.uid == uid
+          && charId.size() <= 40
+          && validCharacter(request.resource.data)
+          && request.resource.data.createdAt == request.time;
+        allow update: if signedIn() && request.auth.uid == uid
+          && validCharacter(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt;
       }
 
       // S13 - eliminazione dell'account: solo il proprietario, e il suo nome viene

@@ -36,7 +36,8 @@ void main() {
       'play': {
         'purse': {'MON004': -3, 'XXX': 5, 'MON001': 4},
         'items': {
-          'abcdefghij': {'ref': 'OBJ090', 'quantity': 0},
+          'abcdefghij': {'ref': 'OBJ090', 'quantity': 'tanti'}, // numero rovinato → 1
+          'zzzzzzzzzz': {'ref': 'OBJ090', 'quantity': 0}, // pezzi finiti (F5.2) → nascosta
           'senza.rif': {'ref': 'OBJ090'}, // identificativo con un punto
           'klmnopqrst': {'quantity': 2}, // manca il riferimento
           'uvwxyz0123': 'non è una mappa',

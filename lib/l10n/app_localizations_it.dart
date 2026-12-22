@@ -2789,4 +2789,42 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get languageSaved => 'Lingua cambiata: le pergamene sono state riscritte.';
+
+  @override
+  String get accountDeleteOffline => 'Serve la connessione per eliminare l\'account: non è stato cancellato niente. Riprova quando sei online.';
+
+  @override
+  String get logoutUnsyncedTitle => 'Modifiche non ancora salvate online';
+
+  @override
+  String get logoutUnsyncedBody => 'Su questo dispositivo ci sono modifiche che non sono ancora arrivate online, o che il server ha rifiutato. Se esci adesso si perdono. Riconnettiti e riprova, oppure esci comunque.';
+
+  @override
+  String get logoutUnsyncedRetry => 'Riconnettiti e riprova';
+
+  @override
+  String get logoutUnsyncedExit => 'Esci comunque';
+
+  @override
+  String get characterSaveIssueTitle => 'Modifica non salvata';
+
+  @override
+  String characterSaveIssueBody(String name, String reason) {
+    return 'La modifica a $name non è stata salvata online: $reason È ancora su questo dispositivo: puoi riprovare o lasciarla stare.';
+  }
+
+  @override
+  String get characterSaveReasonInvalid => 'i dati superano i limiti dell\'app (per esempio più di 300 oggetti).';
+
+  @override
+  String get characterSaveReasonDenied => 'il server l\'ha rifiutata (l\'accesso potrebbe essere scaduto: esci e rientra).';
+
+  @override
+  String get characterSaveReasonOther => 'il server o la rete hanno dato un errore.';
+
+  @override
+  String get characterUndoPartial => 'Annullato in parte: alcuni dati erano già stati cambiati su un altro dispositivo e restano come li ha lasciati quel dispositivo.';
+
+  @override
+  String get characterSaveDiscard => 'Lascia stare';
 }

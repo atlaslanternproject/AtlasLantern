@@ -811,5 +811,17 @@
   "languageSearchHint": "Cerca una lingua",
   "languageNoResults": "Nessuna lingua trovata.",
   "languageName": "{languageCode, select, it {Italiano} en {English} other {Lingua}}",
-  "languageSaved": "Lingua cambiata: le pergamene sono state riscritte."
+  "languageSaved": "Lingua cambiata: le pergamene sono state riscritte.",
+  "accountDeleteOffline": "Serve la connessione per eliminare l'account: non è stato cancellato niente. Riprova quando sei online.",
+  "logoutUnsyncedTitle": "Modifiche non ancora salvate online",
+  "logoutUnsyncedBody": "Su questo dispositivo ci sono modifiche che non sono ancora arrivate online, o che il server ha rifiutato. Se esci adesso si perdono. Riconnettiti e riprova, oppure esci comunque.",
+  "logoutUnsyncedRetry": "Riconnettiti e riprova",
+  "logoutUnsyncedExit": "Esci comunque",
+  "characterSaveIssueTitle": "Modifica non salvata",
+  "characterSaveIssueBody": "La modifica a {name} non è stata salvata online: {reason} È ancora su questo dispositivo: puoi riprovare o lasciarla stare.",
+  "characterSaveReasonInvalid": "i dati superano i limiti dell'app (per esempio più di 300 oggetti).",
+  "characterSaveReasonDenied": "il server l'ha rifiutata (l'accesso potrebbe essere scaduto: esci e rientra).",
+  "characterSaveReasonOther": "il server o la rete hanno dato un errore.",
+  "characterUndoPartial": "Annullato in parte: alcuni dati erano già stati cambiati su un altro dispositivo e restano come li ha lasciati quel dispositivo.",
+  "characterSaveDiscard": "Lascia stare"
 }
