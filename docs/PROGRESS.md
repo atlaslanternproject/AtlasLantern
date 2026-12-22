@@ -1293,3 +1293,30 @@ Ordine deciso dal proprietario: 1 percorsi → 3 margini e "Ordina" → 2 revisi
 
 ### Passo 5 — File delle icone (solo documento)
 - `docs/audit/ICONE.md`: compendio senza icone mancanti (520 SRD + 52 privati, scure e chiare, nessun duplicato); generiche o imprecise: REG (libro unico), riquadri Mostri, Regole e Oggetti; 16 icone dell'interfaccia che mancano; 14 punti dove c'è già un'icona del proprietario ma l'app usa un simbolo di sistema (serve un piccolo cambio nel pop-up comune, da chiedere).
+
+### Passo 6 — Controlli e prove (22/12/2026, v0.73.3+104)
+- `flutter analyze` pulito, `flutter test` 529 superati (prova "Lucien" compresa), `build_compendium --check` superato, `git diff --check` pulito, chiavi IT/EN uguali. Branch inviato su GitHub. **Sito NON pubblicato: in attesa dell'ok del proprietario.**
+
+### ELENCO UNICO DELLE PROVE (sostituisce gli elenchi da v0.69.0 a v0.73.3)
+Novità di oggi
+1. Computer, Biblioteca > Incantesimi, Oggetti e Regole, a carte e a elenco: stessi margini di Torre, le carte non toccano i bordi.
+2. Pulsante "Ordina: nome": passandoci sopra niente fumetto sulla riga sotto. Telefono, testo al 200%, "preferiti prima": si accorcia con "…", il pulsante carte/elenco resta a destra.
+3. Senza modalità sviluppatore: Biblioteca mostra Oggetti 87 e Regole 79. Revisione compendio: "Copia le revisioni" dice "Niente da riportare".
+4. Domande frequenti: la domanda in grassetto sopra la risposta; nella 30, dopo "Avanti", la domanda resta e Lucien non si muove dal basso.
+v0.73.0
+5. Telefono, guida della Mappa, passo 2: Lucien trasparente sopra la voce Taverna illuminata.
+6. PC con animazioni di Windows spente e "Riduci animazioni" spento: dopo guida e Novità Lucien chiede; "No, lasciale": gli sfondi si muovono e la domanda non torna. Altro browser, "Sì, riducile": l'interruttore in Torre > Aspetto è acceso.
+Oggetti (v0.72.0–v0.72.7)
+7. Forziere: 5 mo, cambio "0,5 mp · 50 ma · 500 mr", 12,5 kg (25 lb con le libbre). Filtro Peso "Oltre 5 kg": Barile e Forziere; "Togli i filtri" li toglie tutti.
+8. Torcia > Accendi: "Resta: 1 ora"; 5 volte "Passano 10 minuti": "Sta per esaurirsi"; ancora una: "Si è spenta". Lanterna a lente sporgente: 6 ore, cono di 18 m (60 ft).
+9. Pozione di guarigione: Comune, 50 mo. Frecce: 20, 1 mo, collegata alla Faretra. Focus arcano, bastone: "Focus per: Stregone, Warlock, Mago" e "Anche bastone ferrato". Tenda: 2 mo, 10 kg.
+10. Borsa del guaritore: "Usi: 10"; "Usa una carica" e "Aggiungi all'inventario" dicono che arrivano con la scheda; il Preferito funziona.
+Correzioni (v0.72.2–v0.72.3)
+11. Esci, entra con un altro account: niente preferito, stile iniziale; rientra con il primo: le scelte tornano.
+12. PC dove gli sfondi erano fermi: "Riduci animazioni" spento → si muovono; acceso → fermi.
+13. Testo al 200%: in Biblioteca e Regole tutte le carte della stessa misura. Telefono: Novità a pezzi con Avanti, dentro lo schermo.
+14. Computer, guida della Mappa: passo 2 illumina Taverna e Tavolo, passo 3 Biblioteca, Torre e Continua; il fumetto non li copre.
+Fondamenta e regole (v0.69.0–v0.71.0)
+15. Biblioteca > Regole: caratteristiche, abilità, tipi di danno, monete, poi REG001–REG037; carte con tipo e sigla (es. "Abilità · DES"). "Fuoco": fiamma arancione e cornice uguale; tema chiaro e 2 tavolozze del daltonismo leggibili.
+16. "Acquisto a punti" (REG028): costi, esempio, "SRD 5.2.1, p. 22", cartella e test. Torre > Gameplay, d20 con vantaggio e CD: risultati come prima.
+17. Torre > Gameplay > cronologia dei tiri > cancella: Lucien serio nel pop-up. Il NEW è rosso su riquadri, carte, elenco e mappa.
