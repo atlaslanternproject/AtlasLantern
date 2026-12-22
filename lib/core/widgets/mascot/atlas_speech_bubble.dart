@@ -6,6 +6,8 @@
 // Compare con un piccolo "pop" (scala da 0,6), fermo con "Riduci animazioni".
 // [visibleChars] (domande frequenti, 09/12/2026): mostra solo i primi caratteri, come se
 // Lucien parlasse; il resto c'è ma è trasparente, così il fumetto non cambia misura.
+// [header] (domande frequenti, 22/12/2026): riga facoltativa tra il nome e il testo (es. la
+// domanda che Lucien sta leggendo); resta uguale mentre il testo cambia con "Avanti".
 // Se la punta è nel posto sbagliato: cambiare _tail o tailLeft.
 import 'package:flutter/material.dart';
 import '../../theme/atlas_palette.dart';
@@ -24,6 +26,7 @@ class AtlasSpeechBubble extends StatelessWidget {
     this.actions = const [],
     this.tailLeft = true,
     this.visibleChars,
+    this.header,
   });
 
   final String speaker;
@@ -36,6 +39,9 @@ class AtlasSpeechBubble extends StatelessWidget {
 
   /// null = tutto il testo; altrimenti quanti caratteri si vedono (testo "che parla").
   final int? visibleChars;
+
+  /// Riga facoltativa sopra il testo (null = niente, come prima).
+  final Widget? header;
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +64,7 @@ class AtlasSpeechBubble extends StatelessWidget {
             style: AtlasText.subtitle.copyWith(color: p.primary, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: AtlasSpacing.xs),
+          if (header != null) ...[header!, const SizedBox(height: AtlasSpacing.sm)],
           _text(p),
           if (footer != null) ...[const SizedBox(height: AtlasSpacing.sm), footer!],
           if (actions.isNotEmpty) ...[

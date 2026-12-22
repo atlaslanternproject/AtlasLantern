@@ -4,12 +4,15 @@
 // - Il testo compare un po' alla volta, come se parlasse; un tocco lo mostra tutto,
 //   un altro tocco chiude. Con "Riduci animazioni" o la lettura dello schermo: tutto subito.
 // - Risposte lunghe divise in battute (domain/battute.dart) con "Avanti".
+// - In cima al fumetto la DOMANDA (22/12/2026): resta visibile in tutte le battute.
 // - Prima della risposta una frase d'apertura fissa nello stile di Lucien (faqLucienOpen1..4),
 //   scelta in base al numero della domanda: niente testi generati.
 // Velocità: _msPerChar qui sotto.
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import '../../../core/l10n/l10n_extension.dart';
+import '../../../core/theme/atlas_palette.dart';
+import '../../../core/theme/atlas_typography.dart';
 import '../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../core/widgets/mascot/atlas_speech_bubble.dart';
 import '../../../core/widgets/mascot/lucien_mood.dart';
@@ -22,8 +25,13 @@ const int _msPerChar = 22;
 List<String> _openers(AppLocalizations l) =>
     [l.faqLucienOpen1, l.faqLucienOpen2, l.faqLucienOpen3, l.faqLucienOpen4];
 
-/// Apre Lucien con la risposta [answer] della domanda numero [index].
-Future<void> showLucienAnswer(BuildContext context, {required String answer, required int index}) {
+/// Apre Lucien con la domanda [question] e la sua risposta [answer] (domanda numero [index]).
+Future<void> showLucienAnswer(
+  BuildContext context, {
+  required String question,
+  required String answer,
+  required int index,
+}) {
   final l = context.l10n;
   final parts = splitBattute(answer);
   parts[0] = '${_openers(l)[index % 4]} ${parts[0]}';
@@ -31,12 +39,13 @@ Future<void> showLucienAnswer(BuildContext context, {required String answer, req
     context: context,
     barrierLabel: l.mascotName,
     barrierColor: Colors.transparent,
-    pageBuilder: (context, _, _) => LucienAnswer(parts: parts),
+    pageBuilder: (context, _, _) => LucienAnswer(question: question, parts: parts),
   );
 }
 
 class LucienAnswer extends StatefulWidget {
-  const LucienAnswer({super.key, required this.parts});
+  const LucienAnswer({super.key, required this.question, required this.parts});
+  final String question;
   final List<String> parts;
 
   @override
@@ -106,6 +115,12 @@ class _LucienAnswerState extends State<LucienAnswer> with SingleTickerProviderSt
         mood: LucienMood.neutro,
         bubble: AtlasSpeechBubble(
           speaker: l.mascotName,
+          // La domanda, sempre in cima: si legge anche dopo "Avanti".
+          header: Text(
+            widget.question,
+            key: const Key('faq-question'),
+            style: AtlasText.body.copyWith(color: context.atlas.textSecondary, fontWeight: FontWeight.bold),
+          ),
           text: _text,
           visibleChars: _chars,
           footer: widget.parts.length > 1 ? Text(l.faqLucienPart(_part + 1, widget.parts.length)) : null,

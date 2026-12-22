@@ -68,7 +68,7 @@ class FaqPage extends StatelessWidget {
             icon: Icons.help_outline,
             title: items[i].$1,
             subtitle: l10n.faqTapToRead,
-            onTap: () => showLucienAnswer(context, answer: items[i].$2, index: i),
+            onTap: () => showLucienAnswer(context, question: items[i].$1, answer: items[i].$2, index: i),
           ),
       ],
     );

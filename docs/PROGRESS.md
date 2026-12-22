@@ -1278,3 +1278,11 @@ Ordine deciso dal proprietario: 1 percorsi → 3 margini e "Ordina" → 2 revisi
 ### Prove da fare (v0.73.2)
 1. Senza modalità sviluppatore: Biblioteca mostra Oggetti 87 e Regole 79 (non più "In arrivo").
 2. Modalità sviluppatore > Revisione compendio: "Da rivedere" vuoto per le voci SRD; filtro Tipo = Oggetto tra le Approvate: 87.
+
+### Passo 4 — Domanda nella vignetta delle FAQ (v0.73.3, ritocco)
+- Valutazione: il fumetto è unico (`core/widgets/mascot/atlas_speech_bubble.dart`): aggiunto solo un campo facoltativo `header` (chi non lo usa resta identico). `lucien_faq.dart` ci mette la domanda in grassetto (textSecondary), uguale in tutte le battute; `faq_page.dart` passa la domanda. Lucien resta fermo in basso (LucienScene, invariata).
+- Test `test/faq_lucien_test.dart`: domanda nel fumetto; dopo "Avanti" stessa domanda e Lucien nello stesso posto.
+
+### Prove da fare (v0.73.3)
+1. Torre > Informazioni > Domande frequenti, tocca una domanda: nel fumetto, sotto "Lucien", la domanda in grassetto, poi la risposta.
+2. Una risposta lunga (es. la 30): premi "Avanti": la domanda resta in cima, Lucien non si muove dal basso.

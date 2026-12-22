@@ -5,6 +5,7 @@
 // Se fallisce: lib/features/mascot/presentation/lucien_faq.dart o domain/battute.dart.
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
 import 'package:atlaslantern_flutter/core/widgets/mascot/atlas_speech_bubble.dart';
+import 'package:atlaslantern_flutter/core/widgets/mascot/atlas_mascot.dart';
 import 'package:atlaslantern_flutter/features/mascot/domain/battute.dart';
 import 'package:atlaslantern_flutter/features/settings/presentation/pages/faq_page.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
@@ -53,6 +54,8 @@ void main() {
     expect(b.text, contains(_it.faqA1.split('.').first));
     expect(b.text, startsWith(_it.faqLucienOpen1));
     expect(b.visibleChars, lessThan(b.text.length)); // sta ancora "parlando"
+    // La domanda è in cima al fumetto (22/12/2026).
+    expect(find.descendant(of: find.byType(AtlasSpeechBubble), matching: find.text(_it.faqQ1)), findsOneWidget);
     await tester.tap(find.byKey(const Key('faq-lucien')));
     await tester.pump();
     expect(_bubble(tester).visibleChars, _bubble(tester).text.length); // tutto
@@ -74,8 +77,15 @@ void main() {
     expect(parts.length, greaterThan(1));
     expect(_bubble(tester).visibleChars, _bubble(tester).text.length);
     expect(find.text('1 di ${parts.length}'), findsOneWidget);
+    final question = find.byKey(const Key('faq-question'));
+    expect(tester.widget<Text>(question).data, _it.faqQ30);
+    final lucien = tester.getRect(find.byType(AtlasMascot));
     await tester.tap(find.byKey(const Key('faq-next')));
     await tester.pumpAndSettle();
     expect(_bubble(tester).text, parts[1]);
+    // Dopo "Avanti": stessa domanda in cima e Lucien fermo in basso, nello stesso posto.
+    expect(tester.widget<Text>(question).data, _it.faqQ30);
+    expect(tester.getRect(find.byType(AtlasMascot)), lucien);
+    expect(lucien.bottom, greaterThan(900 - 200));
   });
 }
