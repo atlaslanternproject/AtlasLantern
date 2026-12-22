@@ -1479,3 +1479,4 @@ Richiesta del proprietario: confermate le scelte DA-CONFERMARE n. 36, 37 (tranne
 ### Pozione nei dati (v0.81.3+116, riordino) — branch `tappa-f5-inventario`
 - Valutazione: i dati degli oggetti si leggono già da `item_stats.dart` (`statsOf`, come luce e cariche) → **riusato**: nuovo campo `healingDice` letto da `data.healing`; tolta la mappa scritta a mano in `item_effects.dart`. Tocca la voce OBJ072 (solo `dati.json`, testo SRD identico), il pacchetto `objects_srd.json` (versione 8, voce versione 2, ancora approvata: 87 su 87) e il pop-up "Usa". Test: `item_uses_test.dart` (+1), `objects_test.dart` (+1 controllo).
 - Controlli: analyze pulito, tutti i test passati (647), `build_compendium --check` superato.
+- **Pubblicato** su Hosting: v0.81.3+116 (verificato `version.json`).
