@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.77.0",
+      "date": "2026-12-22",
+      "it": [
+        "Nuova Taverna dei personaggi: crea fino a 20 personaggi con nome, Forza e taglia, aprine la scheda, modificali o eliminali (con conferma).",
+        "Funziona anche senza connessione: le modifiche partono appena torna la rete. Se il server ne rifiuta una, compare l'avviso \"Modifica non salvata\" con Riprova."
+      ],
+      "en": [
+        "New Tavern of characters: create up to 20 characters with a name, Strength and size, open their sheet, edit or delete them (with confirmation).",
+        "It also works without a connection: changes are sent as soon as the network is back. If the server refuses one, the \"Change not saved\" notice appears with Retry."
+      ]
+    },
+    {
       "version": "0.76.0",
       "date": "2026-12-22",
       "it": [

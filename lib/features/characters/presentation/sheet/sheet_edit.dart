@@ -1,0 +1,20 @@
+// PERSONAGGI — applicare un'azione della scheda (F5.3, 22/12/2026): calcola il personaggio
+// nuovo con una funzione del dominio (inventory_actions.dart, purse_actions.dart…) e lo
+// salva senza aspettare. Le richieste impossibili (StateError del dominio, es. togliere
+// monete che non ci sono) non salvano niente e restituiscono null: l'interfaccia non
+// dovrebbe proporle, questo è solo un paracadute. Restituisce il personaggio dopo
+// l'azione, per "Annulla".
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../domain/character.dart';
+import '../../providers/character_actions.dart';
+
+Character? applyCharacterChange(WidgetRef ref, Character c, Character Function(Character) change) {
+  final Character after;
+  try {
+    after = change(c);
+  } on StateError {
+    return null;
+  }
+  ref.read(characterActionsProvider).update(c, after);
+  return after;
+}

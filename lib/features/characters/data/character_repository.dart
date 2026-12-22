@@ -6,6 +6,8 @@
 //   (core/firebase/firestore_offline.dart) e partono da sole dopo: il Future finisce
 //   solo quando il server risponde, quindi l'interfaccia NON lo aspetta
 //   (ci pensa character_saver.dart).
+// - watchAll (F5.3): l'elenco dal vivo (anche dalla copia sul dispositivo, senza rete);
+//   se trova avanzi di due dispositivi li pulisce (repairIfNeeded). delete: un personaggio.
 // - deleteAll legge dal SERVER (mai dalla copia): senza rete si ferma con un errore.
 // Funziona solo con le regole F5.2 pubblicate (FeatureFlags.characterRulesPublished).
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -13,6 +15,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../domain/character.dart';
 import '../domain/character_changes.dart';
 import '../domain/character_codec.dart';
+import '../domain/character_listing.dart';
 import '../domain/character_repair.dart';
 
 class CharacterRepository {
@@ -45,6 +48,27 @@ class CharacterRepository {
     final fields = repairFields(raw);
     if (fields.isNotEmpty) await writeFields(uid, id, fields);
   }
+
+  /// I personaggi dell'account [uid], aggiornati a ogni modifica (anche di un altro dispositivo).
+  Stream<CharacterListing> watchAll(String uid) => _col(uid).snapshots().map((snap) {
+        final newer = <String>{};
+        final list = [
+          for (final d in snap.docs) decodeCharacter(d.id, d.data()),
+        ];
+        for (final d in snap.docs) {
+          if (isNewerSchema(d.data())) {
+            newer.add(d.id);
+          } else {
+            // Niente attesa: senza rete parte dopo da sola. Una sola volta: la copia locale
+            // si aggiorna subito e la prossima lettura non trova più avanzi.
+            repairIfNeeded(uid, d.id, d.data()).ignore();
+          }
+        }
+        return CharacterListing(list, newer: newer);
+      });
+
+  /// Cancella il personaggio [id] (senza rete parte dopo da sola).
+  Future<void> delete(String uid, String id) => _col(uid).doc(id).delete();
 
   /// Tutti i personaggi così come sono salvati (per "Esporta i miei dati").
   Future<List<Json>> exportAll(String uid) async => [

@@ -4960,6 +4960,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Let it go'**
   String get characterSaveDiscard;
+
+  /// No description provided for @characterNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New character'**
+  String get characterNew;
+
+  /// No description provided for @characterCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} characters'**
+  String characterCount(int count, int max);
+
+  /// No description provided for @characterLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have {max} characters, the maximum. Delete one to create a new one.'**
+  String characterLimitReached(int max);
+
+  /// No description provided for @characterEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The Tavern is still empty'**
+  String get characterEmptyTitle;
+
+  /// No description provided for @characterEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first character. For now it has a name, Strength, size, purse and inventory: the rest of the sheet will come in the next stages.'**
+  String get characterEmptyBody;
+
+  /// No description provided for @characterSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength {strength} · {size}'**
+  String characterSummary(int strength, String size);
+
+  /// No description provided for @characterSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{size, select, tiny{Tiny} small{Small} medium{Medium} large{Large} huge{Huge} gargantuan{Gargantuan} other{Medium}}'**
+  String characterSize(String size);
+
+  /// No description provided for @characterFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit character'**
+  String get characterFormEditTitle;
+
+  /// No description provided for @characterFormName.
+  ///
+  /// In en, this message translates to:
+  /// **'Character name'**
+  String get characterFormName;
+
+  /// No description provided for @characterFormNameEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a name.'**
+  String get characterFormNameEmpty;
+
+  /// No description provided for @characterFormStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get characterFormStrength;
+
+  /// No description provided for @characterFormStrengthHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'From 1 to 30: used to work out how much you can carry.'**
+  String get characterFormStrengthHelp;
+
+  /// No description provided for @characterFormStrengthDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower Strength'**
+  String get characterFormStrengthDown;
+
+  /// No description provided for @characterFormStrengthUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise Strength'**
+  String get characterFormStrengthUp;
+
+  /// No description provided for @characterFormSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get characterFormSize;
+
+  /// No description provided for @characterFormCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get characterFormCreate;
+
+  /// No description provided for @characterFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get characterFormSave;
+
+  /// No description provided for @characterEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get characterEdit;
+
+  /// No description provided for @characterDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get characterDelete;
+
+  /// No description provided for @characterDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String characterDeleteTitle(String name);
+
+  /// No description provided for @characterDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The character and their whole inventory will disappear from all your devices. This can\'t be undone.'**
+  String get characterDeleteBody;
+
+  /// No description provided for @characterNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This character is gone: maybe it was deleted on another device.'**
+  String get characterNotFound;
+
+  /// No description provided for @characterNewerVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'This character was saved by a newer version of AtlasLantern: you can look at it, but update the app to change it.'**
+  String get characterNewerVersion;
+
+  /// No description provided for @characterLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t read your characters. Check your connection and reopen the page.'**
+  String get characterLoadError;
+
+  /// No description provided for @characterSheetSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'For now the sheet has name, Strength, size, purse and inventory. Classes, hit points and level will come in the next stages.'**
+  String get characterSheetSoon;
+
+  /// No description provided for @characterMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get characterMoreActions;
+
+  /// No description provided for @characterUnsavedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change not saved online: tap to decide} other{{count} changes not saved online: tap to decide}}'**
+  String characterUnsavedBanner(int count);
+
+  /// No description provided for @characterSectionBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Character details'**
+  String get characterSectionBase;
+
+  /// No description provided for @charactersGuide1.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the Tavern, where your characters live. Tap \"New character\": a name, Strength and size are enough to start.'**
+  String get charactersGuide1;
+
+  /// No description provided for @charactersGuide2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a character to open their sheet, with purse and inventory. You can have up to 20, even without a connection.'**
+  String get charactersGuide2;
+
+  /// No description provided for @commonNumberRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a whole number from {min} to {max}.'**
+  String commonNumberRange(int min, int max);
+
+  /// No description provided for @characterSheetGuide1.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the character sheet. \"Edit\" changes name, Strength and size; the bin at the top deletes the character, after asking you first.'**
+  String get characterSheetGuide1;
+
+  /// No description provided for @faqQ41.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I create a character?'**
+  String get faqQ41;
+
+  /// No description provided for @faqA41.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Tavern (Characters) and tap \"New character\": write the name, choose Strength (1 to 30, with − and + or by tapping the number) and size, then \"Create\". Their sheet opens. You can have up to 20 characters; from the sheet you change them with \"Edit\" or delete them with the bin. It also works offline: changes are saved online as soon as the network is back. If the server refuses one, \"Change not saved\" appears: you can retry or let it go.'**
+  String get faqA41;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

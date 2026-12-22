@@ -2827,4 +2827,138 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get characterSaveDiscard => 'Let it go';
+
+  @override
+  String get characterNew => 'New character';
+
+  @override
+  String characterCount(int count, int max) {
+    return '$count of $max characters';
+  }
+
+  @override
+  String characterLimitReached(int max) {
+    return 'You already have $max characters, the maximum. Delete one to create a new one.';
+  }
+
+  @override
+  String get characterEmptyTitle => 'The Tavern is still empty';
+
+  @override
+  String get characterEmptyBody => 'Create your first character. For now it has a name, Strength, size, purse and inventory: the rest of the sheet will come in the next stages.';
+
+  @override
+  String characterSummary(int strength, String size) {
+    return 'Strength $strength · $size';
+  }
+
+  @override
+  String characterSize(String size) {
+    String _temp0 = intl.Intl.selectLogic(
+      size,
+      {
+        'tiny': 'Tiny',
+        'small': 'Small',
+        'medium': 'Medium',
+        'large': 'Large',
+        'huge': 'Huge',
+        'gargantuan': 'Gargantuan',
+        'other': 'Medium',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get characterFormEditTitle => 'Edit character';
+
+  @override
+  String get characterFormName => 'Character name';
+
+  @override
+  String get characterFormNameEmpty => 'Write a name.';
+
+  @override
+  String get characterFormStrength => 'Strength';
+
+  @override
+  String get characterFormStrengthHelp => 'From 1 to 30: used to work out how much you can carry.';
+
+  @override
+  String get characterFormStrengthDown => 'Lower Strength';
+
+  @override
+  String get characterFormStrengthUp => 'Raise Strength';
+
+  @override
+  String get characterFormSize => 'Size';
+
+  @override
+  String get characterFormCreate => 'Create';
+
+  @override
+  String get characterFormSave => 'Save';
+
+  @override
+  String get characterEdit => 'Edit';
+
+  @override
+  String get characterDelete => 'Delete';
+
+  @override
+  String characterDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get characterDeleteBody => 'The character and their whole inventory will disappear from all your devices. This can\'t be undone.';
+
+  @override
+  String get characterNotFound => 'This character is gone: maybe it was deleted on another device.';
+
+  @override
+  String get characterNewerVersion => 'This character was saved by a newer version of AtlasLantern: you can look at it, but update the app to change it.';
+
+  @override
+  String get characterLoadError => 'I can\'t read your characters. Check your connection and reopen the page.';
+
+  @override
+  String get characterSheetSoon => 'For now the sheet has name, Strength, size, purse and inventory. Classes, hit points and level will come in the next stages.';
+
+  @override
+  String get characterMoreActions => 'More actions';
+
+  @override
+  String characterUnsavedBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes not saved online: tap to decide',
+      one: '1 change not saved online: tap to decide',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get characterSectionBase => 'Character details';
+
+  @override
+  String get charactersGuide1 => 'This is the Tavern, where your characters live. Tap \"New character\": a name, Strength and size are enough to start.';
+
+  @override
+  String get charactersGuide2 => 'Tap a character to open their sheet, with purse and inventory. You can have up to 20, even without a connection.';
+
+  @override
+  String commonNumberRange(int min, int max) {
+    return 'Write a whole number from $min to $max.';
+  }
+
+  @override
+  String get characterSheetGuide1 => 'This is the character sheet. \"Edit\" changes name, Strength and size; the bin at the top deletes the character, after asking you first.';
+
+  @override
+  String get faqQ41 => 'How do I create a character?';
+
+  @override
+  String get faqA41 => 'Open the Tavern (Characters) and tap \"New character\": write the name, choose Strength (1 to 30, with − and + or by tapping the number) and size, then \"Create\". Their sheet opens. You can have up to 20 characters; from the sheet you change them with \"Edit\" or delete them with the bin. It also works offline: changes are saved online as soon as the network is back. If the server refuses one, \"Change not saved\" appears: you can retry or let it go.';
 }

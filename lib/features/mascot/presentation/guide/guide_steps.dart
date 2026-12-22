@@ -21,6 +21,8 @@ class GuideStep {
 /// Id delle guide delle pagine (stabili: si salvano come "già viste").
 abstract final class PageGuides {
   static const library = 'library';
+  static const characters = 'characters';
+  static const characterSheet = 'character-sheet';
 }
 
 /// Id degli elementi evidenziati (uguali nei GuideTarget delle pagine).
@@ -30,6 +32,8 @@ abstract final class GuideTargets {
   static const librarySearch = 'library-search';
   static const libraryGrid = 'library-grid';
   static const homeContinue = 'home-continue';
+  static const charactersNew = 'characters-new';
+  static const charactersList = 'characters-list';
 
   /// Voce [index] della navigazione principale (3 = Biblioteca, 4 = Torre).
   static String nav(int index) => 'nav-$index';
@@ -52,10 +56,17 @@ final List<GuideStep> startGuideSteps = [
   GuideStep(LucienMood.ghigno, (l) => l.guideStep4),
 ];
 
-/// Guide delle pagine (per ora solo la Biblioteca; le altre arriveranno).
+/// Guide delle pagine (Biblioteca; Taverna e scheda del personaggio da F5.3).
 final Map<String, List<GuideStep>> pageGuideSteps = {
   PageGuides.library: [
     GuideStep(LucienMoods.library, (l) => l.libraryGuide1, targets: [GuideTargets.librarySearch]),
     GuideStep(LucienMoods.study, (l) => l.libraryGuide2, targets: [GuideTargets.libraryGrid]),
+  ],
+  PageGuides.characters: [
+    GuideStep(LucienMood.indica, (l) => l.charactersGuide1, targets: [GuideTargets.charactersNew]),
+    GuideStep(LucienMood.saluta, (l) => l.charactersGuide2, targets: [GuideTargets.charactersList]),
+  ],
+  PageGuides.characterSheet: [
+    GuideStep(LucienMood.indica, (l) => l.characterSheetGuide1),
   ],
 };

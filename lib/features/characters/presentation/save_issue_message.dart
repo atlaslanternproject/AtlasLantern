@@ -3,7 +3,8 @@
 // dispositivo. Scelte: "Riprova" (la rimanda: monete e quantità come differenza, quindi
 // non si contano due volte), "Lascia stare" (la toglie dall'elenco), tocco fuori = decide
 // dopo (resta nell'elenco e l'uscita continua ad avvisare). Lo mostreranno le pagine dei
-// personaggi (F5.3) quando arriva un nuovo elemento in saveIssuesProvider.
+// personaggi (F5.3) quando arriva un nuovo elemento in saveIssuesProvider
+// (save_issue_watcher.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -49,5 +50,8 @@ Future<void> showSaveIssue(BuildContext context, WidgetRef ref, SaveIssue issue)
   if (choice == null) return; // deciderà dopo: resta nell'elenco
   await issues.remove(issue);
   // Se fallisce ancora, il salvataggio registra un avviso nuovo: non si perde.
-  if (choice == _Choice.retry) await saver.save(issue.before, issue.after);
+  if (choice == _Choice.retry) {
+    // Creazione non salvata (F5.3): si riscrive tutto il personaggio.
+    await (issue.isNew ? saver.create(issue.after) : saver.save(issue.before, issue.after));
+  }
 }

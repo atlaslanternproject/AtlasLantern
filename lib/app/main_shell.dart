@@ -17,6 +17,9 @@ import 'app_routes.dart';
 /// Posizione di "Impostazioni" nella navigazione (atlas_nav_destinations.dart).
 const int settingsNavIndex = 4;
 
+/// Posizione di "Personaggi" (F5.3: la scheda del personaggio resta evidenziata lì).
+const int charactersNavIndex = 1;
+
 /// Posizione di "Compendio" (Q11-3: le sue pagine restano evidenziate lì).
 const int compendiumNavIndex = 3;
 
@@ -48,6 +51,8 @@ class MainShell extends ConsumerWidget {
       ? settingsNavIndex
       : location.startsWith(AppRoutes.compendium)
       ? compendiumNavIndex
+      : location.startsWith(AppRoutes.characters)
+      ? charactersNavIndex
       : chosen;
 
   @override

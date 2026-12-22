@@ -2827,4 +2827,138 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get characterSaveDiscard => 'Lascia stare';
+
+  @override
+  String get characterNew => 'Nuovo personaggio';
+
+  @override
+  String characterCount(int count, int max) {
+    return '$count di $max personaggi';
+  }
+
+  @override
+  String characterLimitReached(int max) {
+    return 'Hai già $max personaggi, il massimo. Per crearne uno nuovo eliminane uno.';
+  }
+
+  @override
+  String get characterEmptyTitle => 'La Taverna è ancora vuota';
+
+  @override
+  String get characterEmptyBody => 'Crea il tuo primo personaggio. Per ora ha nome, Forza, taglia, borsa e inventario: il resto della scheda arriverà con le prossime tappe.';
+
+  @override
+  String characterSummary(int strength, String size) {
+    return 'Forza $strength · $size';
+  }
+
+  @override
+  String characterSize(String size) {
+    String _temp0 = intl.Intl.selectLogic(
+      size,
+      {
+        'tiny': 'Minuscola',
+        'small': 'Piccola',
+        'medium': 'Media',
+        'large': 'Grande',
+        'huge': 'Enorme',
+        'gargantuan': 'Mastodontica',
+        'other': 'Media',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get characterFormEditTitle => 'Modifica personaggio';
+
+  @override
+  String get characterFormName => 'Nome del personaggio';
+
+  @override
+  String get characterFormNameEmpty => 'Scrivi un nome.';
+
+  @override
+  String get characterFormStrength => 'Forza';
+
+  @override
+  String get characterFormStrengthHelp => 'Da 1 a 30: serve a calcolare quanto puoi portare.';
+
+  @override
+  String get characterFormStrengthDown => 'Diminuisci la Forza';
+
+  @override
+  String get characterFormStrengthUp => 'Aumenta la Forza';
+
+  @override
+  String get characterFormSize => 'Taglia';
+
+  @override
+  String get characterFormCreate => 'Crea';
+
+  @override
+  String get characterFormSave => 'Salva';
+
+  @override
+  String get characterEdit => 'Modifica';
+
+  @override
+  String get characterDelete => 'Elimina';
+
+  @override
+  String characterDeleteTitle(String name) {
+    return 'Eliminare $name?';
+  }
+
+  @override
+  String get characterDeleteBody => 'Il personaggio e tutto il suo inventario spariranno da tutti i tuoi dispositivi. Non si può annullare.';
+
+  @override
+  String get characterNotFound => 'Questo personaggio non c\'è più: forse è stato eliminato su un altro dispositivo.';
+
+  @override
+  String get characterNewerVersion => 'Questo personaggio è stato salvato da una versione più nuova di AtlasLantern: puoi guardarlo, ma per modificarlo aggiorna l\'app.';
+
+  @override
+  String get characterLoadError => 'Non riesco a leggere i personaggi. Controlla la connessione e riapri la pagina.';
+
+  @override
+  String get characterSheetSoon => 'Per ora la scheda ha nome, Forza, taglia, borsa e inventario. Classi, punti ferita e livello arriveranno con le prossime tappe.';
+
+  @override
+  String get characterMoreActions => 'Altre azioni';
+
+  @override
+  String characterUnsavedBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modifiche non salvate online: tocca per decidere',
+      one: '1 modifica non salvata online: tocca per decidere',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get characterSectionBase => 'Dati del personaggio';
+
+  @override
+  String get charactersGuide1 => 'Questa è la Taverna, dove vivono i tuoi personaggi. Tocca \"Nuovo personaggio\": nome, Forza e taglia bastano per iniziare.';
+
+  @override
+  String get charactersGuide2 => 'Tocca un personaggio per aprire la sua scheda, con borsa e inventario. Puoi averne fino a 20, anche senza connessione.';
+
+  @override
+  String commonNumberRange(int min, int max) {
+    return 'Scrivi un numero intero da $min a $max.';
+  }
+
+  @override
+  String get characterSheetGuide1 => 'Questa è la scheda del personaggio. Con \"Modifica\" cambi nome, Forza e taglia; il cestino in alto lo elimina, dopo averti chiesto conferma.';
+
+  @override
+  String get faqQ41 => 'Come creo un personaggio?';
+
+  @override
+  String get faqA41 => 'Apri la Taverna (Personaggi) e tocca \"Nuovo personaggio\": scrivi il nome, scegli la Forza (da 1 a 30, con − e + o toccando il numero) e la taglia, poi \"Crea\". Si apre la sua scheda. Puoi avere fino a 20 personaggi; dalla scheda li modifichi con \"Modifica\" o li elimini con il cestino. Funziona anche senza connessione: le modifiche vengono salvate online appena torna la rete. Se il server ne rifiuta una, compare \"Modifica non salvata\": puoi riprovare o lasciarla stare.';
 }

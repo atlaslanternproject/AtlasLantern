@@ -1411,3 +1411,11 @@ Fondamenta e regole (v0.69.0–v0.71.0)
 3. Sito aperto in due schede: nessun errore; esci da una, chiudi l'altra, riapri il sito: si apre normalmente.
 4. Elimina account senza rete: "Serve la connessione…", account e dati intatti (non serve eliminarlo davvero).
 5. Esporta i miei dati: nel file c'è "characters": [] e tutto il resto come prima.
+
+## MODALITÀ NOTTE (22/12/2026): F5.3 → F5.7 senza fermarsi, con l'ok del proprietario a pubblicare solo su Hosting
+Regole della notte: un passo alla volta su `tappa-f5-inventario`; a fine passo analisi, test, versione, Novità, commit, push, PROGRESS e Hosting; dubbi → strada più semplice + DA-CONFERMARE; MAI main, regole Firestore/Storage o funzioni. Se la chat si interrompe: ripartire dall'ultimo passo segnato qui sotto.
+
+### F5.3 — Taverna dei personaggi (v0.77.0+109)
+- Valutazione: esistevano modello, salvataggio con avviso, regole pubblicate (F5.1–F5.2), card delle impostazioni, pop-up comune, guida di Lucien per pagina → **riusati**. Nuovi moduli condivisi: `core/widgets/inputs/atlas_number_stepper.dart` (− numero +) e `atlas_number_popup.dart` (scrivi un numero), che useranno anche borsa e quantità; `AtlasTextField` con `inputFormatters`/`onSubmitted` facoltativi (senza, identico). Tocca: Home (scheda 1 = Taverna), router (`/characters/<id>`), cornice (voce evidenziata), guide di Lucien. Test: `test/characters/characters_page_test.dart` (10) con un Firestore finto (`page_harness.dart`).
+- Fatto: Taverna (`characters_page.dart`) con "Nuovo personaggio", "N di 20", carte in ordine di nome, Lucien se vuota; pop-up nome/Forza/taglia (`character_form_popup.dart`, Forza 1–30 REG001, taglie SRD); scheda (`character_sheet_page.dart`) con "Modifica", cestino con Lucien serio, avviso se il personaggio non c'è più o viene da una versione più nuova (solo lettura). Elenco dal vivo `watchAll` (pulisce gli avanzi di due dispositivi), eliminazione di un personaggio, creazione con avviso se rifiutata (`SaveIssue.isNew`, "Riprova" la ricrea). Avviso "Modifica non salvata": pop-up dalla pagina in primo piano (una volta per sessione) + riga "N modifiche non salvate online" finché restano. FAQ 41. Guide di Lucien: Taverna (2 passi) e scheda (1 passo).
+- Controlli: analyze pulito, 618 test passati (Lucien compreso).
