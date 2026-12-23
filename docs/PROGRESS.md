@@ -1661,3 +1661,15 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
   - Test per tutte e 7 le dotazioni.
 - **Icona delle lingue**: LNG000 (tua) e la sua versione chiara, scelta in `entry_icon.dart` per tutte le LNG001–019. Nessuna icona chiara esistente cambiata. Foto controllate in scuro e chiaro (Revisione e carta della lingua). ICONE.md sezione I: FATTO.
 - **Controlli**: `flutter analyze` pulito, `flutter test` 718 superati (Lucien compreso), compendio `--check` superato, `git diff --check` pulito.
+- **Pubblicata su Hosting** il 24/12/2026, dopo la prova in Chrome sul computer (30/30). Controllo sul sito vero 22/22:
+  - versione 0.87.0+125;
+  - da ospite Biblioteca 339/182/129, con le 26 voci approvate e visibili;
+  - nei pacchetti pubblicati solo voci `srd52` (nessun contenuto privato);
+  - icona LNG000 scura e chiara; senza rete tutto a posto.
+- **Prove da fare**:
+  1. Da ospite: Biblioteca > Regole, cerca "Nanico": icona della lingua, Tiro su 1d12 3–4.
+  2. Da ospite: Oggetti, filtro Categoria "Dotazione": 7 voci.
+  3. "Aggiungi all'inventario" sulla dotazione da esploratore: il messaggio dice "10 × Razioni addosso"; nello zaino restano 30 lb.
+  4. Stessa prova con l'intrattenitore: razioni e costumi addosso. Con il diplomatico tutto nel forziere, nessuna frase in più.
+  5. Revisione, filtro "Lingua" con "Approvate": 19 voci con l'icona, in tema scuro e chiaro.
+  6. Modalità aereo: Regole e Revisione si aprono con l'icona delle lingue.
