@@ -1,0 +1,21 @@
+{
+ "id": "ARM005",
+ "slug": "armor.chain_shirt",
+ "type": "armor",
+ "source": "srd52",
+ "data": {
+  "category": "armor",
+  "armorCategory": "medium",
+  "acBase": 13,
+  "addDex": true,
+  "dexMax": 2,
+  "stealthDisadvantage": false,
+  "donMinutes": 5,
+  "doffMinutes": 1,
+  "priceCp": 5000,
+  "weightLb": 20,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

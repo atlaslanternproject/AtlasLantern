@@ -1,0 +1,21 @@
+{
+ "id": "ARM012",
+ "slug": "armor.plate_armor",
+ "type": "armor",
+ "source": "srd52",
+ "data": {
+  "category": "armor",
+  "armorCategory": "heavy",
+  "acBase": 18,
+  "addDex": false,
+  "strengthMin": 15,
+  "stealthDisadvantage": true,
+  "donMinutes": 10,
+  "doffMinutes": 5,
+  "priceCp": 150000,
+  "weightLb": 65,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

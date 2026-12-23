@@ -1,0 +1,21 @@
+{
+ "id": "ARM007",
+ "slug": "armor.breastplate",
+ "type": "armor",
+ "source": "srd52",
+ "data": {
+  "category": "armor",
+  "armorCategory": "medium",
+  "acBase": 14,
+  "addDex": true,
+  "dexMax": 2,
+  "stealthDisadvantage": false,
+  "donMinutes": 5,
+  "doffMinutes": 1,
+  "priceCp": 40000,
+  "weightLb": 20,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

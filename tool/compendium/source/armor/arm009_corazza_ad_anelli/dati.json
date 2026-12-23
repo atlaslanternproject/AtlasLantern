@@ -1,0 +1,20 @@
+{
+ "id": "ARM009",
+ "slug": "armor.ring_mail",
+ "type": "armor",
+ "source": "srd52",
+ "data": {
+  "category": "armor",
+  "armorCategory": "heavy",
+  "acBase": 14,
+  "addDex": false,
+  "stealthDisadvantage": true,
+  "donMinutes": 10,
+  "doffMinutes": 5,
+  "priceCp": 3000,
+  "weightLb": 40,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

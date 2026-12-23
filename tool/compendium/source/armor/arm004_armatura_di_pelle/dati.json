@@ -1,0 +1,21 @@
+{
+ "id": "ARM004",
+ "slug": "armor.hide_armor",
+ "type": "armor",
+ "source": "srd52",
+ "data": {
+  "category": "armor",
+  "armorCategory": "medium",
+  "acBase": 12,
+  "addDex": true,
+  "dexMax": 2,
+  "stealthDisadvantage": false,
+  "donMinutes": 5,
+  "doffMinutes": 1,
+  "priceCp": 1000,
+  "weightLb": 12,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

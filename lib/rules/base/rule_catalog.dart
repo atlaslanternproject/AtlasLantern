@@ -48,6 +48,11 @@ import '../equipaggiamento/reg042_gittata.dart';
 import '../equipaggiamento/reg043_munizioni.dart';
 import '../equipaggiamento/reg044_ricarica.dart';
 import '../equipaggiamento/reg045_padronanze.dart';
+import '../equipaggiamento/reg046_classe_armatura.dart';
+import '../equipaggiamento/reg047_forza_armatura.dart';
+import '../equipaggiamento/reg048_furtivita_armatura.dart';
+import '../equipaggiamento/reg049_addestramento_armature.dart';
+import '../equipaggiamento/reg050_indossare_armature.dart';
 
 const List<RuleInfo> allRules = [
   reg001Info,
@@ -95,4 +100,9 @@ const List<RuleInfo> allRules = [
   reg043Info,
   reg044Info,
   reg045Info,
+  reg046Info,
+  reg047Info,
+  reg048Info,
+  reg049Info,
+  reg050Info,
 ];

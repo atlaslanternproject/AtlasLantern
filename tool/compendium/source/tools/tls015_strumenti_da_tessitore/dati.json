@@ -16,6 +16,7 @@
   "consumable": false,
   "attunement": false,
   "crafts": [
+   "ARM001",
    "OBJ023",
    "OBJ049",
    "OBJ024",
@@ -30,6 +31,7 @@
   ]
  },
  "links": [
+  "ARM001",
   "OBJ023",
   "OBJ049",
   "OBJ024",

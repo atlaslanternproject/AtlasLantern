@@ -1,0 +1,21 @@
+{
+ "id": "ARM008",
+ "slug": "armor.half_plate_armor",
+ "type": "armor",
+ "source": "srd52",
+ "data": {
+  "category": "armor",
+  "armorCategory": "medium",
+  "acBase": 15,
+  "addDex": true,
+  "dexMax": 2,
+  "stealthDisadvantage": true,
+  "donMinutes": 5,
+  "doffMinutes": 1,
+  "priceCp": 75000,
+  "weightLb": 40,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

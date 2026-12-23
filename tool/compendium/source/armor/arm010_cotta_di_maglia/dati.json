@@ -1,0 +1,21 @@
+{
+ "id": "ARM010",
+ "slug": "armor.chain_mail",
+ "type": "armor",
+ "source": "srd52",
+ "data": {
+  "category": "armor",
+  "armorCategory": "heavy",
+  "acBase": 16,
+  "addDex": false,
+  "strengthMin": 13,
+  "stealthDisadvantage": true,
+  "donMinutes": 10,
+  "doffMinutes": 5,
+  "priceCp": 7500,
+  "weightLb": 55,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}
