@@ -17,9 +17,16 @@ const List<String> inventoryTypes = ['item', 'tool', 'weapon', 'armor'];
 
 bool isInventoryItem(CompendiumEntry e) => inventoryTypes.contains(e.type);
 
-/// Categorie nel filtro e nell'ordine: quelle degli oggetti, poi strumenti, armi,
-/// armature (data.category = 'tool', 'weapon', 'armor'; senza colore di cornice).
-const List<String> itemFilterCategories = [...itemCategoryCodes, 'tool', 'weapon', 'armor'];
+/// Categorie nel filtro e nell'ordine: quelle degli oggetti, poi dotazioni (24/12/2026),
+/// strumenti, armi, armature (data.category = 'pack', 'tool', 'weapon', 'armor'; senza
+/// colore di cornice).
+const List<String> itemFilterCategories = [...itemCategoryCodes, packCategory, 'tool', 'weapon', 'armor'];
+
+/// Categoria delle dotazioni (OBJ029–035): data.contents = [{id, count}], il primo è il
+/// contenitore in cui va tutto il resto ("Aggiungi all'inventario").
+const String packCategory = 'pack';
+
+bool isPack(CompendiumEntry e) => e.type == 'item' && e.data['category'] == packCategory;
 
 /// Rarità degli oggetti magici, dalla più comune (codici stabili = data.rarity).
 const List<String> itemRarityCodes = ['common', 'uncommon', 'rare', 'veryRare', 'legendary', 'artifact'];

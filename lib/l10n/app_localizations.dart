@@ -2738,7 +2738,7 @@ abstract class AppLocalizations {
   /// No description provided for @compTypeName.
   ///
   /// In en, this message translates to:
-  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} other{{type}}}'**
+  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} other{{type}}}'**
   String compTypeName(String type);
 
   /// No description provided for @ruleAbilityName.
@@ -2774,7 +2774,7 @@ abstract class AppLocalizations {
   /// No description provided for @compItemCategory.
   ///
   /// In en, this message translates to:
-  /// **'{category, select, container{Container} light{Light and fire} consumable{Consumable} focus{Spellcasting focus} utility{Gear} camp{Clothes and camp} tool{Tool} weapon{Weapon} armor{Armor} other{Item}}'**
+  /// **'{category, select, container{Container} light{Light and fire} consumable{Consumable} focus{Spellcasting focus} utility{Gear} camp{Clothes and camp} pack{Equipment pack} tool{Tool} weapon{Weapon} armor{Armor} other{Item}}'**
   String compItemCategory(String category);
 
   /// No description provided for @compItemRarity.
@@ -6028,6 +6028,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The app converts the English book\'s feet into metres (25 feet = 7.5 m), like every distance. The Italian SRD table says 7 m: the official text stays, the calculation follows the original. You can switch to feet in Settings > Gameplay.'**
   String get faqA54;
+
+  /// No description provided for @compPackContents.
+  ///
+  /// In en, this message translates to:
+  /// **'Contents'**
+  String get compPackContents;
+
+  /// No description provided for @compPackItem.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} × {name}'**
+  String compPackItem(int count, String name);
+
+  /// No description provided for @compLanguageRarityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get compLanguageRarityLabel;
+
+  /// No description provided for @compLanguageRarity.
+  ///
+  /// In en, this message translates to:
+  /// **'{rarity, select, standard{Standard language} rare{Rare language} other{{rarity}}}'**
+  String compLanguageRarity(String rarity);
+
+  /// No description provided for @compLanguageRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'1d12 roll'**
+  String get compLanguageRoll;
+
+  /// No description provided for @inventoryPackNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You get {container} with all the pack\'s contents inside.'**
+  String inventoryPackNote(String container);
+
+  /// No description provided for @faqQ55.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens when I add an equipment pack to the inventory?'**
+  String get faqQ55;
+
+  /// No description provided for @faqA55.
+  ///
+  /// In en, this message translates to:
+  /// **'You get its container (the backpack, or the chest for the diplomat\'s pack) with all the items inside, each with its quantity. The pack is not a separate item, so the weight is not counted twice. If the backpack goes over its capacity the sheet warns you, but the DM decides.'**
+  String get faqA55;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

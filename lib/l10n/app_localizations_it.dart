@@ -1437,6 +1437,7 @@ class AppLocalizationsIt extends AppLocalizations {
         'weapon_property': 'Proprietà delle armi',
         'weapon_mastery': 'Padronanza delle armi',
         'armor': 'Armatura',
+        'language': 'Lingua',
         'other': '$type',
       },
     );
@@ -1510,6 +1511,7 @@ class AppLocalizationsIt extends AppLocalizations {
         'focus': 'Focus da incantatore',
         'utility': 'Attrezzatura',
         'camp': 'Vestiti e campo',
+        'pack': 'Dotazione',
         'tool': 'Strumento',
         'weapon': 'Arma',
         'armor': 'Armatura',
@@ -3526,4 +3528,42 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA54 => 'L\'app calcola i metri dai piedi del manuale inglese (25 piedi = 7,5 m), come per tutte le distanze. La tabella italiana dell\'SRD scrive 7 m: il testo resta quello ufficiale, il calcolo segue l\'originale. Puoi passare ai piedi in Impostazioni > Gameplay.';
+
+  @override
+  String get compPackContents => 'Contenuto';
+
+  @override
+  String compPackItem(int count, String name) {
+    return '$count × $name';
+  }
+
+  @override
+  String get compLanguageRarityLabel => 'Tipo';
+
+  @override
+  String compLanguageRarity(String rarity) {
+    String _temp0 = intl.Intl.selectLogic(
+      rarity,
+      {
+        'standard': 'Lingua standard',
+        'rare': 'Lingua rara',
+        'other': '$rarity',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compLanguageRoll => 'Tiro su 1d12';
+
+  @override
+  String inventoryPackNote(String container) {
+    return 'Arriva $container con dentro tutto il contenuto della dotazione.';
+  }
+
+  @override
+  String get faqQ55 => 'Cosa succede se aggiungo una dotazione all\'inventario?';
+
+  @override
+  String get faqA55 => 'Arriva il suo contenitore (lo zaino, o il forziere per la dotazione da diplomatico) con dentro tutti gli oggetti, ognuno con la sua quantità. La dotazione non diventa un oggetto a parte, così il peso non si conta due volte. Se lo zaino supera la sua capacità la scheda lo segnala, ma il DM decide.';
 }

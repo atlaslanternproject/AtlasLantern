@@ -17,7 +17,7 @@ uguali tra loro; codici confrontati con il vecchio elenco `risorse/database/csv`
 - **Compendio: nessuna icona mancante.** 520 voci SRD e i 52 incantesimi privati hanno tutti il file,
   scuro e chiaro. Nessuna immagine duplicata. I codici coincidono con il vecchio elenco da cui sono
   nate le icone (cambiano solo piccole differenze di nome, vedi C).
-- Le icone dell'interfaccia (B) e dei comandi della Biblioteca (E) sono FATTE il 22/12/2026; personaggi, inventario, ospiti ed equipaggiamento (F, G, H) il 23/12/2026. Restano aperti i **4 riquadri o gruppi del compendio** (A).
+- Le icone dell'interfaccia (B) e dei comandi della Biblioteca (E) sono FATTE il 22/12/2026; personaggi, inventario, ospiti ed equipaggiamento (F, G, H) il 23/12/2026. Restano aperti i **4 riquadri o gruppi del compendio** (A) e le **19 lingue** (I, 24/12/2026).
 - In 14 punti c'era **già una tua icona pronta** ma l'app usava un simbolo di sistema (D, ora usate).
 
 ## A. Compendio: icone generiche o imprecise
@@ -147,3 +147,33 @@ Dove servono: Biblioteca > Regole (carta, riga, carta aperta: `compendium/presen
 | WPM008 | Vessazione | Vex |
 
 Le regole nuove REG038–REG050 usano il libro di sistema, come tutte le altre (vedi ICO-A1).
+
+## I. Dotazioni e lingue (24/12/2026, branch `tappa-dotazioni-lingue`) — APERTA
+Le 7 **dotazioni** (OBJ029–035) **hanno già la loro icona**, scura e chiara (dal vecchio elenco). Nessuna icona è stata creata.
+Mancano le icone delle 19 **lingue** (nessun file `LNG*` in `assets/models/`). Oggi al loro posto c'è lo spazio vuoto, come per ogni voce senza icona.
+
+Dove servono: Biblioteca > Regole (carta, riga, carta aperta: `compendium/presentation/entry_icon.dart`) e Revisione. Formato: PNG 256×256 in `assets/models/items/` (poi `dart run tool/make_light_icons.dart assets/models/items assets/models/items_light`).
+
+| Codice | Nome italiano | Nome inglese |
+|---|---|---|
+| LNG001 | Comune | Common |
+| LNG002 | Draconico | Draconic |
+| LNG003 | Elfico | Elvish |
+| LNG004 | Gigante | Giant |
+| LNG005 | Gnomesco | Gnomish |
+| LNG006 | Goblin | Goblin |
+| LNG007 | Halfling | Halfling |
+| LNG008 | Lingua dei segni comune | Common Sign Language |
+| LNG009 | Nanico | Dwarvish |
+| LNG010 | Orchesco | Orc |
+| LNG011 | Abissale | Abyssal |
+| LNG012 | Celestiale | Celestial |
+| LNG013 | Druidico | Druidic |
+| LNG014 | Gergo delle profondità | Deep Speech |
+| LNG015 | Gergo ladresco | Thieves’ Cant |
+| LNG016 | Infernale | Infernal |
+| LNG017 | Primordiale | Primordial |
+| LNG018 | Silvano | Sylvan |
+| LNG019 | Sottocomune | Undercommon |
+
+In alternativa: un'**unica icona** "lingua" per tutte e 19 (basta dirlo e la uso per tutti i codici).

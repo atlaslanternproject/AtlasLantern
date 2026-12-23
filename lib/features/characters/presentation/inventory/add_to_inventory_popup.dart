@@ -3,10 +3,12 @@
 // (Addosso o uno dei suoi contenitori) e quanti pezzi (di partenza una confezione del
 // manuale: 20 frecce). "Aggiungi" lo mette nell'inventario (sommando a una riga uguale) e
 // dice cosa è stato fatto. Senza personaggi spiega di crearne uno nella Taverna.
+// Dotazione (24/12/2026): arriva il suo contenitore con dentro il contenuto (pack_actions.dart).
 // Contenitore troppo pieno o carico superato: solo avvisi nella scheda, mai blocchi.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../compendium/domain/compendium_entry.dart';
+import '../../../../compendium/domain/item_price.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
@@ -19,6 +21,7 @@ import '../../domain/character_limits.dart';
 import '../../domain/character_listing.dart';
 import '../../domain/inventory_actions.dart';
 import '../../domain/inventory_tree.dart';
+import '../../domain/pack_actions.dart';
 import '../../providers/character_providers.dart';
 import '../../providers/last_character_provider.dart';
 import '../sheet/sheet_edit.dart';
@@ -74,8 +77,13 @@ class _AddPopupState extends ConsumerState<_AddPopup> {
     final l10n = context.l10n;
     final lang = Localizations.localeOf(context).languageCode;
     final c = ref.read(characterListProvider).value?.byId(_characterId) ?? _character;
+    final lookup = ref.read(catalogLookupProvider);
     final after = applyCharacterChange(
-        ref, c, (c) => addFromCatalog(c, widget.entry, quantity: _quantity, containerId: _containerId));
+        ref,
+        c,
+        (c) => isPack(widget.entry)
+            ? addPackFromCatalog(c, widget.entry, lookup, quantity: _quantity, containerId: _containerId)
+            : addFromCatalog(c, widget.entry, quantity: _quantity, containerId: _containerId));
     if (after == null) {
       setState(() => _full = true);
       return;
@@ -93,6 +101,7 @@ class _AddPopupState extends ConsumerState<_AddPopup> {
     final label = AtlasText.optionTitle.copyWith(color: p.textPrimary);
     final c = _character;
     final containers = moveTargets(c, null, lookup);
+    final packBox = isPack(widget.entry) ? packContents(widget.entry).firstOrNull : null;
     if (_containerId != null && !containers.contains(_containerId)) _containerId = null;
     ChoiceChip chip(Key key, String text, bool selected, VoidCallback onTap) => ChoiceChip(
           key: key,
@@ -107,6 +116,12 @@ class _AddPopupState extends ConsumerState<_AddPopup> {
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (packBox != null)
+            Padding(
+              padding: const EdgeInsets.only(top: AtlasSpacing.sm),
+              child: Text(l10n.inventoryPackNote(lookup(packBox.$1)?.displayName(lang) ?? packBox.$1),
+                  style: AtlasText.subtitle.copyWith(color: p.textMuted)),
+            ),
           const SizedBox(height: AtlasSpacing.md),
           Text(l10n.inventoryAddCharacter, style: label),
           Wrap(spacing: AtlasSpacing.sm, children: [

@@ -1,7 +1,7 @@
 {
  "pack": "objects",
  "source": "srd52",
- "version": 8,
+ "version": 9,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -871,6 +871,543 @@
    },
    "links": [
     "OBJ059"
+   ]
+  },
+  {
+   "id": "OBJ029",
+   "slug": "item.dungeoneers_pack",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dotazione da avventuriero",
+    "en": "Dungeoneer’s Pack"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "pack",
+    "priceCp": 1200,
+    "weightLb": 55,
+    "consumable": false,
+    "attunement": false,
+    "contents": [
+     {
+      "id": "OBJ094",
+      "count": 1
+     },
+     {
+      "id": "OBJ091",
+      "count": 1
+     },
+     {
+      "id": "OBJ071",
+      "count": 1
+     },
+     {
+      "id": "OBJ063",
+      "count": 2
+     },
+     {
+      "id": "OBJ075",
+      "count": 10
+     },
+     {
+      "id": "OBJ025",
+      "count": 1
+     },
+     {
+      "id": "OBJ003",
+      "count": 1
+     },
+     {
+      "id": "OBJ090",
+      "count": 10
+     },
+     {
+      "id": "OBJ064",
+      "count": 1
+     }
+    ]
+   },
+   "text": {
+    "it": "Una dotazione da avventuriero contiene i seguenti oggetti: zaino, triboli, piede di porco, 2 ampolle di olio, 10 razioni giornaliere, corda, acciarino con pietra focaia, 10 torce e un otre.",
+    "en": "A Dungeoneer’s Pack contains the following items: Backpack, Caltrops, Crowbar, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin."
+   },
+   "links": [
+    "OBJ094",
+    "OBJ091",
+    "OBJ071",
+    "OBJ063",
+    "OBJ075",
+    "OBJ025",
+    "OBJ003",
+    "OBJ090",
+    "OBJ064"
+   ]
+  },
+  {
+   "id": "OBJ030",
+   "slug": "item.diplomats_pack",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dotazione da diplomatico",
+    "en": "Diplomat’s Pack"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "pack",
+    "priceCp": 3900,
+    "weightLb": 39,
+    "consumable": false,
+    "attunement": false,
+    "contents": [
+     {
+      "id": "OBJ047",
+      "count": 1
+     },
+     {
+      "id": "OBJ002",
+      "count": 1
+     },
+     {
+      "id": "OBJ050",
+      "count": 1
+     },
+     {
+      "id": "OBJ066",
+      "count": 5
+     },
+     {
+      "id": "OBJ051",
+      "count": 1
+     },
+     {
+      "id": "OBJ027",
+      "count": 2
+     },
+     {
+      "id": "OBJ063",
+      "count": 4
+     },
+     {
+      "id": "OBJ021",
+      "count": 5
+     },
+     {
+      "id": "OBJ070",
+      "count": 5
+     },
+     {
+      "id": "OBJ073",
+      "count": 1
+     },
+     {
+      "id": "OBJ003",
+      "count": 1
+     }
+    ]
+   },
+   "text": {
+    "it": "Una dotazione da diplomatico contiene i seguenti oggetti: forziere, abiti eleganti, inchiostro, 5 pennini, lampada, 2 custodie per mappe o pergamene, 4 ampolle di olio, 5 fogli di carta, 5 fogli di pergamena, profumo e acciarino con pietra focaia.",
+    "en": "A Diplomat’s Pack contains the following items: Chest, Fine Clothes, Ink, 5 Ink Pens, Lamp, 2 Map or Scroll Cases, 4 flasks of Oil, 5 sheets of Paper, 5 sheets of Parchment, Perfume, and Tinderbox."
+   },
+   "links": [
+    "OBJ047",
+    "OBJ002",
+    "OBJ050",
+    "OBJ066",
+    "OBJ051",
+    "OBJ027",
+    "OBJ063",
+    "OBJ021",
+    "OBJ070",
+    "OBJ073",
+    "OBJ003"
+   ]
+  },
+  {
+   "id": "OBJ031",
+   "slug": "item.explorers_pack",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dotazione da esploratore",
+    "en": "Explorer’s Pack"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "pack",
+    "priceCp": 1000,
+    "weightLb": 55,
+    "consumable": false,
+    "attunement": false,
+    "contents": [
+     {
+      "id": "OBJ094",
+      "count": 1
+     },
+     {
+      "id": "OBJ049",
+      "count": 1
+     },
+     {
+      "id": "OBJ063",
+      "count": 2
+     },
+     {
+      "id": "OBJ075",
+      "count": 10
+     },
+     {
+      "id": "OBJ025",
+      "count": 1
+     },
+     {
+      "id": "OBJ003",
+      "count": 1
+     },
+     {
+      "id": "OBJ090",
+      "count": 10
+     },
+     {
+      "id": "OBJ064",
+      "count": 1
+     }
+    ]
+   },
+   "text": {
+    "it": "Una dotazione da esploratore contiene i seguenti oggetti: zaino, giaciglio, 2 ampolle di olio, 10 razioni giornaliere, corda, acciarino con pietra focaia, 10 torce e un otre.",
+    "en": "An Explorer’s Pack contains the following items: Backpack, Bedroll, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin."
+   },
+   "links": [
+    "OBJ094",
+    "OBJ049",
+    "OBJ063",
+    "OBJ075",
+    "OBJ025",
+    "OBJ003",
+    "OBJ090",
+    "OBJ064"
+   ]
+  },
+  {
+   "id": "OBJ032",
+   "slug": "item.entertainers_pack",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dotazione da intrattenitore",
+    "en": "Entertainer’s Pack"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "pack",
+    "priceCp": 4000,
+    "weightLb": 58.5,
+    "consumable": false,
+    "attunement": false,
+    "contents": [
+     {
+      "id": "OBJ094",
+      "count": 1
+     },
+     {
+      "id": "OBJ049",
+      "count": 1
+     },
+     {
+      "id": "OBJ017",
+      "count": 1
+     },
+     {
+      "id": "OBJ052",
+      "count": 1
+     },
+     {
+      "id": "OBJ026",
+      "count": 3
+     },
+     {
+      "id": "OBJ086",
+      "count": 1
+     },
+     {
+      "id": "OBJ063",
+      "count": 8
+     },
+     {
+      "id": "OBJ075",
+      "count": 9
+     },
+     {
+      "id": "OBJ003",
+      "count": 1
+     },
+     {
+      "id": "OBJ064",
+      "count": 1
+     }
+    ]
+   },
+   "text": {
+    "it": "Una dotazione da intrattenitore contiene i seguenti i oggetti: zaino, giaciglio, campana, lanterna a lente sporgente, 3 costumi, specchio, 8 ampolle di olio, 9 razioni giornaliere e un otre.",
+    "en": "An Entertainer’s Pack contains the following items: Backpack, Bedroll, Bell, Bullseye Lantern, 3 Costumes, Mirror, 8 flasks of Oil, 9 days of Rations, Tinderbox, and Waterskin."
+   },
+   "links": [
+    "OBJ094",
+    "OBJ049",
+    "OBJ017",
+    "OBJ052",
+    "OBJ026",
+    "OBJ086",
+    "OBJ063",
+    "OBJ075",
+    "OBJ003",
+    "OBJ064"
+   ]
+  },
+  {
+   "id": "OBJ033",
+   "slug": "item.priests_pack",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dotazione da sacerdote",
+    "en": "Priest’s Pack"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "pack",
+    "priceCp": 3300,
+    "weightLb": 29,
+    "consumable": false,
+    "attunement": false,
+    "contents": [
+     {
+      "id": "OBJ094",
+      "count": 1
+     },
+     {
+      "id": "OBJ024",
+      "count": 1
+     },
+     {
+      "id": "OBJ005",
+      "count": 1
+     },
+     {
+      "id": "OBJ051",
+      "count": 1
+     },
+     {
+      "id": "OBJ075",
+      "count": 7
+     },
+     {
+      "id": "OBJ092",
+      "count": 1
+     },
+     {
+      "id": "OBJ003",
+      "count": 1
+     }
+    ]
+   },
+   "text": {
+    "it": "Una dotazione da sacerdote contiene i seguenti oggetti: zaino, coperta, acqua santa, lampada, 7 razioni giornaliere, tunica e acciarino con pietra focaia.",
+    "en": "A Priest’s Pack contains the following items: Backpack, Blanket, Holy Water, Lamp, 7 days of Rations, Robe, and Tinderbox."
+   },
+   "links": [
+    "OBJ094",
+    "OBJ024",
+    "OBJ005",
+    "OBJ051",
+    "OBJ075",
+    "OBJ092",
+    "OBJ003"
+   ]
+  },
+  {
+   "id": "OBJ034",
+   "slug": "item.burglars_pack",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dotazione da scassinatore",
+    "en": "Burglar’s Pack"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "pack",
+    "priceCp": 1600,
+    "weightLb": 42,
+    "consumable": false,
+    "attunement": false,
+    "contents": [
+     {
+      "id": "OBJ094",
+      "count": 1
+     },
+     {
+      "id": "OBJ081",
+      "count": 1
+     },
+     {
+      "id": "OBJ017",
+      "count": 1
+     },
+     {
+      "id": "OBJ018",
+      "count": 10
+     },
+     {
+      "id": "OBJ071",
+      "count": 1
+     },
+     {
+      "id": "OBJ053",
+      "count": 1
+     },
+     {
+      "id": "OBJ063",
+      "count": 7
+     },
+     {
+      "id": "OBJ075",
+      "count": 5
+     },
+     {
+      "id": "OBJ025",
+      "count": 1
+     },
+     {
+      "id": "OBJ003",
+      "count": 1
+     },
+     {
+      "id": "OBJ064",
+      "count": 1
+     }
+    ]
+   },
+   "text": {
+    "it": "Una dotazione da scassinatore comprende i seguenti oggetti: zaino, sfere metalliche, campana, 10 candele, piede di porco, lanterna schermabile, 7 ampolle di olio, 5 razioni giornaliere, corda, acciarino con pietra focaia e un otre.",
+    "en": "A Burglar’s Pack contains the following items: Backpack, Ball Bearings, Bell, 10 Candles, Crowbar, Hooded Lantern, 7 flasks of Oil, 5 days of Rations, Rope, Tinderbox, and Waterskin."
+   },
+   "links": [
+    "OBJ094",
+    "OBJ081",
+    "OBJ017",
+    "OBJ018",
+    "OBJ071",
+    "OBJ053",
+    "OBJ063",
+    "OBJ075",
+    "OBJ025",
+    "OBJ003",
+    "OBJ064"
+   ]
+  },
+  {
+   "id": "OBJ035",
+   "slug": "item.scholars_pack",
+   "type": "item",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dotazione da studioso",
+    "en": "Scholar’s Pack"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "pack",
+    "priceCp": 4000,
+    "weightLb": 22,
+    "consumable": false,
+    "attunement": false,
+    "contents": [
+     {
+      "id": "OBJ094",
+      "count": 1
+     },
+     {
+      "id": "OBJ055",
+      "count": 1
+     },
+     {
+      "id": "OBJ050",
+      "count": 1
+     },
+     {
+      "id": "OBJ066",
+      "count": 1
+     },
+     {
+      "id": "OBJ051",
+      "count": 1
+     },
+     {
+      "id": "OBJ063",
+      "count": 10
+     },
+     {
+      "id": "OBJ070",
+      "count": 10
+     },
+     {
+      "id": "OBJ003",
+      "count": 1
+     }
+    ]
+   },
+   "text": {
+    "it": "Una dotazione da studioso contiene i seguenti oggetti: zaino, libro, inchiostro, pennino, lampada, 10 ampolle di olio, 10 fogli di pergamena e acciarino con pietra focaia.",
+    "en": "A Scholar’s Pack contains the following items: Backpack, Book, Ink, Ink Pen, Lamp, 10 flasks of Oil, 10 sheets of Parchment, and Tinderbox."
+   },
+   "links": [
+    "OBJ094",
+    "OBJ055",
+    "OBJ050",
+    "OBJ066",
+    "OBJ051",
+    "OBJ063",
+    "OBJ070",
+    "OBJ003"
    ]
   },
   {

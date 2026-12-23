@@ -1,0 +1,11 @@
+{
+ "id": "LNG012",
+ "slug": "language.celestial",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "celestial",
+  "rarity": "rare"
+ },
+ "links": []
+}

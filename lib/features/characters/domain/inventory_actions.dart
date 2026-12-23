@@ -18,19 +18,21 @@ import 'item_ids.dart';
 import 'item_stats.dart';
 
 /// Aggiunge [quantity] pezzi dell'oggetto [original] della Biblioteca; senza [quantity]
-/// una confezione del manuale (20 frecce, 1 zaino).
+/// una confezione del manuale (20 frecce, 1 zaino). [newRow]: sempre una riga nuova, mai
+/// sommata a una uguale (il contenitore di una dotazione, 24/12/2026).
 Character addFromCatalog(
   Character c,
   CompendiumEntry original, {
   int? quantity,
   String? containerId,
+  bool newRow = false,
   Random? random, // solo nei test
 }) {
   final bundle = original.data['quantity'];
   quantity ??= bundle is num ? bundle.toInt() : 1;
   if (quantity < 1) throw StateError('quantità non valida: $quantity');
   final items = Map.of(c.play.items);
-  final same = items.entries.where((e) => _stackable(e.value, original.id, containerId)).firstOrNull;
+  final same = newRow ? null : items.entries.where((e) => _stackable(e.value, original.id, containerId)).firstOrNull;
   if (same != null) {
     final total = same.value.quantity + quantity;
     if (total > maxItemQuantity) throw StateError('troppi pezzi: $total');

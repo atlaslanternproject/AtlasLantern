@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.86.0",
+      "date": "2026-12-24",
+      "it": [
+        "Biblioteca: arrivano le 7 dotazioni (avventuriero, diplomatico, esploratore, intrattenitore, sacerdote, scassinatore, studioso) con il loro contenuto, e le 19 lingue dell'SRD (10 standard e 9 rare). Sono da approvare: per ora si vedono solo in Revisione.",
+        "Inventario: \"Aggiungi all'inventario\" su una dotazione mette lo zaino (o il forziere) con dentro i singoli oggetti; il peso si conta una volta sola."
+      ],
+      "en": [
+        "Library: the 7 equipment packs (dungeoneer's, diplomat's, explorer's, entertainer's, priest's, burglar's, scholar's) with their contents, and the 19 SRD languages (10 standard and 9 rare). They still need approval: for now they appear only in Review.",
+        "Inventory: \"Add to inventory\" on a pack adds the backpack (or the chest) with the single items inside; the weight is counted only once."
+      ]
+    },
+    {
       "version": "0.85.0",
       "date": "2026-12-23",
       "it": [

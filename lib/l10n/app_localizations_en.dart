@@ -1437,6 +1437,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'weapon_property': 'Weapon property',
         'weapon_mastery': 'Weapon mastery',
         'armor': 'Armor',
+        'language': 'Language',
         'other': '$type',
       },
     );
@@ -1510,6 +1511,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'focus': 'Spellcasting focus',
         'utility': 'Gear',
         'camp': 'Clothes and camp',
+        'pack': 'Equipment pack',
         'tool': 'Tool',
         'weapon': 'Weapon',
         'armor': 'Armor',
@@ -3526,4 +3528,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA54 => 'The app converts the English book\'s feet into metres (25 feet = 7.5 m), like every distance. The Italian SRD table says 7 m: the official text stays, the calculation follows the original. You can switch to feet in Settings > Gameplay.';
+
+  @override
+  String get compPackContents => 'Contents';
+
+  @override
+  String compPackItem(int count, String name) {
+    return '$count × $name';
+  }
+
+  @override
+  String get compLanguageRarityLabel => 'Type';
+
+  @override
+  String compLanguageRarity(String rarity) {
+    String _temp0 = intl.Intl.selectLogic(
+      rarity,
+      {
+        'standard': 'Standard language',
+        'rare': 'Rare language',
+        'other': '$rarity',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compLanguageRoll => '1d12 roll';
+
+  @override
+  String inventoryPackNote(String container) {
+    return 'You get $container with all the pack\'s contents inside.';
+  }
+
+  @override
+  String get faqQ55 => 'What happens when I add an equipment pack to the inventory?';
+
+  @override
+  String get faqA55 => 'You get its container (the backpack, or the chest for the diplomat\'s pack) with all the items inside, each with its quantity. The pack is not a separate item, so the weight is not counted twice. If the backpack goes over its capacity the sheet warns you, but the DM decides.';
 }

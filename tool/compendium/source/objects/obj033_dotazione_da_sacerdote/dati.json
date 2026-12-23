@@ -1,0 +1,52 @@
+{
+ "id": "OBJ033",
+ "slug": "item.priests_pack",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "pack",
+  "priceCp": 3300,
+  "weightLb": 29,
+  "consumable": false,
+  "attunement": false,
+  "contents": [
+   {
+    "id": "OBJ094",
+    "count": 1
+   },
+   {
+    "id": "OBJ024",
+    "count": 1
+   },
+   {
+    "id": "OBJ005",
+    "count": 1
+   },
+   {
+    "id": "OBJ051",
+    "count": 1
+   },
+   {
+    "id": "OBJ075",
+    "count": 7
+   },
+   {
+    "id": "OBJ092",
+    "count": 1
+   },
+   {
+    "id": "OBJ003",
+    "count": 1
+   }
+  ]
+ },
+ "links": [
+  "OBJ094",
+  "OBJ024",
+  "OBJ005",
+  "OBJ051",
+  "OBJ075",
+  "OBJ092",
+  "OBJ003"
+ ]
+}

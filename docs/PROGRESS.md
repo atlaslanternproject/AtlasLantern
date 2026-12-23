@@ -1623,3 +1623,27 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
   5. Scheda > Borsa: icona Cambio monete; contatore con − e + nuovi.
   6. Personaggi: pulsante Nuovo personaggio con l'icona nuova.
   7. Modalità aereo: Biblioteca e Oggetti si aprono con le icone.
+
+## Unione in main (24/12/2026)
+- Con l'ok del proprietario: `tappa-equipaggiamento` (v0.85.0, che contiene tutto `tappa-prima-apertura`) unita in `main` senza conflitti e inviata su GitHub. Prima: nessuna modifica non salvata, analisi pulita e 707 test superati. Branch non cancellati.
+- Foto della v0.85.0 spostate in `risorse/verifica_equipaggiamento` (fuori dal repository).
+
+## Dotazioni e lingue — branch `tappa-dotazioni-lingue` — v0.86.0+124
+- **Valutazione**:
+  - Esiste già? Le dotazioni avevano già i codici OBJ029–035 e le icone; le lingue i codici LNG001–019 nel vecchio database. Nessuna era nel compendio.
+  - Riuso: dotazioni come Oggetti (categoria nuova `pack`, stesse schede, filtri e Cerca); lingue come proprietà e padronanze (categoria Regole). "Aggiungi all'inventario" usa `addFromCatalog`, con una sola opzione nuova (`newRow`).
+  - Tocca: sorgenti del compendio, tipi e categorie (`pack_validator`, `compendium_category`, `item_price`, `review_logic`), schede (`pack_language_facts.dart`), inventario (`pack_actions.dart`, pop-up), test.
+- **Voci (SRD 5.2.1, IT ed EN ufficiali, da approvare)**: 7 dotazioni (OBJ029–035) e 19 lingue (LNG001–019: 10 standard, 9 rare), come le tabelle SRD. Nessun testo italiano mancante, nessuna voce approvata cambiata.
+- **Peso**: per tutte le dotazioni la somma del contenuto è uguale al peso della tabella inglese (controllo nel generatore e nei test).
+- **Inventario**: la dotazione porta il suo contenitore (zaino, o forziere per il diplomatico) con dentro gli oggetti. La dotazione non è una riga, quindi il peso si conta una volta sola.
+- **Dubbi e differenze**: DA-CONFERMARE 43 (pesi della tabella italiana, acciarino mancante nell'intrattenitore, zaino oltre 30 lb in 4 dotazioni, 2014 da verificare).
+- **Icone**: nessuna creata. Le dotazioni le avevano già; mancano le 19 lingue (ICONE.md, sezione I).
+- **Controlli**: `flutter analyze` pulito, `flutter test` superati, compendio `--check` superato, `git diff --check` pulito.
+- **Prove da fare**:
+  1. Revisione: filtro tipo "Lingua" (19 voci) e "Oggetto" con le 7 dotazioni da approvare.
+  2. Apri "Dotazione da scassinatore": prezzo 16 mo, peso 21 kg, Contenuto con "10 × Candela".
+  3. Apri "Nanico": Lingua standard, Tiro su 1d12 3–4.
+  4. Da utente (modalità sviluppatore): "Aggiungi all'inventario" sulla dotazione: arriva lo zaino con 10 righe dentro, carico +21 kg.
+  5. Stessa prova con la dotazione da diplomatico: tutto nel forziere.
+  6. Da ospite: Biblioteca sempre 339 / 175 / 110, nessuna dotazione né lingua.
+  7. In modalità aereo: Biblioteca e Revisione si aprono.

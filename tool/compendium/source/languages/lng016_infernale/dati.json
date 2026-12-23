@@ -1,0 +1,11 @@
+{
+ "id": "LNG016",
+ "slug": "language.infernal",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "infernal",
+  "rarity": "rare"
+ },
+ "links": []
+}

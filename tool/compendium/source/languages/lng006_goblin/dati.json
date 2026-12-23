@@ -1,0 +1,15 @@
+{
+ "id": "LNG006",
+ "slug": "language.goblin",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "goblin",
+  "rarity": "standard",
+  "roll": {
+   "min": 9,
+   "max": 9
+  }
+ },
+ "links": []
+}

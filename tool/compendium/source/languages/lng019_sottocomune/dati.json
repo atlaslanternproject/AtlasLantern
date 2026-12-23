@@ -1,0 +1,11 @@
+{
+ "id": "LNG019",
+ "slug": "language.undercommon",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "undercommon",
+  "rarity": "rare"
+ },
+ "links": []
+}

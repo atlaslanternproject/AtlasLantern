@@ -1,0 +1,15 @@
+{
+ "id": "LNG009",
+ "slug": "language.dwarvish",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "dwarvish",
+  "rarity": "standard",
+  "roll": {
+   "min": 3,
+   "max": 4
+  }
+ },
+ "links": []
+}

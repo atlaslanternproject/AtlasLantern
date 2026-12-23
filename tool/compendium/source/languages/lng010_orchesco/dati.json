@@ -1,0 +1,15 @@
+{
+ "id": "LNG010",
+ "slug": "language.orc",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "orc",
+  "rarity": "standard",
+  "roll": {
+   "min": 12,
+   "max": 12
+  }
+ },
+ "links": []
+}

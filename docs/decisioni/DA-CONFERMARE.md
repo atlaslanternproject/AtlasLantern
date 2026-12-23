@@ -589,3 +589,42 @@ Fonte: SRD 5.2.1 inglese pp. 89–94 e italiano pp. 101–107 (`risorse/database
 9. **Cornice colorata**: strumenti, armi e armature restano **senza colore di cornice**. I colori degli oggetti hanno già 6 categorie con contrasto controllato. Se li vuoi, va aggiunta una riga alla tabella di coerenza.
 10. **Proprietà e padronanze** stanno nella categoria **Regole** della Biblioteca, accanto ai tipi di danno. Armi, armature e strumenti stanno in **Oggetti**, con un filtro per categoria.
 11. **Scheda del personaggio**: non è cambiata (solo nome, Forza e taglia). Le regole REG038–REG050 sono pronte e provate, ma non sono collegate alla scheda.
+
+### 43. Dotazioni e lingue (24/12/2026, branch `tappa-dotazioni-lingue`) — DA CONFERMARE
+Fonte: SRD 5.2.1 inglese pp. 20, 95–97 e italiano pp. 22–23, 108–110 (`risorse/database/*_SRD_CC_v5.2.1.pdf`). Le 26 voci nuove sono **da approvare**: si vedono solo in Revisione, mai agli ospiti. Nel dubbio ho seguito l'SRD alla lettera.
+
+**Conteggi con le tabelle SRD.**
+- Dotazioni: **7** (tabella "Equipaggiamento d'avventura"). Avevano già i codici OBJ029–035 nel vecchio elenco e le icone, quindi le ho messe tra gli Oggetti con la categoria nuova **Dotazione**. Nessun doppione: nessuna dotazione c'era già.
+- Lingue: **10 standard + 9 rare = 19** (tabelle "Lingue standard" e "Lingue rare"). Codici LNG001–019 del vecchio database, nella categoria **Regole** come proprietà e padronanze. Non sono collegate al personaggio.
+- Testi italiani: presenti per tutte le 26 voci. Nessuno è tradotto da me.
+
+**Dati usati.**
+- Dotazione: prezzo e peso della tabella, più il **contenuto** collegato agli oggetti già approvati (`data.contents`, con le quantità). Per tutte e 7 il peso della tabella inglese è **esattamente la somma** del contenuto: il controllo è nel generatore e nel test.
+- Lingua: standard o rara; per le standard il risultato del **d12** della tabella (il Comune ha "—"). Testo della carta: il paragrafo dell'SRD sopra la tabella (l'SRD non descrive le singole lingue). Il Primordiale ha anche la nota sui dialetti.
+- **Non presi dal vecchio database**: l'"origine" delle lingue (es. "Nani") e l'ordine del d12. L'origine non è nell'SRD 5.2.1. Il d12 del vecchio file era in ordine alfabetico ed era diverso dall'SRD (es. Nanico 10–11 invece di 3–4).
+
+**Testo italiano diverso dall'inglese.** Ho seguito l'inglese e ho lasciato il testo italiano com'è.
+1. **Pesi della tabella italiana** (IT p. 108):
+   - scassinatore: IT 19 kg, EN 42 lb (= 21 kg);
+   - sacerdote: IT 14 kg, EN 29 lb (= 14,5 kg);
+   - intrattenitore: IT 29 kg, EN 58,5 lb (= 29,25 kg).
+   Uso l'inglese convertito (1 lb = 0,5 kg), come già deciso al punto 28 C. La somma degli oggetti dà l'inglese.
+2. **Intrattenitore senza acciarino** (IT p. 109): l'elenco italiano non ha "acciarino con pietra focaia", quello inglese (p. 96) sì ("Tinderbox"). Il contenuto segue l'inglese, così il peso torna a 58,5 lb. Nel testo italiano c'è anche un refuso dell'SRD ("i seguenti i oggetti"), lasciato com'è.
+3. **Nome**: "Dungeoneer's Pack" in italiano è "Dotazione da avventuriero" (già notato al punto 28 C).
+
+**Dubbi (decidi tu).**
+1. **Zaino troppo pieno.** Per l'SRD lo zaino porta 30 lb. In 4 dotazioni il contenuto pesa di più: avventuriero 50 lb, esploratore 50, intrattenitore 53,5, scassinatore 37. Così com'è, dopo "Aggiungi all'inventario" la scheda mostra l'avviso "contenitore troppo pieno" (solo un avviso, mai un blocco).
+   - Proposta A (fatta ora): tutto nello zaino, avviso visibile, il DM decide.
+   - Proposta B: nello zaino fino a 30 lb, il resto **addosso** (es. giaciglio e corda).
+2. **"Aggiungi all'inventario" su una dotazione.** Prima non c'era nessuna dotazione, quindi non funzionava in nessun altro modo. Ora arriva il contenitore (zaino, o il forziere per il diplomatico) come riga nuova con dentro i singoli oggetti. La dotazione non diventa una riga, così il peso si conta una volta sola. Con 2 dotazioni arrivano 2 zaini.
+3. **Sfere metalliche e candele.** Ho usato gli oggetti già approvati così come sono: 1 sacchetto di sfere metalliche, 10 candele.
+4. **Cornice**: le dotazioni restano senza colore di cornice, come strumenti, armi e armature (punto 42).
+
+**Differenze dal 2014.** Lato 2024: SRD 5.2.1, pagina indicata. Lato 2014: SRD 5.1. **Il PDF del 2014 non è in `risorse/database`**, quindi le righe sul 2014 sono DA VERIFICARE sul testo.
+- **Lingue** (p. 20):
+  - 2024: il Draconico è standard; c'è la Lingua dei segni comune; Druidico e Gergo ladresco sono lingue rare; c'è il tiro sul d12.
+  - 2014: il Draconico era "esotico"; non c'era la lingua dei segni; Druidico e Gergo ladresco erano solo privilegi di classe; le tabelle avevano "parlanti tipici" e "alfabeto" e non c'era il d12.
+- **Dotazioni** (p. 96):
+  - 2024: il contenuto cambia (es. avventuriero con triboli, piede di porco e olio; scassinatore con zaino, sfere metalliche e lanterna schermabile).
+  - 2014: c'erano chiodi da rocciatore e martello, che nell'SRD 5.2.1 non esistono più come oggetti.
+  - Prezzo del sacerdote: 2024 33 mo; 2014 19 mo.

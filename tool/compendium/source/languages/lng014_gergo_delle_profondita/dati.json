@@ -1,0 +1,11 @@
+{
+ "id": "LNG014",
+ "slug": "language.deep_speech",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "deep_speech",
+  "rarity": "rare"
+ },
+ "links": []
+}

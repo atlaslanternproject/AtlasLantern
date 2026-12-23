@@ -1,0 +1,67 @@
+{
+ "id": "OBJ032",
+ "slug": "item.entertainers_pack",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "pack",
+  "priceCp": 4000,
+  "weightLb": 58.5,
+  "consumable": false,
+  "attunement": false,
+  "contents": [
+   {
+    "id": "OBJ094",
+    "count": 1
+   },
+   {
+    "id": "OBJ049",
+    "count": 1
+   },
+   {
+    "id": "OBJ017",
+    "count": 1
+   },
+   {
+    "id": "OBJ052",
+    "count": 1
+   },
+   {
+    "id": "OBJ026",
+    "count": 3
+   },
+   {
+    "id": "OBJ086",
+    "count": 1
+   },
+   {
+    "id": "OBJ063",
+    "count": 8
+   },
+   {
+    "id": "OBJ075",
+    "count": 9
+   },
+   {
+    "id": "OBJ003",
+    "count": 1
+   },
+   {
+    "id": "OBJ064",
+    "count": 1
+   }
+  ]
+ },
+ "links": [
+  "OBJ094",
+  "OBJ049",
+  "OBJ017",
+  "OBJ052",
+  "OBJ026",
+  "OBJ086",
+  "OBJ063",
+  "OBJ075",
+  "OBJ003",
+  "OBJ064"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "id": "LNG017",
+ "slug": "language.primordial",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "primordial",
+  "rarity": "rare"
+ },
+ "links": []
+}

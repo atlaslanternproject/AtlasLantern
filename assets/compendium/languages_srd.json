@@ -1,0 +1,521 @@
+{
+ "pack": "languages",
+ "source": "srd52",
+ "version": 1,
+ "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+ "entries": [
+  {
+   "id": "LNG001",
+   "slug": "language.common",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Comune",
+    "en": "Common"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "common",
+    "rarity": "standard",
+    "roll": null,
+    "everyCharacter": true
+   },
+   "text": {
+    "it": "La tabella Lingue standard elenca le lingue più diffuse nell'ambientazione. Tutti i personaggi giocanti conoscono il Comune. Le altre lingue standard nacquero con i primi membri delle specie più importanti dell'ambientazione e da allora si sono ampiamente diffuse.",
+    "en": "The Standard Languages table lists languages that are widespread in the setting. Every player character knows Common. The other standard languages originated with the first members of the most prominent species in the setting and have since spread widely."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG002",
+   "slug": "language.draconic",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Draconico",
+    "en": "Draconic"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "draconic",
+    "rarity": "standard",
+    "roll": {
+     "min": 2,
+     "max": 2
+    }
+   },
+   "text": {
+    "it": "La tabella Lingue standard elenca le lingue più diffuse nell'ambientazione. Tutti i personaggi giocanti conoscono il Comune. Le altre lingue standard nacquero con i primi membri delle specie più importanti dell'ambientazione e da allora si sono ampiamente diffuse.",
+    "en": "The Standard Languages table lists languages that are widespread in the setting. Every player character knows Common. The other standard languages originated with the first members of the most prominent species in the setting and have since spread widely."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG003",
+   "slug": "language.elvish",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Elfico",
+    "en": "Elvish"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "elvish",
+    "rarity": "standard",
+    "roll": {
+     "min": 5,
+     "max": 6
+    }
+   },
+   "text": {
+    "it": "La tabella Lingue standard elenca le lingue più diffuse nell'ambientazione. Tutti i personaggi giocanti conoscono il Comune. Le altre lingue standard nacquero con i primi membri delle specie più importanti dell'ambientazione e da allora si sono ampiamente diffuse.",
+    "en": "The Standard Languages table lists languages that are widespread in the setting. Every player character knows Common. The other standard languages originated with the first members of the most prominent species in the setting and have since spread widely."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG004",
+   "slug": "language.giant",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Gigante",
+    "en": "Giant"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "giant",
+    "rarity": "standard",
+    "roll": {
+     "min": 7,
+     "max": 7
+    }
+   },
+   "text": {
+    "it": "La tabella Lingue standard elenca le lingue più diffuse nell'ambientazione. Tutti i personaggi giocanti conoscono il Comune. Le altre lingue standard nacquero con i primi membri delle specie più importanti dell'ambientazione e da allora si sono ampiamente diffuse.",
+    "en": "The Standard Languages table lists languages that are widespread in the setting. Every player character knows Common. The other standard languages originated with the first members of the most prominent species in the setting and have since spread widely."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG005",
+   "slug": "language.gnomish",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Gnomesco",
+    "en": "Gnomish"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "gnomish",
+    "rarity": "standard",
+    "roll": {
+     "min": 8,
+     "max": 8
+    }
+   },
+   "text": {
+    "it": "La tabella Lingue standard elenca le lingue più diffuse nell'ambientazione. Tutti i personaggi giocanti conoscono il Comune. Le altre lingue standard nacquero con i primi membri delle specie più importanti dell'ambientazione e da allora si sono ampiamente diffuse.",
+    "en": "The Standard Languages table lists languages that are widespread in the setting. Every player character knows Common. The other standard languages originated with the first members of the most prominent species in the setting and have since spread widely."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG006",
+   "slug": "language.goblin",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Goblin",
+    "en": "Goblin"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "goblin",
+    "rarity": "standard",
+    "roll": {
+     "min": 9,
+     "max": 9
+    }
+   },
+   "text": {
+    "it": "La tabella Lingue standard elenca le lingue più diffuse nell'ambientazione. Tutti i personaggi giocanti conoscono il Comune. Le altre lingue standard nacquero con i primi membri delle specie più importanti dell'ambientazione e da allora si sono ampiamente diffuse.",
+    "en": "The Standard Languages table lists languages that are widespread in the setting. Every player character knows Common. The other standard languages originated with the first members of the most prominent species in the setting and have since spread widely."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG007",
+   "slug": "language.halfling",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Halfling",
+    "en": "Halfling"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "halfling",
+    "rarity": "standard",
+    "roll": {
+     "min": 10,
+     "max": 11
+    }
+   },
+   "text": {
+    "it": "La tabella Lingue standard elenca le lingue più diffuse nell'ambientazione. Tutti i personaggi giocanti conoscono il Comune. Le altre lingue standard nacquero con i primi membri delle specie più importanti dell'ambientazione e da allora si sono ampiamente diffuse.",
+    "en": "The Standard Languages table lists languages that are widespread in the setting. Every player character knows Common. The other standard languages originated with the first members of the most prominent species in the setting and have since spread widely."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG008",
+   "slug": "language.common_sign_language",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Lingua dei segni comune",
+    "en": "Common Sign Language"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "common_sign_language",
+    "rarity": "standard",
+    "roll": {
+     "min": 1,
+     "max": 1
+    }
+   },
+   "text": {
+    "it": "La tabella Lingue standard elenca le lingue più diffuse nell'ambientazione. Tutti i personaggi giocanti conoscono il Comune. Le altre lingue standard nacquero con i primi membri delle specie più importanti dell'ambientazione e da allora si sono ampiamente diffuse.",
+    "en": "The Standard Languages table lists languages that are widespread in the setting. Every player character knows Common. The other standard languages originated with the first members of the most prominent species in the setting and have since spread widely."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG009",
+   "slug": "language.dwarvish",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Nanico",
+    "en": "Dwarvish"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "dwarvish",
+    "rarity": "standard",
+    "roll": {
+     "min": 3,
+     "max": 4
+    }
+   },
+   "text": {
+    "it": "La tabella Lingue standard elenca le lingue più diffuse nell'ambientazione. Tutti i personaggi giocanti conoscono il Comune. Le altre lingue standard nacquero con i primi membri delle specie più importanti dell'ambientazione e da allora si sono ampiamente diffuse.",
+    "en": "The Standard Languages table lists languages that are widespread in the setting. Every player character knows Common. The other standard languages originated with the first members of the most prominent species in the setting and have since spread widely."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG010",
+   "slug": "language.orc",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Orchesco",
+    "en": "Orc"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "orc",
+    "rarity": "standard",
+    "roll": {
+     "min": 12,
+     "max": 12
+    }
+   },
+   "text": {
+    "it": "La tabella Lingue standard elenca le lingue più diffuse nell'ambientazione. Tutti i personaggi giocanti conoscono il Comune. Le altre lingue standard nacquero con i primi membri delle specie più importanti dell'ambientazione e da allora si sono ampiamente diffuse.",
+    "en": "The Standard Languages table lists languages that are widespread in the setting. Every player character knows Common. The other standard languages originated with the first members of the most prominent species in the setting and have since spread widely."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG011",
+   "slug": "language.abyssal",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Abissale",
+    "en": "Abyssal"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "abyssal",
+    "rarity": "rare"
+   },
+   "text": {
+    "it": "La tabella Lingue rare elenca le lingue segrete o derivate da altri piani di esistenza e quindi meno diffuse nei mondi del Piano Materiale. Alcuni privilegi permettono al personaggio di imparare una lingua rara.",
+    "en": "The Rare Languages table lists languages that are either secret or derived from other planes of existence and thus less widespread in the worlds of the Material Plane. Some features let a character learn a rare language."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG012",
+   "slug": "language.celestial",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Celestiale",
+    "en": "Celestial"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "celestial",
+    "rarity": "rare"
+   },
+   "text": {
+    "it": "La tabella Lingue rare elenca le lingue segrete o derivate da altri piani di esistenza e quindi meno diffuse nei mondi del Piano Materiale. Alcuni privilegi permettono al personaggio di imparare una lingua rara.",
+    "en": "The Rare Languages table lists languages that are either secret or derived from other planes of existence and thus less widespread in the worlds of the Material Plane. Some features let a character learn a rare language."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG013",
+   "slug": "language.druidic",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Druidico",
+    "en": "Druidic"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "druidic",
+    "rarity": "rare"
+   },
+   "text": {
+    "it": "La tabella Lingue rare elenca le lingue segrete o derivate da altri piani di esistenza e quindi meno diffuse nei mondi del Piano Materiale. Alcuni privilegi permettono al personaggio di imparare una lingua rara.",
+    "en": "The Rare Languages table lists languages that are either secret or derived from other planes of existence and thus less widespread in the worlds of the Material Plane. Some features let a character learn a rare language."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG014",
+   "slug": "language.deep_speech",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Gergo delle profondità",
+    "en": "Deep Speech"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "deep_speech",
+    "rarity": "rare"
+   },
+   "text": {
+    "it": "La tabella Lingue rare elenca le lingue segrete o derivate da altri piani di esistenza e quindi meno diffuse nei mondi del Piano Materiale. Alcuni privilegi permettono al personaggio di imparare una lingua rara.",
+    "en": "The Rare Languages table lists languages that are either secret or derived from other planes of existence and thus less widespread in the worlds of the Material Plane. Some features let a character learn a rare language."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG015",
+   "slug": "language.thieves_cant",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Gergo ladresco",
+    "en": "Thieves’ Cant"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "thieves_cant",
+    "rarity": "rare"
+   },
+   "text": {
+    "it": "La tabella Lingue rare elenca le lingue segrete o derivate da altri piani di esistenza e quindi meno diffuse nei mondi del Piano Materiale. Alcuni privilegi permettono al personaggio di imparare una lingua rara.",
+    "en": "The Rare Languages table lists languages that are either secret or derived from other planes of existence and thus less widespread in the worlds of the Material Plane. Some features let a character learn a rare language."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG016",
+   "slug": "language.infernal",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Infernale",
+    "en": "Infernal"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "infernal",
+    "rarity": "rare"
+   },
+   "text": {
+    "it": "La tabella Lingue rare elenca le lingue segrete o derivate da altri piani di esistenza e quindi meno diffuse nei mondi del Piano Materiale. Alcuni privilegi permettono al personaggio di imparare una lingua rara.",
+    "en": "The Rare Languages table lists languages that are either secret or derived from other planes of existence and thus less widespread in the worlds of the Material Plane. Some features let a character learn a rare language."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG017",
+   "slug": "language.primordial",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Primordiale",
+    "en": "Primordial"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "primordial",
+    "rarity": "rare"
+   },
+   "text": {
+    "it": "La tabella Lingue rare elenca le lingue segrete o derivate da altri piani di esistenza e quindi meno diffuse nei mondi del Piano Materiale. Alcuni privilegi permettono al personaggio di imparare una lingua rara.\n\n*Il Primordiale include i dialetti Aquan, Auran, Ignan e Terran. Le creature che parlano dialetti diversi di una stessa lingua sono in grado di comunicare tra loro.",
+    "en": "The Rare Languages table lists languages that are either secret or derived from other planes of existence and thus less widespread in the worlds of the Material Plane. Some features let a character learn a rare language.\n\n*Primordial includes the Aquan, Auran, Ignan, and Terran dialects. Creatures that know one of these dialects can communicate with those that know a different one."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG018",
+   "slug": "language.sylvan",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Silvano",
+    "en": "Sylvan"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "sylvan",
+    "rarity": "rare"
+   },
+   "text": {
+    "it": "La tabella Lingue rare elenca le lingue segrete o derivate da altri piani di esistenza e quindi meno diffuse nei mondi del Piano Materiale. Alcuni privilegi permettono al personaggio di imparare una lingua rara.",
+    "en": "The Rare Languages table lists languages that are either secret or derived from other planes of existence and thus less widespread in the worlds of the Material Plane. Some features let a character learn a rare language."
+   },
+   "links": []
+  },
+  {
+   "id": "LNG019",
+   "slug": "language.undercommon",
+   "type": "language",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Sottocomune",
+    "en": "Undercommon"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "undercommon",
+    "rarity": "rare"
+   },
+   "text": {
+    "it": "La tabella Lingue rare elenca le lingue segrete o derivate da altri piani di esistenza e quindi meno diffuse nei mondi del Piano Materiale. Alcuni privilegi permettono al personaggio di imparare una lingua rara.",
+    "en": "The Rare Languages table lists languages that are either secret or derived from other planes of existence and thus less widespread in the worlds of the Material Plane. Some features let a character learn a rare language."
+   },
+   "links": []
+  }
+ ]
+}

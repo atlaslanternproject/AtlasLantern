@@ -32,6 +32,8 @@ const Map<String, List<String>> idPrefixes = {
   'weapon_property': ['WPP'],
   'weapon_mastery': ['WPM'],
   'armor': ['ARM'],
+  // Lingue (24/12/2026): pacchetto "languages", una cartella per lingua.
+  'language': ['LNG'],
 };
 
 /// Campi obbligatori in `data` per tipo.
@@ -49,6 +51,7 @@ const Map<String, List<String>> requiredData = {
   'weapon_property': ['code'],
   'weapon_mastery': ['code'],
   'armor': ['category', 'armorCategory', 'priceCp', 'weightLb', 'donMinutes', 'doffMinutes'],
+  'language': ['code', 'rarity'],
 };
 
 /// Nomi propri fuori dall'SRD (product identity): vietati nei pacchetti pubblici.

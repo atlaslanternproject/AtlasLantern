@@ -1,0 +1,72 @@
+{
+ "id": "OBJ034",
+ "slug": "item.burglars_pack",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "pack",
+  "priceCp": 1600,
+  "weightLb": 42,
+  "consumable": false,
+  "attunement": false,
+  "contents": [
+   {
+    "id": "OBJ094",
+    "count": 1
+   },
+   {
+    "id": "OBJ081",
+    "count": 1
+   },
+   {
+    "id": "OBJ017",
+    "count": 1
+   },
+   {
+    "id": "OBJ018",
+    "count": 10
+   },
+   {
+    "id": "OBJ071",
+    "count": 1
+   },
+   {
+    "id": "OBJ053",
+    "count": 1
+   },
+   {
+    "id": "OBJ063",
+    "count": 7
+   },
+   {
+    "id": "OBJ075",
+    "count": 5
+   },
+   {
+    "id": "OBJ025",
+    "count": 1
+   },
+   {
+    "id": "OBJ003",
+    "count": 1
+   },
+   {
+    "id": "OBJ064",
+    "count": 1
+   }
+  ]
+ },
+ "links": [
+  "OBJ094",
+  "OBJ081",
+  "OBJ017",
+  "OBJ018",
+  "OBJ071",
+  "OBJ053",
+  "OBJ063",
+  "OBJ075",
+  "OBJ025",
+  "OBJ003",
+  "OBJ064"
+ ]
+}

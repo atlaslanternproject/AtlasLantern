@@ -1,0 +1,57 @@
+{
+ "id": "OBJ031",
+ "slug": "item.explorers_pack",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "pack",
+  "priceCp": 1000,
+  "weightLb": 55,
+  "consumable": false,
+  "attunement": false,
+  "contents": [
+   {
+    "id": "OBJ094",
+    "count": 1
+   },
+   {
+    "id": "OBJ049",
+    "count": 1
+   },
+   {
+    "id": "OBJ063",
+    "count": 2
+   },
+   {
+    "id": "OBJ075",
+    "count": 10
+   },
+   {
+    "id": "OBJ025",
+    "count": 1
+   },
+   {
+    "id": "OBJ003",
+    "count": 1
+   },
+   {
+    "id": "OBJ090",
+    "count": 10
+   },
+   {
+    "id": "OBJ064",
+    "count": 1
+   }
+  ]
+ },
+ "links": [
+  "OBJ094",
+  "OBJ049",
+  "OBJ063",
+  "OBJ075",
+  "OBJ025",
+  "OBJ003",
+  "OBJ090",
+  "OBJ064"
+ ]
+}

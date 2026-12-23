@@ -1,0 +1,15 @@
+{
+ "id": "LNG005",
+ "slug": "language.gnomish",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "gnomish",
+  "rarity": "standard",
+  "roll": {
+   "min": 8,
+   "max": 8
+  }
+ },
+ "links": []
+}

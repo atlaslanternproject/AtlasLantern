@@ -1,0 +1,11 @@
+{
+ "id": "LNG011",
+ "slug": "language.abyssal",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "abyssal",
+  "rarity": "rare"
+ },
+ "links": []
+}

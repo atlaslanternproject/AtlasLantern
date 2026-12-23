@@ -12,11 +12,17 @@
    "sha256": "f7472fc6992c04ea9b3754ae380c832d491c0cfa492ccd9c26e54cf8d21c0b2c",
    "entries": 15
   },
+  "languages": {
+   "file": "languages_srd.json",
+   "version": 1,
+   "sha256": "cc94ed1b2ff1701552730db9e972bc6fc106103debc87715e09d70786d0415be",
+   "entries": 19
+  },
   "objects": {
    "file": "objects_srd.json",
-   "version": 8,
-   "sha256": "ea202d61f0a72a207afb92c94d76c4b3e48070e66e2fd2084363f9f2e32118ea",
-   "entries": 87
+   "version": 9,
+   "sha256": "3064b15c9ffcf3b77b63aa5675579c776f630f5df947695310022e689f3414ab",
+   "entries": 94
   },
   "rules": {
    "file": "rules_srd.json",
