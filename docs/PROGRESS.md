@@ -1693,3 +1693,16 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
 - **Dubbi e differenze**: DA-CONFERMARE 44 (simbolo sacro a scelta, libro, virgola mancante nel Sapiente, valore del pacchetto A, punto perso al massimo; 2014 da verificare).
 - **Icone**: nessuna mancante (ICONE.md, sezione J).
 - **Controlli**: `flutter analyze` pulito, `flutter test` 737 superati (Lucien compreso), compendio `--check` superato, `git diff --check` pulito.
+- **Pubblicata su Hosting** il 24/12/2026, dopo la prova in Chrome sul computer (31/31). Controllo sul sito vero 24/24:
+  - versione 0.88.0+126;
+  - talenti, background e REG051–055 pubblicati ma da approvare;
+  - da ospite Biblioteca sempre 339/182/129, con Talenti e Background "In arrivo";
+  - senza rete tutto a posto.
+- **Prove da fare**:
+  1. Revisione: filtro tipo "Talento" (17 voci) e "Background" (4 voci), da approvare.
+  2. Apri "Lottatore": Talento Generale, prerequisito 4º livello e Forza / Destrezza 13, aumento +1 fino a 20.
+  3. Apri "Soldato": equipaggiamento A con "lo stesso scelto sopra", B 50 mo.
+  4. Da utente (modalità sviluppatore) in Biblioteca > Talenti: filtro Categoria "Talento Dono epico" (7 voci).
+  5. Regole: cerca "REG053" e "REG055" (da approvare, con esempio).
+  6. Da ospite: Talenti e Background "In arrivo", Regole sempre 129.
+  7. In modalità aereo: Talenti e Background si aprono in Revisione.
