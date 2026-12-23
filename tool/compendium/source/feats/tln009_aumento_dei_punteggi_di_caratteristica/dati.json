@@ -1,0 +1,46 @@
+{
+ "id": "TLN009",
+ "slug": "feat.ability_score_improvement",
+ "type": "feat",
+ "source": "srd52",
+ "data": {
+  "category": "general",
+  "prerequisite": {
+   "level": 4
+  },
+  "repeatable": true,
+  "abilityIncrease": {
+   "abilities": [
+    "AST001",
+    "AST002",
+    "AST003",
+    "AST004",
+    "AST005",
+    "AST006"
+   ],
+   "options": [
+    [
+     2
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "max": 20
+  },
+  "effects": [
+   {
+    "code": "abilityScoreIncrease"
+   }
+  ]
+ },
+ "links": [
+  "AST001",
+  "AST002",
+  "AST003",
+  "AST004",
+  "AST005",
+  "AST006"
+ ]
+}

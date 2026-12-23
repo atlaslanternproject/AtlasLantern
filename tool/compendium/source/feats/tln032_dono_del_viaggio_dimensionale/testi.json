@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Dono del viaggio dimensionale",
+  "en": "Boon of Dimensional Travel"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30.\n\n**Passi fulminei.** Subito dopo che il personaggio effettua un'azione di Attacco o Magia, può teletrasportarsi di massimo 9 metri in uno spazio libero che è in grado di vedere.",
+  "en": "You gain the following benefits.\n\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n\n**Blink Steps.** Immediately after you take the Attack action or the Magic action, you can teleport up to 30 feet to an unoccupied space you can see."
+ }
+}

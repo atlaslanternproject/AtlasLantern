@@ -1,0 +1,23 @@
+{
+ "id": "TLN001",
+ "slug": "feat.skilled",
+ "type": "feat",
+ "source": "srd52",
+ "data": {
+  "category": "origin",
+  "prerequisite": null,
+  "repeatable": true,
+  "abilityIncrease": null,
+  "effects": [
+   {
+    "code": "proficiencies",
+    "count": 3,
+    "kinds": [
+     "skill",
+     "tool"
+    ]
+   }
+  ]
+ },
+ "links": []
+}

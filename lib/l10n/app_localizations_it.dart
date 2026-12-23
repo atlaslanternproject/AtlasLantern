@@ -1438,6 +1438,8 @@ class AppLocalizationsIt extends AppLocalizations {
         'weapon_mastery': 'Padronanza delle armi',
         'armor': 'Armatura',
         'language': 'Lingua',
+        'feat': 'Talento',
+        'background': 'Background',
         'other': '$type',
       },
     );
@@ -3577,4 +3579,67 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA56 => 'Lo zaino porta al massimo 30 libbre. Se il contenuto della dotazione pesa di più, l\'app lascia fuori gli oggetti più pesanti (di solito le razioni) finché il resto ci sta, e te lo dice. Il peso totale è lo stesso e puoi spostarli dove vuoi, come ogni oggetto.';
+
+  @override
+  String compFeatCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(
+      category,
+      {
+        'origin': 'Talento Origini',
+        'general': 'Talento Generale',
+        'fightingStyle': 'Talento Stile di combattimento',
+        'epicBoon': 'Talento Dono epico',
+        'other': '$category',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compFeatPrerequisite => 'Prerequisito';
+
+  @override
+  String get compFeatNoPrerequisite => 'Nessuno';
+
+  @override
+  String compFeatLevel(int level) {
+    return '$levelº livello o superiore';
+  }
+
+  @override
+  String compFeatAbilityMin(String abilities, int min) {
+    return '$abilities $min o superiore';
+  }
+
+  @override
+  String compFeatFeature(String feature) {
+    String _temp0 = intl.Intl.selectLogic(
+      feature,
+      {
+        'fightingStyle': 'privilegio Stile di combattimento',
+        'spellcasting': 'privilegio Incantesimi',
+        'other': '$feature',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compFeatRepeatable => 'Ripetibile';
+
+  @override
+  String get compFeatIncreaseLabel => 'Aumento di caratteristica';
+
+  @override
+  String get compFeatIncreaseAny => 'una a scelta';
+
+  @override
+  String compFeatIncreaseOne(String abilities, int amount, int max) {
+    return '$abilities: +$amount, fino a $max';
+  }
+
+  @override
+  String compFeatIncreaseSplit(int max) {
+    return '+2 a una o +1 a due, fino a $max';
+  }
 }

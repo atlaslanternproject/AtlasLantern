@@ -1,0 +1,32 @@
+{
+ "id": "TLN017",
+ "slug": "feat.great_weapon_fighting",
+ "type": "feat",
+ "source": "srd52",
+ "data": {
+  "category": "fightingStyle",
+  "prerequisite": {
+   "feature": "fightingStyle"
+  },
+  "repeatable": false,
+  "abilityIncrease": null,
+  "effects": [
+   {
+    "code": "damageDieMinimum",
+    "treat": [
+     1,
+     2
+    ],
+    "as": 3,
+    "properties": [
+     "WPP009",
+     "WPP010"
+    ]
+   }
+  ]
+ },
+ "links": [
+  "WPP009",
+  "WPP010"
+ ]
+}

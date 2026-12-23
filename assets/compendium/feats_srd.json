@@ -1,0 +1,882 @@
+{
+ "pack": "feats",
+ "source": "srd52",
+ "version": 1,
+ "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+ "entries": [
+  {
+   "id": "TLN001",
+   "slug": "feat.skilled",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Abile",
+    "en": "Skilled"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "origin",
+    "prerequisite": null,
+    "repeatable": true,
+    "abilityIncrease": null,
+    "effects": [
+     {
+      "code": "proficiencies",
+      "count": 3,
+      "kinds": [
+       "skill",
+       "tool"
+      ]
+     }
+    ]
+   },
+   "text": {
+    "it": "Il personaggio ottiene competenza in una combinazione di tre abilità o strumenti a scelta.\n\n**Ripetibile.** Questo talento è ottenibile più di una volta.",
+    "en": "You gain proficiency in any combination of three skills or tools of your choice.\n\n**Repeatable.** You can take this feat more than once."
+   },
+   "links": []
+  },
+  {
+   "id": "TLN004",
+   "slug": "feat.savage_attacker",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Aggressore selvaggio",
+    "en": "Savage Attacker"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "origin",
+    "prerequisite": null,
+    "repeatable": false,
+    "abilityIncrease": null,
+    "effects": [
+     {
+      "code": "rollWeaponDamageTwice",
+      "per": "turn"
+     }
+    ]
+   },
+   "text": {
+    "it": "Il personaggio si è allenato per sferrare colpi particolarmente letali. Una volta per turno, quando colpisce un bersaglio con un'arma, puoi tirare due volte per i danni dell'arma e scegliere il risultato che preferisci.",
+    "en": "You’ve trained to deal particularly damaging strikes. Once per turn when you hit a target with a weapon, you can roll the weapon’s damage dice twice and use either roll against the target."
+   },
+   "links": []
+  },
+  {
+   "id": "TLN005",
+   "slug": "feat.alert",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Allerta",
+    "en": "Alert"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "origin",
+    "prerequisite": null,
+    "repeatable": false,
+    "abilityIncrease": null,
+    "effects": [
+     {
+      "code": "initiativeProficiency"
+     },
+     {
+      "code": "initiativeSwap"
+     }
+    ]
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Competenza in iniziativa.** Quando tiri per l'iniziativa, puoi aggiungere il bonus di competenza del personaggio al risultato del tiro.\n\n**Scambio di iniziativa.** Subito dopo aver tirato per l'iniziativa, puoi scambiare il risultato ottenuto con quello di un alleato consenziente durante il medesimo combattimento. Se il tuo personaggio o il suo alleato è incapacitato, non è possibile eseguire lo scambio.",
+    "en": "You gain the following benefits.\n\n**Initiative Proficiency.** When you roll Initiative, you can add your Proficiency Bonus to the roll.\n\n**Initiative Swap.** Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can’t make this swap if you or the ally has the Incapacitated condition."
+   },
+   "links": []
+  },
+  {
+   "id": "TLN009",
+   "slug": "feat.ability_score_improvement",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Aumento dei punteggi di caratteristica",
+    "en": "Ability Score Improvement"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "general",
+    "prerequisite": {
+     "level": 4
+    },
+    "repeatable": true,
+    "abilityIncrease": {
+     "abilities": [
+      "AST001",
+      "AST002",
+      "AST003",
+      "AST004",
+      "AST005",
+      "AST006"
+     ],
+     "options": [
+      [
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "max": 20
+    },
+    "effects": [
+     {
+      "code": "abilityScoreIncrease"
+     }
+    ]
+   },
+   "text": {
+    "it": "Aumenta un punteggio di caratteristica a sua scelta di 2, oppure aumenta due punteggi di caratteristica di 1. Questo talento non può incrementare un punteggio di caratteristica oltre il 20.\n\n**Ripetibile.** Questo talento è ottenibile più di una volta.",
+    "en": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can’t increase an ability score above 20.\n\n**Repeatable.** You can take this feat more than once."
+   },
+   "links": [
+    "AST001",
+    "AST002",
+    "AST003",
+    "AST004",
+    "AST005",
+    "AST006"
+   ]
+  },
+  {
+   "id": "TLN017",
+   "slug": "feat.great_weapon_fighting",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Combattere con armi possenti",
+    "en": "Great Weapon Fighting"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "fightingStyle",
+    "prerequisite": {
+     "feature": "fightingStyle"
+    },
+    "repeatable": false,
+    "abilityIncrease": null,
+    "effects": [
+     {
+      "code": "damageDieMinimum",
+      "treat": [
+       1,
+       2
+      ],
+      "as": 3,
+      "properties": [
+       "WPP009",
+       "WPP010"
+      ]
+     }
+    ]
+   },
+   "text": {
+    "it": "Quando tiri per i danni per un attacco effettuato con un'arma da mischia che il personaggio impugna a due mani, se il risultato ottenuto è 1 o 2, puoi invece considerarlo come un 3. L'arma deve possedere la proprietà a due mani o versatile affinché ottenga questo beneficio.",
+    "en": "When you roll damage for an attack you make with a Melee weapon that you are holding with two hands, you can treat any 1 or 2 on a damage die as a 3. The weapon must have the Two-Handed or Versatile property to gain this benefit."
+   },
+   "links": [
+    "WPP009",
+    "WPP010"
+   ]
+  },
+  {
+   "id": "TLN018",
+   "slug": "feat.two_weapon_fighting",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Combattere con due armi",
+    "en": "Two-Weapon Fighting"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "fightingStyle",
+    "prerequisite": {
+     "feature": "fightingStyle"
+    },
+    "repeatable": false,
+    "abilityIncrease": null,
+    "effects": [
+     {
+      "code": "lightExtraAttackModifier"
+     }
+    ]
+   },
+   "text": {
+    "it": "Quando il personaggio effettua un attacco extra come risultato dell'uso di un'arma leggera, puoi aggiungere il suo modificatore di caratteristica al danno di quell'attacco a patto che non sia già stato aggiunto in altro modo.",
+    "en": "When you make an extra attack as a result of using a weapon that has the Light property, you can add your ability modifier to the damage of that attack if you aren’t already adding it to the damage."
+   },
+   "links": []
+  },
+  {
+   "id": "TLN028",
+   "slug": "feat.defense",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Difesa",
+    "en": "Defense"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "fightingStyle",
+    "prerequisite": {
+     "feature": "fightingStyle"
+    },
+    "repeatable": false,
+    "abilityIncrease": null,
+    "effects": [
+     {
+      "code": "armorClassBonus",
+      "value": 1,
+      "whileWearing": [
+       "light",
+       "medium",
+       "heavy"
+      ]
+     }
+    ]
+   },
+   "text": {
+    "it": "Finché il personaggio indossa un'armatura leggera, media o pesante, ottiene un +1 alla Classe Armatura.",
+    "en": "While you’re wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class."
+   },
+   "links": []
+  },
+  {
+   "id": "TLN029",
+   "slug": "feat.boon_of_fate",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dono del fato",
+    "en": "Boon of Fate"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "epicBoon",
+    "prerequisite": {
+     "level": 19
+    },
+    "repeatable": false,
+    "abilityIncrease": {
+     "abilities": [
+      "AST001",
+      "AST002",
+      "AST003",
+      "AST004",
+      "AST005",
+      "AST006"
+     ],
+     "options": [
+      [
+       1
+      ]
+     ],
+     "max": 30
+    },
+    "effects": [
+     {
+      "code": "abilityScoreIncrease"
+     },
+     {
+      "code": "improveFate",
+      "dice": "2d4",
+      "feet": 60,
+      "recharge": "initiativeOrRest"
+     }
+    ]
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30.\n\n**Fato migliorato.** Quando il personaggio o un'altra creatura entro 18 metri da sé supera o fallisce una prova con d20, può tirare 2d4 e applicare il risultato ottenuto come bonus o penalità a tale prova con d20. Una volta utilizzato questo beneficio, non può più utilizzarlo finché non tira per l'iniziativa o non completa un riposo breve o lungo.",
+    "en": "You gain the following benefits.\n\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n\n**Improve Fate.** When you or another creature within 60 feet of you succeeds on or fails a D20 Test, you can roll 2d4 and apply the total rolled as a bonus or penalty to the d20 roll. Once you use this benefit, you can’t use it again until you roll Initiative or finish a Short or Long Rest."
+   },
+   "links": [
+    "AST001",
+    "AST002",
+    "AST003",
+    "AST004",
+    "AST005",
+    "AST006"
+   ]
+  },
+  {
+   "id": "TLN031",
+   "slug": "feat.boon_of_spell_recall",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dono del richiamo degli incantesimi",
+    "en": "Boon of Spell Recall"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "epicBoon",
+    "prerequisite": {
+     "level": 19,
+     "feature": "spellcasting"
+    },
+    "repeatable": false,
+    "abilityIncrease": {
+     "abilities": [
+      "AST004",
+      "AST005",
+      "AST006"
+     ],
+     "options": [
+      [
+       1
+      ]
+     ],
+     "max": 30
+    },
+    "effects": [
+     {
+      "code": "abilityScoreIncrease"
+     },
+     {
+      "code": "freeCasting",
+      "slotLevels": [
+       1,
+       4
+      ],
+      "die": "d4"
+     }
+    ]
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il suo punteggio di Intelligenza, Saggezza o Carisma aumenta di 1, fino a un massimo di 30.\n\n**Lancio libero.** Quando lancia un incantesimo con uno slot di livello da 1 a 4, tira 1d4. Se il risultato corrisponde al livello dello slot, questo non verrà consumato.",
+    "en": "You gain the following benefits.\n\n**Ability Score Increase.** Increase your Intelligence, Wisdom, or Charisma score by 1, to a maximum of 30.\n\n**Free Casting.** Whenever you cast a spell with a level 1–4 spell slot, roll 1d4. If the number you roll is the same as the slot’s level, the slot isn’t expended."
+   },
+   "links": [
+    "AST004",
+    "AST005",
+    "AST006"
+   ]
+  },
+  {
+   "id": "TLN032",
+   "slug": "feat.boon_of_dimensional_travel",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dono del viaggio dimensionale",
+    "en": "Boon of Dimensional Travel"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "epicBoon",
+    "prerequisite": {
+     "level": 19
+    },
+    "repeatable": false,
+    "abilityIncrease": {
+     "abilities": [
+      "AST001",
+      "AST002",
+      "AST003",
+      "AST004",
+      "AST005",
+      "AST006"
+     ],
+     "options": [
+      [
+       1
+      ]
+     ],
+     "max": 30
+    },
+    "effects": [
+     {
+      "code": "abilityScoreIncrease"
+     },
+     {
+      "code": "blinkSteps",
+      "feet": 30
+     }
+    ]
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30.\n\n**Passi fulminei.** Subito dopo che il personaggio effettua un'azione di Attacco o Magia, può teletrasportarsi di massimo 9 metri in uno spazio libero che è in grado di vedere.",
+    "en": "You gain the following benefits.\n\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n\n**Blink Steps.** Immediately after you take the Attack action or the Magic action, you can teleport up to 30 feet to an unoccupied space you can see."
+   },
+   "links": [
+    "AST001",
+    "AST002",
+    "AST003",
+    "AST004",
+    "AST005",
+    "AST006"
+   ]
+  },
+  {
+   "id": "TLN034",
+   "slug": "feat.boon_of_irresistible_offense",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dono dell'offensiva irresistibile",
+    "en": "Boon of Irresistible Offense"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "epicBoon",
+    "prerequisite": {
+     "level": 19
+    },
+    "repeatable": false,
+    "abilityIncrease": {
+     "abilities": [
+      "AST001",
+      "AST002"
+     ],
+     "options": [
+      [
+       1
+      ]
+     ],
+     "max": 30
+    },
+    "effects": [
+     {
+      "code": "abilityScoreIncrease"
+     },
+     {
+      "code": "overcomeDefenses",
+      "damage": [
+       "DMG002",
+       "DMG008",
+       "DMG012"
+      ]
+     },
+     {
+      "code": "overwhelmingStrike"
+     }
+    ]
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il suo punteggio di Forza o Destrezza aumenta di 1, fino a un massimo di 30.\n\n**Ignora difese.** I danni contundenti, perforanti e taglienti inflitti dal personaggio ignorano sempre la resistenza.\n\n**Colpo soverchiante.** Quando tira per colpire con il d20 e ottiene un 20, il personaggio può infliggere una quantità di danni extra al bersaglio pari al punteggio di caratteristica incrementato da questo talento. Il danno aggiuntivo è dello stesso tipo di quello dell'attacco.",
+    "en": "You gain the following benefits.\n\n**Ability Score Increase.** Increase your Strength or Dexterity score by 1, to a maximum of 30.\n\n**Overcome Defenses.** The Bludgeoning, Piercing, and Slashing damage you deal always ignores Resistance.\n\n**Overwhelming Strike.** When you roll a 20 on the d20 for an attack roll, you can deal extra damage to the target equal to the ability score increased by this feat. The extra damage’s type is the same as the attack’s type."
+   },
+   "links": [
+    "AST001",
+    "AST002",
+    "DMG002",
+    "DMG008",
+    "DMG012"
+   ]
+  },
+  {
+   "id": "TLN038",
+   "slug": "feat.boon_of_truesight",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dono della vista pura",
+    "en": "Boon of Truesight"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "epicBoon",
+    "prerequisite": {
+     "level": 19
+    },
+    "repeatable": false,
+    "abilityIncrease": {
+     "abilities": [
+      "AST001",
+      "AST002",
+      "AST003",
+      "AST004",
+      "AST005",
+      "AST006"
+     ],
+     "options": [
+      [
+       1
+      ]
+     ],
+     "max": 30
+    },
+    "effects": [
+     {
+      "code": "abilityScoreIncrease"
+     },
+     {
+      "code": "truesight",
+      "feet": 60
+     }
+    ]
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30.\n\n**Vista pura.** Il personaggio ottiene vista pura con un raggio di 18 metri.",
+    "en": "You gain the following benefits.\n\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n\n**Truesight.** You have Truesight with a range of 60 feet."
+   },
+   "links": [
+    "AST001",
+    "AST002",
+    "AST003",
+    "AST004",
+    "AST005",
+    "AST006"
+   ]
+  },
+  {
+   "id": "TLN039",
+   "slug": "feat.boon_of_combat_prowess",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dono delle abilità di combattimento",
+    "en": "Boon of Combat Prowess"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "epicBoon",
+    "prerequisite": {
+     "level": 19
+    },
+    "repeatable": false,
+    "abilityIncrease": {
+     "abilities": [
+      "AST001",
+      "AST002",
+      "AST003",
+      "AST004",
+      "AST005",
+      "AST006"
+     ],
+     "options": [
+      [
+       1
+      ]
+     ],
+     "max": 30
+    },
+    "effects": [
+     {
+      "code": "abilityScoreIncrease"
+     },
+     {
+      "code": "peerlessAim",
+      "recharge": "startOfTurn"
+     }
+    ]
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30.\n\n**Mira impareggiabile.** Quando il tiro per colpire del personaggio non va a segno, è possibile colpire comunque il bersaglio. Una volta sfruttato questo beneficio, non può essere riutilizzato fino all'inizio del turno successivo del personaggio.",
+    "en": "You gain the following benefits.\n\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n\n**Peerless Aim.** When you miss with an attack roll, you can hit instead. Once you use this benefit, you can’t use it again until the start of your next turn."
+   },
+   "links": [
+    "AST001",
+    "AST002",
+    "AST003",
+    "AST004",
+    "AST005",
+    "AST006"
+   ]
+  },
+  {
+   "id": "TLN040",
+   "slug": "feat.boon_of_the_night_spirit",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dono dello spirito notturno",
+    "en": "Boon of the Night Spirit"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "epicBoon",
+    "prerequisite": {
+     "level": 19
+    },
+    "repeatable": false,
+    "abilityIncrease": {
+     "abilities": [
+      "AST001",
+      "AST002",
+      "AST003",
+      "AST004",
+      "AST005",
+      "AST006"
+     ],
+     "options": [
+      [
+       1
+      ]
+     ],
+     "max": 30
+    },
+    "effects": [
+     {
+      "code": "abilityScoreIncrease"
+     },
+     {
+      "code": "mergeWithShadows",
+      "condition": "CND008"
+     },
+     {
+      "code": "shadowyForm",
+      "exceptDamage": [
+       "DMG010",
+       "DMG011"
+      ]
+     }
+    ]
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30.\n\n**Fusione con le ombre.** Finché si trova in un'area di oscurità o luce fioca, può diventare invisibile come azione bonus. Tale condizione termina subito dopo che il personaggio effettua un'azione, un'azione bonus o una reazione.\n\n**Forma d'ombra.** Finché si trova in un'area di oscurità o luce fioca, ha resistenza a tutti i tipi di danno, tranne quelli psichici e radiosi.",
+    "en": "You gain the following benefits.\n\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n\n**Merge with Shadows.** While within Dim Light or Darkness, you can give yourself the Invisible condition as a Bonus Action. The condition ends on you immediately after you take an action, a Bonus Action, or a Reaction.\n\n**Shadowy Form.** While within Dim Light or Darkness, you have Resistance to all damage except Psychic and Radiant."
+   },
+   "links": [
+    "AST001",
+    "AST002",
+    "AST003",
+    "AST004",
+    "AST005",
+    "AST006",
+    "CND008",
+    "DMG010",
+    "DMG011"
+   ]
+  },
+  {
+   "id": "TLN048",
+   "slug": "feat.magic_initiate",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Iniziato alla magia",
+    "en": "Magic Initiate"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "origin",
+    "prerequisite": null,
+    "repeatable": true,
+    "abilityIncrease": null,
+    "effects": [
+     {
+      "code": "cantrips",
+      "count": 2
+     },
+     {
+      "code": "level1Spell",
+      "count": 1,
+      "freeCast": "longRest"
+     },
+     {
+      "code": "spellChange"
+     }
+    ],
+    "repeatRule": "differentSpellList",
+    "spellLists": [
+     "cleric",
+     "druid",
+     "wizard"
+    ],
+    "spellcastingAbility": [
+     "AST004",
+     "AST005",
+     "AST006"
+    ]
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Due trucchetti.** Il personaggio apprende due trucchetti a scelta tratti dalla lista degli incantesimi da chierico, druido o mago. La caratteristica da incantatore per gli incantesimi di questo talento può essere Intelligenza, Saggezza o Carisma (scegli la caratteristica quando ottieni questo talento).\n\n**Incantesimo di 1º livello.** Scegli un incantesimo di 1º livello dalla stessa lista da cui hai selezionato i trucchetti forniti da questo talento. Tale incantesimo è sempre considerato come preparato. Il personaggio può lanciarlo una volta senza consumare uno slot incantesimo e ne recupera l'utilizzo in questo modo dopo aver completato un riposo lungo. Può anche lanciare l'incantesimo usando uno qualsiasi degli slot incantesimo a sua disposizione.\n\n**Cambio incantesimo.** Quando il personaggio ottiene un nuovo livello, puoi sostituire uno degli incantesimi scelti per questo talento con un altro dello stesso livello dalla lista prescelta.\n\n**Ripetibile.** Questo talento è ottenibile più di una volta, ma devi scegliere una lista degli incantesimi diversa a ogni selezione.",
+    "en": "You gain the following benefits.\n\n**Two Cantrips.** You learn two cantrips of your choice from the Cleric, Druid, or Wizard spell list. Intelligence, Wisdom, or Charisma is your spellcasting ability for this feat’s spells (choose when you select this feat).\n\n**Level 1 Spell.** Choose a level 1 spell from the same list you selected for this feat’s cantrips. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have.\n\n**Spell Change.** Whenever you gain a new level, you can replace one of the spells you chose for this feat with a different spell of the same level from the chosen spell list.\n\n**Repeatable.** You can take this feat more than once, but you must choose a different spell list each time."
+   },
+   "links": [
+    "AST004",
+    "AST005",
+    "AST006"
+   ]
+  },
+  {
+   "id": "TLN052",
+   "slug": "feat.grappler",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Lottatore",
+    "en": "Grappler"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "general",
+    "prerequisite": {
+     "level": 4,
+     "abilityAny": {
+      "abilities": [
+       "AST001",
+       "AST002"
+      ],
+      "min": 13
+     }
+    },
+    "repeatable": false,
+    "abilityIncrease": {
+     "abilities": [
+      "AST001",
+      "AST002"
+     ],
+     "options": [
+      [
+       1
+      ]
+     ],
+     "max": 20
+    },
+    "effects": [
+     {
+      "code": "abilityScoreIncrease"
+     },
+     {
+      "code": "punchAndGrab",
+      "per": "turn"
+     },
+     {
+      "code": "attackAdvantageGrappled"
+     },
+     {
+      "code": "fastWrestler"
+     }
+    ]
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il suo punteggio di Forza o Destrezza aumenta di 1, fino a un massimo di 20.\n\n**Colpisci e afferra.** Quando il personaggio colpisce una creatura con un colpo senz'armi come parte di un'azione di Attacco nel proprio turno, può usare sia l'opzione Danni che Presa. Questo beneficio è utilizzabile una sola volta per turno.\n\n**Attacco con vantaggio.** Dispone di vantaggio ai tiri per colpire contro le creature che ha afferrato.\n\n**Lottatore rapido.** Il personaggio non deve spendere alcun movimento extra se sposta una creatura che ha afferrato che sia della sua stessa categoria di taglia o inferiore.",
+    "en": "You gain the following benefits.\n\n**Ability Score Increase.** Increase your Strength or Dexterity score by 1, to a maximum of 20.\n\n**Punch and Grab.** When you hit a creature with an Unarmed Strike as part of the Attack action on your turn, you can use both the Damage and the Grapple option. You can use this benefit only once per turn.\n\n**Attack Advantage.** You have Advantage on attack rolls against a creature Grappled by you.\n\n**Fast Wrestler.** You don’t have to spend extra movement to move a creature Grappled by you if the creature is your size or smaller."
+   },
+   "links": [
+    "AST001",
+    "AST002"
+   ]
+  },
+  {
+   "id": "TLN075",
+   "slug": "feat.archery",
+   "type": "feat",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Tiro",
+    "en": "Archery"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "fightingStyle",
+    "prerequisite": {
+     "feature": "fightingStyle"
+    },
+    "repeatable": false,
+    "abilityIncrease": null,
+    "effects": [
+     {
+      "code": "rangedAttackBonus",
+      "value": 2
+     }
+    ]
+   },
+   "text": {
+    "it": "Il personaggio ottiene un bonus di +2 ai tiri per colpire che effettua con le armi a distanza.",
+    "en": "You gain a +2 bonus to attack rolls you make with Ranged weapons."
+   },
+   "links": []
+  }
+ ]
+}

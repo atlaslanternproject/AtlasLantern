@@ -2,10 +2,12 @@
 // ultimi aperti, preferiti prima. A parità si ordina per nome (nella lingua scelta,
 // senza accenti), così l'ordine è sempre lo stesso. Le voci senza livello (Regole, F1)
 // restano raggruppate per tipo: caratteristiche, abilità, tipi di danno, monete; gli
-// oggetti (F4) per categoria (contenitori, luce e fuoco, consumabili…).
+// oggetti (F4) per categoria (contenitori, luce e fuoco, consumabili…); i talenti (24/12/2026)
+// per categoria nell'ordine dell'SRD (Origini, Generale, Stile di combattimento, Dono epico).
 // Solo Dart puro.
 import 'compendium_category.dart';
 import 'compendium_entry.dart';
+import 'feat_categories.dart';
 import 'item_price.dart';
 import 'search_index.dart' show normalize;
 
@@ -26,7 +28,7 @@ List<CompendiumEntry> sortEntries(
     if (c != 0) return c;
     final k = _kinds.indexOf(a.type).compareTo(_kinds.indexOf(b.type));
     if (k != 0) return k;
-    final g = itemFilterCategories.indexOf('${a.data['category']}').compareTo(itemFilterCategories.indexOf('${b.data['category']}'));
+    final g = _groups.indexOf('${a.data['category']}').compareTo(_groups.indexOf('${b.data['category']}'));
     return g != 0 ? g : byName(a, b);
   }
 
@@ -58,3 +60,6 @@ List<CompendiumEntry> sortEntries(
 
 /// Ordine dei tipi senza livello (quello della categoria Regole).
 final List<String> _kinds = CompendiumCategory.rules.types;
+
+/// Ordine dei gruppi (data.category) di oggetti e talenti.
+const List<String> _groups = [...itemFilterCategories, ...featCategories];

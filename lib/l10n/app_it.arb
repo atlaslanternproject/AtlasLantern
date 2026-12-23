@@ -449,7 +449,7 @@
   "compRitual": "Rituale",
   "compHigherLevels": "Ai livelli superiori",
   "compEffects": "Effetti per le regole",
-  "compTypeName": "{type, select, spell{Incantesimo} condition{Condizione} ability{Caratteristica} skill{Abilità} damage_type{Tipo di danno} coin{Moneta} rule{Regola} item{Oggetto} tool{Strumento} weapon{Arma} weapon_property{Proprietà delle armi} weapon_mastery{Padronanza delle armi} armor{Armatura} language{Lingua} other{{type}}}",
+  "compTypeName": "{type, select, spell{Incantesimo} condition{Condizione} ability{Caratteristica} skill{Abilità} damage_type{Tipo di danno} coin{Moneta} rule{Regola} item{Oggetto} tool{Strumento} weapon{Arma} weapon_property{Proprietà delle armi} weapon_mastery{Padronanza delle armi} armor{Armatura} language{Lingua} feat{Talento} background{Background} other{{type}}}",
   "ruleAbilityName": "{code, select, AST001{Forza} AST002{Destrezza} AST003{Costituzione} AST004{Intelligenza} AST005{Saggezza} AST006{Carisma} other{{code}}}",
   "ruleAbilityAbbr": "{code, select, AST001{FOR} AST002{DES} AST003{COS} AST004{INT} AST005{SAG} AST006{CAR} other{{code}}}",
   "ruleCoinAbbr": "{code, select, MON001{mr} MON002{ma} MON003{me} MON004{mo} MON005{mp} other{{code}}}",
@@ -1012,5 +1012,16 @@
   "faqA55": "Arriva il suo contenitore (lo zaino, o il forziere per la dotazione da diplomatico) con dentro tutti gli oggetti, ognuno con la sua quantità. La dotazione non diventa un oggetto a parte, così il peso non si conta due volte. Se non ci sta tutto nello zaino (30 libbre), gli oggetti più pesanti restano addosso al personaggio, e l'app lo dice: il peso totale non cambia e puoi spostarli come sempre.",
   "inventoryPackOutside": "Non stava tutto in {container}: {items} addosso.",
   "faqQ56": "Perché dopo aver aggiunto una dotazione alcuni oggetti sono addosso e non nello zaino?",
-  "faqA56": "Lo zaino porta al massimo 30 libbre. Se il contenuto della dotazione pesa di più, l'app lascia fuori gli oggetti più pesanti (di solito le razioni) finché il resto ci sta, e te lo dice. Il peso totale è lo stesso e puoi spostarli dove vuoi, come ogni oggetto."
+  "faqA56": "Lo zaino porta al massimo 30 libbre. Se il contenuto della dotazione pesa di più, l'app lascia fuori gli oggetti più pesanti (di solito le razioni) finché il resto ci sta, e te lo dice. Il peso totale è lo stesso e puoi spostarli dove vuoi, come ogni oggetto.",
+  "compFeatCategory": "{category, select, origin{Talento Origini} general{Talento Generale} fightingStyle{Talento Stile di combattimento} epicBoon{Talento Dono epico} other{{category}}}",
+  "compFeatPrerequisite": "Prerequisito",
+  "compFeatNoPrerequisite": "Nessuno",
+  "compFeatLevel": "{level}º livello o superiore",
+  "compFeatAbilityMin": "{abilities} {min} o superiore",
+  "compFeatFeature": "{feature, select, fightingStyle{privilegio Stile di combattimento} spellcasting{privilegio Incantesimi} other{{feature}}}",
+  "compFeatRepeatable": "Ripetibile",
+  "compFeatIncreaseLabel": "Aumento di caratteristica",
+  "compFeatIncreaseAny": "una a scelta",
+  "compFeatIncreaseOne": "{abilities}: +{amount}, fino a {max}",
+  "compFeatIncreaseSplit": "+2 a una o +1 a due, fino a {max}"
 }

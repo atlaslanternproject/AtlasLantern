@@ -1,0 +1,51 @@
+{
+ "id": "TLN052",
+ "slug": "feat.grappler",
+ "type": "feat",
+ "source": "srd52",
+ "data": {
+  "category": "general",
+  "prerequisite": {
+   "level": 4,
+   "abilityAny": {
+    "abilities": [
+     "AST001",
+     "AST002"
+    ],
+    "min": 13
+   }
+  },
+  "repeatable": false,
+  "abilityIncrease": {
+   "abilities": [
+    "AST001",
+    "AST002"
+   ],
+   "options": [
+    [
+     1
+    ]
+   ],
+   "max": 20
+  },
+  "effects": [
+   {
+    "code": "abilityScoreIncrease"
+   },
+   {
+    "code": "punchAndGrab",
+    "per": "turn"
+   },
+   {
+    "code": "attackAdvantageGrappled"
+   },
+   {
+    "code": "fastWrestler"
+   }
+  ]
+ },
+ "links": [
+  "AST001",
+  "AST002"
+ ]
+}

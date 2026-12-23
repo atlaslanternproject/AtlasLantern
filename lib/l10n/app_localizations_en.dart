@@ -1438,6 +1438,8 @@ class AppLocalizationsEn extends AppLocalizations {
         'weapon_mastery': 'Weapon mastery',
         'armor': 'Armor',
         'language': 'Language',
+        'feat': 'Feat',
+        'background': 'Background',
         'other': '$type',
       },
     );
@@ -3577,4 +3579,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA56 => 'A backpack holds at most 30 pounds. If the pack\'s contents weigh more, the app leaves out the heaviest items (usually the rations) until the rest fits, and tells you. The total weight is the same and you can move them wherever you like, like any item.';
+
+  @override
+  String compFeatCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(
+      category,
+      {
+        'origin': 'Origin Feat',
+        'general': 'General Feat',
+        'fightingStyle': 'Fighting Style Feat',
+        'epicBoon': 'Epic Boon Feat',
+        'other': '$category',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compFeatPrerequisite => 'Prerequisite';
+
+  @override
+  String get compFeatNoPrerequisite => 'None';
+
+  @override
+  String compFeatLevel(int level) {
+    return 'Level $level+';
+  }
+
+  @override
+  String compFeatAbilityMin(String abilities, int min) {
+    return '$abilities $min+';
+  }
+
+  @override
+  String compFeatFeature(String feature) {
+    String _temp0 = intl.Intl.selectLogic(
+      feature,
+      {
+        'fightingStyle': 'Fighting Style Feature',
+        'spellcasting': 'Spellcasting Feature',
+        'other': '$feature',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compFeatRepeatable => 'Repeatable';
+
+  @override
+  String get compFeatIncreaseLabel => 'Ability Score Increase';
+
+  @override
+  String get compFeatIncreaseAny => 'one of your choice';
+
+  @override
+  String compFeatIncreaseOne(String abilities, int amount, int max) {
+    return '$abilities: +$amount, up to $max';
+  }
+
+  @override
+  String compFeatIncreaseSplit(int max) {
+    return '+2 to one or +1 to two, up to $max';
+  }
 }

@@ -53,6 +53,9 @@ import '../equipaggiamento/reg047_forza_armatura.dart';
 import '../equipaggiamento/reg048_furtivita_armatura.dart';
 import '../equipaggiamento/reg049_addestramento_armature.dart';
 import '../equipaggiamento/reg050_indossare_armature.dart';
+import '../origini/reg051_prerequisiti_talento.dart';
+import '../origini/reg052_talenti_ripetibili.dart';
+import '../origini/reg053_aumento_caratteristica.dart';
 
 const List<RuleInfo> allRules = [
   reg001Info,
@@ -105,4 +108,7 @@ const List<RuleInfo> allRules = [
   reg048Info,
   reg049Info,
   reg050Info,
+  reg051Info,
+  reg052Info,
+  reg053Info,
 ];

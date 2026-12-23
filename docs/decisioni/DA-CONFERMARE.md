@@ -642,3 +642,27 @@ Fonte: SRD 5.2.1 inglese pp. 20, 95–97 e italiano pp. 22–23, 108–110 (`ris
   - 2024: il contenuto cambia (es. avventuriero con triboli, piede di porco e olio; scassinatore con zaino, sfere metalliche e lanterna schermabile).
   - 2014: c'erano chiodi da rocciatore e martello, che nell'SRD 5.2.1 non esistono più come oggetti.
   - Prezzo del sacerdote: 2024 33 mo; 2014 19 mo.
+
+### 44. Talenti e background (24/12/2026, branch `tappa-talenti-background`) — DA CONFERMARE
+Fonte: SRD 5.2.1 inglese pp. 83, 87–88 e italiano pp. 93, 98–100 (`risorse/database/*_SRD_CC_v5.2.1.pdf`). Le voci nuove sono **da approvare**: si vedono solo in Revisione, mai agli ospiti. Nel dubbio ho seguito l'SRD alla lettera. Non sono collegate alla scheda del personaggio: per ora ci sono solo le regole di calcolo, con i loro test.
+
+**Talenti: conteggi con l'SRD.** 17 talenti: 4 Origini (Abile, Aggressore selvaggio, Allerta, Iniziato alla magia), 2 Generali (Aumento dei punteggi di caratteristica, Lottatore), 4 Stile di combattimento (Combattere con armi possenti, Combattere con due armi, Difesa, Tiro), 7 Doni epici.
+- Codici TLN del vecchio database, che ha 75 talenti: gli altri 58 non sono nell'SRD e non ci sono.
+- Testi italiani presenti per tutti e 17, nessuno tradotto da me. Uno script ha controllato che ogni frase, IT ed EN, sia nell'SRD parola per parola. Ho aggiunto solo il grassetto sui nomi dei benefici ("**Competenza in iniziativa.**"), come negli altri testi.
+
+**Dati dei talenti.** Categoria, prerequisito (livello, caratteristica minima, privilegio), ripetibile, aumento di caratteristica (quali, in che modo, fino a quanto), effetti. Gli effetti sono solo codici (es. `truesight` con 60 piedi), senza parole: le parole stanno nel testo.
+
+**Regole di calcolo nuove (da approvare, voci REG in Biblioteca > Regole).**
+- REG051 prerequisiti di un talento: l'app dice cosa manca, il DM decide.
+- REG052 talenti ripetibili, con Iniziato alla magia ripetibile solo con un'altra lista di incantesimi.
+- REG053 aumento di caratteristica, usato anche dai background: un punteggio non supera il massimo (20, o 30 per i doni epici).
+
+**Dubbi sui talenti (decidi tu).**
+1. **Punto perso al massimo.** Con l'Aumento dei punteggi, Forza 19 e +2 a Forza dà 20: un punto si perde. È l'SRD alla lettera ("non può incrementare un punteggio oltre il 20"). L'app lo segnala (`capped`), senza spostare il punto altrove.
+2. **Prerequisiti "salvo privilegio".** L'SRD permette a un privilegio di saltare i prerequisiti. L'app quindi avvisa e non blocca mai.
+3. **Categoria nelle carte.** Al posto del livello le carte mostrano la categoria ("Talento Origini"), con il nome dell'SRD italiano. C'è anche il filtro Categoria, lo stesso degli oggetti.
+
+**Differenze dal 2014.** Lato 2024: SRD 5.2.1, pagina indicata. Lato 2014: SRD 5.1. **Il PDF del 2014 non è in `risorse/database`**, quindi le righe sul 2014 sono DA VERIFICARE sul testo.
+- **Talenti** (pp. 87–88):
+  - 2024: 17 talenti divisi in 4 categorie con prerequisiti di livello; l'Aumento dei punteggi è un talento; gli stili di combattimento sono talenti; i doni epici arrivano al 19º livello.
+  - 2014: l'SRD aveva un solo talento (Lottatore, prerequisito Forza 13, senza livello); l'aumento dei punteggi era un privilegio di classe; gli stili di combattimento erano privilegi di classe; niente categorie, niente talenti delle origini, niente doni epici nell'SRD.

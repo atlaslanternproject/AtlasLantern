@@ -6,7 +6,7 @@
 // valore di una moneta in monete di rame. Regole REG (F2): fonte, cartella, test collegato.
 // Oggetti (F4): item_facts.dart. Strumenti, armi, armature (23/12/2026): equipment_facts.dart;
 // [nameOf] dà i nomi delle voci collegate (proprietà, munizioni…). Dotazioni e lingue
-// (24/12/2026): pack_language_facts.dart.
+// (24/12/2026): pack_language_facts.dart. Talenti e background (24/12/2026): feat_background_facts.dart.
 // Valori ancora in inglese nei dati (es. durata "1 minute"): si traducono quando si
 // scrivono i testi italiani.
 import 'package:flutter/material.dart';
@@ -15,6 +15,7 @@ import '../../l10n/app_localizations.dart';
 import '../domain/compendium_entry.dart';
 import '../domain/item_price.dart';
 import 'equipment_facts.dart';
+import 'feat_background_facts.dart';
 import 'item_facts.dart';
 import 'pack_language_facts.dart';
 
@@ -44,6 +45,8 @@ List<(String, String)> entryFacts(AppLocalizations l10n, CompendiumEntry e, Atla
       return isPack(e) ? packFacts(l10n, e, formats, names) : itemFacts(l10n, e, formats);
     case 'language':
       return languageFacts(l10n, e);
+    case 'feat':
+      return featFacts(l10n, e);
     case 'tool':
       return toolFacts(l10n, e, formats, names);
     case 'weapon':

@@ -1,0 +1,42 @@
+{
+ "id": "TLN048",
+ "slug": "feat.magic_initiate",
+ "type": "feat",
+ "source": "srd52",
+ "data": {
+  "category": "origin",
+  "prerequisite": null,
+  "repeatable": true,
+  "abilityIncrease": null,
+  "effects": [
+   {
+    "code": "cantrips",
+    "count": 2
+   },
+   {
+    "code": "level1Spell",
+    "count": 1,
+    "freeCast": "longRest"
+   },
+   {
+    "code": "spellChange"
+   }
+  ],
+  "repeatRule": "differentSpellList",
+  "spellLists": [
+   "cleric",
+   "druid",
+   "wizard"
+  ],
+  "spellcastingAbility": [
+   "AST004",
+   "AST005",
+   "AST006"
+  ]
+ },
+ "links": [
+  "AST004",
+  "AST005",
+  "AST006"
+ ]
+}

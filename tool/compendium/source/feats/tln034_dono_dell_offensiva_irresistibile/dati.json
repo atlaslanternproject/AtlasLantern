@@ -1,0 +1,48 @@
+{
+ "id": "TLN034",
+ "slug": "feat.boon_of_irresistible_offense",
+ "type": "feat",
+ "source": "srd52",
+ "data": {
+  "category": "epicBoon",
+  "prerequisite": {
+   "level": 19
+  },
+  "repeatable": false,
+  "abilityIncrease": {
+   "abilities": [
+    "AST001",
+    "AST002"
+   ],
+   "options": [
+    [
+     1
+    ]
+   ],
+   "max": 30
+  },
+  "effects": [
+   {
+    "code": "abilityScoreIncrease"
+   },
+   {
+    "code": "overcomeDefenses",
+    "damage": [
+     "DMG002",
+     "DMG008",
+     "DMG012"
+    ]
+   },
+   {
+    "code": "overwhelmingStrike"
+   }
+  ]
+ },
+ "links": [
+  "AST001",
+  "AST002",
+  "DMG002",
+  "DMG008",
+  "DMG012"
+ ]
+}

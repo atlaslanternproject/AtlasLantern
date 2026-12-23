@@ -1,0 +1,56 @@
+{
+ "id": "TLN040",
+ "slug": "feat.boon_of_the_night_spirit",
+ "type": "feat",
+ "source": "srd52",
+ "data": {
+  "category": "epicBoon",
+  "prerequisite": {
+   "level": 19
+  },
+  "repeatable": false,
+  "abilityIncrease": {
+   "abilities": [
+    "AST001",
+    "AST002",
+    "AST003",
+    "AST004",
+    "AST005",
+    "AST006"
+   ],
+   "options": [
+    [
+     1
+    ]
+   ],
+   "max": 30
+  },
+  "effects": [
+   {
+    "code": "abilityScoreIncrease"
+   },
+   {
+    "code": "mergeWithShadows",
+    "condition": "CND008"
+   },
+   {
+    "code": "shadowyForm",
+    "exceptDamage": [
+     "DMG010",
+     "DMG011"
+    ]
+   }
+  ]
+ },
+ "links": [
+  "AST001",
+  "AST002",
+  "AST003",
+  "AST004",
+  "AST005",
+  "AST006",
+  "CND008",
+  "DMG010",
+  "DMG011"
+ ]
+}

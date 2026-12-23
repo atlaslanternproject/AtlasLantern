@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Abile",
+  "en": "Skilled"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Il personaggio ottiene competenza in una combinazione di tre abilità o strumenti a scelta.\n\n**Ripetibile.** Questo talento è ottenibile più di una volta.",
+  "en": "You gain proficiency in any combination of three skills or tools of your choice.\n\n**Repeatable.** You can take this feat more than once."
+ }
+}

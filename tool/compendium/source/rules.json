@@ -2160,6 +2160,75 @@
    "text": {
     "it": "**Regola.** Leggera: 1 minuto per indossarla o toglierla. Media: 5 minuti per indossarla, 1 per toglierla. Pesante: 10 e 5 minuti. Scudo: azione di Utilizzo.\n\n**Esempio.** Armatura a piastre → 10 minuti per indossarla, 5 per toglierla."
    }
+  },
+  {
+   "id": "REG051",
+   "slug": "rule.prerequisiti_talento",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Prerequisiti di un talento",
+    "en": "Feat prerequisites"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "origini",
+    "file": "reg051_prerequisiti_talento",
+    "page": 87,
+    "test": "test/rules/origini/reg051_prerequisiti_talento_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Per prendere un talento servono i suoi prerequisiti: livello, punteggio di caratteristica o privilegio, a meno che un privilegio permetta di prenderlo senza. L'app dice cosa manca, il DM decide.\n\n**Esempio.** Lottatore (4º livello, Forza o Destrezza 13): a livello 4 con Destrezza 14 va bene; a livello 3 manca il livello."
+   }
+  },
+  {
+   "id": "REG052",
+   "slug": "rule.talenti_ripetibili",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Talenti ripetibili",
+    "en": "Repeatable feats"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "origini",
+    "file": "reg052_talenti_ripetibili",
+    "page": 87,
+    "test": "test/rules/origini/reg052_talenti_ripetibili_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Un talento si prende una volta sola, salvo che la sua descrizione dica \"Ripetibile\". Iniziato alla magia si ripete solo scegliendo ogni volta una lista di incantesimi diversa.\n\n**Esempio.** Allerta già preso → no; Abile già preso → sì; Iniziato alla magia già preso per il chierico → sì per il mago, no per il chierico."
+   }
+  },
+  {
+   "id": "REG053",
+   "slug": "rule.aumento_caratteristica",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Aumento dei punteggi da talento o background",
+    "en": "Ability score increase from a feat or background"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "origini",
+    "file": "reg053_aumento_caratteristica",
+    "page": 87,
+    "test": "test/rules/origini/reg053_aumento_caratteristica_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** L'aumento vale solo per le caratteristiche indicate e in uno dei modi previsti (es. +2 a una o +1 a due). Il punteggio non supera il massimo (20, o 30 per i doni epici): il punto in più si perde.\n\n**Esempio.** Aumento dei punteggi di caratteristica con Forza 19 e +2 a Forza → 20, un punto perso."
+   }
   }
  ]
 }

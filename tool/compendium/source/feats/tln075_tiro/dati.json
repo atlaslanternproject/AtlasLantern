@@ -1,0 +1,21 @@
+{
+ "id": "TLN075",
+ "slug": "feat.archery",
+ "type": "feat",
+ "source": "srd52",
+ "data": {
+  "category": "fightingStyle",
+  "prerequisite": {
+   "feature": "fightingStyle"
+  },
+  "repeatable": false,
+  "abilityIncrease": null,
+  "effects": [
+   {
+    "code": "rangedAttackBonus",
+    "value": 2
+   }
+  ]
+ },
+ "links": []
+}

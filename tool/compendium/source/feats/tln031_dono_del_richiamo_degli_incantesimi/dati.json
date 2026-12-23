@@ -1,0 +1,45 @@
+{
+ "id": "TLN031",
+ "slug": "feat.boon_of_spell_recall",
+ "type": "feat",
+ "source": "srd52",
+ "data": {
+  "category": "epicBoon",
+  "prerequisite": {
+   "level": 19,
+   "feature": "spellcasting"
+  },
+  "repeatable": false,
+  "abilityIncrease": {
+   "abilities": [
+    "AST004",
+    "AST005",
+    "AST006"
+   ],
+   "options": [
+    [
+     1
+    ]
+   ],
+   "max": 30
+  },
+  "effects": [
+   {
+    "code": "abilityScoreIncrease"
+   },
+   {
+    "code": "freeCasting",
+    "slotLevels": [
+     1,
+     4
+    ],
+    "die": "d4"
+   }
+  ]
+ },
+ "links": [
+  "AST004",
+  "AST005",
+  "AST006"
+ ]
+}

@@ -2738,7 +2738,7 @@ abstract class AppLocalizations {
   /// No description provided for @compTypeName.
   ///
   /// In en, this message translates to:
-  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} other{{type}}}'**
+  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} feat{Feat} background{Background} other{{type}}}'**
   String compTypeName(String type);
 
   /// No description provided for @ruleAbilityName.
@@ -6094,6 +6094,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A backpack holds at most 30 pounds. If the pack\'s contents weigh more, the app leaves out the heaviest items (usually the rations) until the rest fits, and tells you. The total weight is the same and you can move them wherever you like, like any item.'**
   String get faqA56;
+
+  /// No description provided for @compFeatCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, origin{Origin Feat} general{General Feat} fightingStyle{Fighting Style Feat} epicBoon{Epic Boon Feat} other{{category}}}'**
+  String compFeatCategory(String category);
+
+  /// No description provided for @compFeatPrerequisite.
+  ///
+  /// In en, this message translates to:
+  /// **'Prerequisite'**
+  String get compFeatPrerequisite;
+
+  /// No description provided for @compFeatNoPrerequisite.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get compFeatNoPrerequisite;
+
+  /// No description provided for @compFeatLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}+'**
+  String compFeatLevel(int level);
+
+  /// No description provided for @compFeatAbilityMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{abilities} {min}+'**
+  String compFeatAbilityMin(String abilities, int min);
+
+  /// No description provided for @compFeatFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'{feature, select, fightingStyle{Fighting Style Feature} spellcasting{Spellcasting Feature} other{{feature}}}'**
+  String compFeatFeature(String feature);
+
+  /// No description provided for @compFeatRepeatable.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeatable'**
+  String get compFeatRepeatable;
+
+  /// No description provided for @compFeatIncreaseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability Score Increase'**
+  String get compFeatIncreaseLabel;
+
+  /// No description provided for @compFeatIncreaseAny.
+  ///
+  /// In en, this message translates to:
+  /// **'one of your choice'**
+  String get compFeatIncreaseAny;
+
+  /// No description provided for @compFeatIncreaseOne.
+  ///
+  /// In en, this message translates to:
+  /// **'{abilities}: +{amount}, up to {max}'**
+  String compFeatIncreaseOne(String abilities, int amount, int max);
+
+  /// No description provided for @compFeatIncreaseSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'+2 to one or +1 to two, up to {max}'**
+  String compFeatIncreaseSplit(int max);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
