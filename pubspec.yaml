@@ -102,6 +102,10 @@ flutter:
     - assets/models/dice/
     # Licenza del carattere Lexend (mostrata in Informazioni > Licenze).
     - assets/fonts/lexend/OFL.txt
+    # Lexend (alta leggibilità) solo come file, caricato quando serve (23/12/2026, prima
+    # apertura del sito): lib/core/theme/dyslexia_font_loader.dart.
+    - assets/fonts/lexend/Lexend-400.ttf
+    - assets/fonts/lexend/Lexend-700.ttf
     - assets/fonts/cinzel/OFL.txt
     - assets/fonts/alegreya/OFL.txt
     - assets/fonts/roboto/LICENSE.txt
@@ -113,13 +117,9 @@ flutter:
     # del proprietario: per una pubblicazione futura servono immagini con diritti chiari.
     - assets/mascot/
 
-  # Carattere per la dislessia (Impostazioni > Aspetto), licenza SIL OFL 1.1.
+  # Il carattere per la dislessia (Lexend, licenza SIL OFL 1.1) non è più qui: si carica
+  # solo quando è acceso (lib/core/theme/dyslexia_font_loader.dart, 23/12/2026).
   fonts:
-    - family: Lexend
-      fonts:
-        - asset: assets/fonts/lexend/Lexend-400.ttf
-        - asset: assets/fonts/lexend/Lexend-700.ttf
-          weight: 700
     # Carattere di tutti gli altri testi (approvato il 03/12/2026), licenza SIL OFL 1.1.
     - family: Alegreya
       fonts:

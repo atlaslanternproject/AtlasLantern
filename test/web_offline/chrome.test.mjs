@@ -94,6 +94,9 @@ const fontsGoogle = [];
 ctx.on('request', (r) => { if (r.url().startsWith('https://fonts.gstatic.com/')) fontsGoogle.push(r.url()); });
 // Visore 3D dei dadi chiesto dalla PAGINA (non dalla copia del service worker).
 const viewerByPage = [];
+// Lexend (alta leggibilità) chiesto dalla PAGINA: solo se l'impostazione è accesa.
+const lexendByPage = [];
+ctx.on('request', (r) => { if (r.url().includes('/fonts/lexend/Lexend-') && !r.serviceWorker()) lexendByPage.push(r.url()); });
 ctx.on('request', (r) => { if (r.url().includes('model-viewer.min.js') && !r.serviceWorker()) viewerByPage.push(r.url()); });
 ctx.on('request', (r) => { if (r.serviceWorker()) swRequests.push(Date.now()); });
 const page = await ctx.newPage();
@@ -106,6 +109,7 @@ try {
   ok('prima visita: la pagina di accesso si apre', t.includes('Bentornato'));
   ok('prima visita: nessun carattere scaricato da Google (fonts.gstatic.com)', !fontsGoogle.length, fontsGoogle.join(' '));
   ok('prima visita: il visore 3D dei dadi non si scarica all\'apertura', !viewerByPage.length, viewerByPage.join(' '));
+  ok('prima visita: Lexend non si scarica (alta leggibilità spenta)', !lexendByPage.length, lexendByPage.join(' '));
   // Come fa l'app al primo dado 3D (model_viewer_script_web.dart): un dado già sulla pagina si
   // attiva quando lo script arriva dopo.
   const upgraded = await page.evaluate(async () => {
@@ -173,6 +177,17 @@ try {
   });
   ok('dadi senza rete: visore 3D pronto, modello 3D assente senza attese',
     dice.viewer.every(Boolean) && !dice.model && dice.ms < 3000, JSON.stringify(dice));
+
+  // Alta leggibilità accesa (preferenza sul dispositivo) e senza rete: Lexend arriva dalla copia.
+  const lex = await ctx.newPage();
+  await lex.addInitScript(() => localStorage.setItem('flutter.appearance.v1', JSON.stringify(JSON.stringify({ dyslexiaFont: true }))));
+  lexendByPage.length = 0;
+  t = await open(lex, '/');
+  ok('senza rete con alta leggibilità: Lexend dalla copia e pagina aperta',
+    t.includes('Bentornato') && lexendByPage.length === 2 && !failed.some((u) => u.includes('Lexend')), lexendByPage.length + ' file');
+  await shot(lex, '4_alta_leggibilita_senza_rete');
+  await lex.evaluate(() => localStorage.removeItem('flutter.appearance.v1'));
+  await lex.close();
 
   // 4. Telefono da 320 px senza rete.
   const small = await ctx.newPage();
