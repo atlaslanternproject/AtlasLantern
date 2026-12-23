@@ -1,0 +1,12 @@
+{
+  "name": "atlaslantern-web-offline-test",
+  "private": true,
+  "description": "Prove del sito senza connessione (service worker) in Chrome, sul sito compilato in build/web servito in locale. Non pubblica niente.",
+  "type": "module",
+  "scripts": {
+    "test": "node sw_rules.test.mjs && node chrome.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.57.0"
+  }
+}

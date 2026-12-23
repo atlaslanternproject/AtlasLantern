@@ -10,6 +10,7 @@ import 'app/startup_overrides.dart';
 import 'core/firebase/app_check_startup.dart';
 import 'core/firebase/firestore_offline.dart';
 import 'core/licenses/app_licenses.dart';
+import 'core/offline/site_offline.dart';
 import 'features/auth/data/auth_language.dart';
 import 'features/auth/data/remember_me_startup.dart';
 import 'features/settings/data/local_settings_storage.dart';
@@ -47,4 +48,7 @@ void main() async {
   await syncAuthLanguage(language.languageCode); // email di Firebase nella lingua dell'app
   // Valori salvati (app/startup_overrides.dart); RestartableApp riparte pulita dopo l'uscita.
   runApp(RestartableApp(overrides: await loadStartupOverrides()));
+  // Sito senza connessione (23/12/2026): dopo l'avvio, l'elenco dei file da tenere pronti
+  // (core/offline/site_offline.dart). Fuori dal sito non fa niente.
+  WidgetsBinding.instance.addPostFrameCallback((_) => Future.delayed(const Duration(seconds: 3), startSiteOffline));
 }

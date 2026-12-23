@@ -5788,6 +5788,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yes, to browse the Library: on the sign-in page tap \"Browse the Library without signing in\". As a guest you only see approved SRD 5.2.1 content, with its source credited, and nothing is saved (no favorites, no recently opened). For characters, dice, favorites and anything that is saved, tap \"Sign in\" or \"Sign up\": it\'s free.'**
   String get faqA48;
+
+  /// No description provided for @faqQ49.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the site work without a connection?'**
+  String get faqQ49;
+
+  /// No description provided for @faqA49.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, after opening it at least once online: the browser keeps a copy of the site (about 30 MB) with the SRD Library, icons and fonts. If you were signed in you\'ll also find your characters; changes are sent when the connection comes back. Online, the latest version always opens. 3D dice work offline only if you already used them online. On iPhone the browser may delete the copy after a few weeks without visits.'**
+  String get faqA49;
+
+  /// No description provided for @faqQ50.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I roll dice without a connection?'**
+  String get faqQ50;
+
+  /// No description provided for @faqA50.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Rolling and the result always work. Without a connection the 3D die may not appear (it shows only if you have already used it online since the last update): in that case you only see the result.'**
+  String get faqA50;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
