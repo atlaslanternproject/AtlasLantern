@@ -104,6 +104,7 @@ flutter:
     - assets/fonts/lexend/OFL.txt
     - assets/fonts/cinzel/OFL.txt
     - assets/fonts/alegreya/OFL.txt
+    - assets/fonts/roboto/LICENSE.txt
     # Ritratto di riserva (come AmaterasuTrip), copiato da risorse/grafica/avatar_fallback.png.
     - assets/images/profile/
     # Immagini d'ingresso (accesso, registrazione), copiate da risorse/grafica/.
@@ -135,6 +136,13 @@ flutter:
         - asset: assets/fonts/cinzel/Cinzel-400.ttf
         - asset: assets/fonts/cinzel/Cinzel-700.ttf
           weight: 700
+    # Carattere di riserva del motore grafico sul sito (23/12/2026), licenza Apache 2.0, copiato
+    # dai caratteri di Flutter (bin/cache/artifacts/material_fonts/roboto-regular.ttf). Con una
+    # famiglia "Roboto" nell'app il motore non lo scarica più da fonts.gstatic.com (Google) e
+    # resta nella copia del sito senza connessione. Se si toglie, torna la richiesta a Google.
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/roboto/Roboto-400.ttf
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

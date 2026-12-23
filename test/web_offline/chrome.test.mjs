@@ -89,6 +89,9 @@ const failed = [];
 ctx.on('requestfailed', (r) => { if (r.url().startsWith(SITE) && !r.serviceWorker()) failed.push(r.url()); });
 // Richieste del service worker (la copia del sito), con l'ora.
 const swRequests = [];
+// Caratteri chiesti a Google (prima del 23/12/2026 il motore ci prendeva Roboto).
+const fontsGoogle = [];
+ctx.on('request', (r) => { if (r.url().startsWith('https://fonts.gstatic.com/')) fontsGoogle.push(r.url()); });
 ctx.on('request', (r) => { if (r.serviceWorker()) swRequests.push(Date.now()); });
 const page = await ctx.newPage();
 try {
@@ -98,6 +101,7 @@ try {
   const shown = Date.now();
   let t = await open(page, '/', 12000);
   ok('prima visita: la pagina di accesso si apre', t.includes('Bentornato'));
+  ok('prima visita: nessun carattere scaricato da Google (fonts.gstatic.com)', !fontsGoogle.length, fontsGoogle.join(' '));
   ok('prima visita: la copia si scarica solo dopo l\'apertura del sito',
     swRequests.length > 0 && swRequests.every((x) => x > shown), `(${swRequests.length} file copiati, il primo ${swRequests[0] - shown} ms dopo l'apertura)`);
   const copy = await waitCopy(page, build1);
