@@ -1613,3 +1613,13 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
   - 10 `set_*` aggiunte in `AtlasIcons` (anche in `all`) e usate solo nei punti di ICONE.md F e G, con `nav_compendio` e `set_offline` dove indicato.
   - ICONE.md: F, G e H FATTE, A aperta.
   - Nota: le 28 icone erano già nella cartella al commit `231db26`, quindi sono entrate in quel commit.
+- **Controlli**: `flutter analyze` pulito, `flutter test` 707 superati (Lucien compreso), compendio `--check` superato, Chrome locale 21/21.
+- **Pubblicata su Hosting** il 23/12/2026. Controllo sul sito vero 19/19: versione 0.85.0+123, armi, armature e strumenti approvati e visibili da ospite, Biblioteca 339/175/110, sito senza rete completo (copia 29,4 MB).
+- **Prove da fare**:
+  1. Da ospite: Biblioteca > Oggetti, filtro Armi, apri "Spada lunga" (icona, danni 1d8, Fiaccare).
+  2. Cerca "fabbro": si apre "Strumenti da fabbro".
+  3. Regole: cerca "vessazione" e "versatile", icona visibile in tema chiaro e scuro.
+  4. Da utente: "Aggiungi all'inventario" su un'arma, poi nella scheda prova Sposta e Modifica (icone nuove).
+  5. Scheda > Borsa: icona Cambio monete; contatore con − e + nuovi.
+  6. Personaggi: pulsante Nuovo personaggio con l'icona nuova.
+  7. Modalità aereo: Biblioteca e Oggetti si aprono con le icone.
