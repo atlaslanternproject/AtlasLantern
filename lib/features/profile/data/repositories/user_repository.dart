@@ -6,6 +6,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../../../core/config/feature_flags.dart';
+import '../../../auth/domain/account_deletion.dart';
 import '../../domain/username_rules.dart';
 
 class UserRepository {
@@ -131,13 +132,30 @@ class UserRepository {
     }
   }
 
+  /// F5.2 — c'è la connessione? Una lettura del proprio profilo DAL SERVER; senza rete
+  /// lancia [AccountOfflineException] (l'eliminazione dell'account non parte).
+  Future<void> ensureOnline() async {
+    final user = _auth.currentUser;
+    if (user == null) return;
+    try {
+      await _firestore.collection(_players).doc(user.uid).get(const GetOptions(source: Source.server));
+    } on FirebaseException catch (e) {
+      if (e.code == 'unavailable') throw const AccountOfflineException();
+      rethrow;
+    }
+  }
+
   /// S13 — eliminazione dell'account: profilo e username cancellati INSIEME
   /// (le regole non permettono di lasciare un nome "orfano").
+  /// F5.2: si può ripetere dopo un'interruzione (profilo già cancellato → non fa nulla)
+  /// e legge dal SERVER, mai dalla copia sul dispositivo.
   Future<void> deleteProfile() async {
     final user = _auth.currentUser;
     if (user == null) return;
     final playerRef = _firestore.collection(_players).doc(user.uid);
-    final key = (await playerRef.get()).data()?['usernameLower'] as String?;
+    final snap = await playerRef.get(const GetOptions(source: Source.server));
+    if (!snap.exists) return;
+    final key = snap.data()?['usernameLower'] as String?;
     // V2: anche le impostazioni salvate sull'account. Solo con le regole V2
     // pubblicate (prima la cancellazione verrebbe rifiutata e bloccherebbe tutto).
     if (FeatureFlags.accountRulesV2Published) {

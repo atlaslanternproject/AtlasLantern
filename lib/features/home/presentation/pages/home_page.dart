@@ -3,7 +3,8 @@
 // Torre = Impostazioni; titoli "luogo · funzione" come la barra). La navigazione (barra in basso
 // o laterale) è nella cornice comune app/main_shell.dart; la voce scelta è in
 // navIndexProvider.
-// Compendio: CompendiumHomePage (Q11-3). Personaggi e Campagne sono ancora segnaposto (testi nei file di traduzione, nav…);
+// Compendio: CompendiumHomePage (Q11-3). Personaggi: CharactersPage (F5.3, la Taverna).
+// Campagne è ancora un segnaposto (testi nei file di traduzione, nav…);
 // Home: dal 09/12/2026 (Q11-4) la mappa con i cinque luoghi (home_dashboard.dart); prima
 // mostrava il marchio di Atlas con il motto (atlas_brand.dart, usato ancora altrove).
 import 'package:flutter/material.dart';
@@ -13,6 +14,7 @@ import '../../../../core/changelog/whats_new.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/widgets/layout/atlas_background.dart';
 import '../../../../compendium/presentation/browse/compendium_home_page.dart';
+import '../../../characters/presentation/characters_page.dart';
 import '../../../mascot/presentation/lucien_guide_gate.dart';
 import '../home_dashboard.dart';
 import '../../../settings/presentation/pages/settings_page.dart';
@@ -30,7 +32,7 @@ class HomePage extends ConsumerWidget {
     Widget page(Widget child) => AtlasBackground(child: Center(child: child));
     final pages = [
       const HomeDashboard(), // Q11-4: la mappa
-      page(Text(l10n.navPageTitle(l10n.navCharacters, l10n.navCharactersPage).toUpperCase())),
+      const CharactersPage(), // F5.3: la Taverna
       page(Text(l10n.navPageTitle(l10n.navCampaigns, l10n.navCampaignsPage).toUpperCase())),
       const CompendiumHomePage(), // Q11-3: la Biblioteca
       const SettingsPage(),

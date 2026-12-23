@@ -5,8 +5,11 @@
 // - compendiumHistoryProvider: aperti di recente, voci viste (NEW), voci aperte; SOLO
 //   sul dispositivo (compendium.history.v1).
 // Entrambi letti in main.dart prima di aprire l'app, come le altre preferenze.
+// - shownFavoritesProvider / shownHistoryProvider (22/12/2026): quelli da MOSTRARE; per
+//   l'OSPITE vuoti (se ne restano sul dispositivo sono di un account uscito).
 import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../features/auth/providers/guest_provider.dart';
 import '../../features/settings/data/local_settings_storage.dart';
 import '../../features/settings/provider/settings_provider.dart';
 import '../domain/compendium_choices.dart';
@@ -52,6 +55,15 @@ class CompendiumChoicesController extends Notifier<CompendiumChoices> {
 
   Future<void> toggleFavorite(String id) => update(state.toggleFavorite(id));
 }
+
+/// Preferiti da mostrare (ospite: nessuno).
+final shownFavoritesProvider = Provider<Set<String>>((ref) => ref.watch(isGuestProvider)
+    ? const <String>{}
+    : ref.watch(compendiumChoicesProvider.select((c) => c.favorites)));
+
+/// Aperti di recente e voci già viste da mostrare (ospite: niente, quindi niente NEW).
+final shownHistoryProvider = Provider<CompendiumHistory>(
+    (ref) => ref.watch(isGuestProvider) ? const CompendiumHistory() : ref.watch(compendiumHistoryProvider));
 
 final compendiumHistoryProvider = NotifierProvider<CompendiumHistoryController, CompendiumHistory>(
   CompendiumHistoryController.new,

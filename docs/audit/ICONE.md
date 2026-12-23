@@ -93,3 +93,25 @@ Ogni sottopagina della Biblioteca (Regole compresa) ha in alto Cerca, Filtri, Or
 
 ### Nota del 22/12/2026 (fuori da B ed E, NON toccato)
 - Torre > Gameplay, card "Suoni" (`feedback_settings_page.dart`): usa ancora il simbolo di sistema dell'altoparlante. Non era tra i punti di B (B1 è Torre > Notifiche > Suoni). Se vuoi, si può usare anche lì `set_suoni`.
+
+## F. Personaggi e inventario (F5, 22/12/2026) — DA FARE: per ora simboli di sistema
+Dove c'è già una tua icona l'ho usata (Taverna `nav_personaggi`, cestino `set_cestino`, Carico `set_pesi`, monete MON001–MON005, oggetti OBJ…). Mancano queste (stessa misura e colore delle altre `set_*`, 96×96):
+| Dove | Simbolo di sistema di oggi | Nome proposto |
+|---|---|---|
+| Taverna, pulsante "Nuovo personaggio" | person_add_alt | set_nuovo_personaggio |
+| Scheda, "Modifica" (personaggio e oggetto personale) | edit_outlined | set_modifica |
+| Scheda, titolo della sezione Inventario | backpack_outlined | set_inventario |
+| Riga "Oggetto personale" nell'inventario | inventory_2_outlined | set_oggetto_personale |
+| "Aggiungi oggetto personale" | edit_note | set_aggiungi_oggetto |
+| "Aggiungi dalla Biblioteca" e "Apri nella Biblioteca" | local_library_outlined | (si può usare nav_compendio) |
+| "Sposta" un oggetto | drive_file_move_outline | set_sposta |
+| "Cambia in MO" | currency_exchange | set_cambio_monete |
+| Avviso "Modifica non salvata" | cloud_off_outlined | (si può usare set_offline) |
+| − e + dei numeri (Forza, monete, quantità) | remove / add | set_meno, set_piu |
+| Avviso carico superato / contenitore pieno | warning_amber_rounded | (lo stesso dei riquadri di errore) |
+
+## G. Biblioteca per gli ospiti (22/12/2026) — DA FARE: per ora simboli di sistema
+| Dove | Simbolo di sistema di oggi | Nome proposto |
+|---|---|---|
+| Pagina di accesso, "Sfoglia la Biblioteca senza accesso" | menu_book_outlined | (si può usare nav_compendio) |
+| Pop-up "Serve l'accesso" | lock_open_outlined | set_accesso |

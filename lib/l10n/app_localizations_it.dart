@@ -1624,7 +1624,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get compItemUseCharge => 'Usa una carica';
 
   @override
-  String get compItemUseSoon => 'Consumare un oggetto o togliere una carica arriverà con l\'inventario della scheda del personaggio: gli scribi ci stanno lavorando.';
+  String get compItemUseSoon => 'Per usarlo (cariche o consumo), aggiungilo all\'inventario di un personaggio e toccalo nella sua scheda: lì l\'uso resta salvato.';
 
   @override
   String get compItemAddInventory => 'Aggiungi all\'inventario';
@@ -2789,4 +2789,562 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get languageSaved => 'Lingua cambiata: le pergamene sono state riscritte.';
+
+  @override
+  String get accountDeleteOffline => 'Serve la connessione per eliminare l\'account: non è stato cancellato niente. Riprova quando sei online.';
+
+  @override
+  String get logoutUnsyncedTitle => 'Modifiche non ancora salvate online';
+
+  @override
+  String get logoutUnsyncedBody => 'Su questo dispositivo ci sono modifiche che non sono ancora arrivate online, o che il server ha rifiutato. Se esci adesso si perdono. Riconnettiti e riprova, oppure esci comunque.';
+
+  @override
+  String get logoutUnsyncedRetry => 'Riconnettiti e riprova';
+
+  @override
+  String get logoutUnsyncedExit => 'Esci comunque';
+
+  @override
+  String get characterSaveIssueTitle => 'Modifica non salvata';
+
+  @override
+  String characterSaveIssueBody(String name, String reason) {
+    return 'La modifica a $name non è stata salvata online: $reason È ancora su questo dispositivo: puoi riprovare o lasciarla stare.';
+  }
+
+  @override
+  String get characterSaveReasonInvalid => 'i dati superano i limiti dell\'app (per esempio più di 300 oggetti).';
+
+  @override
+  String get characterSaveReasonDenied => 'il server l\'ha rifiutata (l\'accesso potrebbe essere scaduto: esci e rientra).';
+
+  @override
+  String get characterSaveReasonOther => 'il server o la rete hanno dato un errore.';
+
+  @override
+  String get characterUndoPartial => 'Annullato in parte: alcuni dati erano già stati cambiati su un altro dispositivo e restano come li ha lasciati quel dispositivo.';
+
+  @override
+  String get characterSaveDiscard => 'Lascia stare';
+
+  @override
+  String get characterNew => 'Nuovo personaggio';
+
+  @override
+  String characterCount(int count, int max) {
+    return '$count di $max personaggi';
+  }
+
+  @override
+  String characterLimitReached(int max) {
+    return 'Hai già $max personaggi, il massimo. Per crearne uno nuovo eliminane uno.';
+  }
+
+  @override
+  String get characterEmptyTitle => 'La Taverna è ancora vuota';
+
+  @override
+  String get characterEmptyBody => 'Crea il tuo primo personaggio. Per ora ha nome, Forza, taglia, borsa e inventario: il resto della scheda arriverà con le prossime tappe.';
+
+  @override
+  String characterSummary(int strength, String size) {
+    return 'Forza $strength · $size';
+  }
+
+  @override
+  String characterSize(String size) {
+    String _temp0 = intl.Intl.selectLogic(
+      size,
+      {
+        'tiny': 'Minuscola',
+        'small': 'Piccola',
+        'medium': 'Media',
+        'large': 'Grande',
+        'huge': 'Enorme',
+        'gargantuan': 'Mastodontica',
+        'other': 'Media',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get characterFormEditTitle => 'Modifica personaggio';
+
+  @override
+  String get characterFormName => 'Nome del personaggio';
+
+  @override
+  String get characterFormNameEmpty => 'Scrivi un nome.';
+
+  @override
+  String get characterFormStrength => 'Forza';
+
+  @override
+  String get characterFormStrengthHelp => 'Da 1 a 30: serve a calcolare quanto puoi portare.';
+
+  @override
+  String get characterFormStrengthDown => 'Diminuisci la Forza';
+
+  @override
+  String get characterFormStrengthUp => 'Aumenta la Forza';
+
+  @override
+  String get characterFormSize => 'Taglia';
+
+  @override
+  String get characterFormCreate => 'Crea';
+
+  @override
+  String get characterFormSave => 'Salva';
+
+  @override
+  String get characterEdit => 'Modifica';
+
+  @override
+  String get characterDelete => 'Elimina';
+
+  @override
+  String characterDeleteTitle(String name) {
+    return 'Eliminare $name?';
+  }
+
+  @override
+  String get characterDeleteBody => 'Il personaggio e tutto il suo inventario spariranno da tutti i tuoi dispositivi. Non si può annullare.';
+
+  @override
+  String get characterNotFound => 'Questo personaggio non c\'è più: forse è stato eliminato su un altro dispositivo.';
+
+  @override
+  String get characterNewerVersion => 'Questo personaggio è stato salvato da una versione più nuova di AtlasLantern: puoi guardarlo, ma per modificarlo aggiorna l\'app.';
+
+  @override
+  String get characterLoadError => 'Non riesco a leggere i personaggi. Controlla la connessione e riapri la pagina.';
+
+  @override
+  String get characterSheetSoon => 'Per ora la scheda ha nome, Forza, taglia, borsa e inventario. Classi, punti ferita e livello arriveranno con le prossime tappe.';
+
+  @override
+  String get characterMoreActions => 'Altre azioni';
+
+  @override
+  String characterUnsavedBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modifiche non salvate online: tocca per decidere',
+      one: '1 modifica non salvata online: tocca per decidere',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get characterSectionBase => 'Dati del personaggio';
+
+  @override
+  String get charactersGuide1 => 'Questa è la Taverna, dove vivono i tuoi personaggi. Tocca \"Nuovo personaggio\": nome, Forza e taglia bastano per iniziare.';
+
+  @override
+  String get charactersGuide2 => 'Tocca un personaggio per aprire la sua scheda, con borsa e inventario. Puoi averne fino a 20, anche senza connessione.';
+
+  @override
+  String commonNumberRange(int min, int max) {
+    return 'Scrivi un numero intero da $min a $max.';
+  }
+
+  @override
+  String get characterSheetGuide1 => 'Questa è la scheda del personaggio. Con \"Modifica\" cambi nome, Forza e taglia; il cestino in alto lo elimina, dopo averti chiesto conferma.';
+
+  @override
+  String get faqQ41 => 'Come creo un personaggio?';
+
+  @override
+  String get faqA41 => 'Apri la Taverna (Personaggi) e tocca \"Nuovo personaggio\": scrivi il nome, scegli la Forza (da 1 a 30, con − e + o toccando il numero) e la taglia, poi \"Crea\". Si apre la sua scheda. Puoi avere fino a 20 personaggi; dalla scheda li modifichi con \"Modifica\" o li elimini con il cestino. Funziona anche senza connessione: le modifiche vengono salvate online appena torna la rete. Se il server ne rifiuta una, compare \"Modifica non salvata\": puoi riprovare o lasciarla stare.';
+
+  @override
+  String get characterPurse => 'Borsa';
+
+  @override
+  String characterCoinName(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'MON001': 'Rame',
+        'MON002': 'Argento',
+        'MON003': 'Electrum',
+        'MON004': 'Oro',
+        'MON005': 'Platino',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String characterCoinLess(String coin) {
+    return 'Togli una moneta: $coin';
+  }
+
+  @override
+  String characterCoinMore(String coin) {
+    return 'Aggiungi una moneta: $coin';
+  }
+
+  @override
+  String characterCoinHowMany(String coin) {
+    return 'Quante monete: $coin?';
+  }
+
+  @override
+  String characterCoinCount(String coin, int count) {
+    return '$coin: $count';
+  }
+
+  @override
+  String characterPurseTotal(String value) {
+    return 'Totale: $value mo';
+  }
+
+  @override
+  String get characterExchange => 'Cambia in MO';
+
+  @override
+  String get characterExchangeTitle => 'Cambiare tutto in monete d\'oro?';
+
+  @override
+  String characterExchangeBody(String value) {
+    return 'Tutte le monete diventano monete d\'oro; quello che avanza resta in argento e rame. Il valore totale non cambia: $value mo.';
+  }
+
+  @override
+  String get characterExchangeDone => 'Già tutto in monete d\'oro';
+
+  @override
+  String get characterCoinWeight => 'Conta il peso delle monete';
+
+  @override
+  String characterCoinWeightHelp(String weight, int coins, String total) {
+    return '50 monete pesano $weight: ora $coins monete = $total. Spento all\'inizio: lo decide il DM.';
+  }
+
+  @override
+  String get characterLoad => 'Carico';
+
+  @override
+  String characterLoadValue(String load, String capacity) {
+    return '$load di $capacity';
+  }
+
+  @override
+  String characterLoadHelp(String capacity, int strength, String size, String drag) {
+    return 'Puoi portare fino a $capacity (Forza $strength, taglia $size). Trascinare, sollevare o spingere: fino a $drag.';
+  }
+
+  @override
+  String characterLoadOver(String drag, String speed) {
+    return 'Oltre il carico: puoi solo trascinare, sollevare o spingere fino a $drag, con Velocità al massimo $speed. È solo un avviso: decide il DM.';
+  }
+
+  @override
+  String get characterLoadNoCoins => 'Le monete non contano (interruttore spento).';
+
+  @override
+  String get characterSheetGuide2 => 'Nella Borsa tocchi − e + per le monete, o il numero per scriverlo. \"Cambia in MO\" le cambia tutte in oro senza perdere niente. La barra del Carico ti avvisa se porti troppo, ma non blocca mai nulla: decide il DM.';
+
+  @override
+  String get faqQ42 => 'Come funzionano la Borsa e il Carico?';
+
+  @override
+  String get faqA42 => 'Nella scheda del personaggio, la Borsa ha le 5 monete del manuale: tocca − e + oppure il numero per scrivere la quantità. Il totale è sempre in monete d\'oro. \"Cambia in MO\" trasforma tutto in oro e lascia il resto in argento e rame, senza cambiare il valore. Il Carico confronta il peso che porti con quello massimo (Forza × 7,5 kg per le taglie Piccola e Media): oltre il limite vedi un avviso, ma l\'app non blocca niente, decide il DM. Il peso delle monete (50 monete = 0,5 kg) conta solo se accendi l\'interruttore nella Borsa.';
+
+  @override
+  String get inventoryTitle => 'Inventario';
+
+  @override
+  String get inventoryEmpty => 'L\'inventario è vuoto. Aggiungi oggetti dalla Biblioteca: apri un oggetto e tocca \"Aggiungi all\'inventario\".';
+
+  @override
+  String get inventoryAddFromLibrary => 'Aggiungi dalla Biblioteca';
+
+  @override
+  String inventoryRowQuantity(int count) {
+    return '× $count';
+  }
+
+  @override
+  String inventoryRowWeight(String weight) {
+    return '$weight';
+  }
+
+  @override
+  String inventoryContents(String contents, String capacity) {
+    return 'Contenuto: $contents di $capacity';
+  }
+
+  @override
+  String get inventoryContainerFull => 'Troppo pieno: il contenuto supera la capacità. È solo un avviso: decide il DM.';
+
+  @override
+  String inventoryMissing(String code) {
+    return 'Oggetto non più nella Biblioteca ($code)';
+  }
+
+  @override
+  String get inventoryMissingHelp => 'Questo oggetto non c\'è più nella Biblioteca (o è nel pacchetto privato non disponibile): resta nell\'inventario ma senza peso.';
+
+  @override
+  String get inventoryOnPerson => 'Addosso';
+
+  @override
+  String inventoryInside(String name) {
+    return 'Dentro: $name';
+  }
+
+  @override
+  String get inventoryAddTitle => 'Aggiungi all\'inventario';
+
+  @override
+  String get inventoryAddCharacter => 'Personaggio';
+
+  @override
+  String get inventoryAddWhere => 'Dove';
+
+  @override
+  String get inventoryAddQuantity => 'Quantità';
+
+  @override
+  String get inventoryAddConfirm => 'Aggiungi';
+
+  @override
+  String inventoryAdded(int count, String item, String name) {
+    return 'Aggiunto: $count × $item nell\'inventario di $name.';
+  }
+
+  @override
+  String get inventoryNoCharacters => 'Per aggiungere oggetti serve un personaggio: creane uno nella Taverna (Personaggi).';
+
+  @override
+  String inventoryFull(String name) {
+    return 'L\'inventario di $name è pieno (300 righe al massimo) o la quantità supera 9999.';
+  }
+
+  @override
+  String get inventoryLess => 'Togli un pezzo';
+
+  @override
+  String get inventoryMore => 'Aggiungi un pezzo';
+
+  @override
+  String get inventoryHowMany => 'Quanti pezzi?';
+
+  @override
+  String get inventoryMove => 'Sposta';
+
+  @override
+  String get inventoryMoveTitle => 'Dove lo sposti?';
+
+  @override
+  String get inventoryRemove => 'Togli dall\'inventario';
+
+  @override
+  String inventoryRemoveTitle(String item) {
+    return 'Togliere $item?';
+  }
+
+  @override
+  String get inventoryRemoveBody => 'La riga sparisce dall\'inventario. Se è un contenitore, quello che c\'è dentro resta e va dove stava il contenitore.';
+
+  @override
+  String get inventoryOpenLibrary => 'Apri nella Biblioteca';
+
+  @override
+  String get inventoryReadOnly => 'Solo da guardare';
+
+  @override
+  String get characterSheetGuide3 => 'Nell\'Inventario tocca un oggetto per usarlo (una carica, una pozione, una torcia), cambiarne la quantità, spostarlo o toglierlo; se sbagli c\'è \"Annulla\". Gli oggetti arrivano dalla Biblioteca, oppure li scrivi tu come \"Oggetto personale\". I Riposi, per ora, ricaricano solo gli oggetti.';
+
+  @override
+  String get faqQ43 => 'Come aggiungo e sistemo gli oggetti di un personaggio?';
+
+  @override
+  String get faqA43 => 'Apri un oggetto nella Biblioteca e tocca \"Aggiungi all\'inventario\": scegli il personaggio, dove metterlo (addosso o dentro uno zaino, una borsa…) e quanti pezzi. Di partenza c\'è una confezione del manuale, per esempio 20 frecce. Se c\'è già lo stesso oggetto nello stesso posto, la quantità si somma. Nella scheda, tocca un oggetto per cambiare la quantità, spostarlo (mai dentro sé stesso) o toglierlo: se togli un contenitore, quello che c\'è dentro resta. Se un contenitore è troppo pieno vedi un avviso, ma niente viene bloccato: decide il DM.';
+
+  @override
+  String get personalItemLabel => 'Oggetto personale';
+
+  @override
+  String get personalItemAdd => 'Aggiungi oggetto personale';
+
+  @override
+  String get personalItemEdit => 'Modifica oggetto personale';
+
+  @override
+  String get personalItemHelp => 'Un oggetto che non c\'è nella Biblioteca (un ricordo, una lettera…). Resta solo nell\'inventario di questo personaggio.';
+
+  @override
+  String get personalItemName => 'Nome dell\'oggetto';
+
+  @override
+  String personalItemWeight(String unit) {
+    return 'Peso di un pezzo ($unit)';
+  }
+
+  @override
+  String personalItemWeightWrong(String max) {
+    return 'Scrivi un peso da 0 a $max, per esempio 0,5.';
+  }
+
+  @override
+  String get faqQ44 => 'Cos\'è un \"Oggetto personale\"?';
+
+  @override
+  String get faqA44 => 'È un oggetto che scrivi tu perché non c\'è nella Biblioteca: una lettera, un ricordo, un trofeo. Nella scheda tocca \"Aggiungi oggetto personale\", scrivi nome, peso di un pezzo (in kg o lb come nelle Impostazioni, anche 0,5) e quantità. Pesa nel carico e può stare in un contenitore, ma non è un contenitore e non ha usi. Resta solo nell\'inventario di quel personaggio: non compare mai nella Biblioteca.';
+
+  @override
+  String itemChargesLeft(int left, int max) {
+    return 'Usi rimasti: $left di $max';
+  }
+
+  @override
+  String get itemChargesNone => 'Usi finiti.';
+
+  @override
+  String itemUsedTitle(String item) {
+    return 'Hai usato: $item';
+  }
+
+  @override
+  String itemUsedCharge(int left, int max) {
+    return 'Una carica in meno: ne restano $left di $max.';
+  }
+
+  @override
+  String itemUsedConsume(int left) {
+    return 'Un pezzo in meno: ne restano $left.';
+  }
+
+  @override
+  String get itemUsedLast => 'Era l\'ultimo: la riga è stata tolta dall\'inventario.';
+
+  @override
+  String itemHealing(String dice) {
+    return 'Recuperi $dice punti ferita: tira i dadi e somma. Per ora i punti ferita li segni tu: arriveranno con la scheda completa.';
+  }
+
+  @override
+  String get itemUndo => 'Annulla';
+
+  @override
+  String get itemUndone => 'Annullato.';
+
+  @override
+  String get itemLightOff => 'Spegni';
+
+  @override
+  String get itemLightSaved => 'Il tempo si scala a mano (decide il DM) e resta salvato nel personaggio.';
+
+  @override
+  String get itemLightBurntOut => 'Butta via quella consumata';
+
+  @override
+  String get restTitle => 'Riposi';
+
+  @override
+  String get restShort => 'Riposo breve';
+
+  @override
+  String get restLong => 'Riposo lungo';
+
+  @override
+  String get restDawn => 'È l\'alba';
+
+  @override
+  String get restOnlyItems => 'Per ora questi pulsanti ricaricano SOLO gli oggetti con usi. Punti ferita, Dadi Vita e capacità arriveranno con la scheda completa: segnali tu, come sempre decide il DM.';
+
+  @override
+  String restDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count oggetti ricaricati.',
+      one: '1 oggetto ricaricato.',
+      zero: 'Nessun oggetto da ricaricare.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get faqQ45 => 'Come uso un oggetto e cosa fanno i pulsanti dei Riposi?';
+
+  @override
+  String get faqA45 => 'Nella scheda tocca l\'oggetto: se ha usi vedi quanti ne restano e \"Usa una carica\"; se è un consumabile \"Usa\" ne toglie un pezzo (all\'ultimo sparisce). La Pozione di guarigione ti ricorda che recuperi 2d4+2 punti ferita: i dadi li tiri tu. Le luci si accendono, \"Passano 10 minuti\" scala il tempo a mano e resta salvato. Dopo un uso c\'è sempre \"Annulla\", che annulla solo quell\'azione. \"Riposo breve\", \"Riposo lungo\" ed \"È l\'alba\" per ora ricaricano SOLO gli oggetti che si ricaricano così: punti ferita e Dadi Vita arriveranno con la scheda completa.';
+
+  @override
+  String get faqQ46 => 'Con il testo molto grande alcuni comandi della scheda vanno a capo: è normale?';
+
+  @override
+  String get faqA46 => 'Sì. Se lo schermo è stretto e il testo è ingrandito molto (per esempio al 200 %), i comandi come \"Modifica\" e i pulsanti − e + delle monete vanno sotto il nome, così niente esce dallo schermo e tutto resta facile da toccare.';
+
+  @override
+  String get deletionInterruptedTitle => 'Eliminazione da finire';
+
+  @override
+  String get deletionInterruptedBody => 'L\'eliminazione del tuo account si è fermata a metà (per esempio senza rete o con l\'app chiusa): profilo, username e personaggi sono già stati cancellati, ma l\'account esiste ancora. Per finire, conferma qui sotto.';
+
+  @override
+  String get deletionInterruptedKeep => 'Tengo l\'account: scelgo un nuovo username';
+
+  @override
+  String get faqQ47 => 'L\'eliminazione del mio account si è interrotta: cosa succede?';
+
+  @override
+  String get faqA47 => 'Niente di grave: l\'account si cancella per ultimo, quindi puoi ancora entrare. Se l\'interruzione è arrivata dopo il profilo, rientrando su questo dispositivo vedi \"Eliminazione da finire\": conferma per finire, oppure scegli di tenere l\'account con un nuovo username. Su un altro dispositivo l\'app ti chiede l\'username: puoi ripetere l\'eliminazione da Impostazioni > Account.';
+
+  @override
+  String get guestBrowseLibrary => 'Sfoglia la Biblioteca senza accesso';
+
+  @override
+  String get guestBarBody => 'Sei ospite: vedi solo i contenuti SRD 5.2.1 (CC-BY-4.0). Per personaggi, dadi e preferiti:';
+
+  @override
+  String get guestSignIn => 'Entra';
+
+  @override
+  String get guestRegister => 'Registrati';
+
+  @override
+  String get guestEntrySource => 'Fonte: System Reference Document 5.2.1 di Wizards of the Coast LLC, licenza CC-BY-4.0.';
+
+  @override
+  String get signInNeededTitle => 'Serve l\'accesso';
+
+  @override
+  String signInNeededBody(String reason) {
+    return 'Per $reason entra con il tuo account o registrati: è gratis. Intanto puoi continuare a sfogliare la Biblioteca.';
+  }
+
+  @override
+  String get signInNeededLater => 'Non ora';
+
+  @override
+  String get signInReasonFavorite => 'salvare i preferiti';
+
+  @override
+  String get signInReasonInventory => 'aggiungere oggetti all\'inventario dei tuoi personaggi';
+
+  @override
+  String get signInReasonCharacter => 'aggiungere voci ai tuoi personaggi';
+
+  @override
+  String get guestJoin => 'Entra o registrati';
+
+  @override
+  String get signInReasonGuest => 'usare personaggi, dadi e preferiti';
+
+  @override
+  String get faqQ48 => 'Posso usare AtlasLantern senza account?';
+
+  @override
+  String get faqA48 => 'Sì, per sfogliare la Biblioteca: nella pagina di accesso tocca \"Sfoglia la Biblioteca senza accesso\". Da ospite vedi solo i contenuti dell\'SRD 5.2.1 approvati, con la fonte citata, e non si salva niente (né preferiti né aperti di recente). Per personaggi, dadi, preferiti e tutto ciò che si salva tocca \"Entra\" o \"Registrati\": è gratis.';
 }

@@ -2,6 +2,136 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.82.1",
+      "date": "2026-12-23",
+      "it": [
+        "Biblioteca con il testo molto grande su un telefono stretto: titolo e ricerca scorrono insieme ai riquadri e i riquadri diventano più alti (e meno per riga) quando il nome non ci sta. Niente esce più dallo schermo; con il testo normale è tutto come prima."
+      ],
+      "en": [
+        "Library with very large text on a narrow phone: title and search scroll together with the tiles, and the tiles get taller (and fewer per row) when the name doesn't fit. Nothing goes off screen any more; with normal text everything is as before."
+      ]
+    },
+    {
+      "version": "0.82.0",
+      "date": "2026-12-23",
+      "it": [
+        "Biblioteca per gli ospiti: dalla pagina di accesso, \"Sfoglia la Biblioteca senza accesso\" apre la Biblioteca in sola lettura, solo con i contenuti SRD 5.2.1 approvati e la fonte citata.",
+        "Da ospite preferiti, \"Aggiungi all'inventario\" e tutto ciò che si salva chiedono di entrare o registrarsi; personaggi, dadi e impostazioni portano alla pagina di accesso.",
+        "I contenuti privati del gruppo non si vedono da ospite: né con la ricerca, né con un indirizzo diretto, né con i dati rimasti sul dispositivo."
+      ],
+      "en": [
+        "Library for guests: from the sign-in page, \"Browse the Library without signing in\" opens the Library read-only, with only approved SRD 5.2.1 content and its source credited.",
+        "As a guest, favorites, \"Add to inventory\" and anything that is saved ask you to sign in or sign up; characters, dice and settings lead to the sign-in page.",
+        "The group's private content is never shown to guests: not through search, a direct link, or data left on the device."
+      ]
+    },
+    {
+      "version": "0.81.3",
+      "date": "2026-12-22",
+      "it": [
+        "La formula della Pozione di guarigione (2d4+2) ora viene dai dati della voce della Biblioteca e non più dal codice: il testo SRD della voce non cambia e la voce resta approvata."
+      ],
+      "en": [
+        "The Potion of Healing formula (2d4+2) now comes from the Library entry's data instead of the code: the entry's SRD text is unchanged and the entry stays approved."
+      ]
+    },
+    {
+      "version": "0.81.2",
+      "date": "2026-12-22",
+      "it": [
+        "Se l'eliminazione dell'account si ferma a metà (rete persa o app chiusa), al rientro l'app non chiede più un nuovo username: propone di finire l'eliminazione, oppure di tenere l'account."
+      ],
+      "en": [
+        "If deleting your account stops halfway (lost connection or app closed), signing back in no longer asks for a new username: the app offers to finish the deletion, or to keep the account."
+      ]
+    },
+    {
+      "version": "0.81.1",
+      "date": "2026-12-22",
+      "it": [
+        "Controllo finale dei personaggi: con il telefono stretto e il testo molto grande i comandi delle sezioni e le monete vanno sotto il nome invece di uscire dallo schermo.",
+        "I numeri molto lunghi (es. 9.999.999 monete) si rimpiccioliscono per stare nella riga; i pulsanti − e + restano grandi.",
+        "Provate Taverna e scheda in tema chiaro e scuro, su telefono, tablet e computer e con il lettore di schermo."
+      ],
+      "en": [
+        "Final check of characters: on a narrow phone with very large text, section commands and coins move below the name instead of going off screen.",
+        "Very long numbers (e.g. 9,999,999 coins) shrink to fit the row; the − and + buttons stay large.",
+        "Tavern and sheet checked in light and dark theme, on phone, tablet and computer and with the screen reader."
+      ]
+    },
+    {
+      "version": "0.81.0",
+      "date": "2026-12-22",
+      "it": [
+        "Gli oggetti si usano dalla scheda: \"Usa una carica\", \"Usa\" per i consumabili (la Pozione di guarigione ti ricorda 2d4+2 punti ferita) e le torce si accendono e restano salvate. Dopo ogni uso c'è \"Annulla\".",
+        "Nuovi pulsanti \"Riposo breve\", \"Riposo lungo\" ed \"È l'alba\": per ora ricaricano solo gli oggetti."
+      ],
+      "en": [
+        "Items are used from the sheet: \"Use a charge\", \"Use\" for consumables (the Potion of Healing reminds you of 2d4+2 hit points) and torches are lit and stay saved. After each use there's \"Undo\".",
+        "New \"Short rest\", \"Long rest\" and \"It's dawn\" buttons: for now they recharge only items."
+      ]
+    },
+    {
+      "version": "0.80.0",
+      "date": "2026-12-22",
+      "it": [
+        "Nuovo \"Oggetto personale\": nell'inventario puoi scrivere un oggetto che non c'è nella Biblioteca (nome, peso e quantità). Resta solo in quel personaggio e ha la scritta \"Oggetto personale\"."
+      ],
+      "en": [
+        "New \"Personal item\": in the inventory you can write an item that isn't in the Library (name, weight and quantity). It stays only with that character and is marked \"Personal item\"."
+      ]
+    },
+    {
+      "version": "0.79.0",
+      "date": "2026-12-22",
+      "it": [
+        "\"Aggiungi all'inventario\" ora funziona: dalla Biblioteca scegli il personaggio, dove metterlo (addosso o in un contenitore) e quanti pezzi.",
+        "Nella scheda c'è l'Inventario: contenitori con il loro contenuto, quantità, \"Sposta\", \"Togli\" e l'avviso quando un contenitore è troppo pieno."
+      ],
+      "en": [
+        "\"Add to inventory\" now works: from the Library choose the character, where to put it (on you or in a container) and how many.",
+        "The sheet has the Inventory: containers with their contents, quantities, \"Move\", \"Remove\" and a warning when a container is too full."
+      ]
+    },
+    {
+      "version": "0.78.0",
+      "date": "2026-12-22",
+      "it": [
+        "Nella scheda del personaggio arrivano la Borsa e il Carico: le 5 monete con − e + (o scrivendo il numero), il totale in mo e \"Cambia in MO\" con conferma.",
+        "La barra del Carico mostra quanto porti rispetto al massimo per Forza e taglia; oltre il limite compare solo un avviso. Il peso delle monete conta solo se accendi l'interruttore (spento all'inizio)."
+      ],
+      "en": [
+        "The character sheet gets the Purse and the Load: the 5 coins with − and + (or by typing the number), the total in gp and \"Change to GP\" with confirmation.",
+        "The Load bar shows how much you carry against the maximum for your Strength and size; over the limit you only get a warning. Coin weight counts only if you turn the switch on (off at the start)."
+      ]
+    },
+    {
+      "version": "0.77.0",
+      "date": "2026-12-22",
+      "it": [
+        "Nuova Taverna dei personaggi: crea fino a 20 personaggi con nome, Forza e taglia, aprine la scheda, modificali o eliminali (con conferma).",
+        "Funziona anche senza connessione: le modifiche partono appena torna la rete. Se il server ne rifiuta una, compare l'avviso \"Modifica non salvata\" con Riprova."
+      ],
+      "en": [
+        "New Tavern of characters: create up to 20 characters with a name, Strength and size, open their sheet, edit or delete them (with confirmation).",
+        "It also works without a connection: changes are sent as soon as the network is back. If the server refuses one, the \"Change not saved\" notice appears with Retry."
+      ]
+    },
+    {
+      "version": "0.76.0",
+      "date": "2026-12-22",
+      "it": [
+        "Se esci mentre alcune modifiche non sono ancora arrivate online, l'app ti avvisa: puoi riconnetterti e riprovare, restare o uscire comunque.",
+        "Sul sito i tuoi dati restano sul dispositivo anche senza connessione e il sito funziona anche aperto in più schede.",
+        "Eliminare l'account ora richiede la connessione: senza, non viene cancellato niente."
+      ],
+      "en": [
+        "If you sign out while some changes have not reached the server yet, the app warns you: you can reconnect and try again, stay, or sign out anyway.",
+        "On the website your data stays on the device even without a connection, and the site also works when open in several tabs.",
+        "Deleting the account now needs a connection: without one, nothing is deleted."
+      ]
+    },
+    {
       "version": "0.75.1",
       "date": "2026-12-22",
       "it": [

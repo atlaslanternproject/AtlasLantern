@@ -13,6 +13,7 @@ import 'package:atlaslantern_flutter/compendium/presentation/browse/entry_row.da
 import 'package:atlaslantern_flutter/compendium/providers/compendium_choices_providers.dart';
 import 'package:atlaslantern_flutter/compendium/providers/compendium_providers.dart';
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
+import 'package:atlaslantern_flutter/features/auth/providers/guest_provider.dart';
 import 'package:atlaslantern_flutter/core/theme/atlas_layout.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -34,6 +35,7 @@ Future<ProviderContainer> _pump(
   await t.pumpWidget(
     ProviderScope(
       overrides: [
+        isGuestProvider.overrideWithValue(false), // accesso fatto (ospiti: guest_library_test.dart)
         compendiumProvider.overrideWith(
           (ref) async => CompendiumData([
             CompendiumPack(

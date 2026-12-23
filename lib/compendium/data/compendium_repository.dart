@@ -5,6 +5,8 @@
 //    private_pack.dart), mai negli asset;
 // 4. (v2) compendio della campagna su Firestore: solo le voci del DM.
 // Un pacchetto rovinato non blocca gli altri: si salta e si usa quello di prima.
+// Ospiti (22/12/2026): con includePrivate = false il punto 3 si salta, e guestVisible
+// tiene solo le voci SRD approvate.
 import 'dart:convert';
 import '../domain/compendium_entry.dart';
 import '../domain/compendium_pack.dart';
@@ -49,15 +51,28 @@ class CompendiumData {
           if (includeDrafts || e.isApproved) e,
       ];
 
+  /// Voci per chi NON ha fatto l'accesso: solo SRD 5.2 approvate, mai private o bozze.
+  /// Prese dai pacchetti SRD così come sono (non da [byId]): niente nomi in più del
+  /// pacchetto privato, anche se fosse caricato per sbaglio.
+  List<CompendiumEntry> get guestVisible => [
+        for (final p in packs)
+          if (p.source == EntrySource.srd52)
+            for (final e in p.entries)
+              if (e.isApproved && e.source == EntrySource.srd52) e,
+      ];
+
   /// Attribuzioni da mostrare nei Crediti (una per testo diverso).
   Set<String> get attributions => {for (final p in packs) if (p.attribution != null) p.attribution!};
 }
 
 class CompendiumRepository {
-  CompendiumRepository({required this.loadAsset, required this.store});
+  CompendiumRepository({required this.loadAsset, required this.store, this.includePrivate = true});
 
   final LoadAsset loadAsset;
   final PackStore store;
+
+  /// false = ospite: i pacchetti privati salvati sul dispositivo non si leggono.
+  final bool includePrivate;
 
   Future<CompendiumData> load() async {
     final packs = <CompendiumPack>[];
@@ -67,7 +82,7 @@ class CompendiumRepository {
       if (saved != null && (best == null || saved.version > best.version)) best = saved;
       if (best != null) packs.add(best);
     }
-    for (final name in await store.names()) {
+    for (final name in includePrivate ? await store.names() : const <String>[]) {
       if (!name.startsWith(privatePackPrefix)) continue;
       final priv = await _parse(() async => (await store.read(name)) ?? '');
       if (priv != null && priv.source == EntrySource.privato) packs.add(priv);

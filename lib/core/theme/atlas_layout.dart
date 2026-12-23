@@ -37,6 +37,14 @@ class AtlasLayout {
   /// scheda non cresce e il testo resta al 130 %.
   static const double cardMaxTextScale = 1.3;
 
+  /// Riga "stretta" (F5.7, 22/12/2026): larghezza divisa per la dimensione del testo sotto
+  /// questa soglia (es. telefono da 320 px con testo al 200 %). Lì i comandi a destra di un
+  /// testo vanno sulla riga sotto invece di uscire dallo schermo.
+  static const double crampedRowWidth = 300;
+
+  /// [width] = larghezza disponibile, [textScale] = quanto è ingrandito il testo (1 = 100 %).
+  static bool isCramped(double width, double textScale) => width / textScale < crampedRowWidth;
+
   static AtlasFormFactor formFactor(double width) {
     if (width >= computerMinWidth) return AtlasFormFactor.computer;
     if (width >= tabletMinWidth) return AtlasFormFactor.tablet;

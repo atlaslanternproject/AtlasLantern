@@ -3,15 +3,22 @@
 // dall'app sul dispositivo (preferenze, aperti di recente, preferiti, traguardi, storico dei
 // tiri, "Rimani connesso", Novità viste, pacchetti del compendio scaricati) e le immagini
 // tenute in memoria. Le scelte salvate sull'account tornano al prossimo accesso.
-// Unica eccezione: le revisioni del compendio ancora da riportare (solo modalità
+// Eccezioni: le revisioni del compendio ancora da riportare (solo modalità
 // sviluppatore, strumento del proprietario, nessun dato personale): si perderebbero per
-// sempre. Per cancellare anche quelle: togliere la riga da [keepOnWipe].
+// sempre. Per cancellare anche quelle: togliere la riga da [keepOnWipe]. E (F5.2) il segno
+// "copia di Firestore da svuotare alla prossima apertura" (core/firebase/firestore_offline.dart).
 import 'package:flutter/painting.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../compendium/data/review_store.dart';
+import '../firebase/firestore_offline.dart';
+import '../../features/auth/data/deletion_marker.dart';
 
 /// Chiavi che restano (vedi sopra). Se si aggiunge una chiave qui: spiegare perché.
-const Set<String> keepOnWipe = {reviewStoreKey};
+/// F5.2: [cacheClearPendingKey] resta perché dice all'app di riprovare a svuotare la
+/// copia di Firestore alla prossima apertura (non è un dato personale).
+/// 22/12/2026: [deletionPendingKey] resta perché, se l'eliminazione dell'account si è
+/// fermata a metà, al rientro l'app propone di finirla (solo il codice dell'account).
+const Set<String> keepOnWipe = {reviewStoreKey, cacheClearPendingKey, deletionPendingKey};
 
 Future<void> wipeDeviceData() async {
   final prefs = await SharedPreferences.getInstance();

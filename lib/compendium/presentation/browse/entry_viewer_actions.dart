@@ -1,8 +1,10 @@
 // COMPENDIO — pulsanti sotto la carta aperta (Q11-3; oggetti F4 09/12/2026).
 // - Oggetti: "Usa" (solo se l'oggetto ha un uso: Accendi per le luci → pop-up REG037;
-//   Usa / Usa una carica → arriva con l'inventario), "Aggiungi all'inventario" (arriva
-//   con la scheda del personaggio) e Preferito.
+//   Usa / Usa una carica → arriva con l'inventario), "Aggiungi all'inventario" (da F5.5:
+//   pop-up add_to_inventory_popup.dart, personaggio + contenitore + quantità) e Preferito.
 // - Altre voci: "Aggiungi al personaggio" (in arrivo) e Preferito.
+// - Ospite (22/12/2026): "Aggiungi…" e Preferito chiedono l'accesso (sign_in_prompt.dart);
+//   sotto, la fonte della voce (SRD 5.2.1, CC-BY-4.0). "Usa" delle luci resta: non salva.
 // Aree da 48 px; colori dal tema.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,9 +12,14 @@ import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_spacing.dart';
+import '../../../core/theme/atlas_typography.dart';
 import '../../../core/widgets/feedback/coming_soon.dart';
 import '../../domain/compendium_entry.dart';
 import '../../providers/compendium_choices_providers.dart';
+import '../../../features/characters/presentation/inventory/add_to_inventory_popup.dart';
+import '../../../features/auth/presentation/widgets/sign_in_prompt.dart';
+import '../../../features/auth/providers/guest_provider.dart';
+import '../../../features/characters/providers/character_providers.dart';
 import 'light_timer_popup.dart';
 
 class EntryViewerActions extends ConsumerWidget {
@@ -25,8 +32,11 @@ class EntryViewerActions extends ConsumerWidget {
     final l10n = context.l10n;
     final p = context.atlas;
     final lang = Localizations.localeOf(context).languageCode;
-    final favorite = ref.watch(compendiumChoicesProvider.select((c) => c.favorites.contains(entry.id)));
+    final favorite = ref.watch(shownFavoritesProvider).contains(entry.id);
     final item = entry.type == 'item';
+    final guest = ref.watch(isGuestProvider);
+    // Tiene pronto l'elenco dei personaggi per "Aggiungi all'inventario" (F5.5).
+    if (item && !guest) ref.watch(characterListProvider);
     final use = item ? entry.data['use'] as String? : null;
     final tall = const Size.fromHeight(AtlasLayout.minTouchTarget);
     final outlined = OutlinedButton.styleFrom(
@@ -67,10 +77,11 @@ class EntryViewerActions extends ConsumerWidget {
             Expanded(
               child: FilledButton.icon(
                 key: const Key('viewer-add'),
-                onPressed: () => showComingSoon(
-                  context,
-                  message: item ? l10n.compItemInventorySoon : l10n.compAddToCharacterSoon,
-                ),
+                onPressed: () => guest
+                    ? showSignInPrompt(context, item ? l10n.signInReasonInventory : l10n.signInReasonCharacter)
+                    : item
+                    ? showAddToInventory(context, ref, entry)
+                    : showComingSoon(context, message: l10n.compAddToCharacterSoon),
                 icon: Icon(item ? Icons.backpack_outlined : Icons.person_add_alt),
                 label: Text(item ? l10n.compItemAddInventory : l10n.compAddToCharacter),
                 style: FilledButton.styleFrom(
@@ -84,7 +95,9 @@ class EntryViewerActions extends ConsumerWidget {
             Expanded(
               child: OutlinedButton.icon(
                 key: const Key('viewer-favorite'),
-                onPressed: () => ref.read(compendiumChoicesProvider.notifier).toggleFavorite(entry.id),
+                onPressed: () => guest
+                    ? showSignInPrompt(context, l10n.signInReasonFavorite)
+                    : ref.read(compendiumChoicesProvider.notifier).toggleFavorite(entry.id),
                 icon: Icon(favorite ? Icons.star : Icons.star_border, color: p.gold),
                 label: Text(favorite ? l10n.compFavoriteOn : l10n.compFavorite),
                 style: outlined.copyWith(side: WidgetStatePropertyAll(BorderSide(color: p.gold))),
@@ -92,6 +105,15 @@ class EntryViewerActions extends ConsumerWidget {
             ),
           ],
         ),
+        if (guest) ...[
+          const SizedBox(height: AtlasSpacing.sm),
+          Text(
+            l10n.guestEntrySource,
+            key: const Key('viewer-source'),
+            textAlign: TextAlign.center,
+            style: AtlasText.subtitle.copyWith(color: p.textMuted),
+          ),
+        ],
       ],
     );
   }

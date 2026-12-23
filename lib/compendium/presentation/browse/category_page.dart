@@ -10,6 +10,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../app/app_routes.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_spacing.dart';
@@ -57,8 +58,8 @@ class _CategoryPageState extends ConsumerState<CategoryPage> {
     final category = widget.category;
     final lang = Localizations.localeOf(context).languageCode;
     final all = (ref.watch(visibleCompendiumProvider).value ?? const []).where(category.contains).toList();
-    final choices = ref.watch(compendiumChoicesProvider);
-    final history = ref.watch(compendiumHistoryProvider);
+    final choices = ref.watch(compendiumChoicesProvider).copyWith(favorites: ref.watch(shownFavoritesProvider));
+    final history = ref.watch(shownHistoryProvider);
     final shown = browseEntries(all, category, choices, history, lang: lang, query: _query);
     final hasClasses = all.any((e) => (e.data['classes'] as List?)?.isNotEmpty == true);
     final name = l10n.compCategoryName(category.name);
@@ -71,7 +72,8 @@ class _CategoryPageState extends ConsumerState<CategoryPage> {
     return AtlasFixedHeaderPage(
       title: name,
       subtitle: l10n.compCategoryCount(shown.length, l10n.compSortName(choices.sort.name)),
-      onBack: () => context.pop(),
+      // Aperta dall'indirizzo (link diretto, ospiti): niente da chiudere → la Biblioteca.
+      onBack: () => context.canPop() ? context.pop() : context.go(AppRoutes.compendium),
       titleReplacement: _searching
           ? SettingsSearchField(
               key: const Key('category-search-field'),
@@ -151,8 +153,8 @@ class _Entries extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final favorites = ref.watch(compendiumChoicesProvider.select((c) => c.favorites));
-    final history = ref.watch(compendiumHistoryProvider);
+    final favorites = ref.watch(shownFavoritesProvider);
+    final history = ref.watch(shownHistoryProvider);
     void open(int i) => openEntryViewer(context, shown, i);
     if (grid) {
       return SliverGrid.builder(

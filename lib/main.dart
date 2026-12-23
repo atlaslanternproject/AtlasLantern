@@ -1,12 +1,14 @@
 // Avvio dell'app: Firebase, controllo "Rimani connesso", lingua e Aspetto salvati, poi l'interfaccia.
 // Lingua e Aspetto si leggono PRIMA di runApp: l'app si apre già come l'utente l'ha scelta.
 // Nei log non vanno mai email, codici utente o altri dati personali.
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'app/restartable_app.dart';
 import 'app/startup_overrides.dart';
 import 'core/firebase/app_check_startup.dart';
+import 'core/firebase/firestore_offline.dart';
 import 'core/licenses/app_licenses.dart';
 import 'features/auth/data/auth_language.dart';
 import 'features/auth/data/remember_me_startup.dart';
@@ -25,6 +27,10 @@ void main() async {
     // Sul sito da telefono il dominio di accesso è quello del sito (google_web_mode.dart).
     options: withSiteAuthDomain(DefaultFirebaseOptions.currentPlatform),
   );
+  // Copia dei dati sul dispositivo, anche sul sito e in più schede (F5.2): PRIMA di ogni lettura.
+  enableFirestoreOffline(FirebaseFirestore.instance);
+  // Se all'ultima uscita la copia non si era svuotata (altre schede aperte): si riprova ora.
+  await retryPendingCacheClear(FirebaseFirestore.instance.clearPersistence);
   // App Check: spento finché non c'è la chiave del sito (app_check_startup.dart).
   await startAppCheck();
   // Prima il ritorno da Google (sito da telefono), poi "Rimani connesso":

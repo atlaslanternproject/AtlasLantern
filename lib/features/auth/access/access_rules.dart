@@ -29,6 +29,13 @@ const Set<String> publicRoutes = {
   AppRoutes.googleAuth,
 };
 
+/// Biblioteca per gli OSPITI (22/12/2026): chi non ha fatto l'accesso può aprire
+/// la Biblioteca (/compendium) e le sue categorie (/compendium/spells…), in sola lettura
+/// e solo con i contenuti SRD approvati (compendium_providers.dart). Tutto il resto
+/// (personaggi, dadi, impostazioni, revisione) porta all'accesso.
+bool isGuestRoute(String location) =>
+    location == AppRoutes.compendium || location.startsWith('${AppRoutes.compendium}/');
+
 /// Pagine di passaggio: chi è "ready" non deve restarci.
 const Set<String> _onboardingRoutes = {
   AppRoutes.loading,
@@ -57,7 +64,7 @@ String? accessRedirect(AccessStatus status, String location) {
     case AccessStatus.loading:
       return onlyAllow(AppRoutes.loading);
     case AccessStatus.signedOut:
-      return publicRoutes.contains(location) ? null : AppRoutes.login;
+      return publicRoutes.contains(location) || isGuestRoute(location) ? null : AppRoutes.login;
     case AccessStatus.emailNotVerified:
       return onlyAllow(AppRoutes.verifyEmail);
     case AccessStatus.needsUsername:

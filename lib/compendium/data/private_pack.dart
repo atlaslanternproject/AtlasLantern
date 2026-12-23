@@ -5,6 +5,8 @@
 //   il manifest su Storage + i pacchetti davvero più nuovi (impronta sha256 e
 //   controlli come i pubblici). Se qualcosa va storto resta quello di prima.
 // - Chi esce dalla lista perde anche la copia sul dispositivo.
+// - Ospite (nessun accesso, 22/12/2026): forgetPrivatePacks cancella la copia rimasta
+//   (uscita interrotta, sessione scaduta) prima di caricare il compendio.
 // Spento finché FeatureFlags.groupListPublished è false (regole non pubblicate).
 import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -39,6 +41,19 @@ class FirebasePrivateSource implements PrivateSource {
     if (data == null) throw StateError('file vuoto: $file');
     return data;
   }
+}
+
+/// Toglie dal dispositivo i pacchetti privati; il prossimo accesso li riscarica subito
+/// (ultimo controllo azzerato). Restituisce quanti ne ha tolti.
+Future<int> forgetPrivatePacks(PackStore store) async {
+  var removed = 0;
+  for (final n in await store.names()) {
+    if (!n.startsWith(privatePackPrefix)) continue;
+    await store.remove(n);
+    removed++;
+  }
+  if (removed > 0) await store.setLastCheck(DateTime.fromMillisecondsSinceEpoch(0), scope: 'privato');
+  return removed;
 }
 
 class PrivatePackSync {

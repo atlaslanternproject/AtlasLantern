@@ -4,9 +4,13 @@
 // unico (AtlasErrorBox), pulsante principale ed "Esci".
 // Regole del nome in features/profile/domain/username_rules.dart.
 // Dopo il salvataggio il router porta da solo alla Home (nessuna navigazione qui).
+// 22/12/2026: se l'eliminazione dell'account si è fermata a metà su questo dispositivo, al
+// posto del campo c'è InterruptedDeletionCard (finisci l'eliminazione o tieni l'account).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:atlaslantern_flutter/features/auth/providers/auth_controller.dart';
+import 'package:atlaslantern_flutter/features/auth/presentation/widgets/interrupted_deletion_card.dart';
+import 'package:atlaslantern_flutter/features/auth/providers/deletion_pending_provider.dart';
 import 'package:atlaslantern_flutter/features/profile/domain/username_rules.dart';
 import 'package:atlaslantern_flutter/features/profile/presentation/username_error_text.dart';
 import 'package:atlaslantern_flutter/features/profile/providers/user_provider.dart';
@@ -25,8 +29,7 @@ class CreateUsernamePage extends ConsumerStatefulWidget {
   const CreateUsernamePage({super.key});
 
   @override
-  ConsumerState<CreateUsernamePage> createState() =>
-      _CreateUsernamePageState();
+  ConsumerState<CreateUsernamePage> createState() => _CreateUsernamePageState();
 }
 
 class _CreateUsernamePageState extends ConsumerState<CreateUsernamePage> {
@@ -77,37 +80,14 @@ class _CreateUsernamePageState extends ConsumerState<CreateUsernamePage> {
 
   @override
   Widget build(BuildContext context) {
+    final interrupted = ref.watch(deletionPendingProvider).value ?? false;
     return AtlasEntryPage(
       heroAsset: AtlasHero.login,
       child: AtlasCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              context.l10n.createUsernameHeading,
-              style: AtlasText.cardTitle.withTitleFont(context).copyWith(color: context.atlas.textPrimary),
-            ),
-            const SizedBox(height: AtlasSpacing.lg),
-            AtlasTextField(
-              hintText: context.l10n.authUsername,
-              controller: usernameController,
-              prefixIcon: Icons.person_outline,
-              maxLength: UsernameRules.maxLength,
-              onChanged: (_) => setState(() {
-                error = null;
-                errorCode = null;
-              }),
-            ),
-            const SizedBox(height: AtlasSpacing.sm),
-            if (error != null) ...[
-              AtlasErrorBox(message: error!, code: errorCode),
-              const SizedBox(height: AtlasSpacing.md),
-            ],
-            AtlasPrimaryButton(
-              text: context.l10n.commonContinue,
-              loading: loading,
-              onPressed: _save,
-            ),
+            if (interrupted) const InterruptedDeletionCard() else ..._form(context),
             const SizedBox(height: AtlasSpacing.sm),
             // Via d'uscita: il router tiene qui chi non ha ancora l'username.
             TextButton(
@@ -119,4 +99,25 @@ class _CreateUsernamePageState extends ConsumerState<CreateUsernamePage> {
       ),
     );
   }
+
+  List<Widget> _form(BuildContext context) => [
+    Text(
+      context.l10n.createUsernameHeading,
+      style: AtlasText.cardTitle.withTitleFont(context).copyWith(color: context.atlas.textPrimary),
+    ),
+    const SizedBox(height: AtlasSpacing.lg),
+    AtlasTextField(
+      hintText: context.l10n.authUsername,
+      controller: usernameController,
+      prefixIcon: Icons.person_outline,
+      maxLength: UsernameRules.maxLength,
+      onChanged: (_) => setState(() {
+        error = null;
+        errorCode = null;
+      }),
+    ),
+    const SizedBox(height: AtlasSpacing.sm),
+    if (error != null) ...[AtlasErrorBox(message: error!, code: errorCode), const SizedBox(height: AtlasSpacing.md)],
+    AtlasPrimaryButton(text: context.l10n.commonContinue, loading: loading, onPressed: _save),
+  ];
 }

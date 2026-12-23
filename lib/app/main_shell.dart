@@ -3,6 +3,7 @@
 // (AtlasNavigation), così su tablet e computer la barra laterale non sparisce mai.
 // La usa router.dart (ShellRoute). La voce attiva è in [navIndexProvider].
 // Se la voce evidenziata è sbagliata in una sottopagina: guardare _activeIndex.
+// Ospiti (22/12/2026): niente navigazione, la cornice guest_shell.dart (solo Biblioteca).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,10 +13,15 @@ import '../features/mascot/presentation/guide/guide_target.dart';
 import '../features/home/provider/last_page_provider.dart';
 import '../features/settings/domain/appearance_settings.dart';
 import '../features/settings/provider/appearance_provider.dart';
+import '../features/auth/providers/guest_provider.dart';
 import 'app_routes.dart';
+import 'guest_shell.dart';
 
 /// Posizione di "Impostazioni" nella navigazione (atlas_nav_destinations.dart).
 const int settingsNavIndex = 4;
+
+/// Posizione di "Personaggi" (F5.3: la scheda del personaggio resta evidenziata lì).
+const int charactersNavIndex = 1;
 
 /// Posizione di "Compendio" (Q11-3: le sue pagine restano evidenziate lì).
 const int compendiumNavIndex = 3;
@@ -48,10 +54,13 @@ class MainShell extends ConsumerWidget {
       ? settingsNavIndex
       : location.startsWith(AppRoutes.compendium)
       ? compendiumNavIndex
+      : location.startsWith(AppRoutes.characters)
+      ? charactersNavIndex
       : chosen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(isGuestProvider)) return GuestShell(child: child);
     final chosen = ref.watch(navIndexProvider);
     final navigation = ref.watch(appearanceProvider.select((a) => a.navigation));
     // Q11-4: "Continua da dove eri" ricorda l'ultima sottopagina aperta (last_page_provider.dart).

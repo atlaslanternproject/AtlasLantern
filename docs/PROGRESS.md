@@ -1356,3 +1356,151 @@ Fondamenta e regole (v0.69.0–v0.71.0)
 1. Torre > Profilo, Notifiche, Gameplay, Informazioni: icone nuove al posto dei simboli (Traguardi, Personaggio principale, Anteprima, Suoni, Lucien, Guida, Turno, Livello).
 2. Biblioteca: Filtri, ⋮, Ordina, carte/elenco con le icone nuove, in tema scuro e chiaro.
 3. Modalità sviluppatore e Revisione compendio: icone dev nuove (Copia, Approva, Annulla, Spegni, critico, fallimento).
+
+### Passo 7 — Unione in main (22/12/2026, con l'ok del proprietario)
+- Prove del proprietario sulla v0.75.1 superate (icone, ricerca in Biblioteca, cambio account); le altre prove restano aperte qui sopra.
+- Controlli: nessuna modifica in sospeso, analyze pulito, 544 test passati, nessun conflitto (main era già contenuto nel branch). Commit di unione `0bc7f14`, main inviato su GitHub. Branch `tappa-fondamenta-oggetti` NON cancellato.
+- Fuori da Git: percorsi corretti in `risorse/database/estrazione_srd/aggiorna_sorgenti.cjs` e `join.cjs` (da Desktop a Documents\Progetti).
+
+### Passo 8 — F5 Inventario: proposta (22/12/2026, branch `tappa-f5-inventario`, NIENTE CODICE, attende l'ok)
+- Valutazione: la scheda del personaggio NON esiste (la pagina Personaggi dice "in arrivo"); esistono le regole REG029–REG037 (monete, carico, contenitori, usi, consumabili, sintonia, non identificati, luci), 87 oggetti SRD e i pulsanti "Usa"/"Aggiungi all'inventario" che dicono "in arrivo". Il prompt F5 dice: senza scheda non crearlo, proponi come farlo.
+- Proposta: uno "scheletro" di personaggio (nome, Forza, taglia) con la sola scheda Inventario, salvato in `players/{uid}/characters/{id}` (servono regole Firestore nuove: da provare sull'emulatore e pubblicare solo con ok; l'eliminazione dell'account deve cancellare anche i personaggi). Passi F5.1–F5.7 e dubbi nella risposta al proprietario del 22/12/2026.
+
+### F5.1 — Modello dei dati del personaggio e dell'inventario (22/12/2026, solo codice Dart e test: niente interfaccia, niente Firestore, niente deploy)
+- Decisioni del proprietario (22/12): scheletro di personaggio (nome, Forza, taglia), istanza per campagna prevista ma non costruita; peso delle monete con interruttore nel personaggio, spento all'inizio; "Riposo breve / Riposo lungo / È l'alba" ricaricano solo gli oggetti; sintonia e non identificati solo come dato; munizioni alla tappa delle armi; pozione: toglie, mostra 2d4+2, "Annulla"; "Oggetto personale" come passo separato dopo F5.5.
+- Valutazione: niente di simile esisteva; riusati EntryInstance (riga = istanza di un oggetto della Biblioteca), le regole REG029–REG037, i dati veri degli oggetti. Nuova cartella `lib/features/characters/domain/` (11 file, tutti sotto 120 righe): `character.dart` (CharacterBase + PlayState, separati per la futura istanza di campagna), `inventory_item.dart`, `item_stats.dart` (peso per pezzo anche per le confezioni: 20 frecce = 1 lb), `inventory_actions.dart`, `inventory_uses.dart`, `inventory_weight.dart`, `purse_actions.dart`, `character_codec.dart` (lettura tollerante), `character_changes.dart` (si salvano solo i campi cambiati; monete e quantità come differenza), `character_limits.dart`, `item_ids.dart` (identificativi casuali).
+- Test: `test/characters/` (27 test, anche due dispositivi con un server finto). Analyze pulito, 571 test passati.
+- Offline verificato sul codice: sul sito oggi Firestore tiene i dati solo in memoria (si perdono ricaricando la pagina) e il sito non si apre senza rete (il service worker di Flutter si disattiva da solo). Su Android i dati restano sul telefono da soli. Proposta e regole per F5.2 nella risposta al proprietario del 22/12/2026.
+- Versione non cambiata: niente di visibile e niente deploy (sale con il primo passo visibile).
+- Da fare in F5.2 (prima del primo personaggio sul sito): regole Firestore sull'emulatore; uscita con avviso se ci sono modifiche non salvate online (con test); eliminazione dell'account che cancella anche i personaggi; esportazione dei dati con i personaggi.
+
+### F5.2 — Regole Firestore dei personaggi (sull'emulatore), offline, uscita ed eliminazione (22/12/2026, v0.76.0+108, NON pubblicata: regole e sito attendono l'ok)
+- Decisioni del proprietario: strada A (copia di Firestore sul dispositivo anche sul sito), eliminazione dei personaggi dall'app senza funzione sul server; 7 casi da provare uno per uno.
+- Valutazione: esistevano prove delle regole (`test/firestore_rules`), eliminazione S13, uscita con pulizia, esportazione, pop-up comune, `reloadPage()` → tutti estesi, niente doppioni. Nuovi: `core/firebase/firestore_offline.dart`, `features/auth/domain/account_deletion.dart`, `features/characters/` (data: repository, saver, save_issue_store; domain: validation, repair, undo, save_issue; providers; presentation: save_issue_message), `settings/.../account/unsynced_logout.dart`. Interruttore `FeatureFlags.characterRulesPublished = false` (esportazione ed eliminazione non leggono i personaggi finché le regole non sono pubblicate).
+- Regole `firestore.rules` (F5.2, NON pubblicate): `players/{uid}/characters/{id}` solo per il proprietario, forma controllata, massimo 300 righe, monete intere anche sotto zero, date dal server. Emulatore: **99/99 come atteso** (65 di prima con lo stesso esito di prima + 34 nuove), Storage 17/17.
+- Casi: 1 eliminazione (rete → accesso → personaggi → profilo → account per ultimo; ripetibile) `test/account_deletion_test.dart`; 2 sotto zero `test/characters/below_zero_test.dart`; 3 Annulla `test/characters/undo_test.dart`; 4 salvataggio rifiutato `test/characters/save_issue_test.dart`; 5 uscita `test/logout_unsynced_test.dart` (+ `device_wipe_test.dart`); 6 più schede `test/firestore_offline_test.dart`; 7 regole sull'emulatore. Esportazione con i personaggi `test/data_export_test.dart`.
+- Controlli: analyze pulito, 602 test passati, emulatore 99/99 + 17/17. Foto dei due pop-up nuovi (telefono 360 px, scuro e chiaro): `risorse/verifica_q11/f52_popup/`.
+- Limiti noti: (a) se l'eliminazione si ferma DOPO il profilo e prima dell'account, rientrando l'app chiede di nuovo un username (poi si può ripetere l'eliminazione); (b) una modifica rifiutata dal server dopo aver chiuso e riaperto la pagina senza rete non viene segnalata (i controlli dell'app sono gli stessi delle regole, quindi succede solo per un errore nostro); (c) sul sito aperto in più schede l'uscita non riesce a svuotare la copia locale (i dati restano illeggibili per un altro account: percorsi per uid e regole). Sito apribile senza rete: DA-CONFERMARE n. 35.
+- Con la pubblicazione delle regole partono anche quelle della lista del gruppo già scritte nel file (DA-CONFERMARE n. 10): solo lettura del proprio documento, nessuna scrittura dall'app.
+
+### Prove da fare (v0.76.0, dopo la pubblicazione con l'ok)
+1. Impostazioni > Account > Esci con il Wi-Fi spento dopo una modifica: avviso con "Resta", "Riconnettiti e riprova", "Esci comunque".
+2. Esci normalmente con la rete: nessun avviso, il sito si ricarica sulla pagina di accesso; entra con un altro account: niente del primo.
+3. Sito aperto in due schede: nessun errore in nessuna delle due; esci da una: anche l'altra torna all'accesso.
+4. Elimina account senza rete: messaggio "Serve la connessione…", account e dati intatti.
+5. Esporta i miei dati: nel file c'è la voce "characters" (vuota finché non ci sono personaggi).
+
+### F5.2 — Pubblicazione delle regole dei personaggi (22/12/2026, ok del proprietario)
+- **Confronto prima di pubblicare**: le regole Firestore online (pubblicate il 04/12/2026 alle 17:06 UTC) sono IDENTICHE a `firestore.rules` del commit `0b42c4a` (regole V2), l'ultima versione pubblicata secondo questo diario. Copia di quelle online: `risorse/regole_online/firestore-online-prima-di-F5.2_2026-12-22.rules` (fuori da Git).
+- **Come tornare indietro** (se le regole nuove danno problemi):
+  1. `git show 0b42c4a:firestore.rules > firestore.rules` (oppure copiare il file salvato in `risorse/regole_online/`);
+  2. `firebase deploy --only firestore:rules` (solo le regole Firestore);
+  3. `git checkout -- firestore.rules` per riavere il file nuovo nel progetto;
+  4. rimettere `FeatureFlags.characterRulesPublished = false` e ripubblicare il sito (`flutter clean`, `flutter build web --no-web-resources-cdn`, `firebase deploy --only hosting`): senza, esportazione ed eliminazione dell'account cercherebbero i personaggi e verrebbero rifiutate.
+  In alternativa: Console Firebase > Firestore > Regole > cronologia, si riattiva la versione del 04/12/2026.
+- **Pulizia della copia locale non riuscita** (sito aperto in altre schede): ora si segna sul dispositivo e si riprova da sola alla prossima apertura, prima di ogni lettura (`retryPendingCacheClear` in `core/firebase/firestore_offline.dart`, chiamata in `main.dart`; il segno resta anche dopo la pulizia del dispositivo). Test in `test/firestore_offline_test.dart` (6 nuovi).
+- Controlli prima della pubblicazione: analyze pulito, 608 test passati, emulatore 99/99 + Storage 17/17.
+
+### DA SISTEMARE (segnato il 22/12/2026, NON iniziato)
+- Se l'eliminazione dell'account si interrompe tra il profilo e l'account, al rientro l'app chiede di nuovo l'username: non dovrebbe (dovrebbe proporre di finire l'eliminazione).
+- **Pubblicato** (22/12/2026): regole Firestore alle 16:19 UTC (solo `firestore:rules`; Storage e funzioni NON toccate), rilette online e **uguali** a `firestore.rules` del progetto; interruttore `characterRulesPublished` acceso; sito v0.76.0+108 su Hosting dopo `flutter clean` + `flutter build web --no-web-resources-cdn` (analyze pulito, 608 test). Branch `tappa-f5-inventario`, NON unito in main. Prossimo: F5.3 solo con ok.
+
+### Prove da fare sul sito (v0.76.0)
+1. Esci con il Wi-Fi spento (Impostazioni > Account > Esci): avviso con "Resta", "Riconnettiti e riprova", "Esci comunque"; "Resta" non esce.
+2. Esci con la rete: nessun avviso, la pagina si ricarica sull'accesso; entra con un altro account: niente del primo.
+3. Sito aperto in due schede: nessun errore; esci da una, chiudi l'altra, riapri il sito: si apre normalmente.
+4. Elimina account senza rete: "Serve la connessione…", account e dati intatti (non serve eliminarlo davvero).
+5. Esporta i miei dati: nel file c'è "characters": [] e tutto il resto come prima.
+
+## MODALITÀ NOTTE (22/12/2026): F5.3 → F5.7 senza fermarsi, con l'ok del proprietario a pubblicare solo su Hosting
+Regole della notte: un passo alla volta su `tappa-f5-inventario`; a fine passo analisi, test, versione, Novità, commit, push, PROGRESS e Hosting; dubbi → strada più semplice + DA-CONFERMARE; MAI main, regole Firestore/Storage o funzioni. Se la chat si interrompe: ripartire dall'ultimo passo segnato qui sotto.
+
+### F5.3 — Taverna dei personaggi (v0.77.0+109)
+- Valutazione: esistevano modello, salvataggio con avviso, regole pubblicate (F5.1–F5.2), card delle impostazioni, pop-up comune, guida di Lucien per pagina → **riusati**. Nuovi moduli condivisi: `core/widgets/inputs/atlas_number_stepper.dart` (− numero +) e `atlas_number_popup.dart` (scrivi un numero), che useranno anche borsa e quantità; `AtlasTextField` con `inputFormatters`/`onSubmitted` facoltativi (senza, identico). Tocca: Home (scheda 1 = Taverna), router (`/characters/<id>`), cornice (voce evidenziata), guide di Lucien. Test: `test/characters/characters_page_test.dart` (10) con un Firestore finto (`page_harness.dart`).
+- Fatto: Taverna (`characters_page.dart`) con "Nuovo personaggio", "N di 20", carte in ordine di nome, Lucien se vuota; pop-up nome/Forza/taglia (`character_form_popup.dart`, Forza 1–30 REG001, taglie SRD); scheda (`character_sheet_page.dart`) con "Modifica", cestino con Lucien serio, avviso se il personaggio non c'è più o viene da una versione più nuova (solo lettura). Elenco dal vivo `watchAll` (pulisce gli avanzi di due dispositivi), eliminazione di un personaggio, creazione con avviso se rifiutata (`SaveIssue.isNew`, "Riprova" la ricrea). Avviso "Modifica non salvata": pop-up dalla pagina in primo piano (una volta per sessione) + riga "N modifiche non salvate online" finché restano. FAQ 41. Guide di Lucien: Taverna (2 passi) e scheda (1 passo).
+- Controlli: analyze pulito, 618 test passati (Lucien compreso).
+- **Pubblicato** su Hosting: v0.77.0+109 (verificato `version.json`).
+
+### F5.4 — Borsa e Carico (v0.78.0+110)
+- Valutazione: regole REG029–REG031 e azioni della borsa (F5.1) esistevano → **riusate**; numero con − e + e pop-up del numero (F5.3) riusati; nuovo riquadro unico delle sezioni `sheet/sheet_section.dart` (ora Material, così l'effetto del tocco si vede). Tocca solo la scheda. Test `test/characters/purse_load_page_test.dart` (4).
+- Fatto: `sheet/purse_section.dart` (5 monete con icone MON001–005, totale in mo, "Cambia in MO" con conferma e "Già tutto in monete d'oro", interruttore del peso delle monete spento all'inizio con il conto "50 monete = 0,5 kg"); `sheet/load_section.dart` (barra del peso portato su capacità Forza × 15 lb per taglia, colore avviso e testo della regola oltre il limite, velocità in m/ft secondo le Impostazioni; solo avviso). Guida della scheda: passo 2. FAQ 42.
+- Controlli: analyze pulito, 622 test passati.
+- **Pubblicato** su Hosting: v0.78.0+110 (verificato `version.json`).
+
+### F5.5 — Oggetti nell'inventario (v0.79.0+111)
+- Valutazione: azioni dell'inventario, pesi e avvisi (F5.1) e il pulsante "Aggiungi all'inventario" della Biblioteca esistevano → **riusati** (il pulsante ora apre il pop-up invece di "in arrivo"; per le voci non oggetto resta "in arrivo"). Nuovo in Dart puro `domain/inventory_tree.dart` (righe ad albero, destinazioni valide). Tocca: carta aperta della Biblioteca, scheda. Test `test/characters/inventory_page_test.dart` (5); `test/compendium/item_ui_test.dart` aggiornato al comportamento nuovo (senza personaggi spiega di crearne uno, prima diceva "in arrivo").
+- Fatto: `inventory/add_to_inventory_popup.dart` (personaggio, già scelto l'ultimo aperto; Addosso o contenitore; quantità di una confezione del manuale; messaggio "Aggiunto: 20 × Frecce…"), `inventory/inventory_section.dart` (albero, quantità e peso per riga, "Contenuto: X di Y", avviso "Troppo pieno", oggetti non più nella Biblioteca segnalati e senza peso, "Aggiungi dalla Biblioteca"), `inventory/item_actions_popup.dart` (quantità, Sposta, Apri nella Biblioteca, Togli con Lucien serio), `inventory/item_move_popup.dart`. Ultimo personaggio aperto in `providers/last_character_provider.dart` (solo per la sessione). Guida della scheda: passo 3. FAQ 43.
+- Corretto durante le prove: la Biblioteca diceva "serve un personaggio" se la Taverna non era mai stata aperta (Riverpod 3 mette in pausa l'elenco senza ascoltatori): ora la carta dell'oggetto tiene pronto l'elenco e il pop-up lo aspetta.
+- Controlli: analyze pulito, 627 test passati.
+- **Pubblicato** su Hosting: v0.79.0+111 (verificato `version.json`).
+
+### F5.5b — Oggetto personale (v0.80.0+112)
+- Valutazione: la riga dell'inventario esisteva (InventoryItem) → **estesa** con `personal` (nome, peso), invece di un secondo tipo di riga: stesse azioni (quantità, sposta, togli), stesso salvataggio a campi. Nessun cambio alle regole Firestore (le righe non sono controllate campo per campo: solo il numero, massimo 300). Test `test/characters/personal_item_test.dart` (3).
+- Fatto: `domain/personal_item.dart` (riferimento fisso `PERSONAL`, mai un codice della Biblioteca; aggiungi, modifica, controlli: nome 1–40, peso 0–10.000 lb), codifica (`personal: {name, weightLb}`), peso nel carico (`item_stats.dart`), controllo prima di salvare (`problemPersonal`); `inventory/personal_item_popup.dart` (peso in kg o lb secondo le Impostazioni, con la virgola), scritta dorata "Oggetto personale" e icona generica nella riga, "Modifica" nel pop-up della riga, niente "Apri nella Biblioteca". Guida della scheda: passo 4. FAQ 44. Icone mancanti di F5 in `docs/audit/ICONE.md` (sezione F). Scelte della notte in `docs/decisioni/DA-CONFERMARE.md` n. 36.
+- Controlli: analyze pulito, 630 test passati.
+- **Pubblicato** su Hosting: v0.80.0+112 (verificato `version.json`; il commit è arrivato subito dopo per una riga vuota in fondo a ICONE.md fermata da `git diff --check`, stesso codice).
+
+### F5.6 — Usi degli oggetti e Riposi (v0.81.0+113)
+- Valutazione: usi, consumo, ricarica e luce esistevano in Dart (F5.1 `inventory_uses.dart`, regole REG033/034/037) e "Annulla" (F5.2 `character_undo.dart`) → **riusati**; testi della luce della Biblioteca (compLight…) riusati. Nuovi: `domain/item_effects.dart` (formula della pozione, timer della luce di una riga), `inventory/item_use_actions.dart` (dentro il pop-up della riga), `sheet/rest_section.dart`. Test `test/characters/item_uses_page_test.dart` (4).
+- Fatto: "Usa una carica" (usi rimasti), "Usa" per i consumabili (all'ultimo la riga sparisce; Pozione di guarigione: "Recuperi 2d4+2 punti ferita", senza tirare i dadi), luci con Accendi / Passano 10 minuti / Spegni salvate nel personaggio e "Butta via quella consumata"; pop-up con "Annulla" dopo carica e consumo; Riposi con la scritta "per ora ricaricano SOLO gli oggetti" e "Annulla". Testo di "Usa" nella Biblioteca aggiornato (prima diceva "arriverà con l'inventario"). Guida della scheda: 3 passi (regola 1–3), il terzo spiega inventario, oggetti personali, usi e Riposi. FAQ 45. Scelte in DA-CONFERMARE n. 37.
+- Corretto durante le prove: dopo l'ultima pozione il pop-up della riga si chiude da solo e chiudeva quello con "Annulla" (ora toglie solo sé stesso) e "Annulla" usava un collegamento non più valido.
+- Controlli: analyze pulito, 634 test passati.
+- **Pubblicato** su Hosting: v0.81.0+113 (verificato `version.json`).
+
+### F5.7 — Controllo finale (v0.81.1+114, correzioni)
+- Valutazione: nessuna funzione nuova; si riusano le soglie di `atlas_layout.dart` (nuova `AtlasLayout.isCramped`: larghezza ÷ dimensione del testo sotto 300 = riga stretta) e i componenti esistenti. Tocca: `sheet/sheet_section.dart`, `sheet/purse_section.dart`, `core/widgets/inputs/atlas_number_stepper.dart`. Test nuovo `test/characters/f5_final_check_test.dart` (7).
+- Controllato: Taverna e scheda "piena" (nome lungo, Forza 3, taglia Piccola, monete da 9.999.999, contenitori annidati, torcia accesa ×9999, oggetto personale, oltre il carico) in tema scuro e chiaro × telefono 320 px con testo al 200 %, telefono 412 px, computer 1280 px, scorrendo tutta la pagina fino ai Riposi; pop-up Modifica, Cambia in MO, riga della torcia, oggetto personale al 200 %. Ogni volta: niente esce dallo schermo, aree toccabili ≥ 48 px, nome per il lettore di schermo. Animazioni: le pagine nuove non ne hanno di proprie (Riduci animazioni non serve). Uniformità: stessi componenti (SheetSection, pop-up comune, AtlasNumberStepper, AtlasErrorBox). Guide di Lucien: Taverna 2 passi, scheda 3 passi. FAQ 46.
+- Corretto: al 200 % su telefono stretto il titolo delle sezioni con "Modifica", le righe delle monete e i numeri lunghi uscivano dallo schermo → comando sotto il titolo, − numero + sotto il nome della moneta, numero che si rimpicciolisce.
+- Controlli: analyze pulito, 641 test passati.
+- **Pubblicato** su Hosting: v0.81.1+114 (verificato `version.json`). Foto delle pagine nuove (tema scuro e chiaro): `../risorse/verifica_q11/f5_pagine/`.
+
+### Extra della notte — Eliminazione dell'account interrotta (v0.81.2+115, correzione)
+- Valutazione: i passi dell'eliminazione (F5.2, `account_deletion.dart`) e il riquadro "Elimina account" delle Impostazioni esistevano → **riusati identici**; nuovo solo un segno sul dispositivo (`auth/data/deletion_marker.dart`, provider in `auth/providers/deletion_pending_provider.dart`) e il riquadro `auth/presentation/widgets/interrupted_deletion_card.dart` nella pagina "Crea username". Nessun cambio alle regole Firestore. Test `test/deletion_interrupted_test.dart` (5).
+- Fatto: prima del profilo il segno con il codice dell'account; tolto appena l'account è cancellato; resta dopo "Esci" (`keepOnWipe`). Al rientro, se manca il profilo e c'è il segno di quell'account: "Eliminazione da finire" con "Elimina il mio account per sempre" e "Tengo l'account: scelgo un nuovo username". Limite noto (a) di F5.2 risolto su questo dispositivo; su un altro dispositivo resta (DA-CONFERMARE n. 38). FAQ 47.
+- Controlli: analyze pulito, tutti i test passati.
+- **Pubblicato** su Hosting: v0.81.2+115 (verificato `version.json`).
+
+### Fine della notte (22/12/2026) — ci si ferma qui, nessuna tappa nuova
+In attesa dell'ok del proprietario: prove sul sito, unione in `main`, DA-CONFERMARE n. 36–38, icone mancanti (`docs/audit/ICONE.md`, sezione F).
+
+### Prove da fare sul sito (F5, v0.81.2)
+1. Taverna: "Nuovo personaggio" (nome, Forza, taglia), modifica, elimina con conferma; al 20° il pulsante si ferma.
+2. Biblioteca → un oggetto → "Aggiungi all'inventario": scegli personaggio e contenitore; nella scheda compare nel posto giusto.
+3. Borsa: monete con − e +, "Cambia in MO" con conferma, interruttore del peso delle monete spento all'inizio; carico oltre il limite = solo avviso.
+4. Usa una pozione: "Recuperi 2d4+2", poi "Annulla" la rimette. Torcia: Accendi, chiudi e riapri il sito: resta accesa.
+5. Riposo breve / lungo / È l'alba: ricaricano solo gli oggetti, con la scritta che lo dice.
+6. Senza rete: modifica un personaggio, chiudi e riapri con la rete: la modifica c'è (o compare l'avviso "Modifica non salvata").
+7. Telefono con testo al massimo: scheda e pop-up senza pezzi fuori dallo schermo; tema chiaro e scuro.
+8. Oggetto personale: nome, peso, quantità; scritta "Oggetto personale"; non compare nella Biblioteca.
+
+## Notte 2 (22/12/2026) — scelte confermate, pozione nei dati, Biblioteca per gli ospiti
+Richiesta del proprietario: confermate le scelte DA-CONFERMARE n. 36, 37 (tranne la formula della pozione) e 38; formula della pozione dal codice ai dati; nuovo branch `tappa-biblioteca-ospiti` (NON da pubblicare, NON da unire).
+
+### Pozione nei dati (v0.81.3+116, riordino) — branch `tappa-f5-inventario`
+- Valutazione: i dati degli oggetti si leggono già da `item_stats.dart` (`statsOf`, come luce e cariche) → **riusato**: nuovo campo `healingDice` letto da `data.healing`; tolta la mappa scritta a mano in `item_effects.dart`. Tocca la voce OBJ072 (solo `dati.json`, testo SRD identico), il pacchetto `objects_srd.json` (versione 8, voce versione 2, ancora approvata: 87 su 87) e il pop-up "Usa". Test: `item_uses_test.dart` (+1), `objects_test.dart` (+1 controllo).
+- Controlli: analyze pulito, tutti i test passati (647), `build_compendium --check` superato.
+- **Pubblicato** su Hosting: v0.81.3+116 (verificato `version.json`).
+
+### Biblioteca per gli ospiti (v0.82.0+117, funzione nuova) — branch `tappa-biblioteca-ospiti` (da `tappa-f5-inventario`)
+**NON pubblicata e NON unita** (richiesta del proprietario): solo commit e push del branch.
+- Valutazione: l'accesso si decide in un solo punto (`access_rules.dart`) → **esteso** con `isGuestRoute` (`/compendium` e categorie); tutte le pagine della Biblioteca leggono da `visibleCompendiumProvider` → **un solo filtro** per l'ospite (`CompendiumData.guestVisible`: solo voci SRD approvate prese dai pacchetti SRD); pop-up comune `AtlasPopup` **riusato** per "Serve l'accesso". Nuovi: `app/guest_shell.dart` (cornice con fonte, Registrati, Entra), `auth/providers/guest_provider.dart`, `auth/presentation/widgets/sign_in_prompt.dart`. Pagina di accesso: "Sfoglia la Biblioteca senza accesso".
+- Contenuti privati per l'ospite: pacchetto privato rimasto sul dispositivo cancellato e non letto (`forgetPrivatePacks`); niente nomi in più del pacchetto privato; preferiti e recenti rimasti non mostrati; Revisione, schede e account con indirizzo diretto → accesso. Regole Firestore/Storage: **nessuna nuova** (quelle già scritte chiedono accesso + lista del gruppo; prove S12–S17 sull'emulatore superate, emulatore spento).
+- Test nuovi: `test/guest_private_content_test.dart` (ricerca, link diretto, dati rimasti sul dispositivo, file pubblici del sito: 5), `test/guest_library_test.dart` (pagine dell'ospite, telefono stretto al 200%: 6). I test delle pagine con l'accesso ora lo dichiarano (`isGuestProvider` = false): controlli invariati.
+- Trovato e NON toccato (modulo approvato): Biblioteca al 200% su 320 px esce dallo schermo (DA-CONFERMARE n. 40). Scelte: DA-CONFERMARE n. 39. Icone: ICONE.md sezione G. FAQ 48.
+- Controlli: analyze pulito, tutti i test passati (658, 5 saltati come prima), `git diff --check` ok. Foto (telefono e computer, tema scuro e chiaro): `../risorse/verifica_q11/ospiti/`.
+
+### Prove da fare (Biblioteca per gli ospiti, solo dopo la pubblicazione che deciderai tu)
+1. Esci dall'account: nella pagina di accesso tocca "Sfoglia la Biblioteca senza accesso": si apre la Biblioteca con la barra "Sei ospite…".
+2. Cerca una voce e aprila: sotto la carta c'è la fonte (SRD 5.2.1, CC-BY-4.0).
+3. Tocca Preferito e "Aggiungi all'inventario": compare "Serve l'accesso" con Entra, Registrati e Non ora.
+4. Da ospite scrivi a mano un indirizzo come /characters/qualcosa o /settings/account: si va alla pagina di accesso.
+5. Con l'accesso tutto è come prima (Biblioteca, preferiti, aperti di recente).
+6. Telefono con testo grande: la barra dell'ospite diventa un solo pulsante "Entra o registrati".
+
+### Correzione 40 — Biblioteca al 200% su telefono stretto (v0.82.1+118, correzione) — branch `tappa-biblioteca-ospiti`
+Ok del proprietario (23/12/2026): scelta 39 confermata, correzione 40 autorizzata, pubblicazione su Hosting autorizzata (anche la Biblioteca per gli ospiti).
+- Valutazione: l'intestazione fissa è il componente comune `AtlasFixedHeaderPage` → **esteso** con `scrollsWithBody` (spento di default: le altre pagine identiche); la Biblioteca lo accende solo con `AtlasLayout.isCramped` (stessa soglia di F5.7). Riquadri: nuovo `library_tile_layout.dart` (misura nome e numero con il carattere vero; cambia colonne e altezza solo se non ci stanno). Tocca `compendium_home_page.dart`, `library_grid.dart`.
+- Test: `test/compendium/library_large_text_test.dart` (8, con i caratteri veri dell'app): 320 px al 200% tema scuro e chiaro, ricerca, categorie e carta aperta; testo normale identico a 320, 360, 412 px e computer. Il test della barra dell'ospite ora usa la Biblioteca vera al 200%.
+- Controlli: analyze pulito, tutti i test passati (666, 5 saltati come prima), `git diff --check` ok.
+- **Pubblicato** su Hosting: v0.82.1+118, compresa la Biblioteca per gli ospiti (verificato `version.json`). Nessuna regola Firestore/Storage, nessuna funzione, niente unione in `main`.
+- **Controllo sul sito vero, senza accesso (23/12/2026)**: 14 prove con Chrome guidato da uno script (fuori dal repository), tutte superate: pulsante "Sfoglia la Biblioteca senza accesso"; Biblioteca con la barra dell'ospite e solo i conteggi SRD (339 incantesimi, 87 oggetti); un finto pacchetto privato messo nel browser prima dell'apertura viene **cancellato** e non si trova né per nome né per il nome in più; la ricerca normale funziona; 6 link diretti (Revisione, voce privata nella Revisione, lista del gruppo, scheda, Home, account) portano alla pagina di accesso; link diretto a Incantesimi senza voci private. Inoltre: 11 file JSON del sito senza contenuti privati; pacchetti SRD del sito solo `srd52`; Storage rifiuta il pacchetto privato senza accesso (HTTP 403). Nessuna ripubblicazione della versione precedente necessaria. Foto: `../risorse/verifica_q11/ospiti/live_*.png`.

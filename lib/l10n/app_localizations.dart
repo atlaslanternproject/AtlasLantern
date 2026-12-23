@@ -2924,7 +2924,7 @@ abstract class AppLocalizations {
   /// No description provided for @compItemUseSoon.
   ///
   /// In en, this message translates to:
-  /// **'Using up an item or spending a charge will come with the character sheet inventory: the scribes are working on it.'**
+  /// **'To use it (charges or consuming it), add it to a character\'s inventory and tap it in their sheet: there the use stays saved.'**
   String get compItemUseSoon;
 
   /// No description provided for @compItemAddInventory.
@@ -4888,6 +4888,906 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language changed: the scrolls have been rewritten.'**
   String get languageSaved;
+
+  /// No description provided for @accountDeleteOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You need a connection to delete the account: nothing was deleted. Try again when you are online.'**
+  String get accountDeleteOffline;
+
+  /// No description provided for @logoutUnsyncedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes not saved online yet'**
+  String get logoutUnsyncedTitle;
+
+  /// No description provided for @logoutUnsyncedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has changes that have not reached the server yet, or that the server refused. If you sign out now they are lost. Reconnect and try again, or sign out anyway.'**
+  String get logoutUnsyncedBody;
+
+  /// No description provided for @logoutUnsyncedRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect and try again'**
+  String get logoutUnsyncedRetry;
+
+  /// No description provided for @logoutUnsyncedExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out anyway'**
+  String get logoutUnsyncedExit;
+
+  /// No description provided for @characterSaveIssueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change not saved'**
+  String get characterSaveIssueTitle;
+
+  /// No description provided for @characterSaveIssueBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The change to {name} was not saved online: {reason} It is still on this device: you can try again or let it go.'**
+  String characterSaveIssueBody(String name, String reason);
+
+  /// No description provided for @characterSaveReasonInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'the data goes beyond the app\'s limits (for example more than 300 items).'**
+  String get characterSaveReasonInvalid;
+
+  /// No description provided for @characterSaveReasonDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'the server refused it (your sign-in may have expired: sign out and back in).'**
+  String get characterSaveReasonDenied;
+
+  /// No description provided for @characterSaveReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'the server or the network returned an error.'**
+  String get characterSaveReasonOther;
+
+  /// No description provided for @characterUndoPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly undone: some data had already been changed on another device and stays as that device left it.'**
+  String get characterUndoPartial;
+
+  /// No description provided for @characterSaveDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Let it go'**
+  String get characterSaveDiscard;
+
+  /// No description provided for @characterNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New character'**
+  String get characterNew;
+
+  /// No description provided for @characterCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} characters'**
+  String characterCount(int count, int max);
+
+  /// No description provided for @characterLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have {max} characters, the maximum. Delete one to create a new one.'**
+  String characterLimitReached(int max);
+
+  /// No description provided for @characterEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The Tavern is still empty'**
+  String get characterEmptyTitle;
+
+  /// No description provided for @characterEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first character. For now it has a name, Strength, size, purse and inventory: the rest of the sheet will come in the next stages.'**
+  String get characterEmptyBody;
+
+  /// No description provided for @characterSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength {strength} · {size}'**
+  String characterSummary(int strength, String size);
+
+  /// No description provided for @characterSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{size, select, tiny{Tiny} small{Small} medium{Medium} large{Large} huge{Huge} gargantuan{Gargantuan} other{Medium}}'**
+  String characterSize(String size);
+
+  /// No description provided for @characterFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit character'**
+  String get characterFormEditTitle;
+
+  /// No description provided for @characterFormName.
+  ///
+  /// In en, this message translates to:
+  /// **'Character name'**
+  String get characterFormName;
+
+  /// No description provided for @characterFormNameEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a name.'**
+  String get characterFormNameEmpty;
+
+  /// No description provided for @characterFormStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get characterFormStrength;
+
+  /// No description provided for @characterFormStrengthHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'From 1 to 30: used to work out how much you can carry.'**
+  String get characterFormStrengthHelp;
+
+  /// No description provided for @characterFormStrengthDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower Strength'**
+  String get characterFormStrengthDown;
+
+  /// No description provided for @characterFormStrengthUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise Strength'**
+  String get characterFormStrengthUp;
+
+  /// No description provided for @characterFormSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get characterFormSize;
+
+  /// No description provided for @characterFormCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get characterFormCreate;
+
+  /// No description provided for @characterFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get characterFormSave;
+
+  /// No description provided for @characterEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get characterEdit;
+
+  /// No description provided for @characterDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get characterDelete;
+
+  /// No description provided for @characterDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String characterDeleteTitle(String name);
+
+  /// No description provided for @characterDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The character and their whole inventory will disappear from all your devices. This can\'t be undone.'**
+  String get characterDeleteBody;
+
+  /// No description provided for @characterNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This character is gone: maybe it was deleted on another device.'**
+  String get characterNotFound;
+
+  /// No description provided for @characterNewerVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'This character was saved by a newer version of AtlasLantern: you can look at it, but update the app to change it.'**
+  String get characterNewerVersion;
+
+  /// No description provided for @characterLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t read your characters. Check your connection and reopen the page.'**
+  String get characterLoadError;
+
+  /// No description provided for @characterSheetSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'For now the sheet has name, Strength, size, purse and inventory. Classes, hit points and level will come in the next stages.'**
+  String get characterSheetSoon;
+
+  /// No description provided for @characterMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get characterMoreActions;
+
+  /// No description provided for @characterUnsavedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change not saved online: tap to decide} other{{count} changes not saved online: tap to decide}}'**
+  String characterUnsavedBanner(int count);
+
+  /// No description provided for @characterSectionBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Character details'**
+  String get characterSectionBase;
+
+  /// No description provided for @charactersGuide1.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the Tavern, where your characters live. Tap \"New character\": a name, Strength and size are enough to start.'**
+  String get charactersGuide1;
+
+  /// No description provided for @charactersGuide2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a character to open their sheet, with purse and inventory. You can have up to 20, even without a connection.'**
+  String get charactersGuide2;
+
+  /// No description provided for @commonNumberRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a whole number from {min} to {max}.'**
+  String commonNumberRange(int min, int max);
+
+  /// No description provided for @characterSheetGuide1.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the character sheet. \"Edit\" changes name, Strength and size; the bin at the top deletes the character, after asking you first.'**
+  String get characterSheetGuide1;
+
+  /// No description provided for @faqQ41.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I create a character?'**
+  String get faqQ41;
+
+  /// No description provided for @faqA41.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Tavern (Characters) and tap \"New character\": write the name, choose Strength (1 to 30, with − and + or by tapping the number) and size, then \"Create\". Their sheet opens. You can have up to 20 characters; from the sheet you change them with \"Edit\" or delete them with the bin. It also works offline: changes are saved online as soon as the network is back. If the server refuses one, \"Change not saved\" appears: you can retry or let it go.'**
+  String get faqA41;
+
+  /// No description provided for @characterPurse.
+  ///
+  /// In en, this message translates to:
+  /// **'Purse'**
+  String get characterPurse;
+
+  /// No description provided for @characterCoinName.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, MON001{Copper} MON002{Silver} MON003{Electrum} MON004{Gold} MON005{Platinum} other{{code}}}'**
+  String characterCoinName(String code);
+
+  /// No description provided for @characterCoinLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove one coin: {coin}'**
+  String characterCoinLess(String coin);
+
+  /// No description provided for @characterCoinMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one coin: {coin}'**
+  String characterCoinMore(String coin);
+
+  /// No description provided for @characterCoinHowMany.
+  ///
+  /// In en, this message translates to:
+  /// **'How many coins: {coin}?'**
+  String characterCoinHowMany(String coin);
+
+  /// No description provided for @characterCoinCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{coin}: {count}'**
+  String characterCoinCount(String coin, int count);
+
+  /// No description provided for @characterPurseTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {value} gp'**
+  String characterPurseTotal(String value);
+
+  /// No description provided for @characterExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change to GP'**
+  String get characterExchange;
+
+  /// No description provided for @characterExchangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change everything to gold?'**
+  String get characterExchangeTitle;
+
+  /// No description provided for @characterExchangeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All coins become gold pieces; whatever is left stays in silver and copper. The total value doesn\'t change: {value} gp.'**
+  String characterExchangeBody(String value);
+
+  /// No description provided for @characterExchangeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Already all in gold'**
+  String get characterExchangeDone;
+
+  /// No description provided for @characterCoinWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Count the weight of coins'**
+  String get characterCoinWeight;
+
+  /// No description provided for @characterCoinWeightHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'50 coins weigh {weight}: now {coins} coins = {total}. Off at the start: the DM decides.'**
+  String characterCoinWeightHelp(String weight, int coins, String total);
+
+  /// No description provided for @characterLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Load'**
+  String get characterLoad;
+
+  /// No description provided for @characterLoadValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{load} of {capacity}'**
+  String characterLoadValue(String load, String capacity);
+
+  /// No description provided for @characterLoadHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You can carry up to {capacity} (Strength {strength}, size {size}). Drag, lift or push: up to {drag}.'**
+  String characterLoadHelp(String capacity, int strength, String size, String drag);
+
+  /// No description provided for @characterLoadOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over your load: you can only drag, lift or push up to {drag}, with Speed at most {speed}. It\'s only a warning: the DM decides.'**
+  String characterLoadOver(String drag, String speed);
+
+  /// No description provided for @characterLoadNoCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins don\'t count (switch off).'**
+  String get characterLoadNoCoins;
+
+  /// No description provided for @characterSheetGuide2.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Purse tap − and + for coins, or the number to type it. \"Change to GP\" changes them all to gold without losing anything. The Load bar warns you if you carry too much, but never blocks anything: the DM decides.'**
+  String get characterSheetGuide2;
+
+  /// No description provided for @faqQ42.
+  ///
+  /// In en, this message translates to:
+  /// **'How do the Purse and the Load work?'**
+  String get faqQ42;
+
+  /// No description provided for @faqA42.
+  ///
+  /// In en, this message translates to:
+  /// **'In the character sheet, the Purse holds the manual\'s 5 coins: tap − and + or the number to type the amount. The total is always in gold pieces. \"Change to GP\" turns everything into gold and leaves the rest in silver and copper, without changing the value. The Load compares what you carry with the maximum (Strength × 15 lb for Small and Medium sizes): over the limit you see a warning, but the app never blocks anything, the DM decides. Coin weight (50 coins = 1 lb) counts only if you turn on the switch in the Purse.'**
+  String get faqA42;
+
+  /// No description provided for @inventoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory'**
+  String get inventoryTitle;
+
+  /// No description provided for @inventoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The inventory is empty. Add items from the Library: open an item and tap \"Add to inventory\".'**
+  String get inventoryEmpty;
+
+  /// No description provided for @inventoryAddFromLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Add from the Library'**
+  String get inventoryAddFromLibrary;
+
+  /// No description provided for @inventoryRowQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'× {count}'**
+  String inventoryRowQuantity(int count);
+
+  /// No description provided for @inventoryRowWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'{weight}'**
+  String inventoryRowWeight(String weight);
+
+  /// No description provided for @inventoryContents.
+  ///
+  /// In en, this message translates to:
+  /// **'Contents: {contents} of {capacity}'**
+  String inventoryContents(String contents, String capacity);
+
+  /// No description provided for @inventoryContainerFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Too full: the contents go over the capacity. It\'s only a warning: the DM decides.'**
+  String get inventoryContainerFull;
+
+  /// No description provided for @inventoryMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Item no longer in the Library ({code})'**
+  String inventoryMissing(String code);
+
+  /// No description provided for @inventoryMissingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is no longer in the Library (or it\'s in the private pack, not available): it stays in the inventory but without weight.'**
+  String get inventoryMissingHelp;
+
+  /// No description provided for @inventoryOnPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'On you'**
+  String get inventoryOnPerson;
+
+  /// No description provided for @inventoryInside.
+  ///
+  /// In en, this message translates to:
+  /// **'Inside: {name}'**
+  String inventoryInside(String name);
+
+  /// No description provided for @inventoryAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to inventory'**
+  String get inventoryAddTitle;
+
+  /// No description provided for @inventoryAddCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Character'**
+  String get inventoryAddCharacter;
+
+  /// No description provided for @inventoryAddWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get inventoryAddWhere;
+
+  /// No description provided for @inventoryAddQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get inventoryAddQuantity;
+
+  /// No description provided for @inventoryAddConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get inventoryAddConfirm;
+
+  /// No description provided for @inventoryAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {count} × {item} to {name}\'s inventory.'**
+  String inventoryAdded(int count, String item, String name);
+
+  /// No description provided for @inventoryNoCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'To add items you need a character: create one in the Tavern (Characters).'**
+  String get inventoryNoCharacters;
+
+  /// No description provided for @inventoryFull.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s inventory is full (300 rows at most) or the quantity goes over 9999.'**
+  String inventoryFull(String name);
+
+  /// No description provided for @inventoryLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove one'**
+  String get inventoryLess;
+
+  /// No description provided for @inventoryMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one'**
+  String get inventoryMore;
+
+  /// No description provided for @inventoryHowMany.
+  ///
+  /// In en, this message translates to:
+  /// **'How many?'**
+  String get inventoryHowMany;
+
+  /// No description provided for @inventoryMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get inventoryMove;
+
+  /// No description provided for @inventoryMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you move it?'**
+  String get inventoryMoveTitle;
+
+  /// No description provided for @inventoryRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from inventory'**
+  String get inventoryRemove;
+
+  /// No description provided for @inventoryRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {item}?'**
+  String inventoryRemoveTitle(String item);
+
+  /// No description provided for @inventoryRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The row disappears from the inventory. If it\'s a container, what\'s inside stays and goes where the container was.'**
+  String get inventoryRemoveBody;
+
+  /// No description provided for @inventoryOpenLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in the Library'**
+  String get inventoryOpenLibrary;
+
+  /// No description provided for @inventoryReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'View only'**
+  String get inventoryReadOnly;
+
+  /// No description provided for @characterSheetGuide3.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Inventory tap an item to use it (a charge, a potion, a torch), change its quantity, move it or remove it; if you make a mistake there\'s \"Undo\". Items come from the Library, or you write them yourself as a \"Personal item\". Rests, for now, recharge only items.'**
+  String get characterSheetGuide3;
+
+  /// No description provided for @faqQ43.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I add and arrange a character\'s items?'**
+  String get faqQ43;
+
+  /// No description provided for @faqA43.
+  ///
+  /// In en, this message translates to:
+  /// **'Open an item in the Library and tap \"Add to inventory\": choose the character, where to put it (on you or inside a backpack, a pouch…) and how many. It starts with one pack from the manual, for example 20 arrows. If the same item is already in the same place, the quantity adds up. In the sheet, tap an item to change the quantity, move it (never inside itself) or remove it: if you remove a container, what\'s inside stays. If a container is too full you see a warning, but nothing is blocked: the DM decides.'**
+  String get faqA43;
+
+  /// No description provided for @personalItemLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal item'**
+  String get personalItemLabel;
+
+  /// No description provided for @personalItemAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add personal item'**
+  String get personalItemAdd;
+
+  /// No description provided for @personalItemEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit personal item'**
+  String get personalItemEdit;
+
+  /// No description provided for @personalItemHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'An item that isn\'t in the Library (a keepsake, a letter…). It stays only in this character\'s inventory.'**
+  String get personalItemHelp;
+
+  /// No description provided for @personalItemName.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name'**
+  String get personalItemName;
+
+  /// No description provided for @personalItemWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight of one piece ({unit})'**
+  String personalItemWeight(String unit);
+
+  /// No description provided for @personalItemWeightWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a weight from 0 to {max}, for example 0.5.'**
+  String personalItemWeightWrong(String max);
+
+  /// No description provided for @faqQ44.
+  ///
+  /// In en, this message translates to:
+  /// **'What is a \"Personal item\"?'**
+  String get faqQ44;
+
+  /// No description provided for @faqA44.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s an item you write yourself because it isn\'t in the Library: a letter, a keepsake, a trophy. In the sheet tap \"Add personal item\", write the name, the weight of one piece (in kg or lb as in Settings, even 0.5) and the quantity. It counts towards your load and can go inside a container, but it isn\'t a container and has no uses. It stays only in that character\'s inventory: it never appears in the Library.'**
+  String get faqA44;
+
+  /// No description provided for @itemChargesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses left: {left} of {max}'**
+  String itemChargesLeft(int left, int max);
+
+  /// No description provided for @itemChargesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No uses left.'**
+  String get itemChargesNone;
+
+  /// No description provided for @itemUsedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You used: {item}'**
+  String itemUsedTitle(String item);
+
+  /// No description provided for @itemUsedCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'One charge less: {left} of {max} left.'**
+  String itemUsedCharge(int left, int max);
+
+  /// No description provided for @itemUsedConsume.
+  ///
+  /// In en, this message translates to:
+  /// **'One piece less: {left} left.'**
+  String itemUsedConsume(int left);
+
+  /// No description provided for @itemUsedLast.
+  ///
+  /// In en, this message translates to:
+  /// **'It was the last one: the row was removed from the inventory.'**
+  String get itemUsedLast;
+
+  /// No description provided for @itemHealing.
+  ///
+  /// In en, this message translates to:
+  /// **'You regain {dice} hit points: roll the dice and add them up. For now you track hit points yourself: they\'ll come with the full sheet.'**
+  String itemHealing(String dice);
+
+  /// No description provided for @itemUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get itemUndo;
+
+  /// No description provided for @itemUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone.'**
+  String get itemUndone;
+
+  /// No description provided for @itemLightOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Put out'**
+  String get itemLightOff;
+
+  /// No description provided for @itemLightSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is counted by hand (the DM decides) and stays saved in the character.'**
+  String get itemLightSaved;
+
+  /// No description provided for @itemLightBurntOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Throw away the burnt one'**
+  String get itemLightBurntOut;
+
+  /// No description provided for @restTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rests'**
+  String get restTitle;
+
+  /// No description provided for @restShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short rest'**
+  String get restShort;
+
+  /// No description provided for @restLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long rest'**
+  String get restLong;
+
+  /// No description provided for @restDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s dawn'**
+  String get restDawn;
+
+  /// No description provided for @restOnlyItems.
+  ///
+  /// In en, this message translates to:
+  /// **'For now these buttons recharge ONLY items with uses. Hit points, Hit Dice and abilities will come with the full sheet: track them yourself, as always the DM decides.'**
+  String get restOnlyItems;
+
+  /// No description provided for @restDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items to recharge.} =1{1 item recharged.} other{{count} items recharged.}}'**
+  String restDone(int count);
+
+  /// No description provided for @faqQ45.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I use an item and what do the Rest buttons do?'**
+  String get faqQ45;
+
+  /// No description provided for @faqA45.
+  ///
+  /// In en, this message translates to:
+  /// **'In the sheet tap the item: if it has uses you see how many are left and \"Use a charge\"; if it\'s a consumable \"Use\" removes one piece (the last one disappears). The Potion of Healing reminds you that you regain 2d4+2 hit points: you roll the dice. Lights can be lit, \"10 minutes pass\" counts time by hand and stays saved. After a use there\'s always \"Undo\", which undoes only that action. \"Short rest\", \"Long rest\" and \"It\'s dawn\" for now recharge ONLY the items that recharge that way: hit points and Hit Dice will come with the full sheet.'**
+  String get faqA45;
+
+  /// No description provided for @faqQ46.
+  ///
+  /// In en, this message translates to:
+  /// **'With very large text some sheet commands wrap to a new line: is that normal?'**
+  String get faqQ46;
+
+  /// No description provided for @faqA46.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. When the screen is narrow and the text is very large (for example 200%), commands such as \"Edit\" and the coin − and + buttons move below the name, so nothing goes off screen and everything stays easy to tap.'**
+  String get faqA46;
+
+  /// No description provided for @deletionInterruptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion to finish'**
+  String get deletionInterruptedTitle;
+
+  /// No description provided for @deletionInterruptedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account stopped halfway (for example with no connection or with the app closed): profile, username and characters are already deleted, but the account still exists. To finish, confirm below.'**
+  String get deletionInterruptedBody;
+
+  /// No description provided for @deletionInterruptedKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the account: choose a new username'**
+  String get deletionInterruptedKeep;
+
+  /// No description provided for @faqQ47.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting my account was interrupted: what happens?'**
+  String get faqQ47;
+
+  /// No description provided for @faqA47.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing serious: the account is deleted last, so you can still sign in. If it stopped after the profile, signing back in on this device shows \"Deletion to finish\": confirm to finish, or keep the account with a new username. On another device the app asks for a username: you can repeat the deletion from Settings > Account.'**
+  String get faqA47;
+
+  /// No description provided for @guestBrowseLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse the Library without signing in'**
+  String get guestBrowseLibrary;
+
+  /// No description provided for @guestBarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re a guest: you only see SRD 5.2.1 content (CC-BY-4.0). For characters, dice and favorites:'**
+  String get guestBarBody;
+
+  /// No description provided for @guestSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get guestSignIn;
+
+  /// No description provided for @guestRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get guestRegister;
+
+  /// No description provided for @guestEntrySource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: System Reference Document 5.2.1 by Wizards of the Coast LLC, CC-BY-4.0 license.'**
+  String get guestEntrySource;
+
+  /// No description provided for @signInNeededTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in needed'**
+  String get signInNeededTitle;
+
+  /// No description provided for @signInNeededBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To {reason}, sign in with your account or sign up: it\'s free. Meanwhile you can keep browsing the Library.'**
+  String signInNeededBody(String reason);
+
+  /// No description provided for @signInNeededLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get signInNeededLater;
+
+  /// No description provided for @signInReasonFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'save favorites'**
+  String get signInReasonFavorite;
+
+  /// No description provided for @signInReasonInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'add items to your characters\' inventory'**
+  String get signInReasonInventory;
+
+  /// No description provided for @signInReasonCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'add entries to your characters'**
+  String get signInReasonCharacter;
+
+  /// No description provided for @guestJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in or sign up'**
+  String get guestJoin;
+
+  /// No description provided for @signInReasonGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'use characters, dice and favorites'**
+  String get signInReasonGuest;
+
+  /// No description provided for @faqQ48.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I use AtlasLantern without an account?'**
+  String get faqQ48;
+
+  /// No description provided for @faqA48.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, to browse the Library: on the sign-in page tap \"Browse the Library without signing in\". As a guest you only see approved SRD 5.2.1 content, with its source credited, and nothing is saved (no favorites, no recently opened). For characters, dice, favorites and anything that is saved, tap \"Sign in\" or \"Sign up\": it\'s free.'**
+  String get faqA48;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

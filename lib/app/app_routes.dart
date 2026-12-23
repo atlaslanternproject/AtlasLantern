@@ -14,6 +14,9 @@ class AppRoutes {
   // Compendio (Q11-3): l'ingresso è una scheda della Home; le categorie sono pagine.
   static const String compendium = '/compendium';
   static String compendiumCategory(String category) => '$compendium/$category';
+  // Personaggi (F5.3): l'elenco è una scheda della Home (Taverna); la scheda è una pagina.
+  static const String characters = '/characters';
+  static String character(String id) => '$characters/$id';
   // Sottopagine delle impostazioni (menu a card come AmaterasuTrip).
   static const String accountSettings = '/settings/account';
   static const String profileSettings = '/settings/profile';

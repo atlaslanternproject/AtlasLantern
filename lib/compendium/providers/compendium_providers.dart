@@ -3,6 +3,9 @@
 //   e poi, solo nell'app installata, controlla gli aggiornamenti (max 1 al giorno);
 //   con un accesso e la lista del gruppo pubblicata, anche il pacchetto privato;
 // - visibleCompendiumProvider: voci approvate; in modalità sviluppatore anche le bozze;
+//   OSPITE (nessun accesso, 22/12/2026): solo SRD approvate, il pacchetto privato rimasto
+//   sul dispositivo si cancella e non si legge (ricerca, categorie, recenti, preferiti
+//   partono tutti da qui);
 // - compendiumSearchProvider: indice di ricerca IT + EN + alias + ID.
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart' show rootBundle;
@@ -23,7 +26,12 @@ final packStoreProvider = Provider<PackStore>((ref) => PrefsPackStore());
 final compendiumProvider = FutureProvider<CompendiumData>((ref) async {
   final store = ref.watch(packStoreProvider);
   final uid = ref.watch(preferencesUidProvider);
-  final data = await CompendiumRepository(loadAsset: rootBundle.loadString, store: store).load();
+  if (uid == null) await forgetPrivatePacks(store);
+  final data = await CompendiumRepository(
+    loadAsset: rootBundle.loadString,
+    store: store,
+    includePrivate: uid != null,
+  ).load();
   if (!kIsWeb) {
     // Non blocca: i pacchetti nuovi si usano dal prossimo avvio.
     PackUpdater(store: store, fetch: _fetch).check(data.versions);
@@ -41,8 +49,9 @@ Future<List<int>> _fetch(Uri url) async {
 }
 
 final visibleCompendiumProvider = Provider<AsyncValue<List<CompendiumEntry>>>((ref) {
-  final drafts = ref.watch(devModeProvider).enabled;
-  return ref.watch(compendiumProvider).whenData((d) => d.visible(includeDrafts: drafts));
+  final guest = ref.watch(preferencesUidProvider) == null;
+  final drafts = !guest && ref.watch(devModeProvider).enabled;
+  return ref.watch(compendiumProvider).whenData((d) => guest ? d.guestVisible : d.visible(includeDrafts: drafts));
 });
 
 final compendiumSearchProvider = Provider<SearchIndex?>((ref) {

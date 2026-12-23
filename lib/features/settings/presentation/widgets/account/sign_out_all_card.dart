@@ -11,6 +11,7 @@ import '../../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../../../auth/data/server_functions.dart';
 import '../../../../auth/providers/auth_controller.dart';
+import 'unsynced_logout.dart';
 
 class SignOutAllCard extends ConsumerWidget {
   const SignOutAllCard({super.key});
@@ -26,7 +27,8 @@ class SignOutAllCard extends ConsumerWidget {
       confirmText: l10n.accountSignOutAllConfirm,
       destructive: true,
     );
-    if (!ok) return;
+    // F5.2: avviso se ci sono modifiche non ancora online (unsynced_logout.dart).
+    if (!ok || !context.mounted || !await confirmUnsyncedLogout(context, controller)) return;
     try {
       await ServerFunctions().revokeSessions();
       await controller.logout();
