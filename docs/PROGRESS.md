@@ -1581,3 +1581,17 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
   - Confronto alla pari: 22,6 s → 21,45 s, da 3,63 a 3,40 MB.
   - Sito vero: 23,4 → 23,0 s.
   - I pacchetti nuovi pesano 96 KB (circa 14 KB compressi) e arrivano con la Biblioteca, come gli altri. Misura dopo questa tappa: vedi sotto.
+- **Pubblicata su Hosting** (solo Hosting: niente regole Firestore/Storage, niente funzioni, niente unione in `main`).
+  - Controlli: analyze pulito, 705 test (prova Lucien inclusa), compendio `--check`, `git diff --check`, service worker 7/7, Chrome 21/21 (nuova prova: pacchetti nella copia ma invisibili a un ospite).
+  - Sito vero: 19/19, tra cui "ospite: pacchetti pubblicati ma tutti da approvare" e "Biblioteca da ospite: 339 incantesimi, 87 oggetti".
+- **Prima apertura dopo la tappa** (stesse condizioni: 1,6 Mbit/s, 150 ms, CPU x4): in locale 20,2 s, sul sito vero 20,0 s, **3,40 MB** (uguale a prima: i pacchetti nuovi non si scaricano all'apertura). Il calo rispetto ai 21,45–23,0 s è carico del computer, non un guadagno di questa tappa.
+
+### Prove da fare (v0.84.0)
+1. Accesso + modalità sviluppatore > Revisione compendio: nel filtro Tipo ci sono Strumento, Arma, Proprietà delle armi, Padronanza delle armi, Armatura; le voci sono tutte "da rivedere".
+2. Apri "Spada lunga": tipo, danni 1d8 (Tagliente), danni a due mani 1d10, proprietà Versatile, padronanza Fiaccare, prezzo e peso. Nessun "Testo in arrivo".
+3. Apri "Strumenti da fabbro": caratteristica Forza, CD 20, Creazione con l'elenco delle armi e armature (nomi italiani).
+4. Apri "Mezza armatura" e "Scudo": CA, Furtività, tempi (scudo: azione Utilizzo).
+5. Apri "Colpo di striscio" e "Munizioni" (in Regole): testo italiano dell'SRD.
+6. Da ospite (senza accesso): la Biblioteca conta 87 oggetti e non mostra armi, armature e strumenti.
+7. Con la modalità sviluppatore nella Biblioteca > Oggetti: filtro Categoria con Strumento, Arma, Armatura; "Aggiungi all'inventario" su un pugnale.
+8. Leggi DA-CONFERMARE n. 42 (differenze dal 2014, dubbi) e approva le voci in Revisione quando ti tornano.

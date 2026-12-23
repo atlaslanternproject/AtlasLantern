@@ -165,6 +165,15 @@ try {
   t = await open(page, '/#/compendium/items');
   ok('senza rete: categoria Oggetti con le sue voci', t.includes('Ampolla') || t.includes('Barile'));
   await shot(page, '2_oggetti_senza_rete');
+  // Equipaggiamento (v0.84.0): i pacchetti sono nella copia, ma le voci da approvare non si
+  // vedono da ospite (il riquadro Oggetti conta ancora 87 voci, non 87 + 88).
+  const equip = await page.evaluate(async () => {
+    const packs = await Promise.all(['tools', 'weapons', 'armor'].map((p) =>
+      fetch(`assets/assets/compendium/${p}_srd.json`).then((r) => r.json()).then((j) => j.entries.length, () => 0)));
+    return { packs };
+  });
+  ok('senza rete: strumenti, armi e armature nella copia ma invisibili a un ospite',
+    equip.packs.join() === '37,56,13' && !t.includes('Spada lunga') && !t.includes('Scorte da alchimista'), JSON.stringify(equip));
   ok('senza rete: nessun file del sito mancante (icone, caratteri, motore)', failed.length === 0, failed.slice(0, 5).join(' '));
   // Dadi senza rete: il visore 3D ha i suoi file (altrimenti rotellina infinita), il modello
   // 3D del dado manca ma risponde subito (il tiro dà il risultato dopo l'animazione).
