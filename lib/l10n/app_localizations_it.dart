@@ -3508,4 +3508,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get compArmorUtilizeAction => 'azione Utilizzo';
+
+  @override
+  String get faqQ52 => 'Dove trovo armi, armature e strumenti?';
+
+  @override
+  String get faqA52 => 'Nella Biblioteca, dentro Oggetti, con il filtro Categoria (Strumento, Arma, Armatura); proprietà e padronanze delle armi stanno in Regole. Finché il proprietario non le approva si vedono solo con la modalità sviluppatore (Revisione compendio): gli ospiti non le vedono.';
+
+  @override
+  String get faqQ53 => 'Perché la scheda non calcola ancora CA e tiri per colpire?';
+
+  @override
+  String get faqA53 => 'Per ora il personaggio ha solo nome, Forza e taglia. Le regole sono già pronte e provate (Biblioteca > Regole, REG038–REG050) e arriveranno sulla scheda insieme a classi e competenze. Il DM ha sempre l\'ultima parola.';
 }

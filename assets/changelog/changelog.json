@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.84.0",
+      "date": "2026-12-23",
+      "it": [
+        "Biblioteca: arrivano strumenti, armi e armature dell'SRD 5.2.1 (106 voci, con proprietà e padronanze delle armi). Per ora sono da approvare: si vedono solo con la modalità sviluppatore (Revisione compendio), non dagli ospiti.",
+        "Ogni strumento dice caratteristica, usi con la CD e cosa si può fabbricare; ogni arma danni, proprietà, gittata, munizioni e padronanza; ogni armatura CA, Forza richiesta, Furtività e tempi per indossarla.",
+        "Il motore delle regole sa calcolare prove con gli strumenti, attacchi e danni delle armi, munizioni recuperate dopo il combattimento e Classe Armatura: arriveranno sulla scheda del personaggio più avanti."
+      ],
+      "en": [
+        "Library: tools, weapons and armor from SRD 5.2.1 arrive (106 entries, with weapon properties and masteries). For now they are awaiting approval: they appear only with developer mode (Compendium review), never to guests.",
+        "Each tool shows its ability, uses with their DC and what it can craft; each weapon its damage, properties, range, ammunition and mastery; each armor its AC, Strength requirement, Stealth and time to don it.",
+        "The rules engine can work out tool checks, weapon attacks and damage, ammunition recovered after a fight and Armor Class: they will reach the character sheet later."
+      ]
+    },
+    {
       "version": "0.83.2",
       "date": "2026-12-23",
       "it": [

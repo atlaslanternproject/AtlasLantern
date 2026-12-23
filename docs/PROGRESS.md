@@ -1546,3 +1546,38 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
 - **Passo 2 (pipelines di Firestore) NON fatto**: `firebase-firestore-pipelines.js` non è un file in più ma la libreria di Firestore stessa, che FlutterFire carica al posto di `firebase-firestore.js` (188 KB contro 179 KB). L'unico modo previsto (`flutterfire_ignore_scripts`) obbliga a caricare Firestore a mano: un trucco per 9 KB. La stima di −1 s nella proposta era sbagliata.
 - **Passo 3c (Alegreya ridotto alle lettere usate) RIMANDATO** come deciso dal proprietario: circa −0,15 MB, serve prima un test su tutte le lettere della Biblioteca e delle traduzioni.
 - Trovato durante il lavoro: una build senza `flutter clean` era uscita senza `assets/FontManifest.json` (niente caratteri): la regola "clean prima di ogni build" resta indispensabile.
+
+## Tappa Strumenti, armi e armature — branch `tappa-equipaggiamento` (da `tappa-prima-apertura`) — v0.84.0+122
+- **Valutazione** (regola 1):
+  - Esisteva già la struttura degli Oggetti (cartelle per voce, schede, filtri, Cerca, "Aggiungi all'inventario"). L'ho **riusata**, senza farne una copia: un elenco unico `isInventoryItem` (`compendium/domain/item_price.dart`) e righe comuni di prezzo e peso (`priceWeightFacts`).
+  - Nuove le schede `equipment_facts.dart` e i tipi nel validatore.
+  - Tocca la Biblioteca (filtro Categoria con Strumento/Arma/Armatura, scheda) e la Revisione (tipi nuovi).
+  - Test: `test/compendium/equipment/`, `test/rules/equipaggiamento/`.
+- **Voci** (tutte SRD 5.2.1 IT+EN, tutte **da approvare**):
+
+  | Gruppo | Voci | Conteggio con l'SRD |
+  |---|---|---|
+  | Strumenti | 37 | 17 da artigiano + 8 altri strumenti (Gioco = 4 varianti, Strumento musicale = 10) |
+  | Armi | 38 | 10 + 4 semplici, 18 + 6 da guerra |
+  | Proprietà delle armi | 10 | |
+  | Padronanze delle armi | 8 | |
+  | Armature e scudo | 13 | 3 leggere + 5 medie + 4 pesanti + scudo |
+
+- **Come si costruiscono**:
+  - Script fuori dal repository leggono i due PDF e controllano ogni voce tra inglese e italiano: prezzo, peso dimezzato, CD, danni, padronanza, gittata, CA, Forza, Furtività.
+  - Gli script scrivono `tool/compendium/source/{tools,weapons,armor}/`; poi `dart run tool/build_compendium.dart`.
+  - Nessun testo inventato. Armi e armature non hanno un testo nell'SRD: solo la tabella, quindi niente "Testo in arrivo".
+- **Collegamenti**:
+  - Arma → proprietà, padronanza, tipo di danno, munizioni (oggetti già esistenti, nessun doppione).
+  - Strumento → cosa si fabbrica (oggetti, armi e armature).
+  - La scheda mostra i nomi solo delle voci che chi guarda può vedere.
+- **Regole REG038–REG050** (`lib/rules/equipaggiamento/`), pronte e provate, **non collegate alla scheda**:
+  - strumenti;
+  - caratteristica e danni dell'arma, arma pesante, gittata;
+  - munizioni con recupero di metà (rimandato da F5), ricarica, padronanze;
+  - CA, Forza richiesta, Furtività, armatura senza addestramento, tempi per indossare e togliere.
+- **Dubbi e differenze dal 2014**: DA-CONFERMARE n. 42. Icone mancanti (solo proprietà e padronanze): ICONE.md sezione G.
+- **Prima apertura**:
+  - Confronto alla pari: 22,6 s → 21,45 s, da 3,63 a 3,40 MB.
+  - Sito vero: 23,4 → 23,0 s.
+  - I pacchetti nuovi pesano 96 KB (circa 14 KB compressi) e arrivano con la Biblioteca, come gli altri. Misura dopo questa tappa: vedi sotto.

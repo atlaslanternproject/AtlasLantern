@@ -115,3 +115,31 @@ Dove c'è già una tua icona l'ho usata (Taverna `nav_personaggi`, cestino `set_
 |---|---|---|
 | Pagina di accesso, "Sfoglia la Biblioteca senza accesso" | menu_book_outlined | (si può usare nav_compendio) |
 | Pop-up "Serve l'accesso" | lock_open_outlined | set_accesso |
+
+## G. Equipaggiamento (23/12/2026, branch `tappa-equipaggiamento`)
+Strumenti (TLS001–037), armi (WPN001–038) e armature (ARM001–013) **hanno già la loro icona**, scura e chiara. Nessuna icona è stata creata. Mancano solo le voci nuove di **proprietà** e **padronanze** delle armi: oggi al loro posto l'app lascia uno spazio vuoto (come per ogni file mancante).
+
+Dove servono: Biblioteca > Regole (carta, riga, carta aperta: `compendium/presentation/entry_icon.dart`) e Revisione. Formato: PNG 256×256 in `assets/models/items/` (poi `dart run tool/make_light_icons.dart`).
+
+| Codice | Nome italiano | Nome inglese |
+|---|---|---|
+| WPP001 | Munizioni | Ammunition |
+| WPP002 | Accurata | Finesse |
+| WPP003 | Pesante | Heavy |
+| WPP004 | Leggera | Light |
+| WPP005 | Ricarica | Loading |
+| WPP006 | Gittata | Range |
+| WPP007 | Portata | Reach |
+| WPP008 | Lancio | Thrown |
+| WPP009 | A due mani | Two-Handed |
+| WPP010 | Versatile | Versatile |
+| WPM001 | Doppio fendente | Cleave |
+| WPM002 | Colpo di striscio | Graze |
+| WPM003 | Graffio | Nick |
+| WPM004 | Spinta | Push |
+| WPM005 | Fiaccare | Sap |
+| WPM006 | Lentezza | Slow |
+| WPM007 | Rovesciamento | Topple |
+| WPM008 | Vessazione | Vex |
+
+Le regole nuove REG038–REG050 usano il libro di sistema, come tutte le altre (vedi ICO-A1).

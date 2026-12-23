@@ -3508,4 +3508,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compArmorUtilizeAction => 'Utilize action';
+
+  @override
+  String get faqQ52 => 'Where do I find weapons, armor and tools?';
+
+  @override
+  String get faqA52 => 'In the Library, under Items, with the Category filter (Tool, Weapon, Armor); weapon properties and masteries are under Rules. Until the owner approves them they appear only in Compendium review (developer mode): guests don\'t see them.';
+
+  @override
+  String get faqQ53 => 'Why doesn\'t the sheet work out AC and attack rolls yet?';
+
+  @override
+  String get faqA53 => 'For now a character has only a name, Strength and size. The rules are ready and tested (Library > Rules, REG038–REG050) and will reach the sheet together with classes and proficiencies. The DM always has the last word.';
 }
