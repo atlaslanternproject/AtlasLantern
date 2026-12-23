@@ -2,10 +2,14 @@
 // Modifiche del 01/12/2026 (eccezioni approvate sul modulo dadi), solo per il web:
 // percorso dei file e niente "manina" di suggerimento. 03/12/2026 (richiesta del
 // proprietario, Gameplay): autoRotate rispettato per l'animazione 3D del tiro.
+// 23/12/2026 (prima apertura, ok del proprietario solo per questo): lo script del visore
+// si scarica quando compare il primo dado 3D, non più all'apertura del sito
+// (model_viewer_script.dart). Aspetto e funzionamento invariati.
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
+import 'model_viewer_script.dart';
 class Dice3DViewer extends StatelessWidget {
   const Dice3DViewer({
     super.key,
@@ -20,6 +24,7 @@ class Dice3DViewer extends StatelessWidget {
   final bool cameraControls;
   @override
   Widget build(BuildContext context) {
+    ensureModelViewerScript(); // solo sul sito, una volta sola
     return SizedBox(
       width: size,
       height: size,

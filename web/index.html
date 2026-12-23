@@ -32,9 +32,8 @@
   <title>Atlas</title>
   <link rel="manifest" href="manifest.json">
 
-  <!-- AtlasLantern: componente 3D usato dai dadi (model_viewer_plus) sul web.
-       Se i dadi 3D non si vedono nel browser, controllare che questa riga ci sia. -->
-  <script type="module" src="./assets/packages/model_viewer_plus/assets/model-viewer.min.js" defer></script>
+  <!-- AtlasLantern: il componente 3D dei dadi (model-viewer) non si carica più qui ma al
+       primo dado 3D (lib/core/dice/3d/model_viewer_script.dart), per aprire prima il sito. -->
   <!-- AtlasLantern: schermata di avvio del sito (prima che parta l'app).
        Simbolo di Atlas con le punte N-E-S-O che girano e la fiamma che respira;
        con "riduci animazioni" del dispositivo resta ferma. Sparisce da sola al

@@ -92,6 +92,9 @@ const swRequests = [];
 // Caratteri chiesti a Google (prima del 23/12/2026 il motore ci prendeva Roboto).
 const fontsGoogle = [];
 ctx.on('request', (r) => { if (r.url().startsWith('https://fonts.gstatic.com/')) fontsGoogle.push(r.url()); });
+// Visore 3D dei dadi chiesto dalla PAGINA (non dalla copia del service worker).
+const viewerByPage = [];
+ctx.on('request', (r) => { if (r.url().includes('model-viewer.min.js') && !r.serviceWorker()) viewerByPage.push(r.url()); });
 ctx.on('request', (r) => { if (r.serviceWorker()) swRequests.push(Date.now()); });
 const page = await ctx.newPage();
 try {
@@ -102,6 +105,23 @@ try {
   let t = await open(page, '/', 12000);
   ok('prima visita: la pagina di accesso si apre', t.includes('Bentornato'));
   ok('prima visita: nessun carattere scaricato da Google (fonts.gstatic.com)', !fontsGoogle.length, fontsGoogle.join(' '));
+  ok('prima visita: il visore 3D dei dadi non si scarica all\'apertura', !viewerByPage.length, viewerByPage.join(' '));
+  // Come fa l'app al primo dado 3D (model_viewer_script_web.dart): un dado già sulla pagina si
+  // attiva quando lo script arriva dopo.
+  const upgraded = await page.evaluate(async () => {
+    const box = document.createElement('div');
+    box.innerHTML = '<model-viewer id="prova-dado"></model-viewer>';
+    document.body.appendChild(box);
+    const before = !!customElements.get('model-viewer');
+    const s = document.createElement('script');
+    s.type = 'module'; s.src = 'assets/packages/model_viewer_plus/assets/model-viewer.min.js';
+    document.head.appendChild(s);
+    await customElements.whenDefined('model-viewer');
+    const ok = typeof document.getElementById('prova-dado').cameraOrbit !== 'undefined';
+    box.remove();
+    return { before, ok };
+  });
+  ok('visore 3D caricato dopo: il dado già sulla pagina si attiva', !upgraded.before && upgraded.ok, JSON.stringify(upgraded));
   ok('prima visita: la copia si scarica solo dopo l\'apertura del sito',
     swRequests.length > 0 && swRequests.every((x) => x > shown), `(${swRequests.length} file copiati, il primo ${swRequests[0] - shown} ms dopo l'apertura)`);
   const copy = await waitCopy(page, build1);
