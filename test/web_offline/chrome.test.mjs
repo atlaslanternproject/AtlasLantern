@@ -3,7 +3,9 @@
 // nessun account. Passi: prima visita con la rete; riapertura senza rete (accesso,
 // Biblioteca SRD con icone e caratteri, nessun file mancante); telefono da 320 px senza
 // rete; passaggio a una versione nuova (nessuno resta su quella vecchia); copia del sito
-// senza dati privati né dell'account; spegnimento da remoto.
+// senza dati privati né dell'account; spegnimento da remoto. 23/12/2026: la copia parte
+// solo dopo l'apertura del sito; dadi senza rete (il visore 3D risponde subito, il
+// modello 3D manca subito: niente attese infinite).
 // Uso: flutter build web --no-web-resources-cdn, poi in test/web_offline: npm install e
 // npm test. Variabili: CHROME (percorso di Chrome), FOTO (cartella per le foto, facoltativa).
 import assert from 'node:assert/strict';
@@ -85,11 +87,19 @@ const failed = [];
 // Solo i file che la PAGINA non ha ricevuto: i tentativi del service worker di andare in rete
 // (che senza rete falliscono, poi usa la copia) non contano.
 ctx.on('requestfailed', (r) => { if (r.url().startsWith(SITE) && !r.serviceWorker()) failed.push(r.url()); });
+// Richieste del service worker (la copia del sito), con l'ora.
+const swRequests = [];
+ctx.on('request', (r) => { if (r.serviceWorker()) swRequests.push(Date.now()); });
 const page = await ctx.newPage();
 try {
-  // 1. Prima visita con la rete.
+  // 1. Prima visita con la rete: prima si apre il sito, poi si scarica la copia.
+  await page.goto(SITE + '/');
+  await page.waitForSelector('flt-semantics-placeholder', { state: 'attached', timeout: 60000 });
+  const shown = Date.now();
   let t = await open(page, '/', 12000);
   ok('prima visita: la pagina di accesso si apre', t.includes('Bentornato'));
+  ok('prima visita: la copia si scarica solo dopo l\'apertura del sito',
+    swRequests.length > 0 && swRequests.every((x) => x > shown), `(${swRequests.length} file copiati, il primo ${swRequests[0] - shown} ms dopo l'apertura)`);
   const copy = await waitCopy(page, build1);
   ok('prima visita: copia pronta (Biblioteca SRD, icone, caratteri)',
     copy.files.some((f) => f.startsWith('/canvaskit/')) && copy.files.includes('/main.dart.js') &&
@@ -128,6 +138,17 @@ try {
   ok('senza rete: categoria Oggetti con le sue voci', t.includes('Ampolla') || t.includes('Barile'));
   await shot(page, '2_oggetti_senza_rete');
   ok('senza rete: nessun file del sito mancante (icone, caratteri, motore)', failed.length === 0, failed.slice(0, 5).join(' '));
+  // Dadi senza rete: il visore 3D ha i suoi file (altrimenti rotellina infinita), il modello
+  // 3D del dado manca ma risponde subito (il tiro dà il risultato dopo l'animazione).
+  const dice = await page.evaluate(async () => {
+    const base = 'assets/packages/model_viewer_plus/assets/';
+    const viewer = await Promise.all(['template.html', 'model-viewer.min.js'].map((f) => fetch(base + f).then((r) => r.ok, () => false)));
+    const t0 = performance.now();
+    const model = await fetch('assets/assets/models/dice/d20.glb').then((r) => r.ok, () => false);
+    return { viewer, model, ms: performance.now() - t0 };
+  });
+  ok('dadi senza rete: visore 3D pronto, modello 3D assente senza attese',
+    dice.viewer.every(Boolean) && !dice.model && dice.ms < 3000, JSON.stringify(dice));
 
   // 4. Telefono da 320 px senza rete.
   const small = await ctx.newPage();

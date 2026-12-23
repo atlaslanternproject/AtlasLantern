@@ -145,7 +145,9 @@ async function addAll(urls) {
       } catch (_) { /* senza rete: si riprova alla prossima apertura */ }
     }
   }
-  await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
+  // Due file alla volta: la copia si scarica piano, senza togliere la rete a chi usa il
+  // sito (se la copia è troppo lenta: aggiungere un numero qui).
+  await Promise.all([1, 2].map(worker));
 }
 
 /** Elenco dell'app per la build [build]: se la build è cambiata si rifà tutta la copia. */

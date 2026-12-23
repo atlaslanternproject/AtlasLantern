@@ -30,7 +30,7 @@ void main() {
     expect(offlineFixedUrls, contains('assets/FontManifest.json'));
   });
 
-  test('non si tengono pronti i dadi 3D (solo con l\'accesso, si copiano se usati) né niente di privato', () {
+  test('non si tengono pronti i modelli dei dadi 3D (solo con l\'accesso, si copiano se usati) né niente di privato', () {
     final keys = offlineAssetKeys([
       ..._assets(),
       'assets/models/dice/d20.glb',
@@ -38,7 +38,7 @@ void main() {
       'assets/compendium/privato.spells.json', // non esiste: per sicurezza non passerebbe comunque
     ]);
     expect(keys.where((k) => k.startsWith('assets/models/dice/')), isEmpty);
-    expect(keys.where((k) => k.startsWith('packages/model_viewer_plus/')), isEmpty);
+    expect(keys, contains('packages/model_viewer_plus/assets/model-viewer.min.js')); // visore sì (dice_offline_test)
     expect(keys.where((k) => k.toLowerCase().contains('privat')), isEmpty);
     expect(keys, orderedEquals([...keys]..sort()));
   });

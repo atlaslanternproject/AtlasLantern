@@ -1521,3 +1521,9 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
 3. Senza rete, da ospite: Biblioteca, ricerca, icone e caratteri come con la rete.
 4. Dopo una nuova pubblicazione, riapri con la rete: si apre subito la versione nuova (Impostazioni > Informazioni).
 5. Esci dall'account, poi senza rete riapri: niente personaggi né dati dell'account, solo la Biblioteca SRD.
+
+## Correzione 0.83.1+120 — dadi senza rete e scaricamento della copia (branch `tappa-sito-offline`)
+- Scelta 41 confermata dal proprietario (23/12/2026).
+- Valutazione: il tiro non dipende dal dado 3D (risultato a tempo, storico e traguardi solo sul dispositivo): ok già prima. Il visore 3D però legge `template.html` prima di mostrarsi; non era nella copia → senza rete la schermata dei dadi restava con la rotellina per sempre. **Corretto riusando la copia esistente**: il visore (circa 1 MB) entra nella copia (`offlineSkip` in `lib/core/offline/site_offline.dart`), i modelli .glb (11 MB) no. Test: `test/core/dice_offline_test.dart` e prova in Chrome "dadi senza rete".
+- Scaricamento: misurato con una linea condivisa da 10 Mbit/s (come un 4G). Prima l'apertura passava da circa 24 a circa 30 secondi con la copia accesa: il service worker partiva subito e riscaricava i file principali. **Corretto**: il service worker si registra solo dopo l'apertura (quando l'app chiede la copia, 3 s dopo la prima schermata; riserva 30 s dopo il caricamento) e scarica 2 file alla volta. Dopo: apertura uguale con la copia accesa o spenta (21–23 s contro 23–25 s). Prova in Chrome: nessun file della copia prima dell'apertura.
+- Controlli: analyze pulito, 670 test Flutter passati (5 saltati come prima), regole del service worker 7/7, Chrome 15/15 sulla build pulita, `git diff --check` ok. FAQ 50.

@@ -1,6 +1,9 @@
 // AtlasLantern — SITO SENZA CONNESSIONE, lato pagina (tappa-sito-offline, 23/12/2026).
-// - Registra il nostro service worker (atlas_sw.js), che controlla subito se c'è una
-//   versione nuova (updateViaCache: 'none': niente copie vecchie del service worker).
+// - Registra il nostro service worker (atlas_sw.js) SOLO DOPO che il sito si è aperto
+//   (quando l'app chiama atlasOfflinePrecache, 3 secondi dopo la prima schermata): prima
+//   scaricava i file principali una seconda volta mentre il sito si apriva (misurato:
+//   apertura da 24 a 30 secondi su una linea da 10 Mbit/s). updateViaCache: 'none' =
+//   niente copie vecchie del service worker. Se l'app non chiama: 30 s dopo il caricamento.
 // - SPEGNIMENTO DA REMOTO: mettere ATLAS_OFFLINE_ENABLED = false e pubblicare. Alla prima
 //   apertura con la rete la pagina toglie il service worker e cancella la copia del sito;
 //   da lì il sito funziona come prima (solo con la rete). Per riaccenderlo: true e pubblicare.
@@ -39,9 +42,17 @@ var ATLAS_OFFLINE_ENABLED = true;
     return;
   }
 
-  var registered = sw.register('atlas_sw.js', { updateViaCache: 'none' }).catch(function (e) {
-    console.warn('Sito senza connessione non disponibile:', e);
-  });
+  var registering = null;
+  function register() {
+    if (!registering) {
+      registering = sw.register('atlas_sw.js', { updateViaCache: 'none' }).catch(function (e) {
+        console.warn('Sito senza connessione non disponibile:', e);
+      });
+    }
+    return registering;
+  }
+  // Riserva: se l'app non chiama atlasOfflinePrecache (es. si è fermata), si registra lo stesso.
+  window.addEventListener('load', function () { setTimeout(register, 30000); });
 
   // File caricati dalla pagina (motore grafico, codice, caratteri, librerie di Firebase):
   // il service worker tiene solo quelli permessi (isCacheable in atlas_sw.js).
@@ -56,12 +67,10 @@ var ATLAS_OFFLINE_ENABLED = true;
   }
 
   function send(message) {
-    return registered.then(function () { return sw.ready; }).then(function (reg) {
+    return register().then(function () { return sw.ready; }).then(function (reg) {
       if (reg.active) reg.active.postMessage(message);
     });
   }
-
-  window.atlasOfflineReady = registered.then(function () { return sw.ready; }).then(function () { return 'on'; });
 
   window.atlasOfflinePrecache = function (build, urls) {
     var list = [];

@@ -3353,4 +3353,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA49 => 'Sì, dopo averlo aperto almeno una volta con la rete: il browser tiene una copia del sito (circa 30 MB) con la Biblioteca SRD, le icone e i caratteri. Se avevi fatto l\'accesso ritrovi anche i tuoi personaggi; le modifiche partono quando torna la rete. Con la rete si apre sempre l\'ultima versione. I dadi 3D senza rete funzionano solo se li hai già usati con la rete. Su iPhone il browser può cancellare la copia dopo qualche settimana senza visite.';
+
+  @override
+  String get faqQ50 => 'Posso tirare i dadi senza connessione?';
+
+  @override
+  String get faqA50 => 'Sì. Il tiro e il risultato funzionano sempre. Senza connessione il dado 3D può non comparire (si vede solo se l\'hai già usato con la rete dopo l\'ultimo aggiornamento): in quel caso vedi solo il risultato.';
 }
