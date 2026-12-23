@@ -1,0 +1,67 @@
+{
+ "id": "BCK005",
+ "slug": "background.criminal",
+ "type": "background",
+ "source": "srd52",
+ "data": {
+  "abilities": [
+   "AST002",
+   "AST003",
+   "AST004"
+  ],
+  "feat": {
+   "id": "TLN005"
+  },
+  "skills": [
+   "ABL015",
+   "ABL005"
+  ],
+  "tool": {
+   "id": "TLS019"
+  },
+  "equipment": {
+   "a": {
+    "items": [
+     {
+      "id": "WPN008",
+      "count": 2
+     },
+     {
+      "id": "TLS019",
+      "count": 1
+     },
+     {
+      "id": "OBJ071",
+      "count": 1
+     },
+     {
+      "id": "OBJ014",
+      "count": 2
+     },
+     {
+      "id": "OBJ001",
+      "count": 1
+     }
+    ],
+    "gp": 16
+   },
+   "b": {
+    "items": [],
+    "gp": 50
+   }
+  }
+ },
+ "links": [
+  "AST002",
+  "AST003",
+  "AST004",
+  "TLN005",
+  "ABL015",
+  "ABL005",
+  "TLS019",
+  "WPN008",
+  "OBJ071",
+  "OBJ014",
+  "OBJ001"
+ ]
+}

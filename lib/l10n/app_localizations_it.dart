@@ -3642,4 +3642,40 @@ class AppLocalizationsIt extends AppLocalizations {
   String compFeatIncreaseSplit(int max) {
     return '+2 a una o +1 a due, fino a $max';
   }
+
+  @override
+  String get compBgAbilities => 'Punteggi di caratteristica';
+
+  @override
+  String get compBgFeat => 'Talento';
+
+  @override
+  String get compBgSkills => 'Competenze nelle abilità';
+
+  @override
+  String get compBgTool => 'Competenza negli strumenti';
+
+  @override
+  String compBgEquipment(String option) {
+    return 'Equipaggiamento $option';
+  }
+
+  @override
+  String compBgChoice(String items) {
+    return 'uno a scelta tra $items';
+  }
+
+  @override
+  String get compBgSameTool => 'lo stesso scelto sopra';
+
+  @override
+  String compBgFeatList(String feat, String list) {
+    return '$feat ($list)';
+  }
+
+  @override
+  String get faqQ57 => 'Posso già scegliere talenti e background per il mio personaggio?';
+
+  @override
+  String get faqA57 => 'Non ancora. Talenti e background sono nella Biblioteca e l\'app sa già controllare le loro regole: prerequisiti, aumenti dei punteggi, equipaggiamento. Il collegamento alla scheda del personaggio arriverà in una prossima versione. Intanto puoi leggerli e segnarli sulla tua scheda di carta.';
 }

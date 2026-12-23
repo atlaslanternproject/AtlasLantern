@@ -1,0 +1,85 @@
+{
+ "id": "BCK015",
+ "slug": "background.soldier",
+ "type": "background",
+ "source": "srd52",
+ "data": {
+  "abilities": [
+   "AST001",
+   "AST002",
+   "AST003"
+  ],
+  "feat": {
+   "id": "TLN004"
+  },
+  "skills": [
+   "ABL004",
+   "ABL008"
+  ],
+  "tool": {
+   "choose": [
+    "TLS021",
+    "TLS022",
+    "TLS023",
+    "TLS024"
+   ]
+  },
+  "equipment": {
+   "a": {
+    "items": [
+     {
+      "id": "WPN005",
+      "count": 1
+     },
+     {
+      "id": "WPN011",
+      "count": 1
+     },
+     {
+      "id": "OBJ058",
+      "count": 20
+     },
+     {
+      "sameAsTool": true,
+      "count": 1
+     },
+     {
+      "id": "OBJ012",
+      "count": 1
+     },
+     {
+      "id": "OBJ036",
+      "count": 1
+     },
+     {
+      "id": "OBJ001",
+      "count": 1
+     }
+    ],
+    "gp": 14
+   },
+   "b": {
+    "items": [],
+    "gp": 50
+   }
+  }
+ },
+ "links": [
+  "AST001",
+  "AST002",
+  "AST003",
+  "TLN004",
+  "ABL004",
+  "ABL008",
+  "TLS021",
+  "TLS022",
+  "TLS023",
+  "TLS024",
+  "WPN005",
+  "WPN011",
+  "OBJ058",
+  "OBJ012",
+  "OBJ036",
+  "OBJ001"
+ ]
+}

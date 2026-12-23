@@ -1,0 +1,68 @@
+{
+ "id": "BCK013",
+ "slug": "background.sage",
+ "type": "background",
+ "source": "srd52",
+ "data": {
+  "abilities": [
+   "AST003",
+   "AST004",
+   "AST005"
+  ],
+  "feat": {
+   "id": "TLN048",
+   "spellList": "wizard"
+  },
+  "skills": [
+   "ABL003",
+   "ABL018"
+  ],
+  "tool": {
+   "id": "TLS003"
+  },
+  "equipment": {
+   "a": {
+    "items": [
+     {
+      "id": "WPN002",
+      "count": 1
+     },
+     {
+      "id": "TLS003",
+      "count": 1
+     },
+     {
+      "id": "OBJ055",
+      "count": 1
+     },
+     {
+      "id": "OBJ070",
+      "count": 8
+     },
+     {
+      "id": "OBJ092",
+      "count": 1
+     }
+    ],
+    "gp": 8
+   },
+   "b": {
+    "items": [],
+    "gp": 50
+   }
+  }
+ },
+ "links": [
+  "AST003",
+  "AST004",
+  "AST005",
+  "TLN048",
+  "ABL003",
+  "ABL018",
+  "TLS003",
+  "WPN002",
+  "OBJ055",
+  "OBJ070",
+  "OBJ092"
+ ]
+}

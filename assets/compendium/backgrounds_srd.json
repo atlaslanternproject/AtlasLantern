@@ -1,0 +1,358 @@
+{
+ "pack": "backgrounds",
+ "source": "srd52",
+ "version": 1,
+ "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+ "entries": [
+  {
+   "id": "BCK001",
+   "slug": "background.acolyte",
+   "type": "background",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Accolito",
+    "en": "Acolyte"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "abilities": [
+     "AST004",
+     "AST005",
+     "AST006"
+    ],
+    "feat": {
+     "id": "TLN048",
+     "spellList": "cleric"
+    },
+    "skills": [
+     "ABL010",
+     "ABL016"
+    ],
+    "tool": {
+     "id": "TLS003"
+    },
+    "equipment": {
+     "a": {
+      "items": [
+       {
+        "id": "TLS003",
+        "count": 1
+       },
+       {
+        "id": "OBJ055",
+        "count": 1
+       },
+       {
+        "choose": [
+         "OBJ082",
+         "OBJ083",
+         "OBJ084"
+        ],
+        "count": 1
+       },
+       {
+        "id": "OBJ070",
+        "count": 10
+       },
+       {
+        "id": "OBJ092",
+        "count": 1
+       }
+      ],
+      "gp": 8
+     },
+     "b": {
+      "items": [],
+      "gp": 50
+     }
+    }
+   },
+   "text": {
+    "it": "**Punteggi di caratteristica:** Intelligenza, Saggezza, Carisma\n\n**Talento:** Iniziato alla magia (chierico) (vedi capitolo \"Talenti\")\n\n**Competenze nelle abilità:** Intuizione e Religione\n\n**Competenza negli strumenti:** scorte da calligrafo\n\n**Equipaggiamento:** a scelta tra A e B: (A) scorte da calligrafo, libro (preghiere), simbolo sacro, pergamena (10 fogli), tunica, 8 mo; o (B) 50 mo",
+    "en": "**Ability Scores:** Intelligence, Wisdom, Charisma\n\n**Feat:** Magic Initiate (Cleric) (see “Feats”)\n\n**Skill Proficiencies:** Insight and Religion\n\n**Tool Proficiency:** Calligrapher’s Supplies\n\n**Equipment:** Choose A or B: (A) Calligrapher’s Supplies, Book (prayers), Holy Symbol, Parchment (10 sheets), Robe, 8 GP; or (B) 50 GP"
+   },
+   "links": [
+    "AST004",
+    "AST005",
+    "AST006",
+    "TLN048",
+    "ABL010",
+    "ABL016",
+    "TLS003",
+    "OBJ055",
+    "OBJ082",
+    "OBJ083",
+    "OBJ084",
+    "OBJ070",
+    "OBJ092"
+   ]
+  },
+  {
+   "id": "BCK005",
+   "slug": "background.criminal",
+   "type": "background",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Criminale",
+    "en": "Criminal"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "abilities": [
+     "AST002",
+     "AST003",
+     "AST004"
+    ],
+    "feat": {
+     "id": "TLN005"
+    },
+    "skills": [
+     "ABL015",
+     "ABL005"
+    ],
+    "tool": {
+     "id": "TLS019"
+    },
+    "equipment": {
+     "a": {
+      "items": [
+       {
+        "id": "WPN008",
+        "count": 2
+       },
+       {
+        "id": "TLS019",
+        "count": 1
+       },
+       {
+        "id": "OBJ071",
+        "count": 1
+       },
+       {
+        "id": "OBJ014",
+        "count": 2
+       },
+       {
+        "id": "OBJ001",
+        "count": 1
+       }
+      ],
+      "gp": 16
+     },
+     "b": {
+      "items": [],
+      "gp": 50
+     }
+    }
+   },
+   "text": {
+    "it": "**Punteggi di caratteristica:** Destrezza, Costituzione, Intelligenza\n\n**Talento:** Allerta (vedi \"Talenti\")\n\n**Competenze nelle abilità:** Rapidità di mano e Furtività\n\n**Competenza negli strumenti:** arnesi da scasso\n\n**Equipaggiamento:** a scelta tra A e B: (A) 2 pugnali, arnesi da scasso, piede di porco, 2 borse, abiti da viaggiatore, 16 mo; o (B) 50 mo",
+    "en": "**Ability Scores:** Dexterity, Constitution, Intelligence\n\n**Feat:** Alert (see “Feats”)\n\n**Skill Proficiencies:** Sleight of Hand and Stealth\n\n**Tool Proficiency:** Thieves’ Tools\n\n**Equipment:** Choose A or B: (A) 2 Daggers, Thieves’ Tools, Crowbar, 2 Pouches, Traveler’s Clothes, 16 GP; or (B) 50 GP"
+   },
+   "links": [
+    "AST002",
+    "AST003",
+    "AST004",
+    "TLN005",
+    "ABL015",
+    "ABL005",
+    "TLS019",
+    "WPN008",
+    "OBJ071",
+    "OBJ014",
+    "OBJ001"
+   ]
+  },
+  {
+   "id": "BCK013",
+   "slug": "background.sage",
+   "type": "background",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Sapiente",
+    "en": "Sage"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "abilities": [
+     "AST003",
+     "AST004",
+     "AST005"
+    ],
+    "feat": {
+     "id": "TLN048",
+     "spellList": "wizard"
+    },
+    "skills": [
+     "ABL003",
+     "ABL018"
+    ],
+    "tool": {
+     "id": "TLS003"
+    },
+    "equipment": {
+     "a": {
+      "items": [
+       {
+        "id": "WPN002",
+        "count": 1
+       },
+       {
+        "id": "TLS003",
+        "count": 1
+       },
+       {
+        "id": "OBJ055",
+        "count": 1
+       },
+       {
+        "id": "OBJ070",
+        "count": 8
+       },
+       {
+        "id": "OBJ092",
+        "count": 1
+       }
+      ],
+      "gp": 8
+     },
+     "b": {
+      "items": [],
+      "gp": 50
+     }
+    }
+   },
+   "text": {
+    "it": "**Punteggi di caratteristica:** Costituzione, Intelligenza, Saggezza\n\n**Talento:** Iniziato alla magia (mago) (vedi capitolo \"Talenti\")\n\n**Competenze nelle abilità:** Arcano e Storia\n\n**Competenza negli strumenti:** scorte da calligrafo\n\n**Equipaggiamento:** a scelta tra A e B: (A) bastone ferrato, scorte da calligrafo, libro (storia) pergamena (8 fogli), tunica, 8 mo; o (B) 50 mo",
+    "en": "**Ability Scores:** Constitution, Intelligence, Wisdom\n\n**Feat:** Magic Initiate (Wizard) (see “Feats”)\n\n**Skill Proficiencies:** Arcana and History\n\n**Tool Proficiency:** Calligrapher’s Supplies\n\n**Equipment:** Choose A or B: (A) Quarterstaff, Calligrapher’s Supplies, Book (history), Parchment (8 sheets), Robe, 8 GP; or (B) 50 GP"
+   },
+   "links": [
+    "AST003",
+    "AST004",
+    "AST005",
+    "TLN048",
+    "ABL003",
+    "ABL018",
+    "TLS003",
+    "WPN002",
+    "OBJ055",
+    "OBJ070",
+    "OBJ092"
+   ]
+  },
+  {
+   "id": "BCK015",
+   "slug": "background.soldier",
+   "type": "background",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Soldato",
+    "en": "Soldier"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "abilities": [
+     "AST001",
+     "AST002",
+     "AST003"
+    ],
+    "feat": {
+     "id": "TLN004"
+    },
+    "skills": [
+     "ABL004",
+     "ABL008"
+    ],
+    "tool": {
+     "choose": [
+      "TLS021",
+      "TLS022",
+      "TLS023",
+      "TLS024"
+     ]
+    },
+    "equipment": {
+     "a": {
+      "items": [
+       {
+        "id": "WPN005",
+        "count": 1
+       },
+       {
+        "id": "WPN011",
+        "count": 1
+       },
+       {
+        "id": "OBJ058",
+        "count": 20
+       },
+       {
+        "sameAsTool": true,
+        "count": 1
+       },
+       {
+        "id": "OBJ012",
+        "count": 1
+       },
+       {
+        "id": "OBJ036",
+        "count": 1
+       },
+       {
+        "id": "OBJ001",
+        "count": 1
+       }
+      ],
+      "gp": 14
+     },
+     "b": {
+      "items": [],
+      "gp": 50
+     }
+    }
+   },
+   "text": {
+    "it": "**Punteggi di caratteristica:** Forza, Destrezza, Costituzione\n\n**Talento:** Aggressore selvaggio (vedi capitolo \"Talenti\")\n\n**Competenze nelle abilità:** Atletica e Intimidire\n\n**Competenza negli strumenti:** Un tipo di gioco a scelta (vedi \"Equipaggiamento\")\n\n**Equipaggiamento:** a scelta tra A e B: (A) lancia, arco corto, 20 frecce, gioco (lo stesso scelto sopra), borsa del guaritore, faretra, abiti da viaggiatore, 14 mo; o (B) 50 mo",
+    "en": "**Ability Scores:** Strength, Dexterity, Constitution\n\n**Feat:** Savage Attacker (see “Feats”)\n\n**Skill Proficiencies:** Athletics and Intimidation\n\n**Tool Proficiency:** Choose one kind of Gaming Set (see “Equipment”)\n\n**Equipment:** Choose A or B: (A) Spear, Shortbow, 20 Arrows, Gaming Set (same as above), Healer’s Kit, Quiver, Traveler’s Clothes, 14 GP; or (B) 50 GP"
+   },
+   "links": [
+    "AST001",
+    "AST002",
+    "AST003",
+    "TLN004",
+    "ABL004",
+    "ABL008",
+    "TLS021",
+    "TLS022",
+    "TLS023",
+    "TLS024",
+    "WPN005",
+    "WPN011",
+    "OBJ058",
+    "OBJ012",
+    "OBJ036",
+    "OBJ001"
+   ]
+  }
+ ]
+}

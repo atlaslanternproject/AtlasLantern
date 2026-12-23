@@ -6,6 +6,12 @@
    "sha256": "944fd5fc11db703e9efc1e1be5272cbac9634e2c3a677194f63432ff250f9497",
    "entries": 13
   },
+  "backgrounds": {
+   "file": "backgrounds_srd.json",
+   "version": 1,
+   "sha256": "3d7a1c5d28c80424a7df8de9a65498abf148f69d46a65a41484ff618f992c92c",
+   "entries": 4
+  },
   "conditions": {
    "file": "conditions_srd.json",
    "version": 2,
@@ -32,9 +38,9 @@
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 9,
-   "sha256": "9ae60bf2257ba47d03021b2d51cb0774faa043239a907448d434750c90764043",
-   "entries": 95
+   "version": 10,
+   "sha256": "93b8e19e448ec5846aa22094358bb42232aa9dcbca1f570f241e9e7bceeaecd2",
+   "entries": 97
   },
   "spells": {
    "file": "spells_srd.json",

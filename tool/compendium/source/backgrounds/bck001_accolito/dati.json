@@ -1,0 +1,74 @@
+{
+ "id": "BCK001",
+ "slug": "background.acolyte",
+ "type": "background",
+ "source": "srd52",
+ "data": {
+  "abilities": [
+   "AST004",
+   "AST005",
+   "AST006"
+  ],
+  "feat": {
+   "id": "TLN048",
+   "spellList": "cleric"
+  },
+  "skills": [
+   "ABL010",
+   "ABL016"
+  ],
+  "tool": {
+   "id": "TLS003"
+  },
+  "equipment": {
+   "a": {
+    "items": [
+     {
+      "id": "TLS003",
+      "count": 1
+     },
+     {
+      "id": "OBJ055",
+      "count": 1
+     },
+     {
+      "choose": [
+       "OBJ082",
+       "OBJ083",
+       "OBJ084"
+      ],
+      "count": 1
+     },
+     {
+      "id": "OBJ070",
+      "count": 10
+     },
+     {
+      "id": "OBJ092",
+      "count": 1
+     }
+    ],
+    "gp": 8
+   },
+   "b": {
+    "items": [],
+    "gp": 50
+   }
+  }
+ },
+ "links": [
+  "AST004",
+  "AST005",
+  "AST006",
+  "TLN048",
+  "ABL010",
+  "ABL016",
+  "TLS003",
+  "OBJ055",
+  "OBJ082",
+  "OBJ083",
+  "OBJ084",
+  "OBJ070",
+  "OBJ092"
+ ]
+}

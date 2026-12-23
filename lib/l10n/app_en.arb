@@ -1171,5 +1171,18 @@
   "compFeatIncreaseOne": "{abilities}: +{amount}, up to {max}",
   "@compFeatIncreaseOne": {"placeholders":{"abilities":{"type":"String"},"amount":{"type":"int"},"max":{"type":"int"}}},
   "compFeatIncreaseSplit": "+2 to one or +1 to two, up to {max}",
-  "@compFeatIncreaseSplit": {"placeholders":{"max":{"type":"int"}}}
+  "@compFeatIncreaseSplit": {"placeholders":{"max":{"type":"int"}}},
+  "compBgAbilities": "Ability Scores",
+  "compBgFeat": "Feat",
+  "compBgSkills": "Skill Proficiencies",
+  "compBgTool": "Tool Proficiency",
+  "compBgEquipment": "Equipment {option}",
+  "@compBgEquipment": {"placeholders":{"option":{"type":"String"}}},
+  "compBgChoice": "one of {items}",
+  "@compBgChoice": {"placeholders":{"items":{"type":"String"}}},
+  "compBgSameTool": "same as above",
+  "compBgFeatList": "{feat} ({list})",
+  "@compBgFeatList": {"placeholders":{"feat":{"type":"String"},"list":{"type":"String"}}},
+  "faqQ57": "Can I already choose feats and backgrounds for my character?",
+  "faqA57": "Not yet. Feats and backgrounds are in the Library and the app can already check their rules: prerequisites, ability score increases, equipment. The link to the character sheet will come in a later version. Meanwhile you can read them and note them on your paper sheet."
 }

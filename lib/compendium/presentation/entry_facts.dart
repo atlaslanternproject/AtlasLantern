@@ -47,6 +47,8 @@ List<(String, String)> entryFacts(AppLocalizations l10n, CompendiumEntry e, Atla
       return languageFacts(l10n, e);
     case 'feat':
       return featFacts(l10n, e);
+    case 'background':
+      return backgroundFacts(l10n, e, formats.locale, names);
     case 'tool':
       return toolFacts(l10n, e, formats, names);
     case 'weapon':

@@ -1023,5 +1023,15 @@
   "compFeatIncreaseLabel": "Aumento di caratteristica",
   "compFeatIncreaseAny": "una a scelta",
   "compFeatIncreaseOne": "{abilities}: +{amount}, fino a {max}",
-  "compFeatIncreaseSplit": "+2 a una o +1 a due, fino a {max}"
+  "compFeatIncreaseSplit": "+2 a una o +1 a due, fino a {max}",
+  "compBgAbilities": "Punteggi di caratteristica",
+  "compBgFeat": "Talento",
+  "compBgSkills": "Competenze nelle abilità",
+  "compBgTool": "Competenza negli strumenti",
+  "compBgEquipment": "Equipaggiamento {option}",
+  "compBgChoice": "uno a scelta tra {items}",
+  "compBgSameTool": "lo stesso scelto sopra",
+  "compBgFeatList": "{feat} ({list})",
+  "faqQ57": "Posso già scegliere talenti e background per il mio personaggio?",
+  "faqA57": "Non ancora. Talenti e background sono nella Biblioteca e l'app sa già controllare le loro regole: prerequisiti, aumenti dei punteggi, equipaggiamento. Il collegamento alla scheda del personaggio arriverà in una prossima versione. Intanto puoi leggerli e segnarli sulla tua scheda di carta."
 }

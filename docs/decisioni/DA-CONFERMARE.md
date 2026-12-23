@@ -662,7 +662,28 @@ Fonte: SRD 5.2.1 inglese pp. 83, 87–88 e italiano pp. 93, 98–100 (`risorse/d
 2. **Prerequisiti "salvo privilegio".** L'SRD permette a un privilegio di saltare i prerequisiti. L'app quindi avvisa e non blocca mai.
 3. **Categoria nelle carte.** Al posto del livello le carte mostrano la categoria ("Talento Origini"), con il nome dell'SRD italiano. C'è anche il filtro Categoria, lo stesso degli oggetti.
 
+**Background: conteggi con l'SRD.** 4 background: Accolito, Criminale, Sapiente, Soldato. Codici BCK del vecchio database, che ne ha 16: gli altri 12 non sono nell'SRD e non ci sono. I testi italiani ci sono per tutti e 4, e uno script li ha controllati parola per parola, IT ed EN.
+
+**Dati dei background, collegati alle voci esistenti.**
+- Le tre caratteristiche e il talento: Iniziato alla magia con la lista del chierico o del mago.
+- Le due abilità e lo strumento: per il Soldato, uno dei 4 giochi a scelta.
+- L'equipaggiamento A (oggetti, armi e strumenti già approvati, con le quantità, più le monete) oppure B (50 mo).
+
+**Regole di calcolo nuove (da approvare).**
+- REG054 aumento del background: +2 e +1, oppure +1 a tutte e tre, mai oltre 20. Usa il calcolo di REG053.
+- REG055 equipaggiamento A o B, con le scelte (simbolo sacro, gioco del Soldato). Dice solo cosa arriva: non tocca l'inventario finché il background non è collegato al personaggio.
+
+**Dubbi sui background (decidi tu).**
+1. **Simbolo sacro dell'Accolito.** L'SRD dice solo "simbolo sacro". Nel catalogo ce ne sono 3 (amuleto, emblema, reliquiario): è a scelta tra i 3.
+2. **Libro (preghiere) e libro (storia).** Ho collegato il Libro normale: l'argomento resta nel testo, non nei dati.
+3. **Sapiente, testo italiano.** Manca una virgola dopo "libro (storia)". L'ho lasciato com'è, perché il testo dell'SRD non si cambia.
+4. **Valore del pacchetto A.** Non sempre fa 50 mo: Accolito e Criminale arrivano a 50, il Sapiente a 45, il Soldato a 49 più il gioco scelto. È l'SRD così com'è: nessun controllo né correzione.
+5. **Strumenti nel testo introduttivo.** L'italiano dice "descritti nel capitolo Strumenti", l'inglese "Equipment". Solo nel testo generale dei background, che non è nelle voci.
+
 **Differenze dal 2014.** Lato 2024: SRD 5.2.1, pagina indicata. Lato 2014: SRD 5.1. **Il PDF del 2014 non è in `risorse/database`**, quindi le righe sul 2014 sono DA VERIFICARE sul testo.
 - **Talenti** (pp. 87–88):
   - 2024: 17 talenti divisi in 4 categorie con prerequisiti di livello; l'Aumento dei punteggi è un talento; gli stili di combattimento sono talenti; i doni epici arrivano al 19º livello.
   - 2014: l'SRD aveva un solo talento (Lottatore, prerequisito Forza 13, senza livello); l'aumento dei punteggi era un privilegio di classe; gli stili di combattimento erano privilegi di classe; niente categorie, niente talenti delle origini, niente doni epici nell'SRD.
+- **Background** (p. 83):
+  - 2024: tre caratteristiche da aumentare (+2/+1 o +1/+1/+1), un talento Origini, due abilità, uno strumento, equipaggiamento A o 50 mo.
+  - 2014: l'SRD aveva solo l'Accolito; gli aumenti di caratteristica venivano dalla razza, non c'era il talento; il background dava abilità, lingue o strumenti, equipaggiamento fisso, un privilegio (es. "Rifugio dei fedeli") e i tratti di personalità.

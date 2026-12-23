@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.88.0",
+      "date": "2026-12-24",
+      "it": [
+        "Biblioteca: arrivano i 17 talenti dell'SRD (Origini, Generali, Stile di combattimento, Doni epici) e i 4 background (Accolito, Criminale, Sapiente, Soldato), con prerequisiti, aumenti di caratteristica ed equipaggiamento. Sono da approvare: per ora si vedono solo in Revisione.",
+        "Regole: 5 regole nuove per talenti e background (prerequisiti, talenti ripetibili, aumenti dei punteggi, equipaggiamento A o B). Non sono ancora collegate alla scheda del personaggio."
+      ],
+      "en": [
+        "Library: the 17 SRD feats (Origin, General, Fighting Style, Epic Boon) and the 4 backgrounds (Acolyte, Criminal, Sage, Soldier), with prerequisites, ability score increases and equipment. They still need approval: for now they appear only in Review.",
+        "Rules: 5 new rules for feats and backgrounds (prerequisites, repeatable feats, ability score increases, equipment A or B). They are not linked to the character sheet yet."
+      ]
+    },
+    {
       "version": "0.87.0",
       "date": "2026-12-24",
       "it": [

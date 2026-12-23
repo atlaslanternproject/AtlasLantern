@@ -3642,4 +3642,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String compFeatIncreaseSplit(int max) {
     return '+2 to one or +1 to two, up to $max';
   }
+
+  @override
+  String get compBgAbilities => 'Ability Scores';
+
+  @override
+  String get compBgFeat => 'Feat';
+
+  @override
+  String get compBgSkills => 'Skill Proficiencies';
+
+  @override
+  String get compBgTool => 'Tool Proficiency';
+
+  @override
+  String compBgEquipment(String option) {
+    return 'Equipment $option';
+  }
+
+  @override
+  String compBgChoice(String items) {
+    return 'one of $items';
+  }
+
+  @override
+  String get compBgSameTool => 'same as above';
+
+  @override
+  String compBgFeatList(String feat, String list) {
+    return '$feat ($list)';
+  }
+
+  @override
+  String get faqQ57 => 'Can I already choose feats and backgrounds for my character?';
+
+  @override
+  String get faqA57 => 'Not yet. Feats and backgrounds are in the Library and the app can already check their rules: prerequisites, ability score increases, equipment. The link to the character sheet will come in a later version. Meanwhile you can read them and note them on your paper sheet.';
 }

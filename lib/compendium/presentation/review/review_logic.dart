@@ -14,7 +14,7 @@ enum ReviewFilter { toReview, approved, toFix }
 /// Ordine dei tipi nel filtro della revisione (se ne arriva uno nuovo: aggiungerlo qui
 /// e in compTypeName nei file di traduzione).
 const List<String> reviewTypes = ['spell', 'condition', 'ability', 'skill', 'damage_type', 'coin', 'rule', 'item', 'tool',
-    'weapon', 'weapon_property', 'weapon_mastery', 'armor', 'language', 'feat'];
+    'weapon', 'weapon_property', 'weapon_mastery', 'armor', 'language', 'feat', 'background'];
 
 /// Stato attuale: 'approvata', 'da_correggere' o null (= bozza da rivedere).
 String? effectiveStatus(CompendiumEntry e, Map<String, EntryReview> local,

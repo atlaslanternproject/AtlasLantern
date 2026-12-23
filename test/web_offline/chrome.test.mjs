@@ -190,6 +190,13 @@ try {
     return [packs.length, packs.every((e) => e.status === 'approvata'), langs.entries.length, langs.entries.every((e) => e.status === 'approvata'), icon];
   });
   ok('senza rete: 7 dotazioni e 19 lingue nella copia, tutte approvate, icona delle lingue scura e chiara', JSON.stringify(drafts) === '[7,true,19,true,true]', JSON.stringify(drafts));
+  // Talenti (17) e background (4), v0.88.0: nella copia ma da approvare, quindi invisibili all'ospite.
+  const origins = await page.evaluate(async () => {
+    const get = (p) => fetch(`assets/assets/compendium/${p}_srd.json`).then((r) => r.json());
+    const [f, b] = await Promise.all([get('feats'), get('backgrounds')]);
+    return [f.entries.length, f.entries.some((e) => e.status === 'approvata'), b.entries.length, b.entries.some((e) => e.status === 'approvata')];
+  });
+  ok('senza rete: 17 talenti e 4 background nella copia, tutti da approvare', JSON.stringify(origins) === '[17,false,4,false]', JSON.stringify(origins));
   t = await open(page, '/#/compendium/rules');
   // L'elenco mostra solo le prime carte: il numero dice che le 19 lingue ci sono (110 + 19).
   ok('ospite: le lingue approvate sono fra le Regole (129 voci)', t.includes('129 voci'), t.slice(0, 200));

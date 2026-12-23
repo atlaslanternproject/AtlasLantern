@@ -2229,6 +2229,52 @@
    "text": {
     "it": "**Regola.** L'aumento vale solo per le caratteristiche indicate e in uno dei modi previsti (es. +2 a una o +1 a due). Il punteggio non supera il massimo (20, o 30 per i doni epici): il punto in più si perde.\n\n**Esempio.** Aumento dei punteggi di caratteristica con Forza 19 e +2 a Forza → 20, un punto perso."
    }
+  },
+  {
+   "id": "REG054",
+   "slug": "rule.aumenti_background",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Aumento dei punteggi del background",
+    "en": "Background ability score increase"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "origini",
+    "file": "reg054_aumenti_background",
+    "page": 83,
+    "test": "test/rules/origini/reg054_aumenti_background_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Il background elenca tre caratteristiche: se ne aumenta una di 2 e un'altra di 1, oppure tutte e tre di 1. Nessun aumento porta un punteggio oltre 20.\n\n**Esempio.** Accolito (Intelligenza, Saggezza, Carisma) con Saggezza 15 e Carisma 13: +2 Saggezza e +1 Carisma → 17 e 14. +2 a Forza non è ammesso."
+   }
+  },
+  {
+   "id": "REG055",
+   "slug": "rule.equipaggiamento_background",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Equipaggiamento del background",
+    "en": "Background equipment"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "origini",
+    "file": "reg055_equipaggiamento_background",
+    "page": 83,
+    "test": "test/rules/origini/reg055_equipaggiamento_background_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Ogni background offre una scelta tra il suo equipaggiamento (A) e 50 mo (B). In A alcune voci sono a scelta (es. il simbolo sacro) o \"lo stesso scelto sopra\" (il gioco del Soldato).\n\n**Esempio.** Soldato, A con i dadi come strumento → lancia, arco corto, 20 frecce, dadi, borsa del guaritore, faretra, abiti da viaggiatore e 14 mo; B → 50 mo."
+   }
   }
  ]
 }

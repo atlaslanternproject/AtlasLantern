@@ -6160,6 +6160,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'+2 to one or +1 to two, up to {max}'**
   String compFeatIncreaseSplit(int max);
+
+  /// No description provided for @compBgAbilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability Scores'**
+  String get compBgAbilities;
+
+  /// No description provided for @compBgFeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Feat'**
+  String get compBgFeat;
+
+  /// No description provided for @compBgSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill Proficiencies'**
+  String get compBgSkills;
+
+  /// No description provided for @compBgTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool Proficiency'**
+  String get compBgTool;
+
+  /// No description provided for @compBgEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment {option}'**
+  String compBgEquipment(String option);
+
+  /// No description provided for @compBgChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'one of {items}'**
+  String compBgChoice(String items);
+
+  /// No description provided for @compBgSameTool.
+  ///
+  /// In en, this message translates to:
+  /// **'same as above'**
+  String get compBgSameTool;
+
+  /// No description provided for @compBgFeatList.
+  ///
+  /// In en, this message translates to:
+  /// **'{feat} ({list})'**
+  String compBgFeatList(String feat, String list);
+
+  /// No description provided for @faqQ57.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I already choose feats and backgrounds for my character?'**
+  String get faqQ57;
+
+  /// No description provided for @faqA57.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet. Feats and backgrounds are in the Library and the app can already check their rules: prerequisites, ability score increases, equipment. The link to the character sheet will come in a later version. Meanwhile you can read them and note them on your paper sheet.'**
+  String get faqA57;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

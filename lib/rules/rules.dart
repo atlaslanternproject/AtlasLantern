@@ -52,6 +52,8 @@ export 'oggetti/reg037_luci.dart';
 export 'origini/reg051_prerequisiti_talento.dart';
 export 'origini/reg052_talenti_ripetibili.dart';
 export 'origini/reg053_aumento_caratteristica.dart';
+export 'origini/reg054_aumenti_background.dart';
+export 'origini/reg055_equipaggiamento_background.dart';
 export 'punti_ferita/reg019_punti_ferita.dart';
 export 'punti_ferita/reg020_tiri_contro_morte.dart';
 export 'riposo/reg021_riposo_breve.dart';

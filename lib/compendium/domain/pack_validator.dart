@@ -36,6 +36,8 @@ const Map<String, List<String>> idPrefixes = {
   'language': ['LNG'],
   // Talenti (24/12/2026): pacchetto "feats", una cartella per talento.
   'feat': ['TLN'],
+  // Background (24/12/2026): pacchetto "backgrounds", una cartella per background.
+  'background': ['BCK'],
 };
 
 /// Campi obbligatori in `data` per tipo.
@@ -55,6 +57,7 @@ const Map<String, List<String>> requiredData = {
   'armor': ['category', 'armorCategory', 'priceCp', 'weightLb', 'donMinutes', 'doffMinutes'],
   'language': ['code', 'rarity'],
   'feat': ['category', 'prerequisite', 'repeatable', 'abilityIncrease', 'effects'],
+  'background': ['abilities', 'feat', 'skills', 'tool', 'equipment'],
 };
 
 /// Nomi propri fuori dall'SRD (product identity): vietati nei pacchetti pubblici.

@@ -1673,3 +1673,23 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
   4. Stessa prova con l'intrattenitore: razioni e costumi addosso. Con il diplomatico tutto nel forziere, nessuna frase in più.
   5. Revisione, filtro "Lingua" con "Approvate": 19 voci con l'icona, in tema scuro e chiaro.
   6. Modalità aereo: Regole e Revisione si aprono con l'icona delle lingue.
+
+## Talenti e background — branch `tappa-talenti-background` (da `tappa-dotazioni-lingue`) — v0.88.0+126
+- **Valutazione**:
+  - Esiste già? Le categorie Talenti e Background c'erano già, vuote ("In arrivo"); codici e icone TLN e BCK nel vecchio database; REG023 (livelli dei talenti) c'era già e non cambia.
+  - Riuso: stesse sorgenti a cartelle, stesse schede (`entry_facts`), lo stesso filtro Categoria degli oggetti (`data.category`), Cerca e Revisione. Regole di calcolo nuove in `lib/rules/origini/`, un file per regola.
+  - Tocca: pacchetti nuovi `feats` e `backgrounds`, tipi (`pack_validator`, `review_logic`, `compendium_repository`), etichette e ordine, regole e test. Nessun collegamento alla scheda del personaggio.
+- **Voci (SRD 5.2.1, IT ed EN ufficiali, da approvare)**:
+  - 17 talenti: 4 Origini, 2 Generali, 4 Stile di combattimento, 7 Doni epici.
+  - 4 background: Accolito, Criminale, Sapiente, Soldato.
+  - 5 regole: REG051–055.
+  - Conteggi uguali all'SRD, nessun testo italiano mancante. Ogni frase è controllata sul PDF da uno script.
+- **Regole di calcolo** (solo motore, con test sui dati veri):
+  - REG051 prerequisiti;
+  - REG052 talenti ripetibili;
+  - REG053 aumento di caratteristica (massimo 20 o 30);
+  - REG054 aumento del background;
+  - REG055 equipaggiamento A o B.
+- **Dubbi e differenze**: DA-CONFERMARE 44 (simbolo sacro a scelta, libro, virgola mancante nel Sapiente, valore del pacchetto A, punto perso al massimo; 2014 da verificare).
+- **Icone**: nessuna mancante (ICONE.md, sezione J).
+- **Controlli**: `flutter analyze` pulito, `flutter test` 737 superati (Lucien compreso), compendio `--check` superato, `git diff --check` pulito.
