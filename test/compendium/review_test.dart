@@ -99,7 +99,10 @@ void main() {
     await tester.pump();
     expect(c.read(compendiumReviewsProvider)['SPL162']?.status, reviewApproved);
     await tester.pumpAndSettle();
-    // "Una voce alla volta" (prossima bozza) è provato sopra con nextToReview: dal 09/12/2026
-    // nei pacchetti veri non ci sono più bozze da aprire.
+    await tester.pump(const Duration(seconds: 1));
+    // "Una voce alla volta": dal 23/12/2026 nei pacchetti veri ci sono le bozze
+    // dell'equipaggiamento, quindi dopo Approva si apre la prossima da rivedere.
+    expect(find.text('Palla di fuoco'), findsNothing);
+    expect(find.textContaining(RegExp(r'^(TLS|WPN|WPP|WPM|ARM)\d{3}')), findsWidgets);
   });
 }

@@ -1,0 +1,44 @@
+{
+ "id": "TLS011",
+ "slug": "tool.tinkers_tools",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "artisan",
+  "ability": "AST002",
+  "utilizeDc": [
+   20
+  ],
+  "priceCp": 5000,
+  "weightLb": 10,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ017",
+   "OBJ052",
+   "OBJ006",
+   "OBJ053",
+   "OBJ088",
+   "OBJ080",
+   "OBJ056",
+   "OBJ086",
+   "OBJ065",
+   "OBJ038",
+   "OBJ003"
+  ]
+ },
+ "links": [
+  "OBJ017",
+  "OBJ052",
+  "OBJ006",
+  "OBJ053",
+  "OBJ088",
+  "OBJ080",
+  "OBJ056",
+  "OBJ086",
+  "OBJ065",
+  "OBJ038",
+  "OBJ003"
+ ]
+}

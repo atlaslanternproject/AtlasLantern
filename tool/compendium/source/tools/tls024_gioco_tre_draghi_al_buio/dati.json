@@ -1,0 +1,21 @@
+{
+ "id": "TLS024",
+ "slug": "tool.gaming_set_three_dragon_ante",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "other",
+  "ability": "AST005",
+  "utilizeDc": [
+   10,
+   20
+  ],
+  "variantOf": "gaming_set",
+  "priceCp": 100,
+  "weightLb": 0,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

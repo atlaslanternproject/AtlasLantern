@@ -24,6 +24,7 @@ export 'condizioni/reg016_indebolimento.dart';
 export 'danni/dmg.dart';
 export 'danni/reg017_dadi_danno.dart';
 export 'danni/reg018_resistenze.dart';
+export 'equipaggiamento/reg038_prova_strumento.dart';
 export 'incantesimi/attacco_incantesimo.dart';
 export 'incantesimi/cd_tiro_salvezza.dart';
 export 'incantesimi/concentrazione.dart';

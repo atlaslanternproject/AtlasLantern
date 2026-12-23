@@ -1,0 +1,46 @@
+{
+ "id": "TLS010",
+ "slug": "tool.woodcarvers_tools",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "artisan",
+  "ability": "AST002",
+  "utilizeDc": [
+   10
+  ],
+  "priceCp": 100,
+  "weightLb": 5,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ039",
+   "OBJ040",
+   "OBJ041",
+   "OBJ042",
+   "OBJ043",
+   "OBJ058",
+   "OBJ059",
+   "OBJ044",
+   "OBJ045",
+   "OBJ046",
+   "OBJ066",
+   "OBJ062"
+  ]
+ },
+ "links": [
+  "OBJ039",
+  "OBJ040",
+  "OBJ041",
+  "OBJ042",
+  "OBJ043",
+  "OBJ058",
+  "OBJ059",
+  "OBJ044",
+  "OBJ045",
+  "OBJ046",
+  "OBJ066",
+  "OBJ062"
+ ]
+}

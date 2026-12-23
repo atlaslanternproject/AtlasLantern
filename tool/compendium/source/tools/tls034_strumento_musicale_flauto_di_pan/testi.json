@@ -1,0 +1,18 @@
+{
+ "name": {
+  "it": "Strumento musicale, flauto di pan",
+  "en": "Musical Instrument, Pan Flute"
+ },
+ "aliases": {
+  "it": [
+   "Flauto di pan"
+  ],
+  "en": [
+   "Pan flute"
+  ]
+ },
+ "text": {
+  "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
+  "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Arnesi da falsario",
+  "en": "Forgery Kit"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Caratteristica:** Destrezza\n\n**Utilizzo:** scrivere 10 parole o meno copiando la scrittura di qualcun altro (CD 15) o duplicare un sigillo di cera (CD 20)",
+  "en": "**Ability:** Dexterity\n\n**Utilize:** Mimic 10 or fewer words of someone else’s handwriting (DC 15), or duplicate a wax seal (DC 20)"
+ }
+}

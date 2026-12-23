@@ -40,6 +40,7 @@ import '../oggetti/reg034_consumabili.dart';
 import '../oggetti/reg035_sintonia.dart';
 import '../oggetti/reg036_non_identificati.dart';
 import '../oggetti/reg037_luci.dart';
+import '../equipaggiamento/reg038_prova_strumento.dart';
 
 const List<RuleInfo> allRules = [
   reg001Info,
@@ -79,4 +80,5 @@ const List<RuleInfo> allRules = [
   reg035Info,
   reg036Info,
   reg037Info,
+  reg038Info,
 ];

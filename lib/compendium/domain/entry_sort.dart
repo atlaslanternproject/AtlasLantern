@@ -26,7 +26,7 @@ List<CompendiumEntry> sortEntries(
     if (c != 0) return c;
     final k = _kinds.indexOf(a.type).compareTo(_kinds.indexOf(b.type));
     if (k != 0) return k;
-    final g = itemCategoryCodes.indexOf('${a.data['category']}').compareTo(itemCategoryCodes.indexOf('${b.data['category']}'));
+    final g = itemFilterCategories.indexOf('${a.data['category']}').compareTo(itemFilterCategories.indexOf('${b.data['category']}'));
     return g != 0 ? g : byName(a, b);
   }
 

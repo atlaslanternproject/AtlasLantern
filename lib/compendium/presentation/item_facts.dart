@@ -3,6 +3,8 @@
 // peso (kg o lb da AtlasFormats; "—" se non pesa), quantità, capacità, luce (durata,
 // luce intensa e fioca), usi, consumabile, sintonia, classi che lo usano come focus.
 // Usato da entry_facts.dart; il prezzo breve anche dalle carte (entry_labels.dart).
+// Prezzo, cambio e peso (priceWeightFacts) sono UNICI anche per strumenti, armi e
+// armature (equipment_facts.dart, 23/12/2026).
 import '../../features/settings/provider/regional_provider.dart';
 import '../../core/format/atlas_formats.dart';
 import '../../l10n/app_localizations.dart';
@@ -27,19 +29,27 @@ String itemExchangeText(AppLocalizations l10n, int cp, AtlasFormats f) {
 String _time(AppLocalizations l10n, int minutes) =>
     minutes % 60 == 0 ? l10n.compItemHours(minutes ~/ 60) : l10n.compItemMinutes(minutes);
 
-List<(String, String)> itemFacts(AppLocalizations l10n, CompendiumEntry e, AtlasFormats f) {
+/// Righe di prezzo, cambio e peso (uguali per ogni voce che va nell'inventario).
+List<(String, String)> priceWeightFacts(AppLocalizations l10n, CompendiumEntry e, AtlasFormats f) {
   final d = e.data;
   final cp = (d['priceCp'] as num?)?.toInt() ?? 0;
   final lb = (d['weightLb'] as num?)?.toDouble() ?? 0;
   final weight = lb == 0 ? '—' : f.weight(lb);
+  return [
+    (l10n.compItemPrice, cp == 0 ? '—' : itemPriceText(l10n, cp, f.locale)),
+    if (cp > 0) (l10n.compItemExchange, itemExchangeText(l10n, cp, f)),
+    (l10n.compItemWeight, d['weightNote'] == 'full' ? l10n.compItemWeightFull(weight) : weight),
+  ];
+}
+
+List<(String, String)> itemFacts(AppLocalizations l10n, CompendiumEntry e, AtlasFormats f) {
+  final d = e.data;
   final light = d['light'] as Map?;
   final yes = l10n.compYes, no = l10n.compNo;
   return [
     (l10n.compItemCategoryLabel, l10n.compItemCategory('${d['category']}')),
     if (d['rarity'] is String) (l10n.compItemRarityLabel, l10n.compItemRarity(d['rarity'] as String)),
-    (l10n.compItemPrice, cp == 0 ? '—' : itemPriceText(l10n, cp, f.locale)),
-    if (cp > 0) (l10n.compItemExchange, itemExchangeText(l10n, cp, f)),
-    (l10n.compItemWeight, d['weightNote'] == 'full' ? l10n.compItemWeightFull(weight) : weight),
+    ...priceWeightFacts(l10n, e, f),
     if (d['quantity'] is num) (l10n.compItemQuantity, '${d['quantity']}'),
     if (d['capacityLb'] is num) (l10n.compItemCapacity, f.weight((d['capacityLb'] as num).toDouble())),
     if (light != null) ...[

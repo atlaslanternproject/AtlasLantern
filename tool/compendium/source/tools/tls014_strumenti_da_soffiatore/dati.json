@@ -1,0 +1,30 @@
+{
+ "id": "TLS014",
+ "slug": "tool.glassblowers_tools",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "artisan",
+  "ability": "AST004",
+  "utilizeDc": [
+   15
+  ],
+  "priceCp": 3000,
+  "weightLb": 5,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ015",
+   "OBJ054",
+   "OBJ019",
+   "OBJ037"
+  ]
+ },
+ "links": [
+  "OBJ015",
+  "OBJ054",
+  "OBJ019",
+  "OBJ037"
+ ]
+}

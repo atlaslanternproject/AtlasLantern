@@ -1,0 +1,36 @@
+{
+ "id": "TLS006",
+ "slug": "tool.leatherworkers_tools",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "artisan",
+  "ability": "AST002",
+  "utilizeDc": [
+   10
+  ],
+  "priceCp": 500,
+  "weightLb": 5,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ094",
+   "OBJ028",
+   "OBJ027",
+   "OBJ070",
+   "OBJ014",
+   "OBJ036",
+   "OBJ064"
+  ]
+ },
+ "links": [
+  "OBJ094",
+  "OBJ028",
+  "OBJ027",
+  "OBJ070",
+  "OBJ014",
+  "OBJ036",
+  "OBJ064"
+ ]
+}

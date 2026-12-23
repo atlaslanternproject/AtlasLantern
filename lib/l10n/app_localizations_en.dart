@@ -1432,6 +1432,11 @@ class AppLocalizationsEn extends AppLocalizations {
         'coin': 'Coin',
         'rule': 'Rule',
         'item': 'Item',
+        'tool': 'Tool',
+        'weapon': 'Weapon',
+        'weapon_property': 'Weapon property',
+        'weapon_mastery': 'Weapon mastery',
+        'armor': 'Armor',
         'other': '$type',
       },
     );
@@ -1505,6 +1510,9 @@ class AppLocalizationsEn extends AppLocalizations {
         'focus': 'Spellcasting focus',
         'utility': 'Gear',
         'camp': 'Clothes and camp',
+        'tool': 'Tool',
+        'weapon': 'Weapon',
+        'armor': 'Armor',
         'other': 'Item',
       },
     );
@@ -3365,4 +3373,139 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA51 => 'To open the site faster, the font is downloaded only when you turn it on (Settings > Accessibility). The first time you see the normal font for a moment; then it stays on the device and works without a connection too.';
+
+  @override
+  String compToolKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'artisan': 'Artisan’s tool',
+        'other': 'Other tool',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compToolKindLabel => 'Tool type';
+
+  @override
+  String get compToolUtilizeDc => 'Utilize DC';
+
+  @override
+  String get compToolCrafts => 'Craft';
+
+  @override
+  String get compToolVariantOf => 'Variant of';
+
+  @override
+  String compToolGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'gaming_set': 'Gaming Set',
+        'musical_instrument': 'Musical Instrument',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compWeaponGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'simple_melee': 'Simple Melee Weapon',
+        'simple_ranged': 'Simple Ranged Weapon',
+        'martial_melee': 'Martial Melee Weapon',
+        'martial_ranged': 'Martial Ranged Weapon',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compWeaponGroupLabel => 'Weapon type';
+
+  @override
+  String get compWeaponDamage => 'Damage';
+
+  @override
+  String compWeaponDamageValue(String dice, String type) {
+    return '$dice ($type)';
+  }
+
+  @override
+  String get compWeaponVersatile => 'Two-handed damage';
+
+  @override
+  String get compWeaponProperties => 'Properties';
+
+  @override
+  String get compWeaponRange => 'Range';
+
+  @override
+  String compWeaponRangeValue(String normal, String long) {
+    return '$normal (long $long)';
+  }
+
+  @override
+  String get compWeaponAmmo => 'Ammunition';
+
+  @override
+  String get compWeaponMastery => 'Mastery';
+
+  @override
+  String get compWeaponUsedBy => 'Weapons';
+
+  @override
+  String compArmorGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'light': 'Light Armor',
+        'medium': 'Medium Armor',
+        'heavy': 'Heavy Armor',
+        'shield': 'Shield',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compArmorGroupLabel => 'Armor type';
+
+  @override
+  String get compArmorClass => 'Armor Class (AC)';
+
+  @override
+  String compArmorAcDex(int base) {
+    return '$base + Dex modifier';
+  }
+
+  @override
+  String compArmorAcDexMax(int base, int max) {
+    return '$base + Dex modifier (max $max)';
+  }
+
+  @override
+  String get compArmorStrength => 'Strength';
+
+  @override
+  String get compArmorStealth => 'Stealth';
+
+  @override
+  String get compArmorDisadvantage => 'Disadvantage';
+
+  @override
+  String get compArmorDon => 'Don';
+
+  @override
+  String get compArmorDoff => 'Doff';
+
+  @override
+  String get compArmorUtilizeAction => 'Utilize action';
 }

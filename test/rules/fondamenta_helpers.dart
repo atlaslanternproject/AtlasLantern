@@ -15,3 +15,12 @@ List<CompendiumEntry> packEntries(String file, String type) =>
 
 /// Testi dell'app in una lingua (per confrontare i nomi nelle traduzioni con i dati).
 Future<AppLocalizations> l10nFor(String lang) => AppLocalizations.delegate.load(Locale(lang));
+
+/// ID di un pacchetto vero (vuoto se il pacchetto non c'è ancora).
+Set<String> packIds(String file) {
+  final f = File('assets/compendium/$file');
+  if (!f.existsSync()) return const {};
+  return {
+    for (final e in CompendiumPack.fromJson(jsonDecode(f.readAsStringSync()) as Map<String, Object?>).entries) e.id,
+  };
+}

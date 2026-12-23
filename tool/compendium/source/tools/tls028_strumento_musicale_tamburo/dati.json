@@ -1,0 +1,21 @@
+{
+ "id": "TLS028",
+ "slug": "tool.musical_instrument_drum",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "other",
+  "ability": "AST006",
+  "utilizeDc": [
+   10,
+   15
+  ],
+  "variantOf": "musical_instrument",
+  "priceCp": 600,
+  "weightLb": 3,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

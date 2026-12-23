@@ -1,0 +1,35 @@
+{
+ "id": "TLS001",
+ "slug": "tool.alchemists_supplies",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "artisan",
+  "ability": "AST004",
+  "utilizeDc": [
+   15,
+   15
+  ],
+  "priceCp": 5000,
+  "weightLb": 8,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ004",
+   "OBJ048",
+   "OBJ013",
+   "OBJ063",
+   "OBJ021",
+   "OBJ073"
+  ]
+ },
+ "links": [
+  "OBJ004",
+  "OBJ048",
+  "OBJ013",
+  "OBJ063",
+  "OBJ021",
+  "OBJ073"
+ ]
+}

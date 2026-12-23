@@ -1,0 +1,18 @@
+{
+ "name": {
+  "it": "Gioco, dadi",
+  "en": "Gaming Set, Dice"
+ },
+ "aliases": {
+  "it": [
+   "Dadi"
+  ],
+  "en": [
+   "Dice"
+  ]
+ },
+ "text": {
+  "it": "**Caratteristica:** Saggezza\n\n**Utilizzo:** capire se qualcuno sta barando (CD 10) o vincere una partita (CD 20)\n\n**Varianti:** Dadi (1 ma), scacchi dei draghi (1 mo), carte da gioco (5 ma), Tre draghi al buio (1 mo)",
+  "en": "**Ability:** Wisdom\n\n**Utilize:** Discern whether someone is cheating (DC 10), or win the game (DC 20)\n\n**Variants:** Dice (1 SP), dragonchess (1 GP), playing cards (5 SP), three-dragon ante (1 GP)"
+ }
+}

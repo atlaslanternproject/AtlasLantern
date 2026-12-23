@@ -1432,6 +1432,11 @@ class AppLocalizationsIt extends AppLocalizations {
         'coin': 'Moneta',
         'rule': 'Regola',
         'item': 'Oggetto',
+        'tool': 'Strumento',
+        'weapon': 'Arma',
+        'weapon_property': 'Proprietà delle armi',
+        'weapon_mastery': 'Padronanza delle armi',
+        'armor': 'Armatura',
         'other': '$type',
       },
     );
@@ -1505,6 +1510,9 @@ class AppLocalizationsIt extends AppLocalizations {
         'focus': 'Focus da incantatore',
         'utility': 'Attrezzatura',
         'camp': 'Vestiti e campo',
+        'tool': 'Strumento',
+        'weapon': 'Arma',
+        'armor': 'Armatura',
         'other': 'Oggetto',
       },
     );
@@ -3365,4 +3373,139 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA51 => 'Per aprire prima il sito, il carattere si scarica solo quando lo accendi (Impostazioni > Accessibilità). La prima volta, per un attimo, vedi il carattere normale; poi resta sul dispositivo e funziona anche senza connessione.';
+
+  @override
+  String compToolKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'artisan': 'Strumento da artigiano',
+        'other': 'Altro strumento',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compToolKindLabel => 'Tipo di strumento';
+
+  @override
+  String get compToolUtilizeDc => 'CD di Utilizzo';
+
+  @override
+  String get compToolCrafts => 'Creazione';
+
+  @override
+  String get compToolVariantOf => 'Variante di';
+
+  @override
+  String compToolGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'gaming_set': 'Gioco',
+        'musical_instrument': 'Strumento musicale',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compWeaponGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'simple_melee': 'Arma da mischia semplice',
+        'simple_ranged': 'Arma a distanza semplice',
+        'martial_melee': 'Arma da mischia da guerra',
+        'martial_ranged': 'Arma a distanza da guerra',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compWeaponGroupLabel => 'Tipo di arma';
+
+  @override
+  String get compWeaponDamage => 'Danni';
+
+  @override
+  String compWeaponDamageValue(String dice, String type) {
+    return '$dice ($type)';
+  }
+
+  @override
+  String get compWeaponVersatile => 'Danni a due mani';
+
+  @override
+  String get compWeaponProperties => 'Proprietà';
+
+  @override
+  String get compWeaponRange => 'Gittata';
+
+  @override
+  String compWeaponRangeValue(String normal, String long) {
+    return '$normal (lunga $long)';
+  }
+
+  @override
+  String get compWeaponAmmo => 'Munizioni';
+
+  @override
+  String get compWeaponMastery => 'Padronanza';
+
+  @override
+  String get compWeaponUsedBy => 'Armi';
+
+  @override
+  String compArmorGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'light': 'Armatura leggera',
+        'medium': 'Armatura media',
+        'heavy': 'Armatura pesante',
+        'shield': 'Scudo',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compArmorGroupLabel => 'Tipo di armatura';
+
+  @override
+  String get compArmorClass => 'Classe Armatura (CA)';
+
+  @override
+  String compArmorAcDex(int base) {
+    return '$base + modificatore di Des';
+  }
+
+  @override
+  String compArmorAcDexMax(int base, int max) {
+    return '$base + modificatore di Des (max $max)';
+  }
+
+  @override
+  String get compArmorStrength => 'Forza richiesta';
+
+  @override
+  String get compArmorStealth => 'Furtività';
+
+  @override
+  String get compArmorDisadvantage => 'Svantaggio';
+
+  @override
+  String get compArmorDon => 'Indossare';
+
+  @override
+  String get compArmorDoff => 'Togliere';
+
+  @override
+  String get compArmorUtilizeAction => 'azione Utilizzo';
 }

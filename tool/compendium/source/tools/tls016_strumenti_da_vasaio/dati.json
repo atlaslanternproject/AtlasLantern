@@ -1,0 +1,26 @@
+{
+ "id": "TLS016",
+ "slug": "tool.potters_tools",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "artisan",
+  "ability": "AST004",
+  "utilizeDc": [
+   15
+  ],
+  "priceCp": 1000,
+  "weightLb": 3,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ016",
+   "OBJ051"
+  ]
+ },
+ "links": [
+  "OBJ016",
+  "OBJ051"
+ ]
+}

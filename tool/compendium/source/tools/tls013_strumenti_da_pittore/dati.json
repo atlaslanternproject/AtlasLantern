@@ -1,0 +1,34 @@
+{
+ "id": "TLS013",
+ "slug": "tool.painters_supplies",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "artisan",
+  "ability": "AST005",
+  "utilizeDc": [
+   10
+  ],
+  "priceCp": 1000,
+  "weightLb": 5,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ044",
+   "OBJ045",
+   "OBJ046",
+   "OBJ082",
+   "OBJ083",
+   "OBJ084"
+  ]
+ },
+ "links": [
+  "OBJ044",
+  "OBJ045",
+  "OBJ046",
+  "OBJ082",
+  "OBJ083",
+  "OBJ084"
+ ]
+}

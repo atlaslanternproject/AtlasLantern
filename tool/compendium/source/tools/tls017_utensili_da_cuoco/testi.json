@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Utensili da cuoco",
+  "en": "Cook’s Utensils"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Caratteristica:** Saggezza\n\n**Utilizzo:** migliorare il sapore del cibo (CD 10) o individuare cibo avariato o avvelenato (CD 15)\n\n**Creazione:** razioni",
+  "en": "**Ability:** Wisdom\n\n**Utilize:** Improve food’s flavor (DC 10), or detect spoiled or poisoned food (DC 15)\n\n**Craft:** Rations"
+ }
+}

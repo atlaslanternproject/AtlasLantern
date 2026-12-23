@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Strumenti da fabbro",
+  "en": "Smith’s Tools"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Caratteristica:** Forza\n\n**Utilizzo:** forzare l'apertura di una porta o un contenitore (CD 20)\n\n**Creazione:** Arma da mischia (eccetto randello, randello pesante, bastone ferrato e frusta), armatura media (eccetto di pelle), armatura pesante, sfere metalliche, secchio, triboli, catena, piede di porco, proiettili per armi da fuoco, rampino, pentola di ferro, spuntoni di ferro, proiettili da fionda",
+  "en": "**Ability:** Strength\n\n**Utilize:** Pry open a door or container (DC 20)\n\n**Craft:** Any Melee weapon (except Club, Greatclub, Quarterstaff, and Whip), Medium armor (except Hide), Heavy armor, Ball Bearings, Bucket, Caltrops, Chain, Crowbar, Firearm Bullets, Grappling Hook, Iron Pot, Iron Spikes, Sling Bullets"
+ }
+}

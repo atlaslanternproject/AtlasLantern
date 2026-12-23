@@ -11,6 +11,7 @@ import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_radius.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../domain/compendium_entry.dart';
+import '../../providers/compendium_providers.dart';
 import '../entry_color.dart';
 import '../entry_view.dart';
 import 'entry_viewer_actions.dart';
@@ -42,6 +43,9 @@ class EntryViewerPage extends ConsumerWidget {
     final p = context.atlas;
     final light = Theme.of(context).brightness == Brightness.light;
     final current = entries[index];
+    // Nomi delle voci collegate: solo tra quelle visibili a chi guarda (ospite: niente bozze).
+    final nameOf = entryNamesIn(ref.watch(visibleCompendiumProvider).value ?? entries,
+        Localizations.localeOf(context).languageCode);
     Widget round(Key key, IconData icon, String tip, VoidCallback? tap) => IconButton.outlined(
       key: key,
       tooltip: tip,
@@ -81,7 +85,7 @@ class EntryViewerPage extends ConsumerWidget {
                           clipBehavior: Clip.antiAlias,
                           child: SingleChildScrollView(
                             padding: const EdgeInsets.all(AtlasSpacing.md),
-                            child: EntryView(entry: e),
+                            child: EntryView(entry: e, nameOf: nameOf),
                           ),
                         ),
                       );

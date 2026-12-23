@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Strumenti da gioielliere",
+  "en": "Jeweler’s Tools"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Caratteristica:** Intelligenza\n\n**Utilizzo:** determinare il valore di una gemma (CD 15)\n\n**Creazione:** focus arcano, simbolo sacro",
+  "en": "**Ability:** Intelligence\n\n**Utilize:** Discern a gem’s value (DC 15)\n\n**Craft:** Arcane Focus, Holy Symbol"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Strumenti da navigatore",
+  "en": "Navigator’s Tools"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Caratteristica:** Saggezza\n\n**Utilizzo:** pianificare una rotta (CD 10) o determinare la propria posizione scrutando le stelle (CD 15)",
+  "en": "**Ability:** Wisdom\n\n**Utilize:** Plot a course (DC 10), or determine position by stargazing (DC 15)"
+ }
+}

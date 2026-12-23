@@ -54,7 +54,11 @@ class ReviewEntryPage extends ConsumerWidget {
       title: entry.displayName(Localizations.localeOf(context).languageCode),
       subtitle: l10n.devCompendiumReview,
       children: [
-        EntryView(entry: entry),
+        // Revisione (solo sviluppatore): i nomi collegati anche tra le bozze.
+        EntryView(
+            entry: entry,
+            nameOf: entryNamesIn(ref.watch(compendiumProvider).value!.byId.values,
+                Localizations.localeOf(context).languageCode)),
         if (note != null && note.isNotEmpty)
           Text(l10n.reviewNoteLabel(note), style: TextStyle(color: context.atlas.warning)),
         Wrap(spacing: AtlasSpacing.sm, runSpacing: AtlasSpacing.sm, children: [

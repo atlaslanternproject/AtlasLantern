@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Strumenti da inventore",
+  "en": "Tinker’s Tools"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Caratteristica:** Destrezza\n\n**Utilizzo:** realizzare un oggetto minuscolo sfruttando materiali di scarto che cadrà a pezzi dopo 1 minuto (CD 20)\n\n**Creazione:** moschetto, pistola, campanella, lanterna a lente sporgente, ampolla, lanterna schermabile, tagliola, serratura, manette, specchio, pala, fischietto da richiamo, acciarino con pietra focaia",
+  "en": "**Ability:** Dexterity\n\n**Utilize:** Assemble a Tiny item composed of scrap, which falls apart in 1 minute (DC 20)\n\n**Craft:** Musket, Pistol, Bell, Bullseye Lantern, Flask, Hooded Lantern, Hunting Trap, Lock, Manacles, Mirror, Shovel, Signal Whistle, Tinderbox"
+ }
+}

@@ -25,6 +25,13 @@ const Map<String, List<String>> idPrefixes = {
   'rule': ['REG'],
   // Oggetti (F4): pacchetto "objects", una cartella per oggetto.
   'item': ['OBJ'],
+  // Equipaggiamento (23/12/2026): pacchetti "tools", "weapons" (con proprietà e
+  // padronanze), "armor". Una cartella per voce, come gli oggetti.
+  'tool': ['TLS'],
+  'weapon': ['WPN'],
+  'weapon_property': ['WPP'],
+  'weapon_mastery': ['WPM'],
+  'armor': ['ARM'],
 };
 
 /// Campi obbligatori in `data` per tipo.
@@ -37,6 +44,11 @@ const Map<String, List<String>> requiredData = {
   'coin': ['code', 'valueCp'],
   'rule': ['folder', 'file', 'page', 'test'],
   'item': ['category', 'priceCp', 'weightLb'],
+  'tool': ['category', 'toolKind', 'ability', 'utilizeDc', 'priceCp', 'weightLb'],
+  'weapon': ['category', 'weaponCategory', 'attackKind', 'damage', 'properties', 'mastery', 'priceCp', 'weightLb'],
+  'weapon_property': ['code'],
+  'weapon_mastery': ['code'],
+  'armor': ['category', 'armorCategory', 'priceCp', 'weightLb', 'donMinutes', 'doffMinutes'],
 };
 
 /// Nomi propri fuori dall'SRD (product identity): vietati nei pacchetti pubblici.

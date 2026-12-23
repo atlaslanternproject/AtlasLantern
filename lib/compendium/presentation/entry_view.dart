@@ -8,6 +8,7 @@
 //   testo per lingua o testo unico).
 // - 22/12/2026: data.unofficialText = lingue con una traduzione NON ufficiale (es. ["it"] per
 //   Furtività e Sopravvivenza, che mancano nell'SRD italiano): sotto il testo la dicitura.
+// - 23/12/2026: nomi delle voci collegate da [nameOf] (entryNamesIn).
 // Colori, spazi e caratteri dai token del tema.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,9 +26,13 @@ import 'entry_facts.dart';
 const double _iconSize = 64;
 
 class EntryView extends ConsumerWidget {
-  const EntryView({super.key, required this.entry});
+  const EntryView({super.key, required this.entry, this.nameOf});
 
   final CompendiumEntry entry;
+
+  /// Nomi delle voci collegate (proprietà, munizioni…): li dà la pagina, solo tra le voci
+  /// che chi guarda può vedere (le bozze restano nascoste agli ospiti).
+  final EntryName? nameOf;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -66,7 +71,7 @@ class EntryView extends ConsumerWidget {
       const SizedBox(height: AtlasSpacing.md),
       AtlasCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          for (final (label, value) in entryFacts(l10n, e, ref.watch(atlasFormatsProvider)))
+          for (final (label, value) in entryFacts(l10n, e, ref.watch(atlasFormatsProvider), nameOf: nameOf))
             Padding(
               padding: const EdgeInsets.only(bottom: AtlasSpacing.xs),
               child: Text.rich(TextSpan(style: body, children: [
@@ -106,4 +111,10 @@ class EntryView extends ConsumerWidget {
       ),
     ]);
   }
+}
+
+/// Nomi nella lingua [lang] delle voci di [entries] (per [EntryView.nameOf]).
+EntryName entryNamesIn(Iterable<CompendiumEntry> entries, String lang) {
+  final byId = {for (final e in entries) e.id: e};
+  return (id) => byId[id]?.displayName(lang);
 }

@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Arnesi da scasso",
+  "en": "Thieves’ Tools"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Caratteristica:** Destrezza\n\n**Utilizzo:** scassinare una serratura (CD 15) o disattivare una trappola (CD 15)",
+  "en": "**Ability:** Dexterity\n\n**Utilize:** Pick a lock (DC 15), or disarm a trap (DC 15)"
+ }
+}

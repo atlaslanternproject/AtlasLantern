@@ -1,0 +1,25 @@
+{
+ "id": "TLS017",
+ "slug": "tool.cooks_utensils",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "artisan",
+  "ability": "AST005",
+  "utilizeDc": [
+   10,
+   15
+  ],
+  "priceCp": 100,
+  "weightLb": 8,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ075"
+  ]
+ },
+ "links": [
+  "OBJ075"
+ ]
+}

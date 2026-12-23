@@ -1,0 +1,20 @@
+{
+ "id": "TLS026",
+ "slug": "tool.navigators_tools",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "other",
+  "ability": "AST005",
+  "utilizeDc": [
+   10,
+   15
+  ],
+  "priceCp": 2500,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

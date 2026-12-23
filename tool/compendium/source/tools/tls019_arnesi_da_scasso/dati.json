@@ -1,0 +1,20 @@
+{
+ "id": "TLS019",
+ "slug": "tool.thieves_tools",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "other",
+  "ability": "AST002",
+  "utilizeDc": [
+   15,
+   15
+  ],
+  "priceCp": 2500,
+  "weightLb": 1,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

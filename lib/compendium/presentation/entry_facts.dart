@@ -4,17 +4,23 @@
 // Condizioni: codici degli effetti (per ora visibili solo in modalità sviluppatore).
 // Fondamenta (F1, 09/12/2026): sigla della caratteristica, caratteristica di un'abilità,
 // valore di una moneta in monete di rame. Regole REG (F2): fonte, cartella, test collegato.
-// Oggetti (F4): item_facts.dart.
+// Oggetti (F4): item_facts.dart. Strumenti, armi, armature (23/12/2026): equipment_facts.dart;
+// [nameOf] dà i nomi delle voci collegate (proprietà, munizioni…).
 // Valori ancora in inglese nei dati (es. durata "1 minute"): si traducono quando si
 // scrivono i testi italiani.
 import 'package:flutter/material.dart';
 import '../../features/settings/provider/regional_provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../domain/compendium_entry.dart';
+import 'equipment_facts.dart';
 import 'item_facts.dart';
 
+export 'equipment_facts.dart' show EntryName;
+
 /// Righe (etichetta, valore) dei dati di una voce.
-List<(String, String)> entryFacts(AppLocalizations l10n, CompendiumEntry e, AtlasFormats formats) {
+List<(String, String)> entryFacts(AppLocalizations l10n, CompendiumEntry e, AtlasFormats formats,
+    {EntryName? nameOf}) {
+  final names = nameOf ?? (_) => null;
   final d = e.data;
   if (e.type == 'condition') {
     return [(l10n.compEffects, ((d['effects'] as List?) ?? const []).join(', '))];
@@ -33,6 +39,12 @@ List<(String, String)> entryFacts(AppLocalizations l10n, CompendiumEntry e, Atla
       ];
     case 'item':
       return itemFacts(l10n, e, formats);
+    case 'tool':
+      return toolFacts(l10n, e, formats, names);
+    case 'weapon':
+      return weaponFacts(l10n, e, formats, names);
+    case 'armor':
+      return armorFacts(l10n, e, formats);
     case 'coin':
       return [(l10n.compCoinValue, '${d['valueCp']} ${l10n.ruleCoinAbbr('MON001')}')];
   }

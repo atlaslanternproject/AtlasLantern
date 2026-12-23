@@ -11,6 +11,16 @@ import 'compendium_entry.dart';
 /// data.category; i colori in core/theme/atlas_item_colors.dart hanno le stesse chiavi).
 const List<String> itemCategoryCodes = ['container', 'light', 'consumable', 'focus', 'utility', 'camp'];
 
+/// Tipi di voce che si mettono nell'inventario (23/12/2026): oggetti, strumenti, armi,
+/// armature. UNICO elenco: filtri, ordine e "Aggiungi all'inventario" usano questo.
+const List<String> inventoryTypes = ['item', 'tool', 'weapon', 'armor'];
+
+bool isInventoryItem(CompendiumEntry e) => inventoryTypes.contains(e.type);
+
+/// Categorie nel filtro e nell'ordine: quelle degli oggetti, poi strumenti, armi,
+/// armature (data.category = 'tool', 'weapon', 'armor'; senza colore di cornice).
+const List<String> itemFilterCategories = [...itemCategoryCodes, 'tool', 'weapon', 'armor'];
+
 /// Rarità degli oggetti magici, dalla più comune (codici stabili = data.rarity).
 const List<String> itemRarityCodes = ['common', 'uncommon', 'rare', 'veryRare', 'legendary', 'artifact'];
 

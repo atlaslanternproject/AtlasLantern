@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Strumenti da conciatore",
+  "en": "Leatherworker’s Tools"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Caratteristica:** Destrezza\n\n**Utilizzo:** aggiungere un motivo a un oggetto di cuoio (CD 10)\n\n**Creazione:** fionda, frusta, armatura di pelle, armatura di cuoio, armatura di cuoio borchiato, zaino, custodia per quadrelli da balestra, custodia per mappe o pergamene, pergamena, borsa, faretra, otre",
+  "en": "**Ability:** Dexterity\n\n**Utilize:** Add a design to a leather item (DC 10)\n\n**Craft:** Sling, Whip, Hide Armor, Leather Armor, Studded Leather Armor, Backpack, Crossbow Bolt Case, Map or Scroll Case, Parchment, Pouch, Quiver, Waterskin"
+ }
+}

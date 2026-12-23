@@ -1,0 +1,24 @@
+{
+ "id": "TLS037",
+ "slug": "tool.disguise_kit",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "other",
+  "ability": "AST006",
+  "utilizeDc": [
+   10
+  ],
+  "priceCp": 2500,
+  "weightLb": 3,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ026"
+  ]
+ },
+ "links": [
+  "OBJ026"
+ ]
+}

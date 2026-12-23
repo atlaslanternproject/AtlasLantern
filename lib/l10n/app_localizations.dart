@@ -2738,7 +2738,7 @@ abstract class AppLocalizations {
   /// No description provided for @compTypeName.
   ///
   /// In en, this message translates to:
-  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} other{{type}}}'**
+  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} other{{type}}}'**
   String compTypeName(String type);
 
   /// No description provided for @ruleAbilityName.
@@ -2774,7 +2774,7 @@ abstract class AppLocalizations {
   /// No description provided for @compItemCategory.
   ///
   /// In en, this message translates to:
-  /// **'{category, select, container{Container} light{Light and fire} consumable{Consumable} focus{Spellcasting focus} utility{Gear} camp{Clothes and camp} other{Item}}'**
+  /// **'{category, select, container{Container} light{Light and fire} consumable{Consumable} focus{Spellcasting focus} utility{Gear} camp{Clothes and camp} tool{Tool} weapon{Weapon} armor{Armor} other{Item}}'**
   String compItemCategory(String category);
 
   /// No description provided for @compItemRarity.
@@ -5824,6 +5824,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To open the site faster, the font is downloaded only when you turn it on (Settings > Accessibility). The first time you see the normal font for a moment; then it stays on the device and works without a connection too.'**
   String get faqA51;
+
+  /// No description provided for @compToolKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, artisan{Artisan’s tool} other{Other tool}}'**
+  String compToolKind(String kind);
+
+  /// No description provided for @compToolKindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool type'**
+  String get compToolKindLabel;
+
+  /// No description provided for @compToolUtilizeDc.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilize DC'**
+  String get compToolUtilizeDc;
+
+  /// No description provided for @compToolCrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Craft'**
+  String get compToolCrafts;
+
+  /// No description provided for @compToolVariantOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Variant of'**
+  String get compToolVariantOf;
+
+  /// No description provided for @compToolGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'{group, select, gaming_set{Gaming Set} musical_instrument{Musical Instrument} other{{group}}}'**
+  String compToolGroup(String group);
+
+  /// No description provided for @compWeaponGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'{group, select, simple_melee{Simple Melee Weapon} simple_ranged{Simple Ranged Weapon} martial_melee{Martial Melee Weapon} martial_ranged{Martial Ranged Weapon} other{{group}}}'**
+  String compWeaponGroup(String group);
+
+  /// No description provided for @compWeaponGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weapon type'**
+  String get compWeaponGroupLabel;
+
+  /// No description provided for @compWeaponDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage'**
+  String get compWeaponDamage;
+
+  /// No description provided for @compWeaponDamageValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{dice} ({type})'**
+  String compWeaponDamageValue(String dice, String type);
+
+  /// No description provided for @compWeaponVersatile.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-handed damage'**
+  String get compWeaponVersatile;
+
+  /// No description provided for @compWeaponProperties.
+  ///
+  /// In en, this message translates to:
+  /// **'Properties'**
+  String get compWeaponProperties;
+
+  /// No description provided for @compWeaponRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Range'**
+  String get compWeaponRange;
+
+  /// No description provided for @compWeaponRangeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{normal} (long {long})'**
+  String compWeaponRangeValue(String normal, String long);
+
+  /// No description provided for @compWeaponAmmo.
+  ///
+  /// In en, this message translates to:
+  /// **'Ammunition'**
+  String get compWeaponAmmo;
+
+  /// No description provided for @compWeaponMastery.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastery'**
+  String get compWeaponMastery;
+
+  /// No description provided for @compWeaponUsedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Weapons'**
+  String get compWeaponUsedBy;
+
+  /// No description provided for @compArmorGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'{group, select, light{Light Armor} medium{Medium Armor} heavy{Heavy Armor} shield{Shield} other{{group}}}'**
+  String compArmorGroup(String group);
+
+  /// No description provided for @compArmorGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Armor type'**
+  String get compArmorGroupLabel;
+
+  /// No description provided for @compArmorClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Armor Class (AC)'**
+  String get compArmorClass;
+
+  /// No description provided for @compArmorAcDex.
+  ///
+  /// In en, this message translates to:
+  /// **'{base} + Dex modifier'**
+  String compArmorAcDex(int base);
+
+  /// No description provided for @compArmorAcDexMax.
+  ///
+  /// In en, this message translates to:
+  /// **'{base} + Dex modifier (max {max})'**
+  String compArmorAcDexMax(int base, int max);
+
+  /// No description provided for @compArmorStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get compArmorStrength;
+
+  /// No description provided for @compArmorStealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Stealth'**
+  String get compArmorStealth;
+
+  /// No description provided for @compArmorDisadvantage.
+  ///
+  /// In en, this message translates to:
+  /// **'Disadvantage'**
+  String get compArmorDisadvantage;
+
+  /// No description provided for @compArmorDon.
+  ///
+  /// In en, this message translates to:
+  /// **'Don'**
+  String get compArmorDon;
+
+  /// No description provided for @compArmorDoff.
+  ///
+  /// In en, this message translates to:
+  /// **'Doff'**
+  String get compArmorDoff;
+
+  /// No description provided for @compArmorUtilizeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilize action'**
+  String get compArmorUtilizeAction;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

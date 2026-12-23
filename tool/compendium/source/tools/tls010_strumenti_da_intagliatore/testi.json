@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Strumenti da intagliatore",
+  "en": "Woodcarver’s Tools"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Caratteristica:** Destrezza\n\n**Utilizzo:** intagliare un motivo nel legno (CD 10)\n\n**Creazione:** randello, randello pesante, bastone ferrato, armi a distanza (eccetto pistola, moschetto e fionda), focus arcano, frecce, quadrelli, focus druidico, pennino, aghi",
+  "en": "**Ability:** Dexterity\n\n**Utilize:** Carve a pattern in wood (DC 10)\n\n**Craft:** Club, Greatclub, Quarterstaff, Ranged weapons (except Pistol, Musket, and Sling), Arcane Focus, Arrows, Bolts, Druidic Focus, Ink Pen, Needles"
+ }
+}
