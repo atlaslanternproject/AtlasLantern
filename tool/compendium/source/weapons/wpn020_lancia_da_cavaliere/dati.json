@@ -1,0 +1,33 @@
+{
+ "id": "WPN020",
+ "slug": "weapon.lance",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "martial",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d10",
+   "type": "DMG008"
+  },
+  "properties": [
+   "WPP003",
+   "WPP007",
+   "WPP009"
+  ],
+  "mastery": "WPM007",
+  "twoHandedUnlessMounted": true,
+  "priceCp": 1000,
+  "weightLb": 6,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG008",
+  "WPP003",
+  "WPP007",
+  "WPP009",
+  "WPM007"
+ ]
+}

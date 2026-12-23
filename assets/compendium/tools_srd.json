@@ -1,7 +1,7 @@
 {
  "pack": "tools",
  "source": "srd52",
- "version": 1,
+ "version": 2,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -216,7 +216,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Strumenti da conciatore",
     "en": "Leatherworker’s Tools"
@@ -237,6 +237,8 @@
     "consumable": false,
     "attunement": false,
     "crafts": [
+     "WPN014",
+     "WPN019",
      "OBJ094",
      "OBJ028",
      "OBJ027",
@@ -251,6 +253,8 @@
     "en": "**Ability:** Dexterity\n\n**Utilize:** Add a design to a leather item (DC 10)\n\n**Craft:** Sling, Whip, Hide Armor, Leather Armor, Studded Leather Armor, Backpack, Crossbow Bolt Case, Map or Scroll Case, Parchment, Pouch, Quiver, Waterskin"
    },
    "links": [
+    "WPN014",
+    "WPN019",
     "OBJ094",
     "OBJ028",
     "OBJ027",
@@ -266,7 +270,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Strumenti da fabbro",
     "en": "Smith’s Tools"
@@ -287,6 +291,30 @@
     "consumable": false,
     "attunement": false,
     "crafts": [
+     "WPN001",
+     "WPN003",
+     "WPN004",
+     "WPN005",
+     "WPN006",
+     "WPN007",
+     "WPN008",
+     "WPN015",
+     "WPN016",
+     "WPN017",
+     "WPN018",
+     "WPN020",
+     "WPN021",
+     "WPN022",
+     "WPN023",
+     "WPN024",
+     "WPN025",
+     "WPN026",
+     "WPN027",
+     "WPN028",
+     "WPN029",
+     "WPN030",
+     "WPN031",
+     "WPN032",
      "OBJ081",
      "OBJ079",
      "OBJ091",
@@ -304,6 +332,30 @@
     "en": "**Ability:** Strength\n\n**Utilize:** Pry open a door or container (DC 20)\n\n**Craft:** Any Melee weapon (except Club, Greatclub, Quarterstaff, and Whip), Medium armor (except Hide), Heavy armor, Ball Bearings, Bucket, Caltrops, Chain, Crowbar, Firearm Bullets, Grappling Hook, Iron Pot, Iron Spikes, Sling Bullets"
    },
    "links": [
+    "WPN001",
+    "WPN003",
+    "WPN004",
+    "WPN005",
+    "WPN006",
+    "WPN007",
+    "WPN008",
+    "WPN015",
+    "WPN016",
+    "WPN017",
+    "WPN018",
+    "WPN020",
+    "WPN021",
+    "WPN022",
+    "WPN023",
+    "WPN024",
+    "WPN025",
+    "WPN026",
+    "WPN027",
+    "WPN028",
+    "WPN029",
+    "WPN030",
+    "WPN031",
+    "WPN032",
     "OBJ081",
     "OBJ079",
     "OBJ091",
@@ -322,7 +374,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Strumenti da falegname",
     "en": "Carpenter’s Tools"
@@ -343,6 +395,9 @@
     "consumable": false,
     "attunement": false,
     "crafts": [
+     "WPN010",
+     "WPN009",
+     "WPN002",
      "OBJ011",
      "OBJ047",
      "OBJ078",
@@ -356,6 +411,9 @@
     "en": "**Ability:** Strength\n\n**Utilize:** Seal or pry open a door or container (DC 20)\n\n**Craft:** Club, Greatclub, Quarterstaff, Barrel, Chest, Ladder, Pole, Portable Ram, Torch"
    },
    "links": [
+    "WPN010",
+    "WPN009",
+    "WPN002",
     "OBJ011",
     "OBJ047",
     "OBJ078",
@@ -422,7 +480,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Strumenti da intagliatore",
     "en": "Woodcarver’s Tools"
@@ -443,6 +501,16 @@
     "consumable": false,
     "attunement": false,
     "crafts": [
+     "WPN010",
+     "WPN009",
+     "WPN002",
+     "WPN011",
+     "WPN012",
+     "WPN013",
+     "WPN033",
+     "WPN034",
+     "WPN035",
+     "WPN036",
      "OBJ039",
      "OBJ040",
      "OBJ041",
@@ -462,6 +530,16 @@
     "en": "**Ability:** Dexterity\n\n**Utilize:** Carve a pattern in wood (DC 10)\n\n**Craft:** Club, Greatclub, Quarterstaff, Ranged weapons (except Pistol, Musket, and Sling), Arcane Focus, Arrows, Bolts, Druidic Focus, Ink Pen, Needles"
    },
    "links": [
+    "WPN010",
+    "WPN009",
+    "WPN002",
+    "WPN011",
+    "WPN012",
+    "WPN013",
+    "WPN033",
+    "WPN034",
+    "WPN035",
+    "WPN036",
     "OBJ039",
     "OBJ040",
     "OBJ041",
@@ -482,7 +560,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Strumenti da inventore",
     "en": "Tinker’s Tools"
@@ -503,6 +581,8 @@
     "consumable": false,
     "attunement": false,
     "crafts": [
+     "WPN037",
+     "WPN038",
      "OBJ017",
      "OBJ052",
      "OBJ006",
@@ -521,6 +601,8 @@
     "en": "**Ability:** Dexterity\n\n**Utilize:** Assemble a Tiny item composed of scrap, which falls apart in 1 minute (DC 20)\n\n**Craft:** Musket, Pistol, Bell, Bullseye Lantern, Flask, Hooded Lantern, Hunting Trap, Lock, Manacles, Mirror, Shovel, Signal Whistle, Tinderbox"
    },
    "links": [
+    "WPN037",
+    "WPN038",
     "OBJ017",
     "OBJ052",
     "OBJ006",

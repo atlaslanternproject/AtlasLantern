@@ -1,0 +1,38 @@
+{
+ "id": "WPN038",
+ "slug": "weapon.pistol",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "martial",
+  "attackKind": "ranged",
+  "damage": {
+   "dice": "1d10",
+   "type": "DMG008"
+  },
+  "properties": [
+   "WPP001",
+   "WPP005",
+   "WPP006"
+  ],
+  "mastery": "WPM008",
+  "range": {
+   "normalFt": 30,
+   "longFt": 90
+  },
+  "ammo": "OBJ060",
+  "priceCp": 25000,
+  "weightLb": 3,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG008",
+  "WPP001",
+  "WPP005",
+  "WPP006",
+  "WPM008",
+  "OBJ060"
+ ]
+}

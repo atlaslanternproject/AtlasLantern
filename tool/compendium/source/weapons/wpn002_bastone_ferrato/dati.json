@@ -1,0 +1,29 @@
+{
+ "id": "WPN002",
+ "slug": "weapon.quarterstaff",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "simple",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d6",
+   "type": "DMG002"
+  },
+  "properties": [
+   "WPP010"
+  ],
+  "mastery": "WPM007",
+  "versatile": "1d8",
+  "priceCp": 20,
+  "weightLb": 4,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG002",
+  "WPP010",
+  "WPM007"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "WPN035",
+ "slug": "weapon.heavy_crossbow",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "martial",
+  "attackKind": "ranged",
+  "damage": {
+   "dice": "1d10",
+   "type": "DMG008"
+  },
+  "properties": [
+   "WPP001",
+   "WPP003",
+   "WPP005",
+   "WPP006",
+   "WPP009"
+  ],
+  "mastery": "WPM004",
+  "range": {
+   "normalFt": 100,
+   "longFt": 400
+  },
+  "ammo": "OBJ059",
+  "priceCp": 5000,
+  "weightLb": 18,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG008",
+  "WPP001",
+  "WPP003",
+  "WPP005",
+  "WPP006",
+  "WPP009",
+  "WPM004",
+  "OBJ059"
+ ]
+}

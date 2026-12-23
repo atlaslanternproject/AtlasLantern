@@ -1,0 +1,10 @@
+{
+ "id": "WPP005",
+ "slug": "weapon_property.loading",
+ "type": "weapon_property",
+ "source": "srd52",
+ "data": {
+  "code": "loading"
+ },
+ "links": []
+}

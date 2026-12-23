@@ -1,0 +1,30 @@
+{
+ "id": "WPN019",
+ "slug": "weapon.whip",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "martial",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d4",
+   "type": "DMG012"
+  },
+  "properties": [
+   "WPP002",
+   "WPP007"
+  ],
+  "mastery": "WPM006",
+  "priceCp": 200,
+  "weightLb": 3,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG012",
+  "WPP002",
+  "WPP007",
+  "WPM006"
+ ]
+}

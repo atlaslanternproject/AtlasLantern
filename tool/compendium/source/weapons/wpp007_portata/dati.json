@@ -1,0 +1,10 @@
+{
+ "id": "WPP007",
+ "slug": "weapon_property.reach",
+ "type": "weapon_property",
+ "source": "srd52",
+ "data": {
+  "code": "reach"
+ },
+ "links": []
+}

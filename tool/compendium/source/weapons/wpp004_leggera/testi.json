@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Leggera",
+  "en": "Light"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Quando il personaggio utilizza un'azione di Attacco nel suo turno per attaccare con un'arma leggera, durante lo stesso turno può sferrare un attacco extra come azione bonus. Tuttavia, deve essere eseguito con un'arma leggera diversa e non puoi sommarci il modificatore di caratteristica del personaggio, a meno che non sia di valore negativo. Per esempio, il personaggio può attaccare con una spada corta in una mano e un pugnale in un'altra utilizzando l'azione di Attacco e l'azione bonus, ma non può aggiungere il suo modificatore di Forza o Destrezza al tiro per i danni dell'azione bonus, a meno che non sia di valore negativo.",
+  "en": "When you take the Attack action on your turn and attack with a Light weapon, you can make one extra attack as a Bonus Action later on the same turn. That extra attack must be made with a different Light weapon, and you don’t add your ability modifier to the extra attack’s damage unless that modifier is negative. For example, you can attack with a Shortsword in one hand and a Dagger in the other using the Attack action and a Bonus Action, but you don’t add your Strength or Dexterity modifier to the damage roll of the Bonus Action unless that modifier is negative."
+ }
+}

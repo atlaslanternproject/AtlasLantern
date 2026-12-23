@@ -14,9 +14,9 @@
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 5,
-   "sha256": "ca764a74aab71c531bbf3bf809a9cd5a070a980acd4139cebd6f1dd8f5b9577a",
-   "entries": 80
+   "version": 6,
+   "sha256": "1db1207558eb0591668666e905cd78d92088a5ce1462452f381dbcc34b25c932",
+   "entries": 87
   },
   "spells": {
    "file": "spells_srd.json",
@@ -26,9 +26,15 @@
   },
   "tools": {
    "file": "tools_srd.json",
-   "version": 1,
-   "sha256": "e2994aa2b5c0b783fa521fb36bb1781c67c950add4f699e608747462a419c24e",
+   "version": 2,
+   "sha256": "27f7780e07053a73e938b730c7323bf2b12507d1b21c5eca08830232d95d724b",
    "entries": 37
+  },
+  "weapons": {
+   "file": "weapons_srd.json",
+   "version": 1,
+   "sha256": "cfcaaaa2eecccbe14d6df0e95ff236513e9b9206b29731d0616c79ed9b3df9f6",
+   "entries": 56
   }
  }
 }

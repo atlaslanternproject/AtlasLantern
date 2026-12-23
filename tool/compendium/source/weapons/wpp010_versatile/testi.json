@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Versatile",
+  "en": "Versatile"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Un'arma versatile può essere usata a una o due mani. Insieme alla proprietà viene visualizzato un valore del danno tra parentesi: questo è il danno inflitto dall'arma se utilizzata a due mani per eseguire un attacco in mischia.",
+  "en": "A Versatile weapon can be used with one or two hands. A damage value in parentheses appears with the property. The weapon deals that damage when used with two hands to make a melee attack."
+ }
+}

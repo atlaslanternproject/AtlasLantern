@@ -1,0 +1,30 @@
+{
+ "id": "WPN029",
+ "slug": "weapon.greatsword",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "martial",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "2d6",
+   "type": "DMG012"
+  },
+  "properties": [
+   "WPP003",
+   "WPP009"
+  ],
+  "mastery": "WPM002",
+  "priceCp": 5000,
+  "weightLb": 6,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG012",
+  "WPP003",
+  "WPP009",
+  "WPM002"
+ ]
+}

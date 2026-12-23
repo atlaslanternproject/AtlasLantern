@@ -1,0 +1,29 @@
+{
+ "id": "WPN032",
+ "slug": "weapon.war_pick",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "martial",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d8",
+   "type": "DMG008"
+  },
+  "properties": [
+   "WPP010"
+  ],
+  "mastery": "WPM005",
+  "versatile": "1d10",
+  "priceCp": 500,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG008",
+  "WPP010",
+  "WPM005"
+ ]
+}

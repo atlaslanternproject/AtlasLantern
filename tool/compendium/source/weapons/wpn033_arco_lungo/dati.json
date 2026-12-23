@@ -1,0 +1,40 @@
+{
+ "id": "WPN033",
+ "slug": "weapon.longbow",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "martial",
+  "attackKind": "ranged",
+  "damage": {
+   "dice": "1d8",
+   "type": "DMG008"
+  },
+  "properties": [
+   "WPP001",
+   "WPP003",
+   "WPP006",
+   "WPP009"
+  ],
+  "mastery": "WPM006",
+  "range": {
+   "normalFt": 150,
+   "longFt": 600
+  },
+  "ammo": "OBJ058",
+  "priceCp": 5000,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG008",
+  "WPP001",
+  "WPP003",
+  "WPP006",
+  "WPP009",
+  "WPM006",
+  "OBJ058"
+ ]
+}

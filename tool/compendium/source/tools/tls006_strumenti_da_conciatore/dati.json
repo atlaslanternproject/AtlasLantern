@@ -15,6 +15,8 @@
   "consumable": false,
   "attunement": false,
   "crafts": [
+   "WPN014",
+   "WPN019",
    "OBJ094",
    "OBJ028",
    "OBJ027",
@@ -25,6 +27,8 @@
   ]
  },
  "links": [
+  "WPN014",
+  "WPN019",
   "OBJ094",
   "OBJ028",
   "OBJ027",

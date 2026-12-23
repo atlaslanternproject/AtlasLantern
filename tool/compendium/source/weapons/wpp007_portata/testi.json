@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Portata",
+  "en": "Reach"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Aggiunge 1,5 metri alla portata del personaggio quando la usa per attaccare e per determinare la portata di possibili attacchi di opportunità.",
+  "en": "A Reach weapon adds 5 feet to your reach when you attack with it, as well as when determining your reach for Opportunity Attacks with it."
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "WPN013",
+ "slug": "weapon.dart",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "simple",
+  "attackKind": "ranged",
+  "damage": {
+   "dice": "1d4",
+   "type": "DMG008"
+  },
+  "properties": [
+   "WPP002",
+   "WPP006",
+   "WPP008"
+  ],
+  "mastery": "WPM008",
+  "range": {
+   "normalFt": 20,
+   "longFt": 60
+  },
+  "priceCp": 5,
+  "weightLb": 0.25,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG008",
+  "WPP002",
+  "WPP006",
+  "WPP008",
+  "WPM008"
+ ]
+}

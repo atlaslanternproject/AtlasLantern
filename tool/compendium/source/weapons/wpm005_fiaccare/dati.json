@@ -1,0 +1,10 @@
+{
+ "id": "WPM005",
+ "slug": "weapon_mastery.sap",
+ "type": "weapon_mastery",
+ "source": "srd52",
+ "data": {
+  "code": "sap"
+ },
+ "links": []
+}

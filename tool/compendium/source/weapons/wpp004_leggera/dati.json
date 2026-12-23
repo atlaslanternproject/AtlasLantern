@@ -1,0 +1,10 @@
+{
+ "id": "WPP004",
+ "slug": "weapon_property.light",
+ "type": "weapon_property",
+ "source": "srd52",
+ "data": {
+  "code": "light"
+ },
+ "links": []
+}

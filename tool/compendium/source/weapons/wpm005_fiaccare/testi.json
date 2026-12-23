@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Fiaccare",
+  "en": "Sap"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Se il personaggio colpisce una creatura con quest'arma, la creatura avrà svantaggio al prossimo tiro per colpire prima dell'inizio del prossimo turno del personaggio.",
+  "en": "If you hit a creature with this weapon, that creature has Disadvantage on its next attack roll before the start of your next turn."
+ }
+}

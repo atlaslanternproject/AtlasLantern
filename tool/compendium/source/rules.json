@@ -1884,6 +1884,167 @@
    "text": {
     "it": "**Regola.** Si usa la caratteristica dello strumento. Con la competenza nello strumento si aggiunge il bonus di competenza; se si è competenti anche nell'abilità usata nella stessa prova, si ha vantaggio. La CD è negli usi dello strumento (Utilizzo).\n\n**Esempio.** Destrezza +3, competente in Arnesi da scasso, livello 1 → +5; competente anche in Rapidità di mano → +5 con vantaggio."
    }
+  },
+  {
+   "id": "REG039",
+   "slug": "rule.caratteristica_arma",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Caratteristica di un attacco con un'arma",
+    "en": "Weapon attack ability"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "equipaggiamento",
+    "file": "reg039_caratteristica_arma",
+    "page": 89,
+    "test": "test/rules/equipaggiamento/reg039_caratteristica_arma_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Arma da mischia → Forza; arma a distanza → Destrezza; arma accurata → Forza o Destrezza a scelta, la stessa per tiro per colpire e danni; un'arma da mischia lanciata usa la caratteristica della mischia.\n\n**Esempio.** Pugnale con FOR +1 e DES +3 → Destrezza +3 (consigliata la più alta, chi gioca può scegliere l'altra)."
+   }
+  },
+  {
+   "id": "REG040",
+   "slug": "rule.danni_arma",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Danni di un'arma",
+    "en": "Weapon damage"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "equipaggiamento",
+    "file": "reg040_danni_arma",
+    "page": 89,
+    "test": "test/rules/equipaggiamento/reg040_danni_arma_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Dado dell'arma + modificatore usato per colpire. Arma versatile a due mani in mischia → dado tra parentesi. Attacco extra di un'arma leggera o di Doppio fendente → il modificatore non si somma, a meno che sia negativo.\n\n**Esempio.** Spada lunga a due mani, FOR +3 → 1d10 + 3; Pugnale come attacco extra, DES +3 → 1d4; con FOR −1 → 1d4 − 1."
+   }
+  },
+  {
+   "id": "REG041",
+   "slug": "rule.arma_pesante",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Arma pesante",
+    "en": "Heavy weapon"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "equipaggiamento",
+    "file": "reg041_arma_pesante",
+    "page": 89,
+    "test": "test/rules/equipaggiamento/reg041_arma_pesante_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Svantaggio ai tiri per colpire con un'arma pesante da mischia se la Forza è inferiore a 13, o a distanza se la Destrezza è inferiore a 13 (punteggi).\n\n**Esempio.** Spadone con Forza 12 → svantaggio; con Forza 13 → tiro normale."
+   }
+  },
+  {
+   "id": "REG042",
+   "slug": "rule.gittata",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Gittata di un'arma",
+    "en": "Weapon range"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "equipaggiamento",
+    "file": "reg042_gittata",
+    "page": 90,
+    "test": "test/rules/equipaggiamento/reg042_gittata_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Entro la gittata normale → tiro normale; tra normale e lunga → svantaggio; oltre la lunga → non si può attaccare.\n\n**Esempio.** Arco corto 24/96 m: bersaglio a 18 m → normale; a 30 m → svantaggio; a 120 m → no."
+   }
+  },
+  {
+   "id": "REG043",
+   "slug": "rule.munizioni",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Munizioni e recupero",
+    "en": "Ammunition and recovery"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "equipaggiamento",
+    "file": "reg043_munizioni",
+    "page": 89,
+    "test": "test/rules/equipaggiamento/reg043_munizioni_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Ogni attacco consuma una munizione; senza munizioni non si tira. Dopo un combattimento, spendendo 1 minuto si recupera metà delle munizioni usate (per difetto); le altre sono perse.\n\n**Esempio.** 20 frecce, 7 tiri → 13; dopo 1 minuto se ne recuperano 3 → 16."
+   }
+  },
+  {
+   "id": "REG044",
+   "slug": "rule.ricarica",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Ricarica",
+    "en": "Loading"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "equipaggiamento",
+    "file": "reg044_ricarica",
+    "page": 90,
+    "test": "test/rules/equipaggiamento/reg044_ricarica_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Con un'arma con la proprietà ricarica si scaglia una sola munizione per azione, azione bonus o reazione, qualunque sia il numero di attacchi.\n\n**Esempio.** Due attacchi con l'azione di Attacco e una Balestra leggera → un solo tiro."
+   }
+  },
+  {
+   "id": "REG045",
+   "slug": "rule.padronanze",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Proprietà di padronanza",
+    "en": "Weapon mastery properties"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "equipaggiamento",
+    "file": "reg045_padronanze",
+    "page": 90,
+    "test": "test/rules/equipaggiamento/reg045_padronanze_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Solo con un privilegio come Padronanza d'armi. Colpo di striscio: se si manca, danni pari al modificatore usato (0 se non è positivo). Rovesciamento: TS Costituzione con CD 8 + modificatore + competenza, se fallito prono. Spinta: fino a 3 m, creature Grandi o più piccole. Lentezza: velocità −3 m, non si somma. Doppio fendente e Graffio: un solo attacco in più per turno.\n\n**Esempio.** Rovesciamento con FOR +3 e competenza +2 → CD 13."
+   }
   }
  ]
 }

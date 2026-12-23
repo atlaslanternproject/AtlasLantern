@@ -1,0 +1,2105 @@
+{
+ "pack": "weapons",
+ "source": "srd52",
+ "version": 1,
+ "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+ "entries": [
+  {
+   "id": "WPM001",
+   "slug": "weapon_mastery.cleave",
+   "type": "weapon_mastery",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Doppio fendente",
+    "en": "Cleave"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "cleave"
+   },
+   "text": {
+    "it": "Se il personaggio colpisce una creatura con un tiro per colpire in mischia usando quest'arma, può effettuarne un altro con la stessa arma contro un altro bersaglio entro 1,5 metri dal primo che sia a portata. Se il colpo va a segno, la seconda creatura subisce i danni inferti dall'arma, ma non puoi aggiungere il modificatore di caratteristica del personaggio al danno a meno che questo non sia di valore negativo. L'attacco extra può essere eseguito solo una volta per turno.",
+    "en": "If you hit a creature with a melee attack roll using this weapon, you can make a melee attack roll with the weapon against a second creature within 5 feet of the first that is also within your reach. On a hit, the second creature takes the weapon’s damage, but don’t add your ability modifier to that damage unless that modifier is negative. You can make this extra attack only once per turn."
+   },
+   "links": []
+  },
+  {
+   "id": "WPM002",
+   "slug": "weapon_mastery.graze",
+   "type": "weapon_mastery",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Colpo di striscio",
+    "en": "Graze"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "graze"
+   },
+   "text": {
+    "it": "Se il tiro per colpire con quest'arma non va a segno contro una creatura, il personaggio può infliggere una quantità di danni alla creatura pari al modificatore di caratteristica utilizzato per il tiro per colpire. Il danno è della stessa tipologia dell'arma e può essere aumentato solo incrementando il modificatore di caratteristica.",
+    "en": "If your attack roll with this weapon misses a creature, you can deal damage to that creature equal to the ability modifier you used to make the attack roll. This damage is the same type dealt by the weapon, and the damage can be increased only by increasing the ability modifier."
+   },
+   "links": []
+  },
+  {
+   "id": "WPM003",
+   "slug": "weapon_mastery.nick",
+   "type": "weapon_mastery",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Graffio",
+    "en": "Nick"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "nick"
+   },
+   "text": {
+    "it": "Quando il personaggio effettua l'attacco extra della proprietà leggera, può renderlo parte dell'azione di Attacco invece che dell'azione bonus. L'attacco extra può essere eseguito solo una volta per turno.",
+    "en": "When you make the extra attack of the Light property, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn."
+   },
+   "links": []
+  },
+  {
+   "id": "WPM004",
+   "slug": "weapon_mastery.push",
+   "type": "weapon_mastery",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Spinta",
+    "en": "Push"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "push"
+   },
+   "text": {
+    "it": "Se il personaggio colpisce una creatura con quest'arma, può spingerla via da sé di almeno 3 metri se è di taglia Grande o inferiore.",
+    "en": "If you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller."
+   },
+   "links": []
+  },
+  {
+   "id": "WPM005",
+   "slug": "weapon_mastery.sap",
+   "type": "weapon_mastery",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Fiaccare",
+    "en": "Sap"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "sap"
+   },
+   "text": {
+    "it": "Se il personaggio colpisce una creatura con quest'arma, la creatura avrà svantaggio al prossimo tiro per colpire prima dell'inizio del prossimo turno del personaggio.",
+    "en": "If you hit a creature with this weapon, that creature has Disadvantage on its next attack roll before the start of your next turn."
+   },
+   "links": []
+  },
+  {
+   "id": "WPM006",
+   "slug": "weapon_mastery.slow",
+   "type": "weapon_mastery",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Lentezza",
+    "en": "Slow"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "slow"
+   },
+   "text": {
+    "it": "Se il personaggio colpisce una creatura con quest'arma e le infligge dei danni, può ridurne la velocità di 3 metri fino all'inizio del turno successivo del personaggio. Se la creatura viene colpita più di una volta da armi con questa proprietà, la riduzione di velocità non supera i 3 metri.",
+    "en": "If you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn’t exceed 10 feet."
+   },
+   "links": []
+  },
+  {
+   "id": "WPM007",
+   "slug": "weapon_mastery.topple",
+   "type": "weapon_mastery",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Rovesciamento",
+    "en": "Topple"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "topple"
+   },
+   "text": {
+    "it": "Se il personaggio colpisce una creatura con quest'arma, può costringerla a effettuare un tiro salvezza su Costituzione (CD 8 più il modificatore di caratteristica utilizzato per il tiro per colpire e il bonus di competenza del personaggio). Se lo fallisce, cade a terra prona.",
+    "en": "If you hit a creature with this weapon, you can force the creature to make a Constitution saving throw (DC 8 plus the ability modifier used to make the attack roll and your Proficiency Bonus). On a failed save, the creature has the Prone condition."
+   },
+   "links": []
+  },
+  {
+   "id": "WPM008",
+   "slug": "weapon_mastery.vex",
+   "type": "weapon_mastery",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Vessazione",
+    "en": "Vex"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "vex"
+   },
+   "text": {
+    "it": "Se il personaggio colpisce una creatura con quest'arma e le infligge dei danni, avrà vantaggio al prossimo tiro per colpire eseguito contro la creatura prima del termine del proprio turno successivo.",
+    "en": "If you hit a creature with this weapon and deal damage to the creature, you have Advantage on your next attack roll against that creature before the end of your next turn."
+   },
+   "links": []
+  },
+  {
+   "id": "WPN001",
+   "slug": "weapon.handaxe",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Ascia",
+    "en": "Handaxe"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "simple",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d6",
+     "type": "DMG012"
+    },
+    "properties": [
+     "WPP004",
+     "WPP006",
+     "WPP008"
+    ],
+    "mastery": "WPM008",
+    "range": {
+     "normalFt": 20,
+     "longFt": 60
+    },
+    "priceCp": 500,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG012",
+    "WPP004",
+    "WPP006",
+    "WPP008",
+    "WPM008"
+   ]
+  },
+  {
+   "id": "WPN002",
+   "slug": "weapon.quarterstaff",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Bastone ferrato",
+    "en": "Quarterstaff"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "simple",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d6",
+     "type": "DMG002"
+    },
+    "properties": [
+     "WPP010"
+    ],
+    "mastery": "WPM007",
+    "versatile": "1d8",
+    "priceCp": 20,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG002",
+    "WPP010",
+    "WPM007"
+   ]
+  },
+  {
+   "id": "WPN003",
+   "slug": "weapon.sickle",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Falcetto",
+    "en": "Sickle"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "simple",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d4",
+     "type": "DMG012"
+    },
+    "properties": [
+     "WPP004"
+    ],
+    "mastery": "WPM003",
+    "priceCp": 100,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG012",
+    "WPP004",
+    "WPM003"
+   ]
+  },
+  {
+   "id": "WPN004",
+   "slug": "weapon.javelin",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Giavellotto",
+    "en": "Javelin"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "simple",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d6",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP006",
+     "WPP008"
+    ],
+    "mastery": "WPM006",
+    "range": {
+     "normalFt": 30,
+     "longFt": 120
+    },
+    "priceCp": 50,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP006",
+    "WPP008",
+    "WPM006"
+   ]
+  },
+  {
+   "id": "WPN005",
+   "slug": "weapon.spear",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Lancia",
+    "en": "Spear"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "simple",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d6",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP006",
+     "WPP008",
+     "WPP010"
+    ],
+    "mastery": "WPM005",
+    "versatile": "1d8",
+    "range": {
+     "normalFt": 20,
+     "longFt": 60
+    },
+    "priceCp": 100,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP006",
+    "WPP008",
+    "WPP010",
+    "WPM005"
+   ]
+  },
+  {
+   "id": "WPN006",
+   "slug": "weapon.light_hammer",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Martello leggero",
+    "en": "Light Hammer"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "simple",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d4",
+     "type": "DMG002"
+    },
+    "properties": [
+     "WPP004",
+     "WPP006",
+     "WPP008"
+    ],
+    "mastery": "WPM003",
+    "range": {
+     "normalFt": 20,
+     "longFt": 60
+    },
+    "priceCp": 200,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG002",
+    "WPP004",
+    "WPP006",
+    "WPP008",
+    "WPM003"
+   ]
+  },
+  {
+   "id": "WPN007",
+   "slug": "weapon.mace",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Mazza",
+    "en": "Mace"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "simple",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d6",
+     "type": "DMG002"
+    },
+    "properties": [],
+    "mastery": "WPM005",
+    "priceCp": 500,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG002",
+    "WPM005"
+   ]
+  },
+  {
+   "id": "WPN008",
+   "slug": "weapon.dagger",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Pugnale",
+    "en": "Dagger"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "simple",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d4",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP002",
+     "WPP004",
+     "WPP006",
+     "WPP008"
+    ],
+    "mastery": "WPM003",
+    "range": {
+     "normalFt": 20,
+     "longFt": 60
+    },
+    "priceCp": 200,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP002",
+    "WPP004",
+    "WPP006",
+    "WPP008",
+    "WPM003"
+   ]
+  },
+  {
+   "id": "WPN009",
+   "slug": "weapon.greatclub",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Randello pesante",
+    "en": "Greatclub"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "simple",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d8",
+     "type": "DMG002"
+    },
+    "properties": [
+     "WPP009"
+    ],
+    "mastery": "WPM004",
+    "priceCp": 20,
+    "weightLb": 10,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG002",
+    "WPP009",
+    "WPM004"
+   ]
+  },
+  {
+   "id": "WPN010",
+   "slug": "weapon.club",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Randello",
+    "en": "Club"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "simple",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d4",
+     "type": "DMG002"
+    },
+    "properties": [
+     "WPP004"
+    ],
+    "mastery": "WPM006",
+    "priceCp": 10,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG002",
+    "WPP004",
+    "WPM006"
+   ]
+  },
+  {
+   "id": "WPN011",
+   "slug": "weapon.shortbow",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Arco corto",
+    "en": "Shortbow"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "simple",
+    "attackKind": "ranged",
+    "damage": {
+     "dice": "1d6",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP001",
+     "WPP006",
+     "WPP009"
+    ],
+    "mastery": "WPM008",
+    "range": {
+     "normalFt": 80,
+     "longFt": 320
+    },
+    "ammo": "OBJ058",
+    "priceCp": 2500,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP001",
+    "WPP006",
+    "WPP009",
+    "WPM008",
+    "OBJ058"
+   ]
+  },
+  {
+   "id": "WPN012",
+   "slug": "weapon.light_crossbow",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Balestra leggera",
+    "en": "Light Crossbow"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "simple",
+    "attackKind": "ranged",
+    "damage": {
+     "dice": "1d8",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP001",
+     "WPP005",
+     "WPP006",
+     "WPP009"
+    ],
+    "mastery": "WPM006",
+    "range": {
+     "normalFt": 80,
+     "longFt": 320
+    },
+    "ammo": "OBJ059",
+    "priceCp": 2500,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP001",
+    "WPP005",
+    "WPP006",
+    "WPP009",
+    "WPM006",
+    "OBJ059"
+   ]
+  },
+  {
+   "id": "WPN013",
+   "slug": "weapon.dart",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dardo",
+    "en": "Dart"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "simple",
+    "attackKind": "ranged",
+    "damage": {
+     "dice": "1d4",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP002",
+     "WPP006",
+     "WPP008"
+    ],
+    "mastery": "WPM008",
+    "range": {
+     "normalFt": 20,
+     "longFt": 60
+    },
+    "priceCp": 5,
+    "weightLb": 0.25,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP002",
+    "WPP006",
+    "WPP008",
+    "WPM008"
+   ]
+  },
+  {
+   "id": "WPN014",
+   "slug": "weapon.sling",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Fionda",
+    "en": "Sling"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "simple",
+    "attackKind": "ranged",
+    "damage": {
+     "dice": "1d4",
+     "type": "DMG002"
+    },
+    "properties": [
+     "WPP001",
+     "WPP006"
+    ],
+    "mastery": "WPM006",
+    "range": {
+     "normalFt": 30,
+     "longFt": 120
+    },
+    "ammo": "OBJ061",
+    "priceCp": 10,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG002",
+    "WPP001",
+    "WPP006",
+    "WPM006",
+    "OBJ061"
+   ]
+  },
+  {
+   "id": "WPN015",
+   "slug": "weapon.halberd",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Alabarda",
+    "en": "Halberd"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d10",
+     "type": "DMG012"
+    },
+    "properties": [
+     "WPP003",
+     "WPP007",
+     "WPP009"
+    ],
+    "mastery": "WPM001",
+    "priceCp": 2000,
+    "weightLb": 6,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG012",
+    "WPP003",
+    "WPP007",
+    "WPP009",
+    "WPM001"
+   ]
+  },
+  {
+   "id": "WPN016",
+   "slug": "weapon.greataxe",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Ascia bipenne",
+    "en": "Greataxe"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d12",
+     "type": "DMG012"
+    },
+    "properties": [
+     "WPP003",
+     "WPP009"
+    ],
+    "mastery": "WPM001",
+    "priceCp": 3000,
+    "weightLb": 7,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG012",
+    "WPP003",
+    "WPP009",
+    "WPM001"
+   ]
+  },
+  {
+   "id": "WPN017",
+   "slug": "weapon.battleaxe",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Ascia da battaglia",
+    "en": "Battleaxe"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d8",
+     "type": "DMG012"
+    },
+    "properties": [
+     "WPP010"
+    ],
+    "mastery": "WPM007",
+    "versatile": "1d10",
+    "priceCp": 1000,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG012",
+    "WPP010",
+    "WPM007"
+   ]
+  },
+  {
+   "id": "WPN018",
+   "slug": "weapon.glaive",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Falcione",
+    "en": "Glaive"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d10",
+     "type": "DMG012"
+    },
+    "properties": [
+     "WPP003",
+     "WPP007",
+     "WPP009"
+    ],
+    "mastery": "WPM002",
+    "priceCp": 2000,
+    "weightLb": 6,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG012",
+    "WPP003",
+    "WPP007",
+    "WPP009",
+    "WPM002"
+   ]
+  },
+  {
+   "id": "WPN019",
+   "slug": "weapon.whip",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Frusta",
+    "en": "Whip"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d4",
+     "type": "DMG012"
+    },
+    "properties": [
+     "WPP002",
+     "WPP007"
+    ],
+    "mastery": "WPM006",
+    "priceCp": 200,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG012",
+    "WPP002",
+    "WPP007",
+    "WPM006"
+   ]
+  },
+  {
+   "id": "WPN020",
+   "slug": "weapon.lance",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Lancia da cavaliere",
+    "en": "Lance"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d10",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP003",
+     "WPP007",
+     "WPP009"
+    ],
+    "mastery": "WPM007",
+    "twoHandedUnlessMounted": true,
+    "priceCp": 1000,
+    "weightLb": 6,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP003",
+    "WPP007",
+    "WPP009",
+    "WPM007"
+   ]
+  },
+  {
+   "id": "WPN021",
+   "slug": "weapon.maul",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Maglio",
+    "en": "Maul"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "2d6",
+     "type": "DMG002"
+    },
+    "properties": [
+     "WPP003",
+     "WPP009"
+    ],
+    "mastery": "WPM007",
+    "priceCp": 1000,
+    "weightLb": 10,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG002",
+    "WPP003",
+    "WPP009",
+    "WPM007"
+   ]
+  },
+  {
+   "id": "WPN022",
+   "slug": "weapon.warhammer",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Martello da guerra",
+    "en": "Warhammer"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d8",
+     "type": "DMG002"
+    },
+    "properties": [
+     "WPP010"
+    ],
+    "mastery": "WPM004",
+    "versatile": "1d10",
+    "priceCp": 1500,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG002",
+    "WPP010",
+    "WPM004"
+   ]
+  },
+  {
+   "id": "WPN023",
+   "slug": "weapon.morningstar",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Mazza chiodata",
+    "en": "Morningstar"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d8",
+     "type": "DMG008"
+    },
+    "properties": [],
+    "mastery": "WPM005",
+    "priceCp": 1500,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPM005"
+   ]
+  },
+  {
+   "id": "WPN024",
+   "slug": "weapon.flail",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Mazzafrusto",
+    "en": "Flail"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d8",
+     "type": "DMG002"
+    },
+    "properties": [],
+    "mastery": "WPM005",
+    "priceCp": 1000,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG002",
+    "WPM005"
+   ]
+  },
+  {
+   "id": "WPN025",
+   "slug": "weapon.pike",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Picca",
+    "en": "Pike"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d10",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP003",
+     "WPP007",
+     "WPP009"
+    ],
+    "mastery": "WPM004",
+    "priceCp": 500,
+    "weightLb": 18,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP003",
+    "WPP007",
+    "WPP009",
+    "WPM004"
+   ]
+  },
+  {
+   "id": "WPN026",
+   "slug": "weapon.scimitar",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Scimitarra",
+    "en": "Scimitar"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d6",
+     "type": "DMG012"
+    },
+    "properties": [
+     "WPP002",
+     "WPP004"
+    ],
+    "mastery": "WPM003",
+    "priceCp": 2500,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG012",
+    "WPP002",
+    "WPP004",
+    "WPM003"
+   ]
+  },
+  {
+   "id": "WPN027",
+   "slug": "weapon.shortsword",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Spada corta",
+    "en": "Shortsword"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d6",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP002",
+     "WPP004"
+    ],
+    "mastery": "WPM008",
+    "priceCp": 1000,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP002",
+    "WPP004",
+    "WPM008"
+   ]
+  },
+  {
+   "id": "WPN028",
+   "slug": "weapon.longsword",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Spada lunga",
+    "en": "Longsword"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d8",
+     "type": "DMG012"
+    },
+    "properties": [
+     "WPP010"
+    ],
+    "mastery": "WPM005",
+    "versatile": "1d10",
+    "priceCp": 1500,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG012",
+    "WPP010",
+    "WPM005"
+   ]
+  },
+  {
+   "id": "WPN029",
+   "slug": "weapon.greatsword",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Spadone",
+    "en": "Greatsword"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "2d6",
+     "type": "DMG012"
+    },
+    "properties": [
+     "WPP003",
+     "WPP009"
+    ],
+    "mastery": "WPM002",
+    "priceCp": 5000,
+    "weightLb": 6,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG012",
+    "WPP003",
+    "WPP009",
+    "WPM002"
+   ]
+  },
+  {
+   "id": "WPN030",
+   "slug": "weapon.rapier",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Stocco",
+    "en": "Rapier"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d8",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP002"
+    ],
+    "mastery": "WPM008",
+    "priceCp": 2500,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP002",
+    "WPM008"
+   ]
+  },
+  {
+   "id": "WPN031",
+   "slug": "weapon.trident",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Tridente",
+    "en": "Trident"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d8",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP006",
+     "WPP008",
+     "WPP010"
+    ],
+    "mastery": "WPM007",
+    "versatile": "1d10",
+    "range": {
+     "normalFt": 20,
+     "longFt": 60
+    },
+    "priceCp": 500,
+    "weightLb": 4,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP006",
+    "WPP008",
+    "WPP010",
+    "WPM007"
+   ]
+  },
+  {
+   "id": "WPN032",
+   "slug": "weapon.war_pick",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Piccone da guerra",
+    "en": "War Pick"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "melee",
+    "damage": {
+     "dice": "1d8",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP010"
+    ],
+    "mastery": "WPM005",
+    "versatile": "1d10",
+    "priceCp": 500,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP010",
+    "WPM005"
+   ]
+  },
+  {
+   "id": "WPN033",
+   "slug": "weapon.longbow",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Arco lungo",
+    "en": "Longbow"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "ranged",
+    "damage": {
+     "dice": "1d8",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP001",
+     "WPP003",
+     "WPP006",
+     "WPP009"
+    ],
+    "mastery": "WPM006",
+    "range": {
+     "normalFt": 150,
+     "longFt": 600
+    },
+    "ammo": "OBJ058",
+    "priceCp": 5000,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP001",
+    "WPP003",
+    "WPP006",
+    "WPP009",
+    "WPM006",
+    "OBJ058"
+   ]
+  },
+  {
+   "id": "WPN034",
+   "slug": "weapon.hand_crossbow",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Balestra a mano",
+    "en": "Hand Crossbow"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "ranged",
+    "damage": {
+     "dice": "1d6",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP001",
+     "WPP004",
+     "WPP005",
+     "WPP006"
+    ],
+    "mastery": "WPM008",
+    "range": {
+     "normalFt": 30,
+     "longFt": 120
+    },
+    "ammo": "OBJ059",
+    "priceCp": 7500,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP001",
+    "WPP004",
+    "WPP005",
+    "WPP006",
+    "WPM008",
+    "OBJ059"
+   ]
+  },
+  {
+   "id": "WPN035",
+   "slug": "weapon.heavy_crossbow",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Balestra pesante",
+    "en": "Heavy Crossbow"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "ranged",
+    "damage": {
+     "dice": "1d10",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP001",
+     "WPP003",
+     "WPP005",
+     "WPP006",
+     "WPP009"
+    ],
+    "mastery": "WPM004",
+    "range": {
+     "normalFt": 100,
+     "longFt": 400
+    },
+    "ammo": "OBJ059",
+    "priceCp": 5000,
+    "weightLb": 18,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP001",
+    "WPP003",
+    "WPP005",
+    "WPP006",
+    "WPP009",
+    "WPM004",
+    "OBJ059"
+   ]
+  },
+  {
+   "id": "WPN036",
+   "slug": "weapon.blowgun",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Cerbottana",
+    "en": "Blowgun"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "ranged",
+    "damage": {
+     "dice": "1",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP001",
+     "WPP005",
+     "WPP006"
+    ],
+    "mastery": "WPM008",
+    "range": {
+     "normalFt": 25,
+     "longFt": 100
+    },
+    "ammo": "OBJ062",
+    "priceCp": 1000,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP001",
+    "WPP005",
+    "WPP006",
+    "WPM008",
+    "OBJ062"
+   ]
+  },
+  {
+   "id": "WPN037",
+   "slug": "weapon.musket",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Moschetto",
+    "en": "Musket"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "ranged",
+    "damage": {
+     "dice": "1d12",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP001",
+     "WPP005",
+     "WPP006",
+     "WPP009"
+    ],
+    "mastery": "WPM006",
+    "range": {
+     "normalFt": 40,
+     "longFt": 120
+    },
+    "ammo": "OBJ060",
+    "priceCp": 50000,
+    "weightLb": 10,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP001",
+    "WPP005",
+    "WPP006",
+    "WPP009",
+    "WPM006",
+    "OBJ060"
+   ]
+  },
+  {
+   "id": "WPN038",
+   "slug": "weapon.pistol",
+   "type": "weapon",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Pistola",
+    "en": "Pistol"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "weapon",
+    "weaponCategory": "martial",
+    "attackKind": "ranged",
+    "damage": {
+     "dice": "1d10",
+     "type": "DMG008"
+    },
+    "properties": [
+     "WPP001",
+     "WPP005",
+     "WPP006"
+    ],
+    "mastery": "WPM008",
+    "range": {
+     "normalFt": 30,
+     "longFt": 90
+    },
+    "ammo": "OBJ060",
+    "priceCp": 25000,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": [
+    "DMG008",
+    "WPP001",
+    "WPP005",
+    "WPP006",
+    "WPM008",
+    "OBJ060"
+   ]
+  },
+  {
+   "id": "WPP001",
+   "slug": "weapon_property.ammunition",
+   "type": "weapon_property",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Munizioni",
+    "en": "Ammunition"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "ammunition"
+   },
+   "text": {
+    "it": "Il personaggio può effettuare un attacco a distanza usando un'arma dotata della proprietà Munizioni solo se possiede delle munizioni da utilizzare. La tipologia di munizioni richiesta è specificata insieme alla gittata dell'arma. Ogni attacco consuma una certa quantità di munizioni. Estrarre la munizione è considerato parte dell'attacco (il personaggio ha bisogno di una mano libera per caricare un'arma a una mano). Dopo un combattimento, il personaggio può impiegare 1 minuto per recuperare metà delle munizioni (arrotondate per difetto) utilizzate nel combattimento. Il resto è considerato irrecuperabile.",
+    "en": "You can use a weapon that has the Ammunition property to make a ranged attack only if you have ammunition to fire from it. The type of ammunition required is specified with the weapon’s range. Each attack expends one piece of ammunition. Drawing the ammunition is part of the attack (you need a free hand to load a one-handed weapon). After a fight, you can spend 1 minute to recover half the ammunition (round down) you used in the fight; the rest is lost."
+   },
+   "links": []
+  },
+  {
+   "id": "WPP002",
+   "slug": "weapon_property.finesse",
+   "type": "weapon_property",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Accurata",
+    "en": "Finesse"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "finesse"
+   },
+   "text": {
+    "it": "Quando un personaggio effettua un attacco con un'arma accurata, può scegliere se usare il modificatore di Forza o di Destrezza per il tiro per colpire e il tiro per i danni. Deve usare lo stesso modificatore per entrambi i tiri.",
+    "en": "When making an attack with a Finesse weapon, use your choice of your Strength or Dexterity modifier for the attack and damage rolls. You must use the same modifier for both rolls."
+   },
+   "links": []
+  },
+  {
+   "id": "WPP003",
+   "slug": "weapon_property.heavy",
+   "type": "weapon_property",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Pesante",
+    "en": "Heavy"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "heavy"
+   },
+   "text": {
+    "it": "Il personaggio ha svantaggio ai tiri per colpire se utilizza un'arma pesante da mischia e il suo punteggio di Forza è inferiore a 13 o se usa un'arma pesante a distanza e il suo punteggio di Destrezza è inferiore a 13.",
+    "en": "You have Disadvantage on attack rolls with a Heavy weapon if it’s a Melee weapon and your Strength score isn’t at least 13 or if it’s a Ranged weapon and your Dexterity score isn’t at least 13."
+   },
+   "links": []
+  },
+  {
+   "id": "WPP004",
+   "slug": "weapon_property.light",
+   "type": "weapon_property",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Leggera",
+    "en": "Light"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "light"
+   },
+   "text": {
+    "it": "Quando il personaggio utilizza un'azione di Attacco nel suo turno per attaccare con un'arma leggera, durante lo stesso turno può sferrare un attacco extra come azione bonus. Tuttavia, deve essere eseguito con un'arma leggera diversa e non puoi sommarci il modificatore di caratteristica del personaggio, a meno che non sia di valore negativo. Per esempio, il personaggio può attaccare con una spada corta in una mano e un pugnale in un'altra utilizzando l'azione di Attacco e l'azione bonus, ma non può aggiungere il suo modificatore di Forza o Destrezza al tiro per i danni dell'azione bonus, a meno che non sia di valore negativo.",
+    "en": "When you take the Attack action on your turn and attack with a Light weapon, you can make one extra attack as a Bonus Action later on the same turn. That extra attack must be made with a different Light weapon, and you don’t add your ability modifier to the extra attack’s damage unless that modifier is negative. For example, you can attack with a Shortsword in one hand and a Dagger in the other using the Attack action and a Bonus Action, but you don’t add your Strength or Dexterity modifier to the damage roll of the Bonus Action unless that modifier is negative."
+   },
+   "links": []
+  },
+  {
+   "id": "WPP005",
+   "slug": "weapon_property.loading",
+   "type": "weapon_property",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Ricarica",
+    "en": "Loading"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "loading"
+   },
+   "text": {
+    "it": "Il personaggio può scagliare una sola munizione da un'arma con la proprietà ricarica quando usa un'azione, un'azione bonus o una reazione per fare fuoco, a prescindere dal numero di attacchi che potrebbe normalmente effettuare.",
+    "en": "You can fire only one piece of ammunition from a Loading weapon when you use an action, a Bonus Action, or a Reaction to fire it, regardless of the number of attacks you can normally make."
+   },
+   "links": []
+  },
+  {
+   "id": "WPP006",
+   "slug": "weapon_property.range",
+   "type": "weapon_property",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Gittata",
+    "en": "Range"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "range"
+   },
+   "text": {
+    "it": "Un'arma a distanza presenta una gittata scritta tra parentesi dopo la proprietà munizioni o lancio. La gittata riporta due numeri. Il primo è la gittata normale dell'arma in metri, il secondo è la gittata lunga dell'arma. Quando un personaggio attacca un bersaglio oltre la gittata normale, subisce svantaggio al tiro per colpire. Non è possibile attaccare un bersaglio oltre la gittata lunga.",
+    "en": "A Range weapon has a range in parentheses after the Ammunition or Thrown property. The range lists two numbers. The first is the weapon’s normal range in feet, and the second is the weapon’s long range. When attacking a target beyond normal range, you have Disadvantage on the attack roll. You can’t attack a target beyond the long range."
+   },
+   "links": []
+  },
+  {
+   "id": "WPP007",
+   "slug": "weapon_property.reach",
+   "type": "weapon_property",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Portata",
+    "en": "Reach"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "reach"
+   },
+   "text": {
+    "it": "Aggiunge 1,5 metri alla portata del personaggio quando la usa per attaccare e per determinare la portata di possibili attacchi di opportunità.",
+    "en": "A Reach weapon adds 5 feet to your reach when you attack with it, as well as when determining your reach for Opportunity Attacks with it."
+   },
+   "links": []
+  },
+  {
+   "id": "WPP008",
+   "slug": "weapon_property.thrown",
+   "type": "weapon_property",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Lancio",
+    "en": "Thrown"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "thrown"
+   },
+   "text": {
+    "it": "Se un'arma possiede la proprietà da lancio, il personaggio può lanciarla per effettuare un attacco a distanza ed estrarla come parte dell'attacco. Se è un'arma da mischia, il personaggio applica al tiro per colpire e al tiro per i danni lo stesso modificatore di caratteristica che userebbe per un attacco in mischia effettuato con quell'arma.",
+    "en": "If a weapon has the Thrown property, you can throw the weapon to make a ranged attack, and you can draw that weapon as part of the attack. If the weapon is a Melee weapon, use the same ability modifier for the attack and damage rolls that you use for a melee attack with that weapon."
+   },
+   "links": []
+  },
+  {
+   "id": "WPP009",
+   "slug": "weapon_property.two_handed",
+   "type": "weapon_property",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "A due mani",
+    "en": "Two-Handed"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "two_handed"
+   },
+   "text": {
+    "it": "Quest'arma richiede di essere impugnata a due mani quando il personaggio la usa per attaccare.",
+    "en": "A Two-Handed weapon requires two hands when you attack with it."
+   },
+   "links": []
+  },
+  {
+   "id": "WPP010",
+   "slug": "weapon_property.versatile",
+   "type": "weapon_property",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Versatile",
+    "en": "Versatile"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "code": "versatile"
+   },
+   "text": {
+    "it": "Un'arma versatile può essere usata a una o due mani. Insieme alla proprietà viene visualizzato un valore del danno tra parentesi: questo è il danno inflitto dall'arma se utilizzata a due mani per eseguire un attacco in mischia.",
+    "en": "A Versatile weapon can be used with one or two hands. A damage value in parentheses appears with the property. The weapon deals that damage when used with two hands to make a melee attack."
+   },
+   "links": []
+  }
+ ]
+}

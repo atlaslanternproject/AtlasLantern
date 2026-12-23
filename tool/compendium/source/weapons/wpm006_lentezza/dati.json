@@ -1,0 +1,10 @@
+{
+ "id": "WPM006",
+ "slug": "weapon_mastery.slow",
+ "type": "weapon_mastery",
+ "source": "srd52",
+ "data": {
+  "code": "slow"
+ },
+ "links": []
+}

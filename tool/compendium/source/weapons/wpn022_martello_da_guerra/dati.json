@@ -1,0 +1,29 @@
+{
+ "id": "WPN022",
+ "slug": "weapon.warhammer",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "martial",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d8",
+   "type": "DMG002"
+  },
+  "properties": [
+   "WPP010"
+  ],
+  "mastery": "WPM004",
+  "versatile": "1d10",
+  "priceCp": 1500,
+  "weightLb": 5,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG002",
+  "WPP010",
+  "WPM004"
+ ]
+}

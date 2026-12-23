@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "A due mani",
+  "en": "Two-Handed"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Quest'arma richiede di essere impugnata a due mani quando il personaggio la usa per attaccare.",
+  "en": "A Two-Handed weapon requires two hands when you attack with it."
+ }
+}

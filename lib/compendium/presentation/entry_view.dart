@@ -8,7 +8,8 @@
 //   testo per lingua o testo unico).
 // - 22/12/2026: data.unofficialText = lingue con una traduzione NON ufficiale (es. ["it"] per
 //   Furtività e Sopravvivenza, che mancano nell'SRD italiano): sotto il testo la dicitura.
-// - 23/12/2026: nomi delle voci collegate da [nameOf] (entryNamesIn).
+// - 23/12/2026: nomi delle voci collegate da [nameOf] (entryNamesIn); armi e armature senza
+//   testo SRD (solo tabella): niente riquadro del testo.
 // Colori, spazi e caratteri dai token del tema.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -52,6 +53,8 @@ class EntryView extends ConsumerWidget {
       final String t => t,
       _ => null,
     };
+    // Armi e armature non hanno un testo nell'SRD (solo la tabella): niente "Testo in arrivo".
+    final noText = text == null && english == null && (e.type == 'weapon' || e.type == 'armor');
     Widget rich(String t) => Text.rich(TextSpan(style: body, children: boldSpans(t, bold)));
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       AtlasCard(
@@ -86,7 +89,8 @@ class EntryView extends ConsumerWidget {
             ])),
         ]),
       ),
-      const SizedBox(height: AtlasSpacing.md),
+      if (!noText) const SizedBox(height: AtlasSpacing.md),
+      if (!noText)
       AtlasCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (text != null) ...[

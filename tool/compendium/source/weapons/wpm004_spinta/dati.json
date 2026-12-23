@@ -1,0 +1,10 @@
+{
+ "id": "WPM004",
+ "slug": "weapon_mastery.push",
+ "type": "weapon_mastery",
+ "source": "srd52",
+ "data": {
+  "code": "push"
+ },
+ "links": []
+}

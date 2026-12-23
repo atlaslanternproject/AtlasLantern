@@ -1,0 +1,10 @@
+{
+ "id": "WPM001",
+ "slug": "weapon_mastery.cleave",
+ "type": "weapon_mastery",
+ "source": "srd52",
+ "data": {
+  "code": "cleave"
+ },
+ "links": []
+}

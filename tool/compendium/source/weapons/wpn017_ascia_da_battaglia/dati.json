@@ -1,0 +1,29 @@
+{
+ "id": "WPN017",
+ "slug": "weapon.battleaxe",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "martial",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d8",
+   "type": "DMG012"
+  },
+  "properties": [
+   "WPP010"
+  ],
+  "mastery": "WPM007",
+  "versatile": "1d10",
+  "priceCp": 1000,
+  "weightLb": 4,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG012",
+  "WPP010",
+  "WPM007"
+ ]
+}

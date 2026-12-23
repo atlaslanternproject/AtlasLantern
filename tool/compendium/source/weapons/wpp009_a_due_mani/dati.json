@@ -1,0 +1,10 @@
+{
+ "id": "WPP009",
+ "slug": "weapon_property.two_handed",
+ "type": "weapon_property",
+ "source": "srd52",
+ "data": {
+  "code": "two_handed"
+ },
+ "links": []
+}

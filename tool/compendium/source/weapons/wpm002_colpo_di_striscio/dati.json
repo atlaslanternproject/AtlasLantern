@@ -1,0 +1,10 @@
+{
+ "id": "WPM002",
+ "slug": "weapon_mastery.graze",
+ "type": "weapon_mastery",
+ "source": "srd52",
+ "data": {
+  "code": "graze"
+ },
+ "links": []
+}

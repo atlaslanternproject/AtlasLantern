@@ -1,0 +1,10 @@
+{
+ "id": "WPP003",
+ "slug": "weapon_property.heavy",
+ "type": "weapon_property",
+ "source": "srd52",
+ "data": {
+  "code": "heavy"
+ },
+ "links": []
+}
