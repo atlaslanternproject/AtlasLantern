@@ -6,7 +6,8 @@
 //   e compresso come fa Firebase Hosting (brotli se il browser lo accetta, altrimenti gzip).
 // - SITE=https://atlaslantern.web.app: misura il sito vero.
 // Variabili: MBIT (velocità, predefinita 1.6 = "4G debole"), LAT (ritardo ms, 150),
-// CPU (rallentamento, 4 = telefono medio), RUNS (ripetizioni, 3), CHROME (percorso).
+// CPU (rallentamento, 4 = telefono medio), RUNS (ripetizioni, 3), CHROME (percorso),
+// BUILD (altra cartella compilata, per confrontare due versioni nelle stesse condizioni).
 // I tempi partono dalla richiesta della pagina (si esclude l'avvio di Chrome).
 import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -17,7 +18,8 @@ import { chromium } from 'playwright-core';
 const MBIT = Number(process.env.MBIT || 1.6), LAT = Number(process.env.LAT || 150);
 const CPU = Number(process.env.CPU || 4), RUNS = Number(process.env.RUNS || 3);
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const BUILD = new URL('../../build/web/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+// BUILD: cartella del sito compilato da misurare (predefinita build/web), es. per confrontare due versioni.
+const BUILD = process.env.BUILD || new URL('../../build/web/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 
 let SITE = process.env.SITE, server = null;
 if (!SITE) {
@@ -82,7 +84,7 @@ async function measure(warmup = false) {
   return out;
 }
 try {
-  console.log(`Prima apertura di ${process.env.SITE || 'build/web in locale'}: ${MBIT} Mbit/s, ${LAT} ms, CPU x${CPU}`);
+  console.log(`Prima apertura di ${process.env.SITE || BUILD + ' in locale'}: ${MBIT} Mbit/s, ${LAT} ms, CPU x${CPU}`);
   // In locale: una prima visita veloce, non contata, per preparare i file compressi.
   if (!process.env.SITE) await measure(true);
   const all = [];

@@ -1540,6 +1540,8 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
 | 1 Visore 3D dei dadi al primo dado | 3,43 MB | 21,5 s |
 | 3b Lexend solo se acceso | 3,40 MB | 21,9 s |
 
+- **Confronto onesto** (stesse condizioni, una dopo l'altra, 2 giri da 3 prove, `BUILD=` per la build di `main`): v0.83.1 **22,6 s** → v0.83.2 **21,45 s** (−1,2 s, −5%), 3,63 → 3,40 MB. La partenza a 25,9 s della tabella era gonfiata (computer più carico). Sul sito vero dopo la pubblicazione: 23,0 s di media (prima 23,4 s), 3,40 MB; controllo dal vivo senza accesso 16/16 (prima visita, senza rete, ritorno della rete).
+
 - Valutazione: Roboto si aggiunge come famiglia dell'app (modo previsto dal motore di Flutter, file Apache 2.0 dei caratteri di Flutter); visore 3D e Lexend si caricano con moduli nuovi piccoli (`lib/core/dice/3d/model_viewer_script*.dart`, `lib/core/theme/dyslexia_font_loader.dart`); modulo dadi toccato solo per il momento del caricamento (ok del proprietario). Visore, Roboto e Lexend restano nella copia senza rete (test).
 - **Passo 2 (pipelines di Firestore) NON fatto**: `firebase-firestore-pipelines.js` non è un file in più ma la libreria di Firestore stessa, che FlutterFire carica al posto di `firebase-firestore.js` (188 KB contro 179 KB). L'unico modo previsto (`flutterfire_ignore_scripts`) obbliga a caricare Firestore a mano: un trucco per 9 KB. La stima di −1 s nella proposta era sbagliata.
 - **Passo 3c (Alegreya ridotto alle lettere usate) RIMANDATO** come deciso dal proprietario: circa −0,15 MB, serve prima un test su tutte le lettere della Biblioteca e delle traduzioni.
