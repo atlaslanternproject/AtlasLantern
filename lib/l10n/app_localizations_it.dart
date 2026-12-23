@@ -3359,4 +3359,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA50 => 'Sì. Il tiro e il risultato funzionano sempre. Senza connessione il dado 3D può non comparire (si vede solo se l\'hai già usato con la rete dopo l\'ultimo aggiornamento): in quel caso vedi solo il risultato.';
+
+  @override
+  String get faqQ51 => 'Perché il carattere ad alta leggibilità compare un attimo dopo?';
+
+  @override
+  String get faqA51 => 'Per aprire prima il sito, il carattere si scarica solo quando lo accendi (Impostazioni > Accessibilità). La prima volta, per un attimo, vedi il carattere normale; poi resta sul dispositivo e funziona anche senza connessione.';
 }

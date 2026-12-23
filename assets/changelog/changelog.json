@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.83.2",
+      "date": "2026-12-23",
+      "it": [
+        "Il sito si apre prima: alla prima visita si scaricano meno dati. Il visore dei dadi 3D arriva solo quando apri i dadi e il carattere ad alta leggibilità solo se l'hai acceso.",
+        "All'apertura il sito non scarica più caratteri da Google: il carattere di riserva è dentro l'app e funziona anche senza connessione."
+      ],
+      "en": [
+        "The site opens faster: less data is downloaded on the first visit. The 3D dice viewer arrives only when you open the dice, and the high-readability font only if you turned it on.",
+        "When opening, the site no longer downloads fonts from Google: the fallback font is inside the app and works without a connection too."
+      ]
+    },
+    {
       "version": "0.83.1",
       "date": "2026-12-23",
       "it": [

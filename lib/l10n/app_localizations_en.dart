@@ -3359,4 +3359,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA50 => 'Yes. Rolling and the result always work. Without a connection the 3D die may not appear (it shows only if you have already used it online since the last update): in that case you only see the result.';
+
+  @override
+  String get faqQ51 => 'Why does the high-readability font appear a moment later?';
+
+  @override
+  String get faqA51 => 'To open the site faster, the font is downloaded only when you turn it on (Settings > Accessibility). The first time you see the normal font for a moment; then it stays on the device and works without a connection too.';
 }

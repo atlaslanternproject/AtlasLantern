@@ -1527,3 +1527,20 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
 - Valutazione: il tiro non dipende dal dado 3D (risultato a tempo, storico e traguardi solo sul dispositivo): ok già prima. Il visore 3D però legge `template.html` prima di mostrarsi; non era nella copia → senza rete la schermata dei dadi restava con la rotellina per sempre. **Corretto riusando la copia esistente**: il visore (circa 1 MB) entra nella copia (`offlineSkip` in `lib/core/offline/site_offline.dart`), i modelli .glb (11 MB) no. Test: `test/core/dice_offline_test.dart` e prova in Chrome "dadi senza rete".
 - Scaricamento: misurato con una linea condivisa da 10 Mbit/s (come un 4G). Prima l'apertura passava da circa 24 a circa 30 secondi con la copia accesa: il service worker partiva subito e riscaricava i file principali. **Corretto**: il service worker si registra solo dopo l'apertura (quando l'app chiede la copia, 3 s dopo la prima schermata; riserva 30 s dopo il caricamento) e scarica 2 file alla volta. Dopo: apertura uguale con la copia accesa o spenta (21–23 s contro 23–25 s). Prova in Chrome: nessun file della copia prima dell'apertura.
 - Controlli: analyze pulito, 670 test Flutter passati (5 saltati come prima), regole del service worker 7/7, Chrome 15/15 sulla build pulita, `git diff --check` ok. FAQ 50.
+
+## Tappa Prima apertura — branch `tappa-prima-apertura` (da `main`) — v0.83.2+121
+- Unione di `tappa-sito-offline` in `main` (`d95e53c`) con l'ok del proprietario dopo le sue prove dal telefono (riapertura con e senza rete, personaggi, dadi, uscita). Prova su iPhone ancora aperta.
+- Misura: `test/web_offline/prima_apertura.mjs` (`npm run misura`): prima visita con linea "4G debole" (1,6 Mbit/s, 150 ms) e CPU x4, sito compilato servito in locale compresso come Firebase Hosting (stessi dati scaricati del sito vero). Tempi ±1 s tra le prove; i dati scaricati sono sempre uguali.
+- Passi (un commit ciascuno, build pulita prima di ogni misura):
+
+| Passo | Dati scaricati | Pagina di accesso |
+|---|---|---|
+| Partenza (v0.83.1) | 3,63 MB | 25,9 s |
+| 3a Roboto dentro l'app (niente più Google per i caratteri) | 3,64 MB | 23,3 s |
+| 1 Visore 3D dei dadi al primo dado | 3,43 MB | 21,5 s |
+| 3b Lexend solo se acceso | 3,40 MB | 21,9 s |
+
+- Valutazione: Roboto si aggiunge come famiglia dell'app (modo previsto dal motore di Flutter, file Apache 2.0 dei caratteri di Flutter); visore 3D e Lexend si caricano con moduli nuovi piccoli (`lib/core/dice/3d/model_viewer_script*.dart`, `lib/core/theme/dyslexia_font_loader.dart`); modulo dadi toccato solo per il momento del caricamento (ok del proprietario). Visore, Roboto e Lexend restano nella copia senza rete (test).
+- **Passo 2 (pipelines di Firestore) NON fatto**: `firebase-firestore-pipelines.js` non è un file in più ma la libreria di Firestore stessa, che FlutterFire carica al posto di `firebase-firestore.js` (188 KB contro 179 KB). L'unico modo previsto (`flutterfire_ignore_scripts`) obbliga a caricare Firestore a mano: un trucco per 9 KB. La stima di −1 s nella proposta era sbagliata.
+- **Passo 3c (Alegreya ridotto alle lettere usate) RIMANDATO** come deciso dal proprietario: circa −0,15 MB, serve prima un test su tutte le lettere della Biblioteca e delle traduzioni.
+- Trovato durante il lavoro: una build senza `flutter clean` era uscita senza `assets/FontManifest.json` (niente caratteri): la regola "clean prima di ogni build" resta indispensabile.

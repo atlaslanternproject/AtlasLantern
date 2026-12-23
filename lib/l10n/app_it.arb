@@ -965,5 +965,7 @@
   "faqQ49": "Il sito funziona senza connessione?",
   "faqA49": "Sì, dopo averlo aperto almeno una volta con la rete: il browser tiene una copia del sito (circa 30 MB) con la Biblioteca SRD, le icone e i caratteri. Se avevi fatto l'accesso ritrovi anche i tuoi personaggi; le modifiche partono quando torna la rete. Con la rete si apre sempre l'ultima versione. I dadi 3D senza rete funzionano solo se li hai già usati con la rete. Su iPhone il browser può cancellare la copia dopo qualche settimana senza visite.",
   "faqQ50": "Posso tirare i dadi senza connessione?",
-  "faqA50": "Sì. Il tiro e il risultato funzionano sempre. Senza connessione il dado 3D può non comparire (si vede solo se l'hai già usato con la rete dopo l'ultimo aggiornamento): in quel caso vedi solo il risultato."
+  "faqA50": "Sì. Il tiro e il risultato funzionano sempre. Senza connessione il dado 3D può non comparire (si vede solo se l'hai già usato con la rete dopo l'ultimo aggiornamento): in quel caso vedi solo il risultato.",
+  "faqQ51": "Perché il carattere ad alta leggibilità compare un attimo dopo?",
+  "faqA51": "Per aprire prima il sito, il carattere si scarica solo quando lo accendi (Impostazioni > Accessibilità). La prima volta, per un attimo, vedi il carattere normale; poi resta sul dispositivo e funziona anche senza connessione."
 }
