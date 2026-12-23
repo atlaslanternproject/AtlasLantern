@@ -1595,3 +1595,21 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
 6. Da ospite (senza accesso): la Biblioteca conta 87 oggetti e non mostra armi, armature e strumenti.
 7. Con la modalità sviluppatore nella Biblioteca > Oggetti: filtro Categoria con Strumento, Arma, Armatura; "Aggiungi all'inventario" su un pugnale.
 8. Leggi DA-CONFERMARE n. 42 (differenze dal 2014, dubbi) e approva le voci in Revisione quando ti tornano.
+
+## Approvazioni e icone — branch `tappa-equipaggiamento` — v0.85.0+123
+- **Valutazione**:
+  - Le approvazioni si registrano con lo script del compendio (`build_compendium.dart --reviews-in`), senza toccare testi o dati.
+  - Le icone usano `AtlasIcons` e `AtlasPopup.iconAsset`, che esistevano già. Nessun componente nuovo.
+  - Tocca: pacchetti del compendio, test dei conteggi, 10 file con icone, prove in Chrome.
+- **Approvazioni**: registrate 119 voci del 23/12/2026 (ARM001–013, TLS001–037, WPN001–038, WPM001–008, WPP001–010, REG038–050).
+  - Prima ho controllato che ognuna esistesse e fosse identica a quella pubblicata nella v0.84.0, su cui il proprietario le ha approvate: nessuna mancante, nessuna cambiata.
+  - Pacchetti: armor v2, tools v4, weapons v2, rules v8, tutte le voci approvate.
+  - La Biblioteca ora conta **175 oggetti** (87 + 88) e **110 regole** (79 + 31), anche per gli ospiti. Nessun contenuto privato.
+- **DA-CONFERMARE 42 confermata**:
+  - Le regole erano già come deciso: Spinta fino a 3 m, una munizione per attacco, Cerbottana 7,5 m dai piedi, Fiaccare, Furtività come l'SRD, Colpo di striscio 0.
+  - Aggiunto un test che lo controlla. Nessun testo cambiato. Le righe sul 2014 restano da verificare.
+- **Icone**:
+  - Versioni chiare delle 18 WPP/WPM create con `make_light_icons.dart` (nessuna chiara esistente cambiata).
+  - 10 `set_*` aggiunte in `AtlasIcons` (anche in `all`) e usate solo nei punti di ICONE.md F e G, con `nav_compendio` e `set_offline` dove indicato.
+  - ICONE.md: F, G e H FATTE, A aperta.
+  - Nota: le 28 icone erano già nella cartella al commit `231db26`, quindi sono entrate in quel commit.

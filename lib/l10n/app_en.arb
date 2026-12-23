@@ -1134,7 +1134,9 @@
   "compArmorDoff": "Doff",
   "compArmorUtilizeAction": "Utilize action",
   "faqQ52": "Where do I find weapons, armor and tools?",
-  "faqA52": "In the Library, under Items, with the Category filter (Tool, Weapon, Armor); weapon properties and masteries are under Rules. Until the owner approves them they appear only in Compendium review (developer mode): guests don't see them.",
+  "faqA52": "In the Library, under Items, with the Category filter (Tool, Weapon, Armor); weapon properties and masteries are under Rules. They are approved SRD 5.2.1 content: visible even without signing in and offline.",
   "faqQ53": "Why doesn't the sheet work out AC and attack rolls yet?",
-  "faqA53": "For now a character has only a name, Strength and size. The rules are ready and tested (Library > Rules, REG038–REG050) and will reach the sheet together with classes and proficiencies. The DM always has the last word."
+  "faqA53": "For now a character has only a name, Strength and size. The rules are ready and tested (Library > Rules, REG038–REG050) and will reach the sheet together with classes and proficiencies. The DM always has the last word.",
+  "faqQ54": "Why is the blowgun's range 7.5 m and not 7 m?",
+  "faqA54": "The app converts the English book's feet into metres (25 feet = 7.5 m), like every distance. The Italian SRD table says 7 m: the official text stays, the calculation follows the original. You can switch to feet in Settings > Gameplay."
 }

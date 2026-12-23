@@ -96,6 +96,17 @@ class AtlasIcons {
   static const setCards = '$_dir/set_carte.png';
   static const setList = '$_dir/set_elenco.png';
   static const setMore = '$_dir/set_altro.png';
+  // Aggiunte il 23/12/2026 (docs/audit/ICONE.md, sezioni F e G: personaggi, inventario, ospiti).
+  static const setNewCharacter = '$_dir/set_nuovo_personaggio.png';
+  static const setEdit = '$_dir/set_modifica.png';
+  static const setInventory = '$_dir/set_inventario.png';
+  static const setPersonalItem = '$_dir/set_oggetto_personale.png';
+  static const setAddItem = '$_dir/set_aggiungi_oggetto.png';
+  static const setMove = '$_dir/set_sposta.png';
+  static const setCoinExchange = '$_dir/set_cambio_monete.png';
+  static const setMinus = '$_dir/set_meno.png';
+  static const setPlus = '$_dir/set_piu.png';
+  static const setSignIn = '$_dir/set_accesso.png';
   // Modalità sviluppatore (dev_*), 22/12/2026.
   static const devLucien = '$_dir/dev_lucien.png';
   static const devReview = '$_dir/dev_revisione.png';
@@ -127,6 +138,8 @@ class AtlasIcons {
     setSounds, setAchievements, setLucien, setGuide, setMainCharacter,
     setPreview, setTurn, setLevelUp, setConfirm, setSubItem,
     setFilters, setSort, setCards, setList, setMore,
+    setNewCharacter, setEdit, setInventory, setPersonalItem, setAddItem,
+    setMove, setCoinExchange, setMinus, setPlus, setSignIn,
     devLucien, devReview, devGroup, devCritical, devFumble,
     devTurnOff, devCopy, devApprove, devUndo,
   ];

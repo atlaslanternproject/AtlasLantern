@@ -60,9 +60,9 @@ void main() {
     expect(tools['TLS015']!.where((c) => c.startsWith('ARM')).toSet(), {'ARM001'});
   });
 
-  test('tutte da approvare e invisibili a un ospite', () async {
-    expectAllDrafts(armor);
-    expect((await guestIds()).where((id) => id.startsWith('ARM')), isEmpty);
+  test('tutte approvate e visibili anche a un ospite', () async {
+    expectAllApproved(armor);
+    expect((await guestIds()).where((id) => id.startsWith('ARM')).length, 13);
   });
 
   test('scheda: tipo, CA, Forza, Furtività, tempi', () async {

@@ -65,11 +65,10 @@ void main() {
     expect(tools.firstWhere((e) => e.id == 'TLS003').data['crafts'], containsAll(['OBJ068', 'OBJ069']));
   });
 
-  test('tutte da approvare e invisibili a un ospite', () async {
-    expectAllDrafts(tools);
+  test('tutte approvate e visibili anche a un ospite', () async {
+    expectAllApproved(tools);
     final guest = await guestIds();
-    expect(guest.where((id) => id.startsWith('TLS')), isEmpty);
-    expect(guest, isNotEmpty);
+    expect(guest.where((id) => id.startsWith('TLS')).length, 37);
   });
 
   test('scheda: tipo, caratteristica, CD, creazione con i nomi collegati', () async {

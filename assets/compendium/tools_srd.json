@@ -1,7 +1,7 @@
 {
  "pack": "tools",
  "source": "srd52",
- "version": 3,
+ "version": 4,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -9,7 +9,7 @@
    "slug": "tool.alchemists_supplies",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Scorte da alchimista",
@@ -58,7 +58,7 @@
    "slug": "tool.brewers_supplies",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Scorte da birraio",
@@ -97,7 +97,7 @@
    "slug": "tool.calligraphers_supplies",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Scorte da calligrafo",
@@ -139,7 +139,7 @@
    "slug": "tool.cobblers_tools",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumenti da calzolaio",
@@ -177,7 +177,7 @@
    "slug": "tool.cartographers_tools",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumenti da cartografo",
@@ -215,7 +215,7 @@
    "slug": "tool.leatherworkers_tools",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 3,
    "name": {
     "it": "Strumenti da conciatore",
@@ -275,7 +275,7 @@
    "slug": "tool.smiths_tools",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 3,
    "name": {
     "it": "Strumenti da fabbro",
@@ -395,7 +395,7 @@
    "slug": "tool.carpenters_tools",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Strumenti da falegname",
@@ -449,7 +449,7 @@
    "slug": "tool.jewelers_tools",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumenti da gioielliere",
@@ -501,7 +501,7 @@
    "slug": "tool.woodcarvers_tools",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Strumenti da intagliatore",
@@ -581,7 +581,7 @@
    "slug": "tool.tinkers_tools",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Strumenti da inventore",
@@ -643,7 +643,7 @@
    "slug": "tool.masons_tools",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumenti da muratore",
@@ -681,7 +681,7 @@
    "slug": "tool.painters_supplies",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumenti da pittore",
@@ -729,7 +729,7 @@
    "slug": "tool.glassblowers_tools",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumenti da soffiatore",
@@ -773,7 +773,7 @@
    "slug": "tool.weavers_tools",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Strumenti da tessitore",
@@ -834,7 +834,7 @@
    "slug": "tool.potters_tools",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumenti da vasaio",
@@ -874,7 +874,7 @@
    "slug": "tool.cooks_utensils",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Utensili da cuoco",
@@ -913,7 +913,7 @@
    "slug": "tool.forgery_kit",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Arnesi da falsario",
@@ -947,7 +947,7 @@
    "slug": "tool.thieves_tools",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Arnesi da scasso",
@@ -981,7 +981,7 @@
    "slug": "tool.herbalism_kit",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Borsa da erborista",
@@ -1025,7 +1025,7 @@
    "slug": "tool.gaming_set_dice",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Gioco, dadi",
@@ -1064,7 +1064,7 @@
    "slug": "tool.gaming_set_dragonchess",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Gioco, scacchi dei draghi",
@@ -1103,7 +1103,7 @@
    "slug": "tool.gaming_set_playing_cards",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Gioco, carte da gioco",
@@ -1142,7 +1142,7 @@
    "slug": "tool.gaming_set_three_dragon_ante",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Gioco, Tre draghi al buio",
@@ -1181,7 +1181,7 @@
    "slug": "tool.poisoners_kit",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Sostanze da avvelenatore",
@@ -1219,7 +1219,7 @@
    "slug": "tool.navigators_tools",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumenti da navigatore",
@@ -1253,7 +1253,7 @@
    "slug": "tool.musical_instrument_bagpipes",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumento musicale, cornamusa",
@@ -1292,7 +1292,7 @@
    "slug": "tool.musical_instrument_drum",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumento musicale, tamburo",
@@ -1331,7 +1331,7 @@
    "slug": "tool.musical_instrument_dulcimer",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumento musicale, dulcimer",
@@ -1370,7 +1370,7 @@
    "slug": "tool.musical_instrument_flute",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumento musicale, flauto",
@@ -1409,7 +1409,7 @@
    "slug": "tool.musical_instrument_horn",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumento musicale, corno",
@@ -1448,7 +1448,7 @@
    "slug": "tool.musical_instrument_lute",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumento musicale, liuto",
@@ -1487,7 +1487,7 @@
    "slug": "tool.musical_instrument_lyre",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumento musicale, lira",
@@ -1526,7 +1526,7 @@
    "slug": "tool.musical_instrument_pan_flute",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumento musicale, flauto di pan",
@@ -1565,7 +1565,7 @@
    "slug": "tool.musical_instrument_shawm",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumento musicale, ciaramella",
@@ -1604,7 +1604,7 @@
    "slug": "tool.musical_instrument_viol",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Strumento musicale, viola",
@@ -1643,7 +1643,7 @@
    "slug": "tool.disguise_kit",
    "type": "tool",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Trucchi per il camuffamento",

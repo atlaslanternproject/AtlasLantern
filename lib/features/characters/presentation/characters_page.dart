@@ -71,7 +71,7 @@ class CharactersPage extends ConsumerWidget {
           child: AtlasPrimaryButton(
             key: const Key('character-new'),
             text: l10n.characterNew,
-            icon: const Icon(Icons.person_add_alt),
+            icon: const AtlasIcon(AtlasIcons.setNewCharacter),
             onPressed: () => _create(context, ref, listing),
           ),
         ),

@@ -3513,11 +3513,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ52 => 'Dove trovo armi, armature e strumenti?';
 
   @override
-  String get faqA52 => 'Nella Biblioteca, dentro Oggetti, con il filtro Categoria (Strumento, Arma, Armatura); proprietà e padronanze delle armi stanno in Regole. Finché il proprietario non le approva si vedono solo con la modalità sviluppatore (Revisione compendio): gli ospiti non le vedono.';
+  String get faqA52 => 'Nella Biblioteca, dentro Oggetti, con il filtro Categoria (Strumento, Arma, Armatura); proprietà e padronanze delle armi stanno in Regole. Sono contenuti SRD 5.2.1 approvati: si vedono anche senza accesso e senza connessione.';
 
   @override
   String get faqQ53 => 'Perché la scheda non calcola ancora CA e tiri per colpire?';
 
   @override
   String get faqA53 => 'Per ora il personaggio ha solo nome, Forza e taglia. Le regole sono già pronte e provate (Biblioteca > Regole, REG038–REG050) e arriveranno sulla scheda insieme a classi e competenze. Il DM ha sempre l\'ultima parola.';
+
+  @override
+  String get faqQ54 => 'Perché la gittata della cerbottana è 7,5 m e non 7 m?';
+
+  @override
+  String get faqA54 => 'L\'app calcola i metri dai piedi del manuale inglese (25 piedi = 7,5 m), come per tutte le distanze. La tabella italiana dell\'SRD scrive 7 m: il testo resta quello ufficiale, il calcolo segue l\'originale. Puoi passare ai piedi in Impostazioni > Gameplay.';
 }

@@ -27,6 +27,7 @@ import '../sheet/sheet_section.dart';
 import 'item_actions_popup.dart';
 import 'item_label.dart';
 import 'personal_item_popup.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 
 /// Rientro di ogni livello dentro un contenitore (se troppo: cambiare qui).
 const double _indent = AtlasSpacing.lg;
@@ -67,7 +68,7 @@ class InventorySection extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(vertical: AtlasSpacing.xs),
               child: Row(children: [
                 if (r.item.personal != null)
-                  Icon(Icons.inventory_2_outlined, size: 32, color: p.primary, semanticLabel: name)
+                  AtlasIcon(AtlasIcons.setPersonalItem, size: 32, color: p.primary, semanticLabel: name)
                 else
                   ItemIcon(itemId: r.item.ref, size: 32, semanticLabel: name),
                 const SizedBox(width: AtlasSpacing.sm),
@@ -93,7 +94,7 @@ class InventorySection extends ConsumerWidget {
     }
 
     return SheetSection(
-      icon: const Icon(Icons.backpack_outlined),
+      icon: const AtlasIcon(AtlasIcons.setInventory),
       title: l10n.inventoryTitle,
       children: [
         if (rows.isEmpty) Text(l10n.inventoryEmpty, style: AtlasText.body.copyWith(color: p.textSecondary)),
@@ -105,7 +106,7 @@ class InventorySection extends ConsumerWidget {
             child: OutlinedButton.icon(
               key: const Key('inventory-add-library'),
               onPressed: () => context.push(AppRoutes.compendiumCategory(CompendiumCategory.items.name)),
-              icon: const Icon(Icons.local_library_outlined),
+              icon: const AtlasIcon(AtlasIcons.navCompendium),
               label: Text(l10n.inventoryAddFromLibrary),
             ),
           ),
@@ -114,7 +115,7 @@ class InventorySection extends ConsumerWidget {
             child: TextButton.icon(
               key: const Key('inventory-add-personal'),
               onPressed: () => showPersonalItemForm(context, character),
-              icon: const Icon(Icons.edit_note),
+              icon: const AtlasIcon(AtlasIcons.setAddItem),
               label: Text(l10n.personalItemAdd),
             ),
           ),

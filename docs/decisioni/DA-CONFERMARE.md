@@ -526,7 +526,8 @@ Scelte prese al posto tuo durante la "modalità notte", tutte facili da cambiare
 - **Service worker di Flutter**: non si registra più (è deprecato e si cancellava da solo): `web/flutter_bootstrap.js`.
 - **Limiti**: su iPhone (Safari) il browser può cancellare la copia dopo qualche settimana senza visite; i personaggi senza rete per chi ha già fatto l'accesso **non li ho provati in Chrome** (servirebbe entrare con un account vero: non l'ho fatto per non toccare dati veri): da provare tu.
 
-### 42. Strumenti, armi e armature (23/12/2026, branch `tappa-equipaggiamento`) — SCELTE PRUDENTI, DA CONFERMARE
+### 42. Strumenti, armi e armature (23/12/2026, branch `tappa-equipaggiamento`) — CONFERMATA dal proprietario (23/12/2026), tranne le righe sul 2014 (restano DA VERIFICARE)
+- **Decisione del 23/12/2026**: testi SRD identici; nei calcoli Spinta "fino a 3 m", una munizione per attacco, Cerbottana 7,5 m; Fiaccare e Furtività come l'SRD; confermati Colpo di striscio senza danni con modificatore 0 o negativo, varianti come voci a sé, nessun colore della cornice. Le regole erano già così: nessuna correzione, aggiunto il test `test/compendium/equipment/weapons_test.dart` ("scelte confermate"). Le 119 voci (ARM, TLS, WPN, WPM, WPP, REG038–050) sono approvate.
 Fonte: SRD 5.2.1 inglese pp. 89–94 e italiano pp. 101–107 (`risorse/database/*_SRD_CC_v5.2.1.pdf`). Tutte le 106 voci nuove sono **da approvare** (solo in Revisione, divise per tipo). Nel dubbio ho seguito l'SRD alla lettera.
 
 **Differenze dal 2014.** Lato 2024: SRD 5.2.1, pagina indicata. Lato 2014: SRD 5.1. **Il PDF del 2014 non è in `risorse/database`**, quindi le righe sul 2014 sono DA VERIFICARE sul testo.

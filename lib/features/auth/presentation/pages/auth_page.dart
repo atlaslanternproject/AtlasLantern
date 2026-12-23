@@ -11,6 +11,7 @@ import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/layout/atlas_entry_page.dart';
 import '../../../../core/widgets/layout/atlas_hero.dart';
 import '../widgets/login_card.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 
 class AuthPage extends StatelessWidget {
   const AuthPage({super.key});
@@ -28,7 +29,7 @@ class AuthPage extends StatelessWidget {
             key: const Key('guest-browse-library'),
             style: TextButton.styleFrom(minimumSize: const Size.fromHeight(AtlasLayout.minTouchTarget)),
             onPressed: () => context.go(AppRoutes.compendium),
-            icon: const Icon(Icons.menu_book_outlined),
+            icon: const AtlasIcon(AtlasIcons.navCompendium),
             label: Text(context.l10n.guestBrowseLibrary, textAlign: TextAlign.center),
           ),
         ],

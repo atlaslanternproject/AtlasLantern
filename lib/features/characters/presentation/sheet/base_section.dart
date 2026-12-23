@@ -36,7 +36,7 @@ class BaseSection extends ConsumerWidget {
           ? TextButton.icon(
               key: const Key('character-edit'),
               onPressed: edit,
-              icon: const Icon(Icons.edit_outlined),
+              icon: const AtlasIcon(AtlasIcons.setEdit),
               label: Text(l10n.characterEdit),
             )
           : null,

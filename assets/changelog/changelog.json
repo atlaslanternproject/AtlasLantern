@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.85.0",
+      "date": "2026-12-23",
+      "it": [
+        "Biblioteca: strumenti, armi, armature, proprietà e padronanze delle armi sono approvati e ora si vedono da tutti, anche senza accesso e senza connessione. Si trovano in Oggetti (filtro Categoria) e in Regole, si cercano con Cerca e si aggiungono all'inventario.",
+        "Nuove icone per proprietà e padronanze delle armi, e per personaggi e inventario: nuovo personaggio, modifica, inventario, oggetto personale, sposta, cambio monete, più e meno, accesso."
+      ],
+      "en": [
+        "Library: tools, weapons, armor, weapon properties and masteries are approved and now visible to everyone, even without signing in and offline. Find them under Items (Category filter) and Rules, search them and add them to the inventory.",
+        "New icons for weapon properties and masteries, and for characters and inventory: new character, edit, inventory, personal item, move, coin exchange, plus and minus, sign in."
+      ]
+    },
+    {
       "version": "0.84.0",
       "date": "2026-12-23",
       "it": [

@@ -1,5 +1,6 @@
 // Aiuto comune ai test dell'equipaggiamento (23/12/2026): sorgenti a cartelle uguali
-// agli oggetti, voci tutte "da approvare" e invisibili agli ospiti.
+// agli oggetti; approvate dal proprietario il 23/12/2026 (119 voci con REG038-050), quindi
+// visibili anche agli ospiti come ogni voce SRD approvata.
 // Se fallisce: rigenerare le sorgenti in tool/compendium/source/<pacchetto>/ e lanciare
 // dart run tool/build_compendium.dart.
 import 'dart:convert';
@@ -24,10 +25,12 @@ void expectFolderSource(String pack, List<CompendiumEntry> entries) {
   }
 }
 
-/// Voci nuove: ancora da approvare (le approva il proprietario in Revisione).
-void expectAllDrafts(List<CompendiumEntry> entries) {
+/// Voci approvate dal proprietario in Revisione (23/12/2026), registrate in reviews.json.
+void expectAllApproved(List<CompendiumEntry> entries) {
+  final reviews = (jsonDecode(File('tool/compendium/reviews.json').readAsStringSync()) as Map)['reviews'] as Map;
   for (final e in entries) {
-    expect(e.isApproved, isFalse, reason: '${e.id} approvata senza revisione');
+    expect(e.isApproved, isTrue, reason: '${e.id} non approvata');
+    expect((reviews[e.id] as Map?)?['status'], 'approvata', reason: '${e.id} manca in reviews.json');
   }
 }
 

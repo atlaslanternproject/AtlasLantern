@@ -14,6 +14,7 @@ import '../../../core/theme/atlas_spacing.dart';
 import '../data/save_issue_store.dart';
 import '../domain/save_issue.dart';
 import 'save_issue_message.dart';
+import '../../../core/widgets/icons/atlas_icon.dart';
 
 /// Avvisi già mostrati in questa sessione (ognuno compare da solo una volta; poi resta la riga).
 final _shownIssuesProvider = Provider<Set<SaveIssue>>((ref) => {});
@@ -67,7 +68,7 @@ class UnsavedChangesBanner extends ConsumerWidget {
           ),
           child: Row(
             children: [
-              Icon(Icons.cloud_off_outlined, color: p.warning),
+              AtlasIcon(AtlasIcons.setOffline, color: p.warning),
               const SizedBox(width: AtlasSpacing.sm),
               Expanded(
                 child: Text(context.l10n.characterUnsavedBanner(issues.length),

@@ -160,20 +160,23 @@ try {
   t = await open(page, '/', 12000);
   ok('senza rete: il sito si apre (pagina di accesso)', t.includes('Bentornato'));
   t = await open(page, '/#/compendium');
-  ok('senza rete: Biblioteca SRD da ospite (339 incantesimi, 87 oggetti)', t.includes('339') && t.includes('87') && t.includes('Sei ospite'));
+  // 23/12/2026: equipaggiamento approvato → Oggetti 175 (87 + 88), Regole 110.
+  ok('senza rete: Biblioteca SRD da ospite (339 incantesimi, 175 oggetti, 110 regole)', t.includes('339') && t.includes('175') && t.includes('110') && t.includes('Sei ospite'));
   await shot(page, '1_biblioteca_senza_rete');
   t = await open(page, '/#/compendium/items');
   ok('senza rete: categoria Oggetti con le sue voci', t.includes('Ampolla') || t.includes('Barile'));
   await shot(page, '2_oggetti_senza_rete');
-  // Equipaggiamento (v0.84.0): i pacchetti sono nella copia, ma le voci da approvare non si
-  // vedono da ospite (il riquadro Oggetti conta ancora 87 voci, non 87 + 88).
+  // Equipaggiamento approvato (v0.85.0): pacchetti e icone nella copia, voci visibili all'ospite.
   const equip = await page.evaluate(async () => {
     const packs = await Promise.all(['tools', 'weapons', 'armor'].map((p) =>
-      fetch(`assets/assets/compendium/${p}_srd.json`).then((r) => r.json()).then((j) => j.entries.length, () => 0)));
-    return { packs };
+      fetch(`assets/assets/compendium/${p}_srd.json`).then((r) => r.json())
+        .then((j) => [j.entries.length, j.entries.every((e) => e.status === 'approvata' && e.source === 'srd52')], () => [0, false])));
+    const icons = await Promise.all(['items/WPP001', 'items/WPM008', 'items_light/WPP001', 'items_light/WPM008', 'items/WPN028', 'items_light/ARM013']
+      .map((i) => fetch(`assets/assets/models/${i}.png`).then((r) => r.ok, () => false)));
+    return { packs, icons };
   });
-  ok('senza rete: strumenti, armi e armature nella copia ma invisibili a un ospite',
-    equip.packs.join() === '37,56,13' && !t.includes('Spada lunga') && !t.includes('Scorte da alchimista'), JSON.stringify(equip));
+  ok('senza rete: strumenti, armi e armature approvati (SRD) e icone scure e chiare nella copia',
+    JSON.stringify(equip.packs) === '[[37,true],[56,true],[13,true]]' && equip.icons.every(Boolean), JSON.stringify(equip));
   ok('senza rete: nessun file del sito mancante (icone, caratteri, motore)', failed.length === 0, failed.slice(0, 5).join(' '));
   // Dadi senza rete: il visore 3D ha i suoi file (altrimenti rotellina infinita), il modello
   // 3D del dado manca ma risponde subito (il tiro dà il risultato dopo l'animazione).

@@ -24,6 +24,7 @@ import 'item_label.dart';
 import 'item_move_popup.dart';
 import 'item_use_actions.dart';
 import 'personal_item_popup.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 
 Future<void> showItemActions(BuildContext context, WidgetRef ref, Character character, String itemId,
         {required bool editable}) =>
@@ -102,7 +103,7 @@ class _ItemActions extends ConsumerWidget {
               key: const Key('item-move'),
               style: OutlinedButton.styleFrom(minimumSize: wide),
               onPressed: () => showItemMove(context, ref, c, itemId),
-              icon: const Icon(Icons.drive_file_move_outline),
+              icon: const AtlasIcon(AtlasIcons.setMove),
               label: Text(l10n.inventoryMove),
             ),
           ],
@@ -112,7 +113,7 @@ class _ItemActions extends ConsumerWidget {
               key: const Key('item-edit-personal'),
               style: OutlinedButton.styleFrom(minimumSize: wide),
               onPressed: () => showPersonalItemForm(context, c, itemId: itemId),
-              icon: const Icon(Icons.edit_outlined),
+              icon: const AtlasIcon(AtlasIcons.setEdit),
               label: Text(l10n.personalItemEdit),
             ),
           ],
@@ -122,7 +123,7 @@ class _ItemActions extends ConsumerWidget {
               key: const Key('item-open'),
               style: OutlinedButton.styleFrom(minimumSize: wide),
               onPressed: () => openEntryViewer(context, [original], 0),
-              icon: const Icon(Icons.local_library_outlined),
+              icon: const AtlasIcon(AtlasIcons.navCompendium),
               label: Text(l10n.inventoryOpenLibrary),
             ),
           ],

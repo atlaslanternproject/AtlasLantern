@@ -6002,7 +6002,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA52.
   ///
   /// In en, this message translates to:
-  /// **'In the Library, under Items, with the Category filter (Tool, Weapon, Armor); weapon properties and masteries are under Rules. Until the owner approves them they appear only in Compendium review (developer mode): guests don\'t see them.'**
+  /// **'In the Library, under Items, with the Category filter (Tool, Weapon, Armor); weapon properties and masteries are under Rules. They are approved SRD 5.2.1 content: visible even without signing in and offline.'**
   String get faqA52;
 
   /// No description provided for @faqQ53.
@@ -6016,6 +6016,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For now a character has only a name, Strength and size. The rules are ready and tested (Library > Rules, REG038–REG050) and will reach the sheet together with classes and proficiencies. The DM always has the last word.'**
   String get faqA53;
+
+  /// No description provided for @faqQ54.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is the blowgun\'s range 7.5 m and not 7 m?'**
+  String get faqQ54;
+
+  /// No description provided for @faqA54.
+  ///
+  /// In en, this message translates to:
+  /// **'The app converts the English book\'s feet into metres (25 feet = 7.5 m), like every distance. The Italian SRD table says 7 m: the official text stays, the calculation follows the original. You can switch to feet in Settings > Gameplay.'**
+  String get faqA54;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

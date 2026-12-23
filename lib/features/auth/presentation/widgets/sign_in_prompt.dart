@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/app_routes.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/widgets/feedback/atlas_popup.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 
 /// Mostra l'invito; [reason] = cosa voleva fare (es. "salvare i preferiti").
 Future<void> showSignInPrompt(BuildContext context, String reason) async {
@@ -14,7 +15,7 @@ Future<void> showSignInPrompt(BuildContext context, String reason) async {
   final route = await showAtlasPopup<String>(
     context,
     (popupContext) => AtlasPopup(
-      icon: Icons.lock_open_outlined,
+      iconAsset: AtlasIcons.setSignIn,
       title: popupContext.l10n.signInNeededTitle,
       message: popupContext.l10n.signInNeededBody(reason),
       actions: [

@@ -4,6 +4,7 @@ import 'package:atlaslantern_flutter/compendium/domain/item_price.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/entry_facts.dart';
 import 'package:atlaslantern_flutter/features/settings/domain/regional_settings.dart';
 import 'package:atlaslantern_flutter/features/settings/provider/regional_provider.dart';
+import 'package:atlaslantern_flutter/rules/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 import '../../rules/fondamenta_helpers.dart';
 import 'equipment_helpers.dart';
@@ -84,10 +85,23 @@ void main() {
     expect((carver.data['crafts'] as List).where(ranged.contains).toSet(), ranged.difference({'WPN038', 'WPN037', 'WPN014'}));
   });
 
-  test('tutte da approvare e invisibili a un ospite', () async {
-    expectAllDrafts([...weapons, ...props, ...mastery]);
+  test('tutte approvate (anche REG038-050) e visibili anche a un ospite', () async {
+    expectAllApproved([...weapons, ...props, ...mastery]);
+    expectAllApproved(packEntries('rules_srd.json', 'rule').where((r) => int.parse(r.id.substring(3)) >= 38).toList());
     final guest = await guestIds();
-    expect(guest.where((id) => id.startsWith('WP')), isEmpty);
+    expect(guest.where((id) => id.startsWith('WP')).length, 56);
+    expect(guest.containsAll([for (var i = 38; i <= 50; i++) 'REG0$i']), isTrue);
+  });
+
+  test('scelte confermate (DA-CONFERMARE 42): Cerbottana 7,5 m, Spinta fino a 3 m, una munizione, Fiaccare', () async {
+    final l10n = await l10nFor('it');
+    final blowgun = weapons.firstWhere((w) => w.id == 'WPN036');
+    final m = {for (final (k, v) in entryFacts(l10n, blowgun, const AtlasFormats(RegionalSettings(), 'it'))) k: v};
+    expect(m['Gittata'], '7,5 m (lunga 30 m)'); // dai piedi (25/100), non il 7/30 della tabella italiana
+    expect(pushDistanceFt(CreatureSize.medium), 10); // "fino a" 10 piedi = 3 m
+    expect(ammunitionAfter(20, 1), 19); // un pezzo per attacco
+    expect(grazeDamage(0), 0);
+    expect(mastery.firstWhere((e) => e.id == 'WPM005').name['it'], 'Fiaccare');
   });
 
   test('scheda: tipo, danni, proprietà, gittata in metri, munizioni, padronanza', () async {

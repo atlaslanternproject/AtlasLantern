@@ -2,8 +2,8 @@
  "packs": {
   "armor": {
    "file": "armor_srd.json",
-   "version": 1,
-   "sha256": "d74a6ad8cd44d48b174bf44234f9e964e1f21f088f1fb630268badba30c434bb",
+   "version": 2,
+   "sha256": "944fd5fc11db703e9efc1e1be5272cbac9634e2c3a677194f63432ff250f9497",
    "entries": 13
   },
   "conditions": {
@@ -20,8 +20,8 @@
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 7,
-   "sha256": "7e1561ab0c9cb16ff5f240b72f627b6a42ecba5e192dec683cf262d2b8690ad2",
+   "version": 8,
+   "sha256": "ecb8053a71a03dd5a4f23318e7e79ae37df0265b609f5ba66a15a3ceba42bb9e",
    "entries": 92
   },
   "spells": {
@@ -32,14 +32,14 @@
   },
   "tools": {
    "file": "tools_srd.json",
-   "version": 3,
-   "sha256": "c7940a728a7cd87e60262b45b1102e48b91ca7b36b87c150773780ee5d75dd59",
+   "version": 4,
+   "sha256": "181d24b34fe0b764567a48e7bf7624b45874e4a28562f101009547a281f8dc55",
    "entries": 37
   },
   "weapons": {
    "file": "weapons_srd.json",
-   "version": 1,
-   "sha256": "cfcaaaa2eecccbe14d6df0e95ff236513e9b9206b29731d0616c79ed9b3df9f6",
+   "version": 2,
+   "sha256": "bffd8bbf4de31720076907e053a23b5f057c37ce356908776557ca7b609679f1",
    "entries": 56
   }
  }

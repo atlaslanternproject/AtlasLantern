@@ -1,7 +1,7 @@
 {
  "pack": "weapons",
  "source": "srd52",
- "version": 1,
+ "version": 2,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -9,7 +9,7 @@
    "slug": "weapon_mastery.cleave",
    "type": "weapon_mastery",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Doppio fendente",
@@ -33,7 +33,7 @@
    "slug": "weapon_mastery.graze",
    "type": "weapon_mastery",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Colpo di striscio",
@@ -57,7 +57,7 @@
    "slug": "weapon_mastery.nick",
    "type": "weapon_mastery",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Graffio",
@@ -81,7 +81,7 @@
    "slug": "weapon_mastery.push",
    "type": "weapon_mastery",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Spinta",
@@ -105,7 +105,7 @@
    "slug": "weapon_mastery.sap",
    "type": "weapon_mastery",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Fiaccare",
@@ -129,7 +129,7 @@
    "slug": "weapon_mastery.slow",
    "type": "weapon_mastery",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Lentezza",
@@ -153,7 +153,7 @@
    "slug": "weapon_mastery.topple",
    "type": "weapon_mastery",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Rovesciamento",
@@ -177,7 +177,7 @@
    "slug": "weapon_mastery.vex",
    "type": "weapon_mastery",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Vessazione",
@@ -201,7 +201,7 @@
    "slug": "weapon.handaxe",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Ascia",
@@ -248,7 +248,7 @@
    "slug": "weapon.quarterstaff",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Bastone ferrato",
@@ -288,7 +288,7 @@
    "slug": "weapon.sickle",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Falcetto",
@@ -327,7 +327,7 @@
    "slug": "weapon.javelin",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Giavellotto",
@@ -372,7 +372,7 @@
    "slug": "weapon.spear",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Lancia",
@@ -420,7 +420,7 @@
    "slug": "weapon.light_hammer",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Martello leggero",
@@ -467,7 +467,7 @@
    "slug": "weapon.mace",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Mazza",
@@ -503,7 +503,7 @@
    "slug": "weapon.dagger",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Pugnale",
@@ -552,7 +552,7 @@
    "slug": "weapon.greatclub",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Randello pesante",
@@ -591,7 +591,7 @@
    "slug": "weapon.club",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Randello",
@@ -630,7 +630,7 @@
    "slug": "weapon.shortbow",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Arco corto",
@@ -679,7 +679,7 @@
    "slug": "weapon.light_crossbow",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Balestra leggera",
@@ -730,7 +730,7 @@
    "slug": "weapon.dart",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dardo",
@@ -777,7 +777,7 @@
    "slug": "weapon.sling",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Fionda",
@@ -824,7 +824,7 @@
    "slug": "weapon.halberd",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Alabarda",
@@ -867,7 +867,7 @@
    "slug": "weapon.greataxe",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Ascia bipenne",
@@ -908,7 +908,7 @@
    "slug": "weapon.battleaxe",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Ascia da battaglia",
@@ -948,7 +948,7 @@
    "slug": "weapon.glaive",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Falcione",
@@ -991,7 +991,7 @@
    "slug": "weapon.whip",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Frusta",
@@ -1032,7 +1032,7 @@
    "slug": "weapon.lance",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Lancia da cavaliere",
@@ -1076,7 +1076,7 @@
    "slug": "weapon.maul",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Maglio",
@@ -1117,7 +1117,7 @@
    "slug": "weapon.warhammer",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Martello da guerra",
@@ -1157,7 +1157,7 @@
    "slug": "weapon.morningstar",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Mazza chiodata",
@@ -1193,7 +1193,7 @@
    "slug": "weapon.flail",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Mazzafrusto",
@@ -1229,7 +1229,7 @@
    "slug": "weapon.pike",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Picca",
@@ -1272,7 +1272,7 @@
    "slug": "weapon.scimitar",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Scimitarra",
@@ -1313,7 +1313,7 @@
    "slug": "weapon.shortsword",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Spada corta",
@@ -1354,7 +1354,7 @@
    "slug": "weapon.longsword",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Spada lunga",
@@ -1394,7 +1394,7 @@
    "slug": "weapon.greatsword",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Spadone",
@@ -1435,7 +1435,7 @@
    "slug": "weapon.rapier",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Stocco",
@@ -1474,7 +1474,7 @@
    "slug": "weapon.trident",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tridente",
@@ -1522,7 +1522,7 @@
    "slug": "weapon.war_pick",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Piccone da guerra",
@@ -1562,7 +1562,7 @@
    "slug": "weapon.longbow",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Arco lungo",
@@ -1613,7 +1613,7 @@
    "slug": "weapon.hand_crossbow",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Balestra a mano",
@@ -1664,7 +1664,7 @@
    "slug": "weapon.heavy_crossbow",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Balestra pesante",
@@ -1717,7 +1717,7 @@
    "slug": "weapon.blowgun",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Cerbottana",
@@ -1766,7 +1766,7 @@
    "slug": "weapon.musket",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Moschetto",
@@ -1817,7 +1817,7 @@
    "slug": "weapon.pistol",
    "type": "weapon",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Pistola",
@@ -1866,7 +1866,7 @@
    "slug": "weapon_property.ammunition",
    "type": "weapon_property",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Munizioni",
@@ -1890,7 +1890,7 @@
    "slug": "weapon_property.finesse",
    "type": "weapon_property",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Accurata",
@@ -1914,7 +1914,7 @@
    "slug": "weapon_property.heavy",
    "type": "weapon_property",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Pesante",
@@ -1938,7 +1938,7 @@
    "slug": "weapon_property.light",
    "type": "weapon_property",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Leggera",
@@ -1962,7 +1962,7 @@
    "slug": "weapon_property.loading",
    "type": "weapon_property",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Ricarica",
@@ -1986,7 +1986,7 @@
    "slug": "weapon_property.range",
    "type": "weapon_property",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Gittata",
@@ -2010,7 +2010,7 @@
    "slug": "weapon_property.reach",
    "type": "weapon_property",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Portata",
@@ -2034,7 +2034,7 @@
    "slug": "weapon_property.thrown",
    "type": "weapon_property",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Lancio",
@@ -2058,7 +2058,7 @@
    "slug": "weapon_property.two_handed",
    "type": "weapon_property",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "A due mani",
@@ -2082,7 +2082,7 @@
    "slug": "weapon_property.versatile",
    "type": "weapon_property",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Versatile",
