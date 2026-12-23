@@ -1638,7 +1638,8 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
 - **Inventario**: la dotazione porta il suo contenitore (zaino, o forziere per il diplomatico) con dentro gli oggetti. La dotazione non è una riga, quindi il peso si conta una volta sola.
 - **Dubbi e differenze**: DA-CONFERMARE 43 (pesi della tabella italiana, acciarino mancante nell'intrattenitore, zaino oltre 30 lb in 4 dotazioni, 2014 da verificare).
 - **Icone**: nessuna creata. Le dotazioni le avevano già; mancano le 19 lingue (ICONE.md, sezione I).
-- **Controlli**: `flutter analyze` pulito, `flutter test` superati, compendio `--check` superato, `git diff --check` pulito.
+- **Controlli**: `flutter analyze` pulito, `flutter test` 716 superati (Lucien compreso), compendio `--check` superato, `git diff --check` pulito, Chrome locale tutto OK.
+- **Pubblicata su Hosting** il 24/12/2026. Sito vero 21/21: versione 0.86.0+124; da ospite Biblioteca 339/175/110, dotazioni e lingue presenti nella copia ma da approvare e invisibili; senza rete tutto a posto.
 - **Prove da fare**:
   1. Revisione: filtro tipo "Lingua" (19 voci) e "Oggetto" con le 7 dotazioni da approvare.
   2. Apri "Dotazione da scassinatore": prezzo 16 mo, peso 21 kg, Contenuto con "10 × Candela".
