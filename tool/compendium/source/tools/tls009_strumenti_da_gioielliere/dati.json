@@ -1,0 +1,38 @@
+{
+ "id": "TLS009",
+ "slug": "tool.jewelers_tools",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "artisan",
+  "ability": "AST004",
+  "utilizeDc": [
+   15
+  ],
+  "priceCp": 2500,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ039",
+   "OBJ040",
+   "OBJ041",
+   "OBJ042",
+   "OBJ043",
+   "OBJ082",
+   "OBJ083",
+   "OBJ084"
+  ]
+ },
+ "links": [
+  "OBJ039",
+  "OBJ040",
+  "OBJ041",
+  "OBJ042",
+  "OBJ043",
+  "OBJ082",
+  "OBJ083",
+  "OBJ084"
+ ]
+}

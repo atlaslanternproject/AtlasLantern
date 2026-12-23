@@ -1,0 +1,418 @@
+{
+ "pack": "armor",
+ "source": "srd52",
+ "version": 2,
+ "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+ "entries": [
+  {
+   "id": "ARM001",
+   "slug": "armor.padded_armor",
+   "type": "armor",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Armatura imbottita",
+    "en": "Padded Armor"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "armor",
+    "armorCategory": "light",
+    "acBase": 11,
+    "addDex": true,
+    "stealthDisadvantage": true,
+    "donMinutes": 1,
+    "doffMinutes": 1,
+    "priceCp": 500,
+    "weightLb": 8,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": []
+  },
+  {
+   "id": "ARM002",
+   "slug": "armor.leather_armor",
+   "type": "armor",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Armatura di cuoio",
+    "en": "Leather Armor"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "armor",
+    "armorCategory": "light",
+    "acBase": 11,
+    "addDex": true,
+    "stealthDisadvantage": false,
+    "donMinutes": 1,
+    "doffMinutes": 1,
+    "priceCp": 1000,
+    "weightLb": 10,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": []
+  },
+  {
+   "id": "ARM003",
+   "slug": "armor.studded_leather_armor",
+   "type": "armor",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Armatura di cuoio borchiato",
+    "en": "Studded Leather Armor"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "armor",
+    "armorCategory": "light",
+    "acBase": 12,
+    "addDex": true,
+    "stealthDisadvantage": false,
+    "donMinutes": 1,
+    "doffMinutes": 1,
+    "priceCp": 4500,
+    "weightLb": 13,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": []
+  },
+  {
+   "id": "ARM004",
+   "slug": "armor.hide_armor",
+   "type": "armor",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Armatura di pelle",
+    "en": "Hide Armor"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "armor",
+    "armorCategory": "medium",
+    "acBase": 12,
+    "addDex": true,
+    "dexMax": 2,
+    "stealthDisadvantage": false,
+    "donMinutes": 5,
+    "doffMinutes": 1,
+    "priceCp": 1000,
+    "weightLb": 12,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": []
+  },
+  {
+   "id": "ARM005",
+   "slug": "armor.chain_shirt",
+   "type": "armor",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Giaco di maglia",
+    "en": "Chain Shirt"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "armor",
+    "armorCategory": "medium",
+    "acBase": 13,
+    "addDex": true,
+    "dexMax": 2,
+    "stealthDisadvantage": false,
+    "donMinutes": 5,
+    "doffMinutes": 1,
+    "priceCp": 5000,
+    "weightLb": 20,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": []
+  },
+  {
+   "id": "ARM006",
+   "slug": "armor.scale_mail",
+   "type": "armor",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Corazza a scaglie",
+    "en": "Scale Mail"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "armor",
+    "armorCategory": "medium",
+    "acBase": 14,
+    "addDex": true,
+    "dexMax": 2,
+    "stealthDisadvantage": true,
+    "donMinutes": 5,
+    "doffMinutes": 1,
+    "priceCp": 5000,
+    "weightLb": 45,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": []
+  },
+  {
+   "id": "ARM007",
+   "slug": "armor.breastplate",
+   "type": "armor",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Corazza di piastre",
+    "en": "Breastplate"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "armor",
+    "armorCategory": "medium",
+    "acBase": 14,
+    "addDex": true,
+    "dexMax": 2,
+    "stealthDisadvantage": false,
+    "donMinutes": 5,
+    "doffMinutes": 1,
+    "priceCp": 40000,
+    "weightLb": 20,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": []
+  },
+  {
+   "id": "ARM008",
+   "slug": "armor.half_plate_armor",
+   "type": "armor",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Mezza armatura",
+    "en": "Half Plate Armor"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "armor",
+    "armorCategory": "medium",
+    "acBase": 15,
+    "addDex": true,
+    "dexMax": 2,
+    "stealthDisadvantage": true,
+    "donMinutes": 5,
+    "doffMinutes": 1,
+    "priceCp": 75000,
+    "weightLb": 40,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": []
+  },
+  {
+   "id": "ARM009",
+   "slug": "armor.ring_mail",
+   "type": "armor",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Corazza ad anelli",
+    "en": "Ring Mail"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "armor",
+    "armorCategory": "heavy",
+    "acBase": 14,
+    "addDex": false,
+    "stealthDisadvantage": true,
+    "donMinutes": 10,
+    "doffMinutes": 5,
+    "priceCp": 3000,
+    "weightLb": 40,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": []
+  },
+  {
+   "id": "ARM010",
+   "slug": "armor.chain_mail",
+   "type": "armor",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Cotta di maglia",
+    "en": "Chain Mail"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "armor",
+    "armorCategory": "heavy",
+    "acBase": 16,
+    "addDex": false,
+    "strengthMin": 13,
+    "stealthDisadvantage": true,
+    "donMinutes": 10,
+    "doffMinutes": 5,
+    "priceCp": 7500,
+    "weightLb": 55,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": []
+  },
+  {
+   "id": "ARM011",
+   "slug": "armor.splint_armor",
+   "type": "armor",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Corazza a strisce",
+    "en": "Splint Armor"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "armor",
+    "armorCategory": "heavy",
+    "acBase": 17,
+    "addDex": false,
+    "strengthMin": 15,
+    "stealthDisadvantage": true,
+    "donMinutes": 10,
+    "doffMinutes": 5,
+    "priceCp": 20000,
+    "weightLb": 60,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": []
+  },
+  {
+   "id": "ARM012",
+   "slug": "armor.plate_armor",
+   "type": "armor",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Armatura a piastre",
+    "en": "Plate Armor"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "armor",
+    "armorCategory": "heavy",
+    "acBase": 18,
+    "addDex": false,
+    "strengthMin": 15,
+    "stealthDisadvantage": true,
+    "donMinutes": 10,
+    "doffMinutes": 5,
+    "priceCp": 150000,
+    "weightLb": 65,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": []
+  },
+  {
+   "id": "ARM013",
+   "slug": "armor.shield",
+   "type": "armor",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Scudo",
+    "en": "Shield"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "armor",
+    "armorCategory": "shield",
+    "acBonus": 2,
+    "stealthDisadvantage": false,
+    "donMinutes": 0,
+    "doffMinutes": 0,
+    "priceCp": 1000,
+    "weightLb": 6,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {},
+   "links": []
+  }
+ ]
+}

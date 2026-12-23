@@ -1,0 +1,37 @@
+{
+ "id": "WPN005",
+ "slug": "weapon.spear",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "simple",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d6",
+   "type": "DMG008"
+  },
+  "properties": [
+   "WPP006",
+   "WPP008",
+   "WPP010"
+  ],
+  "mastery": "WPM005",
+  "versatile": "1d8",
+  "range": {
+   "normalFt": 20,
+   "longFt": 60
+  },
+  "priceCp": 100,
+  "weightLb": 3,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG008",
+  "WPP006",
+  "WPP008",
+  "WPP010",
+  "WPM005"
+ ]
+}

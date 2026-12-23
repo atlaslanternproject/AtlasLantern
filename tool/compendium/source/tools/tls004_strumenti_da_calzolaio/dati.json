@@ -1,0 +1,24 @@
+{
+ "id": "TLS004",
+ "slug": "tool.cobblers_tools",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "artisan",
+  "ability": "AST002",
+  "utilizeDc": [
+   10
+  ],
+  "priceCp": 500,
+  "weightLb": 5,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ010"
+  ]
+ },
+ "links": [
+  "OBJ010"
+ ]
+}

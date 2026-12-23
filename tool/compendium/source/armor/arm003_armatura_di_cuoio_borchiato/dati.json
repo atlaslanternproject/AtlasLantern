@@ -1,0 +1,20 @@
+{
+ "id": "ARM003",
+ "slug": "armor.studded_leather_armor",
+ "type": "armor",
+ "source": "srd52",
+ "data": {
+  "category": "armor",
+  "armorCategory": "light",
+  "acBase": 12,
+  "addDex": true,
+  "stealthDisadvantage": false,
+  "donMinutes": 1,
+  "doffMinutes": 1,
+  "priceCp": 4500,
+  "weightLb": 13,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

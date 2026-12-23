@@ -14,6 +14,7 @@ import '../../../l10n/app_localizations.dart';
 import '../data/save_issue_store.dart';
 import '../domain/save_issue.dart';
 import '../providers/character_providers.dart';
+import '../../../core/widgets/icons/atlas_icon.dart';
 
 /// Il perché, in parole semplici.
 String saveIssueReason(AppLocalizations l10n, String reason) {
@@ -35,7 +36,7 @@ Future<void> showSaveIssue(BuildContext context, WidgetRef ref, SaveIssue issue)
   final choice = await showAtlasPopup<_Choice>(
     context,
     (popupContext) => AtlasPopup(
-      icon: Icons.cloud_off_outlined,
+      iconAsset: AtlasIcons.setOffline,
       title: l10n.characterSaveIssueTitle,
       message: saveIssueMessage(l10n, issue),
       actions: [

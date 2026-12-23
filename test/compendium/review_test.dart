@@ -99,7 +99,7 @@ void main() {
     await tester.pump();
     expect(c.read(compendiumReviewsProvider)['SPL162']?.status, reviewApproved);
     await tester.pumpAndSettle();
-    // "Una voce alla volta" (prossima bozza) è provato sopra con nextToReview: dal 09/12/2026
-    // nei pacchetti veri non ci sono più bozze da aprire.
+    // "Una voce alla volta" (prossima bozza) è provato sopra con nextToReview: dal 23/12/2026
+    // (equipaggiamento approvato) nei pacchetti veri non ci sono più bozze da aprire.
   });
 }

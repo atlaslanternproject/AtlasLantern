@@ -1,0 +1,40 @@
+{
+ "id": "TLS008",
+ "slug": "tool.carpenters_tools",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "artisan",
+  "ability": "AST001",
+  "utilizeDc": [
+   20
+  ],
+  "priceCp": 800,
+  "weightLb": 6,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "WPN010",
+   "WPN009",
+   "WPN002",
+   "OBJ011",
+   "OBJ047",
+   "OBJ078",
+   "OBJ009",
+   "OBJ008",
+   "OBJ090"
+  ]
+ },
+ "links": [
+  "WPN010",
+  "WPN009",
+  "WPN002",
+  "OBJ011",
+  "OBJ047",
+  "OBJ078",
+  "OBJ009",
+  "OBJ008",
+  "OBJ090"
+ ]
+}

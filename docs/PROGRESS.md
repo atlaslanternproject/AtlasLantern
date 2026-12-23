@@ -1527,3 +1527,99 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
 - Valutazione: il tiro non dipende dal dado 3D (risultato a tempo, storico e traguardi solo sul dispositivo): ok già prima. Il visore 3D però legge `template.html` prima di mostrarsi; non era nella copia → senza rete la schermata dei dadi restava con la rotellina per sempre. **Corretto riusando la copia esistente**: il visore (circa 1 MB) entra nella copia (`offlineSkip` in `lib/core/offline/site_offline.dart`), i modelli .glb (11 MB) no. Test: `test/core/dice_offline_test.dart` e prova in Chrome "dadi senza rete".
 - Scaricamento: misurato con una linea condivisa da 10 Mbit/s (come un 4G). Prima l'apertura passava da circa 24 a circa 30 secondi con la copia accesa: il service worker partiva subito e riscaricava i file principali. **Corretto**: il service worker si registra solo dopo l'apertura (quando l'app chiede la copia, 3 s dopo la prima schermata; riserva 30 s dopo il caricamento) e scarica 2 file alla volta. Dopo: apertura uguale con la copia accesa o spenta (21–23 s contro 23–25 s). Prova in Chrome: nessun file della copia prima dell'apertura.
 - Controlli: analyze pulito, 670 test Flutter passati (5 saltati come prima), regole del service worker 7/7, Chrome 15/15 sulla build pulita, `git diff --check` ok. FAQ 50.
+
+## Tappa Prima apertura — branch `tappa-prima-apertura` (da `main`) — v0.83.2+121
+- Unione di `tappa-sito-offline` in `main` (`d95e53c`) con l'ok del proprietario dopo le sue prove dal telefono (riapertura con e senza rete, personaggi, dadi, uscita). Prova su iPhone ancora aperta.
+- Misura: `test/web_offline/prima_apertura.mjs` (`npm run misura`): prima visita con linea "4G debole" (1,6 Mbit/s, 150 ms) e CPU x4, sito compilato servito in locale compresso come Firebase Hosting (stessi dati scaricati del sito vero). Tempi ±1 s tra le prove; i dati scaricati sono sempre uguali.
+- Passi (un commit ciascuno, build pulita prima di ogni misura):
+
+| Passo | Dati scaricati | Pagina di accesso |
+|---|---|---|
+| Partenza (v0.83.1) | 3,63 MB | 25,9 s |
+| 3a Roboto dentro l'app (niente più Google per i caratteri) | 3,64 MB | 23,3 s |
+| 1 Visore 3D dei dadi al primo dado | 3,43 MB | 21,5 s |
+| 3b Lexend solo se acceso | 3,40 MB | 21,9 s |
+
+- **Confronto onesto** (stesse condizioni, una dopo l'altra, 2 giri da 3 prove, `BUILD=` per la build di `main`): v0.83.1 **22,6 s** → v0.83.2 **21,45 s** (−1,2 s, −5%), 3,63 → 3,40 MB. La partenza a 25,9 s della tabella era gonfiata (computer più carico). Sul sito vero dopo la pubblicazione: 23,0 s di media (prima 23,4 s), 3,40 MB; controllo dal vivo senza accesso 16/16 (prima visita, senza rete, ritorno della rete).
+
+- Valutazione: Roboto si aggiunge come famiglia dell'app (modo previsto dal motore di Flutter, file Apache 2.0 dei caratteri di Flutter); visore 3D e Lexend si caricano con moduli nuovi piccoli (`lib/core/dice/3d/model_viewer_script*.dart`, `lib/core/theme/dyslexia_font_loader.dart`); modulo dadi toccato solo per il momento del caricamento (ok del proprietario). Visore, Roboto e Lexend restano nella copia senza rete (test).
+- **Passo 2 (pipelines di Firestore) NON fatto**: `firebase-firestore-pipelines.js` non è un file in più ma la libreria di Firestore stessa, che FlutterFire carica al posto di `firebase-firestore.js` (188 KB contro 179 KB). L'unico modo previsto (`flutterfire_ignore_scripts`) obbliga a caricare Firestore a mano: un trucco per 9 KB. La stima di −1 s nella proposta era sbagliata.
+- **Passo 3c (Alegreya ridotto alle lettere usate) RIMANDATO** come deciso dal proprietario: circa −0,15 MB, serve prima un test su tutte le lettere della Biblioteca e delle traduzioni.
+- Trovato durante il lavoro: una build senza `flutter clean` era uscita senza `assets/FontManifest.json` (niente caratteri): la regola "clean prima di ogni build" resta indispensabile.
+
+## Tappa Strumenti, armi e armature — branch `tappa-equipaggiamento` (da `tappa-prima-apertura`) — v0.84.0+122
+- **Valutazione** (regola 1):
+  - Esisteva già la struttura degli Oggetti (cartelle per voce, schede, filtri, Cerca, "Aggiungi all'inventario"). L'ho **riusata**, senza farne una copia: un elenco unico `isInventoryItem` (`compendium/domain/item_price.dart`) e righe comuni di prezzo e peso (`priceWeightFacts`).
+  - Nuove le schede `equipment_facts.dart` e i tipi nel validatore.
+  - Tocca la Biblioteca (filtro Categoria con Strumento/Arma/Armatura, scheda) e la Revisione (tipi nuovi).
+  - Test: `test/compendium/equipment/`, `test/rules/equipaggiamento/`.
+- **Voci** (tutte SRD 5.2.1 IT+EN, tutte **da approvare**):
+
+  | Gruppo | Voci | Conteggio con l'SRD |
+  |---|---|---|
+  | Strumenti | 37 | 17 da artigiano + 8 altri strumenti (Gioco = 4 varianti, Strumento musicale = 10) |
+  | Armi | 38 | 10 + 4 semplici, 18 + 6 da guerra |
+  | Proprietà delle armi | 10 | |
+  | Padronanze delle armi | 8 | |
+  | Armature e scudo | 13 | 3 leggere + 5 medie + 4 pesanti + scudo |
+
+- **Come si costruiscono**:
+  - Script fuori dal repository leggono i due PDF e controllano ogni voce tra inglese e italiano: prezzo, peso dimezzato, CD, danni, padronanza, gittata, CA, Forza, Furtività.
+  - Gli script scrivono `tool/compendium/source/{tools,weapons,armor}/`; poi `dart run tool/build_compendium.dart`.
+  - Nessun testo inventato. Armi e armature non hanno un testo nell'SRD: solo la tabella, quindi niente "Testo in arrivo".
+- **Collegamenti**:
+  - Arma → proprietà, padronanza, tipo di danno, munizioni (oggetti già esistenti, nessun doppione).
+  - Strumento → cosa si fabbrica (oggetti, armi e armature).
+  - La scheda mostra i nomi solo delle voci che chi guarda può vedere.
+- **Regole REG038–REG050** (`lib/rules/equipaggiamento/`), pronte e provate, **non collegate alla scheda**:
+  - strumenti;
+  - caratteristica e danni dell'arma, arma pesante, gittata;
+  - munizioni con recupero di metà (rimandato da F5), ricarica, padronanze;
+  - CA, Forza richiesta, Furtività, armatura senza addestramento, tempi per indossare e togliere.
+- **Dubbi e differenze dal 2014**: DA-CONFERMARE n. 42. Icone mancanti (solo proprietà e padronanze): ICONE.md sezione G.
+- **Prima apertura**:
+  - Confronto alla pari: 22,6 s → 21,45 s, da 3,63 a 3,40 MB.
+  - Sito vero: 23,4 → 23,0 s.
+  - I pacchetti nuovi pesano 96 KB (circa 14 KB compressi) e arrivano con la Biblioteca, come gli altri. Misura dopo questa tappa: vedi sotto.
+- **Pubblicata su Hosting** (solo Hosting: niente regole Firestore/Storage, niente funzioni, niente unione in `main`).
+  - Controlli: analyze pulito, 705 test (prova Lucien inclusa), compendio `--check`, `git diff --check`, service worker 7/7, Chrome 21/21 (nuova prova: pacchetti nella copia ma invisibili a un ospite).
+  - Sito vero: 19/19, tra cui "ospite: pacchetti pubblicati ma tutti da approvare" e "Biblioteca da ospite: 339 incantesimi, 87 oggetti".
+- **Prima apertura dopo la tappa** (stesse condizioni: 1,6 Mbit/s, 150 ms, CPU x4): in locale 20,2 s, sul sito vero 20,0 s, **3,40 MB** (uguale a prima: i pacchetti nuovi non si scaricano all'apertura). Il calo rispetto ai 21,45–23,0 s è carico del computer, non un guadagno di questa tappa.
+
+### Prove da fare (v0.84.0)
+1. Accesso + modalità sviluppatore > Revisione compendio: nel filtro Tipo ci sono Strumento, Arma, Proprietà delle armi, Padronanza delle armi, Armatura; le voci sono tutte "da rivedere".
+2. Apri "Spada lunga": tipo, danni 1d8 (Tagliente), danni a due mani 1d10, proprietà Versatile, padronanza Fiaccare, prezzo e peso. Nessun "Testo in arrivo".
+3. Apri "Strumenti da fabbro": caratteristica Forza, CD 20, Creazione con l'elenco delle armi e armature (nomi italiani).
+4. Apri "Mezza armatura" e "Scudo": CA, Furtività, tempi (scudo: azione Utilizzo).
+5. Apri "Colpo di striscio" e "Munizioni" (in Regole): testo italiano dell'SRD.
+6. Da ospite (senza accesso): la Biblioteca conta 87 oggetti e non mostra armi, armature e strumenti.
+7. Con la modalità sviluppatore nella Biblioteca > Oggetti: filtro Categoria con Strumento, Arma, Armatura; "Aggiungi all'inventario" su un pugnale.
+8. Leggi DA-CONFERMARE n. 42 (differenze dal 2014, dubbi) e approva le voci in Revisione quando ti tornano.
+
+## Approvazioni e icone — branch `tappa-equipaggiamento` — v0.85.0+123
+- **Valutazione**:
+  - Le approvazioni si registrano con lo script del compendio (`build_compendium.dart --reviews-in`), senza toccare testi o dati.
+  - Le icone usano `AtlasIcons` e `AtlasPopup.iconAsset`, che esistevano già. Nessun componente nuovo.
+  - Tocca: pacchetti del compendio, test dei conteggi, 10 file con icone, prove in Chrome.
+- **Approvazioni**: registrate 119 voci del 23/12/2026 (ARM001–013, TLS001–037, WPN001–038, WPM001–008, WPP001–010, REG038–050).
+  - Prima ho controllato che ognuna esistesse e fosse identica a quella pubblicata nella v0.84.0, su cui il proprietario le ha approvate: nessuna mancante, nessuna cambiata.
+  - Pacchetti: armor v2, tools v4, weapons v2, rules v8, tutte le voci approvate.
+  - La Biblioteca ora conta **175 oggetti** (87 + 88) e **110 regole** (79 + 31), anche per gli ospiti. Nessun contenuto privato.
+- **DA-CONFERMARE 42 confermata**:
+  - Le regole erano già come deciso: Spinta fino a 3 m, una munizione per attacco, Cerbottana 7,5 m dai piedi, Fiaccare, Furtività come l'SRD, Colpo di striscio 0.
+  - Aggiunto un test che lo controlla. Nessun testo cambiato. Le righe sul 2014 restano da verificare.
+- **Icone**:
+  - Versioni chiare delle 18 WPP/WPM create con `make_light_icons.dart` (nessuna chiara esistente cambiata).
+  - 10 `set_*` aggiunte in `AtlasIcons` (anche in `all`) e usate solo nei punti di ICONE.md F e G, con `nav_compendio` e `set_offline` dove indicato.
+  - ICONE.md: F, G e H FATTE, A aperta.
+  - Nota: le 28 icone erano già nella cartella al commit `231db26`, quindi sono entrate in quel commit.
+- **Controlli**: `flutter analyze` pulito, `flutter test` 707 superati (Lucien compreso), compendio `--check` superato, Chrome locale 21/21.
+- **Pubblicata su Hosting** il 23/12/2026. Controllo sul sito vero 19/19: versione 0.85.0+123, armi, armature e strumenti approvati e visibili da ospite, Biblioteca 339/175/110, sito senza rete completo (copia 29,4 MB).
+- **Prove da fare**:
+  1. Da ospite: Biblioteca > Oggetti, filtro Armi, apri "Spada lunga" (icona, danni 1d8, Fiaccare).
+  2. Cerca "fabbro": si apre "Strumenti da fabbro".
+  3. Regole: cerca "vessazione" e "versatile", icona visibile in tema chiaro e scuro.
+  4. Da utente: "Aggiungi all'inventario" su un'arma, poi nella scheda prova Sposta e Modifica (icone nuove).
+  5. Scheda > Borsa: icona Cambio monete; contatore con − e + nuovi.
+  6. Personaggi: pulsante Nuovo personaggio con l'icona nuova.
+  7. Modalità aereo: Biblioteca e Oggetti si aprono con le icone.

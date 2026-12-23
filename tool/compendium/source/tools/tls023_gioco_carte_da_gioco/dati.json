@@ -1,0 +1,21 @@
+{
+ "id": "TLS023",
+ "slug": "tool.gaming_set_playing_cards",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "other",
+  "ability": "AST005",
+  "utilizeDc": [
+   10,
+   20
+  ],
+  "variantOf": "gaming_set",
+  "priceCp": 50,
+  "weightLb": 0,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

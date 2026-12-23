@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Scorte da birraio",
+  "en": "Brewer’s Supplies"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Caratteristica:** Intelligenza\n\n**Utilizzo:** individuare una bevanda avvelenata (CD 15) o identificare alcolici (CD 10)\n\n**Creazione:** antitossina",
+  "en": "**Ability:** Intelligence\n\n**Utilize:** Detect poisoned drink (DC 15), or identify alcohol (DC 10)\n\n**Craft:** Antitoxin"
+ }
+}

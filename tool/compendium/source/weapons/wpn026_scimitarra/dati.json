@@ -1,0 +1,30 @@
+{
+ "id": "WPN026",
+ "slug": "weapon.scimitar",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "martial",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d6",
+   "type": "DMG012"
+  },
+  "properties": [
+   "WPP002",
+   "WPP004"
+  ],
+  "mastery": "WPM003",
+  "priceCp": 2500,
+  "weightLb": 3,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG012",
+  "WPP002",
+  "WPP004",
+  "WPM003"
+ ]
+}

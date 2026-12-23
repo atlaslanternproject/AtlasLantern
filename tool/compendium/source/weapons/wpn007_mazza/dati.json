@@ -1,0 +1,25 @@
+{
+ "id": "WPN007",
+ "slug": "weapon.mace",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "simple",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d6",
+   "type": "DMG002"
+  },
+  "properties": [],
+  "mastery": "WPM005",
+  "priceCp": 500,
+  "weightLb": 4,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG002",
+  "WPM005"
+ ]
+}

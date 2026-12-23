@@ -1,0 +1,36 @@
+{
+ "id": "WPN001",
+ "slug": "weapon.handaxe",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "simple",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d6",
+   "type": "DMG012"
+  },
+  "properties": [
+   "WPP004",
+   "WPP006",
+   "WPP008"
+  ],
+  "mastery": "WPM008",
+  "range": {
+   "normalFt": 20,
+   "longFt": 60
+  },
+  "priceCp": 500,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG012",
+  "WPP004",
+  "WPP006",
+  "WPP008",
+  "WPM008"
+ ]
+}

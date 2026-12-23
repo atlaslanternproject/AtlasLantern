@@ -1,0 +1,1680 @@
+{
+ "pack": "tools",
+ "source": "srd52",
+ "version": 4,
+ "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+ "entries": [
+  {
+   "id": "TLS001",
+   "slug": "tool.alchemists_supplies",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Scorte da alchimista",
+    "en": "Alchemist’s Supplies"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST004",
+    "utilizeDc": [
+     15,
+     15
+    ],
+    "priceCp": 5000,
+    "weightLb": 8,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "OBJ004",
+     "OBJ048",
+     "OBJ013",
+     "OBJ063",
+     "OBJ021",
+     "OBJ073"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Intelligenza\n\n**Utilizzo:** identificare una sostanza (CD 15) o appiccare il fuoco (CD 15)\n\n**Creazione:** acido, fuoco dell'alchimista, borsa per componenti, olio, carta, profumo",
+    "en": "**Ability:** Intelligence\n\n**Utilize:** Identify a substance (DC 15), or start a fire (DC 15)\n\n**Craft:** Acid, Alchemist’s Fire, Component Pouch, Oil, Paper, Perfume"
+   },
+   "links": [
+    "OBJ004",
+    "OBJ048",
+    "OBJ013",
+    "OBJ063",
+    "OBJ021",
+    "OBJ073"
+   ]
+  },
+  {
+   "id": "TLS002",
+   "slug": "tool.brewers_supplies",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Scorte da birraio",
+    "en": "Brewer’s Supplies"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST004",
+    "utilizeDc": [
+     15,
+     10
+    ],
+    "priceCp": 2000,
+    "weightLb": 9,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "OBJ007"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Intelligenza\n\n**Utilizzo:** individuare una bevanda avvelenata (CD 15) o identificare alcolici (CD 10)\n\n**Creazione:** antitossina",
+    "en": "**Ability:** Intelligence\n\n**Utilize:** Detect poisoned drink (DC 15), or identify alcohol (DC 10)\n\n**Craft:** Antitoxin"
+   },
+   "links": [
+    "OBJ007"
+   ]
+  },
+  {
+   "id": "TLS003",
+   "slug": "tool.calligraphers_supplies",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Scorte da calligrafo",
+    "en": "Calligrapher’s Supplies"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST002",
+    "utilizeDc": [
+     15
+    ],
+    "priceCp": 1000,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "OBJ050",
+     "OBJ068",
+     "OBJ069"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Destrezza\n\n**Utilizzo:** scrivere testi usando una calligrafia articolata per impedirne la riproduzione (CD 15)\n\n**Creazione:** inchiostro, pergamena magica",
+    "en": "**Ability:** Dexterity\n\n**Utilize:** Write text with impressive flourishes that guard against forgery (DC 15)\n\n**Craft:** Ink, Spell Scroll"
+   },
+   "links": [
+    "OBJ050",
+    "OBJ068",
+    "OBJ069"
+   ]
+  },
+  {
+   "id": "TLS004",
+   "slug": "tool.cobblers_tools",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumenti da calzolaio",
+    "en": "Cobbler’s Tools"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST002",
+    "utilizeDc": [
+     10
+    ],
+    "priceCp": 500,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "OBJ010"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Destrezza\n\n**Utilizzo:** modificare calzature per conferire vantaggio alla prossima prova di Destrezza (Acrobazia) di chi le indossa (CD 10)\n\n**Creazione:** attrezzi da scalatore",
+    "en": "**Ability:** Dexterity\n\n**Utilize:** Modify footwear to give Advantage on the wearer’s next Dexterity (Acrobatics) check (DC 10)\n\n**Craft:** Climber’s Kit"
+   },
+   "links": [
+    "OBJ010"
+   ]
+  },
+  {
+   "id": "TLS005",
+   "slug": "tool.cartographers_tools",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumenti da cartografo",
+    "en": "Cartographer’s Tools"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST005",
+    "utilizeDc": [
+     15
+    ],
+    "priceCp": 1500,
+    "weightLb": 6,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "OBJ057"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Saggezza\n\n**Utilizzo:** disegnare una mappa di una piccola area (CD 15)\n\n**Creazione:** mappa",
+    "en": "**Ability:** Wisdom\n\n**Utilize:** Draft a map of a small area (DC 15)\n\n**Craft:** Map"
+   },
+   "links": [
+    "OBJ057"
+   ]
+  },
+  {
+   "id": "TLS006",
+   "slug": "tool.leatherworkers_tools",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 3,
+   "name": {
+    "it": "Strumenti da conciatore",
+    "en": "Leatherworker’s Tools"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST002",
+    "utilizeDc": [
+     10
+    ],
+    "priceCp": 500,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "WPN014",
+     "WPN019",
+     "ARM004",
+     "ARM002",
+     "ARM003",
+     "OBJ094",
+     "OBJ028",
+     "OBJ027",
+     "OBJ070",
+     "OBJ014",
+     "OBJ036",
+     "OBJ064"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Destrezza\n\n**Utilizzo:** aggiungere un motivo a un oggetto di cuoio (CD 10)\n\n**Creazione:** fionda, frusta, armatura di pelle, armatura di cuoio, armatura di cuoio borchiato, zaino, custodia per quadrelli da balestra, custodia per mappe o pergamene, pergamena, borsa, faretra, otre",
+    "en": "**Ability:** Dexterity\n\n**Utilize:** Add a design to a leather item (DC 10)\n\n**Craft:** Sling, Whip, Hide Armor, Leather Armor, Studded Leather Armor, Backpack, Crossbow Bolt Case, Map or Scroll Case, Parchment, Pouch, Quiver, Waterskin"
+   },
+   "links": [
+    "WPN014",
+    "WPN019",
+    "ARM004",
+    "ARM002",
+    "ARM003",
+    "OBJ094",
+    "OBJ028",
+    "OBJ027",
+    "OBJ070",
+    "OBJ014",
+    "OBJ036",
+    "OBJ064"
+   ]
+  },
+  {
+   "id": "TLS007",
+   "slug": "tool.smiths_tools",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 3,
+   "name": {
+    "it": "Strumenti da fabbro",
+    "en": "Smith’s Tools"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST001",
+    "utilizeDc": [
+     20
+    ],
+    "priceCp": 2000,
+    "weightLb": 8,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "WPN001",
+     "WPN003",
+     "WPN004",
+     "WPN005",
+     "WPN006",
+     "WPN007",
+     "WPN008",
+     "WPN015",
+     "WPN016",
+     "WPN017",
+     "WPN018",
+     "WPN020",
+     "WPN021",
+     "WPN022",
+     "WPN023",
+     "WPN024",
+     "WPN025",
+     "WPN026",
+     "WPN027",
+     "WPN028",
+     "WPN029",
+     "WPN030",
+     "WPN031",
+     "WPN032",
+     "ARM005",
+     "ARM006",
+     "ARM007",
+     "ARM008",
+     "ARM009",
+     "ARM010",
+     "ARM011",
+     "ARM012",
+     "OBJ081",
+     "OBJ079",
+     "OBJ091",
+     "OBJ022",
+     "OBJ071",
+     "OBJ060",
+     "OBJ074",
+     "OBJ067",
+     "OBJ087",
+     "OBJ061"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Forza\n\n**Utilizzo:** forzare l'apertura di una porta o un contenitore (CD 20)\n\n**Creazione:** Arma da mischia (eccetto randello, randello pesante, bastone ferrato e frusta), armatura media (eccetto di pelle), armatura pesante, sfere metalliche, secchio, triboli, catena, piede di porco, proiettili per armi da fuoco, rampino, pentola di ferro, spuntoni di ferro, proiettili da fionda",
+    "en": "**Ability:** Strength\n\n**Utilize:** Pry open a door or container (DC 20)\n\n**Craft:** Any Melee weapon (except Club, Greatclub, Quarterstaff, and Whip), Medium armor (except Hide), Heavy armor, Ball Bearings, Bucket, Caltrops, Chain, Crowbar, Firearm Bullets, Grappling Hook, Iron Pot, Iron Spikes, Sling Bullets"
+   },
+   "links": [
+    "WPN001",
+    "WPN003",
+    "WPN004",
+    "WPN005",
+    "WPN006",
+    "WPN007",
+    "WPN008",
+    "WPN015",
+    "WPN016",
+    "WPN017",
+    "WPN018",
+    "WPN020",
+    "WPN021",
+    "WPN022",
+    "WPN023",
+    "WPN024",
+    "WPN025",
+    "WPN026",
+    "WPN027",
+    "WPN028",
+    "WPN029",
+    "WPN030",
+    "WPN031",
+    "WPN032",
+    "ARM005",
+    "ARM006",
+    "ARM007",
+    "ARM008",
+    "ARM009",
+    "ARM010",
+    "ARM011",
+    "ARM012",
+    "OBJ081",
+    "OBJ079",
+    "OBJ091",
+    "OBJ022",
+    "OBJ071",
+    "OBJ060",
+    "OBJ074",
+    "OBJ067",
+    "OBJ087",
+    "OBJ061"
+   ]
+  },
+  {
+   "id": "TLS008",
+   "slug": "tool.carpenters_tools",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 2,
+   "name": {
+    "it": "Strumenti da falegname",
+    "en": "Carpenter’s Tools"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST001",
+    "utilizeDc": [
+     20
+    ],
+    "priceCp": 800,
+    "weightLb": 6,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "WPN010",
+     "WPN009",
+     "WPN002",
+     "OBJ011",
+     "OBJ047",
+     "OBJ078",
+     "OBJ009",
+     "OBJ008",
+     "OBJ090"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Forza\n\n**Utilizzo:** sigillare o forzare l'apertura di una porta o un contenitore (CD 20)\n\n**Creazione:** randello, randello pesante, bastone ferrato, barile, forziere, scala a pioli, asta, ariete portatile, torcia",
+    "en": "**Ability:** Strength\n\n**Utilize:** Seal or pry open a door or container (DC 20)\n\n**Craft:** Club, Greatclub, Quarterstaff, Barrel, Chest, Ladder, Pole, Portable Ram, Torch"
+   },
+   "links": [
+    "WPN010",
+    "WPN009",
+    "WPN002",
+    "OBJ011",
+    "OBJ047",
+    "OBJ078",
+    "OBJ009",
+    "OBJ008",
+    "OBJ090"
+   ]
+  },
+  {
+   "id": "TLS009",
+   "slug": "tool.jewelers_tools",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumenti da gioielliere",
+    "en": "Jeweler’s Tools"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST004",
+    "utilizeDc": [
+     15
+    ],
+    "priceCp": 2500,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "OBJ039",
+     "OBJ040",
+     "OBJ041",
+     "OBJ042",
+     "OBJ043",
+     "OBJ082",
+     "OBJ083",
+     "OBJ084"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Intelligenza\n\n**Utilizzo:** determinare il valore di una gemma (CD 15)\n\n**Creazione:** focus arcano, simbolo sacro",
+    "en": "**Ability:** Intelligence\n\n**Utilize:** Discern a gem’s value (DC 15)\n\n**Craft:** Arcane Focus, Holy Symbol"
+   },
+   "links": [
+    "OBJ039",
+    "OBJ040",
+    "OBJ041",
+    "OBJ042",
+    "OBJ043",
+    "OBJ082",
+    "OBJ083",
+    "OBJ084"
+   ]
+  },
+  {
+   "id": "TLS010",
+   "slug": "tool.woodcarvers_tools",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 2,
+   "name": {
+    "it": "Strumenti da intagliatore",
+    "en": "Woodcarver’s Tools"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST002",
+    "utilizeDc": [
+     10
+    ],
+    "priceCp": 100,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "WPN010",
+     "WPN009",
+     "WPN002",
+     "WPN011",
+     "WPN012",
+     "WPN013",
+     "WPN033",
+     "WPN034",
+     "WPN035",
+     "WPN036",
+     "OBJ039",
+     "OBJ040",
+     "OBJ041",
+     "OBJ042",
+     "OBJ043",
+     "OBJ058",
+     "OBJ059",
+     "OBJ044",
+     "OBJ045",
+     "OBJ046",
+     "OBJ066",
+     "OBJ062"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Destrezza\n\n**Utilizzo:** intagliare un motivo nel legno (CD 10)\n\n**Creazione:** randello, randello pesante, bastone ferrato, armi a distanza (eccetto pistola, moschetto e fionda), focus arcano, frecce, quadrelli, focus druidico, pennino, aghi",
+    "en": "**Ability:** Dexterity\n\n**Utilize:** Carve a pattern in wood (DC 10)\n\n**Craft:** Club, Greatclub, Quarterstaff, Ranged weapons (except Pistol, Musket, and Sling), Arcane Focus, Arrows, Bolts, Druidic Focus, Ink Pen, Needles"
+   },
+   "links": [
+    "WPN010",
+    "WPN009",
+    "WPN002",
+    "WPN011",
+    "WPN012",
+    "WPN013",
+    "WPN033",
+    "WPN034",
+    "WPN035",
+    "WPN036",
+    "OBJ039",
+    "OBJ040",
+    "OBJ041",
+    "OBJ042",
+    "OBJ043",
+    "OBJ058",
+    "OBJ059",
+    "OBJ044",
+    "OBJ045",
+    "OBJ046",
+    "OBJ066",
+    "OBJ062"
+   ]
+  },
+  {
+   "id": "TLS011",
+   "slug": "tool.tinkers_tools",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 2,
+   "name": {
+    "it": "Strumenti da inventore",
+    "en": "Tinker’s Tools"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST002",
+    "utilizeDc": [
+     20
+    ],
+    "priceCp": 5000,
+    "weightLb": 10,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "WPN037",
+     "WPN038",
+     "OBJ017",
+     "OBJ052",
+     "OBJ006",
+     "OBJ053",
+     "OBJ088",
+     "OBJ080",
+     "OBJ056",
+     "OBJ086",
+     "OBJ065",
+     "OBJ038",
+     "OBJ003"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Destrezza\n\n**Utilizzo:** realizzare un oggetto minuscolo sfruttando materiali di scarto che cadrà a pezzi dopo 1 minuto (CD 20)\n\n**Creazione:** moschetto, pistola, campanella, lanterna a lente sporgente, ampolla, lanterna schermabile, tagliola, serratura, manette, specchio, pala, fischietto da richiamo, acciarino con pietra focaia",
+    "en": "**Ability:** Dexterity\n\n**Utilize:** Assemble a Tiny item composed of scrap, which falls apart in 1 minute (DC 20)\n\n**Craft:** Musket, Pistol, Bell, Bullseye Lantern, Flask, Hooded Lantern, Hunting Trap, Lock, Manacles, Mirror, Shovel, Signal Whistle, Tinderbox"
+   },
+   "links": [
+    "WPN037",
+    "WPN038",
+    "OBJ017",
+    "OBJ052",
+    "OBJ006",
+    "OBJ053",
+    "OBJ088",
+    "OBJ080",
+    "OBJ056",
+    "OBJ086",
+    "OBJ065",
+    "OBJ038",
+    "OBJ003"
+   ]
+  },
+  {
+   "id": "TLS012",
+   "slug": "tool.masons_tools",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumenti da muratore",
+    "en": "Mason’s Tools"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST001",
+    "utilizeDc": [
+     10
+    ],
+    "priceCp": 1000,
+    "weightLb": 8,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "OBJ020"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Forza\n\n**Utilizzo:** intagliare un simbolo o scavare un buco nella pietra (CD 10)\n\n**Creazione:** carrucola e paranco",
+    "en": "**Ability:** Strength\n\n**Utilize:** Chisel a symbol or hole in stone (DC 10)\n\n**Craft:** Block and Tackle"
+   },
+   "links": [
+    "OBJ020"
+   ]
+  },
+  {
+   "id": "TLS013",
+   "slug": "tool.painters_supplies",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumenti da pittore",
+    "en": "Painter’s Supplies"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST005",
+    "utilizeDc": [
+     10
+    ],
+    "priceCp": 1000,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "OBJ044",
+     "OBJ045",
+     "OBJ046",
+     "OBJ082",
+     "OBJ083",
+     "OBJ084"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Saggezza\n\n**Utilizzo:** dipingere un'immagine riconoscibile di qualcosa che il personaggio ha visto (CD 10)\n\n**Creazione:** focus druidico, simbolo sacro",
+    "en": "**Ability:** Wisdom\n\n**Utilize:** Paint a recognizable image of something you’ve seen (DC 10)\n\n**Craft:** Druidic Focus, Holy Symbol"
+   },
+   "links": [
+    "OBJ044",
+    "OBJ045",
+    "OBJ046",
+    "OBJ082",
+    "OBJ083",
+    "OBJ084"
+   ]
+  },
+  {
+   "id": "TLS014",
+   "slug": "tool.glassblowers_tools",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumenti da soffiatore",
+    "en": "Glassblower’s Tools"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST004",
+    "utilizeDc": [
+     15
+    ],
+    "priceCp": 3000,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "OBJ015",
+     "OBJ054",
+     "OBJ019",
+     "OBJ037"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Intelligenza\n\n**Utilizzo:** capire il contenuto di un oggetto di vetro delle ultime 24 ore (CD 15)\n\n**Creazione:** bottiglia di vetro, lente d'ingrandimento, cannocchiale, fiala",
+    "en": "**Ability:** Intelligence\n\n**Utilize:** Discern what a glass object held in the past 24 hours (DC 15)\n\n**Craft:** Glass Bottle, Magnifying Glass, Spyglass, Vial"
+   },
+   "links": [
+    "OBJ015",
+    "OBJ054",
+    "OBJ019",
+    "OBJ037"
+   ]
+  },
+  {
+   "id": "TLS015",
+   "slug": "tool.weavers_tools",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 2,
+   "name": {
+    "it": "Strumenti da tessitore",
+    "en": "Weaver’s Tools"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST002",
+    "utilizeDc": [
+     10,
+     10
+    ],
+    "priceCp": 100,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "ARM001",
+     "OBJ023",
+     "OBJ049",
+     "OBJ024",
+     "OBJ002",
+     "OBJ076",
+     "OBJ092",
+     "OBJ025",
+     "OBJ077",
+     "OBJ085",
+     "OBJ089",
+     "OBJ001"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Destrezza\n\n**Utilizzo:** rammendare tessuti lacerati (CD 10) o cucire un motivo minuscolo (CD 10)\n\n**Creazione:** armatura imbottita, cesto, giaciglio, coperta, abiti eleganti, rete, veste, corda, sacco, spago, tenda, abiti da viaggiatore",
+    "en": "**Ability:** Dexterity\n\n**Utilize:** Mend a tear in clothing (DC 10), or sew a Tiny design (DC 10)\n\n**Craft:** Padded Armor, Basket, Bedroll, Blanket, Fine Clothes, Net, Robe, Rope, Sack, String, Tent, Traveler’s Clothes"
+   },
+   "links": [
+    "ARM001",
+    "OBJ023",
+    "OBJ049",
+    "OBJ024",
+    "OBJ002",
+    "OBJ076",
+    "OBJ092",
+    "OBJ025",
+    "OBJ077",
+    "OBJ085",
+    "OBJ089",
+    "OBJ001"
+   ]
+  },
+  {
+   "id": "TLS016",
+   "slug": "tool.potters_tools",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumenti da vasaio",
+    "en": "Potter’s Tools"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST004",
+    "utilizeDc": [
+     15
+    ],
+    "priceCp": 1000,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "OBJ016",
+     "OBJ051"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Intelligenza\n\n**Utilizzo:** capire il contenuto di un oggetto di ceramica delle ultime 24 ore (CD 15)\n\n**Creazione:** brocca, lampada",
+    "en": "**Ability:** Intelligence\n\n**Utilize:** Discern what a ceramic object held in the past 24 hours (DC 15)\n\n**Craft:** Jug, Lamp"
+   },
+   "links": [
+    "OBJ016",
+    "OBJ051"
+   ]
+  },
+  {
+   "id": "TLS017",
+   "slug": "tool.cooks_utensils",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Utensili da cuoco",
+    "en": "Cook’s Utensils"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "artisan",
+    "ability": "AST005",
+    "utilizeDc": [
+     10,
+     15
+    ],
+    "priceCp": 100,
+    "weightLb": 8,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "OBJ075"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Saggezza\n\n**Utilizzo:** migliorare il sapore del cibo (CD 10) o individuare cibo avariato o avvelenato (CD 15)\n\n**Creazione:** razioni",
+    "en": "**Ability:** Wisdom\n\n**Utilize:** Improve food’s flavor (DC 10), or detect spoiled or poisoned food (DC 15)\n\n**Craft:** Rations"
+   },
+   "links": [
+    "OBJ075"
+   ]
+  },
+  {
+   "id": "TLS018",
+   "slug": "tool.forgery_kit",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Arnesi da falsario",
+    "en": "Forgery Kit"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST002",
+    "utilizeDc": [
+     15,
+     20
+    ],
+    "priceCp": 1500,
+    "weightLb": 5,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Destrezza\n\n**Utilizzo:** scrivere 10 parole o meno copiando la scrittura di qualcun altro (CD 15) o duplicare un sigillo di cera (CD 20)",
+    "en": "**Ability:** Dexterity\n\n**Utilize:** Mimic 10 or fewer words of someone else’s handwriting (DC 15), or duplicate a wax seal (DC 20)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS019",
+   "slug": "tool.thieves_tools",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Arnesi da scasso",
+    "en": "Thieves’ Tools"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST002",
+    "utilizeDc": [
+     15,
+     15
+    ],
+    "priceCp": 2500,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Destrezza\n\n**Utilizzo:** scassinare una serratura (CD 15) o disattivare una trappola (CD 15)",
+    "en": "**Ability:** Dexterity\n\n**Utilize:** Pick a lock (DC 15), or disarm a trap (DC 15)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS020",
+   "slug": "tool.herbalism_kit",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Borsa da erborista",
+    "en": "Herbalism Kit"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST004",
+    "utilizeDc": [
+     10
+    ],
+    "priceCp": 500,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "OBJ007",
+     "OBJ018",
+     "OBJ012",
+     "OBJ072"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Intelligenza\n\n**Utilizzo:** identificare una pianta (CD 10)\n\n**Creazione:** antitossina, candela, borsa del guaritore, pozione di guarigione",
+    "en": "**Ability:** Intelligence\n\n**Utilize:** Identify a plant (DC 10)\n\n**Craft:** Antitoxin, Candle, Healer’s Kit, Potion of Healing"
+   },
+   "links": [
+    "OBJ007",
+    "OBJ018",
+    "OBJ012",
+    "OBJ072"
+   ]
+  },
+  {
+   "id": "TLS021",
+   "slug": "tool.gaming_set_dice",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Gioco, dadi",
+    "en": "Gaming Set, Dice"
+   },
+   "aliases": {
+    "it": [
+     "Dadi"
+    ],
+    "en": [
+     "Dice"
+    ]
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST005",
+    "utilizeDc": [
+     10,
+     20
+    ],
+    "variantOf": "gaming_set",
+    "priceCp": 10,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Saggezza\n\n**Utilizzo:** capire se qualcuno sta barando (CD 10) o vincere una partita (CD 20)\n\n**Varianti:** Dadi (1 ma), scacchi dei draghi (1 mo), carte da gioco (5 ma), Tre draghi al buio (1 mo)",
+    "en": "**Ability:** Wisdom\n\n**Utilize:** Discern whether someone is cheating (DC 10), or win the game (DC 20)\n\n**Variants:** Dice (1 SP), dragonchess (1 GP), playing cards (5 SP), three-dragon ante (1 GP)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS022",
+   "slug": "tool.gaming_set_dragonchess",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Gioco, scacchi dei draghi",
+    "en": "Gaming Set, Dragonchess"
+   },
+   "aliases": {
+    "it": [
+     "Scacchi dei draghi"
+    ],
+    "en": [
+     "Dragonchess"
+    ]
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST005",
+    "utilizeDc": [
+     10,
+     20
+    ],
+    "variantOf": "gaming_set",
+    "priceCp": 100,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Saggezza\n\n**Utilizzo:** capire se qualcuno sta barando (CD 10) o vincere una partita (CD 20)\n\n**Varianti:** Dadi (1 ma), scacchi dei draghi (1 mo), carte da gioco (5 ma), Tre draghi al buio (1 mo)",
+    "en": "**Ability:** Wisdom\n\n**Utilize:** Discern whether someone is cheating (DC 10), or win the game (DC 20)\n\n**Variants:** Dice (1 SP), dragonchess (1 GP), playing cards (5 SP), three-dragon ante (1 GP)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS023",
+   "slug": "tool.gaming_set_playing_cards",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Gioco, carte da gioco",
+    "en": "Gaming Set, Playing Cards"
+   },
+   "aliases": {
+    "it": [
+     "Carte da gioco"
+    ],
+    "en": [
+     "Playing cards"
+    ]
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST005",
+    "utilizeDc": [
+     10,
+     20
+    ],
+    "variantOf": "gaming_set",
+    "priceCp": 50,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Saggezza\n\n**Utilizzo:** capire se qualcuno sta barando (CD 10) o vincere una partita (CD 20)\n\n**Varianti:** Dadi (1 ma), scacchi dei draghi (1 mo), carte da gioco (5 ma), Tre draghi al buio (1 mo)",
+    "en": "**Ability:** Wisdom\n\n**Utilize:** Discern whether someone is cheating (DC 10), or win the game (DC 20)\n\n**Variants:** Dice (1 SP), dragonchess (1 GP), playing cards (5 SP), three-dragon ante (1 GP)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS024",
+   "slug": "tool.gaming_set_three_dragon_ante",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Gioco, Tre draghi al buio",
+    "en": "Gaming Set, Three-Dragon Ante"
+   },
+   "aliases": {
+    "it": [
+     "Tre draghi al buio"
+    ],
+    "en": [
+     "Three-dragon ante"
+    ]
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST005",
+    "utilizeDc": [
+     10,
+     20
+    ],
+    "variantOf": "gaming_set",
+    "priceCp": 100,
+    "weightLb": 0,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Saggezza\n\n**Utilizzo:** capire se qualcuno sta barando (CD 10) o vincere una partita (CD 20)\n\n**Varianti:** Dadi (1 ma), scacchi dei draghi (1 mo), carte da gioco (5 ma), Tre draghi al buio (1 mo)",
+    "en": "**Ability:** Wisdom\n\n**Utilize:** Discern whether someone is cheating (DC 10), or win the game (DC 20)\n\n**Variants:** Dice (1 SP), dragonchess (1 GP), playing cards (5 SP), three-dragon ante (1 GP)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS025",
+   "slug": "tool.poisoners_kit",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Sostanze da avvelenatore",
+    "en": "Poisoner’s Kit"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST004",
+    "utilizeDc": [
+     10
+    ],
+    "priceCp": 5000,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "OBJ093"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Intelligenza\n\n**Utilizzo:** individuare un oggetto avvelenato (CD 10)\n\n**Creazione:** veleno base",
+    "en": "**Ability:** Intelligence\n\n**Utilize:** Detect a poisoned object (DC 10)\n\n**Craft:** Basic Poison"
+   },
+   "links": [
+    "OBJ093"
+   ]
+  },
+  {
+   "id": "TLS026",
+   "slug": "tool.navigators_tools",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumenti da navigatore",
+    "en": "Navigator’s Tools"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST005",
+    "utilizeDc": [
+     10,
+     15
+    ],
+    "priceCp": 2500,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Saggezza\n\n**Utilizzo:** pianificare una rotta (CD 10) o determinare la propria posizione scrutando le stelle (CD 15)",
+    "en": "**Ability:** Wisdom\n\n**Utilize:** Plot a course (DC 10), or determine position by stargazing (DC 15)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS027",
+   "slug": "tool.musical_instrument_bagpipes",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumento musicale, cornamusa",
+    "en": "Musical Instrument, Bagpipes"
+   },
+   "aliases": {
+    "it": [
+     "Cornamusa"
+    ],
+    "en": [
+     "Bagpipes"
+    ]
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST006",
+    "utilizeDc": [
+     10,
+     15
+    ],
+    "variantOf": "musical_instrument",
+    "priceCp": 3000,
+    "weightLb": 6,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
+    "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS028",
+   "slug": "tool.musical_instrument_drum",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumento musicale, tamburo",
+    "en": "Musical Instrument, Drum"
+   },
+   "aliases": {
+    "it": [
+     "Tamburo"
+    ],
+    "en": [
+     "Drum"
+    ]
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST006",
+    "utilizeDc": [
+     10,
+     15
+    ],
+    "variantOf": "musical_instrument",
+    "priceCp": 600,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
+    "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS029",
+   "slug": "tool.musical_instrument_dulcimer",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumento musicale, dulcimer",
+    "en": "Musical Instrument, Dulcimer"
+   },
+   "aliases": {
+    "it": [
+     "Dulcimer"
+    ],
+    "en": [
+     "Dulcimer"
+    ]
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST006",
+    "utilizeDc": [
+     10,
+     15
+    ],
+    "variantOf": "musical_instrument",
+    "priceCp": 2500,
+    "weightLb": 10,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
+    "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS030",
+   "slug": "tool.musical_instrument_flute",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumento musicale, flauto",
+    "en": "Musical Instrument, Flute"
+   },
+   "aliases": {
+    "it": [
+     "Flauto"
+    ],
+    "en": [
+     "Flute"
+    ]
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST006",
+    "utilizeDc": [
+     10,
+     15
+    ],
+    "variantOf": "musical_instrument",
+    "priceCp": 200,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
+    "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS031",
+   "slug": "tool.musical_instrument_horn",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumento musicale, corno",
+    "en": "Musical Instrument, Horn"
+   },
+   "aliases": {
+    "it": [
+     "Corno"
+    ],
+    "en": [
+     "Horn"
+    ]
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST006",
+    "utilizeDc": [
+     10,
+     15
+    ],
+    "variantOf": "musical_instrument",
+    "priceCp": 300,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
+    "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS032",
+   "slug": "tool.musical_instrument_lute",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumento musicale, liuto",
+    "en": "Musical Instrument, Lute"
+   },
+   "aliases": {
+    "it": [
+     "Liuto"
+    ],
+    "en": [
+     "Lute"
+    ]
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST006",
+    "utilizeDc": [
+     10,
+     15
+    ],
+    "variantOf": "musical_instrument",
+    "priceCp": 3500,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
+    "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS033",
+   "slug": "tool.musical_instrument_lyre",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumento musicale, lira",
+    "en": "Musical Instrument, Lyre"
+   },
+   "aliases": {
+    "it": [
+     "Lira"
+    ],
+    "en": [
+     "Lyre"
+    ]
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST006",
+    "utilizeDc": [
+     10,
+     15
+    ],
+    "variantOf": "musical_instrument",
+    "priceCp": 3000,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
+    "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS034",
+   "slug": "tool.musical_instrument_pan_flute",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumento musicale, flauto di pan",
+    "en": "Musical Instrument, Pan Flute"
+   },
+   "aliases": {
+    "it": [
+     "Flauto di pan"
+    ],
+    "en": [
+     "Pan flute"
+    ]
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST006",
+    "utilizeDc": [
+     10,
+     15
+    ],
+    "variantOf": "musical_instrument",
+    "priceCp": 1200,
+    "weightLb": 2,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
+    "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS035",
+   "slug": "tool.musical_instrument_shawm",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumento musicale, ciaramella",
+    "en": "Musical Instrument, Shawm"
+   },
+   "aliases": {
+    "it": [
+     "Ciaramella"
+    ],
+    "en": [
+     "Shawm"
+    ]
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST006",
+    "utilizeDc": [
+     10,
+     15
+    ],
+    "variantOf": "musical_instrument",
+    "priceCp": 200,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
+    "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS036",
+   "slug": "tool.musical_instrument_viol",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strumento musicale, viola",
+    "en": "Musical Instrument, Viol"
+   },
+   "aliases": {
+    "it": [
+     "Viola"
+    ],
+    "en": [
+     "Viol"
+    ]
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST006",
+    "utilizeDc": [
+     10,
+     15
+    ],
+    "variantOf": "musical_instrument",
+    "priceCp": 3000,
+    "weightLb": 1,
+    "consumable": false,
+    "attunement": false
+   },
+   "text": {
+    "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
+    "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
+   },
+   "links": []
+  },
+  {
+   "id": "TLS037",
+   "slug": "tool.disguise_kit",
+   "type": "tool",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Trucchi per il camuffamento",
+    "en": "Disguise Kit"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "tool",
+    "toolKind": "other",
+    "ability": "AST006",
+    "utilizeDc": [
+     10
+    ],
+    "priceCp": 2500,
+    "weightLb": 3,
+    "consumable": false,
+    "attunement": false,
+    "crafts": [
+     "OBJ026"
+    ]
+   },
+   "text": {
+    "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** truccarsi (CD 10)\n\n**Creazione:** costume",
+    "en": "**Ability:** Charisma\n\n**Utilize:** Apply makeup (DC 10)\n\n**Craft:** Costume"
+   },
+   "links": [
+    "OBJ026"
+   ]
+  }
+ ]
+}

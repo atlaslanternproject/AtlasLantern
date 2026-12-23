@@ -1,0 +1,36 @@
+{
+ "id": "WPN014",
+ "slug": "weapon.sling",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "simple",
+  "attackKind": "ranged",
+  "damage": {
+   "dice": "1d4",
+   "type": "DMG002"
+  },
+  "properties": [
+   "WPP001",
+   "WPP006"
+  ],
+  "mastery": "WPM006",
+  "range": {
+   "normalFt": 30,
+   "longFt": 120
+  },
+  "ammo": "OBJ061",
+  "priceCp": 10,
+  "weightLb": 0,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG002",
+  "WPP001",
+  "WPP006",
+  "WPM006",
+  "OBJ061"
+ ]
+}

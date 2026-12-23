@@ -40,6 +40,19 @@ import '../oggetti/reg034_consumabili.dart';
 import '../oggetti/reg035_sintonia.dart';
 import '../oggetti/reg036_non_identificati.dart';
 import '../oggetti/reg037_luci.dart';
+import '../equipaggiamento/reg038_prova_strumento.dart';
+import '../equipaggiamento/reg039_caratteristica_arma.dart';
+import '../equipaggiamento/reg040_danni_arma.dart';
+import '../equipaggiamento/reg041_arma_pesante.dart';
+import '../equipaggiamento/reg042_gittata.dart';
+import '../equipaggiamento/reg043_munizioni.dart';
+import '../equipaggiamento/reg044_ricarica.dart';
+import '../equipaggiamento/reg045_padronanze.dart';
+import '../equipaggiamento/reg046_classe_armatura.dart';
+import '../equipaggiamento/reg047_forza_armatura.dart';
+import '../equipaggiamento/reg048_furtivita_armatura.dart';
+import '../equipaggiamento/reg049_addestramento_armature.dart';
+import '../equipaggiamento/reg050_indossare_armature.dart';
 
 const List<RuleInfo> allRules = [
   reg001Info,
@@ -79,4 +92,17 @@ const List<RuleInfo> allRules = [
   reg035Info,
   reg036Info,
   reg037Info,
+  reg038Info,
+  reg039Info,
+  reg040Info,
+  reg041Info,
+  reg042Info,
+  reg043Info,
+  reg044Info,
+  reg045Info,
+  reg046Info,
+  reg047Info,
+  reg048Info,
+  reg049Info,
+  reg050Info,
 ];

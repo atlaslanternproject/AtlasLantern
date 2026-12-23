@@ -1,0 +1,25 @@
+{
+ "id": "TLS002",
+ "slug": "tool.brewers_supplies",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "artisan",
+  "ability": "AST004",
+  "utilizeDc": [
+   15,
+   10
+  ],
+  "priceCp": 2000,
+  "weightLb": 9,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ007"
+  ]
+ },
+ "links": [
+  "OBJ007"
+ ]
+}

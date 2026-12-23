@@ -7,6 +7,7 @@
 // senza rete è in test/web_offline/chrome.test.mjs ("dadi senza rete").
 import 'dart:io';
 
+import 'package:atlaslantern_flutter/core/dice/3d/model_viewer_script.dart';
 import 'package:atlaslantern_flutter/core/offline/site_offline.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -21,8 +22,9 @@ void main() {
       'packages/model_viewer_plus/assets/model-viewer.min.js',
       'packages/model_viewer_plus/assets/template.html',
     ]);
-    // Il sito carica lo script del visore all'avvio: deve stare nella copia.
-    expect(File('web/index.html').readAsStringSync(),
-        contains('assets/packages/model_viewer_plus/assets/model-viewer.min.js'));
+    // Lo script del visore si carica al primo dado (non più all'apertura): deve stare nella
+    // copia anche per chi non ha mai aperto i dadi, ed essere proprio quel file.
+    expect(keys, contains(modelViewerScriptAsset));
+    expect(File('web/index.html').readAsStringSync(), isNot(contains('model-viewer.min.js')));
   });
 }

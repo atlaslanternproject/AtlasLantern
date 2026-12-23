@@ -14,7 +14,8 @@ enum CompendiumCategory {
   backgrounds(['background'], 'BCK001'),
   feats(['feat'], 'TLN001'),
   monsters(['monster'], null),
-  rules(['ability', 'skill', 'damage_type', 'coin', 'rule'], 'AST002');
+  // Proprietà e padronanze delle armi (23/12/2026): voci di regola, collegate alle armi.
+  rules(['ability', 'skill', 'damage_type', 'coin', 'rule', 'weapon_property', 'weapon_mastery'], 'AST002');
 
   const CompendiumCategory(this.types, this.iconId);
 

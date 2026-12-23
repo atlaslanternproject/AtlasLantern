@@ -1,0 +1,40 @@
+{
+ "id": "WPN012",
+ "slug": "weapon.light_crossbow",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "simple",
+  "attackKind": "ranged",
+  "damage": {
+   "dice": "1d8",
+   "type": "DMG008"
+  },
+  "properties": [
+   "WPP001",
+   "WPP005",
+   "WPP006",
+   "WPP009"
+  ],
+  "mastery": "WPM006",
+  "range": {
+   "normalFt": 80,
+   "longFt": 320
+  },
+  "ammo": "OBJ059",
+  "priceCp": 2500,
+  "weightLb": 5,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG008",
+  "WPP001",
+  "WPP005",
+  "WPP006",
+  "WPP009",
+  "WPM006",
+  "OBJ059"
+ ]
+}

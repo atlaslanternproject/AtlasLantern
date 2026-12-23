@@ -1,0 +1,25 @@
+{
+ "id": "WPN023",
+ "slug": "weapon.morningstar",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "martial",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d8",
+   "type": "DMG008"
+  },
+  "properties": [],
+  "mastery": "WPM005",
+  "priceCp": 1500,
+  "weightLb": 4,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG008",
+  "WPM005"
+ ]
+}

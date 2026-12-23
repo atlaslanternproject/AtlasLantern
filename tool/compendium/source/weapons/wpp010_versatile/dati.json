@@ -1,0 +1,10 @@
+{
+ "id": "WPP010",
+ "slug": "weapon_property.versatile",
+ "type": "weapon_property",
+ "source": "srd52",
+ "data": {
+  "code": "versatile"
+ },
+ "links": []
+}

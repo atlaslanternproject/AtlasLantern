@@ -1,6 +1,7 @@
 // Biblioteca (correzioni del 09/12/2026, punto 1): i numeri sui riquadri vengono dai
 // pacchetti VERI dell'app (339 incantesimi, 15 condizioni, 87 oggetti, 79 voci di Regole SRD,
-// tutte approvate il 10/12/2026), "In arrivo" solo
+// tutte approvate il 10/12/2026; dal 23/12/2026 anche 88 voci di equipaggiamento in Oggetti →
+// 175, e 31 in Regole: REG038-050, proprietà e padronanze → 110), "In arrivo" solo
 // dove la categoria è davvero vuota; le voci private approvate (membri del gruppo)
 // si sommano, le bozze no. Se fallisce dopo aver cambiato le sorgenti: aggiornare
 // i numeri qui sotto.
@@ -48,12 +49,12 @@ CompendiumPack _private(EntryStatus status) => CompendiumPack(
 );
 
 void main() {
-  test('numeri dai pacchetti veri: 339 incantesimi, 15 condizioni, 87 oggetti, 79 regole, il resto vuoto', () {
+  test('numeri dai pacchetti veri: 339 incantesimi, 15 condizioni, 175 oggetti, 110 regole, il resto vuoto', () {
     final counts = countByCategory(CompendiumData(_realPacks()).visible(includeDrafts: false));
     expect(counts[CompendiumCategory.spells], 339);
     expect(counts[CompendiumCategory.conditions], 15);
-    expect(counts[CompendiumCategory.items], 87);
-    expect(counts[CompendiumCategory.rules], 79);
+    expect(counts[CompendiumCategory.items], 175);
+    expect(counts[CompendiumCategory.rules], 110);
     const full = {
       CompendiumCategory.spells,
       CompendiumCategory.conditions,
@@ -73,7 +74,7 @@ void main() {
     expect(spells(EntryStatus.bozza), 339);
   });
 
-  testWidgets('riquadri: 339, 15, 87 e 79 scritti, "In arrivo" solo sulle 5 categorie vuote', (t) async {
+  testWidgets('riquadri: 339, 15, 175 e 110 scritti, "In arrivo" solo sulle 5 categorie vuote', (t) async {
     SharedPreferences.setMockInitialValues({});
     t.view.physicalSize = const Size(412, 1400);
     t.view.devicePixelRatio = 1;
@@ -94,8 +95,8 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('339'), findsOneWidget);
     expect(find.text('15'), findsOneWidget);
-    expect(find.text('87'), findsOneWidget);
-    expect(find.text('79'), findsOneWidget);
+    expect(find.text('175'), findsOneWidget);
+    expect(find.text('110'), findsOneWidget);
     expect(find.text('In arrivo'), findsNWidgets(CompendiumCategory.values.length - 4));
   });
 }

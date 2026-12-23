@@ -1,0 +1,24 @@
+{
+ "id": "TLS005",
+ "slug": "tool.cartographers_tools",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "artisan",
+  "ability": "AST005",
+  "utilizeDc": [
+   15
+  ],
+  "priceCp": 1500,
+  "weightLb": 6,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ057"
+  ]
+ },
+ "links": [
+  "OBJ057"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "TLS025",
+ "slug": "tool.poisoners_kit",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "other",
+  "ability": "AST004",
+  "utilizeDc": [
+   10
+  ],
+  "priceCp": 5000,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ093"
+  ]
+ },
+ "links": [
+  "OBJ093"
+ ]
+}

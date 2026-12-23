@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/atlas_typography.dart';
+import '../core/theme/dyslexia_font_loader.dart';
 import '../core/widgets/brand/atlas_brand.dart';
 import '../core/widgets/layout/atlas_texture.dart';
 import '../core/widgets/layout/dev_grid_overlay.dart';
@@ -24,6 +25,8 @@ class AtlasLanternApp extends ConsumerWidget {
     ref.watch(accountPreferencesSyncProvider);
     final appearance = ref.watch(appearanceProvider);
     final font = appearance.dyslexiaFont ? atlasDyslexiaFont : null;
+    // Lexend si scarica solo se è acceso (23/12/2026): dyslexia_font_loader.dart.
+    if (font != null) loadDyslexiaFont();
     ThemeData theme({bool light = false, bool contrast = false}) => buildAppTheme(
           fontFamily: font,
           light: light,

@@ -1,0 +1,19 @@
+{
+ "id": "ARM013",
+ "slug": "armor.shield",
+ "type": "armor",
+ "source": "srd52",
+ "data": {
+  "category": "armor",
+  "armorCategory": "shield",
+  "acBonus": 2,
+  "stealthDisadvantage": false,
+  "donMinutes": 0,
+  "doffMinutes": 0,
+  "priceCp": 1000,
+  "weightLb": 6,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

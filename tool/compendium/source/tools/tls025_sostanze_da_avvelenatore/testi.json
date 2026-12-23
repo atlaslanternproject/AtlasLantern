@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Sostanze da avvelenatore",
+  "en": "Poisoner’s Kit"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Caratteristica:** Intelligenza\n\n**Utilizzo:** individuare un oggetto avvelenato (CD 10)\n\n**Creazione:** veleno base",
+  "en": "**Ability:** Intelligence\n\n**Utilize:** Detect a poisoned object (DC 10)\n\n**Craft:** Basic Poison"
+ }
+}

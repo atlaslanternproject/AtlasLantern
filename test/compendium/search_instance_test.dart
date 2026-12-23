@@ -62,8 +62,9 @@ void main() {
   test('l\'app normale vede solo le approvate', () {
     // 10/12/2026: il proprietario ha approvato tutte le voci SRD fino alla v0.73.0
     // (339 incantesimi, 15 condizioni, 42 fondamenta F1, 37 regole REG F2, 87 oggetti F4).
+    // 23/12/2026: approvate anche 119 voci di equipaggiamento e regole REG038-050 → 639.
     // Le voci nuove resteranno bozze finché non le approva nella revisione.
-    expect(data.visible(includeDrafts: false).length, 520);
+    expect(data.visible(includeDrafts: false).length, 639);
     expect(data.visible(includeDrafts: true).length, _allEntries());
     expect(_allEntries(), greaterThan(433));
   });

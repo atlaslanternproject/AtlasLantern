@@ -1,0 +1,38 @@
+{
+ "id": "WPN008",
+ "slug": "weapon.dagger",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "simple",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d4",
+   "type": "DMG008"
+  },
+  "properties": [
+   "WPP002",
+   "WPP004",
+   "WPP006",
+   "WPP008"
+  ],
+  "mastery": "WPM003",
+  "range": {
+   "normalFt": 20,
+   "longFt": 60
+  },
+  "priceCp": 200,
+  "weightLb": 1,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG008",
+  "WPP002",
+  "WPP004",
+  "WPP006",
+  "WPP008",
+  "WPM003"
+ ]
+}

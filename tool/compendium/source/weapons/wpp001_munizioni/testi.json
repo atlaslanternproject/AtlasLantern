@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Munizioni",
+  "en": "Ammunition"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Il personaggio può effettuare un attacco a distanza usando un'arma dotata della proprietà Munizioni solo se possiede delle munizioni da utilizzare. La tipologia di munizioni richiesta è specificata insieme alla gittata dell'arma. Ogni attacco consuma una certa quantità di munizioni. Estrarre la munizione è considerato parte dell'attacco (il personaggio ha bisogno di una mano libera per caricare un'arma a una mano). Dopo un combattimento, il personaggio può impiegare 1 minuto per recuperare metà delle munizioni (arrotondate per difetto) utilizzate nel combattimento. Il resto è considerato irrecuperabile.",
+  "en": "You can use a weapon that has the Ammunition property to make a ranged attack only if you have ammunition to fire from it. The type of ammunition required is specified with the weapon’s range. Each attack expends one piece of ammunition. Drawing the ammunition is part of the attack (you need a free hand to load a one-handed weapon). After a fight, you can spend 1 minute to recover half the ammunition (round down) you used in the fight; the rest is lost."
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "WPN024",
+ "slug": "weapon.flail",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "martial",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d8",
+   "type": "DMG002"
+  },
+  "properties": [],
+  "mastery": "WPM005",
+  "priceCp": 1000,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG002",
+  "WPM005"
+ ]
+}

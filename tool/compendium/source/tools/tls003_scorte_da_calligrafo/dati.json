@@ -1,0 +1,28 @@
+{
+ "id": "TLS003",
+ "slug": "tool.calligraphers_supplies",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "artisan",
+  "ability": "AST002",
+  "utilizeDc": [
+   15
+  ],
+  "priceCp": 1000,
+  "weightLb": 5,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ050",
+   "OBJ068",
+   "OBJ069"
+  ]
+ },
+ "links": [
+  "OBJ050",
+  "OBJ068",
+  "OBJ069"
+ ]
+}

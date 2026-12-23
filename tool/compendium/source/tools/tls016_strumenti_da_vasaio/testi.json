@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Strumenti da vasaio",
+  "en": "Potter’s Tools"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Caratteristica:** Intelligenza\n\n**Utilizzo:** capire il contenuto di un oggetto di ceramica delle ultime 24 ore (CD 15)\n\n**Creazione:** brocca, lampada",
+  "en": "**Ability:** Intelligence\n\n**Utilize:** Discern what a ceramic object held in the past 24 hours (DC 15)\n\n**Craft:** Jug, Lamp"
+ }
+}

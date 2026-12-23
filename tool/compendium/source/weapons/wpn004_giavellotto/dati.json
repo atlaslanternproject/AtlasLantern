@@ -1,0 +1,34 @@
+{
+ "id": "WPN004",
+ "slug": "weapon.javelin",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "simple",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d6",
+   "type": "DMG008"
+  },
+  "properties": [
+   "WPP006",
+   "WPP008"
+  ],
+  "mastery": "WPM006",
+  "range": {
+   "normalFt": 30,
+   "longFt": 120
+  },
+  "priceCp": 50,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG008",
+  "WPP006",
+  "WPP008",
+  "WPM006"
+ ]
+}

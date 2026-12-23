@@ -1,0 +1,20 @@
+{
+ "id": "ARM002",
+ "slug": "armor.leather_armor",
+ "type": "armor",
+ "source": "srd52",
+ "data": {
+  "category": "armor",
+  "armorCategory": "light",
+  "acBase": 11,
+  "addDex": true,
+  "stealthDisadvantage": false,
+  "donMinutes": 1,
+  "doffMinutes": 1,
+  "priceCp": 1000,
+  "weightLb": 10,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

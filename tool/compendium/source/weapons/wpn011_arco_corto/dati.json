@@ -1,0 +1,38 @@
+{
+ "id": "WPN011",
+ "slug": "weapon.shortbow",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "simple",
+  "attackKind": "ranged",
+  "damage": {
+   "dice": "1d6",
+   "type": "DMG008"
+  },
+  "properties": [
+   "WPP001",
+   "WPP006",
+   "WPP009"
+  ],
+  "mastery": "WPM008",
+  "range": {
+   "normalFt": 80,
+   "longFt": 320
+  },
+  "ammo": "OBJ058",
+  "priceCp": 2500,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG008",
+  "WPP001",
+  "WPP006",
+  "WPP009",
+  "WPM008",
+  "OBJ058"
+ ]
+}

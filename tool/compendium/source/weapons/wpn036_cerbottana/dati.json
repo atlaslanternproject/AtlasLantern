@@ -1,0 +1,38 @@
+{
+ "id": "WPN036",
+ "slug": "weapon.blowgun",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "martial",
+  "attackKind": "ranged",
+  "damage": {
+   "dice": "1",
+   "type": "DMG008"
+  },
+  "properties": [
+   "WPP001",
+   "WPP005",
+   "WPP006"
+  ],
+  "mastery": "WPM008",
+  "range": {
+   "normalFt": 25,
+   "longFt": 100
+  },
+  "ammo": "OBJ062",
+  "priceCp": 1000,
+  "weightLb": 1,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG008",
+  "WPP001",
+  "WPP005",
+  "WPP006",
+  "WPM008",
+  "OBJ062"
+ ]
+}

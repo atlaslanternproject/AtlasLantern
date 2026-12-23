@@ -1,0 +1,30 @@
+{
+ "id": "TLS020",
+ "slug": "tool.herbalism_kit",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "other",
+  "ability": "AST004",
+  "utilizeDc": [
+   10
+  ],
+  "priceCp": 500,
+  "weightLb": 3,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ007",
+   "OBJ018",
+   "OBJ012",
+   "OBJ072"
+  ]
+ },
+ "links": [
+  "OBJ007",
+  "OBJ018",
+  "OBJ012",
+  "OBJ072"
+ ]
+}

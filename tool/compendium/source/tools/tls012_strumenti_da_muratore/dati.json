@@ -1,0 +1,24 @@
+{
+ "id": "TLS012",
+ "slug": "tool.masons_tools",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "artisan",
+  "ability": "AST001",
+  "utilizeDc": [
+   10
+  ],
+  "priceCp": 1000,
+  "weightLb": 8,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "OBJ020"
+  ]
+ },
+ "links": [
+  "OBJ020"
+ ]
+}

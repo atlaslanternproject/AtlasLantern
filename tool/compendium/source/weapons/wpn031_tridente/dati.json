@@ -1,0 +1,37 @@
+{
+ "id": "WPN031",
+ "slug": "weapon.trident",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "martial",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d8",
+   "type": "DMG008"
+  },
+  "properties": [
+   "WPP006",
+   "WPP008",
+   "WPP010"
+  ],
+  "mastery": "WPM007",
+  "versatile": "1d10",
+  "range": {
+   "normalFt": 20,
+   "longFt": 60
+  },
+  "priceCp": 500,
+  "weightLb": 4,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG008",
+  "WPP006",
+  "WPP008",
+  "WPP010",
+  "WPM007"
+ ]
+}

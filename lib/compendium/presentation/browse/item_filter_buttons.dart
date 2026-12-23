@@ -23,14 +23,14 @@ List<Widget> itemFilterButtons(
   ValueChanged<EntryFilters> onChanged,
   FilterButton button,
 ) {
-  final items = all.where((e) => e.type == 'item').toList();
+  final items = all.where(isInventoryItem).toList();
   if (items.isEmpty) return const [];
   List<String> present(List<String> order, String? Function(CompendiumEntry) of) {
     final have = {for (final e in items) of(e)};
     return order.where(have.contains).toList();
   }
 
-  final cats = present(itemCategoryCodes, (e) => e.data['category'] as String?);
+  final cats = present(itemFilterCategories, (e) => e.data['category'] as String?);
   final rarities = present(itemRarityCodes, (e) => e.data['rarity'] as String?);
   final prices = present(priceBands, priceBandOf);
   final weights = present(weightBands, weightBandOf);

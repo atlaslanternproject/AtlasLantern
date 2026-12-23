@@ -1,0 +1,10 @@
+{
+ "id": "WPM003",
+ "slug": "weapon_mastery.nick",
+ "type": "weapon_mastery",
+ "source": "srd52",
+ "data": {
+  "code": "nick"
+ },
+ "links": []
+}

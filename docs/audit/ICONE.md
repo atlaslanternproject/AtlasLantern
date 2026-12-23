@@ -17,7 +17,7 @@ uguali tra loro; codici confrontati con il vecchio elenco `risorse/database/csv`
 - **Compendio: nessuna icona mancante.** 520 voci SRD e i 52 incantesimi privati hanno tutti il file,
   scuro e chiaro. Nessuna immagine duplicata. I codici coincidono con il vecchio elenco da cui sono
   nate le icone (cambiano solo piccole differenze di nome, vedi C).
-- Le icone dell'interfaccia (B) e dei comandi della Biblioteca (E) sono FATTE il 22/12/2026. Restano aperti i **4 riquadri o gruppi del compendio** (A).
+- Le icone dell'interfaccia (B) e dei comandi della Biblioteca (E) sono FATTE il 22/12/2026; personaggi, inventario, ospiti ed equipaggiamento (F, G, H) il 23/12/2026. Restano aperti i **4 riquadri o gruppi del compendio** (A).
 - In 14 punti c'era **già una tua icona pronta** ma l'app usava un simbolo di sistema (D, ora usate).
 
 ## A. Compendio: icone generiche o imprecise
@@ -94,7 +94,7 @@ Ogni sottopagina della Biblioteca (Regole compresa) ha in alto Cerca, Filtri, Or
 ### Nota del 22/12/2026 (fuori da B ed E, NON toccato)
 - Torre > Gameplay, card "Suoni" (`feedback_settings_page.dart`): usa ancora il simbolo di sistema dell'altoparlante. Non era tra i punti di B (B1 è Torre > Notifiche > Suoni). Se vuoi, si può usare anche lì `set_suoni`.
 
-## F. Personaggi e inventario (F5, 22/12/2026) — DA FARE: per ora simboli di sistema
+## F. Personaggi e inventario (F5, 22/12/2026) — FATTO il 23/12/2026 (tue icone, in AtlasIcons)
 Dove c'è già una tua icona l'ho usata (Taverna `nav_personaggi`, cestino `set_cestino`, Carico `set_pesi`, monete MON001–MON005, oggetti OBJ…). Mancano queste (stessa misura e colore delle altre `set_*`, 96×96):
 | Dove | Simbolo di sistema di oggi | Nome proposto |
 |---|---|---|
@@ -110,8 +110,40 @@ Dove c'è già una tua icona l'ho usata (Taverna `nav_personaggi`, cestino `set_
 | − e + dei numeri (Forza, monete, quantità) | remove / add | set_meno, set_piu |
 | Avviso carico superato / contenitore pieno | warning_amber_rounded | (lo stesso dei riquadri di errore) |
 
-## G. Biblioteca per gli ospiti (22/12/2026) — DA FARE: per ora simboli di sistema
+Fatto (23/12/2026): `set_nuovo_personaggio`, `set_modifica` (personaggio e oggetto personale), `set_inventario`, `set_oggetto_personale`, `set_aggiungi_oggetto`, `set_sposta`, `set_cambio_monete`, `set_meno` e `set_piu` (contatore unico `atlas_number_stepper.dart`); `nav_compendio` per "Aggiungi dalla Biblioteca" e "Apri nella Biblioteca"; `set_offline` per "Modifica non salvata" (pop-up e avviso). Carico superato: era già lo stesso simbolo dei riquadri di errore, non cambiato. Stessa misura, colore dal tema, stessi nomi per i lettori di schermo. Controllo: `test/atlas_icons_test.dart`.
+
+## G. Biblioteca per gli ospiti (22/12/2026) — FATTO il 23/12/2026 (tue icone, in AtlasIcons)
 | Dove | Simbolo di sistema di oggi | Nome proposto |
 |---|---|---|
 | Pagina di accesso, "Sfoglia la Biblioteca senza accesso" | menu_book_outlined | (si può usare nav_compendio) |
 | Pop-up "Serve l'accesso" | lock_open_outlined | set_accesso |
+
+Fatto (23/12/2026): `nav_compendio` su "Sfoglia la Biblioteca senza accesso", `set_accesso` nel pop-up.
+
+## H. Equipaggiamento (23/12/2026, branch `tappa-equipaggiamento`) — FATTO il 23/12/2026 (tue 18 icone WPP/WPM, versioni chiare create)
+Strumenti (TLS001–037), armi (WPN001–038) e armature (ARM001–013) **hanno già la loro icona**, scura e chiara. Nessuna icona è stata creata. Mancavano le voci nuove di **proprietà** e **padronanze** delle armi: le 18 icone sono arrivate il 23/12/2026 (versioni chiare con `dart run tool/make_light_icons.dart assets/models/items assets/models/items_light`, nessuna icona chiara già esistente cambiata).
+
+Dove servono: Biblioteca > Regole (carta, riga, carta aperta: `compendium/presentation/entry_icon.dart`) e Revisione. Formato: PNG 256×256 in `assets/models/items/` (poi `dart run tool/make_light_icons.dart`).
+
+| Codice | Nome italiano | Nome inglese |
+|---|---|---|
+| WPP001 | Munizioni | Ammunition |
+| WPP002 | Accurata | Finesse |
+| WPP003 | Pesante | Heavy |
+| WPP004 | Leggera | Light |
+| WPP005 | Ricarica | Loading |
+| WPP006 | Gittata | Range |
+| WPP007 | Portata | Reach |
+| WPP008 | Lancio | Thrown |
+| WPP009 | A due mani | Two-Handed |
+| WPP010 | Versatile | Versatile |
+| WPM001 | Doppio fendente | Cleave |
+| WPM002 | Colpo di striscio | Graze |
+| WPM003 | Graffio | Nick |
+| WPM004 | Spinta | Push |
+| WPM005 | Fiaccare | Sap |
+| WPM006 | Lentezza | Slow |
+| WPM007 | Rovesciamento | Topple |
+| WPM008 | Vessazione | Vex |
+
+Le regole nuove REG038–REG050 usano il libro di sistema, come tutte le altre (vedi ICO-A1).

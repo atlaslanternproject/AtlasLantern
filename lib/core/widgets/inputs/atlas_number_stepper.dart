@@ -6,6 +6,7 @@
 // stare nella riga (F5.7), i pulsanti restano da 48. Colori solo dal tema. Se i pulsanti
 // sono troppo vicini: cambiare _gap.
 import 'package:flutter/material.dart';
+import '../icons/atlas_icon.dart';
 import '../../theme/atlas_layout.dart';
 import '../../theme/atlas_palette.dart';
 import '../../theme/atlas_radius.dart';
@@ -60,7 +61,7 @@ class AtlasNumberStepper extends StatelessWidget {
         IconButton(
           tooltip: decreaseLabel,
           onPressed: enabled && value > min ? () => onChanged(value - 1) : null,
-          icon: const Icon(Icons.remove),
+          icon: const AtlasIcon(AtlasIcons.setMinus),
         ),
         const SizedBox(width: _gap),
         Flexible(
@@ -77,7 +78,7 @@ class AtlasNumberStepper extends StatelessWidget {
         IconButton(
           tooltip: increaseLabel,
           onPressed: enabled && value < max ? () => onChanged(value + 1) : null,
-          icon: const Icon(Icons.add),
+          icon: const AtlasIcon(AtlasIcons.setPlus),
         ),
       ],
     );

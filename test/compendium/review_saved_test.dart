@@ -99,14 +99,14 @@ void main() {
       ),
     ));
     await tester.pumpAndSettle();
-    // Le REG sono approvate (10/12/2026): si guardano tra le Approvate.
+    // Le REG sono approvate (10/12/2026; REG038-050 il 23/12/2026): si guardano tra le Approvate.
     await tester.tap(find.text('Approvate'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('review-type-rule')));
     await tester.pumpAndSettle();
     expect(find.textContaining('REG001', findRichText: true), findsOneWidget);
-    expect(find.textContaining('REG037', findRichText: true), findsOneWidget);
+    expect(find.textContaining('REG050', findRichText: true), findsOneWidget);
     expect(find.textContaining('AST001', findRichText: true), findsNothing);
-    expect(find.textContaining('37 voci'), findsOneWidget);
+    expect(find.textContaining('50 voci'), findsOneWidget);
   });
 }

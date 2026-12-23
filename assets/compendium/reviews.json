@@ -54,6 +54,45 @@
   "ABL018": {
    "status": "approvata"
   },
+  "ARM001": {
+   "status": "approvata"
+  },
+  "ARM002": {
+   "status": "approvata"
+  },
+  "ARM003": {
+   "status": "approvata"
+  },
+  "ARM004": {
+   "status": "approvata"
+  },
+  "ARM005": {
+   "status": "approvata"
+  },
+  "ARM006": {
+   "status": "approvata"
+  },
+  "ARM007": {
+   "status": "approvata"
+  },
+  "ARM008": {
+   "status": "approvata"
+  },
+  "ARM009": {
+   "status": "approvata"
+  },
+  "ARM010": {
+   "status": "approvata"
+  },
+  "ARM011": {
+   "status": "approvata"
+  },
+  "ARM012": {
+   "status": "approvata"
+  },
+  "ARM013": {
+   "status": "approvata"
+  },
   "AST001": {
    "status": "approvata"
   },
@@ -622,6 +661,45 @@
    "status": "approvata"
   },
   "REG037": {
+   "status": "approvata"
+  },
+  "REG038": {
+   "status": "approvata"
+  },
+  "REG039": {
+   "status": "approvata"
+  },
+  "REG040": {
+   "status": "approvata"
+  },
+  "REG041": {
+   "status": "approvata"
+  },
+  "REG042": {
+   "status": "approvata"
+  },
+  "REG043": {
+   "status": "approvata"
+  },
+  "REG044": {
+   "status": "approvata"
+  },
+  "REG045": {
+   "status": "approvata"
+  },
+  "REG046": {
+   "status": "approvata"
+  },
+  "REG047": {
+   "status": "approvata"
+  },
+  "REG048": {
+   "status": "approvata"
+  },
+  "REG049": {
+   "status": "approvata"
+  },
+  "REG050": {
    "status": "approvata"
   },
   "SPL001": {
@@ -1558,6 +1636,285 @@
    "status": "approvata"
   },
   "SPL357": {
+   "status": "approvata"
+  },
+  "TLS001": {
+   "status": "approvata"
+  },
+  "TLS002": {
+   "status": "approvata"
+  },
+  "TLS003": {
+   "status": "approvata"
+  },
+  "TLS004": {
+   "status": "approvata"
+  },
+  "TLS005": {
+   "status": "approvata"
+  },
+  "TLS006": {
+   "status": "approvata"
+  },
+  "TLS007": {
+   "status": "approvata"
+  },
+  "TLS008": {
+   "status": "approvata"
+  },
+  "TLS009": {
+   "status": "approvata"
+  },
+  "TLS010": {
+   "status": "approvata"
+  },
+  "TLS011": {
+   "status": "approvata"
+  },
+  "TLS012": {
+   "status": "approvata"
+  },
+  "TLS013": {
+   "status": "approvata"
+  },
+  "TLS014": {
+   "status": "approvata"
+  },
+  "TLS015": {
+   "status": "approvata"
+  },
+  "TLS016": {
+   "status": "approvata"
+  },
+  "TLS017": {
+   "status": "approvata"
+  },
+  "TLS018": {
+   "status": "approvata"
+  },
+  "TLS019": {
+   "status": "approvata"
+  },
+  "TLS020": {
+   "status": "approvata"
+  },
+  "TLS021": {
+   "status": "approvata"
+  },
+  "TLS022": {
+   "status": "approvata"
+  },
+  "TLS023": {
+   "status": "approvata"
+  },
+  "TLS024": {
+   "status": "approvata"
+  },
+  "TLS025": {
+   "status": "approvata"
+  },
+  "TLS026": {
+   "status": "approvata"
+  },
+  "TLS027": {
+   "status": "approvata"
+  },
+  "TLS028": {
+   "status": "approvata"
+  },
+  "TLS029": {
+   "status": "approvata"
+  },
+  "TLS030": {
+   "status": "approvata"
+  },
+  "TLS031": {
+   "status": "approvata"
+  },
+  "TLS032": {
+   "status": "approvata"
+  },
+  "TLS033": {
+   "status": "approvata"
+  },
+  "TLS034": {
+   "status": "approvata"
+  },
+  "TLS035": {
+   "status": "approvata"
+  },
+  "TLS036": {
+   "status": "approvata"
+  },
+  "TLS037": {
+   "status": "approvata"
+  },
+  "WPM001": {
+   "status": "approvata"
+  },
+  "WPM002": {
+   "status": "approvata"
+  },
+  "WPM003": {
+   "status": "approvata"
+  },
+  "WPM004": {
+   "status": "approvata"
+  },
+  "WPM005": {
+   "status": "approvata"
+  },
+  "WPM006": {
+   "status": "approvata"
+  },
+  "WPM007": {
+   "status": "approvata"
+  },
+  "WPM008": {
+   "status": "approvata"
+  },
+  "WPN001": {
+   "status": "approvata"
+  },
+  "WPN002": {
+   "status": "approvata"
+  },
+  "WPN003": {
+   "status": "approvata"
+  },
+  "WPN004": {
+   "status": "approvata"
+  },
+  "WPN005": {
+   "status": "approvata"
+  },
+  "WPN006": {
+   "status": "approvata"
+  },
+  "WPN007": {
+   "status": "approvata"
+  },
+  "WPN008": {
+   "status": "approvata"
+  },
+  "WPN009": {
+   "status": "approvata"
+  },
+  "WPN010": {
+   "status": "approvata"
+  },
+  "WPN011": {
+   "status": "approvata"
+  },
+  "WPN012": {
+   "status": "approvata"
+  },
+  "WPN013": {
+   "status": "approvata"
+  },
+  "WPN014": {
+   "status": "approvata"
+  },
+  "WPN015": {
+   "status": "approvata"
+  },
+  "WPN016": {
+   "status": "approvata"
+  },
+  "WPN017": {
+   "status": "approvata"
+  },
+  "WPN018": {
+   "status": "approvata"
+  },
+  "WPN019": {
+   "status": "approvata"
+  },
+  "WPN020": {
+   "status": "approvata"
+  },
+  "WPN021": {
+   "status": "approvata"
+  },
+  "WPN022": {
+   "status": "approvata"
+  },
+  "WPN023": {
+   "status": "approvata"
+  },
+  "WPN024": {
+   "status": "approvata"
+  },
+  "WPN025": {
+   "status": "approvata"
+  },
+  "WPN026": {
+   "status": "approvata"
+  },
+  "WPN027": {
+   "status": "approvata"
+  },
+  "WPN028": {
+   "status": "approvata"
+  },
+  "WPN029": {
+   "status": "approvata"
+  },
+  "WPN030": {
+   "status": "approvata"
+  },
+  "WPN031": {
+   "status": "approvata"
+  },
+  "WPN032": {
+   "status": "approvata"
+  },
+  "WPN033": {
+   "status": "approvata"
+  },
+  "WPN034": {
+   "status": "approvata"
+  },
+  "WPN035": {
+   "status": "approvata"
+  },
+  "WPN036": {
+   "status": "approvata"
+  },
+  "WPN037": {
+   "status": "approvata"
+  },
+  "WPN038": {
+   "status": "approvata"
+  },
+  "WPP001": {
+   "status": "approvata"
+  },
+  "WPP002": {
+   "status": "approvata"
+  },
+  "WPP003": {
+   "status": "approvata"
+  },
+  "WPP004": {
+   "status": "approvata"
+  },
+  "WPP005": {
+   "status": "approvata"
+  },
+  "WPP006": {
+   "status": "approvata"
+  },
+  "WPP007": {
+   "status": "approvata"
+  },
+  "WPP008": {
+   "status": "approvata"
+  },
+  "WPP009": {
+   "status": "approvata"
+  },
+  "WPP010": {
    "status": "approvata"
   }
  }

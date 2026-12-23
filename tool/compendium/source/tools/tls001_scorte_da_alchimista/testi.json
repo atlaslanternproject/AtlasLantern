@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Scorte da alchimista",
+  "en": "Alchemist’s Supplies"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Caratteristica:** Intelligenza\n\n**Utilizzo:** identificare una sostanza (CD 15) o appiccare il fuoco (CD 15)\n\n**Creazione:** acido, fuoco dell'alchimista, borsa per componenti, olio, carta, profumo",
+  "en": "**Ability:** Intelligence\n\n**Utilize:** Identify a substance (DC 15), or start a fire (DC 15)\n\n**Craft:** Acid, Alchemist’s Fire, Component Pouch, Oil, Paper, Perfume"
+ }
+}

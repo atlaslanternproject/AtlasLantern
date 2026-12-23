@@ -30,6 +30,15 @@ void main() {
     expect(offlineFixedUrls, contains('assets/FontManifest.json'));
   });
 
+  // Prima apertura (23/12/2026): i caratteri restano nella copia anche se non si sono mai visti.
+  test('caratteri nella copia: Roboto (riserva del motore, non più da Google) e Lexend', () {
+    final keys = offlineAssetKeys(_assets());
+    expect(keys, contains('assets/fonts/roboto/Roboto-400.ttf'));
+    expect(keys, containsAll(['assets/fonts/lexend/Lexend-400.ttf', 'assets/fonts/lexend/Lexend-700.ttf']));
+    // Con una famiglia "Roboto" nell'app il motore grafico non va su fonts.gstatic.com.
+    expect(File('pubspec.yaml').readAsStringSync(), contains('- family: Roboto'));
+  });
+
   test('non si tengono pronti i modelli dei dadi 3D (solo con l\'accesso, si copiano se usati) né niente di privato', () {
     final keys = offlineAssetKeys([
       ..._assets(),

@@ -1,0 +1,10 @@
+{
+ "id": "WPP001",
+ "slug": "weapon_property.ammunition",
+ "type": "weapon_property",
+ "source": "srd52",
+ "data": {
+  "code": "ammunition"
+ },
+ "links": []
+}

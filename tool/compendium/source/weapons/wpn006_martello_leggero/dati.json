@@ -1,0 +1,36 @@
+{
+ "id": "WPN006",
+ "slug": "weapon.light_hammer",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "simple",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d4",
+   "type": "DMG002"
+  },
+  "properties": [
+   "WPP004",
+   "WPP006",
+   "WPP008"
+  ],
+  "mastery": "WPM003",
+  "range": {
+   "normalFt": 20,
+   "longFt": 60
+  },
+  "priceCp": 200,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG002",
+  "WPP004",
+  "WPP006",
+  "WPP008",
+  "WPM003"
+ ]
+}

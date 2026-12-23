@@ -22,6 +22,7 @@ import '../../domain/character_limits.dart';
 import '../../domain/purse_actions.dart';
 import 'sheet_edit.dart';
 import 'sheet_section.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 
 /// Ordine delle monete a schermo: dalla più preziosa.
 const List<Coin> purseOrder = [Coin.pp, Coin.gp, Coin.ep, Coin.sp, Coin.cp];
@@ -121,7 +122,7 @@ class PurseSection extends ConsumerWidget {
           child: OutlinedButton.icon(
             key: const Key('purse-exchange'),
             onPressed: editable && !alreadyGold && purse.isNotEmpty ? exchange : null,
-            icon: const Icon(Icons.currency_exchange),
+            icon: const AtlasIcon(AtlasIcons.setCoinExchange),
             label: Text(alreadyGold && purse.isNotEmpty ? l10n.characterExchangeDone : l10n.characterExchange),
           ),
         ),

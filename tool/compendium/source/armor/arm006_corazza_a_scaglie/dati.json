@@ -1,0 +1,21 @@
+{
+ "id": "ARM006",
+ "slug": "armor.scale_mail",
+ "type": "armor",
+ "source": "srd52",
+ "data": {
+  "category": "armor",
+  "armorCategory": "medium",
+  "acBase": 14,
+  "addDex": true,
+  "dexMax": 2,
+  "stealthDisadvantage": true,
+  "donMinutes": 5,
+  "doffMinutes": 1,
+  "priceCp": 5000,
+  "weightLb": 45,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

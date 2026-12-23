@@ -1,0 +1,21 @@
+{
+ "id": "TLS030",
+ "slug": "tool.musical_instrument_flute",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "other",
+  "ability": "AST006",
+  "utilizeDc": [
+   10,
+   15
+  ],
+  "variantOf": "musical_instrument",
+  "priceCp": 200,
+  "weightLb": 1,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

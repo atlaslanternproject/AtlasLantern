@@ -1,0 +1,40 @@
+{
+ "id": "WPN037",
+ "slug": "weapon.musket",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "martial",
+  "attackKind": "ranged",
+  "damage": {
+   "dice": "1d12",
+   "type": "DMG008"
+  },
+  "properties": [
+   "WPP001",
+   "WPP005",
+   "WPP006",
+   "WPP009"
+  ],
+  "mastery": "WPM006",
+  "range": {
+   "normalFt": 40,
+   "longFt": 120
+  },
+  "ammo": "OBJ060",
+  "priceCp": 50000,
+  "weightLb": 10,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG008",
+  "WPP001",
+  "WPP005",
+  "WPP006",
+  "WPP009",
+  "WPM006",
+  "OBJ060"
+ ]
+}

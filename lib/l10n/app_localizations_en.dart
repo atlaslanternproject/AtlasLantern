@@ -1432,6 +1432,11 @@ class AppLocalizationsEn extends AppLocalizations {
         'coin': 'Coin',
         'rule': 'Rule',
         'item': 'Item',
+        'tool': 'Tool',
+        'weapon': 'Weapon',
+        'weapon_property': 'Weapon property',
+        'weapon_mastery': 'Weapon mastery',
+        'armor': 'Armor',
         'other': '$type',
       },
     );
@@ -1505,6 +1510,9 @@ class AppLocalizationsEn extends AppLocalizations {
         'focus': 'Spellcasting focus',
         'utility': 'Gear',
         'camp': 'Clothes and camp',
+        'tool': 'Tool',
+        'weapon': 'Weapon',
+        'armor': 'Armor',
         'other': 'Item',
       },
     );
@@ -3359,4 +3367,163 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA50 => 'Yes. Rolling and the result always work. Without a connection the 3D die may not appear (it shows only if you have already used it online since the last update): in that case you only see the result.';
+
+  @override
+  String get faqQ51 => 'Why does the high-readability font appear a moment later?';
+
+  @override
+  String get faqA51 => 'To open the site faster, the font is downloaded only when you turn it on (Settings > Accessibility). The first time you see the normal font for a moment; then it stays on the device and works without a connection too.';
+
+  @override
+  String compToolKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'artisan': 'Artisan’s tool',
+        'other': 'Other tool',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compToolKindLabel => 'Tool type';
+
+  @override
+  String get compToolUtilizeDc => 'Utilize DC';
+
+  @override
+  String get compToolCrafts => 'Craft';
+
+  @override
+  String get compToolVariantOf => 'Variant of';
+
+  @override
+  String compToolGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'gaming_set': 'Gaming Set',
+        'musical_instrument': 'Musical Instrument',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compWeaponGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'simple_melee': 'Simple Melee Weapon',
+        'simple_ranged': 'Simple Ranged Weapon',
+        'martial_melee': 'Martial Melee Weapon',
+        'martial_ranged': 'Martial Ranged Weapon',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compWeaponGroupLabel => 'Weapon type';
+
+  @override
+  String get compWeaponDamage => 'Damage';
+
+  @override
+  String compWeaponDamageValue(String dice, String type) {
+    return '$dice ($type)';
+  }
+
+  @override
+  String get compWeaponVersatile => 'Two-handed damage';
+
+  @override
+  String get compWeaponProperties => 'Properties';
+
+  @override
+  String get compWeaponRange => 'Range';
+
+  @override
+  String compWeaponRangeValue(String normal, String long) {
+    return '$normal (long $long)';
+  }
+
+  @override
+  String get compWeaponAmmo => 'Ammunition';
+
+  @override
+  String get compWeaponMastery => 'Mastery';
+
+  @override
+  String get compWeaponUsedBy => 'Weapons';
+
+  @override
+  String compArmorGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'light': 'Light Armor',
+        'medium': 'Medium Armor',
+        'heavy': 'Heavy Armor',
+        'shield': 'Shield',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compArmorGroupLabel => 'Armor type';
+
+  @override
+  String get compArmorClass => 'Armor Class (AC)';
+
+  @override
+  String compArmorAcDex(int base) {
+    return '$base + Dex modifier';
+  }
+
+  @override
+  String compArmorAcDexMax(int base, int max) {
+    return '$base + Dex modifier (max $max)';
+  }
+
+  @override
+  String get compArmorStrength => 'Strength';
+
+  @override
+  String get compArmorStealth => 'Stealth';
+
+  @override
+  String get compArmorDisadvantage => 'Disadvantage';
+
+  @override
+  String get compArmorDon => 'Don';
+
+  @override
+  String get compArmorDoff => 'Doff';
+
+  @override
+  String get compArmorUtilizeAction => 'Utilize action';
+
+  @override
+  String get faqQ52 => 'Where do I find weapons, armor and tools?';
+
+  @override
+  String get faqA52 => 'In the Library, under Items, with the Category filter (Tool, Weapon, Armor); weapon properties and masteries are under Rules. They are approved SRD 5.2.1 content: visible even without signing in and offline.';
+
+  @override
+  String get faqQ53 => 'Why doesn\'t the sheet work out AC and attack rolls yet?';
+
+  @override
+  String get faqA53 => 'For now a character has only a name, Strength and size. The rules are ready and tested (Library > Rules, REG038–REG050) and will reach the sheet together with classes and proficiencies. The DM always has the last word.';
+
+  @override
+  String get faqQ54 => 'Why is the blowgun\'s range 7.5 m and not 7 m?';
+
+  @override
+  String get faqA54 => 'The app converts the English book\'s feet into metres (25 feet = 7.5 m), like every distance. The Italian SRD table says 7 m: the official text stays, the calculation follows the original. You can switch to feet in Settings > Gameplay.';
 }

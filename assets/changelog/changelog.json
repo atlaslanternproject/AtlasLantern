@@ -2,6 +2,44 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.85.0",
+      "date": "2026-12-23",
+      "it": [
+        "Biblioteca: strumenti, armi, armature, proprietà e padronanze delle armi sono approvati e ora si vedono da tutti, anche senza accesso e senza connessione. Si trovano in Oggetti (filtro Categoria) e in Regole, si cercano con Cerca e si aggiungono all'inventario.",
+        "Nuove icone per proprietà e padronanze delle armi, e per personaggi e inventario: nuovo personaggio, modifica, inventario, oggetto personale, sposta, cambio monete, più e meno, accesso."
+      ],
+      "en": [
+        "Library: tools, weapons, armor, weapon properties and masteries are approved and now visible to everyone, even without signing in and offline. Find them under Items (Category filter) and Rules, search them and add them to the inventory.",
+        "New icons for weapon properties and masteries, and for characters and inventory: new character, edit, inventory, personal item, move, coin exchange, plus and minus, sign in."
+      ]
+    },
+    {
+      "version": "0.84.0",
+      "date": "2026-12-23",
+      "it": [
+        "Biblioteca: arrivano strumenti, armi e armature dell'SRD 5.2.1 (106 voci, con proprietà e padronanze delle armi). Per ora sono da approvare: si vedono solo con la modalità sviluppatore (Revisione compendio), non dagli ospiti.",
+        "Ogni strumento dice caratteristica, usi con la CD e cosa si può fabbricare; ogni arma danni, proprietà, gittata, munizioni e padronanza; ogni armatura CA, Forza richiesta, Furtività e tempi per indossarla.",
+        "Il motore delle regole sa calcolare prove con gli strumenti, attacchi e danni delle armi, munizioni recuperate dopo il combattimento e Classe Armatura: arriveranno sulla scheda del personaggio più avanti."
+      ],
+      "en": [
+        "Library: tools, weapons and armor from SRD 5.2.1 arrive (106 entries, with weapon properties and masteries). For now they are awaiting approval: they appear only with developer mode (Compendium review), never to guests.",
+        "Each tool shows its ability, uses with their DC and what it can craft; each weapon its damage, properties, range, ammunition and mastery; each armor its AC, Strength requirement, Stealth and time to don it.",
+        "The rules engine can work out tool checks, weapon attacks and damage, ammunition recovered after a fight and Armor Class: they will reach the character sheet later."
+      ]
+    },
+    {
+      "version": "0.83.2",
+      "date": "2026-12-23",
+      "it": [
+        "Il sito si apre prima: alla prima visita si scaricano meno dati. Il visore dei dadi 3D arriva solo quando apri i dadi e il carattere ad alta leggibilità solo se l'hai acceso.",
+        "All'apertura il sito non scarica più caratteri da Google: il carattere di riserva è dentro l'app e funziona anche senza connessione."
+      ],
+      "en": [
+        "The site opens faster: less data is downloaded on the first visit. The 3D dice viewer arrives only when you open the dice, and the high-readability font only if you turned it on.",
+        "When opening, the site no longer downloads fonts from Google: the fallback font is inside the app and works without a connection too."
+      ]
+    },
+    {
       "version": "0.83.1",
       "date": "2026-12-23",
       "it": [

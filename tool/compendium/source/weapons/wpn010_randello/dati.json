@@ -1,0 +1,28 @@
+{
+ "id": "WPN010",
+ "slug": "weapon.club",
+ "type": "weapon",
+ "source": "srd52",
+ "data": {
+  "category": "weapon",
+  "weaponCategory": "simple",
+  "attackKind": "melee",
+  "damage": {
+   "dice": "1d4",
+   "type": "DMG002"
+  },
+  "properties": [
+   "WPP004"
+  ],
+  "mastery": "WPM006",
+  "priceCp": 10,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": [
+  "DMG002",
+  "WPP004",
+  "WPM006"
+ ]
+}

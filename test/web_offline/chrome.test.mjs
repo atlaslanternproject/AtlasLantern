@@ -89,6 +89,15 @@ const failed = [];
 ctx.on('requestfailed', (r) => { if (r.url().startsWith(SITE) && !r.serviceWorker()) failed.push(r.url()); });
 // Richieste del service worker (la copia del sito), con l'ora.
 const swRequests = [];
+// Caratteri chiesti a Google (prima del 23/12/2026 il motore ci prendeva Roboto).
+const fontsGoogle = [];
+ctx.on('request', (r) => { if (r.url().startsWith('https://fonts.gstatic.com/')) fontsGoogle.push(r.url()); });
+// Visore 3D dei dadi chiesto dalla PAGINA (non dalla copia del service worker).
+const viewerByPage = [];
+// Lexend (alta leggibilità) chiesto dalla PAGINA: solo se l'impostazione è accesa.
+const lexendByPage = [];
+ctx.on('request', (r) => { if (r.url().includes('/fonts/lexend/Lexend-') && !r.serviceWorker()) lexendByPage.push(r.url()); });
+ctx.on('request', (r) => { if (r.url().includes('model-viewer.min.js') && !r.serviceWorker()) viewerByPage.push(r.url()); });
 ctx.on('request', (r) => { if (r.serviceWorker()) swRequests.push(Date.now()); });
 const page = await ctx.newPage();
 try {
@@ -98,6 +107,25 @@ try {
   const shown = Date.now();
   let t = await open(page, '/', 12000);
   ok('prima visita: la pagina di accesso si apre', t.includes('Bentornato'));
+  ok('prima visita: nessun carattere scaricato da Google (fonts.gstatic.com)', !fontsGoogle.length, fontsGoogle.join(' '));
+  ok('prima visita: il visore 3D dei dadi non si scarica all\'apertura', !viewerByPage.length, viewerByPage.join(' '));
+  ok('prima visita: Lexend non si scarica (alta leggibilità spenta)', !lexendByPage.length, lexendByPage.join(' '));
+  // Come fa l'app al primo dado 3D (model_viewer_script_web.dart): un dado già sulla pagina si
+  // attiva quando lo script arriva dopo.
+  const upgraded = await page.evaluate(async () => {
+    const box = document.createElement('div');
+    box.innerHTML = '<model-viewer id="prova-dado"></model-viewer>';
+    document.body.appendChild(box);
+    const before = !!customElements.get('model-viewer');
+    const s = document.createElement('script');
+    s.type = 'module'; s.src = 'assets/packages/model_viewer_plus/assets/model-viewer.min.js';
+    document.head.appendChild(s);
+    await customElements.whenDefined('model-viewer');
+    const ok = typeof document.getElementById('prova-dado').cameraOrbit !== 'undefined';
+    box.remove();
+    return { before, ok };
+  });
+  ok('visore 3D caricato dopo: il dado già sulla pagina si attiva', !upgraded.before && upgraded.ok, JSON.stringify(upgraded));
   ok('prima visita: la copia si scarica solo dopo l\'apertura del sito',
     swRequests.length > 0 && swRequests.every((x) => x > shown), `(${swRequests.length} file copiati, il primo ${swRequests[0] - shown} ms dopo l'apertura)`);
   const copy = await waitCopy(page, build1);
@@ -132,11 +160,23 @@ try {
   t = await open(page, '/', 12000);
   ok('senza rete: il sito si apre (pagina di accesso)', t.includes('Bentornato'));
   t = await open(page, '/#/compendium');
-  ok('senza rete: Biblioteca SRD da ospite (339 incantesimi, 87 oggetti)', t.includes('339') && t.includes('87') && t.includes('Sei ospite'));
+  // 23/12/2026: equipaggiamento approvato → Oggetti 175 (87 + 88), Regole 110.
+  ok('senza rete: Biblioteca SRD da ospite (339 incantesimi, 175 oggetti, 110 regole)', t.includes('339') && t.includes('175') && t.includes('110') && t.includes('Sei ospite'));
   await shot(page, '1_biblioteca_senza_rete');
   t = await open(page, '/#/compendium/items');
   ok('senza rete: categoria Oggetti con le sue voci', t.includes('Ampolla') || t.includes('Barile'));
   await shot(page, '2_oggetti_senza_rete');
+  // Equipaggiamento approvato (v0.85.0): pacchetti e icone nella copia, voci visibili all'ospite.
+  const equip = await page.evaluate(async () => {
+    const packs = await Promise.all(['tools', 'weapons', 'armor'].map((p) =>
+      fetch(`assets/assets/compendium/${p}_srd.json`).then((r) => r.json())
+        .then((j) => [j.entries.length, j.entries.every((e) => e.status === 'approvata' && e.source === 'srd52')], () => [0, false])));
+    const icons = await Promise.all(['items/WPP001', 'items/WPM008', 'items_light/WPP001', 'items_light/WPM008', 'items/WPN028', 'items_light/ARM013']
+      .map((i) => fetch(`assets/assets/models/${i}.png`).then((r) => r.ok, () => false)));
+    return { packs, icons };
+  });
+  ok('senza rete: strumenti, armi e armature approvati (SRD) e icone scure e chiare nella copia',
+    JSON.stringify(equip.packs) === '[[37,true],[56,true],[13,true]]' && equip.icons.every(Boolean), JSON.stringify(equip));
   ok('senza rete: nessun file del sito mancante (icone, caratteri, motore)', failed.length === 0, failed.slice(0, 5).join(' '));
   // Dadi senza rete: il visore 3D ha i suoi file (altrimenti rotellina infinita), il modello
   // 3D del dado manca ma risponde subito (il tiro dà il risultato dopo l'animazione).
@@ -149,6 +189,17 @@ try {
   });
   ok('dadi senza rete: visore 3D pronto, modello 3D assente senza attese',
     dice.viewer.every(Boolean) && !dice.model && dice.ms < 3000, JSON.stringify(dice));
+
+  // Alta leggibilità accesa (preferenza sul dispositivo) e senza rete: Lexend arriva dalla copia.
+  const lex = await ctx.newPage();
+  await lex.addInitScript(() => localStorage.setItem('flutter.appearance.v1', JSON.stringify(JSON.stringify({ dyslexiaFont: true }))));
+  lexendByPage.length = 0;
+  t = await open(lex, '/');
+  ok('senza rete con alta leggibilità: Lexend dalla copia e pagina aperta',
+    t.includes('Bentornato') && lexendByPage.length === 2 && !failed.some((u) => u.includes('Lexend')), lexendByPage.length + ' file');
+  await shot(lex, '4_alta_leggibilita_senza_rete');
+  await lex.evaluate(() => localStorage.removeItem('flutter.appearance.v1'));
+  await lex.close();
 
   // 4. Telefono da 320 px senza rete.
   const small = await ctx.newPage();

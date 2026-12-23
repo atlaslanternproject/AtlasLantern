@@ -15,6 +15,7 @@ import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
 import '../../../core/widgets/feedback/coming_soon.dart';
 import '../../domain/compendium_entry.dart';
+import '../../domain/item_price.dart';
 import '../../providers/compendium_choices_providers.dart';
 import '../../../features/characters/presentation/inventory/add_to_inventory_popup.dart';
 import '../../../features/auth/presentation/widgets/sign_in_prompt.dart';
@@ -33,7 +34,7 @@ class EntryViewerActions extends ConsumerWidget {
     final p = context.atlas;
     final lang = Localizations.localeOf(context).languageCode;
     final favorite = ref.watch(shownFavoritesProvider).contains(entry.id);
-    final item = entry.type == 'item';
+    final item = isInventoryItem(entry);
     final guest = ref.watch(isGuestProvider);
     // Tiene pronto l'elenco dei personaggi per "Aggiungi all'inventario" (F5.5).
     if (item && !guest) ref.watch(characterListProvider);

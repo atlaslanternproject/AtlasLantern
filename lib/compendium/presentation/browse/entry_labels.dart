@@ -5,11 +5,13 @@
 // Le voci che non sono incantesimi mostrano il tipo (es. "Abilità") o la categoria al
 // posto del livello e, al posto della scuola, la sigla (FOR, DES… o mr, mo…: F1 09/12/2026).
 // Oggetti (F4): rarità (se magici) o categoria al posto del livello, prezzo al posto della scuola.
+// Strumenti, armi e armature (23/12/2026) come gli oggetti (isInventoryItem).
 import 'package:flutter/widgets.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../domain/compendium_category.dart';
 import '../../domain/compendium_entry.dart';
+import '../../domain/item_price.dart';
 import '../item_facts.dart';
 
 class EntryLabels {
@@ -25,7 +27,7 @@ class EntryLabels {
     final typed = CompendiumCategory.rules.types.contains(e.type);
     final kind = typed
         ? l10n.compTypeName(e.type)
-        : e.type == 'item'
+        : isInventoryItem(e)
             ? (d['rarity'] is String ? l10n.compItemRarity(d['rarity'] as String) : l10n.compItemCategory('${d['category']}'))
             : category == null
                 ? ''
@@ -35,7 +37,7 @@ class EntryLabels {
       'skill' => l10n.ruleAbilityAbbr('${d['ability']}'),
       'coin' => l10n.ruleCoinAbbr(e.id),
       'rule' => e.id,
-      'item' => d['priceCp'] is num ? itemPriceText(l10n, (d['priceCp'] as num).toInt(), lang) : '',
+      'item' || 'tool' || 'weapon' || 'armor' => d['priceCp'] is num ? itemPriceText(l10n, (d['priceCp'] as num).toInt(), lang) : '',
       _ => d['school'] is String ? l10n.compSchoolName(d['school'] as String) : '',
     };
     return EntryLabels._(

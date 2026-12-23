@@ -1432,6 +1432,11 @@ class AppLocalizationsIt extends AppLocalizations {
         'coin': 'Moneta',
         'rule': 'Regola',
         'item': 'Oggetto',
+        'tool': 'Strumento',
+        'weapon': 'Arma',
+        'weapon_property': 'Proprietà delle armi',
+        'weapon_mastery': 'Padronanza delle armi',
+        'armor': 'Armatura',
         'other': '$type',
       },
     );
@@ -1505,6 +1510,9 @@ class AppLocalizationsIt extends AppLocalizations {
         'focus': 'Focus da incantatore',
         'utility': 'Attrezzatura',
         'camp': 'Vestiti e campo',
+        'tool': 'Strumento',
+        'weapon': 'Arma',
+        'armor': 'Armatura',
         'other': 'Oggetto',
       },
     );
@@ -3359,4 +3367,163 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA50 => 'Sì. Il tiro e il risultato funzionano sempre. Senza connessione il dado 3D può non comparire (si vede solo se l\'hai già usato con la rete dopo l\'ultimo aggiornamento): in quel caso vedi solo il risultato.';
+
+  @override
+  String get faqQ51 => 'Perché il carattere ad alta leggibilità compare un attimo dopo?';
+
+  @override
+  String get faqA51 => 'Per aprire prima il sito, il carattere si scarica solo quando lo accendi (Impostazioni > Accessibilità). La prima volta, per un attimo, vedi il carattere normale; poi resta sul dispositivo e funziona anche senza connessione.';
+
+  @override
+  String compToolKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'artisan': 'Strumento da artigiano',
+        'other': 'Altro strumento',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compToolKindLabel => 'Tipo di strumento';
+
+  @override
+  String get compToolUtilizeDc => 'CD di Utilizzo';
+
+  @override
+  String get compToolCrafts => 'Creazione';
+
+  @override
+  String get compToolVariantOf => 'Variante di';
+
+  @override
+  String compToolGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'gaming_set': 'Gioco',
+        'musical_instrument': 'Strumento musicale',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compWeaponGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'simple_melee': 'Arma da mischia semplice',
+        'simple_ranged': 'Arma a distanza semplice',
+        'martial_melee': 'Arma da mischia da guerra',
+        'martial_ranged': 'Arma a distanza da guerra',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compWeaponGroupLabel => 'Tipo di arma';
+
+  @override
+  String get compWeaponDamage => 'Danni';
+
+  @override
+  String compWeaponDamageValue(String dice, String type) {
+    return '$dice ($type)';
+  }
+
+  @override
+  String get compWeaponVersatile => 'Danni a due mani';
+
+  @override
+  String get compWeaponProperties => 'Proprietà';
+
+  @override
+  String get compWeaponRange => 'Gittata';
+
+  @override
+  String compWeaponRangeValue(String normal, String long) {
+    return '$normal (lunga $long)';
+  }
+
+  @override
+  String get compWeaponAmmo => 'Munizioni';
+
+  @override
+  String get compWeaponMastery => 'Padronanza';
+
+  @override
+  String get compWeaponUsedBy => 'Armi';
+
+  @override
+  String compArmorGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'light': 'Armatura leggera',
+        'medium': 'Armatura media',
+        'heavy': 'Armatura pesante',
+        'shield': 'Scudo',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compArmorGroupLabel => 'Tipo di armatura';
+
+  @override
+  String get compArmorClass => 'Classe Armatura (CA)';
+
+  @override
+  String compArmorAcDex(int base) {
+    return '$base + modificatore di Des';
+  }
+
+  @override
+  String compArmorAcDexMax(int base, int max) {
+    return '$base + modificatore di Des (max $max)';
+  }
+
+  @override
+  String get compArmorStrength => 'Forza richiesta';
+
+  @override
+  String get compArmorStealth => 'Furtività';
+
+  @override
+  String get compArmorDisadvantage => 'Svantaggio';
+
+  @override
+  String get compArmorDon => 'Indossare';
+
+  @override
+  String get compArmorDoff => 'Togliere';
+
+  @override
+  String get compArmorUtilizeAction => 'azione Utilizzo';
+
+  @override
+  String get faqQ52 => 'Dove trovo armi, armature e strumenti?';
+
+  @override
+  String get faqA52 => 'Nella Biblioteca, dentro Oggetti, con il filtro Categoria (Strumento, Arma, Armatura); proprietà e padronanze delle armi stanno in Regole. Sono contenuti SRD 5.2.1 approvati: si vedono anche senza accesso e senza connessione.';
+
+  @override
+  String get faqQ53 => 'Perché la scheda non calcola ancora CA e tiri per colpire?';
+
+  @override
+  String get faqA53 => 'Per ora il personaggio ha solo nome, Forza e taglia. Le regole sono già pronte e provate (Biblioteca > Regole, REG038–REG050) e arriveranno sulla scheda insieme a classi e competenze. Il DM ha sempre l\'ultima parola.';
+
+  @override
+  String get faqQ54 => 'Perché la gittata della cerbottana è 7,5 m e non 7 m?';
+
+  @override
+  String get faqA54 => 'L\'app calcola i metri dai piedi del manuale inglese (25 piedi = 7,5 m), come per tutte le distanze. La tabella italiana dell\'SRD scrive 7 m: il testo resta quello ufficiale, il calcolo segue l\'originale. Puoi passare ai piedi in Impostazioni > Gameplay.';
 }

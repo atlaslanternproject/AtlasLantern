@@ -13,6 +13,7 @@ import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_radius.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
+import '../../../../core/theme/dyslexia_font_loader.dart';
 import '../../../../core/widgets/buttons/atlas_primary_button.dart';
 import '../../../../core/widgets/layout/atlas_texture.dart';
 import '../../domain/appearance_settings.dart';
@@ -48,6 +49,8 @@ class AppearanceDraftPreview extends StatelessWidget {
       'system' => device.platformBrightness == Brightness.light,
       _ => false,
     };
+    // Anteprima con Lexend: si carica appena si accende l'interruttore (dyslexia_font_loader.dart).
+    if (draft.dyslexiaFont) loadDyslexiaFont();
     return Theme(
       data: buildAppTheme(
         fontFamily: draft.dyslexiaFont ? atlasDyslexiaFont : null,

@@ -525,3 +525,67 @@ Scelte prese al posto tuo durante la "modalità notte", tutte facili da cambiare
 - **Quando si scarica (v0.83.1)**: il service worker parte solo dopo l'apertura del sito (3 secondi dopo la prima schermata) e scarica due file alla volta. Prima partiva subito e riscaricava i file principali mentre il sito si apriva: su una linea da 10 Mbit/s l'apertura passava da circa 24 a circa 30 secondi.
 - **Service worker di Flutter**: non si registra più (è deprecato e si cancellava da solo): `web/flutter_bootstrap.js`.
 - **Limiti**: su iPhone (Safari) il browser può cancellare la copia dopo qualche settimana senza visite; i personaggi senza rete per chi ha già fatto l'accesso **non li ho provati in Chrome** (servirebbe entrare con un account vero: non l'ho fatto per non toccare dati veri): da provare tu.
+
+### 42. Strumenti, armi e armature (23/12/2026, branch `tappa-equipaggiamento`) — CONFERMATA dal proprietario (23/12/2026), tranne le righe sul 2014 (restano DA VERIFICARE)
+- **Decisione del 23/12/2026**: testi SRD identici; nei calcoli Spinta "fino a 3 m", una munizione per attacco, Cerbottana 7,5 m; Fiaccare e Furtività come l'SRD; confermati Colpo di striscio senza danni con modificatore 0 o negativo, varianti come voci a sé, nessun colore della cornice. Le regole erano già così: nessuna correzione, aggiunto il test `test/compendium/equipment/weapons_test.dart` ("scelte confermate"). Le 119 voci (ARM, TLS, WPN, WPM, WPP, REG038–050) sono approvate.
+Fonte: SRD 5.2.1 inglese pp. 89–94 e italiano pp. 101–107 (`risorse/database/*_SRD_CC_v5.2.1.pdf`). Tutte le 106 voci nuove sono **da approvare** (solo in Revisione, divise per tipo). Nel dubbio ho seguito l'SRD alla lettera.
+
+**Differenze dal 2014.** Lato 2024: SRD 5.2.1, pagina indicata. Lato 2014: SRD 5.1. **Il PDF del 2014 non è in `risorse/database`**, quindi le righe sul 2014 sono DA VERIFICARE sul testo.
+- **Padronanze delle armi** (p. 90): sono nuove. Ogni arma ne ha una e si usa solo con un privilegio (es. Padronanza d'armi). Nel 2014 non esistevano.
+- **Pesante** (p. 89):
+  - 2024: svantaggio con Forza (mischia) o Destrezza (distanza) sotto 13.
+  - 2014: svantaggio per le creature Piccole.
+- **Leggera** (p. 89):
+  - 2024: l'attacco extra è un'azione bonus con un'altra arma leggera, ed è descritto nella proprietà.
+  - 2014: era nel combattimento a due armi.
+  - Graffio (padronanza) lo porta dentro l'azione di Attacco.
+- **Armi cambiate nella tabella** (p. 91):
+  - Tridente: 1d8, versatile 1d10. Nel 2014: 1d6 e 1d8.
+  - Piccone da guerra: ora versatile 1d10.
+  - Lancia da cavaliere: 1d10, pesante, portata, a due mani tranne in sella. Nel 2014: 1d12 con regola speciale.
+  - Moschetto e Pistola: entrano nell'SRD. Nel 2014 non c'erano.
+  - Rete: non è più nella tabella delle armi.
+- **Scudo** (p. 92): si indossa e si toglie con l'azione di **Utilizzo**. Nel 2014 serviva "un'azione".
+- **"Addestramento"** (p. 92): nel 2024 per le armature si dice addestramento, non competenza. Gli effetti senza addestramento sono gli stessi: svantaggio a Forza e Destrezza, niente incantesimi.
+- **Strumenti** (pp. 93–94): ogni strumento ha caratteristica, usi con CD (Utilizzo), cosa si fabbrica e varianti. Novità del 2024: competenza nello strumento e nell'abilità insieme danno vantaggio. Nel SRD 2014 gli strumenti non avevano queste voci.
+- **Munizioni** (p. 89): il recupero di metà dopo 1 minuto c'era anche nel 2014. Non è una differenza, ma ora la regola è nel motore (REG043, rimandata da F5).
+
+**Testo italiano diverso dall'inglese.** Ho seguito l'inglese, che è l'originale. Il testo italiano dell'SRD resta com'è.
+- **Spinta** (IT p. 103):
+  - IT: "di almeno 3 metri".
+  - EN p. 90: "up to 10 feet", cioè **fino a** 3 m.
+  - Il motore usa "fino a 10 piedi" (REG045).
+- **Munizioni** (IT p. 102):
+  - IT: "ogni attacco consuma una certa quantità di munizioni".
+  - EN p. 89: "one piece".
+  - Il motore ne toglie **una** (REG043).
+- **Cerbottana** (IT p. 104):
+  - IT: gittata 7/30 m.
+  - EN: 25/100 piedi, cioè 7,5/30 m.
+  - L'app calcola i metri dai piedi e mostra **7,5 m**.
+- La tabella italiana di p. 104 ripete le righe Stocco e Tridente: le ho contate una volta sola.
+- La tabella italiana scrive "Colpo di Striscio", il testo "Colpo di striscio": uso la minuscola.
+
+**Vecchio database diverso dall'SRD.** Ho seguito l'SRD.
+- La padronanza Sap si chiama "**Fiaccare**" nell'SRD italiano. Il vecchio database scriveva "Prosciugamento" per 6 armi: Lancia, Mazza, Mazza chiodata, Mazzafrusto, Spada lunga, Piccone da guerra.
+- Svantaggio a Furtività: il vecchio database lo dava all'Armatura di cuoio e non all'Armatura imbottita. L'SRD dice il contrario.
+
+**Regole ambigue e scelte mie** (cambiano solo con il tuo ok):
+1. **Gittata come proprietà**: la tabella la scrive dentro "Munizioni (gittata …)" e "Lancio (gittata …)". Io ho collegato la voce *Gittata* a ogni arma con munizioni o lancio.
+2. **Colpo di striscio** con modificatore 0 o negativo: **nessun danno**. Il testo dice "pari al modificatore", e non esistono danni negativi.
+3. **Arma accurata**: l'app consiglia la caratteristica più alta. Decide chi gioca: REG039 le restituisce entrambe.
+4. **Varianti**:
+   - Gioco e Strumento musicale non hanno una voce "madre": ogni variante è una voce a sé, con il suo prezzo e il suo peso.
+   - I nomi sono nello stile dei focus: "Gioco, dadi" e "Strumento musicale, liuto", con il nome breve come alias.
+5. **Gioco**: l'SRD non indica il peso ("—"), quindi vale 0. Anche Fionda e Randello hanno peso "—" in tabella. Sono a 0 come nell'SRD.
+6. **"Cosa si fabbrica"** collega tutte le voci di un gruppo:
+   - "Focus arcano" → i 5 focus arcani;
+   - "Simbolo sacro" → 3 voci;
+   - "Focus druidico" → 3 voci;
+   - "Pergamena magica" → trucchetto e 1° livello;
+   - "Arma da mischia (eccetto …)" → le armi calcolate dai dati.
+7. **Senza armatura**: CA 10 + Destrezza (SRD pp. 22 e 177), dentro REG046.
+8. **Scudo senza addestramento**: solo niente bonus alla CA, come dice l'SRD. Nessun altro svantaggio.
+9. **Cornice colorata**: strumenti, armi e armature restano **senza colore di cornice**. I colori degli oggetti hanno già 6 categorie con contrasto controllato. Se li vuoi, va aggiunta una riga alla tabella di coerenza.
+10. **Proprietà e padronanze** stanno nella categoria **Regole** della Biblioteca, accanto ai tipi di danno. Armi, armature e strumenti stanno in **Oggetti**, con un filtro per categoria.
+11. **Scheda del personaggio**: non è cambiata (solo nome, Forza e taglia). Le regole REG038–REG050 sono pronte e provate, ma non sono collegate alla scheda.

@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Borsa da erborista",
+  "en": "Herbalism Kit"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Caratteristica:** Intelligenza\n\n**Utilizzo:** identificare una pianta (CD 10)\n\n**Creazione:** antitossina, candela, borsa del guaritore, pozione di guarigione",
+  "en": "**Ability:** Intelligence\n\n**Utilize:** Identify a plant (DC 10)\n\n**Craft:** Antitoxin, Candle, Healer’s Kit, Potion of Healing"
+ }
+}

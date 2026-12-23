@@ -1,0 +1,47 @@
+{
+ "id": "TLS015",
+ "slug": "tool.weavers_tools",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "artisan",
+  "ability": "AST002",
+  "utilizeDc": [
+   10,
+   10
+  ],
+  "priceCp": 100,
+  "weightLb": 5,
+  "consumable": false,
+  "attunement": false,
+  "crafts": [
+   "ARM001",
+   "OBJ023",
+   "OBJ049",
+   "OBJ024",
+   "OBJ002",
+   "OBJ076",
+   "OBJ092",
+   "OBJ025",
+   "OBJ077",
+   "OBJ085",
+   "OBJ089",
+   "OBJ001"
+  ]
+ },
+ "links": [
+  "ARM001",
+  "OBJ023",
+  "OBJ049",
+  "OBJ024",
+  "OBJ002",
+  "OBJ076",
+  "OBJ092",
+  "OBJ025",
+  "OBJ077",
+  "OBJ085",
+  "OBJ089",
+  "OBJ001"
+ ]
+}

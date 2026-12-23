@@ -1,0 +1,10 @@
+{
+ "id": "WPM008",
+ "slug": "weapon_mastery.vex",
+ "type": "weapon_mastery",
+ "source": "srd52",
+ "data": {
+  "code": "vex"
+ },
+ "links": []
+}

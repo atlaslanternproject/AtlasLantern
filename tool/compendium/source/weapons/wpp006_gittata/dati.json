@@ -1,0 +1,10 @@
+{
+ "id": "WPP006",
+ "slug": "weapon_property.range",
+ "type": "weapon_property",
+ "source": "srd52",
+ "data": {
+  "code": "range"
+ },
+ "links": []
+}

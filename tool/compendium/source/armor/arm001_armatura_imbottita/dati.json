@@ -1,0 +1,20 @@
+{
+ "id": "ARM001",
+ "slug": "armor.padded_armor",
+ "type": "armor",
+ "source": "srd52",
+ "data": {
+  "category": "armor",
+  "armorCategory": "light",
+  "acBase": 11,
+  "addDex": true,
+  "stealthDisadvantage": true,
+  "donMinutes": 1,
+  "doffMinutes": 1,
+  "priceCp": 500,
+  "weightLb": 8,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}

@@ -1,0 +1,21 @@
+{
+ "id": "TLS032",
+ "slug": "tool.musical_instrument_lute",
+ "type": "tool",
+ "source": "srd52",
+ "data": {
+  "category": "tool",
+  "toolKind": "other",
+  "ability": "AST006",
+  "utilizeDc": [
+   10,
+   15
+  ],
+  "variantOf": "musical_instrument",
+  "priceCp": 3500,
+  "weightLb": 2,
+  "consumable": false,
+  "attunement": false
+ },
+ "links": []
+}
