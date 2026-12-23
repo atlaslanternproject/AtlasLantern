@@ -17,7 +17,7 @@ uguali tra loro; codici confrontati con il vecchio elenco `risorse/database/csv`
 - **Compendio: nessuna icona mancante.** 520 voci SRD e i 52 incantesimi privati hanno tutti il file,
   scuro e chiaro. Nessuna immagine duplicata. I codici coincidono con il vecchio elenco da cui sono
   nate le icone (cambiano solo piccole differenze di nome, vedi C).
-- Le icone dell'interfaccia (B) e dei comandi della Biblioteca (E) sono FATTE il 22/12/2026; personaggi, inventario, ospiti ed equipaggiamento (F, G, H) il 23/12/2026. Restano aperti i **4 riquadri o gruppi del compendio** (A) e le **19 lingue** (I, 24/12/2026).
+- Le icone dell'interfaccia (B) e dei comandi della Biblioteca (E) sono FATTE il 22/12/2026; personaggi, inventario, ospiti ed equipaggiamento (F, G, H) il 23/12/2026. Le **19 lingue** (I) hanno l'icona unica LNG000 dal 23/12/2026 (FATTO). Restano aperti i **4 riquadri o gruppi del compendio** (A).
 - In 14 punti c'era **già una tua icona pronta** ma l'app usava un simbolo di sistema (D, ora usate).
 
 ## A. Compendio: icone generiche o imprecise
@@ -148,9 +148,12 @@ Dove servono: Biblioteca > Regole (carta, riga, carta aperta: `compendium/presen
 
 Le regole nuove REG038–REG050 usano il libro di sistema, come tutte le altre (vedi ICO-A1).
 
-## I. Dotazioni e lingue (24/12/2026, branch `tappa-dotazioni-lingue`) — APERTA
+## I. Dotazioni e lingue (24/12/2026, branch `tappa-dotazioni-lingue`) — FATTO il 23/12/2026 (tua icona unica LNG000, versione chiara creata)
+**Fatto (v0.87.0).** Un'icona sola per tutte e 19 le lingue: `assets/models/items/LNG000.png` (tua, 256×256) e `assets/models/items_light/LNG000.png` (creata con `make_light_icons.dart`; nessun'altra icona chiara è cambiata). La sceglie un solo punto del codice, `lib/compendium/presentation/entry_icon.dart` (`languageIconId`): nessuna copia del file, LNG000 non è una voce del compendio. Controllata in Biblioteca > Regole e in Revisione, tema scuro e chiaro, senza rete.
+
+Storico della richiesta:
 Le 7 **dotazioni** (OBJ029–035) **hanno già la loro icona**, scura e chiara (dal vecchio elenco). Nessuna icona è stata creata.
-Mancano le icone delle 19 **lingue** (nessun file `LNG*` in `assets/models/`). Oggi al loro posto c'è lo spazio vuoto, come per ogni voce senza icona.
+Mancavano le icone delle 19 **lingue** (nessun file `LNG*` in `assets/models/`): al loro posto c'era lo spazio vuoto.
 
 Dove servono: Biblioteca > Regole (carta, riga, carta aperta: `compendium/presentation/entry_icon.dart`) e Revisione. Formato: PNG 256×256 in `assets/models/items/` (poi `dart run tool/make_light_icons.dart assets/models/items assets/models/items_light`).
 

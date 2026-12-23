@@ -14,14 +14,14 @@
   },
   "languages": {
    "file": "languages_srd.json",
-   "version": 1,
-   "sha256": "cc94ed1b2ff1701552730db9e972bc6fc106103debc87715e09d70786d0415be",
+   "version": 2,
+   "sha256": "aa23774d5d727dc2db4a5ebbe3ed60d6a5bdcc7d352e729b65b81a6710e208df",
    "entries": 19
   },
   "objects": {
    "file": "objects_srd.json",
-   "version": 9,
-   "sha256": "3064b15c9ffcf3b77b63aa5675579c776f630f5df947695310022e689f3414ab",
+   "version": 10,
+   "sha256": "0fde5a53eb54a9180463a5b144dc74c7f2c30f4b67347a783351a219aa3bafa5",
    "entries": 94
   },
   "rules": {

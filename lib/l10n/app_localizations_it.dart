@@ -3565,5 +3565,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ55 => 'Cosa succede se aggiungo una dotazione all\'inventario?';
 
   @override
-  String get faqA55 => 'Arriva il suo contenitore (lo zaino, o il forziere per la dotazione da diplomatico) con dentro tutti gli oggetti, ognuno con la sua quantità. La dotazione non diventa un oggetto a parte, così il peso non si conta due volte. Se lo zaino supera la sua capacità la scheda lo segnala, ma il DM decide.';
+  String get faqA55 => 'Arriva il suo contenitore (lo zaino, o il forziere per la dotazione da diplomatico) con dentro tutti gli oggetti, ognuno con la sua quantità. La dotazione non diventa un oggetto a parte, così il peso non si conta due volte. Se non ci sta tutto nello zaino (30 libbre), gli oggetti più pesanti restano addosso al personaggio, e l\'app lo dice: il peso totale non cambia e puoi spostarli come sempre.';
+
+  @override
+  String inventoryPackOutside(String container, String items) {
+    return 'Non stava tutto in $container: $items addosso.';
+  }
+
+  @override
+  String get faqQ56 => 'Perché dopo aver aggiunto una dotazione alcuni oggetti sono addosso e non nello zaino?';
+
+  @override
+  String get faqA56 => 'Lo zaino porta al massimo 30 libbre. Se il contenuto della dotazione pesa di più, l\'app lascia fuori gli oggetti più pesanti (di solito le razioni) finché il resto ci sta, e te lo dice. Il peso totale è lo stesso e puoi spostarli dove vuoi, come ogni oggetto.';
 }

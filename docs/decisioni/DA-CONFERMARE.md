@@ -590,7 +590,21 @@ Fonte: SRD 5.2.1 inglese pp. 89–94 e italiano pp. 101–107 (`risorse/database
 10. **Proprietà e padronanze** stanno nella categoria **Regole** della Biblioteca, accanto ai tipi di danno. Armi, armature e strumenti stanno in **Oggetti**, con un filtro per categoria.
 11. **Scheda del personaggio**: non è cambiata (solo nome, Forza e taglia). Le regole REG038–REG050 sono pronte e provate, ma non sono collegate alla scheda.
 
-### 43. Dotazioni e lingue (24/12/2026, branch `tappa-dotazioni-lingue`) — DA CONFERMARE
+### 43. Dotazioni e lingue (24/12/2026, branch `tappa-dotazioni-lingue`) — CONFERMATA dal proprietario (23/12/2026), tranne le righe sul 2014 (restano DA VERIFICARE)
+**Decisioni del 23/12/2026.** Le 26 voci sono approvate. Pesi inglesi convertiti, acciarino incluso, testo italiano identico, niente origine delle lingue, d12 dell'SRD: confermati. Dubbio 1: scelta la **proposta B** (fatta nella v0.87.0, vedi sotto "Zaino: come funziona ora"). Icona: una sola per tutte le lingue (LNG000).
+
+**Zaino: come funziona ora (v0.87.0).** Quando si aggiunge una dotazione, il contenitore non supera la sua capacità: se il contenuto è troppo, la riga più pesante va addosso al personaggio, e si ripete finché il resto ci sta. Il peso totale non cambia, gli inventari già salvati non cambiano e il messaggio finale dice cosa è rimasto addosso. Risultato con i dati SRD:
+- avventuriero ed esploratore: 10 razioni addosso (nello zaino 30 lb);
+- intrattenitore: 9 razioni e 3 costumi addosso (nello zaino 23,5 lb);
+- scassinatore: 5 razioni addosso (nello zaino 27 lb);
+- sacerdote e studioso: tutto nello zaino;
+- diplomatico: tutto nel forziere. Per l'SRD il forziere porta "12 piedi cubi", senza un limite in libbre, quindi non c'è un peso da superare.
+
+**Scelte fatte di notte (23/12/2026), facili da cambiare** (`lib/features/characters/domain/pack_actions.dart`).
+- A pari peso esce la prima riga nell'ordine dell'SRD.
+- "Addosso" vuol dire proprio addosso al personaggio, anche se lo zaino è stato messo dentro un altro contenitore (es. un barile). L'alternativa è lasciare il resto accanto allo zaino, nello stesso contenitore.
+- Le righe che vanno addosso si sommano a righe uguali già addosso (es. altre razioni), come ogni oggetto aggiunto dalla Biblioteca.
+
 Fonte: SRD 5.2.1 inglese pp. 20, 95–97 e italiano pp. 22–23, 108–110 (`risorse/database/*_SRD_CC_v5.2.1.pdf`). Le 26 voci nuove sono **da approvare**: si vedono solo in Revisione, mai agli ospiti. Nel dubbio ho seguito l'SRD alla lettera.
 
 **Conteggi con le tabelle SRD.**

@@ -3565,5 +3565,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ55 => 'What happens when I add an equipment pack to the inventory?';
 
   @override
-  String get faqA55 => 'You get its container (the backpack, or the chest for the diplomat\'s pack) with all the items inside, each with its quantity. The pack is not a separate item, so the weight is not counted twice. If the backpack goes over its capacity the sheet warns you, but the DM decides.';
+  String get faqA55 => 'You get its container (the backpack, or the chest for the diplomat\'s pack) with all the items inside, each with its quantity. The pack is not a separate item, so the weight is not counted twice. If not everything fits in the backpack (30 pounds), the heaviest items stay on the character, and the app tells you: the total weight does not change and you can move them as usual.';
+
+  @override
+  String inventoryPackOutside(String container, String items) {
+    return 'Not everything fit in $container: $items carried on the person.';
+  }
+
+  @override
+  String get faqQ56 => 'Why are some items on my character instead of in the backpack after adding a pack?';
+
+  @override
+  String get faqA56 => 'A backpack holds at most 30 pounds. If the pack\'s contents weigh more, the app leaves out the heaviest items (usually the rations) until the rest fits, and tells you. The total weight is the same and you can move them wherever you like, like any item.';
 }

@@ -161,8 +161,8 @@ try {
   ok('senza rete: il sito si apre (pagina di accesso)', t.includes('Bentornato'));
   t = await open(page, '/#/compendium');
   // 23/12/2026: equipaggiamento approvato → Oggetti 175 (87 + 88), Regole 110.
-  // 24/12/2026: dotazioni (7) e lingue (19) da approvare → i numeri non cambiano per l'ospite.
-  ok('senza rete: Biblioteca SRD da ospite (339 incantesimi, 175 oggetti, 110 regole)', t.includes('339') && t.includes('175') && t.includes('110') && t.includes('Sei ospite'));
+  // 23/12/2026 (v0.87.0): approvate anche dotazioni (7) e lingue (19) → Oggetti 182, Regole 129.
+  ok('senza rete: Biblioteca SRD da ospite (339 incantesimi, 182 oggetti, 129 regole)', t.includes('339') && t.includes('182') && t.includes('129') && t.includes('Sei ospite'));
   await shot(page, '1_biblioteca_senza_rete');
   t = await open(page, '/#/compendium/items');
   ok('senza rete: categoria Oggetti con le sue voci', t.includes('Ampolla') || t.includes('Barile'));
@@ -178,17 +178,21 @@ try {
   });
   ok('senza rete: strumenti, armi e armature approvati (SRD) e icone scure e chiare nella copia',
     JSON.stringify(equip.packs) === '[[37,true],[56,true],[13,true]]' && equip.icons.every(Boolean), JSON.stringify(equip));
-  // Dotazioni e lingue (v0.86.0): nella copia ma da approvare, quindi invisibili all'ospite.
+  // Dotazioni e lingue: approvate il 23/12/2026 (v0.87.0), visibili all'ospite; le lingue
+  // hanno un'icona sola (LNG000), scura e chiara.
   const drafts = await page.evaluate(async () => {
     const get = (p) => fetch(`assets/assets/compendium/${p}_srd.json`).then((r) => r.json());
     const [objs, langs] = await Promise.all([get('objects'), get('languages')]);
     const packs = objs.entries.filter((e) => e.data.category === 'pack');
-    const icon = await fetch('assets/assets/models/items_light/OBJ034.png').then((r) => r.ok, () => false);
-    return [packs.length, packs.some((e) => e.status === 'approvata'), langs.entries.length, langs.entries.some((e) => e.status === 'approvata'), icon];
+    const icons = await Promise.all(['items_light/OBJ034', 'items/LNG000', 'items_light/LNG000']
+      .map((i) => fetch(`assets/assets/models/${i}.png`).then((r) => r.ok, () => false)));
+    const icon = icons.every(Boolean);
+    return [packs.length, packs.every((e) => e.status === 'approvata'), langs.entries.length, langs.entries.every((e) => e.status === 'approvata'), icon];
   });
-  ok('senza rete: 7 dotazioni e 19 lingue nella copia, tutte da approvare', JSON.stringify(drafts) === '[7,false,19,false,true]', JSON.stringify(drafts));
+  ok('senza rete: 7 dotazioni e 19 lingue nella copia, tutte approvate, icona delle lingue scura e chiara', JSON.stringify(drafts) === '[7,true,19,true,true]', JSON.stringify(drafts));
   t = await open(page, '/#/compendium/rules');
-  ok('ospite: nessuna lingua da approvare fra le Regole', !/Draconico|Sottocomune|Gergo ladresco/.test(t) && t.includes('Sei ospite'));
+  // L'elenco mostra solo le prime carte: il numero dice che le 19 lingue ci sono (110 + 19).
+  ok('ospite: le lingue approvate sono fra le Regole (129 voci)', t.includes('129 voci'), t.slice(0, 200));
   ok('senza rete: nessun file del sito mancante (icone, caratteri, motore)', failed.length === 0, failed.slice(0, 5).join(' '));
   // Dadi senza rete: il visore 3D ha i suoi file (altrimenti rotellina infinita), il modello
   // 3D del dado manca ma risponde subito (il tiro dà il risultato dopo l'animazione).

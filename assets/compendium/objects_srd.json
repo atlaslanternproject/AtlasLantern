@@ -1,7 +1,7 @@
 {
  "pack": "objects",
  "source": "srd52",
- "version": 9,
+ "version": 10,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -878,7 +878,7 @@
    "slug": "item.dungeoneers_pack",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dotazione da avventuriero",
@@ -954,7 +954,7 @@
    "slug": "item.diplomats_pack",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dotazione da diplomatico",
@@ -1040,7 +1040,7 @@
    "slug": "item.explorers_pack",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dotazione da esploratore",
@@ -1111,7 +1111,7 @@
    "slug": "item.entertainers_pack",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dotazione da intrattenitore",
@@ -1192,7 +1192,7 @@
    "slug": "item.priests_pack",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dotazione da sacerdote",
@@ -1258,7 +1258,7 @@
    "slug": "item.burglars_pack",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dotazione da scassinatore",
@@ -1344,7 +1344,7 @@
    "slug": "item.scholars_pack",
    "type": "item",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dotazione da studioso",

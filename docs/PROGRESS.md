@@ -1648,3 +1648,16 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
   5. Stessa prova con la dotazione da diplomatico: tutto nel forziere.
   6. Da ospite: Biblioteca sempre 339 / 175 / 110, nessuna dotazione né lingua.
   7. In modalità aereo: Biblioteca e Revisione si aprono.
+
+## Approvazioni, zaino e icona delle lingue — branch `tappa-dotazioni-lingue` — v0.87.0+125
+- **Valutazione**:
+  - Le approvazioni si registrano con lo script del compendio, come nella v0.85.0.
+  - Zaino: si modifica `pack_actions.dart` (una funzione nuova, `splitPack`) e il messaggio del pop-up. Nessun modulo nuovo; gli inventari salvati non si toccano.
+  - Icona: un solo punto, `entry_icon.dart`. Tocca: pacchetti, conteggi nei test, prova in Chrome, ICONE.md, DA-CONFERMARE 43.
+- **Approvazioni**: registrate le 26 voci del 23/12/2026 (OBJ029–035, LNG001–019). Prima ho controllato che nessuna fosse cambiata dopo la v0.86.0: nessun cambio, 0 voci cambiate nei pacchetti. La Biblioteca ora conta **182 oggetti** e **129 regole**, anche per gli ospiti.
+- **Zaino** (DA-CONFERMARE 43, proposta B): quando si aggiunge una dotazione, il contenitore non supera la sua capacità.
+  - Se il contenuto è troppo, la riga più pesante va addosso, e si ripete finché il resto ci sta. Il messaggio finale lo dice.
+  - Fuori restano: le razioni per avventuriero, esploratore e scassinatore; razioni e costumi per l'intrattenitore. Il peso totale è uguale.
+  - Test per tutte e 7 le dotazioni.
+- **Icona delle lingue**: LNG000 (tua) e la sua versione chiara, scelta in `entry_icon.dart` per tutte le LNG001–019. Nessuna icona chiara esistente cambiata. Foto controllate in scuro e chiaro (Revisione e carta della lingua). ICONE.md sezione I: FATTO.
+- **Controlli**: `flutter analyze` pulito, `flutter test` 718 superati (Lucien compreso), compendio `--check` superato, `git diff --check` pulito.

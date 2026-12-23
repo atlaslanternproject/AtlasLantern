@@ -71,12 +71,13 @@ void main() {
     expectFolderSource('languages', langs);
   });
 
-  test('voci nuove da approvare: visibili solo in Revisione, mai a un ospite', () async {
-    expectAllDrafts([...packs, ...langs]);
+  // 23/12/2026: il proprietario ha approvato le 26 voci (OBJ029–035, LNG001–019).
+  test('approvate il 23/12/2026: le 26 voci le vede anche un ospite', () async {
+    expectAllApproved([...packs, ...langs]);
     final guest = await guestIds();
-    expect(guest.where((id) => id.startsWith('LNG')), isEmpty);
-    expect(guest.intersection(packs.map((e) => e.id).toSet()), isEmpty);
-    expect(guest.where((id) => id.startsWith('OBJ')).length, 87); // gli oggetti approvati restano
+    expect(guest.where((id) => id.startsWith('LNG')).length, 19);
+    expect(guest.containsAll(packs.map((e) => e.id)), isTrue);
+    expect(guest.where((id) => id.startsWith('OBJ')).length, 94);
   });
 
   test('scheda: contenuto della dotazione e d12 della lingua', () async {

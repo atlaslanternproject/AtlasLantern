@@ -3,7 +3,8 @@
 // (Addosso o uno dei suoi contenitori) e quanti pezzi (di partenza una confezione del
 // manuale: 20 frecce). "Aggiungi" lo mette nell'inventario (sommando a una riga uguale) e
 // dice cosa è stato fatto. Senza personaggi spiega di crearne uno nella Taverna.
-// Dotazione (24/12/2026): arriva il suo contenitore con dentro il contenuto (pack_actions.dart).
+// Dotazione (24/12/2026): arriva il suo contenitore con dentro il contenuto (pack_actions.dart);
+// quello che non ci sta resta addosso e il messaggio finale lo dice (23/12/2026).
 // Contenitore troppo pieno o carico superato: solo avvisi nella scheda, mai blocchi.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,6 +22,7 @@ import '../../domain/character_limits.dart';
 import '../../domain/character_listing.dart';
 import '../../domain/inventory_actions.dart';
 import '../../domain/inventory_tree.dart';
+import '../../domain/item_stats.dart';
 import '../../domain/pack_actions.dart';
 import '../../providers/character_providers.dart';
 import '../../providers/last_character_provider.dart';
@@ -89,7 +91,17 @@ class _AddPopupState extends ConsumerState<_AddPopup> {
       return;
     }
     ref.read(lastCharacterProvider.notifier).opened(c.id);
-    Navigator.pop(context, l10n.inventoryAdded(_quantity, widget.entry.displayName(lang), c.base.name));
+    final added = l10n.inventoryAdded(_quantity, widget.entry.displayName(lang), c.base.name);
+    Navigator.pop(context, isPack(widget.entry) ? '$added${_outsideNote(lookup, lang)}' : added);
+  }
+
+  // Dotazione troppo pesante per il suo contenitore: dice cosa è rimasto addosso (pack_actions.dart).
+  String _outsideNote(CatalogLookup lookup, String lang) {
+    final split = splitPack(widget.entry, lookup);
+    if (split.outside.isEmpty) return '';
+    String name(String id) => lookup(id)?.displayName(lang) ?? id;
+    final items = [for (final (id, n) in split.outside) n == 1 ? name(id) : context.l10n.compPackItem(n, name(id))];
+    return ' ${context.l10n.inventoryPackOutside(name(split.box), items.join(', '))}';
   }
 
   @override

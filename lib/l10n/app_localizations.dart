@@ -6074,8 +6074,26 @@ abstract class AppLocalizations {
   /// No description provided for @faqA55.
   ///
   /// In en, this message translates to:
-  /// **'You get its container (the backpack, or the chest for the diplomat\'s pack) with all the items inside, each with its quantity. The pack is not a separate item, so the weight is not counted twice. If the backpack goes over its capacity the sheet warns you, but the DM decides.'**
+  /// **'You get its container (the backpack, or the chest for the diplomat\'s pack) with all the items inside, each with its quantity. The pack is not a separate item, so the weight is not counted twice. If not everything fits in the backpack (30 pounds), the heaviest items stay on the character, and the app tells you: the total weight does not change and you can move them as usual.'**
   String get faqA55;
+
+  /// No description provided for @inventoryPackOutside.
+  ///
+  /// In en, this message translates to:
+  /// **'Not everything fit in {container}: {items} carried on the person.'**
+  String inventoryPackOutside(String container, String items);
+
+  /// No description provided for @faqQ56.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are some items on my character instead of in the backpack after adding a pack?'**
+  String get faqQ56;
+
+  /// No description provided for @faqA56.
+  ///
+  /// In en, this message translates to:
+  /// **'A backpack holds at most 30 pounds. If the pack\'s contents weigh more, the app leaves out the heaviest items (usually the rations) until the rest fits, and tells you. The total weight is the same and you can move them wherever you like, like any item.'**
+  String get faqA56;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
