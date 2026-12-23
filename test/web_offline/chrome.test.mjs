@@ -1,0 +1,166 @@
+// Prove del SITO SENZA CONNESSIONE in Chrome (tappa-sito-offline, 23/12/2026), sul sito
+// compilato (flutter build web) servito in locale: non pubblica niente, non entra con
+// nessun account. Passi: prima visita con la rete; riapertura senza rete (accesso,
+// Biblioteca SRD con icone e caratteri, nessun file mancante); telefono da 320 px senza
+// rete; passaggio a una versione nuova (nessuno resta su quella vecchia); copia del sito
+// senza dati privati né dell'account; spegnimento da remoto.
+// Uso: flutter build web --no-web-resources-cdn, poi in test/web_offline: npm install e
+// npm test. Variabili: CHROME (percorso di Chrome), FOTO (cartella per le foto, facoltativa).
+import assert from 'node:assert/strict';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { extname, join, normalize } from 'node:path';
+import { chromium } from 'playwright-core';
+
+const BUILD = new URL('../../build/web/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const FOTO = process.env.FOTO;
+assert.ok(existsSync(join(BUILD, 'atlas_sw.js')), 'manca build/web: lanciare prima flutter build web');
+
+// Tre versioni del sito: quella compilata (v1), una "nuova" (v2) e una con l'interruttore spento (v3).
+const work = mkdtempSync(join(tmpdir(), 'atlas-offline-'));
+const v1 = join(work, 'v1'), v2 = join(work, 'v2'), v3 = join(work, 'v3');
+for (const d of [v1, v2, v3]) cpSync(BUILD, d, { recursive: true });
+const ver = JSON.parse(readFileSync(join(v1, 'version.json'), 'utf8'));
+const build1 = String(ver.build_number), build2 = String(Number(ver.build_number) + 1);
+for (const d of [v2, v3]) {
+  writeFileSync(join(d, 'version.json'), JSON.stringify({ ...ver, build_number: build2 }));
+  const idx = join(d, 'index.html');
+  writeFileSync(idx, readFileSync(idx, 'utf8').replace('<head>', `<head>\n  <meta name="atlas-prova" content="${build2}">`));
+}
+const off = join(v3, 'atlas_offline.js');
+writeFileSync(off, readFileSync(off, 'utf8').replace('var ATLAS_OFFLINE_ENABLED = true;', 'var ATLAS_OFFLINE_ENABLED = false;'));
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json',
+  '.wasm': 'application/wasm', '.png': 'image/png', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.otf': 'font/otf',
+  '.glb': 'model/gltf-binary', '.frag': 'application/octet-stream', '.bin': 'application/octet-stream' };
+let root = v1;
+const server = createServer((req, res) => {
+  let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (path === '/') path = '/index.html';
+  const file = normalize(join(root, path));
+  if (!file.startsWith(root) || !existsSync(file)) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+  res.end(readFileSync(file));
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const SITE = `http://localhost:${server.address().port}`;
+
+let passed = 0;
+const ok = (name, cond, info = '') => { assert.ok(cond, `${name} ${info}`); passed++; console.log('OK ', name, info); };
+
+async function screenText(page) {
+  await page.evaluate(() => { const p = document.querySelector('flt-semantics-placeholder'); if (p) p.click(); });
+  await page.waitForTimeout(1200);
+  return page.evaluate(() => {
+    const out = [];
+    for (const e of document.querySelectorAll('flt-semantics, flt-semantics *')) {
+      const l = e.getAttribute('aria-label'); if (l) out.push(l);
+      for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) out.push(n.textContent.trim());
+    }
+    return out.join(' | ');
+  });
+}
+async function open(page, path, wait = 9000) {
+  await page.goto(SITE + path).catch(() => {});
+  await page.waitForTimeout(wait);
+  return screenText(page);
+}
+const status = (page) => page.evaluate(() => window.atlasOfflineStatus && window.atlasOfflineStatus());
+async function waitCopy(page, build, ms = 90000) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    const s = await status(page).catch(() => null);
+    if (s && s.build === build && s.files.includes('/assets/assets/compendium/spells_srd.json')) return s;
+    await page.waitForTimeout(1500);
+  }
+  throw new Error(`copia della build ${build} non pronta`);
+}
+const shot = (page, name) => FOTO ? page.screenshot({ path: join(FOTO, `offline_${name}.png`) }) : null;
+
+const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+const ctx = await browser.newContext({ viewport: { width: 412, height: 900 } });
+const failed = [];
+// Solo i file che la PAGINA non ha ricevuto: i tentativi del service worker di andare in rete
+// (che senza rete falliscono, poi usa la copia) non contano.
+ctx.on('requestfailed', (r) => { if (r.url().startsWith(SITE) && !r.serviceWorker()) failed.push(r.url()); });
+const page = await ctx.newPage();
+try {
+  // 1. Prima visita con la rete.
+  let t = await open(page, '/', 12000);
+  ok('prima visita: la pagina di accesso si apre', t.includes('Bentornato'));
+  const copy = await waitCopy(page, build1);
+  ok('prima visita: copia pronta (Biblioteca SRD, icone, caratteri)',
+    copy.files.some((f) => f.startsWith('/canvaskit/')) && copy.files.includes('/main.dart.js') &&
+    copy.files.some((f) => f.startsWith('/assets/assets/icons/')) && copy.files.some((f) => f.startsWith('/assets/assets/fonts/')),
+    `(${copy.files.length} file)`);
+  const space = await page.evaluate(async () => {
+    let bytes = 0;
+    for (const name of await caches.keys()) {
+      const c = await caches.open(name);
+      for (const k of await c.keys()) bytes += (await (await c.match(k)).arrayBuffer()).byteLength;
+    }
+    const est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : {};
+    return { bytes, usage: est.usage || 0 };
+  });
+  console.log(`   spazio della copia del sito: ${(space.bytes / 1048576).toFixed(1)} MB (tutto il sito sul dispositivo: ${(space.usage / 1048576).toFixed(1)} MB)`);
+
+  // 2. Copia senza dati privati né dell'account.
+  const urls = await page.evaluate(async () => (await (await caches.open('atlas-sito-v1')).keys()).map((k) => k.url));
+  const mine = urls.filter((u) => u.startsWith(SITE));
+  const others = urls.filter((u) => !u.startsWith(SITE));
+  ok('copia: dal nostro sito solo file pubblici (niente "privato", niente /__/ di accesso)',
+    mine.every((u) => !/privat/i.test(decodeURIComponent(u)) && !new URL(u).pathname.startsWith('/__/')),
+    mine.filter((u) => /privat|\/__\//i.test(u)).join(' '));
+  ok('copia: da altri indirizzi solo le librerie di Firebase per il web (niente dati, niente Storage)',
+    others.every((u) => /^https:\/\/www\.gstatic\.com\/firebasejs\/\d+\.\d+\.\d+\/firebase-[a-z-]+\.js$/.test(u)), others.join(' '));
+
+  // 3. Riapertura senza rete.
+  await ctx.setOffline(true);
+  failed.length = 0;
+  t = await open(page, '/', 12000);
+  ok('senza rete: il sito si apre (pagina di accesso)', t.includes('Bentornato'));
+  t = await open(page, '/#/compendium');
+  ok('senza rete: Biblioteca SRD da ospite (339 incantesimi, 87 oggetti)', t.includes('339') && t.includes('87') && t.includes('Sei ospite'));
+  await shot(page, '1_biblioteca_senza_rete');
+  t = await open(page, '/#/compendium/items');
+  ok('senza rete: categoria Oggetti con le sue voci', t.includes('Ampolla') || t.includes('Barile'));
+  await shot(page, '2_oggetti_senza_rete');
+  ok('senza rete: nessun file del sito mancante (icone, caratteri, motore)', failed.length === 0, failed.slice(0, 5).join(' '));
+
+  // 4. Telefono da 320 px senza rete.
+  const small = await ctx.newPage();
+  await small.setViewportSize({ width: 320, height: 700 });
+  t = await open(small, '/#/compendium');
+  ok('320 px senza rete: Biblioteca aperta', t.includes('339'));
+  await shot(small, '3_biblioteca_320_senza_rete');
+  await small.close();
+
+  // 5. Versione nuova pubblicata: con la rete si passa subito alla nuova, poi anche senza rete.
+  await ctx.setOffline(false);
+  root = v2;
+  t = await open(page, '/', 12000);
+  const meta = () => page.evaluate(() => document.querySelector('meta[name="atlas-prova"]')?.content || null);
+  ok('versione nuova: con la rete si apre subito la nuova', (await meta()) === build2);
+  const copy2 = await waitCopy(page, build2);
+  ok('versione nuova: la copia si rifà con la build nuova', copy2.build === build2);
+  await ctx.setOffline(true);
+  t = await open(page, '/', 12000);
+  ok('versione nuova: anche senza rete si apre la nuova, non la vecchia', (await meta()) === build2 && t.includes('Bentornato'));
+
+  // 6. Spegnimento da remoto (nuova pubblicazione con ATLAS_OFFLINE_ENABLED = false).
+  await ctx.setOffline(false);
+  root = v3;
+  await open(page, '/', 12000);
+  const left = await page.evaluate(async () => ({
+    regs: (await navigator.serviceWorker.getRegistrations()).length,
+    caches: (await caches.keys()).filter((n) => n.startsWith('atlas-')).length,
+  }));
+  ok('spegnimento da remoto: service worker e copia del sito tolti', left.regs === 0 && left.caches === 0, JSON.stringify(left));
+} finally {
+  await browser.close();
+  server.close();
+  rmSync(work, { recursive: true, force: true });
+}
+console.log(`\nsito senza connessione in Chrome: ${passed} prove superate`);

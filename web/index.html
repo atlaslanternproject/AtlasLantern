@@ -98,6 +98,9 @@
       setTimeout(function () { s.remove(); }, 300);
     });
   </script>
+  <!-- AtlasLantern: sito apribile anche senza connessione (atlas_offline.js, atlas_sw.js).
+       Per spegnerlo da remoto: ATLAS_OFFLINE_ENABLED = false in atlas_offline.js e pubblicare. -->
+  <script src="atlas_offline.js"></script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

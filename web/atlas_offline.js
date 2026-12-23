@@ -1,0 +1,81 @@
+// AtlasLantern — SITO SENZA CONNESSIONE, lato pagina (tappa-sito-offline, 23/12/2026).
+// - Registra il nostro service worker (atlas_sw.js), che controlla subito se c'è una
+//   versione nuova (updateViaCache: 'none': niente copie vecchie del service worker).
+// - SPEGNIMENTO DA REMOTO: mettere ATLAS_OFFLINE_ENABLED = false e pubblicare. Alla prima
+//   apertura con la rete la pagina toglie il service worker e cancella la copia del sito;
+//   da lì il sito funziona come prima (solo con la rete). Per riaccenderlo: true e pubblicare.
+// - window.atlasOfflinePrecache(build, urls): la chiama l'app (lib/core/offline/) dopo
+//   l'avvio con i file da tenere pronti; qui si aggiungono i file che la pagina ha davvero
+//   caricato (es. la variante del motore grafico usata da questo browser).
+// - window.atlasOfflineStatus(): per le prove (build della copia ed elenco dei file).
+var ATLAS_OFFLINE_ENABLED = true;
+
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var sw = navigator.serviceWorker;
+
+  function deleteCopies() {
+    if (!window.caches) return Promise.resolve();
+    return caches.keys().then(function (names) {
+      return Promise.all(names.filter(function (n) { return n.indexOf('atlas-') === 0; })
+        .map(function (n) { return caches.delete(n); }));
+    });
+  }
+
+  // Spegnimento: il service worker che serve ancora questa pagina smette subito di copiare,
+  // poi si toglie e si cancella la copia (anche alla fine del caricamento, per sicurezza).
+  function clearAll() {
+    if (sw.controller) sw.controller.postMessage({ type: 'off' });
+    var done = sw.getRegistrations().then(function (regs) {
+      return Promise.all(regs.map(function (r) { return r.unregister(); }));
+    }).then(deleteCopies);
+    window.addEventListener('load', function () { setTimeout(deleteCopies, 3000); });
+    return done;
+  }
+
+  if (!ATLAS_OFFLINE_ENABLED) {
+    window.atlasOfflineReady = clearAll().then(function () { return 'off'; });
+    window.atlasOfflinePrecache = function () {};
+    return;
+  }
+
+  var registered = sw.register('atlas_sw.js', { updateViaCache: 'none' }).catch(function (e) {
+    console.warn('Sito senza connessione non disponibile:', e);
+  });
+
+  // File caricati dalla pagina (motore grafico, codice, caratteri, librerie di Firebase):
+  // il service worker tiene solo quelli permessi (isCacheable in atlas_sw.js).
+  function usedFiles() {
+    var out = [location.origin + '/'];
+    (performance.getEntriesByType('resource') || []).forEach(function (e) {
+      if (e.name.indexOf(location.origin + '/') === 0 || e.name.indexOf('https://www.gstatic.com/firebasejs/') === 0) {
+        out.push(e.name.split('?')[0]);
+      }
+    });
+    return out;
+  }
+
+  function send(message) {
+    return registered.then(function () { return sw.ready; }).then(function (reg) {
+      if (reg.active) reg.active.postMessage(message);
+    });
+  }
+
+  window.atlasOfflineReady = registered.then(function () { return sw.ready; }).then(function () { return 'on'; });
+
+  window.atlasOfflinePrecache = function (build, urls) {
+    var list = [];
+    try { list = JSON.parse(urls); } catch (_) {}
+    send({ type: 'precache', build: String(build), urls: list, used: usedFiles() });
+  };
+
+  window.atlasOfflineStatus = function () {
+    return new Promise(function (resolve) {
+      function onMessage(e) {
+        if (e.data && e.data.type === 'status') { sw.removeEventListener('message', onMessage); resolve(e.data); }
+      }
+      sw.addEventListener('message', onMessage);
+      send({ type: 'status' });
+    });
+  };
+})();

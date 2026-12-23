@@ -3347,4 +3347,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA48 => 'Sì, per sfogliare la Biblioteca: nella pagina di accesso tocca \"Sfoglia la Biblioteca senza accesso\". Da ospite vedi solo i contenuti dell\'SRD 5.2.1 approvati, con la fonte citata, e non si salva niente (né preferiti né aperti di recente). Per personaggi, dadi, preferiti e tutto ciò che si salva tocca \"Entra\" o \"Registrati\": è gratis.';
+
+  @override
+  String get faqQ49 => 'Il sito funziona senza connessione?';
+
+  @override
+  String get faqA49 => 'Sì, dopo averlo aperto almeno una volta con la rete: il browser tiene una copia del sito (circa 30 MB) con la Biblioteca SRD, le icone e i caratteri. Se avevi fatto l\'accesso ritrovi anche i tuoi personaggi; le modifiche partono quando torna la rete. Con la rete si apre sempre l\'ultima versione. I dadi 3D senza rete funzionano solo se li hai già usati con la rete. Su iPhone il browser può cancellare la copia dopo qualche settimana senza visite.';
 }

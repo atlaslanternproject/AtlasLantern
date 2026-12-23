@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.83.0",
+      "date": "2026-12-23",
+      "it": [
+        "Sito senza connessione: dopo una prima visita con la rete, il sito si apre anche senza connessione, con la Biblioteca SRD, le icone e i caratteri. Chi aveva già fatto l'accesso ritrova i suoi personaggi.",
+        "Con la rete il sito si apre sempre nell'ultima versione pubblicata: la copia sul dispositivo si aggiorna da sola.",
+        "Nella copia del sito sul dispositivo ci sono solo file pubblici: mai contenuti privati né dati del tuo account."
+      ],
+      "en": [
+        "Site without connection: after a first visit online, the site opens even with no connection, with the SRD Library, icons and fonts. If you were signed in, you'll find your characters too.",
+        "With a connection the site always opens in the latest published version: the copy on your device updates by itself.",
+        "The site's copy on your device only holds public files: never private content or your account data."
+      ]
+    },
+    {
       "version": "0.82.1",
       "date": "2026-12-23",
       "it": [

@@ -57,3 +57,6 @@ functions/node_modules/
 # (Questionario 9). Si genera fuori, in risorse/, e va solo su Firebase Storage.
 *_privato.json
 **/privato/
+
+# Prove del sito senza connessione (playwright-core)
+test/web_offline/node_modules/
