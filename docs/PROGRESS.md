@@ -2092,12 +2092,59 @@ Valutazione: nuovo modello `lib/rules/classi/subclass_data.dart` (privilegi e sc
 - **Icone**: le sottoclassi usano l'icona della loro classe; mancano icone dedicate (ICONE.md, sezione L).
 - **Solo testo**: Frenesia, Parole taglienti, Scoperte magiche, Preservare vita, Ausilio dalla terra, Critico migliorato, Mani veloci, Plasmare incantesimi, Tecnica della mano aperta (Disorientamento, Spinta, Rovesciamento), Arma consacrata, Affinità elementale, Scagliare all'Inferno e gli altri privilegi senza numeri da calcolare.
 
-## Prove da fare (v0.91.1 e v0.92.0, modalità sviluppatore accesa)
-1. Raggio rovente allo slot 2: tre caselle "Dardo o raggio 1, 2, 3"; tocca solo la 2 → nel risultato solo quel raggio ha "critico" e il doppio dei dadi.
-2. Sortilegio: c'è l'interruttore "Colpo critico" e funziona. Palla di fuoco e Dardo incantato non ce l'hanno.
-3. Parola del potere uccidere: sotto i pulsanti c'è la frase "Si tira solo se il bersaglio ha più di 100 punti ferita".
-4. Contagio: nel risultato non c'è più "si può rifare nei turni"; c'è invece in Bagliore solare.
-5. Tocco gelido e Punizione divina: il testo comincia senza "Tempo di lancio…" né la tabellina "Componente", in italiano e in inglese.
-6. Biblioteca > Specie: 9 voci con le icone. Apri Elfo: tipo di creatura, taglia, velocità, tratti, poi Drow, Elfo alto ed Elfo dei boschi con gli incantesimi per livello.
-7. Modalità sviluppatore spenta (o da ospite): "Specie: In arrivo" e sempre 339 incantesimi.
-8. Revisione: tipo "Specie" con 9 voci; in Regole, REG060–064 da approvare.
+## PROPOSTA — Specie, background e classi nel personaggio, con creazione guidata — SOLO PROPOSTA, nessun codice
+Valutazione: oggi il personaggio salva solo `base = {name, strength, size}` (schema 1) e lo stato di gioco (`play`: borsa, inventario). Esistono già: dati e regole di specie (REG060–064), background (REG054), classi (REG065–067), il codice che legge le versioni vecchie (`character_codec.dart`, `isNewerSchema`), le regole Firestore pubblicate il 22/12/2026, le prove sull'emulatore (`test/firestore_rules/`). Si **estende** il personaggio base, niente moduli rifatti.
+
+**1. Campi nuovi (schema 2, solo in `base`; `play` non cambia)**
+- `abilities`: i 6 punteggi `{AST001…AST006: numero 1–30}` **di partenza** (prima dei bonus). Prende il posto di `strength`.
+- `species`: `{id: "SPC009", option: "infernal", size: "medium"}` (opzione = discendenza, lignaggio o retaggio; taglia solo se la specie la fa scegliere).
+- `background`: `{id: "BCK001", increase: {AST005: 2, AST006: 1}, tool: "TLS…"}` (aumenti +2/+1 o +1/+1/+1 come REG054; strumento solo se a scelta).
+- `classes`: lista `[{id: "CLS003", level: 1, subclass: "SCL003", choices: {divineOrder: ["protector"]}, skills: ["ABL010", "ABL016"], hp: [8]}]`. È una lista per il multiclasse dopo la v1 (scelta 5B); **nella v1 ha un solo elemento**. `hp` = punti ferita presi a ogni livello (REG065: massimo al 1°, poi tiro o valore fisso).
+- `equipment`: `{class: "A", background: "B"}` = quale opzione è stata scelta (gli oggetti vanno nell'inventario che esiste già, come righe che puntano alle voci del compendio).
+- Tutto per **codice** (SPC, BCK, CLS, SCL, AST, ABL, TLS): nessun testo del compendio copiato nel personaggio. Il livello del personaggio si calcola (somma dei livelli di classe), non si salva.
+- Il DM ha l'ultima parola: ogni valore calcolato si può correggere a mano (campo `overrides`, già previsto dalla regola "istanze con campi cambiati a mano").
+
+**2. Regole Firestore da cambiare (spiegate semplici)**
+Oggi la regola `validCharacter` accetta **solo** `name`, `strength` e `size` dentro `base`: qualunque campo nuovo viene rifiutato e il salvataggio fallisce. Va allargata così:
+- `schema` 1 **o** 2; con schema 2 servono i 6 punteggi, ognuno un numero da 1 a 30, e nient'altro dentro `abilities`;
+- `species.id`, `background.id`, gli `id` delle classi: testi brevi (massimo 10 caratteri); `classes` con **al massimo 1 elemento** nella v1, `level` tra 1 e 20, `hp` lista di massimo 20 numeri;
+- **niente ritorno indietro**: un personaggio già in schema 2 non può essere risalvato in schema 1 (protegge dai telefoni con l'app vecchia).
+Chi può leggere e scrivere **non cambia**: solo il proprietario. Nessun costo in più (stesso documento, qualche campo in più). Pubblicazione **solo con il tuo ok**, dopo le prove sull'emulatore.
+
+**3. Personaggi che esistono già**
+- Si leggono come oggi; alla prima apertura l'app li porta in schema 2 da sola: Forza = il valore salvato, le altre 5 caratteristiche = 10, specie/background/classe vuoti. **Nessun dato perso**, inventario e borsa identici.
+- In cima alla scheda un avviso "Personaggio da completare" che apre la creazione guidata dai passi mancanti.
+- Un telefono con l'app **vecchia** che apre un personaggio in schema 2 lo vede in sola lettura (già oggi `isNewerSchema`) e la regola del "niente ritorno indietro" impedisce di rovinarlo.
+
+**4. Prove sull'emulatore** (`test/firestore_rules/rules.test.mjs`)
+Crea schema 2 valido · rifiuta un punteggio 0 o 31 · rifiuta 5 punteggi o un settimo campo · rifiuta un campo sconosciuto in `base` · rifiuta livello 0 o 21 · rifiuta 2 classi (v1) · accetta il passaggio 1 → 2 · rifiuta il passaggio 2 → 1 · un altro utente non legge né scrive · `createdAt` non cambia · un personaggio schema 1 di oggi si aggiorna ancora.
+
+**5. Passi piccoli** (ognuno con versione, test e pubblicazione come sempre)
+1. Modello e lettura/scrittura schema 2 con il passaggio automatico (nessuna schermata nuova); test.
+2. Regole Firestore + prove sull'emulatore → **ti chiedo l'ok** prima di pubblicarle.
+3. Scheda: le 6 caratteristiche con modificatore (REG002) al posto della sola Forza.
+4. Creazione guidata, passi 1–2: specie (con opzione e taglia) e background (aumenti, strumento).
+5. Passo 3: classe al 1° livello (abilità, scelte come Ordine divino, punti ferita REG065).
+6. Passo 4: punteggi di partenza e riepilogo; equipaggiamento A/B messo nell'inventario.
+7. Salire di livello (privilegi nuovi, punti ferita, scelte che arrivano: suppliche, metamagia).
+8. Multiclasse: dopo la v1 (5B).
+Roleplay: la creazione guidata fa **solo** scelte di regole. Nessun testo su storia, carattere o aspetto scritto dall'app; quei campi restano liberi e del giocatore.
+
+**6. Scelte per te (con il mio consiglio)**
+1. **Bonus del background**: (A) salvare i punteggi di partenza e gli aumenti separati, il totale si calcola; (B) salvare solo il totale. **Consiglio A**: si vede da dove viene ogni +1/+2, il DM corregge una parte senza rifare tutto.
+2. **Come si scelgono i punteggi**: le tre strade dell'SRD (serie standard 15/14/13/12/10/8, acquisto a punti, tiro di 4d6). **Consiglio**: serie standard e acquisto a punti calcolati dall'app; il tiro lo fa il tavolo coi dadi veri e si scrivono i risultati (i dadi diversi dal d20 restano fermi finché non dai l'ok).
+3. **Equipaggiamento iniziale**: (A) l'app mette nell'inventario gli oggetti dell'opzione scelta; (B) solo l'oro e il resto a mano. **Consiglio A**, con la scelta A/B fatta dal giocatore e tutto modificabile dopo.
+4. **Personaggi vecchi**: (A) passaggio automatico + avviso "da completare"; (B) restano come sono finché il giocatore non apre la creazione. **Consiglio A**: una sola forma dei dati da mantenere.
+5. **Voci da approvare nella creazione** (oggi classi e sottoclassi): (A) si scelgono solo voci approvate, le bozze solo in modalità sviluppatore; (B) tutte. **Consiglio A**: nessuno gioca con testi non controllati.
+
+- Pubblicate su Hosting il 24/12/2026: v0.94.0, v0.95.0, v0.96.0, v0.97.0. Ogni volta prova in Chrome senza rete 31/31 e sito vero da ospite 29 OK, 0 NO ("Classi, In arrivo"; pacchetto classi con tutte le voci da approvare). Foto della scheda del Druido in `risorse/verifica_q11/tabelle/` (druido_telefono.png: tabella che scorre con "Livello" fermo; druido_computer.png: tabella intera).
+
+## Prove da fare (v0.94.0–v0.97.0, modalità sviluppatore accesa)
+1. Biblioteca da ospite o con la modalità sviluppatore spenta: "Classi: In arrivo"; Incantesimi 339, Specie 9 come prima.
+2. Revisione, tipo "Classe": 12 voci con le icone; tipo "Sottoclasse": 12 voci con l'icona della loro classe.
+3. Revisione, filtro "Classe" → Chierico: restano solo Chierico e Dominio della Vita.
+4. Apri il Druido sul telefono: dati (Dado Vita d8, Equipaggiamento A con "Bastone ferrato (focus druidico)"), poi la tabella 1–20 che scorre di lato con "Livello" fermo, poi il testo con la tabella Forme bestiali.
+5. Apri il Warlock: riga "Suppliche occulte (1° livello)" con le 28 suppliche (es. "Lama divoratrice (12°+)"); in tabella "Slot incantesimo" e "Livello degli slot" (11° livello: 3 e 5).
+6. Apri il Monaco con le unità in metri: Movimento senza armatura "+3 m" dal 2° livello; in piedi "+10 ft".
+7. Apri lo Stregone: tabella "Creazione degli slot incantesimo" vera; riga Metamagia "2 dal 2° livello, 4 dal 10°, 6 dal 17°".
+8. Apri il Circolo della Terra: righe "Terra arida", "Terra polare"… con i nomi degli incantesimi; nel testo le 4 tabelle e "Interdizione della Natura".
