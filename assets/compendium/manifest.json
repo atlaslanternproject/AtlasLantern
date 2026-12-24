@@ -14,9 +14,9 @@
   },
   "classes": {
    "file": "classes_srd.json",
-   "version": 2,
-   "sha256": "b54da0eb1d507c8a8267a56919e1bf75780aff22e51d099e09572d6f22e302b7",
-   "entries": 4
+   "version": 3,
+   "sha256": "e0ae81edbc2dbd86deb1915a85092c8e92153391db326012fe597e46715f5a7d",
+   "entries": 8
   },
   "conditions": {
    "file": "conditions_srd.json",

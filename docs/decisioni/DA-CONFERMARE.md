@@ -813,3 +813,6 @@ Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice 
 6. **Lista degli incantesimi della classe**: non copiata; viene dai dati degli incantesimi (classi di ogni incantesimo).
 7. **Grassetti del testo italiano**: dove il PDF italiano non mette il titoletto in grassetto (es. "Niente incantesimi" e "Oggetti" nella Forma selvatica) l'ho lasciato normale.
 8. **Numeri nelle scelte**: la scheda scrive "2 a scelta tra: …" con la cifra; il PDF scrive "Due a scelta tra: …". Il testo della voce resta quello del PDF.
+9. **Gruppo 2, testi**: il riquadro del Mago "Ampliare e sostituire un libro degli incantesimi" sta dopo il 5° livello (Memorizzare incantesimi), dove lo mette il PDF italiano; in inglese l'ho spostato nello stesso punto perché spezzava a metà il testo del 3° livello. "Copiare un incantesimo nel libro." in grassetto anche in italiano, come in inglese.
+10. **Costo dei Colpi astuti e subdoli** (1d6, 2d6…): resta nel testo, non nei dati.
+11. **Movimento senza armatura**: nella tabella si legge "+3 m" / "+10 ft", come nell'SRD, con le unità scelte nelle impostazioni.

@@ -1,0 +1,410 @@
+{
+ "id": "CLS006",
+ "slug": "class.rogue",
+ "type": "class",
+ "source": "srd52",
+ "data": {
+  "hitDie": 8,
+  "primary": {
+   "all": [
+    "AST002"
+   ]
+  },
+  "saves": [
+   "AST002",
+   "AST004"
+  ],
+  "skills": {
+   "count": 4,
+   "from": [
+    "ABL001",
+    "ABL004",
+    "ABL007",
+    "ABL010",
+    "ABL008",
+    "ABL006",
+    "ABL013",
+    "ABL014",
+    "ABL015",
+    "ABL005"
+   ]
+  },
+  "weapons": [
+   "simple",
+   "martialFinesseOrLight"
+  ],
+  "armor": [
+   "light"
+  ],
+  "tools": {
+   "ids": [
+    "TLS019"
+   ]
+  },
+  "equipment": {
+   "a": {
+    "items": [
+     {
+      "id": "ARM002",
+      "count": 1
+     },
+     {
+      "id": "WPN008",
+      "count": 2
+     },
+     {
+      "id": "WPN027",
+      "count": 1
+     },
+     {
+      "id": "WPN011",
+      "count": 1
+     },
+     {
+      "id": "OBJ058",
+      "count": 20
+     },
+     {
+      "id": "OBJ036",
+      "count": 1
+     },
+     {
+      "id": "TLS019",
+      "count": 1
+     },
+     {
+      "id": "OBJ034",
+      "count": 1
+     }
+    ],
+    "gp": 8
+   },
+   "b": {
+    "items": [],
+    "gp": 100
+   }
+  },
+  "subclassLevel": 3,
+  "features": [
+   {
+    "code": "expertise",
+    "level": 1,
+    "name": {
+     "it": "Maestria",
+     "en": "Expertise"
+    }
+   },
+   {
+    "code": "sneakAttack",
+    "level": 1,
+    "name": {
+     "it": "Attacco furtivo",
+     "en": "Sneak Attack"
+    }
+   },
+   {
+    "code": "thievesCant",
+    "level": 1,
+    "name": {
+     "it": "Gergo ladresco",
+     "en": "Thieves’ Cant"
+    }
+   },
+   {
+    "code": "weaponMastery",
+    "level": 1,
+    "name": {
+     "it": "Padronanza d'armi",
+     "en": "Weapon Mastery"
+    }
+   },
+   {
+    "code": "cunningAction",
+    "level": 2,
+    "name": {
+     "it": "Azione scaltra",
+     "en": "Cunning Action"
+    }
+   },
+   {
+    "code": "rogueSubclass",
+    "level": 3,
+    "name": {
+     "it": "Sottoclasse del ladro",
+     "en": "Rogue Subclass"
+    }
+   },
+   {
+    "code": "steadyAim",
+    "level": 3,
+    "name": {
+     "it": "Mira ferma",
+     "en": "Steady Aim"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 4,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "cunningStrike",
+    "level": 5,
+    "name": {
+     "it": "Colpo astuto",
+     "en": "Cunning Strike"
+    }
+   },
+   {
+    "code": "uncannyDodge",
+    "level": 5,
+    "name": {
+     "it": "Schivata prodigiosa",
+     "en": "Uncanny Dodge"
+    }
+   },
+   {
+    "code": "expertise",
+    "level": 6,
+    "name": {
+     "it": "Maestria",
+     "en": "Expertise"
+    }
+   },
+   {
+    "code": "evasion",
+    "level": 7,
+    "name": {
+     "it": "Elusione",
+     "en": "Evasion"
+    }
+   },
+   {
+    "code": "reliableTalent",
+    "level": 7,
+    "name": {
+     "it": "Dote affidabile",
+     "en": "Reliable Talent"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 8,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 9,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 10,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "improvedCunningStrike",
+    "level": 11,
+    "name": {
+     "it": "Colpo astuto migliorato",
+     "en": "Improved Cunning Strike"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 12,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 13,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "deviousStrikes",
+    "level": 14,
+    "name": {
+     "it": "Colpi infidi",
+     "en": "Devious Strikes"
+    }
+   },
+   {
+    "code": "slipperyMind",
+    "level": 15,
+    "name": {
+     "it": "Mente sfuggente",
+     "en": "Slippery Mind"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 16,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 17,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "elusive",
+    "level": 18,
+    "name": {
+     "it": "Inafferrabile",
+     "en": "Elusive"
+    }
+   },
+   {
+    "code": "epicBoon",
+    "level": 19,
+    "name": {
+     "it": "Dono epico",
+     "en": "Epic Boon"
+    }
+   },
+   {
+    "code": "strokeOfLuck",
+    "level": 20,
+    "name": {
+     "it": "Pietra della buona fortuna",
+     "en": "Stroke of Luck"
+    }
+   }
+  ],
+  "columns": [
+   {
+    "code": "sneakAttack",
+    "name": {
+     "it": "Attacco furtivo",
+     "en": "Sneak Attack"
+    },
+    "values": [
+     "1d6",
+     "1d6",
+     "2d6",
+     "2d6",
+     "3d6",
+     "3d6",
+     "4d6",
+     "4d6",
+     "5d6",
+     "5d6",
+     "6d6",
+     "6d6",
+     "7d6",
+     "7d6",
+     "8d6",
+     "8d6",
+     "9d6",
+     "9d6",
+     "10d6",
+     "10d6"
+    ]
+   }
+  ],
+  "choices": [
+   {
+    "feature": "cunningStrike",
+    "level": 5,
+    "count": 1,
+    "options": [
+     {
+      "code": "poison",
+      "name": {
+       "it": "Veleno",
+       "en": "Poison"
+      }
+     },
+     {
+      "code": "trip",
+      "name": {
+       "it": "Inciampo",
+       "en": "Trip"
+      }
+     },
+     {
+      "code": "withdraw",
+      "name": {
+       "it": "Ritirata",
+       "en": "Withdraw"
+      }
+     }
+    ]
+   },
+   {
+    "feature": "deviousStrikes",
+    "level": 14,
+    "count": 1,
+    "options": [
+     {
+      "code": "daze",
+      "name": {
+       "it": "Confusione",
+       "en": "Daze"
+      }
+     },
+     {
+      "code": "knockOut",
+      "name": {
+       "it": "Atterramento",
+       "en": "Knock Out"
+      }
+     },
+     {
+      "code": "obscure",
+      "name": {
+       "it": "Rabbuio",
+       "en": "Obscure"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "links": [
+  "AST002",
+  "AST004",
+  "ABL001",
+  "ABL004",
+  "ABL007",
+  "ABL010",
+  "ABL008",
+  "ABL006",
+  "ABL013",
+  "ABL014",
+  "ABL015",
+  "ABL005",
+  "TLS019",
+  "ARM002",
+  "WPN008",
+  "WPN027",
+  "WPN011",
+  "OBJ058",
+  "OBJ036",
+  "OBJ034"
+ ]
+}

@@ -69,6 +69,19 @@ void main() {
     expect(facts('CLS001')['Colpo brutale (9° livello)'], 'uno a scelta tra Colpo violento / Colpo spaccaossa');
     final druid = ClassData.fromData(data.byId['CLS004']!.data)!;
     expect(druid.choices.map((c) => (c.feature, c.level)), [('primalOrder', 1), ('elementalFury', 7)]);
+    expect(facts('CLS005')['Stile di combattimento (1° livello)'], 'un Talento Stile di combattimento a scelta');
+    expect(facts('CLS006')['Colpo astuto (5° livello)'], 'uno a scelta tra Veleno / Inciampo / Ritirata');
+    expect(facts('CLS008')['Competenza nelle armi'], 'Armi semplici e armi da guerra con la proprietà leggera');
+    expect(facts('CLS007')['Equipaggiamento A'], contains('Libro degli incantesimi'));
+    expect(facts('CLS008')['Equipaggiamento A'], contains('lo stesso scelto sopra'));
+  });
+
+  test('Monaco: Movimento senza armatura in metri con il segno +', () async {
+    final l10n = await AppLocalizations.delegate.load(const Locale('it'));
+    final (header, rows) = classTableRows(l10n, ClassData.fromData(data.byId['CLS008']!.data)!, 'it', AtlasFormats(const RegionalSettings(), 'it'));
+    final col = header.indexOf('Movimento senza armatura');
+    expect(rows[0][col], '—');
+    expect(rows[1][col], startsWith('+'));
   });
 
   test('tabella del Druido: 20 righe, colonne uguali in IT ed EN, slot fino al 9°', () async {

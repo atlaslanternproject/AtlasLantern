@@ -4328,4 +4328,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA63 => 'Le classi sono nel compendio ma vanno ancora controllate e approvate una per una. Finché non sono approvate le vedono solo i revisori, in Revisione. Poi compaiono a tutti, anche agli ospiti e senza rete.';
+
+  @override
+  String compClassFeatChoice(String category) {
+    return 'un $category a scelta';
+  }
 }

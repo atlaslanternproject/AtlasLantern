@@ -21,6 +21,20 @@ void main() {
     expect(row('CLS003'), [...List.filled(3, 3), ...List.filled(6, 4), ...List.filled(11, 5)]);
   });
 
+  test('Mago: 3→4→5 trucchetti e incantesimi preparati in tutti i 20 livelli', () {
+    final c = klass('CLS007');
+    expect([for (var l = 1; l <= 20; l++) preparedSpells(c, l)], [4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16, 17, 18, 19, 21, 22, 23, 24, 25]);
+    expect([for (var l = 1; l <= 20; l++) cantripsKnown(c, l)], [...List.filled(3, 3), ...List.filled(6, 4), ...List.filled(11, 5)]);
+    expect(spellSlotsAt(c, 5).take(3), [4, 3, 2]);
+  });
+
+  test('Guerriero, Ladro e Monaco: niente incantesimi', () {
+    for (final id in ['CLS005', 'CLS006', 'CLS008']) {
+      expect(klass(id).spellcasting, isNull, reason: id);
+      expect(highestSpellLevel(klass(id), 20), 0, reason: id);
+    }
+  });
+
   test('Barbaro: niente incantesimi, livelli fuori da 1–20 rifiutati', () {
     final c = klass('CLS001');
     expect(c.spellcasting, isNull);

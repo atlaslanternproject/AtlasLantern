@@ -4328,4 +4328,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA63 => 'The classes are in the compendium but still have to be checked and approved one by one. Until then only reviewers see them, in Review. After that everyone sees them, guests and offline included.';
+
+  @override
+  String compClassFeatChoice(String category) {
+    return 'a $category of your choice';
+  }
 }

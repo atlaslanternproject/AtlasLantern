@@ -28,6 +28,24 @@ void main() {
         [null, ...List.filled(4, 2), ...List.filled(11, 3), ...List.filled(4, 4)]);
   });
 
+  test('Guerriero, Ladro, Monaco: colonne della tabella in tutti i 20 livelli', () {
+    List<Object?> col(String id, String code) => [for (var l = 1; l <= 20; l++) classColumnAt(klass(id), code, l)];
+    expect(col('CLS005', 'secondWind'), [...List.filled(3, 2), ...List.filled(6, 3), ...List.filled(11, 4)]);
+    expect(col('CLS005', 'weaponMastery'), [...List.filled(3, 3), ...List.filled(6, 4), ...List.filled(6, 5), ...List.filled(5, 6)]);
+    expect(col('CLS006', 'sneakAttack'), [for (var l = 1; l <= 20; l++) '${(l + 1) ~/ 2}d6']);
+    expect(col('CLS008', 'martialArts'), [...List.filled(4, '1d6'), ...List.filled(6, '1d8'), ...List.filled(6, '1d10'), ...List.filled(4, '1d12')]);
+    expect(col('CLS008', 'focusPoints'), [null, for (var l = 2; l <= 20; l++) l]);
+    expect(col('CLS008', 'unarmoredMovement'), [null, ...List.filled(4, 10), ...List.filled(4, 15), ...List.filled(4, 20), ...List.filled(4, 25), ...List.filled(3, 30)]);
+  });
+
+  test('Guerriero: Attacco extra al 5°, due al 11°, tre al 20°; Ladro: Colpo di fortuna al 20°', () {
+    final f = klass('CLS005');
+    expect(classFeaturesAt(f, 5).map((x) => x.code), contains('extraAttack'));
+    expect(classFeaturesAt(f, 11).map((x) => x.code), contains('twoExtraAttacks'));
+    expect(classFeaturesAt(f, 20).single.code, 'threeExtraAttacks');
+    expect(classFeaturesAt(klass('CLS006'), 20).single.name['en'], 'Stroke of Luck');
+  });
+
   test('privilegi fino a un livello: in ordine, senza quelli dei livelli dopo', () {
     final upTo5 = classFeaturesUpTo(klass('CLS002'), 5);
     expect(upTo5.every((f) => f.level <= 5), isTrue);

@@ -58,7 +58,9 @@ List<(String, String)> classFacts(AppLocalizations l10n, CompendiumEntry e, Stri
     for (final ch in c.choices)
       (
         l10n.compClassChoice(featureName(ch.feature), ch.level),
-        ch.count == 1
+        ch.featCategory != null
+            ? l10n.compClassFeatChoice(l10n.compFeatCategory(ch.featCategory!))
+            : ch.count == 1
             ? l10n.compBgChoice(ch.options.map(optionName).join(' / '))
             : l10n.compClassToolChoice(ch.count, ch.options.map(optionName).join(', ')),
       ),

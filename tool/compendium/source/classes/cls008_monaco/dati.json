@@ -1,0 +1,404 @@
+{
+ "id": "CLS008",
+ "slug": "class.monk",
+ "type": "class",
+ "source": "srd52",
+ "data": {
+  "hitDie": 8,
+  "primary": {
+   "all": [
+    "AST002",
+    "AST005"
+   ]
+  },
+  "saves": [
+   "AST001",
+   "AST002"
+  ],
+  "skills": {
+   "count": 2,
+   "from": [
+    "ABL001",
+    "ABL004",
+    "ABL018",
+    "ABL010",
+    "ABL016",
+    "ABL005"
+   ]
+  },
+  "weapons": [
+   "simple",
+   "martialLight"
+  ],
+  "armor": [],
+  "tools": {
+   "count": 1,
+   "category": [
+    "artisan",
+    "instrument"
+   ]
+  },
+  "equipment": {
+   "a": {
+    "items": [
+     {
+      "id": "WPN005",
+      "count": 1
+     },
+     {
+      "id": "WPN008",
+      "count": 5
+     },
+     {
+      "choose": [
+       "artisan",
+       "instrument"
+      ],
+      "count": 1,
+      "sameAsTool": true
+     },
+     {
+      "id": "OBJ031",
+      "count": 1
+     }
+    ],
+    "gp": 11
+   },
+   "b": {
+    "items": [],
+    "gp": 50
+   }
+  },
+  "subclassLevel": 3,
+  "features": [
+   {
+    "code": "martialArts",
+    "level": 1,
+    "name": {
+     "it": "Arti marziali",
+     "en": "Martial Arts"
+    }
+   },
+   {
+    "code": "unarmoredDefense",
+    "level": 1,
+    "name": {
+     "it": "Difesa senza armatura",
+     "en": "Unarmored Defense"
+    }
+   },
+   {
+    "code": "monksFocus",
+    "level": 2,
+    "name": {
+     "it": "Concentrazione da monaco",
+     "en": "Monk’s Focus"
+    }
+   },
+   {
+    "code": "unarmoredMovement",
+    "level": 2,
+    "name": {
+     "it": "Movimento senza armatura",
+     "en": "Unarmored Movement"
+    }
+   },
+   {
+    "code": "uncannyMetabolism",
+    "level": 2,
+    "name": {
+     "it": "Metabolismo straordinario",
+     "en": "Uncanny Metabolism"
+    }
+   },
+   {
+    "code": "deflectAttacks",
+    "level": 3,
+    "name": {
+     "it": "Devia attacchi",
+     "en": "Deflect Attacks"
+    }
+   },
+   {
+    "code": "monkSubclass",
+    "level": 3,
+    "name": {
+     "it": "Sottoclasse del monaco",
+     "en": "Monk Subclass"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 4,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "slowFall",
+    "level": 4,
+    "name": {
+     "it": "Caduta lenta",
+     "en": "Slow Fall"
+    }
+   },
+   {
+    "code": "extraAttack",
+    "level": 5,
+    "name": {
+     "it": "Attacco extra",
+     "en": "Extra Attack"
+    }
+   },
+   {
+    "code": "stunningStrike",
+    "level": 5,
+    "name": {
+     "it": "Colpo stordente",
+     "en": "Stunning Strike"
+    }
+   },
+   {
+    "code": "empoweredStrikes",
+    "level": 6,
+    "name": {
+     "it": "Colpi potenziati",
+     "en": "Empowered Strikes"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 6,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "evasion",
+    "level": 7,
+    "name": {
+     "it": "Elusione",
+     "en": "Evasion"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 8,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "acrobaticMovement",
+    "level": 9,
+    "name": {
+     "it": "Movimento acrobatico",
+     "en": "Acrobatic Movement"
+    }
+   },
+   {
+    "code": "heightenedFocus",
+    "level": 10,
+    "name": {
+     "it": "Concentrazione superiore",
+     "en": "Heightened Focus"
+    }
+   },
+   {
+    "code": "selfRestoration",
+    "level": 10,
+    "name": {
+     "it": "Autorigenerazione",
+     "en": "Self-Restoration"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 11,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 12,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "deflectEnergy",
+    "level": 13,
+    "name": {
+     "it": "Deviare energia",
+     "en": "Deflect Energy"
+    }
+   },
+   {
+    "code": "disciplinedSurvivor",
+    "level": 14,
+    "name": {
+     "it": "Esperto di sopravvivenza disciplinato",
+     "en": "Disciplined Survivor"
+    }
+   },
+   {
+    "code": "perfectFocus",
+    "level": 15,
+    "name": {
+     "it": "Concentrazione perfetta",
+     "en": "Perfect Focus"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 16,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 17,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "superiorDefense",
+    "level": 18,
+    "name": {
+     "it": "Difesa superiore",
+     "en": "Superior Defense"
+    }
+   },
+   {
+    "code": "epicBoon",
+    "level": 19,
+    "name": {
+     "it": "Dono epico",
+     "en": "Epic Boon"
+    }
+   },
+   {
+    "code": "bodyAndMind",
+    "level": 20,
+    "name": {
+     "it": "Corpo e mente",
+     "en": "Body and Mind"
+    }
+   }
+  ],
+  "columns": [
+   {
+    "code": "martialArts",
+    "name": {
+     "it": "Arti marziali",
+     "en": "Martial Arts"
+    },
+    "values": [
+     "1d6",
+     "1d6",
+     "1d6",
+     "1d6",
+     "1d8",
+     "1d8",
+     "1d8",
+     "1d8",
+     "1d8",
+     "1d8",
+     "1d10",
+     "1d10",
+     "1d10",
+     "1d10",
+     "1d10",
+     "1d10",
+     "1d12",
+     "1d12",
+     "1d12",
+     "1d12"
+    ]
+   },
+   {
+    "code": "focusPoints",
+    "name": {
+     "it": "Punti concentrazione",
+     "en": "Focus Points"
+    },
+    "values": [
+     null,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "code": "unarmoredMovement",
+    "name": {
+     "it": "Movimento senza armatura",
+     "en": "Unarmored Movement"
+    },
+    "unit": "feet",
+    "values": [
+     null,
+     10,
+     10,
+     10,
+     10,
+     15,
+     15,
+     15,
+     15,
+     20,
+     20,
+     20,
+     20,
+     25,
+     25,
+     25,
+     25,
+     30,
+     30,
+     30
+    ]
+   }
+  ]
+ },
+ "links": [
+  "AST002",
+  "AST005",
+  "AST001",
+  "ABL001",
+  "ABL004",
+  "ABL018",
+  "ABL010",
+  "ABL016",
+  "ABL005",
+  "WPN005",
+  "WPN008",
+  "OBJ031"
+ ]
+}

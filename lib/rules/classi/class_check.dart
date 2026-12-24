@@ -46,7 +46,8 @@ List<String> _choiceProblems(Object? choices, Map<String, int> featureLevels) {
   final p = <String>[];
   for (final c in choices) {
     final feature = c is Map ? c['feature'] : null;
-    if (c is! Map || feature is! String || !featureLevels.containsKey(feature) || c['level'] is! int || c['count'] is! int || c['options'] is! List) {
+    if (c is! Map || feature is! String || !featureLevels.containsKey(feature) || c['level'] is! int || c['count'] is! int || c['options'] is! List ||
+        ((c['options'] as List).isEmpty && c['featCategory'] is! String)) {
       p.add('scelta non valida: ${c is Map ? feature : c}');
       continue;
     }

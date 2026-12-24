@@ -1,0 +1,486 @@
+{
+ "id": "CLS007",
+ "slug": "class.wizard",
+ "type": "class",
+ "source": "srd52",
+ "data": {
+  "hitDie": 6,
+  "primary": {
+   "all": [
+    "AST004"
+   ]
+  },
+  "saves": [
+   "AST004",
+   "AST005"
+  ],
+  "skills": {
+   "count": 2,
+   "from": [
+    "ABL003",
+    "ABL018",
+    "ABL010",
+    "ABL006",
+    "ABL011",
+    "ABL012",
+    "ABL016"
+   ]
+  },
+  "weapons": [
+   "simple"
+  ],
+  "armor": [],
+  "equipment": {
+   "a": {
+    "items": [
+     {
+      "id": "WPN008",
+      "count": 2
+     },
+     {
+      "id": "WPN002",
+      "count": 1,
+      "focus": "arcane"
+     },
+     {
+      "id": "OBJ092",
+      "count": 1
+     },
+     {
+      "name": {
+       "it": "Libro degli incantesimi",
+       "en": "Spellbook"
+      },
+      "count": 1
+     },
+     {
+      "id": "OBJ035",
+      "count": 1
+     }
+    ],
+    "gp": 5
+   },
+   "b": {
+    "items": [],
+    "gp": 55
+   }
+  },
+  "subclassLevel": 3,
+  "features": [
+   {
+    "code": "spellcasting",
+    "level": 1,
+    "name": {
+     "it": "Incantesimi",
+     "en": "Spellcasting"
+    }
+   },
+   {
+    "code": "ritualAdept",
+    "level": 1,
+    "name": {
+     "it": "Adepto dei rituali",
+     "en": "Ritual Adept"
+    }
+   },
+   {
+    "code": "arcaneRecovery",
+    "level": 1,
+    "name": {
+     "it": "Recupero arcano",
+     "en": "Arcane Recovery"
+    }
+   },
+   {
+    "code": "scholar",
+    "level": 2,
+    "name": {
+     "it": "Studioso",
+     "en": "Scholar"
+    }
+   },
+   {
+    "code": "wizardSubclass",
+    "level": 3,
+    "name": {
+     "it": "Sottoclasse del mago",
+     "en": "Wizard Subclass"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 4,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "memorizeSpell",
+    "level": 5,
+    "name": {
+     "it": "Memorizzare incantesimi",
+     "en": "Memorize Spell"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 6,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 8,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 10,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 12,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 14,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 16,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "spellMastery",
+    "level": 18,
+    "name": {
+     "it": "Maestria negli incantesimi",
+     "en": "Spell Mastery"
+    }
+   },
+   {
+    "code": "epicBoon",
+    "level": 19,
+    "name": {
+     "it": "Dono epico",
+     "en": "Epic Boon"
+    }
+   },
+   {
+    "code": "signatureSpells",
+    "level": 20,
+    "name": {
+     "it": "Incantesimi personali",
+     "en": "Signature Spells"
+    }
+   }
+  ],
+  "columns": [],
+  "spellcasting": {
+   "ability": "AST004",
+   "kind": "full",
+   "cantrips": [
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "prepared": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    16,
+    17,
+    18,
+    19,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "slots": [
+    [
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     3,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     3,
+     2,
+     2,
+     1,
+     1
+    ]
+   ]
+  }
+ },
+ "links": [
+  "AST004",
+  "AST005",
+  "ABL003",
+  "ABL018",
+  "ABL010",
+  "ABL006",
+  "ABL011",
+  "ABL012",
+  "ABL016",
+  "WPN008",
+  "WPN002",
+  "OBJ092",
+  "OBJ035"
+ ]
+}

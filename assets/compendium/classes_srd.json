@@ -1,7 +1,7 @@
 {
  "pack": "classes",
  "source": "srd52",
- "version": 2,
+ "version": 3,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -2149,6 +2149,1782 @@
     "ARM013",
     "WPN003",
     "WPN002",
+    "OBJ031"
+   ]
+  },
+  {
+   "id": "CLS005",
+   "slug": "class.fighter",
+   "type": "class",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Guerriero",
+    "en": "Fighter"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "hitDie": 10,
+    "primary": {
+     "any": [
+      "AST001",
+      "AST002"
+     ]
+    },
+    "saves": [
+     "AST001",
+     "AST003"
+    ],
+    "skills": {
+     "count": 2,
+     "from": [
+      "ABL001",
+      "ABL002",
+      "ABL004",
+      "ABL018",
+      "ABL010",
+      "ABL008",
+      "ABL014",
+      "ABL013",
+      "ABL017"
+     ]
+    },
+    "weapons": [
+     "simple",
+     "martial"
+    ],
+    "armor": [
+     "light",
+     "medium",
+     "heavy",
+     "shields"
+    ],
+    "equipment": {
+     "a": {
+      "items": [
+       {
+        "id": "ARM010",
+        "count": 1
+       },
+       {
+        "id": "WPN029",
+        "count": 1
+       },
+       {
+        "id": "WPN024",
+        "count": 1
+       },
+       {
+        "id": "WPN004",
+        "count": 8
+       },
+       {
+        "id": "OBJ029",
+        "count": 1
+       }
+      ],
+      "gp": 4
+     },
+     "b": {
+      "items": [
+       {
+        "id": "ARM003",
+        "count": 1
+       },
+       {
+        "id": "WPN026",
+        "count": 1
+       },
+       {
+        "id": "WPN027",
+        "count": 1
+       },
+       {
+        "id": "WPN033",
+        "count": 1
+       },
+       {
+        "id": "OBJ058",
+        "count": 20
+       },
+       {
+        "id": "OBJ036",
+        "count": 1
+       },
+       {
+        "id": "OBJ029",
+        "count": 1
+       }
+      ],
+      "gp": 11
+     },
+     "c": {
+      "items": [],
+      "gp": 155
+     }
+    },
+    "subclassLevel": 3,
+    "features": [
+     {
+      "code": "fightingStyle",
+      "level": 1,
+      "name": {
+       "it": "Stile di combattimento",
+       "en": "Fighting Style"
+      }
+     },
+     {
+      "code": "secondWind",
+      "level": 1,
+      "name": {
+       "it": "Recuperare energie",
+       "en": "Second Wind"
+      }
+     },
+     {
+      "code": "weaponMastery",
+      "level": 1,
+      "name": {
+       "it": "Padronanza d'armi",
+       "en": "Weapon Mastery"
+      }
+     },
+     {
+      "code": "actionSurge",
+      "level": 2,
+      "name": {
+       "it": "Azione impetuosa (un utilizzo)",
+       "en": "Action Surge (one use)"
+      }
+     },
+     {
+      "code": "tacticalMind",
+      "level": 2,
+      "name": {
+       "it": "Mente tattica",
+       "en": "Tactical Mind"
+      }
+     },
+     {
+      "code": "fighterSubclass",
+      "level": 3,
+      "name": {
+       "it": "Sottoclasse del guerriero",
+       "en": "Fighter Subclass"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 4,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "extraAttack",
+      "level": 5,
+      "name": {
+       "it": "Attacco extra",
+       "en": "Extra Attack"
+      }
+     },
+     {
+      "code": "tacticalShift",
+      "level": 5,
+      "name": {
+       "it": "Spostamento tattico",
+       "en": "Tactical Shift"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 6,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "subclassFeature",
+      "level": 7,
+      "name": {
+       "it": "Privilegio della sottoclasse",
+       "en": "Subclass feature"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 8,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "indomitable",
+      "level": 9,
+      "name": {
+       "it": "Indomabile (un utilizzo)",
+       "en": "Indomitable (one use)"
+      }
+     },
+     {
+      "code": "tacticalMaster",
+      "level": 9,
+      "name": {
+       "it": "Signore delle tattiche",
+       "en": "Tactical Master"
+      }
+     },
+     {
+      "code": "subclassFeature",
+      "level": 10,
+      "name": {
+       "it": "Privilegio della sottoclasse",
+       "en": "Subclass feature"
+      }
+     },
+     {
+      "code": "twoExtraAttacks",
+      "level": 11,
+      "name": {
+       "it": "Due attacchi extra",
+       "en": "Two Extra Attacks"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 12,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "indomitable",
+      "level": 13,
+      "name": {
+       "it": "Indomabile (due utilizzi)",
+       "en": "Indomitable (two uses)"
+      }
+     },
+     {
+      "code": "studiedAttacks",
+      "level": 13,
+      "name": {
+       "it": "Attacchi studiati",
+       "en": "Studied Attacks"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 14,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "subclassFeature",
+      "level": 15,
+      "name": {
+       "it": "Privilegio della sottoclasse",
+       "en": "Subclass feature"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 16,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "actionSurge",
+      "level": 17,
+      "name": {
+       "it": "Azione impetuosa (due utilizzi)",
+       "en": "Action Surge (two uses)"
+      }
+     },
+     {
+      "code": "indomitable",
+      "level": 17,
+      "name": {
+       "it": "Indomabile (tre utilizzi)",
+       "en": "Indomitable (three uses)"
+      }
+     },
+     {
+      "code": "subclassFeature",
+      "level": 18,
+      "name": {
+       "it": "Privilegio della sottoclasse",
+       "en": "Subclass feature"
+      }
+     },
+     {
+      "code": "epicBoon",
+      "level": 19,
+      "name": {
+       "it": "Dono epico",
+       "en": "Epic Boon"
+      }
+     },
+     {
+      "code": "threeExtraAttacks",
+      "level": 20,
+      "name": {
+       "it": "Tre attacchi extra",
+       "en": "Three Extra Attacks"
+      }
+     }
+    ],
+    "columns": [
+     {
+      "code": "secondWind",
+      "name": {
+       "it": "Recuperare energie",
+       "en": "Second Wind"
+      },
+      "values": [
+       2,
+       2,
+       2,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ]
+     },
+     {
+      "code": "weaponMastery",
+      "name": {
+       "it": "Padronanza d'armi",
+       "en": "Weapon Mastery"
+      },
+      "values": [
+       3,
+       3,
+       3,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       6,
+       6,
+       6,
+       6,
+       6
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "feature": "fightingStyle",
+      "level": 1,
+      "count": 1,
+      "featCategory": "fightingStyle",
+      "options": []
+     }
+    ]
+   },
+   "text": {
+    "it": "Diventare un guerriero...\n\n**Come personaggio di 1º livello**\n\n• Ottiene tutte le caratteristiche della tabella Tratti del guerriero.\n\n• Ottiene i privilegi di 1º livello da guerriero, elencati nella tabella Privilegi del guerriero.\n\n**Come personaggio multiclasse**\n\n• Ottiene i seguenti tratti della tabella Tratti del guerriero: Dado Vita, competenza nelle armi da guerra, nelle armature leggere, medie e negli scudi.\n\n• Ottiene i privilegi di 1º livello da guerriero, elencati nella tabella Privilegi del guerriero.\n\nIl guerriero ottiene i seguenti privilegi di classe quando raggiunge i livelli specificati. Questi privilegi sono elencati nella tabella Privilegi del guerriero.\n\n**Livello 1: Stile di combattimento**\n\nIl guerriero ha affinato le sue doti marziali e ottiene un talento Stile di combattimento a scelta (vedi capitolo \"Talenti\"). È consigliata la Difesa.\n\nOgni volta che il personaggio ottiene un livello da guerriero, può sostituire il talento scelto con un altro talento Stile di combattimento.\n\n**Livello 1: Recuperare energie**\n\nUn guerriero possiede una riserva limitata di resistenza fisica e mentale a cui può attingere. Come azione bonus, può usarla per recuperare punti ferita pari a 1d10 più il suo livello da guerriero.\n\nPuò utilizzare questo privilegio due volte. Per quanto riguarda gli utilizzi consumati, ne recupera uno dopo aver completato un riposo breve e li recupera tutti dopo un riposo lungo.\n\nQuando il personaggio raggiunge determinati livelli da guerriero, ottiene più utilizzi di questo privilegio, come indicato nella colonna Recuperare energie della tabella Privilegi del guerriero.\n\n**Livello 1: Padronanza d'armi**\n\nIl guerriero è addestrato nell'uso delle armi, e per questo può avvalersi della proprietà di padronanza per tre tipi di armi semplici o da guerra a sua scelta. Ogni volta che termina un riposo lungo, può esercitarsi con le armi e cambiare una delle armi scelte.\n\nQuando si raggiungono determinati livelli da guerriero, si ottiene la capacità di utilizzare le proprietà di padronanza di più tipi di armi, come indicato nella colonna Padronanza d'armi della tabella Privilegi del guerriero.\n\n**Livello 2: Azione impetuosa**\n\nIl guerriero può spingersi oltre i suoi normali limiti per un istante. Nel suo turno, può effettuare un'azione aggiuntiva, fatta eccezione per l'azione di Magia.\n\nDopo aver usato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo breve o lungo. A partire dal 17º livello, il guerriero può utilizzare questo privilegio due volte prima di un riposo, ma soltanto una volta nello stesso turno.\n\n**Livello 2: Mente tattica**\n\nIl guerriero possiede una mente tattica sia sul campo di battaglia che fuori. Quando fallisce una prova di caratteristica, può spendere un utilizzo di Recuperare energie per spingersi verso il successo. Invece di recuperare punti ferita, il guerriero tira 1d10 e aggiunge il risultato alla prova di caratteristica, trasformandola potenzialmente in un successo. Se la prova fallisce di nuovo, questo utilizzo di Recuperare energie non viene speso.\n\n**Livello 3: Sottoclasse del guerriero**\n\nIl personaggio ottiene una sottoclasse del guerriero a scelta. La descrizione della sottoclasse Campione segue quella di questa classe. Una sottoclasse è una specializzazione che conferisce dei privilegi a determinati livelli da guerriero. Per il resto della sua carriera, il personaggio ottiene tutti i privilegi della sottoclasse pari al suo livello da guerriero attuale o a quelli inferiori.\n\n**Livello 4: Aumento dei punteggi di caratteristica**\n\nIl personaggio ottiene l'aumento dei punteggi di caratteristica (vedi capitolo \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. Questo privilegio si ottiene nuovamente al 6º, all'8º, al 12º, al 14º e al 16º livello da guerriero.\n\n**Livello 5: Attacco extra**\n\nQuando effettua l'azione di Attacco nel proprio turno, il guerriero può attaccare due volte anziché una.\n\n**Livello 5: Spostamento tattico**\n\nOgni volta che il guerriero attiva Recuperare energie con un'azione bonus, può muoversi fino a metà della sua velocità senza provocare attacchi di opportunità.\n\n**Livello 9: Indomabile**\n\nSe il personaggio fallisce un tiro salvezza, può ripetere il tiro con un bonus pari al suo livello da guerriero. Deve usare il nuovo risultato e non può riutilizzare questo privilegio prima di aver completato un riposo lungo.\n\nPrima di un riposo lungo, il personaggio può utilizzare questo privilegio due volte a partire dal 13º livello e tre volte a partire dal 17º livello.\n\n**Livello 9: Signore delle tattiche**\n\nQuando il guerriero attacca con un'arma di cui può utilizzare la proprietà di padronanza, per quell'attacco può sostituirla con le proprietà spinta, fiaccare o lentezza.\n\n**Livello 11: Due attacchi extra**\n\nQuando effettua l'azione di attacco nel proprio turno, il guerriero può attaccare tre volte anziché una.\n\n**Livello 13: Attacchi studiati**\n\nIl guerriero studia gli avversari e apprende da ogni attacco che effettua. Se effettua un tiro per colpire contro una creatura e manca il bersaglio, dispone di vantaggio sul tiro per colpire successivo che effettua contro quella creatura prima della fine del suo turno successivo.\n\n**Livello 19: Dono epico**\n\nIl personaggio ottiene un Dono epico (vedi \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. È consigliato il Dono delle abilità di combattimento.\n\n**Livello 20: Tre attacchi extra**\n\nQuando effettua l'azione di attacco nel proprio turno, il guerriero può attaccare quattro volte anziché una.",
+    "en": "Becoming a Fighter …\n\n**As a Level 1 Character**\n\n• Gain all the traits in the Core Fighter Traits table.\n• Gain the Fighter’s level 1 features, which are listed in the Fighter Features table.\n\n**As a Multiclass Character**\n\n• Gain the following traits from the Core Fighter Traits table: Hit Point Die, proficiency with Martial weapons, and training with Light and Medium armor and Shields.\n\n• Gain the Fighter’s level 1 features, which are listed in the Fighter Features table.\n\n**Fighter Class Features**\n\nAs a Fighter, you gain the following class features when you reach the specified Fighter levels. These features are listed on the Fighter Features table.\n\n**Level 1: Fighting Style**\n\nYou have honed your martial prowess and gain a Fighting Style feat of your choice (see “Feats”). Defense is recommended.\n\nWhenever you gain a Fighter level, you can replace the feat you chose with a different Fighting Style feat.\n\n**Level 1: Second Wind**\n\nYou have a limited well of physical and mental stamina that you can draw on. As a Bonus Action, you can use it to regain Hit Points equal to 1d10 plus your Fighter level.\n\nYou can use this feature twice. You regain one expended use when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest.\n\nWhen you reach certain Fighter levels, you gain more uses of this feature, as shown in the Second Wind column of the Fighter Features table.\n\n**Level 1: Weapon Mastery**\n\nYour training with weapons allows you to use the mastery properties of three kinds of Simple or Martial weapons of your choice. Whenever you finish a Long Rest, you can practice weapon drills and change one of those weapon choices.\n\nWhen you reach certain Fighter levels, you gain the ability to use the mastery properties of more kinds of weapons, as shown in the Weapon Mastery column of the Fighter Features table.\n\n**Level 2: Action Surge**\n\nYou can push yourself beyond your normal limits for a moment. On your turn, you can take one additional action, except the Magic action.\n\nOnce you use this feature, you can’t do so again until you finish a Short or Long Rest. Starting at level 17, you can use it twice before a rest but only once on a turn.\n\n**Level 2: Tactical Mind**\n\nYou have a mind for tactics on and off the battlefield. When you fail an ability check, you can expend a use of your Second Wind to push yourself toward success. Rather than regaining Hit Points, you roll 1d10 and add the number rolled to the ability check, potentially turning it into a success. If the check still fails, this use of Second Wind isn’t expended.\n\n**Level 3: Fighter Subclass**\n\nYou gain a Fighter subclass of your choice. The Champion subclass is detailed after this class’s description. A subclass is a specialization that grants you features at certain Fighter levels. For the rest of your career, you gain each of your subclass’s features that are of your Fighter level or lower.\n\n**Level 4: Ability Score Improvement**\n\nYou gain the Ability Score Improvement feat (see “Feats”) or another feat of your choice for which you qualify. You gain this feature again at Fighter levels 6, 8, 12, 14, and 16.\n\n**Level 5: Extra Attack**\n\nYou can attack twice instead of once whenever you take the Attack action on your turn.\n\n**Level 5: Tactical Shift**\n\nWhenever you activate your Second Wind with a Bonus Action, you can move up to half your Speed without provoking Opportunity Attacks.\n\n**Level 9: Indomitable**\n\nIf you fail a saving throw, you can reroll it with a bonus equal to your Fighter level. You must use the new roll, and you can’t use this feature again until you finish a Long Rest.\n\nYou can use this feature twice before a Long Rest starting at level 13 and three times before a Long Rest starting at level 17.\n\n**Level 9: Tactical Master**\n\nWhen you attack with a weapon whose mastery property you can use, you can replace that property with the Push, Sap, or Slow property for that attack.\n\n**Level 11: Two Extra Attacks**\n\nYou can attack three times instead of once whenever you take the Attack action on your turn.\n\n**Level 13: Studied Attacks**\n\nYou study your opponents and learn from each attack you make. If you make an attack roll against a creature and miss, you have Advantage on your next attack roll against that creature before the end of your next turn.\n\n**Level 19: Epic Boon**\n\nYou gain an Epic Boon feat (see “Feats”) or another feat of your choice for which you qualify. Boon of Combat Prowess is recommended.\n\n**Level 20: Three Extra Attacks**\n\nYou can attack four times instead of once whenever you take the Attack action on your turn."
+   },
+   "links": [
+    "AST001",
+    "AST002",
+    "AST003",
+    "ABL001",
+    "ABL002",
+    "ABL004",
+    "ABL018",
+    "ABL010",
+    "ABL008",
+    "ABL014",
+    "ABL013",
+    "ABL017",
+    "ARM010",
+    "WPN029",
+    "WPN024",
+    "WPN004",
+    "OBJ029",
+    "ARM003",
+    "WPN026",
+    "WPN027",
+    "WPN033",
+    "OBJ058",
+    "OBJ036"
+   ]
+  },
+  {
+   "id": "CLS006",
+   "slug": "class.rogue",
+   "type": "class",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Ladro",
+    "en": "Rogue"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "hitDie": 8,
+    "primary": {
+     "all": [
+      "AST002"
+     ]
+    },
+    "saves": [
+     "AST002",
+     "AST004"
+    ],
+    "skills": {
+     "count": 4,
+     "from": [
+      "ABL001",
+      "ABL004",
+      "ABL007",
+      "ABL010",
+      "ABL008",
+      "ABL006",
+      "ABL013",
+      "ABL014",
+      "ABL015",
+      "ABL005"
+     ]
+    },
+    "weapons": [
+     "simple",
+     "martialFinesseOrLight"
+    ],
+    "armor": [
+     "light"
+    ],
+    "tools": {
+     "ids": [
+      "TLS019"
+     ]
+    },
+    "equipment": {
+     "a": {
+      "items": [
+       {
+        "id": "ARM002",
+        "count": 1
+       },
+       {
+        "id": "WPN008",
+        "count": 2
+       },
+       {
+        "id": "WPN027",
+        "count": 1
+       },
+       {
+        "id": "WPN011",
+        "count": 1
+       },
+       {
+        "id": "OBJ058",
+        "count": 20
+       },
+       {
+        "id": "OBJ036",
+        "count": 1
+       },
+       {
+        "id": "TLS019",
+        "count": 1
+       },
+       {
+        "id": "OBJ034",
+        "count": 1
+       }
+      ],
+      "gp": 8
+     },
+     "b": {
+      "items": [],
+      "gp": 100
+     }
+    },
+    "subclassLevel": 3,
+    "features": [
+     {
+      "code": "expertise",
+      "level": 1,
+      "name": {
+       "it": "Maestria",
+       "en": "Expertise"
+      }
+     },
+     {
+      "code": "sneakAttack",
+      "level": 1,
+      "name": {
+       "it": "Attacco furtivo",
+       "en": "Sneak Attack"
+      }
+     },
+     {
+      "code": "thievesCant",
+      "level": 1,
+      "name": {
+       "it": "Gergo ladresco",
+       "en": "Thieves’ Cant"
+      }
+     },
+     {
+      "code": "weaponMastery",
+      "level": 1,
+      "name": {
+       "it": "Padronanza d'armi",
+       "en": "Weapon Mastery"
+      }
+     },
+     {
+      "code": "cunningAction",
+      "level": 2,
+      "name": {
+       "it": "Azione scaltra",
+       "en": "Cunning Action"
+      }
+     },
+     {
+      "code": "rogueSubclass",
+      "level": 3,
+      "name": {
+       "it": "Sottoclasse del ladro",
+       "en": "Rogue Subclass"
+      }
+     },
+     {
+      "code": "steadyAim",
+      "level": 3,
+      "name": {
+       "it": "Mira ferma",
+       "en": "Steady Aim"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 4,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "cunningStrike",
+      "level": 5,
+      "name": {
+       "it": "Colpo astuto",
+       "en": "Cunning Strike"
+      }
+     },
+     {
+      "code": "uncannyDodge",
+      "level": 5,
+      "name": {
+       "it": "Schivata prodigiosa",
+       "en": "Uncanny Dodge"
+      }
+     },
+     {
+      "code": "expertise",
+      "level": 6,
+      "name": {
+       "it": "Maestria",
+       "en": "Expertise"
+      }
+     },
+     {
+      "code": "evasion",
+      "level": 7,
+      "name": {
+       "it": "Elusione",
+       "en": "Evasion"
+      }
+     },
+     {
+      "code": "reliableTalent",
+      "level": 7,
+      "name": {
+       "it": "Dote affidabile",
+       "en": "Reliable Talent"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 8,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "subclassFeature",
+      "level": 9,
+      "name": {
+       "it": "Privilegio della sottoclasse",
+       "en": "Subclass feature"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 10,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "improvedCunningStrike",
+      "level": 11,
+      "name": {
+       "it": "Colpo astuto migliorato",
+       "en": "Improved Cunning Strike"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 12,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "subclassFeature",
+      "level": 13,
+      "name": {
+       "it": "Privilegio della sottoclasse",
+       "en": "Subclass feature"
+      }
+     },
+     {
+      "code": "deviousStrikes",
+      "level": 14,
+      "name": {
+       "it": "Colpi infidi",
+       "en": "Devious Strikes"
+      }
+     },
+     {
+      "code": "slipperyMind",
+      "level": 15,
+      "name": {
+       "it": "Mente sfuggente",
+       "en": "Slippery Mind"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 16,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "subclassFeature",
+      "level": 17,
+      "name": {
+       "it": "Privilegio della sottoclasse",
+       "en": "Subclass feature"
+      }
+     },
+     {
+      "code": "elusive",
+      "level": 18,
+      "name": {
+       "it": "Inafferrabile",
+       "en": "Elusive"
+      }
+     },
+     {
+      "code": "epicBoon",
+      "level": 19,
+      "name": {
+       "it": "Dono epico",
+       "en": "Epic Boon"
+      }
+     },
+     {
+      "code": "strokeOfLuck",
+      "level": 20,
+      "name": {
+       "it": "Pietra della buona fortuna",
+       "en": "Stroke of Luck"
+      }
+     }
+    ],
+    "columns": [
+     {
+      "code": "sneakAttack",
+      "name": {
+       "it": "Attacco furtivo",
+       "en": "Sneak Attack"
+      },
+      "values": [
+       "1d6",
+       "1d6",
+       "2d6",
+       "2d6",
+       "3d6",
+       "3d6",
+       "4d6",
+       "4d6",
+       "5d6",
+       "5d6",
+       "6d6",
+       "6d6",
+       "7d6",
+       "7d6",
+       "8d6",
+       "8d6",
+       "9d6",
+       "9d6",
+       "10d6",
+       "10d6"
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "feature": "cunningStrike",
+      "level": 5,
+      "count": 1,
+      "options": [
+       {
+        "code": "poison",
+        "name": {
+         "it": "Veleno",
+         "en": "Poison"
+        }
+       },
+       {
+        "code": "trip",
+        "name": {
+         "it": "Inciampo",
+         "en": "Trip"
+        }
+       },
+       {
+        "code": "withdraw",
+        "name": {
+         "it": "Ritirata",
+         "en": "Withdraw"
+        }
+       }
+      ]
+     },
+     {
+      "feature": "deviousStrikes",
+      "level": 14,
+      "count": 1,
+      "options": [
+       {
+        "code": "daze",
+        "name": {
+         "it": "Confusione",
+         "en": "Daze"
+        }
+       },
+       {
+        "code": "knockOut",
+        "name": {
+         "it": "Atterramento",
+         "en": "Knock Out"
+        }
+       },
+       {
+        "code": "obscure",
+        "name": {
+         "it": "Rabbuio",
+         "en": "Obscure"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "text": {
+    "it": "Diventare un ladro...\n\n**Come personaggio di 1º livello**\n\n• Ottiene tutti i tratti nella tabella Tratti del ladro.\n• Ottiene i privilegi di 1º livello da ladro, elencati nella tabella Privilegi del ladro.\n\n**Come personaggio multiclasse**\n\n• Ottiene i seguenti tratti dalla tabella Tratti del ladro: Dado Vita, competenza in un'abilità a scelta dalla lista delle abilità del ladro, competenza negli arnesi da scasso e nelle armature leggere.\n\n• Ottiene i privilegi di 1º livello da ladro, elencati nella tabella Privilegi del ladro.\n\nIl ladro ottiene i seguenti privilegi di classe quando raggiunge i livelli specificati. Tali privilegi sono elencati nella tabella Privilegi del ladro.\n\n**Livello 1: Maestria**\n\nIl ladro ottiene maestria in due abilità a scelta in cui ha competenza. Se il personaggio ha competenza in Rapidità di mano e Furtività, è consigliabile scegliere queste due.\n\nAl livello 6, il ladro ottiene maestria in altre due competenze nelle abilità a sua scelta.\n\n**Livello 1: Attacco furtivo**\n\nIl ladro sa come colpire con precisione sfruttando la distrazione di un avversario. Una volta per turno, può infliggere 1d6 danni extra a una creatura che colpisce con un tiro per colpire, se dispone di vantaggio al tiro e l'attacco è eseguito con un'arma accurata o a distanza. Il danno aggiuntivo è dello stesso tipo di quello dell'arma.\n\nNon è necessario avere vantaggio al tiro per colpire se almeno uno degli alleati si trova entro 1,5 metri dal bersaglio, l'alleato non è incapacitato e il ladro non dispone di svantaggio al tiro per colpire.\n\nIl danno extra aumenta man mano che il ladro sale di livello, come mostrato nella colonna Attacco furtivo della tabella Privilegi del ladro.\n\n**Livello 1: Gergo ladresco**\n\nIl ladro ha appreso varie lingue nelle comunità in cui ha affinato le proprie competenze illecite. Per questo, conosce il Gergo ladresco e un'altra lingua a scelta, selezionabili dalle tabelle delle lingue al capitolo \"Creazione del personaggio\".\n\n**Livello 1: Padronanza d'armi**\n\nIl ladro è addestrato nell'uso delle armi, e per questo può avvalersi della proprietà di padronanza per due tipi di armi a sua scelta in cui ha competenza, come i pugnali e gli archi corti.\n\nOgni volta che completa un riposo lungo, può cambiare il tipo di arma utilizzato. Per esempio, è possibile passare alle proprietà di padronanza per scimitarre e spade corte.\n\n**Livello 2: Azione scaltra**\n\nLa prontezza di spirito e l'agilità ti consentono di muoverti e di agire in fretta. Per questo, durante il suo turno può eseguire una delle seguenti azioni come azione bonus: Scatto, Disimpegno o Nascondersi.\n\n**Livello 3: Sottoclasse del ladro**\n\nIl personaggio ottiene una sottoclasse del ladro a scelta. La descrizione della sottoclasse Furfante segue quella di questa classe. Una sottoclasse è una specializzazione che conferisce dei privilegi a determinati livelli da ladro. Per il resto della sua carriera, il personaggio ottiene tutti i privilegi della sottoclasse pari al suo livello da ladro attuale o a quelli inferiori.\n\n**Livello 3: Mira ferma**\n\nCome azione bonus, il ladro ottiene un vantaggio al prossimo tiro per colpire durante il turno in corso. Può utilizzare questo privilegio solo se non si è mosso durante questo turno e, dopo averlo usato, la sua velocità è ridotta a 0 fino al termine del turno.\n\n**Livello 4: Aumento dei punteggi di caratteristica**\n\nIl personaggio ottiene l'aumento dei punteggi di caratteristica (vedi capitolo \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. Questo privilegio si ottiene nuovamente all'8º, al 10º, al 12º e al 16º livello da ladro.\n\n**Livello 5: Colpo astuto**\n\nIl ladro ha ideato modi più astuti di utilizzare il proprio Attacco furtivo. Quando infligge danni da Attacco furtivo, è possibile aggiungere uno dei seguenti effetti del Colpo astuto. Ogni effetto prevede un costo in dadi di danno dell'Attacco furtivo. Il dado da spendere viene rimosso prima del tiro e l'effetto entra in vigore subito dopo aver inflitto i danni dell'attacco. Per esempio, se si aggiunge il veleno, è necessario rimuovere 1d6 dai danni dell'Attacco furtivo prima di tirare.\n\nSe uno degli effetti di Colpo astuto richiede un tiro salvezza, la CD equivale a 8 più il modificatore di Destrezza e il bonus di competenza.\n\nInciampo (costo: 1d6). Se il bersaglio è una creatura di taglia Grande o di dimensioni inferiori, deve superare un tiro salvezza su Destrezza, altrimenti cade a terra prona.\n\nRitirata (costo: 1d6). Subito dopo l'attacco, il ladro può muoversi fino a metà della sua velocità senza provocare attacchi di opportunità.\n\nVeleno (costo: 1d6). Il ladro aggiunge una tossina al proprio attacco, costringendo il bersaglio a effettuare un tiro salvezza su Costituzione. Se lo fallisce, è avvelenato per 1 minuto. Alla fine di ogni suo turno, il bersaglio avvelenato ripete il tiro salvezza e, se lo supera, l'effetto svanisce.\n\nPer utilizzare questo effetto, è necessario avere con sé le sostanze da avvelenatore.\n\n**Livello 5: Schivata prodigiosa**\n\nQuando viene colpito con un tiro per colpire da un attaccante nel suo campo visivo, il ladro può usare la sua reazione per dimezzare i danni subiti (arrotondati per difetto).\n\n**Livello 7: Elusione**\n\nOra il ladro può schivare agilmente determinati pericoli. Quando è soggetto a un effetto che gli consente di effettuare un tiro salvezza su Destrezza per dimezzare i danni, non subisce alcun danno se lo supera, e soltanto la metà dei danni se lo fallisce. Il personaggio non può utilizzare questo privilegio se è incapacitato.\n\n**Livello 7: Dote affidabile**\n\nOgni volta che il ladro effettua una prova di caratteristica in un'abilità o uno strumento in cui ha competenza, può considerare un tiro di d20 dal 9 in giù come 10.\n\n**Livello 11: Colpo astuto migliorato**\n\nIl ladro può utilizzare fino a due effetti di Colpo astuto quando infligge danni da Attacco furtivo, pagando il relativo costo in dadi per ciascuno di essi.\n\n**Livello 14: Colpi infidi**\n\nIl ladro ha scoperto nuovi modi più infidi di utilizzare il proprio Attacco furtivo. I seguenti effetti si aggiungono alle opzioni di Colpo astuto.\n\nAtterramento (costo: 6d6). Il bersaglio deve superare un tiro salvezza su Costituzione, altrimenti diventa privo di sensi per 1 minuto o finché non subisce dei danni. Dopodiché, ripete il tiro salvezza alla fine di ogni suo turno e, se lo supera, l'effetto svanisce.\n\nConfusione (costo: 2d6). Il bersaglio deve superare un tiro salvezza su Costituzione, altrimenti nel suo turno successivo potrà fare solo una delle seguenti azioni: muoversi o effettuare un'azione o un'azione bonus.\n\nRabbuio (costo: 3d6). Il bersaglio deve superare un tiro salvezza su Destrezza, altrimenti è accecato fino al termine del proprio turno successivo.\n\n**Livello 15: Mente sfuggente**\n\nLa mente arguta del ladro è particolarmente difficile da controllare, per questo ottiene competenza nei tiri salvezza su Saggezza e Carisma.\n\n**Livello 18: Inafferrabile**\n\nIl ladro è talmente sfuggente che gli attaccanti riescono raramente ad avere il sopravvento su di lui. Nessun tiro per colpire può avere vantaggio contro il ladro, a meno che non sia incapacitato.\n\n**Livello 19: Dono epico**\n\nIl personaggio ottiene un Dono epico (vedi \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. È consigliato il Dono dello spirito notturno.\n\n**Livello 20: Colpo di fortuna**\n\nIl ladro ha un'incredibile propensione per avere successo quando ne ha bisogno. Se fallisce una prova con d20, può trasformare il risultato in un 20.\n\nDopo aver usato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo breve o lungo.",
+    "en": "Becoming a Rogue …\n\n**As a Level 1 Character**\n\n• Gain all the traits in the Core Rogue Traits table.\n• Gain the Rogue’s level 1 features, which are listed in the Rogue Features table.\n\n**As a Multiclass Character**\n\n• Gain the following traits from the Core Rogue Traits table: Hit Point Die, proficiency in one skill of your choice from the Rogue’s skill list, proficiency with Thieves’ Tools, and training with Light armor.\n\n• Gain the Rogue’s level 1 features, which are listed in the Rogue Features table.\n\n**Rogue Class Features**\n\nAs a Rogue, you gain the following class features when you reach the specified Rogue levels. These features are listed in the Rogue Features table.\n\n**Level 1: Expertise**\n\nYou gain Expertise in two of your skill proficiencies of your choice. Sleight of Hand and Stealth are recommended if you have proficiency in them.\n\nAt Rogue level 6, you gain Expertise in two more of your skill proficiencies of your choice.\n\n**Level 1: Sneak Attack**\n\nYou know how to strike subtly and exploit a foe’s distraction. Once per turn, you can deal an extra 1d6 damage to one creature you hit with an attack roll if you have Advantage on the roll and the attack uses a Finesse or a Ranged weapon. The extra damage’s type is the same as the weapon’s type.\n\nYou don’t need Advantage on the attack roll if at least one of your allies is within 5 feet of the target, the ally doesn’t have the Incapacitated condition, and you don’t have Disadvantage on the attack roll.\n\nThe extra damage increases as you gain Rogue levels, as shown in the Sneak Attack column of the Rogue Features table.\n\n**Level 1: Thieves’ Cant**\n\nYou picked up various languages in the communities where you plied your roguish talents. You know Thieves’ Cant and one other language of your choice, which you choose from the language tables in “Character Creation.”\n\n**Level 1: Weapon Mastery**\n\nYour training with weapons allows you to use the mastery properties of two kinds of weapons of your choice with which you have proficiency, such as Daggers and Shortbows.\n\nWhenever you finish a Long Rest, you can change the kinds of weapons you chose. For example, you could switch to using the mastery properties of Scimitars and Shortswords.\n\n**Level 2: Cunning Action**\n\nYour quick thinking and agility allow you to move and act quickly. On your turn, you can take one of the following actions as a Bonus Action: Dash, Disengage, or Hide.\n\n**Level 3: Rogue Subclass**\n\nYou gain a Rogue subclass of your choice. The Thief subclass is detailed after this class’s description. A subclass is a specialization that grants you features at certain Rogue levels. For the rest of your career, you gain each of your subclass’s features that are of your Rogue level or lower.\n\n**Level 3: Steady Aim**\n\nAs a Bonus Action, you give yourself Advantage on your next attack roll on the current turn. You can use this feature only if you haven’t moved during this turn, and after you use it, your Speed is 0 until the end of the current turn.\n\n**Level 4: Ability Score Improvement**\n\nYou gain the Ability Score Improvement feat (see “Feats”) or another feat of your choice for which you qualify. You gain this feature again at Rogue levels 8, 10, 12, and 16.\n\n**Level 5: Cunning Strike**\n\nYou’ve developed cunning ways to use your Sneak Attack. When you deal Sneak Attack damage, you can add one of the following Cunning Strike effects. Each effect has a die cost, which is the number of Sneak Attack damage dice you must forgo to add the effect. You remove the die before rolling, and the effect occurs immediately after the attack’s damage is dealt. For example, if you add the Poison effect, remove 1d6 from the Sneak Attack’s damage before rolling.\n\nIf a Cunning Strike effect requires a saving throw, the DC equals 8 plus your Dexterity modifier and Proficiency Bonus.\n\nPoison (Cost: 1d6). You add a toxin to your strike, forcing the target to make a Constitution saving throw. On a failed save, the target has the Poisoned condition for 1 minute. At the end of each of its turns, the Poisoned target repeats the save, ending the effect on itself on a success.\n\nTo use this effect, you must have a Poisoner’s Kit on your person.\n\nTrip (Cost: 1d6). If the target is Large or smaller, it must succeed on a Dexterity saving throw or have the Prone condition.\n\nWithdraw (Cost: 1d6). Immediately after the attack, you move up to half your Speed without provoking Opportunity Attacks.\n\n**Level 5: Uncanny Dodge**\n\nWhen an attacker that you can see hits you with an attack roll, you can take a Reaction to halve the attack’s damage against you (round down).\n\n**Level 7: Evasion**\n\nYou can nimbly dodge out of the way of certain dangers. When you’re subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw and only half damage if you fail. You can’t use this feature if you have the Incapacitated condition.\n\n**Level 7: Reliable Talent**\n\nWhenever you make an ability check that uses one of your skill or tool proficiencies, you can treat a d20 roll of 9 or lower as a 10.\n\n**Level 11: Improved Cunning Strike**\n\nYou can use up to two Cunning Strike effects when you deal Sneak Attack damage, paying the die cost for each effect.\n\n**Level 14: Devious Strikes**\n\nYou’ve practiced new ways to use your Sneak Attack deviously. The following effects are now among your Cunning Strike options.\n\nDaze (Cost: 2d6). The target must succeed on a Constitution saving throw, or on its next turn, it can do only one of the following: move or take an action or a Bonus Action.\n\nKnock Out (Cost: 6d6). The target must succeed on a Constitution saving throw, or it has the Unconscious condition for 1 minute or until it takes any damage. The Unconscious target repeats the save at the end of each of its turns, ending the effect on itself on a success.\n\nObscure (Cost: 3d6). The target must succeed on a Dexterity saving throw, or it has the Blinded condition until the end of its next turn.\n\n**Level 15: Slippery Mind**\n\nYour cunning mind is exceptionally difficult to control. You gain proficiency in Wisdom and Charisma saving throws.\n\n**Level 18: Elusive**\n\nYou’re so evasive that attackers rarely gain the upper hand against you. No attack roll can have Advantage against you unless you have the Incapacitated condition.\n\n**Level 19: Epic Boon**\n\nYou gain an Epic Boon feat (see “Feats”) or another feat of your choice for which you qualify. Boon of the Night Spirit is recommended.\n\n**Level 20: Stroke of Luck**\n\nYou have a marvelous knack for succeeding when you need to. If you fail a D20 Test, you can turn the roll into a 20.\n\nOnce you use this feature, you can’t use it again until you finish a Short or Long Rest."
+   },
+   "links": [
+    "AST002",
+    "AST004",
+    "ABL001",
+    "ABL004",
+    "ABL007",
+    "ABL010",
+    "ABL008",
+    "ABL006",
+    "ABL013",
+    "ABL014",
+    "ABL015",
+    "ABL005",
+    "TLS019",
+    "ARM002",
+    "WPN008",
+    "WPN027",
+    "WPN011",
+    "OBJ058",
+    "OBJ036",
+    "OBJ034"
+   ]
+  },
+  {
+   "id": "CLS007",
+   "slug": "class.wizard",
+   "type": "class",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Mago",
+    "en": "Wizard"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "hitDie": 6,
+    "primary": {
+     "all": [
+      "AST004"
+     ]
+    },
+    "saves": [
+     "AST004",
+     "AST005"
+    ],
+    "skills": {
+     "count": 2,
+     "from": [
+      "ABL003",
+      "ABL018",
+      "ABL010",
+      "ABL006",
+      "ABL011",
+      "ABL012",
+      "ABL016"
+     ]
+    },
+    "weapons": [
+     "simple"
+    ],
+    "armor": [],
+    "equipment": {
+     "a": {
+      "items": [
+       {
+        "id": "WPN008",
+        "count": 2
+       },
+       {
+        "id": "WPN002",
+        "count": 1,
+        "focus": "arcane"
+       },
+       {
+        "id": "OBJ092",
+        "count": 1
+       },
+       {
+        "name": {
+         "it": "Libro degli incantesimi",
+         "en": "Spellbook"
+        },
+        "count": 1
+       },
+       {
+        "id": "OBJ035",
+        "count": 1
+       }
+      ],
+      "gp": 5
+     },
+     "b": {
+      "items": [],
+      "gp": 55
+     }
+    },
+    "subclassLevel": 3,
+    "features": [
+     {
+      "code": "spellcasting",
+      "level": 1,
+      "name": {
+       "it": "Incantesimi",
+       "en": "Spellcasting"
+      }
+     },
+     {
+      "code": "ritualAdept",
+      "level": 1,
+      "name": {
+       "it": "Adepto dei rituali",
+       "en": "Ritual Adept"
+      }
+     },
+     {
+      "code": "arcaneRecovery",
+      "level": 1,
+      "name": {
+       "it": "Recupero arcano",
+       "en": "Arcane Recovery"
+      }
+     },
+     {
+      "code": "scholar",
+      "level": 2,
+      "name": {
+       "it": "Studioso",
+       "en": "Scholar"
+      }
+     },
+     {
+      "code": "wizardSubclass",
+      "level": 3,
+      "name": {
+       "it": "Sottoclasse del mago",
+       "en": "Wizard Subclass"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 4,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "memorizeSpell",
+      "level": 5,
+      "name": {
+       "it": "Memorizzare incantesimi",
+       "en": "Memorize Spell"
+      }
+     },
+     {
+      "code": "subclassFeature",
+      "level": 6,
+      "name": {
+       "it": "Privilegio della sottoclasse",
+       "en": "Subclass feature"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 8,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "subclassFeature",
+      "level": 10,
+      "name": {
+       "it": "Privilegio della sottoclasse",
+       "en": "Subclass feature"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 12,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "subclassFeature",
+      "level": 14,
+      "name": {
+       "it": "Privilegio della sottoclasse",
+       "en": "Subclass feature"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 16,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "spellMastery",
+      "level": 18,
+      "name": {
+       "it": "Maestria negli incantesimi",
+       "en": "Spell Mastery"
+      }
+     },
+     {
+      "code": "epicBoon",
+      "level": 19,
+      "name": {
+       "it": "Dono epico",
+       "en": "Epic Boon"
+      }
+     },
+     {
+      "code": "signatureSpells",
+      "level": 20,
+      "name": {
+       "it": "Incantesimi personali",
+       "en": "Signature Spells"
+      }
+     }
+    ],
+    "columns": [],
+    "spellcasting": {
+     "ability": "AST004",
+     "kind": "full",
+     "cantrips": [
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "prepared": [
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      16,
+      17,
+      18,
+      19,
+      21,
+      22,
+      23,
+      24,
+      25
+     ],
+     "slots": [
+      [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       3,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       3,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       3,
+       3,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       3,
+       3,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       3,
+       3,
+       3,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       3,
+       3,
+       3,
+       2,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       3,
+       3,
+       3,
+       2,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       3,
+       3,
+       3,
+       2,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       3,
+       3,
+       3,
+       2,
+       1,
+       1,
+       0,
+       0
+      ],
+      [
+       4,
+       3,
+       3,
+       3,
+       2,
+       1,
+       1,
+       0,
+       0
+      ],
+      [
+       4,
+       3,
+       3,
+       3,
+       2,
+       1,
+       1,
+       1,
+       0
+      ],
+      [
+       4,
+       3,
+       3,
+       3,
+       2,
+       1,
+       1,
+       1,
+       0
+      ],
+      [
+       4,
+       3,
+       3,
+       3,
+       2,
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       4,
+       3,
+       3,
+       3,
+       3,
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       4,
+       3,
+       3,
+       3,
+       3,
+       2,
+       1,
+       1,
+       1
+      ],
+      [
+       4,
+       3,
+       3,
+       3,
+       3,
+       2,
+       2,
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "text": {
+    "it": "Diventare un mago...\n\n**Come personaggio di 1º livello**\n\n• Ottiene tutte le caratteristiche nella tabella Tratti del mago.\n\n• Ottiene i privilegi di 1º livello da mago, elencati nella tabella Privilegi del mago.\n\n**Come personaggio multiclasse**\n\n• Ottiene il Dado Vita dalla tabella Tratti del mago.\n• Ottiene i privilegi di 1º livello da mago, elencati nella tabella Privilegi del mago. Per determinare il numero di slot incantesimo disponibili, vedi le regole multiclasse nel capitolo \"Creazione del personaggio\".\n\nIl mago ottiene i seguenti privilegi di classe quando raggiunge i livelli specificati. Tali privilegi sono elencati nella tabella Privilegi del mago.\n\n**Livello 1: Incantesimi**\n\nIn quanto studioso della magia arcana, il mago ha imparato a lanciare incantesimi. Consulta il capitolo \"Incantesimi\" per le regole relative al lancio degli incantesimi. Le informazioni sottostanti spiegano come applicare tali regole agli incantesimi del mago, elencati nella relativa lista degli incantesimi più avanti nella descrizione della classe.\n\n**Trucchetti.** Il mago conosce tre trucchetti a scelta. Sono consigliati luce, mano magica e raggio di gelo. Ogni volta che il personaggio completa un riposo lungo, puoi sostituire uno dei suoi trucchetti di questo privilegio con un altro trucchetto a scelta.\n\nDopo aver raggiunto il 4º e il 10º livello da mago, il personaggio apprende un altro trucchetto a scelta, come mostrato nella colonna Trucchetti della tabella Privilegi del mago.\n\n**Libro degli incantesimi.** Lo studio delle arti arcane da parte del mago ha raggiunto il suo apice con la creazione di un particolare tomo: il suo libro degli incantesimi. Si tratta di un oggetto minuscolo che pesa 1,5 chilogrammi, conta 100 pagine e può essere letto solo dal personaggio o da qualcuno che lanci identificare. L'aspetto e i materiali che compongono il libro sono a tua discrezione: potrebbe essere un tomo dal dorso dorato o una raccolta di pergamene tenute insieme con della corda.\n\nIl libro contiene gli incantesimi di 1º livello o superiore noti al personaggio. Inizia con sei incantesimi da mago di 1º livello a scelta. Sono consigliati individuazione del magico, caduta morbida, armatura magica, dardo incantato, sonno e onda tonante.\n\nOgni volta che il personaggio acquisisce un livello da mago dopo il 1º, puoi aggiungere due incantesimi da mago a scelta al libro degli incantesimi. Ognuno di essi deve essere di un livello di cui il mago possiede degli slot incantesimo, come indicato nella tabella Privilegi del mago. Gli incantesimi rappresentano il culmine delle ricerche arcane svolte regolarmente dal personaggio.\n\n**Slot incantesimo.** La tabella Privilegi del mago mostra gli slot incantesimo disponibili per i propri incantesimi di 1º livello o superiore. Tutti gli slot incantesimo consumati vengono ripristinati una volta completato un riposo lungo.\n\nIncantesimi preparati di 1º livello o superiore. Con questo privilegio, il personaggio prepara una lista di incantesimi di 1º livello o superiore che può lanciare. Per farlo, devi scegliere quattro incantesimi dal suo libro degli incantesimi. Gli incantesimi scelti devono essere di un livello di cui possiede degli slot incantesimo.\n\nIl numero di incantesimi nella lista aumenta man mano che il personaggio ottiene livelli da mago, come mostrato nella colonna Incantesimi preparati della tabella Privilegi del mago. Ogni volta che il numero cresce, il mago deve scegliere altri incantesimi finché il numero sulla lista non combacia con quello mostrato nella tabella Privilegi del mago. Gli incantesimi scelti devono essere di un livello di cui possiede degli slot incantesimo. Per esempio, nel caso di un mago di 3º livello, la sua lista di incantesimi preparati può includere sei incantesimi di 1º e 2º livello in qualsiasi combinazione presi dal suo libro degli incantesimi.\n\nSe un altro privilegio del mago gli fornisce incantesimi che sono sempre preparati, questi non contano ai fini del numero di incantesimi preparabili con questo privilegio. Tuttavia, valgono comunque come incantesimi da mago.\n\n**Cambiare gli incantesimi preparati.** Quando il mago completa un riposo lungo, può modificare la sua lista di incantesimi preparati, sostituendo quelli che preferisce con altri incantesimi inclusi nel suo libro.\n\n**Caratteristica da incantatore.** Intelligenza è la caratteristica da incantatore per gli incantesimi da mago.\n\n**Focus da incantatore.** Il mago può usare un focus arcano o il suo libro degli incantesimi come focus da incantatore per i propri incantesimi da mago.\n\n**Livello 1: Adepto dei rituali**\n\nIl mago può lanciare qualsiasi incantesimo come rituale se quell'incantesimo possiede il descrittore rituale ed è presente nel suo libro degli incantesimi. Non è necessario che sia preparato, ma per poterlo lanciare in questo modo è necessario leggere il libro.\n\n**Livello 1: Recupero arcano**\n\nIl mago può recuperare parte della sua energia magica studiando il libro degli incantesimi. Quando completa un riposo breve, sceglie quali slot incantesimo spesi desidera recuperare. Gli slot incantesimo possono avere un livello totale pari o inferiore alla metà del livello da mago (arrotondato per eccesso) e nessuno slot può essere di livello pari o superiore al 6º. Per esempio, se il mago è di 4º livello, può recuperare un massimo di due livelli di slot incantesimo, ripristinando o uno slot incantesimo di 2º livello o due di 1º livello.\n\nDopo aver usato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo.\n\n**Livello 2: Studioso**\n\nDurante il suo studio della magia, il mago si è specializzato anche in un'altra disciplina. Scegli una delle seguenti abilità in cui il personaggio ha competenza: Arcano, Indagare, Medicina, Natura, Religione o Storia. Il mago possiederà maestria nell'abilità selezionata.\n\n**Livello 3: Sottoclasse del mago**\n\nIl personaggio ottiene una sottoclasse del mago a scelta. La descrizione della sottoclasse Invocatore segue quella di questa classe. Una sottoclasse è una specializzazione che conferisce dei privilegi a determinati livelli da mago. Per il resto della sua carriera, il personaggio ottiene tutti i privilegi della sottoclasse pari al suo livello da mago attuale o a quelli inferiori.\n\n**Livello 4: Aumento dei punteggi di caratteristica**\n\nIl personaggio ottiene l'aumento dei punteggi di caratteristica (vedi capitolo \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. Questo privilegio si ottiene nuovamente all'8º, al 12º e al 16º livello da mago.\n\n**Livello 5: Memorizzare incantesimi**\n\nQuando il mago completa un riposo breve, può studiare il proprio libro degli incantesimi e sostituire uno degli incantesimi da mago preparati di 1º livello o superiore con un altro di 1º livello o superiore dal libro.\n\n**Ampliare e sostituire un libro degli incantesimi**\n\nGli incantesimi che il mago aggiunge al proprio libro sono un riflesso degli studi magici che conduce. Tuttavia, durante le sue avventure potrebbe trovarne degli altri da aggiungere al suo repertorio. Per esempio, il personaggio potrebbe scoprirne uno su una pergamena magica e copiarlo nel proprio libro.\n\n**Copiare un incantesimo nel libro.** Quando il personaggio trova un incantesimo da mago di 1º livello o superiore, può aggiungerlo al proprio libro degli incantesimi se è di un livello che ne consente la preparazione e se c'è abbastanza tempo per copiarlo. Per ogni livello dell'incantesimo, la trascrizione richiede 2 ore e costa 50 mo. Dopodiché, il mago può preparare l'incantesimo come tutti gli altri già presenti nel proprio libro.\n\n**Copiare il libro.** Il mago può copiare un incantesimo dal proprio libro in un altro. Questo procedimento è simile alla copia di un nuovo incantesimo nel suo libro, ma è più rapido, dal momento che sa già come lanciarlo. Infatti, dovrà impiegare solo 1 ora e spendere 10 mo per ogni livello dell'incantesimo copiato.\n\nSe il mago perde il suo libro degli incantesimi, può usare la stessa procedura per trascrivere gli incantesimi che ha preparato in un nuovo libro degli incantesimi. Tuttavia, per completarlo dovrà trovarne di nuovi. Ecco perché molti maghi conservano sempre una copia di sicurezza del proprio libro degli incantesimi.\n\n**Livello 18: Maestria negli incantesimi**\n\nIl mago raggiunge una tale padronanza nell'uso di certi incantesimi da poterli lanciare a volontà. Dal suo libro degli incantesimi, sceglie un incantesimo di 1º livello e uno di 2º livello con il tempo di lancio di un'azione. Tali incantesimi sono sempre considerati come preparati. Inoltre, il mago può lanciarli al loro livello più basso senza spendere slot incantesimo. Per lanciarli a un livello superiore, deve invece spendere uno slot incantesimo.\n\nOgni volta che il mago completa un riposo lungo, può studiare il proprio libro e sostituire uno di quegli incantesimi con un altro pertinente dello stesso livello (preso dal libro).\n\n**Livello 19: Dono epico**\n\nIl personaggio ottiene un Dono epico (vedi \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. È consigliato il Dono del richiamo degli incantesimi.\n\n**Livello 20: Incantesimi personali**\n\nIl mago sceglie due incantesimi di 3º livello contenuti nel suo libro degli incantesimi come suoi incantesimi personali. Tali incantesimi sono sempre considerati come preparati. Inoltre, il mago può lanciarli una volta ciascuno al 3º livello senza spendere slot incantesimo. Quando lo fa, non può lanciarli di nuovo in questo modo finché non completa un riposo breve o lungo. Per lanciarli a un livello superiore, deve invece spendere uno slot incantesimo.",
+    "en": "Becoming a Wizard …\n\n**As a Level 1 Character**\n\n• Gain all the traits in the Core Wizard Traits table.\n• Gain the Wizard’s level 1 features, which are listed in the Wizard Features table.\n\n**As a Multiclass Character**\n\n• Gain the Hit Point Die from the Core Wizard Traits table.\n\n• Gain the Wizard’s level 1 features, which are listed in the Wizard Features table. See the multiclassing rules in “Character Creation” to determine your available spell slots.\n\n**Wizard Class Features**\n\nAs a Wizard, you gain the following class features when you reach the specified Wizard levels. These features are listed in the Wizard Features table.\n\n**Level 1: Spellcasting**\n\nAs a student of arcane magic, you have learned to cast spells. See “Spells” for the rules on spellcasting. The information below details how you use those rules with Wizard spells, which appear in the Wizard spell list later in the class’s description.\n\n**Cantrips.** You know three Wizard cantrips of your choice. Light, Mage Hand, and Ray of Frost are recommended. Whenever you finish a Long Rest, you can replace one of your cantrips from this feature with another Wizard cantrip of your choice.\n\nWhen you reach Wizard levels 4 and 10, you learn another Wizard cantrip of your choice, as shown in the Cantrips column of the Wizard Features table.\n\n**Spellbook.** Your wizardly apprenticeship culminated in the creation of a unique book: your spellbook. It is a Tiny object that weighs 3 pounds, contains 100 pages, and can be read only by you or someone casting Identify. You determine the book’s appearance and materials, such as a gilt-edged tome or a collection of vellum bound with twine.\n\nThe book contains the level 1+ spells you know. It starts with six level 1 Wizard spells of your choice. Detect Magic, Feather Fall, Mage Armor, Magic Missile, Sleep, and Thunderwave are recommended.\n\nWhenever you gain a Wizard level after 1, add two Wizard spells of your choice to your spellbook. Each of these spells must be of a level for which you have spell slots, as shown in the Wizard Features table. The spells are the culmination of arcane research you do regularly.\n\n**Spell Slots.** The Wizard Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.\n\nPrepared Spells of Level 1+. You prepare the list of level 1+ spells that are available for you to cast with this feature. To do so, choose four spells from your spellbook. The chosen spells must be of a level for which you have spell slots.\n\nThe number of spells on your list increases as you gain Wizard levels, as shown in the Prepared Spells column of the Wizard Features table. Whenever that number increases, choose additional Wizard spells until the number of spells on your list matches the number in the table. The chosen spells must be of a level for which you have spell slots. For example, if you’re a level 3 Wizard, your list of prepared spells can include six spells of levels 1 and 2 in any combination, chosen from your spellbook.\n\nIf another Wizard feature gives you spells that you always have prepared, those spells don’t count against the number of spells you can prepare with this feature, but those spells otherwise count as Wizard spells for you.\n\n**Changing Your Prepared Spells.** Whenever you finish a Long Rest, you can change your list of prepared spells, replacing any of the spells there with spells from your spellbook.\n\n**Spellcasting Ability.** Intelligence is your spellcasting ability for your Wizard spells.\n\n**Spellcasting Focus.** You can use an Arcane Focus or your spellbook as a Spellcasting Focus for your Wizard spells.\n\n**Level 1: Ritual Adept**\n\nYou can cast any spell as a Ritual if that spell has the Ritual tag and the spell is in your spellbook. You needn’t have the spell prepared, but you must read from the book to cast a spell in this way.\n\n**Level 1: Arcane Recovery**\n\nYou can regain some of your magical energy by studying your spellbook. When you finish a Short Rest, you can choose expended spell slots to recover. The spell slots can have a combined level equal to no more than half your Wizard level (round up), and none of the slots can be level 6 or higher. For example, if you’re a level 4 Wizard, you can recover up to two levels’ worth of spell slots, regaining either one level 2 spell slot or two level 1 spell slots.\n\nOnce you use this feature, you can’t do so again until you finish a Long Rest.\n\n**Level 2: Scholar**\n\nWhile studying magic, you also specialized in another field of study. Choose one of the following skills in which you have proficiency: Arcana, History, Investigation, Medicine, Nature, or Religion. You have Expertise in the chosen skill.\n\n**Level 3: Wizard Subclass**\n\nYou gain a Wizard subclass of your choice. The Evoker subclass is detailed after this class’s description. A subclass is a specialization that grants you features at certain Wizard levels. For the rest of your career, you gain each of your subclass’s features that are of your Wizard level or lower.\n\n**Level 4: Ability Score Improvement**\n\nYou gain the Ability Score Improvement feat (see “Feats”) or another feat of your choice for which you qualify. You gain this feature again at Wizard levels 8, 12, and 16.\n\n**Level 5: Memorize Spell**\n\nWhenever you finish a Short Rest, you can study your spellbook and replace one of the level 1+ Wizard spells you have prepared for your Spellcasting feature with another level 1+ spell from the book.\n\n**Expanding and Replacing a Spellbook**\n\nThe spells you add to your spellbook as you gain levels reflect your ongoing magical research, but you might find other spells during your adventures that you can add to the book. You could discover a Wizard spell on a Spell Scroll, for example, and then copy it into your spellbook.\n\n**Copying a Spell into the Book.** When you find a level 1+ Wizard spell, you can copy it into your spellbook if it’s of a level you can prepare and if you have time to copy it. For each level of the spell, the transcription takes 2 hours and costs 50 GP. Afterward you can prepare the spell like the other spells in your spellbook.\n\n**Copying the Book.** You can copy a spell from your spellbook into another book. This is like copying a new spell into your spellbook but faster, since you already know how to cast the spell. You need spend only 1 hour and 10 GP for each level of the copied spell.\n\nIf you lose your spellbook, you can use the same procedure to transcribe the Wizard spells that you have prepared into a new spellbook. Filling out the remainder of the new book requires you to find new spells to do so. For this reason, many wizards keep a backup spellbook.\n\n**Level 18: Spell Mastery**\n\nYou have achieved such mastery over certain spells that you can cast them at will. Choose a level 1 and a level 2 spell in your spellbook that have a casting time of an action. You always have those spells prepared, and you can cast them at their lowest level without expending a spell slot. To cast either spell at a higher level, you must expend a spell slot.\n\nWhenever you finish a Long Rest, you can study your spellbook and replace one of those spells with an eligible spell of the same level from the book.\n\n**Level 19: Epic Boon**\n\nYou gain an Epic Boon feat (see “Feats”) or another feat of your choice for which you qualify. Boon of Spell Recall is recommended.\n\n**Level 20: Signature Spells**\n\nChoose two level 3 spells in your spellbook as your signature spells. You always have these spells prepared, and you can cast each of them once at level 3 without expending a spell slot. When you do so, you can’t cast them in this way again until you finish a Short or Long Rest. To cast either spell at a higher level, you must expend a spell slot."
+   },
+   "links": [
+    "AST004",
+    "AST005",
+    "ABL003",
+    "ABL018",
+    "ABL010",
+    "ABL006",
+    "ABL011",
+    "ABL012",
+    "ABL016",
+    "WPN008",
+    "WPN002",
+    "OBJ092",
+    "OBJ035"
+   ]
+  },
+  {
+   "id": "CLS008",
+   "slug": "class.monk",
+   "type": "class",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Monaco",
+    "en": "Monk"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "hitDie": 8,
+    "primary": {
+     "all": [
+      "AST002",
+      "AST005"
+     ]
+    },
+    "saves": [
+     "AST001",
+     "AST002"
+    ],
+    "skills": {
+     "count": 2,
+     "from": [
+      "ABL001",
+      "ABL004",
+      "ABL018",
+      "ABL010",
+      "ABL016",
+      "ABL005"
+     ]
+    },
+    "weapons": [
+     "simple",
+     "martialLight"
+    ],
+    "armor": [],
+    "tools": {
+     "count": 1,
+     "category": [
+      "artisan",
+      "instrument"
+     ]
+    },
+    "equipment": {
+     "a": {
+      "items": [
+       {
+        "id": "WPN005",
+        "count": 1
+       },
+       {
+        "id": "WPN008",
+        "count": 5
+       },
+       {
+        "choose": [
+         "artisan",
+         "instrument"
+        ],
+        "count": 1,
+        "sameAsTool": true
+       },
+       {
+        "id": "OBJ031",
+        "count": 1
+       }
+      ],
+      "gp": 11
+     },
+     "b": {
+      "items": [],
+      "gp": 50
+     }
+    },
+    "subclassLevel": 3,
+    "features": [
+     {
+      "code": "martialArts",
+      "level": 1,
+      "name": {
+       "it": "Arti marziali",
+       "en": "Martial Arts"
+      }
+     },
+     {
+      "code": "unarmoredDefense",
+      "level": 1,
+      "name": {
+       "it": "Difesa senza armatura",
+       "en": "Unarmored Defense"
+      }
+     },
+     {
+      "code": "monksFocus",
+      "level": 2,
+      "name": {
+       "it": "Concentrazione da monaco",
+       "en": "Monk’s Focus"
+      }
+     },
+     {
+      "code": "unarmoredMovement",
+      "level": 2,
+      "name": {
+       "it": "Movimento senza armatura",
+       "en": "Unarmored Movement"
+      }
+     },
+     {
+      "code": "uncannyMetabolism",
+      "level": 2,
+      "name": {
+       "it": "Metabolismo straordinario",
+       "en": "Uncanny Metabolism"
+      }
+     },
+     {
+      "code": "deflectAttacks",
+      "level": 3,
+      "name": {
+       "it": "Devia attacchi",
+       "en": "Deflect Attacks"
+      }
+     },
+     {
+      "code": "monkSubclass",
+      "level": 3,
+      "name": {
+       "it": "Sottoclasse del monaco",
+       "en": "Monk Subclass"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 4,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "slowFall",
+      "level": 4,
+      "name": {
+       "it": "Caduta lenta",
+       "en": "Slow Fall"
+      }
+     },
+     {
+      "code": "extraAttack",
+      "level": 5,
+      "name": {
+       "it": "Attacco extra",
+       "en": "Extra Attack"
+      }
+     },
+     {
+      "code": "stunningStrike",
+      "level": 5,
+      "name": {
+       "it": "Colpo stordente",
+       "en": "Stunning Strike"
+      }
+     },
+     {
+      "code": "empoweredStrikes",
+      "level": 6,
+      "name": {
+       "it": "Colpi potenziati",
+       "en": "Empowered Strikes"
+      }
+     },
+     {
+      "code": "subclassFeature",
+      "level": 6,
+      "name": {
+       "it": "Privilegio della sottoclasse",
+       "en": "Subclass feature"
+      }
+     },
+     {
+      "code": "evasion",
+      "level": 7,
+      "name": {
+       "it": "Elusione",
+       "en": "Evasion"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 8,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "acrobaticMovement",
+      "level": 9,
+      "name": {
+       "it": "Movimento acrobatico",
+       "en": "Acrobatic Movement"
+      }
+     },
+     {
+      "code": "heightenedFocus",
+      "level": 10,
+      "name": {
+       "it": "Concentrazione superiore",
+       "en": "Heightened Focus"
+      }
+     },
+     {
+      "code": "selfRestoration",
+      "level": 10,
+      "name": {
+       "it": "Autorigenerazione",
+       "en": "Self-Restoration"
+      }
+     },
+     {
+      "code": "subclassFeature",
+      "level": 11,
+      "name": {
+       "it": "Privilegio della sottoclasse",
+       "en": "Subclass feature"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 12,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "deflectEnergy",
+      "level": 13,
+      "name": {
+       "it": "Deviare energia",
+       "en": "Deflect Energy"
+      }
+     },
+     {
+      "code": "disciplinedSurvivor",
+      "level": 14,
+      "name": {
+       "it": "Esperto di sopravvivenza disciplinato",
+       "en": "Disciplined Survivor"
+      }
+     },
+     {
+      "code": "perfectFocus",
+      "level": 15,
+      "name": {
+       "it": "Concentrazione perfetta",
+       "en": "Perfect Focus"
+      }
+     },
+     {
+      "code": "abilityScoreImprovement",
+      "level": 16,
+      "name": {
+       "it": "Aumento dei punteggi di caratteristica",
+       "en": "Ability Score Improvement"
+      }
+     },
+     {
+      "code": "subclassFeature",
+      "level": 17,
+      "name": {
+       "it": "Privilegio della sottoclasse",
+       "en": "Subclass feature"
+      }
+     },
+     {
+      "code": "superiorDefense",
+      "level": 18,
+      "name": {
+       "it": "Difesa superiore",
+       "en": "Superior Defense"
+      }
+     },
+     {
+      "code": "epicBoon",
+      "level": 19,
+      "name": {
+       "it": "Dono epico",
+       "en": "Epic Boon"
+      }
+     },
+     {
+      "code": "bodyAndMind",
+      "level": 20,
+      "name": {
+       "it": "Corpo e mente",
+       "en": "Body and Mind"
+      }
+     }
+    ],
+    "columns": [
+     {
+      "code": "martialArts",
+      "name": {
+       "it": "Arti marziali",
+       "en": "Martial Arts"
+      },
+      "values": [
+       "1d6",
+       "1d6",
+       "1d6",
+       "1d6",
+       "1d8",
+       "1d8",
+       "1d8",
+       "1d8",
+       "1d8",
+       "1d8",
+       "1d10",
+       "1d10",
+       "1d10",
+       "1d10",
+       "1d10",
+       "1d10",
+       "1d12",
+       "1d12",
+       "1d12",
+       "1d12"
+      ]
+     },
+     {
+      "code": "focusPoints",
+      "name": {
+       "it": "Punti concentrazione",
+       "en": "Focus Points"
+      },
+      "values": [
+       null,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20
+      ]
+     },
+     {
+      "code": "unarmoredMovement",
+      "name": {
+       "it": "Movimento senza armatura",
+       "en": "Unarmored Movement"
+      },
+      "unit": "feet",
+      "values": [
+       null,
+       10,
+       10,
+       10,
+       10,
+       15,
+       15,
+       15,
+       15,
+       20,
+       20,
+       20,
+       20,
+       25,
+       25,
+       25,
+       25,
+       30,
+       30,
+       30
+      ]
+     }
+    ]
+   },
+   "text": {
+    "it": "Diventare un monaco...\n\n**Come personaggio di 1º livello**\n\n• Ottiene tutte le caratteristiche della tabella Tratti del monaco.\n\n• Ottiene i privilegi di 1º livello da monaco, elencati nella tabella Privilegi del monaco.\n\n**Come personaggio multiclasse**\n\n• Ottiene il tratto Dado Vita dalla tabella Tratti del monaco.\n\n• Ottiene i privilegi di 1º livello da monaco, elencati nella tabella Privilegi del monaco.\n\nIl monaco ottiene i seguenti privilegi di classe quando raggiunge i livelli specificati. Tali privilegi sono elencati nella tabella Privilegi del monaco.\n\n**Livello 1: Arti marziali**\n\nGrazie alla sua perizia nelle arti marziali, un monaco padroneggia stili di combattimento che fanno uso di colpi senz'armi e delle seguenti armi da monaco:\n\n• Armi da mischia semplici\n• Armi da mischia da guerra con la proprietà leggera\n\nUn monaco ottiene i benefici seguenti fintantoché è senz'armi o impugna soltanto armi da monaco, non indossa alcuna armatura e non impugna uno scudo:\n\n**Colpo senz'armi bonus.** Il monaco può effettuare un colpo senz'armi come azione bonus.\n\n**Dado di Arti marziali.** Un monaco può tirare 1d6 al posto dei normali danni del suo colpo senz'armi o della sua arma da monaco. Questo dado cambia man mano che il personaggio acquisisce altri livelli da monaco, come indicato nella colonna Arti marziali nella tabella Privilegi del monaco.\n\n**Attacchi destri.** Un monaco può usare il modificatore di Destrezza invece del modificatore di Forza per i tiri per colpire e i tiri per i danni dei suoi colpi senz'armi e delle sue armi da monaco. Inoltre, quando utilizza le opzioni di afferrare o spingere del suo colpo senz'armi, il monaco può utilizzare il suo modificatore di Destrezza invece del modificatore di Forza per determinare la CD del tiro salvezza.\n\n**Livello 1: Difesa senza armatura**\n\nSe il personaggio non sta indossando un'armatura o impugnando uno scudo, la Classe Armatura base corrisponde a 10 più i modificatori di Destrezza e Saggezza.\n\n**Livello 2: Concentrazione da monaco**\n\nLa concentrazione e l'addestramento marziale del monaco gli permettono di imbrigliare una fonte di energia straordinaria dentro di sé. Questa energia è rappresentata dai punti concentrazione. Il numero di punti posseduti è determinato dal livello da monaco, come indicato nella colonna Punti concentrazione nella tabella Privilegi del monaco.\n\nQuesti punti possono essere spesi per potenziare o alimentare alcuni privilegi del monaco. Inizialmente il monaco conosce tre di questi privilegi: Difesa paziente, Passo del vento e Raffica di colpi, descritti di seguito.\n\nQuando un monaco spende un punto concentrazione, quel punto non è più disponibile finché non completa un riposo breve o lungo, alla fine del quale il monaco recupera tutti i punti spesi.\n\nAlcune caratteristiche che utilizzano i punti concentrazione richiedono che il bersaglio effettui un tiro salvezza. La CD del tiro salvezza è pari a 8 più il modificatore di Saggezza e il bonus di competenza del monaco.\n\n**Raffica di colpi.** Il monaco può spendere 1 punto concentrazione per sferrare due colpi senz'armi come azione bonus.\n\n**Difesa paziente.** Il monaco può effettuare l'azione di Disimpegno come azione bonus. In alternativa, può spendere 1 punto concentrazione per effettuare le azioni di Disimpegno e Schivata come azione bonus.\n\n**Passo del vento.** Il monaco può utilizzare l'azione di Scatto come azione bonus. In alternativa, può spendere 1 punto concentrazione per effettuare le azioni di Disimpegno e Scatto come azione bonus; inoltre, la sua distanza di salto raddoppia per quel turno.\n\n**Livello 2: Movimento senza armatura**\n\nLa velocità del monaco aumenta di 3 metri, purché non indossi un'armatura o impugni uno scudo. Questo bonus aumenta man mano che il personaggio acquisisce altri livelli da monaco, come indicato nella tabella Privilegi del monaco.\n\n**Livello 2: Metabolismo straordinario**\n\nQuando effettua un tiro per l'iniziativa, il monaco può recuperare tutti i punti concentrazione spesi. Quando lo fa, tira un dado di Arti marziali e recupera un numero di punti ferita pari al suo livello da monaco più il risultato ottenuto.\n\nDopo aver utilizzato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo.\n\n**Livello 3: Devia attacchi**\n\nQuando viene colpito da un tiro per colpire che include danni contundenti, perforanti o taglienti, il monaco può usare una reazione per ridurre i danni totali dell'attacco che ha subito. La riduzione è pari a 1d10 più il suo modificatore di Destrezza e il suo livello da monaco.\n\nSe i danni vengono ridotti a 0, il monaco può spendere 1 punto concentrazione per deviare parte della forza dell'attacco. Se lo fa, deve scegliere una creatura nel suo campo visivo entro 1,5 metri da sé se l'attacco era in mischia; se l'attacco era a distanza, deve scegliere una creatura nel suo campo visivo entro 18 metri da sé che non sia dietro copertura totale. Quella creatura deve superare un tiro salvezza su Destrezza o subire danni pari a due tiri del dado di Arti marziali più il modificatore di Destrezza del monaco. I danni sono dello stesso tipo di danni inflitti dall'attacco.\n\n**Livello 3: Sottoclasse del monaco**\n\nIl personaggio ottiene una sottoclasse del monaco a scelta. La descrizione della sottoclasse Guerriero della Mano Aperta segue quella di questa classe. Una sottoclasse è una specializzazione che conferisce dei privilegi a determinati livelli da monaco. Per il resto della sua carriera, il personaggio ottiene tutti i privilegi della sottoclasse pari al suo livello da monaco attuale o a quelli inferiori.\n\n**Livello 4: Aumento dei punteggi di caratteristica**\n\nIl personaggio ottiene l'aumento dei punteggi di caratteristica (vedi capitolo \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. Questo privilegio si ottiene nuovamente all'8º, al 12º e al 16º livello da monaco.\n\n**Livello 4: Caduta lenta**\n\nUn monaco può usare la sua reazione quando cade per ridurre gli eventuali danni da caduta di un ammontare pari a cinque volte il suo livello da monaco.\n\n**Livello 5: Attacco extra**\n\nQuando effettua l'azione di Attacco nel proprio turno, il monaco può attaccare due volte anziché una.\n\n**Livello 5: Colpo stordente**\n\nUna volta per turno, quando il monaco colpisce una creatura con un'arma da monaco o un colpo senz'armi, può spendere 1 punto concentrazione per tentare un colpo stordente. Il bersaglio deve effettuare un tiro salvezza su Costituzione. Se lo fallisce, è stordito fino all'inizio del turno successivo del monaco. Se lo supera, la velocità del bersaglio è dimezzata fino all'inizio del turno successivo del monaco, e il prossimo tiro per colpire effettuato contro il bersaglio prima di allora dispone di vantaggio.\n\n**Livello 6: Colpi potenziati**\n\nOgni volta che il monaco infligge danni con un colpo senz'armi, il colpo può infliggere un tipo di danno a scelta tra Forza e il suo tipo di danno normale.\n\n**Livello 7: Elusione**\n\nQuando è soggetto a un effetto che gli consente di effettuare un tiro salvezza su Destrezza per dimezzare i danni, non subisce alcun danno se lo supera, e soltanto la metà dei danni se lo fallisce.\n\nIl monaco non beneficia di questo privilegio se è incapacitato.\n\n**Livello 9: Movimento acrobatico**\n\nSe il personaggio non sta indossando un'armatura o impugnando uno scudo, ottiene la capacità di muoversi lungo le superfici verticali e sulle superfici liquide durante il suo turno senza cadere durante il movimento.\n\n**Livello 10: Concentrazione superiore**\n\nDifesa paziente, Passo del vento e Raffica di colpi ottengono i seguenti benefici.\n\n**Raffica di colpi.** Il monaco può spendere 1 punto concentrazione per usare Raffica di colpi ed infliggere tre colpi senz'armi anziché due.\n\n**Difesa paziente.** Quando il monaco spende un punto concentrazione per utilizzare Difesa paziente, ottiene un numero di punti ferita temporanei pari a due tiri del dado di Arti marziali.\n\n**Passo del vento.** Quando il monaco spende un punto concentrazione per utilizzare Passo del vento, può scegliere una creatura consenziente entro 1,5 metri da sé di taglia Grande o inferiore. Il monaco muove la creatura con sé fino al termine del suo turno. Questo movimento non provoca attacchi di opportunità.\n\n**Livello 10: Autorigenerazione**\n\nCon la sola forza di volontà, il monaco può rimuovere le seguenti condizioni da se stesso al termine di ogni suo turno: affascinato, spaventato o avvelenato.\n\nInoltre, la rinuncia a cibo e bevande non comporta livelli di indebolimento.\n\n**Livello 13: Deviare energia**\n\nOra il monaco può utilizzare il suo privilegio Devia attacchi contro gli attacchi che infliggono qualsiasi tipo di danno, non solo quelli contundenti, perforanti o taglienti.\n\n**Livello 14: Esperto di sopravvivenza disciplinato**\n\nLa disciplina fisica e mentale del monaco gli conferisce competenza in tutti i tiri salvezza.\n\nInoltre, ogni volta che effettua un tiro salvezza e fallisce, può spendere 1 punto concentrazione per ripetere il tiro. Deve usare il nuovo risultato.\n\n**Livello 15: Concentrazione perfetta**\n\nQuando il monaco tira per l'iniziativa e non usa Metabolismo straordinario, può recuperare i punti concentrazione spesi fino ad averne 4, se ne ha 3 o meno.\n\n**Livello 18: Difesa superiore**\n\nAll'inizio del suo turno, il monaco può spendere 3 punti concentrazione per rafforzare se stesso contro i danni per 1 minuto o finché non è incapacitato. In quell'intervallo di tempo, ottiene resistenza a tutti i danni tranne a quelli da Forza.\n\n**Livello 19: Dono epico**\n\nIl personaggio ottiene un Dono epico (vedi \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. È consigliato il Dono dell'offensiva irresistibile.\n\n**Livello 20: Corpo e mente**\n\nLa mente e il corpo del monaco hanno raggiunto nuove vette. I punteggi di Destrezza e Saggezza aumentano di 4, fino a un massimo di 25.",
+    "en": "Becoming a Monk …\n\n**As a Level 1 Character**\n\n• Gain all the traits in the Core Monk Traits table.\n• Gain the Monk’s level 1 features, which are listed in the Monk Features table.\n\n**As a Multiclass Character**\n\n• Gain the Hit Point Die trait from the Core Monk Traits table.\n\n• Gain the Monk’s level 1 features, which are listed in the Monk Features table.\n\n**Monk Class Features**\n\nAs a Monk, you gain the following class features when you reach the specified Monk levels. These features are listed in the Monk Features table.\n\n**Level 1: Martial Arts**\n\nYour practice of martial arts gives you mastery of combat styles that use your Unarmed Strike and Monk weapons, which are the following:\n\n• Simple Melee weapons\n• Martial Melee weapons that have the Light property\n\nYou gain the following benefits while you are unarmed or wielding only Monk weapons and you aren’t wearing armor or wielding a Shield.\n\n**Bonus Unarmed Strike.** You can make an Unarmed Strike as a Bonus Action.\n\n**Martial Arts Die.** You can roll 1d6 in place of the normal damage of your Unarmed Strike or Monk weapons. This die changes as you gain Monk levels, as shown in the Martial Arts column of the Monk Features table.\n\n**Dexterous Attacks.** You can use your Dexterity modifier instead of your Strength modifier for the attack and damage rolls of your Unarmed Strikes and Monk weapons. In addition, when you use the Grapple or Shove option of your Unarmed Strike, you can use your Dexterity modifier instead of your Strength modifier to determine the save DC.\n\n**Level 1: Unarmored Defense**\n\nWhile you aren’t wearing armor or wielding a Shield, your base Armor Class equals 10 plus your Dexterity and Wisdom modifiers.\n\n**Level 2: Monk’s Focus**\n\nYour focus and martial training allow you to harness a well of extraordinary energy within yourself. This energy is represented by Focus Points. Your Monk level determines the number of points you have, as shown in the Focus Points column of the Monk Features table.\n\nYou can expend these points to enhance or fuel certain Monk features. You start knowing three such features: Flurry of Blows, Patient Defense, and Step of the Wind, each of which is detailed below.\n\nWhen you expend a Focus Point, it is unavailable until you finish a Short or Long Rest, at the end of which you regain all your expended points.\n\nSome features that use Focus Points require your target to make a saving throw. The save DC equals 8 plus your Wisdom modifier and Proficiency Bonus.\n\n**Flurry of Blows.** You can expend 1 Focus Point to make two Unarmed Strikes as a Bonus Action.\n\n**Patient Defense.** You can take the Disengage action as a Bonus Action. Alternatively, you can expend 1 Focus Point to take both the Disengage and the Dodge actions as a Bonus Action.\n\n**Step of the Wind.** You can take the Dash action as a Bonus Action. Alternatively, you can expend 1 Focus Point to take both the Disengage and Dash actions as a Bonus Action, and your jump distance is doubled for the turn.\n\n**Level 2: Unarmored Movement**\n\nYour speed increases by 10 feet while you aren’t wearing armor or wielding a Shield. This bonus increases when you reach certain Monk levels, as shown on the Monk Features table.\n\n**Level 2: Uncanny Metabolism**\n\nWhen you roll Initiative, you can regain all expended Focus Points. When you do so, roll your Martial Arts die, and regain a number of Hit Points equal to your Monk level plus the number rolled.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest.\n\n**Level 3: Deflect Attacks**\n\nWhen an attack roll hits you and its damage includes Bludgeoning, Piercing, or Slashing damage, you can take a Reaction to reduce the attack’s total damage against you. The reduction equals 1d10 plus your Dexterity modifier and Monk level.\n\nIf you reduce the damage to 0, you can expend 1 Focus Point to redirect some of the attack’s force. If you do so, choose a creature you can see within 5 feet of yourself if the attack was a melee attack or a creature you can see within 60 feet of yourself that isn’t behind Total Cover if the attack was a ranged attack. That creature must succeed on a Dexterity saving throw or take damage equal to two rolls of your Martial Arts die plus your Dexterity modifier. The damage is the same type dealt by the attack.\n\n**Level 3: Monk Subclass**\n\nYou gain a Monk subclass of your choice. The Warrior of the Open Hand subclass is detailed after this class’s description. A subclass is a specialization that grants you features at certain Monk levels. For the rest of your career, you gain each of your subclass’s features that are of your Monk level or lower.\n\n**Level 4: Ability Score Improvement**\n\nYou gain the Ability Score Improvement feat (see “Feats”) or another feat of your choice for which you qualify. You gain this feature again at Monk levels 8, 12, and 16.\n\n**Level 4: Slow Fall**\n\nYou can take a Reaction when you fall to reduce any damage you take from the fall by an amount equal to five times your Monk level.\n\n**Level 5: Extra Attack**\n\nYou can attack twice instead of once whenever you take the Attack action on your turn.\n\n**Level 5: Stunning Strike**\n\nOnce per turn when you hit a creature with a Monk weapon or an Unarmed Strike, you can expend 1 Focus Point to attempt a stunning strike. The target must make a Constitution saving throw. On a failed save, the target has the Stunned condition until the start of your next turn. On a successful save, the target’s Speed is halved until the start of your next turn, and the next attack roll made against the target before then has Advantage.\n\n**Level 6: Empowered Strikes**\n\nWhenever you deal damage with your Unarmed Strike, it can deal your choice of Force damage or its normal damage type.\n\n**Level 7: Evasion**\n\nWhen you’re subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw and only half damage if you fail.\n\nYou don’t benefit from this feature if you have the Incapacitated condition.\n\n**Level 9: Acrobatic Movement**\n\nWhile you aren’t wearing armor or wielding a Shield, you gain the ability to move along vertical surfaces and across liquids on your turn without falling during the movement.\n\n**Level 10: Heightened Focus**\n\nYour Flurry of Blows, Patient Defense, and Step of the Wind gain the following benefits.\n\n**Flurry of Blows.** You can expend 1 Focus Point to use Flurry of Blows and make three Unarmed Strikes with it instead of two.\n\n**Patient Defense.** When you expend a Focus Point to use Patient Defense, you gain a number of Temporary Hit Points equal to two rolls of your Martial Arts die.\n\n**Step of the Wind.** When you expend a Focus Point to use Step of the Wind, you can choose a willing creature within 5 feet of yourself that is Large or smaller. You move the creature with you until the end of your turn. The creature’s movement doesn’t provoke Opportunity Attacks.\n\n**Level 10: Self-Restoration**\n\nThrough sheer force of will, you can remove one of the following conditions from yourself at the end of each of your turns: Charmed, Frightened, or Poisoned.\n\nIn addition, forgoing food and drink doesn’t give you levels of Exhaustion.\n\n**Level 13: Deflect Energy**\n\nYou can now use your Deflect Attacks feature against attacks that deal any damage type, not just Bludgeoning, Piercing, or Slashing.\n\n**Level 14: Disciplined Survivor**\n\nYour physical and mental discipline grant you proficiency in all saving throws.\n\nAdditionally, whenever you make a saving throw and fail, you can expend 1 Focus Point to reroll it, and you must use the new roll.\n\n**Level 15: Perfect Focus**\n\nWhen you roll Initiative and don’t use Uncanny Metabolism, you regain expended Focus Points until you have 4 if you have 3 or fewer.\n\n**Level 18: Superior Defense**\n\nAt the start of your turn, you can expend 3 Focus Points to bolster yourself against harm for 1 minute or until you have the Incapacitated condition. During that time, you have Resistance to all damage except Force damage.\n\n**Level 19: Epic Boon**\n\nYou gain an Epic Boon feat (see “Feats”) or another feat of your choice for which you qualify. Boon of Irresistible Offense is recommended.\n\n**Level 20: Body and Mind**\n\nYou have developed your body and mind to new heights. Your Dexterity and Wisdom scores increase by 4, to a maximum of 25."
+   },
+   "links": [
+    "AST002",
+    "AST005",
+    "AST001",
+    "ABL001",
+    "ABL004",
+    "ABL018",
+    "ABL010",
+    "ABL016",
+    "ABL005",
+    "WPN005",
+    "WPN008",
     "OBJ031"
    ]
   }

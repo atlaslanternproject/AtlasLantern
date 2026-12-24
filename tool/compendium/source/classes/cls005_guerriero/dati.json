@@ -1,0 +1,420 @@
+{
+ "id": "CLS005",
+ "slug": "class.fighter",
+ "type": "class",
+ "source": "srd52",
+ "data": {
+  "hitDie": 10,
+  "primary": {
+   "any": [
+    "AST001",
+    "AST002"
+   ]
+  },
+  "saves": [
+   "AST001",
+   "AST003"
+  ],
+  "skills": {
+   "count": 2,
+   "from": [
+    "ABL001",
+    "ABL002",
+    "ABL004",
+    "ABL018",
+    "ABL010",
+    "ABL008",
+    "ABL014",
+    "ABL013",
+    "ABL017"
+   ]
+  },
+  "weapons": [
+   "simple",
+   "martial"
+  ],
+  "armor": [
+   "light",
+   "medium",
+   "heavy",
+   "shields"
+  ],
+  "equipment": {
+   "a": {
+    "items": [
+     {
+      "id": "ARM010",
+      "count": 1
+     },
+     {
+      "id": "WPN029",
+      "count": 1
+     },
+     {
+      "id": "WPN024",
+      "count": 1
+     },
+     {
+      "id": "WPN004",
+      "count": 8
+     },
+     {
+      "id": "OBJ029",
+      "count": 1
+     }
+    ],
+    "gp": 4
+   },
+   "b": {
+    "items": [
+     {
+      "id": "ARM003",
+      "count": 1
+     },
+     {
+      "id": "WPN026",
+      "count": 1
+     },
+     {
+      "id": "WPN027",
+      "count": 1
+     },
+     {
+      "id": "WPN033",
+      "count": 1
+     },
+     {
+      "id": "OBJ058",
+      "count": 20
+     },
+     {
+      "id": "OBJ036",
+      "count": 1
+     },
+     {
+      "id": "OBJ029",
+      "count": 1
+     }
+    ],
+    "gp": 11
+   },
+   "c": {
+    "items": [],
+    "gp": 155
+   }
+  },
+  "subclassLevel": 3,
+  "features": [
+   {
+    "code": "fightingStyle",
+    "level": 1,
+    "name": {
+     "it": "Stile di combattimento",
+     "en": "Fighting Style"
+    }
+   },
+   {
+    "code": "secondWind",
+    "level": 1,
+    "name": {
+     "it": "Recuperare energie",
+     "en": "Second Wind"
+    }
+   },
+   {
+    "code": "weaponMastery",
+    "level": 1,
+    "name": {
+     "it": "Padronanza d'armi",
+     "en": "Weapon Mastery"
+    }
+   },
+   {
+    "code": "actionSurge",
+    "level": 2,
+    "name": {
+     "it": "Azione impetuosa (un utilizzo)",
+     "en": "Action Surge (one use)"
+    }
+   },
+   {
+    "code": "tacticalMind",
+    "level": 2,
+    "name": {
+     "it": "Mente tattica",
+     "en": "Tactical Mind"
+    }
+   },
+   {
+    "code": "fighterSubclass",
+    "level": 3,
+    "name": {
+     "it": "Sottoclasse del guerriero",
+     "en": "Fighter Subclass"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 4,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "extraAttack",
+    "level": 5,
+    "name": {
+     "it": "Attacco extra",
+     "en": "Extra Attack"
+    }
+   },
+   {
+    "code": "tacticalShift",
+    "level": 5,
+    "name": {
+     "it": "Spostamento tattico",
+     "en": "Tactical Shift"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 6,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 7,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 8,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "indomitable",
+    "level": 9,
+    "name": {
+     "it": "Indomabile (un utilizzo)",
+     "en": "Indomitable (one use)"
+    }
+   },
+   {
+    "code": "tacticalMaster",
+    "level": 9,
+    "name": {
+     "it": "Signore delle tattiche",
+     "en": "Tactical Master"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 10,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "twoExtraAttacks",
+    "level": 11,
+    "name": {
+     "it": "Due attacchi extra",
+     "en": "Two Extra Attacks"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 12,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "indomitable",
+    "level": 13,
+    "name": {
+     "it": "Indomabile (due utilizzi)",
+     "en": "Indomitable (two uses)"
+    }
+   },
+   {
+    "code": "studiedAttacks",
+    "level": 13,
+    "name": {
+     "it": "Attacchi studiati",
+     "en": "Studied Attacks"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 14,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 15,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 16,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "actionSurge",
+    "level": 17,
+    "name": {
+     "it": "Azione impetuosa (due utilizzi)",
+     "en": "Action Surge (two uses)"
+    }
+   },
+   {
+    "code": "indomitable",
+    "level": 17,
+    "name": {
+     "it": "Indomabile (tre utilizzi)",
+     "en": "Indomitable (three uses)"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 18,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "epicBoon",
+    "level": 19,
+    "name": {
+     "it": "Dono epico",
+     "en": "Epic Boon"
+    }
+   },
+   {
+    "code": "threeExtraAttacks",
+    "level": 20,
+    "name": {
+     "it": "Tre attacchi extra",
+     "en": "Three Extra Attacks"
+    }
+   }
+  ],
+  "columns": [
+   {
+    "code": "secondWind",
+    "name": {
+     "it": "Recuperare energie",
+     "en": "Second Wind"
+    },
+    "values": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   },
+   {
+    "code": "weaponMastery",
+    "name": {
+     "it": "Padronanza d'armi",
+     "en": "Weapon Mastery"
+    },
+    "values": [
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  ],
+  "choices": [
+   {
+    "feature": "fightingStyle",
+    "level": 1,
+    "count": 1,
+    "featCategory": "fightingStyle",
+    "options": []
+   }
+  ]
+ },
+ "links": [
+  "AST001",
+  "AST002",
+  "AST003",
+  "ABL001",
+  "ABL002",
+  "ABL004",
+  "ABL018",
+  "ABL010",
+  "ABL008",
+  "ABL014",
+  "ABL013",
+  "ABL017",
+  "ARM010",
+  "WPN029",
+  "WPN024",
+  "WPN004",
+  "OBJ029",
+  "ARM003",
+  "WPN026",
+  "WPN027",
+  "WPN033",
+  "OBJ058",
+  "OBJ036"
+ ]
+}

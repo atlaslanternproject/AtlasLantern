@@ -26,7 +26,8 @@ const String _none = '—';
   final maxSlot = sc == null || pact ? 0 : sc.slots!.map((r) => r.length).fold(0, (a, b) => b > a ? b : a);
   String cell(Object? v, String? unit) => switch (v) {
         null => _none,
-        final num n when unit == 'feet' => formats.length(n.toDouble()),
+        // Colonna in piedi (Movimento senza armatura del Monaco): è un aumento, "+3 m" / "+10 ft".
+        final num n when unit == 'feet' => '+${formats.length(n.toDouble())}',
         final v => '$v',
       };
   String count(int n) => n == 0 ? _none : '$n';

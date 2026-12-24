@@ -6976,6 +6976,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The classes are in the compendium but still have to be checked and approved one by one. Until then only reviewers see them, in Review. After that everyone sees them, guests and offline included.'**
   String get faqA63;
+
+  /// No description provided for @compClassFeatChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'a {category} of your choice'**
+  String compClassFeatChoice(String category);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

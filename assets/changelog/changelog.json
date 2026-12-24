@@ -2,6 +2,19 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.95.0",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Compendio: altre 4 classi dell'SRD 5.2.1 (Guerriero, Ladro, Mago, Monaco), ancora da approvare: per ora si vedono solo in Revisione.",
+        "Scheda di una classe: la tabella dei livelli ora sta subito dopo i dati, prima del testo; le scelte dei privilegi (Stile di combattimento, Colpo astuto…) sono righe della scheda."
+      ],
+      "en": [
+        "Compendium: 4 more SRD 5.2.1 classes (Fighter, Rogue, Wizard, Monk), still to be approved: for now they only show in Review.",
+        "Class page: the level table now sits right after the data, before the text; feature choices (Fighting Style, Cunning Strike…) are rows of the page."
+      ]
+    },
+    {
       "version": "0.94.0",
       "date": "2026-12-24",
       "lucien": false,

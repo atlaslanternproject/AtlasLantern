@@ -12,7 +12,7 @@
 //   testo SRD (solo tabella): niente riquadro del testo.
 // - 24/12/2026: sotto un incantesimo con dati di tiro, "Tira dalla carta" (spell/spell_roll_section.dart).
 // - 24/12/2026: testo con tabelle vere (entry_text.dart, componente comune AtlasTable).
-// - 24/12/2026: sotto una classe la tabella dei livelli 1–20 (class_level_table.dart).
+// - 24/12/2026: per una classe la tabella dei livelli 1–20 tra i dati e il testo (class_level_table.dart).
 // Colori, spazi e caratteri dai token del tema.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -95,6 +95,8 @@ class EntryView extends ConsumerWidget {
             ])),
         ]),
       ),
+      // Classi: la tabella dei livelli subito dopo i dati, prima del testo lungo.
+      if (e.type == 'class') ClassLevelTable(data: e.data),
       if (!noText) const SizedBox(height: AtlasSpacing.md),
       if (!noText)
       AtlasCard(
@@ -120,7 +122,6 @@ class EntryView extends ConsumerWidget {
         ]),
       ),
       if (e.type == 'spell') SpellRollSection(spell: e),
-      if (e.type == 'class') ClassLevelTable(data: e.data),
     ]);
   }
 }

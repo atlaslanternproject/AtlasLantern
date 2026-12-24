@@ -13,7 +13,8 @@
 //   subclassLevel 3 (REG024)
 //   features      [{code, level, name: {it, en}}]  un elemento per privilegio e livello
 //   columns       [{code, name: {it, en}, unit?: "feet", values: [20 valori]}]  (null = "—")
-//   choices       [{feature, level, count, options: [{code, name: {it, en}, prerequisite?: {…}}]}]
+//   choices       [{feature, level, count, featCategory?, options: [{code, name: {it, en}, prerequisite?: {…}}]}]
+//                 featCategory = un talento di quella categoria (es. "fightingStyle"), opzioni vuote
 //                 scelte dei privilegi (Ordine divino, Colpo brutale…), nomi delle opzioni dall'SRD
 //   spellcasting  {ability: AST…, kind: "full" | "half" | "pact", cantrips?: [20], prepared: [20],
 //                  slots?: [[slot per livello di incantesimo] × 20], pactSlots?: [20], slotLevel?: [20]}
@@ -67,11 +68,14 @@ class ClassOption {
 
 /// Una scelta di un privilegio: [count] opzioni a scelta tra [options] dal livello [level].
 class ClassChoice {
-  const ClassChoice(this.feature, this.level, this.count, this.options);
+  const ClassChoice(this.feature, this.level, this.count, this.options, {this.featCategory});
   final String feature;
   final int level;
   final int count;
   final List<ClassOption> options;
+
+  /// Categoria di talenti tra cui scegliere (es. "fightingStyle"), null se le opzioni sono elencate.
+  final String? featCategory;
 }
 
 enum CasterKind { full, half, pact }
@@ -135,7 +139,7 @@ class ClassData {
           ClassChoice('${ch['feature']}', (ch['level']! as num).toInt(), (ch['count']! as num).toInt(), [
             for (final o in (ch['options']! as List).cast<Map>())
               ClassOption('${o['code']}', names(o['name']), prerequisite: (o['prerequisite'] as Map?)?.cast<String, Object?>()),
-          ]),
+          ], featCategory: ch['featCategory'] as String?),
       ],
       spellcasting: sc == null
           ? null

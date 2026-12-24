@@ -2066,6 +2066,14 @@ Valutazione: il tipo `class` esisteva solo come categoria vuota (CLS001); nuovo 
 - **Solo testo** (non entrano nello schema, restano nel testo della voce): Forma selvatica (forme conosciute, regole durante il mutamento, tabella Forme bestiali), effetti dell'Ira, Difesa senza armatura, uso dell'Ispirazione bardica, Scacciare non morti e Scintilla divina, Intervento divino, Arcidruido.
 - Test: `test/rules/classi/` (dati su tutti i 20 livelli, REG066, REG067), `test/rules/punti_ferita/reg065_punti_ferita_livello_test.dart`, `test/compendium/class_view_test.dart`. FAQ 63.
 
+## Classi, gruppo 2 (Guerriero, Ladro, Mago, Monaco) — branch `tappa-classi` — v0.95.0+135
+Valutazione: stessi moduli del gruppo 1 (dati, regole REG065–067, scheda, tabella), nessun modulo nuovo; le scelte dei privilegi accettano anche "un talento di una categoria" (`featCategory`); test dei 20 livelli estesi.
+- **Dati**: Guerriero (Recuperare energie, Padronanza d'armi, equipaggiamento A/B/C), Ladro (Attacco furtivo, Arnesi da scasso), Mago (Libro degli incantesimi per nome, focus arcano), Monaco (Arti marziali, Punti concentrazione, Movimento senza armatura in piedi/metri con il "+").
+- **Scelte come dati**: Stile di combattimento (un talento Stile di combattimento: i 4 talenti esistono già), Colpo astuto (Veleno, Inciampo, Ritirata), Colpi subdoli (Confusione, Atterramento, Rabbuio).
+- **Testi ripuliti**: tolti frammenti di tabelle finiti nel testo (Guerriero IT/EN, Ladro IT, Mago EN, Monaco IT/EN); ricomposto il riquadro "Ampliare e sostituire un libro degli incantesimi" del Mago (in inglese spezzava il 3° livello). Nessuna parola SRD cambiata.
+- **Scheda**: la tabella dei livelli ora sta tra i dati e il testo (prima era sotto un testo molto lungo).
+- **Solo testo**: Arti marziali (benefici), Recuperare energie, Azione impetuosa, Indomabile, Gergo dei ladri, Libro degli incantesimi (copiare incantesimi), Recupero arcano, Padronanza degli incantesimi, Incantesimi personali, i benefici dei Punti concentrazione.
+
 ## Prove da fare (v0.91.1 e v0.92.0, modalità sviluppatore accesa)
 1. Raggio rovente allo slot 2: tre caselle "Dardo o raggio 1, 2, 3"; tocca solo la 2 → nel risultato solo quel raggio ha "critico" e il doppio dei dadi.
 2. Sortilegio: c'è l'interruttore "Colpo critico" e funziona. Palla di fuoco e Dardo incantato non ce l'hanno.
