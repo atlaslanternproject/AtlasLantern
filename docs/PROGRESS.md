@@ -2055,6 +2055,7 @@ Valutazione: non esisteva nessun componente per le tabelle (il testo si mostrava
 - **8 tabelle ricomposte** (IT e EN, confrontate con l'SRD 5.2.1): titolo sopra la tabella, intestazioni giuste, righe intere, tabelle diverse separate. Parole e numeri invariati (controllato parola per parola); ricomposto "Visto occa - sionalmente"; tolte le intestazioni ripetute dal cambio pagina in Spruzzo prismatico (EN) e Muro prismatico (IT). Teletrasporto 5 colonne, Scrutare 2 tabelle, Controllare tempo atmosferico 3, Muro prismatico 7 strati. Restano approvate.
 - **Controllo dei pacchetti**: segnala separatore mancante e righe con un numero di celle diverso dall'intestazione.
 - Test: `test/core/atlas_table_test.dart`, `test/compendium/text_blocks_test.dart`, `test/compendium/entry_tables_test.dart` (le 13 voci con tabelle a 320 px con testo 100% e 200%, a 1280 px, scuro e chiaro, IT e EN). FAQ 62.
+- Pubblicata su Hosting il 24/12/2026: prova in Chrome senza rete 30/30, sito vero da ospite 27 OK, 0 NO. Foto dal sito vero in `risorse/verifica_q11/tabelle/` (Tiefling: scorrimento con prima colonna ferma sul telefono; Teletrasporto: riquadri sul telefono a 390 px; tabelle intere sul computer).
 
 ## Prove da fare (v0.91.1 e v0.92.0, modalità sviluppatore accesa)
 1. Raggio rovente allo slot 2: tre caselle "Dardo o raggio 1, 2, 3"; tocca solo la 2 → nel risultato solo quel raggio ha "critico" e il doppio dei dadi.
