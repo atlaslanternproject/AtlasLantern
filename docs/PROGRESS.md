@@ -1731,3 +1731,17 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
   - **Nota per il futuro**: la modalità campagna avrà una **navigazione a parte**, da progettare con la sua tappa.
 - **Foto da telefono**: 40 pagine × tema scuro e chiaro = 80 foto in `risorse\verifica_barra` (fuori dal repository). La barra c'è in tutte. Nei test il dado 3D e la lista del gruppo restano vuoti (servono il browser e Firestore): è atteso.
 - **FAQ 58**: "Quando compare la guida di Lucien?". FAQ 28 corretta ("Salta" ora vale per sempre).
+- **Controlli**: `flutter analyze` pulito, `flutter test` 753 superati (Lucien compresa), compendio `--check` superato, `git diff --check` pulito.
+- **Pubblicata su Hosting** il 24/12/2026, dopo la prova in Chrome sul computer (26/26 + 7). Controllo sul sito vero 25/25:
+  - versione 0.89.0+127;
+  - da ospite Biblioteca 339/182/134, Talenti 17 e Background 4 visibili e apribili;
+  - nei pacchetti pubblicati solo voci `srd52` (nessun contenuto privato); senza rete tutto a posto.
+- **Prove da fare**:
+  1. Accedi con il tuo account: la guida di Lucien NON compare (l'avevi già vista). Se compare una volta, tocca "Salta": non deve tornare più.
+  2. Esci e rientra, poi ricarica il sito: la guida non torna.
+  3. Torre > Informazioni > "Guida di Lucien": si riapre. Il "?" della Biblioteca riapre la sua guida.
+  4. Sul telefono apri una carta della Biblioteca, la scheda di un personaggio e Torre > Gameplay > "Scegli il dado": la barra in basso c'è sempre, con la voce giusta accesa.
+  5. Da una sottopagina tocca "Mappa" nella barra: torni alla Mappa. Il tasto Indietro funziona come prima.
+  6. Apri un campo di testo (es. Cerca): la tastiera non copre il campo.
+  7. Da ospite: Biblioteca con Talenti 17 e Background 4; apri "Abile" e "Soldato".
+  8. Al primo avvio della v0.89.0 Lucien presenta le Novità una volta; alla prossima correzione (es. 0.89.1) nessun fumetto.
