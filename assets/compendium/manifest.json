@@ -44,9 +44,9 @@
   },
   "spell_actions": {
    "file": "spell_actions_srd.json",
-   "version": 2,
-   "sha256": "c3a1467417fdad7d13d9a583c01d2ed9ca55ec3b1d9ae7e86b5eb188104c805f",
-   "entries": 45
+   "version": 3,
+   "sha256": "45df47c7bf455a7c44c7fb3c6a7ec05b50f0ed223b7a1183787d78111ba594b8",
+   "entries": 80
   },
   "spells": {
    "file": "spells_srd.json",

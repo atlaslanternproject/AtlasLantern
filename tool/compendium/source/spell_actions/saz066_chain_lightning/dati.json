@@ -1,0 +1,22 @@
+{
+ "id": "SAZ066",
+ "slug": "spell_action.chain_lightning",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL276",
+  "batch": 3,
+  "save": "AST002",
+  "onSave": "half",
+  "rolls": [
+   {
+    "dice": "10d8",
+    "kind": "damage",
+    "damage": "DMG006"
+   }
+  ]
+ },
+ "links": [
+  "SPL276"
+ ]
+}

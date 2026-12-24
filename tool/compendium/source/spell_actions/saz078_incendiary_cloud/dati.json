@@ -1,0 +1,23 @@
+{
+ "id": "SAZ078",
+ "slug": "spell_action.incendiary_cloud",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL335",
+  "batch": 3,
+  "save": "AST002",
+  "onSave": "half",
+  "rolls": [
+   {
+    "dice": "10d8",
+    "kind": "damage",
+    "damage": "DMG004",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL335"
+ ]
+}

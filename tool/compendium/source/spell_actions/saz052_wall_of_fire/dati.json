@@ -1,0 +1,32 @@
+{
+ "id": "SAZ052",
+ "slug": "spell_action.wall_of_fire",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL202",
+  "batch": 3,
+  "save": "AST002",
+  "onSave": "half",
+  "upcast": {
+   "from": 4,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "5d8",
+    "kind": "damage",
+    "damage": "DMG004",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL202"
+ ]
+}

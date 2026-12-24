@@ -1,0 +1,23 @@
+{
+ "id": "SAZ074",
+ "slug": "spell_action.arcane_sword",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL319",
+  "batch": 3,
+  "attack": "melee",
+  "rolls": [
+   {
+    "dice": "4d12",
+    "kind": "damage",
+    "damage": "DMG005",
+    "addMod": true,
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL319"
+ ]
+}

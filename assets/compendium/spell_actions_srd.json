@@ -1,7 +1,7 @@
 {
  "pack": "spell_actions",
  "source": "srd52",
- "version": 2,
+ "version": 3,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -1705,6 +1705,1326 @@
    "text": {},
    "links": [
     "SPL160"
+   ]
+  },
+  {
+   "id": "SAZ046",
+   "slug": "spell_action.mass_healing_word",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Parola guaritrice di massa",
+    "en": "Mass Healing Word"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL165",
+    "batch": 3,
+    "upcast": {
+     "from": 3,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d4"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "2d4",
+      "kind": "heal",
+      "addMod": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL165"
+   ]
+  },
+  {
+   "id": "SAZ047",
+   "slug": "spell_action.bestow_curse",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Scagliare maledizione",
+    "en": "Bestow Curse"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL174",
+    "batch": 3,
+    "save": "AST005",
+    "onSave": "none",
+    "rolls": [
+     {
+      "dice": "1d8",
+      "kind": "damage",
+      "damage": "DMG007",
+      "perTurn": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL174"
+   ]
+  },
+  {
+   "id": "SAZ048",
+   "slug": "spell_action.vampiric_touch",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Tocco del vampiro",
+    "en": "Vampiric Touch"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL176",
+    "batch": 3,
+    "attack": "melee",
+    "upcast": {
+     "from": 3,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d6"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "3d6",
+      "kind": "damage",
+      "damage": "DMG007",
+      "perTurn": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL176"
+   ]
+  },
+  {
+   "id": "SAZ049",
+   "slug": "spell_action.phantasmal_killer",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Allucinazione mortale",
+    "en": "Phantasmal Killer"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL180",
+    "batch": 3,
+    "save": "AST005",
+    "onSave": "half",
+    "upcast": {
+     "from": 4,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d10"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "4d10",
+      "kind": "damage",
+      "damage": "DMG010",
+      "perTurn": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL180"
+   ]
+  },
+  {
+   "id": "SAZ050",
+   "slug": "spell_action.conjure_woodland_beings",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Evoca creature boschive",
+    "en": "Conjure Woodland Beings"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL190",
+    "batch": 3,
+    "save": "AST005",
+    "onSave": "half",
+    "upcast": {
+     "from": 4,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d8"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "5d8",
+      "kind": "damage",
+      "damage": "DMG005",
+      "perTurn": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL190"
+   ]
+  },
+  {
+   "id": "SAZ051",
+   "slug": "spell_action.blight",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Inaridire",
+    "en": "Blight"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL195",
+    "batch": 3,
+    "save": "AST003",
+    "onSave": "half",
+    "upcast": {
+     "from": 4,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d8"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "8d8",
+      "kind": "damage",
+      "damage": "DMG007"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL195"
+   ]
+  },
+  {
+   "id": "SAZ052",
+   "slug": "spell_action.wall_of_fire",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Muro di fuoco",
+    "en": "Wall of Fire"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL202",
+    "batch": 3,
+    "save": "AST002",
+    "onSave": "half",
+    "upcast": {
+     "from": 4,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d8"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "5d8",
+      "kind": "damage",
+      "damage": "DMG004",
+      "perTurn": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL202"
+   ]
+  },
+  {
+   "id": "SAZ053",
+   "slug": "spell_action.dimension_door",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Porta dimensionale",
+    "en": "Dimension Door"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL205",
+    "batch": 3,
+    "rolls": [
+     {
+      "dice": "4d6",
+      "kind": "damage",
+      "damage": "DMG005"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL205"
+   ]
+  },
+  {
+   "id": "SAZ054",
+   "slug": "spell_action.faithful_hound",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Segugio fedele",
+    "en": "Faithful Hound"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL215",
+    "batch": 3,
+    "save": "AST002",
+    "onSave": "none",
+    "rolls": [
+     {
+      "dice": "4d8",
+      "kind": "damage",
+      "damage": "DMG005",
+      "perTurn": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL215"
+   ]
+  },
+  {
+   "id": "SAZ055",
+   "slug": "spell_action.ice_storm",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Tempesta di ghiaccio",
+    "en": "Ice Storm"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL218",
+    "batch": 3,
+    "save": "AST002",
+    "onSave": "half",
+    "upcast": {
+     "from": 4,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d10"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "2d10",
+      "kind": "damage",
+      "damage": "DMG002"
+     },
+     {
+      "dice": "4d6",
+      "kind": "damage",
+      "damage": "DMG003"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL218"
+   ]
+  },
+  {
+   "id": "SAZ056",
+   "slug": "spell_action.black_tentacles",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Tentacoli neri",
+    "en": "Black Tentacles"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL219",
+    "batch": 3,
+    "save": "AST001",
+    "onSave": "none",
+    "rolls": [
+     {
+      "dice": "3d6",
+      "kind": "damage",
+      "damage": "DMG002",
+      "perTurn": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL219"
+   ]
+  },
+  {
+   "id": "SAZ057",
+   "slug": "spell_action.cone_of_cold",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Cono di freddo",
+    "en": "Cone of Cold"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL228",
+    "batch": 3,
+    "save": "AST003",
+    "onSave": "half",
+    "upcast": {
+     "from": 5,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d8"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "8d8",
+      "kind": "damage",
+      "damage": "DMG003"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL228"
+   ]
+  },
+  {
+   "id": "SAZ058",
+   "slug": "spell_action.contagion",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Contagio",
+    "en": "Contagion"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL230",
+    "batch": 3,
+    "save": "AST003",
+    "onSave": "none",
+    "rolls": [
+     {
+      "dice": "11d8",
+      "kind": "damage",
+      "damage": "DMG007",
+      "perTurn": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL230"
+   ]
+  },
+  {
+   "id": "SAZ059",
+   "slug": "spell_action.geas",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Costrizione",
+    "en": "Geas"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL232",
+    "batch": 3,
+    "save": "AST005",
+    "onSave": "none",
+    "rolls": [
+     {
+      "dice": "5d10",
+      "kind": "damage",
+      "damage": "DMG010"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL232"
+   ]
+  },
+  {
+   "id": "SAZ060",
+   "slug": "spell_action.mass_cure_wounds",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Cura ferite di massa",
+    "en": "Mass Cure Wounds"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL234",
+    "batch": 3,
+    "upcast": {
+     "from": 5,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d8"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "5d8",
+      "kind": "heal",
+      "addMod": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL234"
+   ]
+  },
+  {
+   "id": "SAZ061",
+   "slug": "spell_action.cloudkill",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Nube mortale",
+    "en": "Cloudkill"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL248",
+    "batch": 3,
+    "save": "AST003",
+    "onSave": "half",
+    "upcast": {
+     "from": 5,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d8"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "5d8",
+      "kind": "damage",
+      "damage": "DMG009",
+      "perTurn": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL248"
+   ]
+  },
+  {
+   "id": "SAZ062",
+   "slug": "spell_action.insect_plague",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Piaga degli insetti",
+    "en": "Insect Plague"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL251",
+    "batch": 3,
+    "save": "AST003",
+    "onSave": "half",
+    "upcast": {
+     "from": 5,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d10"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "4d10",
+      "kind": "damage",
+      "damage": "DMG008",
+      "perTurn": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL251"
+   ]
+  },
+  {
+   "id": "SAZ063",
+   "slug": "spell_action.dream",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Sogno",
+    "en": "Dream"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL264",
+    "batch": 3,
+    "save": "AST005",
+    "onSave": "none",
+    "rolls": [
+     {
+      "dice": "3d6",
+      "kind": "damage",
+      "damage": "DMG010"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL264"
+   ]
+  },
+  {
+   "id": "SAZ064",
+   "slug": "spell_action.sunbeam",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Bagliore solare",
+    "en": "Sunbeam"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL270",
+    "batch": 3,
+    "save": "AST003",
+    "onSave": "half",
+    "rolls": [
+     {
+      "dice": "6d8",
+      "kind": "damage",
+      "damage": "DMG011"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL270"
+   ]
+  },
+  {
+   "id": "SAZ065",
+   "slug": "spell_action.blade_barrier",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Barriera di lame",
+    "en": "Blade Barrier"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL272",
+    "batch": 3,
+    "save": "AST002",
+    "onSave": "half",
+    "rolls": [
+     {
+      "dice": "6d10",
+      "kind": "damage",
+      "damage": "DMG005"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL272"
+   ]
+  },
+  {
+   "id": "SAZ066",
+   "slug": "spell_action.chain_lightning",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Catena di fulmini",
+    "en": "Chain Lightning"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL276",
+    "batch": 3,
+    "save": "AST002",
+    "onSave": "half",
+    "rolls": [
+     {
+      "dice": "10d8",
+      "kind": "damage",
+      "damage": "DMG006"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL276"
+   ]
+  },
+  {
+   "id": "SAZ067",
+   "slug": "spell_action.circle_of_death",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Cerchio di morte",
+    "en": "Circle of Death"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL277",
+    "batch": 3,
+    "save": "AST003",
+    "onSave": "half",
+    "upcast": {
+     "from": 6,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "2d8"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "8d8",
+      "kind": "damage",
+      "damage": "DMG007"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL277"
+   ]
+  },
+  {
+   "id": "SAZ068",
+   "slug": "spell_action.disintegrate",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Disintegrazione",
+    "en": "Disintegrate"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL281",
+    "batch": 3,
+    "save": "AST002",
+    "onSave": "none",
+    "upcast": {
+     "from": 6,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "3d6"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "10d6+40",
+      "kind": "damage",
+      "damage": "DMG005"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL281"
+   ]
+  },
+  {
+   "id": "SAZ069",
+   "slug": "spell_action.conjure_fey",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Evoca folletto",
+    "en": "Conjure Fey"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL282",
+    "batch": 3,
+    "attack": "melee",
+    "upcast": {
+     "from": 6,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d12"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "3d12",
+      "kind": "damage",
+      "damage": "DMG010",
+      "addMod": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL282"
+   ]
+  },
+  {
+   "id": "SAZ070",
+   "slug": "spell_action.freezing_sphere",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Sfera congelante",
+    "en": "Freezing Sphere"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL297",
+    "batch": 3,
+    "save": "AST003",
+    "onSave": "half",
+    "upcast": {
+     "from": 6,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d6"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "10d6",
+      "kind": "damage",
+      "damage": "DMG003"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL297"
+   ]
+  },
+  {
+   "id": "SAZ071",
+   "slug": "spell_action.finger_of_death",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dito della morte",
+    "en": "Finger of Death"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL304",
+    "batch": 3,
+    "save": "AST003",
+    "onSave": "half",
+    "rolls": [
+     {
+      "dice": "7d8+30",
+      "kind": "damage",
+      "damage": "DMG007"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL304"
+   ]
+  },
+  {
+   "id": "SAZ072",
+   "slug": "spell_action.conjure_celestial",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Evoca celestiale",
+    "en": "Conjure Celestial"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL305",
+    "batch": 3,
+    "save": "AST002",
+    "onSave": "half",
+    "upcast": {
+     "from": 7,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d12"
+      },
+      {
+       "roll": 1,
+       "dice": "1d12"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "6d12",
+      "kind": "damage",
+      "damage": "DMG011",
+      "perTurn": true
+     },
+     {
+      "dice": "4d12",
+      "kind": "heal",
+      "addMod": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL305"
+   ]
+  },
+  {
+   "id": "SAZ073",
+   "slug": "spell_action.regenerate",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Rigenerazione",
+    "en": "Regenerate"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL316",
+    "batch": 3,
+    "rolls": [
+     {
+      "dice": "4d8+15",
+      "kind": "heal"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL316"
+   ]
+  },
+  {
+   "id": "SAZ074",
+   "slug": "spell_action.arcane_sword",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Spada arcana",
+    "en": "Arcane Sword"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL319",
+    "batch": 3,
+    "attack": "melee",
+    "rolls": [
+     {
+      "dice": "4d12",
+      "kind": "damage",
+      "damage": "DMG005",
+      "addMod": true,
+      "perTurn": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL319"
+   ]
+  },
+  {
+   "id": "SAZ075",
+   "slug": "spell_action.fire_storm",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Tempesta di fuoco",
+    "en": "Fire Storm"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL323",
+    "batch": 3,
+    "save": "AST002",
+    "onSave": "half",
+    "rolls": [
+     {
+      "dice": "7d10",
+      "kind": "damage",
+      "damage": "DMG004"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL323"
+   ]
+  },
+  {
+   "id": "SAZ076",
+   "slug": "spell_action.befuddlement",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Disorientare",
+    "en": "Befuddlement"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL329",
+    "batch": 3,
+    "save": "AST004",
+    "onSave": "half",
+    "rolls": [
+     {
+      "dice": "10d12",
+      "kind": "damage",
+      "damage": "DMG010"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL329"
+   ]
+  },
+  {
+   "id": "SAZ077",
+   "slug": "spell_action.sunburst",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Esplosione solare",
+    "en": "Sunburst"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL331",
+    "batch": 3,
+    "save": "AST003",
+    "onSave": "half",
+    "rolls": [
+     {
+      "dice": "12d6",
+      "kind": "damage",
+      "damage": "DMG011",
+      "perTurn": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL331"
+   ]
+  },
+  {
+   "id": "SAZ078",
+   "slug": "spell_action.incendiary_cloud",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Nube incendiaria",
+    "en": "Incendiary Cloud"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL335",
+    "batch": 3,
+    "save": "AST002",
+    "onSave": "half",
+    "rolls": [
+     {
+      "dice": "10d8",
+      "kind": "damage",
+      "damage": "DMG004",
+      "perTurn": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL335"
+   ]
+  },
+  {
+   "id": "SAZ079",
+   "slug": "spell_action.power_word_kill",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Parola del potere uccidere",
+    "en": "Power Word Kill"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL350",
+    "batch": 3,
+    "rolls": [
+     {
+      "dice": "12d12",
+      "kind": "damage",
+      "damage": "DMG010"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL350"
+   ]
+  },
+  {
+   "id": "SAZ080",
+   "slug": "spell_action.meteor_swarm",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Sciame di meteore",
+    "en": "Meteor Swarm"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL355",
+    "batch": 3,
+    "save": "AST002",
+    "onSave": "half",
+    "rolls": [
+     {
+      "dice": "20d6",
+      "kind": "damage",
+      "damage": "DMG004"
+     },
+     {
+      "dice": "20d6",
+      "kind": "damage",
+      "damage": "DMG002"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL355"
    ]
   }
  ]

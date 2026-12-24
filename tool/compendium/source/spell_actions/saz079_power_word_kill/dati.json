@@ -1,0 +1,20 @@
+{
+ "id": "SAZ079",
+ "slug": "spell_action.power_word_kill",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL350",
+  "batch": 3,
+  "rolls": [
+   {
+    "dice": "12d12",
+    "kind": "damage",
+    "damage": "DMG010"
+   }
+  ]
+ },
+ "links": [
+  "SPL350"
+ ]
+}

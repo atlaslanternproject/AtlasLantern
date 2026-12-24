@@ -1,0 +1,31 @@
+{
+ "id": "SAZ070",
+ "slug": "spell_action.freezing_sphere",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL297",
+  "batch": 3,
+  "save": "AST003",
+  "onSave": "half",
+  "upcast": {
+   "from": 6,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d6"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "10d6",
+    "kind": "damage",
+    "damage": "DMG003"
+   }
+  ]
+ },
+ "links": [
+  "SPL297"
+ ]
+}

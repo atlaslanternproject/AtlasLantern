@@ -1,0 +1,23 @@
+{
+ "id": "SAZ047",
+ "slug": "spell_action.bestow_curse",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL174",
+  "batch": 3,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": [
+   {
+    "dice": "1d8",
+    "kind": "damage",
+    "damage": "DMG007",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL174"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "SAZ056",
+ "slug": "spell_action.black_tentacles",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL219",
+  "batch": 3,
+  "save": "AST001",
+  "onSave": "none",
+  "rolls": [
+   {
+    "dice": "3d6",
+    "kind": "damage",
+    "damage": "DMG002",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL219"
+ ]
+}

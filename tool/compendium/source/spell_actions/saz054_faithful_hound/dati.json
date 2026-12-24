@@ -1,0 +1,23 @@
+{
+ "id": "SAZ054",
+ "slug": "spell_action.faithful_hound",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL215",
+  "batch": 3,
+  "save": "AST002",
+  "onSave": "none",
+  "rolls": [
+   {
+    "dice": "4d8",
+    "kind": "damage",
+    "damage": "DMG005",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL215"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "SAZ058",
+ "slug": "spell_action.contagion",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL230",
+  "batch": 3,
+  "save": "AST003",
+  "onSave": "none",
+  "rolls": [
+   {
+    "dice": "11d8",
+    "kind": "damage",
+    "damage": "DMG007",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL230"
+ ]
+}

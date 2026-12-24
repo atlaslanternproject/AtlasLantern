@@ -1,0 +1,31 @@
+{
+ "id": "SAZ048",
+ "slug": "spell_action.vampiric_touch",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL176",
+  "batch": 3,
+  "attack": "melee",
+  "upcast": {
+   "from": 3,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d6"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "3d6",
+    "kind": "damage",
+    "damage": "DMG007",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL176"
+ ]
+}

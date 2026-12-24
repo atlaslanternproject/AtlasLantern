@@ -1,0 +1,31 @@
+{
+ "id": "SAZ068",
+ "slug": "spell_action.disintegrate",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL281",
+  "batch": 3,
+  "save": "AST002",
+  "onSave": "none",
+  "upcast": {
+   "from": 6,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "3d6"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "10d6+40",
+    "kind": "damage",
+    "damage": "DMG005"
+   }
+  ]
+ },
+ "links": [
+  "SPL281"
+ ]
+}

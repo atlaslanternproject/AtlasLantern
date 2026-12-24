@@ -1,0 +1,22 @@
+{
+ "id": "SAZ075",
+ "slug": "spell_action.fire_storm",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL323",
+  "batch": 3,
+  "save": "AST002",
+  "onSave": "half",
+  "rolls": [
+   {
+    "dice": "7d10",
+    "kind": "damage",
+    "damage": "DMG004"
+   }
+  ]
+ },
+ "links": [
+  "SPL323"
+ ]
+}

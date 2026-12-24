@@ -1,0 +1,23 @@
+{
+ "id": "SAZ077",
+ "slug": "spell_action.sunburst",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL331",
+  "batch": 3,
+  "save": "AST003",
+  "onSave": "half",
+  "rolls": [
+   {
+    "dice": "12d6",
+    "kind": "damage",
+    "damage": "DMG011",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL331"
+ ]
+}

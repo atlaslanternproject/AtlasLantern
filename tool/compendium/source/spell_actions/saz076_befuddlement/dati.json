@@ -1,0 +1,22 @@
+{
+ "id": "SAZ076",
+ "slug": "spell_action.befuddlement",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL329",
+  "batch": 3,
+  "save": "AST004",
+  "onSave": "half",
+  "rolls": [
+   {
+    "dice": "10d12",
+    "kind": "damage",
+    "damage": "DMG010"
+   }
+  ]
+ },
+ "links": [
+  "SPL329"
+ ]
+}

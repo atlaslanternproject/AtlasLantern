@@ -1,0 +1,22 @@
+{
+ "id": "SAZ059",
+ "slug": "spell_action.geas",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL232",
+  "batch": 3,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": [
+   {
+    "dice": "5d10",
+    "kind": "damage",
+    "damage": "DMG010"
+   }
+  ]
+ },
+ "links": [
+  "SPL232"
+ ]
+}

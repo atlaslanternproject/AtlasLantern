@@ -1,0 +1,22 @@
+{
+ "id": "SAZ065",
+ "slug": "spell_action.blade_barrier",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL272",
+  "batch": 3,
+  "save": "AST002",
+  "onSave": "half",
+  "rolls": [
+   {
+    "dice": "6d10",
+    "kind": "damage",
+    "damage": "DMG005"
+   }
+  ]
+ },
+ "links": [
+  "SPL272"
+ ]
+}
