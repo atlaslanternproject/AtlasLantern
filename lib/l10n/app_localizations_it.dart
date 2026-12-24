@@ -3843,4 +3843,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA59 => 'Sì, per gli incantesimi con numeri (danni, cure, punti ferita temporanei), quando i loro dati di tiro saranno approvati. Scegli lo slot (o il livello del personaggio per i trucchetti), scrivi il tuo modificatore da incantatore se serve e tocca \"Tira danni\" o \"Tira cura\". L\'app spiega il risultato ma non lo applica a nessuno: lo leggi al tavolo e il DM decide. Funziona anche senza rete.';
+
+  @override
+  String get faqQ60 => 'Perché alcuni incantesimi non hanno i pulsanti di tiro?';
+
+  @override
+  String get faqA60 => 'I pulsanti ci sono solo per gli incantesimi con danni, cure o punti ferita temporanei da tirare, e solo dopo che i loro dati sono stati controllati e approvati. Gli incantesimi con effetti che cambiano secondo i casi (per esempio un tipo di danno a scelta) restano solo testo: decide il DM leggendo la descrizione.';
 }

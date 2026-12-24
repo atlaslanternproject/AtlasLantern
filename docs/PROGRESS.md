@@ -1908,3 +1908,38 @@ Scelte del proprietario: 1A ("Tira dalla carta" subito), 2B (solo incantesimi co
   - Il critico c'è solo con il tiro per colpire.
   - Il risultato è spiegato riga per riga, con la metà se serve e "non si applica a nessuno". Tutto locale, quindi anche senza rete.
 - **Controllo dei numeri**: uno script (fuori dal repository) confronta ogni dado, tipo, caratteristica, numero di raggi e slot con il testo italiano e quello inglese. Campione: tutto confermato.
+
+## Lotti dei dati di tiro e filtro in Revisione — branch `tappa-incantesimi-motore` — v0.91.0+129
+- **Lotti** (un commit ciascuno, tutti da approvare; ogni numero confrontato con il testo IT ed EN, 745 controlli sugli 80 dati, 0 problemi):
+  - lotto 1, campione: 10 voci (v0.90.0);
+  - lotto 2: 35 voci, trucchetti e livelli 1–3 (`55af3d2`);
+  - lotto 3: 35 voci, livelli 3–9 (`428c5a0`).
+  - Totale: **80 incantesimi con i dati di tiro**. Per uno solo, Evoca celestiale, ho corretto a mano il risultato dello script: il testo dice che crescono sia la cura sia i danni.
+- **Revisione**: tipo "Dati di tiro" e filtro **Lotto** (1, 2, 3). Nella scheda di una voce SAZ ci sono i dati in parole e, sotto, il testo dell'incantesimo (approvato, invariato) con "Tira dalla carta" per provarli. Test: `test/compendium/review_batch_test.dart`.
+- **Icone**: nessuna mancante. Le voci SAZ usano l'icona del loro incantesimo.
+- **Rimasti solo testo** (23, hanno numeri ma non rientrano nello schema), con il motivo:
+  - Coltello di ghiaccio: tiro per colpire e tiro salvezza insieme.
+  - Punizione divina: dadi in più a certe condizioni.
+  - Freccia acida: danni in momenti diversi.
+  - Evoca animali: più tiri salvezza diversi.
+  - Guardiani spirituali: tipo di danno a scelta tra due.
+  - Invocare il fulmine: dadi in più a certe condizioni; danni che cambiano secondo i casi.
+  - Controllare acqua: danni che cambiano secondo i casi.
+  - Scudo di fuoco: tipo di danno a scelta tra due.
+  - Sfera al vetriolo: danni in momenti diversi.
+  - Contattare altri piani: danni che cambiano secondo i casi.
+  - Ferire: danni che cambiano secondo i casi.
+  - Muro di ghiaccio: danni in momenti diversi; più tiri salvezza diversi.
+  - Muro di spine: danni in momenti diversi.
+  - Simbolo: più tiri salvezza diversi.
+  - Spruzzo prismatico: dadi in più a certe condizioni; più tiri salvezza diversi.
+  - Teletrasporto: dadi in più a certe condizioni; danni che cambiano secondo i casi.
+  - Terremoto: dadi in più a certe condizioni.
+  - Tsunami: dadi in più a certe condizioni; danni in momenti diversi.
+  - Desiderio: dadi in più a certe condizioni.
+  - Fatale: danni in momenti diversi.
+  - Muro prismatico: più tiri salvezza diversi.
+  - Tempesta di vendetta: più tiri salvezza diversi.
+  - Mano arcana: dadi in più a certe condizioni; danni che cambiano secondo i casi; più tiri salvezza diversi; tiro per colpire e tiro salvezza insieme.
+  - Anche i 6 con tipo di danno a scelta (Stregoneria esplosiva, Globo cromatico, Soffio del drago, Glifo di interdizione, Proibizione, Evoca elementale) e quelli con dadi che non sono danni o cure (es. Benedizione, Intermittenza).
+- **Dubbi**: DA-CONFERMARE 45 (Nube mortale IT/EN, "onSave: none", danni nei turni, critico con più raggi, Tocco del vampiro, righe in più nel testo italiano di Tocco gelido, 2014 da verificare).

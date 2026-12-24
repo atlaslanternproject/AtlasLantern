@@ -3843,4 +3843,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA59 => 'Yes, for spells with numbers (damage, healing, Temporary Hit Points), once their roll data is approved. Choose the slot (or the character level for cantrips), type your spellcasting ability modifier if needed and tap \"Roll damage\" or \"Roll healing\". The app explains the result but doesn\'t apply it to anyone: you read it at the table and the GM decides. It also works offline.';
+
+  @override
+  String get faqQ60 => 'Why do some spells have no roll buttons?';
+
+  @override
+  String get faqA60 => 'Buttons are only there for spells with damage, healing or Temporary Hit Points to roll, and only after their data has been checked and approved. Spells whose effects change case by case (for example a damage type of your choice) stay text only: the GM decides by reading the description.';
 }

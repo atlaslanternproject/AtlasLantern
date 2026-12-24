@@ -2,6 +2,19 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.91.0",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Incantesimi: dati di tiro per 80 incantesimi SRD (danni, cure, PF temporanei), in tre lotti da approvare. Finché non sono approvati li vede solo la modalità sviluppatore.",
+        "Revisione: filtro per lotto dei dati di tiro; accanto ai dati si legge il testo dell'incantesimo."
+      ],
+      "en": [
+        "Spells: roll data for 80 SRD spells (damage, healing, Temporary HP), in three batches awaiting approval. Until approved, only developer mode shows them.",
+        "Review: filter roll data by batch; the spell text is shown next to the data."
+      ]
+    },
+    {
       "version": "0.90.0",
       "date": "2026-12-24",
       "lucien": false,
