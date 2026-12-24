@@ -2,6 +2,19 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.92.0",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Specie: le 9 specie dell'SRD 5.2.1 (Dragonide, Elfo, Gnomo, Goliath, Halfling, Nano, Orco, Tiefling, Umano), con testo italiano e inglese, tratti per livello, usi e scelte interne (discendenze, lignaggi, retaggi). Sono da approvare: per ora le vede solo la modalità sviluppatore, per gli altri la Biblioteca dice ancora \"In arrivo\".",
+        "Regole nuove da approvare: taglia e velocità della specie, tratti per livello, usi dei tratti, Soffio del dragonide, Robustezza nanica."
+      ],
+      "en": [
+        "Species: the 9 species of SRD 5.2.1 (Dragonborn, Elf, Gnome, Goliath, Halfling, Dwarf, Orc, Tiefling, Human), with Italian and English text, traits by level, uses and inner choices (ancestries, lineages, legacies). They await approval: for now only developer mode shows them; for everyone else the Library still says \"Coming soon\".",
+        "New rules awaiting approval: species size and Speed, traits by level, trait uses, Dragonborn Breath Weapon, Dwarven Toughness."
+      ]
+    },
+    {
       "version": "0.91.1",
       "date": "2026-12-24",
       "lucien": false,

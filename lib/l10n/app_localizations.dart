@@ -2738,7 +2738,7 @@ abstract class AppLocalizations {
   /// No description provided for @compTypeName.
   ///
   /// In en, this message translates to:
-  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} feat{Feat} background{Background} spell_action{Roll data} other{{type}}}'**
+  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} feat{Feat} background{Background} spell_action{Roll data} species{Species} other{{type}}}'**
   String compTypeName(String type);
 
   /// No description provided for @ruleAbilityName.
@@ -6508,6 +6508,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'critical'**
   String get spellRollCriticalShort;
+
+  /// No description provided for @compSpeciesCreatureTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Creature Type'**
+  String get compSpeciesCreatureTypeLabel;
+
+  /// No description provided for @compSpeciesCreatureType.
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, humanoid{Humanoid} other{{type}}}'**
+  String compSpeciesCreatureType(String type);
+
+  /// No description provided for @compSpeciesSizeChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'{sizes}, chosen when you select this species'**
+  String compSpeciesSizeChoice(String sizes);
+
+  /// No description provided for @compSpeciesOr.
+  ///
+  /// In en, this message translates to:
+  /// **' or '**
+  String get compSpeciesOr;
+
+  /// No description provided for @compSpeciesSpeedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get compSpeciesSpeedLabel;
+
+  /// No description provided for @compSpeciesDarkvisionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Darkvision'**
+  String get compSpeciesDarkvisionLabel;
+
+  /// No description provided for @compSpeciesFromLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'from level {level}'**
+  String compSpeciesFromLevel(int level);
+
+  /// No description provided for @compSpeciesUsesPb.
+  ///
+  /// In en, this message translates to:
+  /// **'uses equal to your Proficiency Bonus'**
+  String get compSpeciesUsesPb;
+
+  /// No description provided for @compSpeciesUses.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 use} other{{n} uses}}'**
+  String compSpeciesUses(int n);
+
+  /// No description provided for @compSpeciesRecharge.
+  ///
+  /// In en, this message translates to:
+  /// **'{when, select, shortRest{regained on a Short or Long Rest} longRest{regained on a Long Rest} other{}}'**
+  String compSpeciesRecharge(String when);
+
+  /// No description provided for @compSpeciesResist.
+  ///
+  /// In en, this message translates to:
+  /// **'Resistance: {types}'**
+  String compSpeciesResist(String types);
+
+  /// No description provided for @compSpeciesResistChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Resistance to the chosen type'**
+  String get compSpeciesResistChoice;
+
+  /// No description provided for @compSpeciesDamageChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'damage of the chosen type'**
+  String get compSpeciesDamageChoice;
+
+  /// No description provided for @compSpeciesConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'conditions: {names}'**
+  String compSpeciesConditions(String names);
+
+  /// No description provided for @compSpeciesSaves.
+  ///
+  /// In en, this message translates to:
+  /// **'saving throws: {names}'**
+  String compSpeciesSaves(String names);
+
+  /// No description provided for @compSpeciesSpellsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'level {level}: {names}'**
+  String compSpeciesSpellsAt(int level, String names);
+
+  /// No description provided for @compSpeciesSkillChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'one skill among {names}'**
+  String compSpeciesSkillChoice(String names);
+
+  /// No description provided for @compSpeciesAnySkill.
+  ///
+  /// In en, this message translates to:
+  /// **'one skill of your choice'**
+  String get compSpeciesAnySkill;
+
+  /// No description provided for @compSpeciesFeat.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} of your choice (recommended: {name})'**
+  String compSpeciesFeat(String category, String name);
+
+  /// No description provided for @compSpeciesSpellAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'Spellcasting ability'**
+  String get compSpeciesSpellAbility;
+
+  /// No description provided for @compSpeciesAnyOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{names}, your choice'**
+  String compSpeciesAnyOf(String names);
+
+  /// No description provided for @compSpeciesSpeedValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed {speed}'**
+  String compSpeciesSpeedValue(String speed);
+
+  /// No description provided for @compSpeciesDarkvisionValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Darkvision {range}'**
+  String compSpeciesDarkvisionValue(String range);
+
+  /// No description provided for @compSpeciesRule.
+  ///
+  /// In en, this message translates to:
+  /// **'rule {name}'**
+  String compSpeciesRule(String name);
+
+  /// No description provided for @speciesTraitName.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, draconicAncestry{Draconic Ancestry} breathWeapon{Breath Weapon} damageResistance{Damage Resistance} darkvision{Darkvision} draconicFlight{Draconic Flight} elvenLineage{Elven Lineage} feyAncestry{Fey Ancestry} keenSenses{Keen Senses} trance{Trance} gnomishCunning{Gnomish Cunning} gnomishLineage{Gnomish Lineage} giantAncestry{Giant Ancestry} largeForm{Large Form} powerfulBuild{Powerful Build} brave{Brave} halflingNimbleness{Halfling Nimbleness} luck{Luck} naturallyStealthy{Naturally Stealthy} dwarvenResilience{Dwarven Resilience} dwarvenToughness{Dwarven Toughness} stonecunning{Stonecunning} adrenalineRush{Adrenaline Rush} relentlessEndurance{Relentless Endurance} fiendishLegacy{Fiendish Legacy} otherworldlyPresence{Otherworldly Presence} resourceful{Resourceful} skillful{Skillful} versatile{Versatile} other{{code}}}'**
+  String speciesTraitName(String code);
+
+  /// No description provided for @speciesOptionName.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, black{Black} blue{Blue} brass{Brass} bronze{Bronze} copper{Copper} gold{Gold} green{Green} red{Red} silver{Silver} white{White} drow{Drow} highElf{High Elf} woodElf{Wood Elf} forestGnome{Forest Gnome} rockGnome{Rock Gnome} cloud{Cloud’s Jaunt (Cloud Giant)} fire{Fire’s Burn (Fire Giant)} frost{Frost’s Chill (Frost Giant)} hill{Hill’s Tumble (Hill Giant)} stone{Stone’s Endurance (Stone Giant)} storm{Storm’s Thunder (Storm Giant)} abyssal{Abyssal} chthonic{Chthonic} infernal{Infernal} other{{code}}}'**
+  String speciesOptionName(String code);
+
+  /// No description provided for @compSpeciesSeeText.
+  ///
+  /// In en, this message translates to:
+  /// **'see the text'**
+  String get compSpeciesSeeText;
+
+  /// No description provided for @compSpeciesHpPerLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} Hit Point maximum per level'**
+  String compSpeciesHpPerLevel(int n);
+
+  /// No description provided for @compSpeciesTremorsense.
+  ///
+  /// In en, this message translates to:
+  /// **'Tremorsense {range}'**
+  String compSpeciesTremorsense(String range);
+
+  /// No description provided for @compSpeciesSizeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'size {size}'**
+  String compSpeciesSizeTo(String size);
+
+  /// No description provided for @compSpeciesSpeedBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed +{speed}'**
+  String compSpeciesSpeedBonus(String speed);
+
+  /// No description provided for @compSpeciesCarryUp.
+  ///
+  /// In en, this message translates to:
+  /// **'carrying capacity of one size larger'**
+  String get compSpeciesCarryUp;
+
+  /// No description provided for @compSpeciesAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, bonus{Bonus Action} reaction{Reaction} other{}}'**
+  String compSpeciesAction(String kind);
+
+  /// No description provided for @compSpeciesPlusMod.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {ability} modifier'**
+  String compSpeciesPlusMod(String ability);
+
+  /// No description provided for @compSpeciesSaveDc.
+  ///
+  /// In en, this message translates to:
+  /// **'{save} saving throw, DC 8 + {ability} + Proficiency Bonus'**
+  String compSpeciesSaveDc(String save, String ability);
+
+  /// No description provided for @compSpeciesFreeCast.
+  ///
+  /// In en, this message translates to:
+  /// **'spells from level 3 without a slot: {uses}'**
+  String compSpeciesFreeCast(String uses);
+
+  /// No description provided for @compSpeciesDiceGrow.
+  ///
+  /// In en, this message translates to:
+  /// **'grows at levels 5, 11 and 17'**
+  String get compSpeciesDiceGrow;
+
+  /// No description provided for @faqQ61.
+  ///
+  /// In en, this message translates to:
+  /// **'When can I choose my character\'s species?'**
+  String get faqQ61;
+
+  /// No description provided for @faqA61.
+  ///
+  /// In en, this message translates to:
+  /// **'The 9 SRD species are already in the compendium, but they await approval: until then, the Library shows \"Species: Coming soon\". After approval you will see them in the Library; linking them to the character sheet will come together with classes.'**
+  String get faqA61;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

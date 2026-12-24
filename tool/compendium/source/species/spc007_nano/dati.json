@@ -1,0 +1,41 @@
+{
+ "id": "SPC007",
+ "slug": "species.dwarf",
+ "type": "species",
+ "source": "srd52",
+ "data": {
+  "creatureType": "humanoid",
+  "sizes": [
+   "medium"
+  ],
+  "speed": 30,
+  "traits": [
+   {
+    "code": "darkvision",
+    "range": 120
+   },
+   {
+    "code": "dwarvenResilience",
+    "resist": "DMG009",
+    "conditions": [
+     "CND005"
+    ]
+   },
+   {
+    "code": "dwarvenToughness",
+    "hpPerLevel": 1
+   },
+   {
+    "code": "stonecunning",
+    "uses": "pb",
+    "recharge": "longRest",
+    "action": "bonus",
+    "tremorsense": 60
+   }
+  ]
+ },
+ "links": [
+  "DMG009",
+  "CND005"
+ ]
+}

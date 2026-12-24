@@ -759,3 +759,34 @@ Fatte come chiesto. Dove il testo lasciava un dubbio ho seguito l'SRD 5.2.1 alla
 - la tabellina "Componente" in CAN011, CAN024, CAN031, SPL044, SPL045, SPL052, SPL100, SPL105, SPL122, SPL230, SPL349 e SPL350.
 
 I dati stanno già nei campi giusti (componenti, materiale, tempo di lancio, gittata, durata). Il controllo dei pacchetti ora segnala queste righe se tornano (`strayHeaders` in `pack_validator.dart`); le tabelle vere degli incantesimi, come quella di Presagio, restano.
+
+### 47. Specie (24/12/2026, branch `tappa-specie`, v0.92.0) — DA CONFERMARE
+Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice da annullare.
+
+**Quante sono.** L'SRD 5.2.1 ha **9 specie** (EN pp. 84-86, IT pp. 94-97): Dragonide, Elfo, Gnomo, Goliath, Halfling, Nano, Orco, Tiefling, Umano. Sono tutte nel pacchetto `species`, con il testo italiano ufficiale e quello inglese: non manca nessun testo italiano.
+- Gli ID seguono le icone già disegnate (ordine alfabetico italiano), da SPC002 a SPC010. SPC001 è l'Aasimar, che non è nell'SRD.
+- Stessa struttura di talenti e background: una cartella per specie con `dati.json` e `testi.json`.
+- Sono tutte "da approvare": utenti e ospiti vedono "Specie: In arrivo". Non sono collegate ai personaggi.
+
+**Dati e regole.**
+- I dati di ogni specie (tipo di creatura, taglia anche a scelta, velocità, tratti con il livello, usi e recupero, scelte interne) stanno nel JSON. Lo schema è in `lib/rules/specie/species_data.dart`.
+- Il comportamento è nelle regole da approvare: REG060 taglia, velocità e scurovisione; REG061 tratti e incantesimi per livello; REG062 usi e recupero; REG063 Soffio; REG064 Robustezza nanica.
+- Le regole riusano quelle che ci sono già: competenza (REG003), CD (REG057), crescita ai livelli 5/11/17 (REG059), usi e ricarica (REG033), taglie (REG031).
+- Collegamenti senza copie: ogni codice citato (21 incantesimi, condizioni, danni, abilità, caratteristiche, talento Abile, regola Ispirazione eroica REG006) sta anche in `links`, e il controllo dei pacchetti lo verifica.
+
+**Dubbi (decidi tu).**
+1. **Testo italiano dell'Orco**: nel PDF la frase "Il personaggio può usare questo tratto un numero di volte pari…" viene prima di Resistenza implacabile. Dal senso, e dall'inglese, appartiene a Scarica di adrenalina: l'ho messa dopo quel tratto. Nessuna parola cambiata.
+2. **Refusi del testo italiano ufficiale lasciati com'erano**: "vantaggio a i tiri salvezza" (Gnomo), "120-150centimetri" (Nano), "il tipo soffio" (Dragonide). Dimmi se vuoi correggerli.
+3. **Tabelle** (Antenati draconici, Lignaggi elfici, Retaggi immondi): sono scritte a righe con "|", come le tabelle degli incantesimi, e oggi si vedono così, come testo. Un vero disegno di tabella servirebbe a tutto il compendio: lo propongo come passo a parte.
+4. **Usi del lignaggio**: "1 uso, riposo lungo" vale per ciascun incantesimo dal 3º livello. I trucchetti si lanciano senza limite (REG062).
+5. **Forma Grande**: la regola dà solo taglia Grande e Velocità +10 piedi. Il vantaggio alle prove di Forza resta nel testo.
+
+**Differenze dal 2014.** Il PDF del 2014 non è in `risorse/database`: tutte queste righe sono **DA VERIFICARE** sul testo.
+- Il nome passa da "razza" a "specie".
+- **Gli aumenti di caratteristica** venivano dalla razza (es. Nano +2 Costituzione); nel 2024 stanno nel **background** (REG054).
+- **Le lingue** venivano dalla razza (es. Nanico); nel 2024 si scelgono quando si crea il personaggio, non dalla specie.
+- Le **competenze in armi, armature e strumenti** date dalla razza (es. addestramento nanico, armi elfiche) non ci sono più.
+- Le **sottorazze** (es. Nano delle colline, Elfo alto) diventano **lignaggi e retaggi**, con incantesimi al 3º e 5º livello.
+- Nel 2014 l'SRD aveva anche **Mezzelfo e Mezzorco**; nel 2024 ci sono **Goliath e Orco** e non ci sono più i "mezzi".
+- Soffio e Robustezza nanica cambiano. Il Soffio ora sostituisce un attacco, si usa un numero di volte pari al bonus di competenza, e dà il volo al 5º livello. La Robustezza nanica ora vale per ogni Nano, non solo per quello delle colline.
+- L'Umano nel 2014 aveva +1 a tutte le caratteristiche; nel 2024 ha Ispirazione eroica, un'abilità e un talento Origini.

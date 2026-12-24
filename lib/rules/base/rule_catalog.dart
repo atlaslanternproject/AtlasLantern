@@ -62,6 +62,11 @@ import '../incantesimi/reg056_attacco_incantesimo.dart';
 import '../incantesimi/reg057_cd_tiro_salvezza.dart';
 import '../incantesimi/reg058_concentrazione.dart';
 import '../incantesimi/reg059_trucchetti.dart';
+import '../specie/reg060_taglia_velocita.dart';
+import '../specie/reg061_tratti_per_livello.dart';
+import '../specie/reg062_usi_tratti.dart';
+import '../specie/reg063_soffio.dart';
+import '../specie/reg064_robustezza_nanica.dart';
 
 const List<RuleInfo> allRules = [
   reg001Info,
@@ -123,4 +128,9 @@ const List<RuleInfo> allRules = [
   reg057Info,
   reg058Info,
   reg059Info,
+  reg060Info,
+  reg061Info,
+  reg062Info,
+  reg063Info,
+  reg064Info,
 ];

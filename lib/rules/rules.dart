@@ -1,7 +1,8 @@
 // MOTORE DELLE REGOLE — RACCOLTA (F2, 09/12/2026): solo `export`, nessuna regola qui.
 // Un file per regola nelle cartelle per argomento (codici REG in base/rule_catalog.dart);
 // fondamenta codificate: caratteristiche/ast.dart, abl.dart, danni/dmg.dart,
-// monete/mon.dart, condizioni/cnd.dart; incantesimi/ = REG056-059 dal 24/12/2026.
+// monete/mon.dart, condizioni/cnd.dart; incantesimi/ = REG056-059 dal 24/12/2026;
+// specie/ = REG060-064 e lo schema dei dati delle specie dal 24/12/2026.
 // Il resto dell'app importa solo questo file.
 export 'base/explain.dart';
 export 'base/rule_catalog.dart';
@@ -63,6 +64,12 @@ export 'riposo/reg022_riposo_lungo.dart';
 export 'scheda/reg023_livelli_talenti.dart';
 export 'scheda/reg024_livello_sottoclasse.dart';
 export 'scheda/reg025_controlli_scheda.dart';
+export 'specie/reg060_taglia_velocita.dart';
+export 'specie/reg061_tratti_per_livello.dart';
+export 'specie/reg062_usi_tratti.dart';
+export 'specie/reg063_soffio.dart';
+export 'specie/reg064_robustezza_nanica.dart';
+export 'specie/species_data.dart';
 export 'tiri/reg004_vantaggio_svantaggio.dart';
 export 'tiri/reg005_dado_tenuto.dart';
 export 'tiri/reg006_ispirazione_eroica.dart';

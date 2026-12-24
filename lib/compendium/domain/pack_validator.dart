@@ -14,6 +14,7 @@
 import 'compendium_entry.dart';
 import 'compendium_pack.dart';
 import '../../rules/incantesimi/spell_action.dart';
+import '../../rules/specie/species_data.dart';
 
 /// Prefissi dell'ID per tipo (uguali ai nomi delle icone in assets/models/items).
 const Map<String, List<String>> idPrefixes = {
@@ -44,6 +45,9 @@ const Map<String, List<String>> idPrefixes = {
   // Dati di comportamento degli incantesimi (24/12/2026): pacchetto "spell_actions",
   // approvati a parte; l'incantesimo collegato non cambia (rules/incantesimi/spell_action.dart).
   'spell_action': ['SAZ'],
+  // Specie (24/12/2026): pacchetto "species", una cartella per specie; ID = icona SPC
+  // (ordine alfabetico italiano: SPC001 Aasimar non è nell'SRD). rules/specie/species_data.dart.
+  'species': ['SPC'],
 };
 
 /// Campi obbligatori in `data` per tipo.
@@ -65,6 +69,7 @@ const Map<String, List<String>> requiredData = {
   'feat': ['category', 'prerequisite', 'repeatable', 'abilityIncrease', 'effects'],
   'background': ['abilities', 'feat', 'skills', 'tool', 'equipment'],
   'spell_action': ['spell', 'batch', 'rolls'],
+  'species': ['creatureType', 'sizes', 'speed', 'traits'],
 };
 
 /// Nomi propri fuori dall'SRD (product identity): vietati nei pacchetti pubblici.
@@ -124,6 +129,15 @@ List<String> validatePack(CompendiumPack p, {required bool public, Set<String> k
     }
     for (final t in [...e.text.values, ...e.higherLevels.values]) {
       if (strayHeaders.hasMatch(t)) problems.add(bad('riga d\'intestazione nel testo ("${strayHeaders.firstMatch(t)![0]}"): toglierla, il dato sta nei campi'));
+    }
+    if (e.type == speciesType) {
+      for (final why in speciesProblems(e.data)) {
+        problems.add(bad(why));
+      }
+      // Collegamenti senza copie: ogni voce citata nei dati sta anche in links.
+      for (final id in speciesLinkedIds(e.data)) {
+        if (!e.links.contains(id)) problems.add(bad('$id citato nei dati ma non in links'));
+      }
     }
     final range = e.data['range'];
     if (range is Map && range['feet'] != null && range['feet'] is! int) problems.add(bad('gittata non in piedi interi'));

@@ -184,3 +184,8 @@ In alternativa: un'**unica icona** "lingua" per tutte e 19 (basta dirlo e la uso
 ## J. Talenti e background (24/12/2026, branch `tappa-talenti-background`) — NIENTE DA FARE
 Controllo fatto con i test (`test/compendium/origini/`): i 17 **talenti** (TLN001, 004, 005, 009, 017, 018, 028, 029, 031, 032, 034, 038, 039, 040, 048, 052, 075) e i 4 **background** (BCK001, 005, 013, 015) hanno già la loro icona, scura e chiara (dal vecchio elenco). Nessuna icona creata.
 Le 5 regole nuove (REG051–055, Biblioteca > Regole) usano il libro di sistema come tutte le REG: è il punto ICO-A1 qui sopra, ancora aperto.
+
+## K. Specie (24/12/2026, branch `tappa-specie`) — NIENTE DA FARE
+Le 9 specie dell'SRD 5.2.1 usano le icone SPC che esistono già, scure e chiare (`items/` e `items_light/`), nell'ordine alfabetico italiano: SPC002 Dragonide, SPC003 Elfo, SPC004 Gnomo, SPC005 Goliath, SPC006 Halfling, SPC007 Nano, SPC008 Orco, SPC009 Tiefling, SPC010 Umano. Controllo nei test (`test/rules/specie/species_data_test.dart`).
+- **SPC001 (Aasimar)** non è nell'SRD: l'icona resta, ma nessuna voce pubblica la usa.
+- Le scelte interne (discendenze draconiche, lignaggi, retaggi, discendenze giganti) non sono voci a sé, quindi non servono icone. Nessuna icona creata.

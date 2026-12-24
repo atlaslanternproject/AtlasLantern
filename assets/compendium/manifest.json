@@ -38,9 +38,15 @@
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 12,
-   "sha256": "97cce827f882d573adeed16a1726aa84fdeba46c416a9ffe0957f611025579a8",
-   "entries": 101
+   "version": 13,
+   "sha256": "6f2fe470c85f11cd6fb5cba6fe195bb6bd5d1b18798ecde2afd8b9f1e48d223b",
+   "entries": 106
+  },
+  "species": {
+   "file": "species_srd.json",
+   "version": 2,
+   "sha256": "97127bd72ebdca27be1f77a263e74ee91341fd1dbf8644f24fdb9a52e7cf7e9a",
+   "entries": 9
   },
   "spell_actions": {
    "file": "spell_actions_srd.json",

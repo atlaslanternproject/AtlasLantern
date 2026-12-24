@@ -1967,3 +1967,14 @@ Valutazione: esiste già tutto (schema, motore, pulsanti); si modifica, senza nu
 - **Testi**: tolte le righe finite per errore in 13 incantesimi (IT ed EN), che restano approvati. Il controllo dei pacchetti ora le segnala (`test/compendium/stray_headers_test.dart`).
 - **Dubbi**: DA-CONFERMARE 46. La 45 è confermata, i 23 incantesimi restano solo testo.
 - **Controlli**: `flutter analyze` pulito, `flutter test` 786 superati (Lucien compresa), compendio `--check` superato, confronto dei numeri 745/0.
+- **Pubblicata su Hosting** la v0.91.1 il 24/12/2026. Controllo sul sito vero 25/25 (il primo giro aveva dato un "NO" per il ritardo della rete; il secondo è passato tutto): da ospite 339 incantesimi, solo voci `srd52`.
+
+## Specie — branch `tappa-specie` (da `tappa-incantesimi-motore`) — v0.92.0+131
+Valutazione: le specie non esistevano; ho copiato la struttura di talenti e background (pacchetto a cartelle, dati + testi) e riusato le regole che ci sono già (REG003, REG031, REG033, REG057, REG059). Nuovi file: schema (`lib/rules/specie/species_data.dart` + `species_check.dart`), regole REG060–064, la scheda in parole (`species_facts.dart`) e i test.
+- **9 specie SRD 5.2.1**, stesso numero del manuale: Dragonide, Elfo, Gnomo, Goliath, Halfling, Nano, Orco, Tiefling, Umano (SPC002–SPC010). Testo italiano ufficiale e inglese per tutte, controllato frase per frase con i PDF (459 su 462 uguali; le altre 3 sono spezzate dall'impaginazione e le ho controllate a mano).
+- **Dati**: tipo di creatura, taglia (a scelta per Umano e Tiefling), velocità, tratti con il livello in cui arrivano, usi e recupero, scelte interne (10 discendenze draconiche, 3 lignaggi elfici, 2 lignaggi gnomeschi, 6 discendenze giganti, 3 retaggi immondi). I collegamenti agli incantesimi, condizioni, danni, abilità, talenti e regole che esistono già sono fatti senza copie.
+- **Regole da approvare**: REG060 taglia, velocità e scurovisione; REG061 tratti e incantesimi per livello; REG062 usi e recupero; REG063 Soffio; REG064 Robustezza nanica. Ognuna ha il suo test in `test/rules/specie/`.
+- **Visibilità**: tutte da approvare, quindi utenti e ospiti vedono "Specie: In arrivo"; la modalità sviluppatore le vede in Biblioteca e in Revisione. Non sono collegate ai personaggi (c'è un test che lo controlla).
+- **Icone**: nessuna mancante (ICONE.md, sezione K).
+- **Dubbi e differenze dal 2014**: DA-CONFERMARE 47.
+- **FAQ 61**: "Quando potrò scegliere la specie del mio personaggio?".

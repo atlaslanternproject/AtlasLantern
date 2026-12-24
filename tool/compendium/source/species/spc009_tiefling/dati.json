@@ -1,0 +1,106 @@
+{
+ "id": "SPC009",
+ "slug": "species.tiefling",
+ "type": "species",
+ "source": "srd52",
+ "data": {
+  "creatureType": "humanoid",
+  "sizes": [
+   "medium",
+   "small"
+  ],
+  "speed": 30,
+  "traits": [
+   {
+    "code": "darkvision",
+    "range": 60
+   },
+   {
+    "code": "fiendishLegacy",
+    "uses": 1,
+    "recharge": "longRest"
+   },
+   {
+    "code": "otherworldlyPresence",
+    "spells": {
+     "1": [
+      "CAN033"
+     ]
+    }
+   }
+  ],
+  "choice": {
+   "trait": "fiendishLegacy",
+   "spellAbility": [
+    "AST004",
+    "AST005",
+    "AST006"
+   ],
+   "options": [
+    {
+     "code": "abyssal",
+     "resist": "DMG009",
+     "spells": {
+      "1": [
+       "CAN030"
+      ],
+      "3": [
+       "SPL049"
+      ],
+      "5": [
+       "SPL074"
+      ]
+     }
+    },
+    {
+     "code": "chthonic",
+     "resist": "DMG007",
+     "spells": {
+      "1": [
+       "CAN034"
+      ],
+      "3": [
+       "SPL064"
+      ],
+      "5": [
+       "SPL106"
+      ]
+     }
+    },
+    {
+     "code": "infernal",
+     "resist": "DMG004",
+     "spells": {
+      "1": [
+       "CAN005"
+      ],
+      "3": [
+       "SPL032"
+      ],
+      "5": [
+       "SPL097"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "links": [
+  "CAN033",
+  "AST004",
+  "AST005",
+  "AST006",
+  "DMG009",
+  "CAN030",
+  "SPL049",
+  "SPL074",
+  "DMG007",
+  "CAN034",
+  "SPL064",
+  "SPL106",
+  "DMG004",
+  "CAN005",
+  "SPL032",
+  "SPL097"
+ ]
+}

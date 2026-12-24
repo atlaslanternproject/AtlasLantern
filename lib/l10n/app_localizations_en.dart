@@ -1441,6 +1441,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'feat': 'Feat',
         'background': 'Background',
         'spell_action': 'Roll data',
+        'species': 'Species',
         'other': '$type',
       },
     );
@@ -3875,4 +3876,264 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spellRollCriticalShort => 'critical';
+
+  @override
+  String get compSpeciesCreatureTypeLabel => 'Creature Type';
+
+  @override
+  String compSpeciesCreatureType(String type) {
+    String _temp0 = intl.Intl.selectLogic(
+      type,
+      {
+        'humanoid': 'Humanoid',
+        'other': '$type',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compSpeciesSizeChoice(String sizes) {
+    return '$sizes, chosen when you select this species';
+  }
+
+  @override
+  String get compSpeciesOr => ' or ';
+
+  @override
+  String get compSpeciesSpeedLabel => 'Speed';
+
+  @override
+  String get compSpeciesDarkvisionLabel => 'Darkvision';
+
+  @override
+  String compSpeciesFromLevel(int level) {
+    return 'from level $level';
+  }
+
+  @override
+  String get compSpeciesUsesPb => 'uses equal to your Proficiency Bonus';
+
+  @override
+  String compSpeciesUses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n uses',
+      one: '1 use',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compSpeciesRecharge(String when) {
+    String _temp0 = intl.Intl.selectLogic(
+      when,
+      {
+        'shortRest': 'regained on a Short or Long Rest',
+        'longRest': 'regained on a Long Rest',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compSpeciesResist(String types) {
+    return 'Resistance: $types';
+  }
+
+  @override
+  String get compSpeciesResistChoice => 'Resistance to the chosen type';
+
+  @override
+  String get compSpeciesDamageChoice => 'damage of the chosen type';
+
+  @override
+  String compSpeciesConditions(String names) {
+    return 'conditions: $names';
+  }
+
+  @override
+  String compSpeciesSaves(String names) {
+    return 'saving throws: $names';
+  }
+
+  @override
+  String compSpeciesSpellsAt(int level, String names) {
+    return 'level $level: $names';
+  }
+
+  @override
+  String compSpeciesSkillChoice(String names) {
+    return 'one skill among $names';
+  }
+
+  @override
+  String get compSpeciesAnySkill => 'one skill of your choice';
+
+  @override
+  String compSpeciesFeat(String category, String name) {
+    return '$category of your choice (recommended: $name)';
+  }
+
+  @override
+  String get compSpeciesSpellAbility => 'Spellcasting ability';
+
+  @override
+  String compSpeciesAnyOf(String names) {
+    return '$names, your choice';
+  }
+
+  @override
+  String compSpeciesSpeedValue(String speed) {
+    return 'Speed $speed';
+  }
+
+  @override
+  String compSpeciesDarkvisionValue(String range) {
+    return 'Darkvision $range';
+  }
+
+  @override
+  String compSpeciesRule(String name) {
+    return 'rule $name';
+  }
+
+  @override
+  String speciesTraitName(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'draconicAncestry': 'Draconic Ancestry',
+        'breathWeapon': 'Breath Weapon',
+        'damageResistance': 'Damage Resistance',
+        'darkvision': 'Darkvision',
+        'draconicFlight': 'Draconic Flight',
+        'elvenLineage': 'Elven Lineage',
+        'feyAncestry': 'Fey Ancestry',
+        'keenSenses': 'Keen Senses',
+        'trance': 'Trance',
+        'gnomishCunning': 'Gnomish Cunning',
+        'gnomishLineage': 'Gnomish Lineage',
+        'giantAncestry': 'Giant Ancestry',
+        'largeForm': 'Large Form',
+        'powerfulBuild': 'Powerful Build',
+        'brave': 'Brave',
+        'halflingNimbleness': 'Halfling Nimbleness',
+        'luck': 'Luck',
+        'naturallyStealthy': 'Naturally Stealthy',
+        'dwarvenResilience': 'Dwarven Resilience',
+        'dwarvenToughness': 'Dwarven Toughness',
+        'stonecunning': 'Stonecunning',
+        'adrenalineRush': 'Adrenaline Rush',
+        'relentlessEndurance': 'Relentless Endurance',
+        'fiendishLegacy': 'Fiendish Legacy',
+        'otherworldlyPresence': 'Otherworldly Presence',
+        'resourceful': 'Resourceful',
+        'skillful': 'Skillful',
+        'versatile': 'Versatile',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String speciesOptionName(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'black': 'Black',
+        'blue': 'Blue',
+        'brass': 'Brass',
+        'bronze': 'Bronze',
+        'copper': 'Copper',
+        'gold': 'Gold',
+        'green': 'Green',
+        'red': 'Red',
+        'silver': 'Silver',
+        'white': 'White',
+        'drow': 'Drow',
+        'highElf': 'High Elf',
+        'woodElf': 'Wood Elf',
+        'forestGnome': 'Forest Gnome',
+        'rockGnome': 'Rock Gnome',
+        'cloud': 'Cloud’s Jaunt (Cloud Giant)',
+        'fire': 'Fire’s Burn (Fire Giant)',
+        'frost': 'Frost’s Chill (Frost Giant)',
+        'hill': 'Hill’s Tumble (Hill Giant)',
+        'stone': 'Stone’s Endurance (Stone Giant)',
+        'storm': 'Storm’s Thunder (Storm Giant)',
+        'abyssal': 'Abyssal',
+        'chthonic': 'Chthonic',
+        'infernal': 'Infernal',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compSpeciesSeeText => 'see the text';
+
+  @override
+  String compSpeciesHpPerLevel(int n) {
+    return '+$n Hit Point maximum per level';
+  }
+
+  @override
+  String compSpeciesTremorsense(String range) {
+    return 'Tremorsense $range';
+  }
+
+  @override
+  String compSpeciesSizeTo(String size) {
+    return 'size $size';
+  }
+
+  @override
+  String compSpeciesSpeedBonus(String speed) {
+    return 'Speed +$speed';
+  }
+
+  @override
+  String get compSpeciesCarryUp => 'carrying capacity of one size larger';
+
+  @override
+  String compSpeciesAction(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'bonus': 'Bonus Action',
+        'reaction': 'Reaction',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compSpeciesPlusMod(String ability) {
+    return '+ $ability modifier';
+  }
+
+  @override
+  String compSpeciesSaveDc(String save, String ability) {
+    return '$save saving throw, DC 8 + $ability + Proficiency Bonus';
+  }
+
+  @override
+  String compSpeciesFreeCast(String uses) {
+    return 'spells from level 3 without a slot: $uses';
+  }
+
+  @override
+  String get compSpeciesDiceGrow => 'grows at levels 5, 11 and 17';
+
+  @override
+  String get faqQ61 => 'When can I choose my character\'s species?';
+
+  @override
+  String get faqA61 => 'The 9 SRD species are already in the compendium, but they await approval: until then, the Library shows \"Species: Coming soon\". After approval you will see them in the Library; linking them to the character sheet will come together with classes.';
 }

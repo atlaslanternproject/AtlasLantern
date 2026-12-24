@@ -1,0 +1,35 @@
+{
+ "id": "SPC010",
+ "slug": "species.human",
+ "type": "species",
+ "source": "srd52",
+ "data": {
+  "creatureType": "humanoid",
+  "sizes": [
+   "medium",
+   "small"
+  ],
+  "speed": 30,
+  "traits": [
+   {
+    "code": "resourceful",
+    "rule": "REG006"
+   },
+   {
+    "code": "skillful",
+    "skills": []
+   },
+   {
+    "code": "versatile",
+    "feat": {
+     "category": "origin",
+     "recommended": "TLN001"
+    }
+   }
+  ]
+ },
+ "links": [
+  "REG006",
+  "TLN001"
+ ]
+}

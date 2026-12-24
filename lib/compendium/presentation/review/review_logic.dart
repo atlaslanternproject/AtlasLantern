@@ -15,7 +15,7 @@ enum ReviewFilter { toReview, approved, toFix }
 /// Ordine dei tipi nel filtro della revisione (se ne arriva uno nuovo: aggiungerlo qui
 /// e in compTypeName nei file di traduzione).
 const List<String> reviewTypes = ['spell', 'condition', 'ability', 'skill', 'damage_type', 'coin', 'rule', 'item', 'tool',
-    'weapon', 'weapon_property', 'weapon_mastery', 'armor', 'language', 'feat', 'background', 'spell_action'];
+    'weapon', 'weapon_property', 'weapon_mastery', 'armor', 'language', 'feat', 'background', 'spell_action', 'species'];
 
 /// Lotti dei dati di tiro presenti (filtro "Lotto" della revisione, 24/12/2026).
 List<int> spellActionBatches(Iterable<CompendiumEntry> all) =>

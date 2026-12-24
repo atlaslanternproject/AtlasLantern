@@ -1,0 +1,100 @@
+{
+ "id": "SPC002",
+ "slug": "species.dragonborn",
+ "type": "species",
+ "source": "srd52",
+ "data": {
+  "creatureType": "humanoid",
+  "sizes": [
+   "medium"
+  ],
+  "speed": 30,
+  "traits": [
+   {
+    "code": "draconicAncestry"
+   },
+   {
+    "code": "breathWeapon",
+    "uses": "pb",
+    "recharge": "longRest",
+    "dice": "1d10",
+    "damage": "choice",
+    "save": "AST002",
+    "dcAbility": "AST003"
+   },
+   {
+    "code": "damageResistance",
+    "resist": "choice"
+   },
+   {
+    "code": "darkvision",
+    "range": 60
+   },
+   {
+    "code": "draconicFlight",
+    "level": 5,
+    "action": "bonus",
+    "uses": 1,
+    "recharge": "longRest",
+    "conditions": [
+     "CND006"
+    ]
+   }
+  ],
+  "choice": {
+   "trait": "draconicAncestry",
+   "options": [
+    {
+     "code": "black",
+     "damage": "DMG001"
+    },
+    {
+     "code": "blue",
+     "damage": "DMG006"
+    },
+    {
+     "code": "brass",
+     "damage": "DMG004"
+    },
+    {
+     "code": "bronze",
+     "damage": "DMG006"
+    },
+    {
+     "code": "copper",
+     "damage": "DMG001"
+    },
+    {
+     "code": "gold",
+     "damage": "DMG004"
+    },
+    {
+     "code": "green",
+     "damage": "DMG009"
+    },
+    {
+     "code": "red",
+     "damage": "DMG004"
+    },
+    {
+     "code": "silver",
+     "damage": "DMG003"
+    },
+    {
+     "code": "white",
+     "damage": "DMG003"
+    }
+   ]
+  }
+ },
+ "links": [
+  "AST002",
+  "AST003",
+  "CND006",
+  "DMG001",
+  "DMG006",
+  "DMG004",
+  "DMG009",
+  "DMG003"
+ ]
+}

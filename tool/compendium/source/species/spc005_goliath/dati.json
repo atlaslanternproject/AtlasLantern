@@ -1,0 +1,81 @@
+{
+ "id": "SPC005",
+ "slug": "species.goliath",
+ "type": "species",
+ "source": "srd52",
+ "data": {
+  "creatureType": "humanoid",
+  "sizes": [
+   "medium"
+  ],
+  "speed": 35,
+  "traits": [
+   {
+    "code": "giantAncestry",
+    "uses": "pb",
+    "recharge": "longRest"
+   },
+   {
+    "code": "largeForm",
+    "level": 5,
+    "uses": 1,
+    "recharge": "longRest",
+    "action": "bonus",
+    "size": "large",
+    "speedBonus": 10
+   },
+   {
+    "code": "powerfulBuild",
+    "conditions": [
+     "CND003"
+    ],
+    "carrySizeUp": 1
+   }
+  ],
+  "choice": {
+   "trait": "giantAncestry",
+   "options": [
+    {
+     "code": "cloud",
+     "action": "bonus"
+    },
+    {
+     "code": "fire",
+     "dice": "1d10",
+     "damage": "DMG004"
+    },
+    {
+     "code": "frost",
+     "dice": "1d6",
+     "damage": "DMG003"
+    },
+    {
+     "code": "hill",
+     "conditions": [
+      "CND012"
+     ]
+    },
+    {
+     "code": "stone",
+     "action": "reaction",
+     "dice": "1d12",
+     "ability": "AST003"
+    },
+    {
+     "code": "storm",
+     "action": "reaction",
+     "dice": "1d8",
+     "damage": "DMG013"
+    }
+   ]
+  }
+ },
+ "links": [
+  "CND003",
+  "DMG004",
+  "DMG003",
+  "CND012",
+  "AST003",
+  "DMG013"
+ ]
+}

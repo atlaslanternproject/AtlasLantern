@@ -1,0 +1,70 @@
+{
+ "id": "SPC004",
+ "slug": "species.gnome",
+ "type": "species",
+ "source": "srd52",
+ "data": {
+  "creatureType": "humanoid",
+  "sizes": [
+   "small"
+  ],
+  "speed": 30,
+  "traits": [
+   {
+    "code": "darkvision",
+    "range": 60
+   },
+   {
+    "code": "gnomishCunning",
+    "saves": [
+     "AST004",
+     "AST005",
+     "AST006"
+    ]
+   },
+   {
+    "code": "gnomishLineage"
+   }
+  ],
+  "choice": {
+   "trait": "gnomishLineage",
+   "spellAbility": [
+    "AST004",
+    "AST005",
+    "AST006"
+   ],
+   "options": [
+    {
+     "code": "forestGnome",
+     "uses": "pb",
+     "recharge": "longRest",
+     "spells": {
+      "1": [
+       "CAN012",
+       "SPL039"
+      ]
+     }
+    },
+    {
+     "code": "rockGnome",
+     "devices": 3,
+     "spells": {
+      "1": [
+       "CAN026",
+       "CAN020"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "links": [
+  "AST004",
+  "AST005",
+  "AST006",
+  "CAN012",
+  "SPL039",
+  "CAN026",
+  "CAN020"
+ ]
+}

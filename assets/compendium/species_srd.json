@@ -1,0 +1,745 @@
+{
+ "pack": "species",
+ "source": "srd52",
+ "version": 2,
+ "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+ "entries": [
+  {
+   "id": "SPC002",
+   "slug": "species.dragonborn",
+   "type": "species",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 2,
+   "name": {
+    "it": "Dragonide",
+    "en": "Dragonborn"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "creatureType": "humanoid",
+    "sizes": [
+     "medium"
+    ],
+    "speed": 30,
+    "traits": [
+     {
+      "code": "draconicAncestry"
+     },
+     {
+      "code": "breathWeapon",
+      "uses": "pb",
+      "recharge": "longRest",
+      "dice": "1d10",
+      "damage": "choice",
+      "save": "AST002",
+      "dcAbility": "AST003"
+     },
+     {
+      "code": "damageResistance",
+      "resist": "choice"
+     },
+     {
+      "code": "darkvision",
+      "range": 60
+     },
+     {
+      "code": "draconicFlight",
+      "level": 5,
+      "action": "bonus",
+      "uses": 1,
+      "recharge": "longRest",
+      "conditions": [
+       "CND006"
+      ]
+     }
+    ],
+    "choice": {
+     "trait": "draconicAncestry",
+     "options": [
+      {
+       "code": "black",
+       "damage": "DMG001"
+      },
+      {
+       "code": "blue",
+       "damage": "DMG006"
+      },
+      {
+       "code": "brass",
+       "damage": "DMG004"
+      },
+      {
+       "code": "bronze",
+       "damage": "DMG006"
+      },
+      {
+       "code": "copper",
+       "damage": "DMG001"
+      },
+      {
+       "code": "gold",
+       "damage": "DMG004"
+      },
+      {
+       "code": "green",
+       "damage": "DMG009"
+      },
+      {
+       "code": "red",
+       "damage": "DMG004"
+      },
+      {
+       "code": "silver",
+       "damage": "DMG003"
+      },
+      {
+       "code": "white",
+       "damage": "DMG003"
+      }
+     ]
+    }
+   },
+   "text": {
+    "it": "**Tipo di creatura:** umanoide\n\n**Taglia:** Media (altezza di circa 150-210 centimetri)\n\n**Velocità:** 9 metri\n\nIn quanto dragonide, il personaggio ha i seguenti tratti speciali.\n\n**Discendenza draconica.** Il personaggio discende da un progenitore draconico. Scegli la tipologia dalla tabella Antenati draconici. La tua decisione definisce il tipo soffio e il tratto di resistenza ai danni, ma anche l'aspetto del personaggio.\n\n**Antenati draconici**\n\n| Drago | Tipo di danni |\n| --- | --- |\n| Argento | Freddo |\n| Bianco | Freddo |\n| Blu | Fulmine |\n| Bronzo | Fulmine |\n| Nero | Acido |\n| Oro | Fuoco |\n| Ottone | Fuoco |\n| Rame | Acido |\n| Rosso | Fuoco |\n| Verde | Veleno |\n\n**Soffio.** Quando il personaggio esegue l'azione di Attacco durante il turno, può sostituire uno dei suoi attacchi con un'esalazione di energia magica in un cono di 4,5 metri o in una linea lunga 9 metri e larga 1,5 (puoi scegliere la forma a ogni utilizzo). Ogni creatura nell'area deve effettuare un tiro salvezza su Destrezza (CD 8 più il modificatore di Costituzione e il bonus di competenza del personaggio). In caso di fallimento, vengono inflitti 1d10 danni del tipo determinato dal tratto Discendenza draconica. In caso di successo, subisce soltanto la metà di quei danni. I danni aumentano di 1d10 quando il personaggio raggiunge il 5º livello (2d10), l'11º livello (3d10) e il 17º livello (4d10).\n\nIl personaggio può utilizzare il Soffio un numero di volte pari al valore del suo bonus di competenza e recuperare tutti gli utilizzi spesi quando completa un riposo lungo.\n\n**Resistenza ai danni.** Il personaggio dispone di resistenza ai danni del tipo determinato dal tratto Discendenza draconica.\n\n**Scurovisione.** Il personaggio ha scurovisione fino a un raggio di 18 metri.\n\n**Volo draconico.** Quando il personaggio raggiunge il 5º livello, può incanalare dell'energia draconica per volare temporaneamente. Come azione bonus, può far spuntare delle ali spettrali dalla sua schiena che durano per 10 minuti, fino al momento in cui decide di farle scomparire (nessuna azione richiesta) o finché non diventa incapacitato. Durante quel periodo, è dotato di una velocità di volo pari alla sua velocità. L'aspetto delle ali varia in base al tipo di energia del Soffio. Dopo aver usato questo tratto, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo.",
+    "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 5–7 feet tall)\n\n**Speed:** 30 feet\n\nAs a Dragonborn, you have these special traits.\n\n**Draconic Ancestry.** Your lineage stems from a dragon progenitor. Choose the kind of dragon from the Draconic Ancestors table. Your choice affects your Breath Weapon and Damage Resistance traits as well as your appearance.\n\n**Draconic Ancestors**\n\n| Dragon | Damage Type |\n| --- | --- |\n| Black | Acid |\n| Blue | Lightning |\n| Brass | Fire |\n| Bronze | Lightning |\n| Copper | Acid |\n| Gold | Fire |\n| Green | Poison |\n| Red | Fire |\n| Silver | Cold |\n| White | Cold |\n\n**Breath Weapon.** When you take the Attack action on your turn, you can replace one of your attacks with an exhalation of magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in that area must make a Dexterity saving throw (DC 8 plus your Constitution modifier and Proficiency Bonus). On a failed save, a creature takes 1d10 damage of the type determined by your Draconic Ancestry trait. On a successful save, a creature takes half as much damage. This damage increases by 1d10 when you reach character levels 5 (2d10), 11 (3d10), and 17 (4d10).\n\nYou can use this Breath Weapon a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.\n\n**Damage Resistance.** You have Resistance to the damage type determined by your Draconic Ancestry trait.\n\n**Darkvision.** You have Darkvision with a range of 60 feet.\n\n**Draconic Flight.** When you reach character level 5, you can channel draconic magic to give yourself temporary flight. As a Bonus Action, you sprout spectral wings on your back that last for 10 minutes or until you retract the wings (no action required) or have the Incapacitated condition. During that time, you have a Fly Speed equal to your Speed. Your wings appear to be made of the same energy as your Breath Weapon. Once you use this trait, you can’t use it again until you finish a Long Rest."
+   },
+   "links": [
+    "AST002",
+    "AST003",
+    "CND006",
+    "DMG001",
+    "DMG006",
+    "DMG004",
+    "DMG009",
+    "DMG003"
+   ]
+  },
+  {
+   "id": "SPC003",
+   "slug": "species.elf",
+   "type": "species",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Elfo",
+    "en": "Elf"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "creatureType": "humanoid",
+    "sizes": [
+     "medium"
+    ],
+    "speed": 30,
+    "traits": [
+     {
+      "code": "darkvision",
+      "range": 60
+     },
+     {
+      "code": "elvenLineage",
+      "uses": 1,
+      "recharge": "longRest"
+     },
+     {
+      "code": "feyAncestry",
+      "conditions": [
+       "CND002"
+      ]
+     },
+     {
+      "code": "keenSenses",
+      "skills": [
+       "ABL010",
+       "ABL013",
+       "ABL017"
+      ]
+     },
+     {
+      "code": "trance"
+     }
+    ],
+    "choice": {
+     "trait": "elvenLineage",
+     "spellAbility": [
+      "AST004",
+      "AST005",
+      "AST006"
+     ],
+     "options": [
+      {
+       "code": "drow",
+       "darkvision": 120,
+       "spells": {
+        "1": [
+         "CAN016"
+        ],
+        "3": [
+         "SPL034"
+        ],
+        "5": [
+         "SPL097"
+        ]
+       }
+      },
+      {
+       "code": "highElf",
+       "swapCantrip": "wizard",
+       "spells": {
+        "1": [
+         "CAN020"
+        ],
+        "3": [
+         "SPL030"
+        ],
+        "5": [
+         "SPL099"
+        ]
+       }
+      },
+      {
+       "code": "woodElf",
+       "speed": 35,
+       "spells": {
+        "1": [
+         "CAN002"
+        ],
+        "3": [
+         "SPL041"
+        ],
+        "5": [
+         "SPL098"
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "text": {
+    "it": "**Tipo di creatura:** umanoide\n\n**Taglia:** Media (altezza di circa 150-180 centimetri)\n\n**Velocità:** 9 metri\n\nIn quanto elfo, il personaggio ha i seguenti tratti speciali.\n\n**Scurovisione.** Il personaggio ha scurovisione fino a un raggio di 18 metri.\n\n**Lignaggio elfico.** Come parte di un lignaggio, è dotato di abilità soprannaturali. Scegli un lignaggio dalla tabella Lignaggi elfici. Il personaggio otterrà il beneficio di 1º livello di quel determinato lignaggio.\n\nQuando raggiunge i livelli 3 e 5, apprenderà un incantesimo di livello superiore, come mostrato nella tabella. Tale incantesimo è sempre considerato come preparato. Può lanciarlo una volta senza consumare uno slot incantesimo e ne recupera l'utilizzo in questo modo dopo aver completato un riposo lungo. Può anche lanciarlo usando gli slot incantesimo a sua disposizione del livello appropriato.\n\nLa caratteristica da incantatore del personaggio può essere Intelligenza, Saggezza o Carisma per gli incantesimi lanciati con questo tratto (decidi l'abilità quando scegli il lignaggio).\n\n**Lignaggi elfici**\n\n| Lignaggio | Livello 1 | Livello 3 | Livello 5 |\n| --- | --- | --- | --- |\n| Drow | La portata di scurovisione aumenta fino a 36 metri. Inoltre, il personaggio conosce il trucchetto luci danzanti. | Luminescenza | Oscurità |\n| Elfo alto | Il personaggio impara il trucchetto prestidigitazione. Ogni volta che completa un riposo lungo, può sostituirlo con un altro trucchetto dalla lista degli incantesimi del mago. | Individuazione del magico | Passo velato |\n| Elfo dei boschi | La velocità del personaggio aumenta a 10,5 metri. Inoltre, conosce il trucchetto artificio druidico. | Passo veloce | Passare senza tracce |\n\n**Retaggio fatato.** Dispone di vantaggio ai tiri salvezza eseguiti per evitare o terminare la condizione affascinato su se stesso.\n\n**Sensi acuti.** Ha competenza nelle abilità Intuizione, Percezione o Sopravvivenza.\n\n**Trance.** Non ha bisogno di dormire e la magia non può farlo addormentare. Può completare un riposo lungo in 4 ore rimanendo in uno stato di trance meditativa, durante il quale resta cosciente.",
+    "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 5–6 feet tall)\n\n**Speed:** 30 feet\n\nAs an Elf, you have these special traits.\n\n**Darkvision.** You have Darkvision with a range of 60 feet.\n\n**Elven Lineage.** You are part of a lineage that grants you supernatural abilities. Choose a lineage from the Elven Lineages table. You gain the level 1 benefit of that lineage.\n\nWhen you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have of the appropriate level.\n\nIntelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage).\n\n**Elven Lineages**\n\n| Lineage | Level 1 | Level 3 | Level 5 |\n| --- | --- | --- | --- |\n| Drow | The range of your Darkvision increases to 120 feet. You also know the Dancing Lights cantrip. | Faerie Fire | Darkness |\n| High Elf | You know the Prestidigitation cantrip. Whenever you finish a Long Rest, you can replace that cantrip with a different cantrip from the Wizard spell list. | Detect Magic | Misty Step |\n| Wood Elf | Your Speed increases to 35 feet. You also know the Druidcraft cantrip. | Longstrider | Pass without Trace |\n\n**Fey Ancestry.** You have Advantage on saving throws you make to avoid or end the Charmed condition.\n\n**Keen Senses.** You have proficiency in the Insight, Perception, or Survival skill.\n\n**Trance.** You don’t need to sleep, and magic can’t put you to sleep. You can finish a Long Rest in 4 hours if you spend those hours in a trancelike meditation, during which you retain consciousness."
+   },
+   "links": [
+    "CND002",
+    "ABL010",
+    "ABL013",
+    "ABL017",
+    "AST004",
+    "AST005",
+    "AST006",
+    "CAN016",
+    "SPL034",
+    "SPL097",
+    "CAN020",
+    "SPL030",
+    "SPL099",
+    "CAN002",
+    "SPL041",
+    "SPL098"
+   ]
+  },
+  {
+   "id": "SPC004",
+   "slug": "species.gnome",
+   "type": "species",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Gnomo",
+    "en": "Gnome"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "creatureType": "humanoid",
+    "sizes": [
+     "small"
+    ],
+    "speed": 30,
+    "traits": [
+     {
+      "code": "darkvision",
+      "range": 60
+     },
+     {
+      "code": "gnomishCunning",
+      "saves": [
+       "AST004",
+       "AST005",
+       "AST006"
+      ]
+     },
+     {
+      "code": "gnomishLineage"
+     }
+    ],
+    "choice": {
+     "trait": "gnomishLineage",
+     "spellAbility": [
+      "AST004",
+      "AST005",
+      "AST006"
+     ],
+     "options": [
+      {
+       "code": "forestGnome",
+       "uses": "pb",
+       "recharge": "longRest",
+       "spells": {
+        "1": [
+         "CAN012",
+         "SPL039"
+        ]
+       }
+      },
+      {
+       "code": "rockGnome",
+       "devices": 3,
+       "spells": {
+        "1": [
+         "CAN026",
+         "CAN020"
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "text": {
+    "it": "**Tipo di creatura:** umanoide\n\n**Taglia:** Piccola (altezza di circa 90-120 centimetri)\n\n**Velocità:** 9 metri\n\nIn quanto gnomo, il personaggio ha i seguenti tratti speciali.\n\n**Astuzia gnomesca.** Dispone di vantaggio a i tiri salvezza su Intelligenza, Saggezza e Carisma.\n\n**Lignaggio gnomesco.** Come parte di un lignaggio, è dotato di abilità soprannaturali. Scegli una delle opzioni seguenti. A prescindere da quella selezionata, la caratteristica da incantatore del personaggio può essere Intelligenza, Saggezza o Carisma per gli incantesimi lanciati con questo tratto (decidi l'abilità quando scegli il lignaggio):\n\n**Gnomo delle foreste.** Il personaggio conosce il trucchetto illusione minore. Inoltre, l'incantesimo parlare con gli animali è sempre considerato come preparato. Può lanciarlo senza consumare uno slot incantesimo un numero di volte pari al suo bonus di competenza e riacquista tutti gli usi spesi al termine di un riposo lungo. Può anche lanciare l'incantesimo usando uno qualsiasi degli slot incantesimo a sua disposizione.\n\n**Gnomo delle rocce.** Conosce i trucchetti riparare e prestidigitazione. Inoltre, può impiegare 10 minuti di lancio di prestidigitazione per creare un piccolo dispositivo meccanico (CA 5, 1 PF), come un giocattolo, un accendifuoco o un carillon. Una volta creato, puoi determinare il suo effetto scegliendolo fra quelli di prestidigitazione. Il dispositivo lo produrrà ogni volta che il personaggio o un'altra creatura utilizza un'azione bonus per attivarlo a contatto. Se l'effetto selezionato presenta ulteriori opzioni, puoi sceglierne una al momento della creazione del congegno. Per esempio, puoi selezionare l'effetto di accensione o spegnimento e decidere quale dei due applicare. Il dispositivo creato non può eseguirli entrambi. Il personaggio può avere in contemporanea fino a tre oggetti del genere. Ciascuno si smantella 8 ore dopo la sua creazione o finché non lo fa il personaggio stesso con un'azione di Contatto o Utilizzo.\n\n**Scurovisione.** Il personaggio ha scurovisione fino a un raggio di 18 metri.",
+    "en": "**Creature Type:** Humanoid\n\n**Size:** Small (about 3–4 feet tall)\n\n**Speed:** 30 feet\n\nAs a Gnome, you have these special traits.\n\n**Darkvision.** You have Darkvision with a range of 60 feet.\n\n**Gnomish Cunning.** You have Advantage on Intelligence, Wisdom, and Charisma saving throws.\n\n**Gnomish Lineage.** You are part of a lineage that grants you supernatural abilities. Choose one of the following options; whichever one you choose, Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage):\n\n**Forest Gnome.** You know the Minor Illusion cantrip. You also always have the Speak with Animals spell prepared. You can cast it without a spell slot a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest. You can also use any spell slots you have to cast the spell.\n\n**Rock Gnome.** You know the Mending and Prestidigitation cantrips. In addition, you can spend 10 minutes casting Prestidigitation to create a Tiny clockwork device (AC 5, 1 HP), such as a toy, fire starter, or music box. When you create the device, you determine its function by choosing one effect from Prestidigitation; the device produces that effect whenever you or another creature takes a Bonus Action to activate it with a touch. If the chosen effect has options within it, you choose one of those options for the device when you create it. For example, if you choose the spell’s ignite-extinguish effect, you determine whether the device ignites or extinguishes fire; the device doesn’t do both. You can have three such devices in existence at a time, and each falls apart 8 hours after its creation or when you dismantle it with a touch as a Utilize action."
+   },
+   "links": [
+    "AST004",
+    "AST005",
+    "AST006",
+    "CAN012",
+    "SPL039",
+    "CAN026",
+    "CAN020"
+   ]
+  },
+  {
+   "id": "SPC005",
+   "slug": "species.goliath",
+   "type": "species",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 2,
+   "name": {
+    "it": "Goliath",
+    "en": "Goliath"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "creatureType": "humanoid",
+    "sizes": [
+     "medium"
+    ],
+    "speed": 35,
+    "traits": [
+     {
+      "code": "giantAncestry",
+      "uses": "pb",
+      "recharge": "longRest"
+     },
+     {
+      "code": "largeForm",
+      "level": 5,
+      "uses": 1,
+      "recharge": "longRest",
+      "action": "bonus",
+      "size": "large",
+      "speedBonus": 10
+     },
+     {
+      "code": "powerfulBuild",
+      "conditions": [
+       "CND003"
+      ],
+      "carrySizeUp": 1
+     }
+    ],
+    "choice": {
+     "trait": "giantAncestry",
+     "options": [
+      {
+       "code": "cloud",
+       "action": "bonus"
+      },
+      {
+       "code": "fire",
+       "dice": "1d10",
+       "damage": "DMG004"
+      },
+      {
+       "code": "frost",
+       "dice": "1d6",
+       "damage": "DMG003"
+      },
+      {
+       "code": "hill",
+       "conditions": [
+        "CND012"
+       ]
+      },
+      {
+       "code": "stone",
+       "action": "reaction",
+       "dice": "1d12",
+       "ability": "AST003"
+      },
+      {
+       "code": "storm",
+       "action": "reaction",
+       "dice": "1d8",
+       "damage": "DMG013"
+      }
+     ]
+    }
+   },
+   "text": {
+    "it": "**Tipo di creatura:** umanoide\n\n**Taglia:** Media (altezza di circa 210-240 centimetri)\n\n**Velocità:** 10,5 metri\n\nIn quanto goliath, il personaggio ha i seguenti tratti speciali.\n\n**Costituzione robusta.** Ha vantaggio a qualsiasi prova di caratteristica effettuata per non essere afferrato. Inoltre, la capacità di trasporto del personaggio è quella di una taglia superiore.\n\n**Discendenza gigantica.** Il personaggio discende dai giganti. Sceglie uno dei seguenti doni soprannaturali derivati dal suo retaggio. Il personaggio può utilizzare il beneficio un numero di volte pari al valore del suo bonus di competenza e recupera tutti gli utilizzi spesi quando completa un riposo lungo:\n\n**Brivido gelante (gigante del gelo).** Quando colpisce un bersaglio con un tiro per colpire e gli infligge dei danni, può anche infliggergli 1d6 danni da freddo e ridurre la sua velocità di 3 metri fino all'inizio del proprio turno successivo.\n\n**Forza della collina (gigante delle colline).** Quando colpisce una creatura di taglia Grande o inferiore con un tiro per colpire e le infligge dei danni, quest'ultima può cadere prona.\n\n**Fuoco bruciante (gigante del fuoco).** Quando colpisce un bersaglio con un tiro per colpire e gli infligge dei danni, può anche infliggergli 1d10 danni da fuoco.\n\n**Resistenza della pietra (gigante delle pietre).** Quando subisce danni, può usare una reazione per tirare 1d12. Aggiungi il suo modificatore di Costituzione al numero ottenuto e sottrai il totale ai danni subiti.\n\n**Salta-nuvole (gigante delle nuvole).** Come azione bonus, può teletrasportarsi magicamente di un massimo di 9 metri fino a uno spazio libero che è in grado di vedere.\n\n**Tuono tempestoso (gigante delle tempeste).** Quando subisce danni da una creatura entro 18 metri da sé, può usare una reazione per infliggerle 1d8 danni da tuono.\n\n**Forma Grande.** A partire dal 5º livello, come azione bonus può diventare di taglia Grande se si trova in uno spazio abbastanza ampio. La trasformazione dura per 10 minuti o finché non la interrompe (nessuna azione richiesta). Per tutta la sua durata, ottiene vantaggio alle prove di Forza e la sua velocità aumenta di 3 metri. Dopo aver usato questo tratto, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo.",
+    "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 7–8 feet tall)\n\n**Speed:** 35 feet\n\nAs a Goliath, you have these special traits.\n\n**Giant Ancestry.** You are descended from Giants. Choose one of the following benefits—a supernatural boon from your ancestry; you can use the chosen benefit a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest:\n\n**Cloud’s Jaunt (Cloud Giant).** As a Bonus Action, you magically teleport up to 30 feet to an unoccupied space you can see.\n\n**Fire’s Burn (Fire Giant).** When you hit a target with an attack roll and deal damage to it, you can also deal 1d10 Fire damage to that target.\n\n**Frost’s Chill (Frost Giant).** When you hit a target with an attack roll and deal damage to it, you can also deal 1d6 Cold damage to that target and reduce its Speed by 10 feet until the start of your next turn.\n\n**Hill’s Tumble (Hill Giant).** When you hit a Large or smaller creature with an attack roll and deal damage to it, you can give that target the Prone condition.\n\n**Stone’s Endurance (Stone Giant).** When you take damage, you can take a Reaction to roll 1d12. Add your Constitution modifier to the number rolled and reduce the damage by that total.\n\n**Storm’s Thunder (Storm Giant).** When you take damage from a creature within 60 feet of you, you can take a Reaction to deal 1d8 Thunder damage to that creature.\n\n**Large Form.** Starting at character level 5, you can change your size to Large as a Bonus Action if you’re in a big enough space. This transformation lasts for 10 minutes or until you end it (no action required). For that duration, you have Advantage on Strength checks, and your Speed increases by 10 feet. Once you use this trait, you can’t use it again until you finish a Long Rest.\n\n**Powerful Build.** You have Advantage on any ability check you make to end the Grappled condition. You also count as one size larger when determining your carrying capacity."
+   },
+   "links": [
+    "CND003",
+    "DMG004",
+    "DMG003",
+    "CND012",
+    "AST003",
+    "DMG013"
+   ]
+  },
+  {
+   "id": "SPC006",
+   "slug": "species.halfling",
+   "type": "species",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Halfling",
+    "en": "Halfling"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "creatureType": "humanoid",
+    "sizes": [
+     "small"
+    ],
+    "speed": 30,
+    "traits": [
+     {
+      "code": "brave",
+      "conditions": [
+       "CND013"
+      ]
+     },
+     {
+      "code": "halflingNimbleness"
+     },
+     {
+      "code": "luck"
+     },
+     {
+      "code": "naturallyStealthy"
+     }
+    ]
+   },
+   "text": {
+    "it": "**Tipo di creatura:** umanoide\n\n**Taglia:** Piccola (altezza di circa 60-90 centimetri)\n\n**Velocità:** 9 metri\n\nIn quanto halfling, il personaggio ha i seguenti tratti speciali.\n\n**Agilità halfling.** Può attraversare lo spazio occupato da qualsiasi creatura più grande di lui, ma non può soffermarcisi.\n\n**Coraggioso.** Dispone di vantaggio ai tiri salvezza eseguiti per evitare o terminare la condizione spaventato su se stesso.\n\n**Fortuna.** Quando effettui una prova con d20 e ottieni 1, puoi ritirare il dado e devi utilizzare il nuovo risultato.\n\n**Furtività innata.** Può effettuare l'azione di Nascondersi anche se è oscurato solo da una singola creatura, purché questa sia più grande di lui di almeno una taglia.",
+    "en": "**Creature Type:** Humanoid\n\n**Size:** Small (about 2–3 feet tall)\n\n**Speed:** 30 feet\n\nAs a Halfling, you have these special traits.\n\n**Brave.** You have Advantage on saving throws you make to avoid or end the Frightened condition.\n\n**Halfling Nimbleness.** You can move through the space of any creature that is a size larger than you, but you can’t stop in the same space.\n\n**Luck.** When you roll a 1 on the d20 of a D20 Test, you can reroll the die, and you must use the new roll.\n\n**Naturally Stealthy.** You can take the Hide action even when you are obscured only by a creature that is at least one size larger than you."
+   },
+   "links": [
+    "CND013"
+   ]
+  },
+  {
+   "id": "SPC007",
+   "slug": "species.dwarf",
+   "type": "species",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 2,
+   "name": {
+    "it": "Nano",
+    "en": "Dwarf"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "creatureType": "humanoid",
+    "sizes": [
+     "medium"
+    ],
+    "speed": 30,
+    "traits": [
+     {
+      "code": "darkvision",
+      "range": 120
+     },
+     {
+      "code": "dwarvenResilience",
+      "resist": "DMG009",
+      "conditions": [
+       "CND005"
+      ]
+     },
+     {
+      "code": "dwarvenToughness",
+      "hpPerLevel": 1
+     },
+     {
+      "code": "stonecunning",
+      "uses": "pb",
+      "recharge": "longRest",
+      "action": "bonus",
+      "tremorsense": 60
+     }
+    ]
+   },
+   "text": {
+    "it": "**Tipo di creatura:** umanoide\n\n**Taglia:** Media (altezza di circa 120-150centimetri)\n\n**Velocità:** 9 metri\n\nIn quanto nano, il personaggio ha i seguenti tratti speciali.\n\n**Esperto minatore.** Come azione bonus, il personaggio ottiene percezione tellurica con un raggio di 18 metri per 10 minuti. Per poterla utilizzare, deve trovarsi su una superficie di pietra o toccarla. La pietra deve essere naturale o lavorata.\n\nIl personaggio può utilizzare questa azione bonus un numero di volte pari al valore del suo bonus di competenza, recuperando tutti gli utilizzi spesi quando completa un riposo lungo.\n\n**Resilienza nanica.** Ha resistenza ai danni da veleno. Dispone di vantaggio sui tiri salvezza eseguiti per evitare o terminare la condizione avvelenato su se stesso.\n\n**Robustezza nanica.** I punti ferita massimi di un nano aumentano di 1 e aumentano di nuovo di 1 ogni volta che acquisisce un livello.\n\n**Scurovisione.** Ha scurovisione fino a un raggio di 36 metri.",
+    "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 4–5 feet tall)\n\n**Speed:** 30 feet\n\nAs a Dwarf, you have these special traits.\n\n**Darkvision.** You have Darkvision with a range of 120 feet.\n\n**Dwarven Resilience.** You have Resistance to Poison damage. You also have Advantage on saving throws you make to avoid or end the Poisoned condition.\n\n**Dwarven Toughness.** Your Hit Point maximum increases by 1, and it increases by 1 again whenever you gain a level.\n\n**Stonecunning.** As a Bonus Action, you gain Tremorsense with a range of 60 feet for 10 minutes. You must be on a stone surface or touching a stone surface to use this Tremorsense. The stone can be natural or worked.\n\nYou can use this Bonus Action a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
+   },
+   "links": [
+    "DMG009",
+    "CND005"
+   ]
+  },
+  {
+   "id": "SPC008",
+   "slug": "species.orc",
+   "type": "species",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Orco",
+    "en": "Orc"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "creatureType": "humanoid",
+    "sizes": [
+     "medium"
+    ],
+    "speed": 30,
+    "traits": [
+     {
+      "code": "adrenalineRush",
+      "uses": "pb",
+      "recharge": "shortRest",
+      "action": "bonus"
+     },
+     {
+      "code": "darkvision",
+      "range": 120
+     },
+     {
+      "code": "relentlessEndurance",
+      "uses": 1,
+      "recharge": "longRest"
+     }
+    ]
+   },
+   "text": {
+    "it": "**Tipo di creatura:** umanoide\n\n**Taglia:** Media (altezza di circa 180-210 centimetri)\n\n**Velocità:** 9 metri\n\nIn quanto orco, il personaggio ha i seguenti tratti speciali.\n\n**Resistenza implacabile.** Quando scende a 0 punti ferita ma non viene ucciso sul colpo, può decidere di rimanere a 1 punto ferita. Dopo averlo usato, non può riutilizzare questo tratto prima di aver completato un riposo lungo.\n\n**Scarica di adrenalina.** L'orco può utilizzare l'azione di Scatto come azione bonus. Ogni volta che lo fa, ottiene un numero di punti ferita temporanei pari al suo bonus di competenza.\n\nIl personaggio può usare questo tratto un numero di volte pari al valore del suo bonus di competenza e recupera tutti gli utilizzi spesi quando completa un riposo breve o lungo.\n\n**Scurovisione.** Ha scurovisione fino a un raggio di 36 metri.",
+    "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 6–7 feet tall)\n\n**Speed:** 30 feet\n\nAs an Orc, you have these special traits.\n\n**Adrenaline Rush.** You can take the Dash action as a Bonus Action. When you do so, you gain a number of Temporary Hit Points equal to your Proficiency Bonus.\n\nYou can use this trait a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Short or Long Rest.\n\n**Darkvision.** You have Darkvision with a range of 120 feet.\n\n**Relentless Endurance.** When you are reduced to 0 Hit Points but not killed outright, you can drop to 1 Hit Point instead. Once you use this trait, you can’t do so again until you finish a Long Rest."
+   },
+   "links": []
+  },
+  {
+   "id": "SPC009",
+   "slug": "species.tiefling",
+   "type": "species",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Tiefling",
+    "en": "Tiefling"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "creatureType": "humanoid",
+    "sizes": [
+     "medium",
+     "small"
+    ],
+    "speed": 30,
+    "traits": [
+     {
+      "code": "darkvision",
+      "range": 60
+     },
+     {
+      "code": "fiendishLegacy",
+      "uses": 1,
+      "recharge": "longRest"
+     },
+     {
+      "code": "otherworldlyPresence",
+      "spells": {
+       "1": [
+        "CAN033"
+       ]
+      }
+     }
+    ],
+    "choice": {
+     "trait": "fiendishLegacy",
+     "spellAbility": [
+      "AST004",
+      "AST005",
+      "AST006"
+     ],
+     "options": [
+      {
+       "code": "abyssal",
+       "resist": "DMG009",
+       "spells": {
+        "1": [
+         "CAN030"
+        ],
+        "3": [
+         "SPL049"
+        ],
+        "5": [
+         "SPL074"
+        ]
+       }
+      },
+      {
+       "code": "chthonic",
+       "resist": "DMG007",
+       "spells": {
+        "1": [
+         "CAN034"
+        ],
+        "3": [
+         "SPL064"
+        ],
+        "5": [
+         "SPL106"
+        ]
+       }
+      },
+      {
+       "code": "infernal",
+       "resist": "DMG004",
+       "spells": {
+        "1": [
+         "CAN005"
+        ],
+        "3": [
+         "SPL032"
+        ],
+        "5": [
+         "SPL097"
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "text": {
+    "it": "**Tipo di creatura:** umanoide\n\n**Taglia:** Media (altezza di circa 120-210 centimetri) o Piccola (altezza di circa 90-120 centimetri), a tua scelta quando scegli la specie\n\n**Velocità:** 9 metri\n\nIn quanto tiefling, il personaggio ha i seguenti tratti speciali.\n\n**Retaggio immondo.** Grazie alla sua discendenza è dotato di abilità soprannaturali. Scegli un retaggio dalla tabella Retaggi immondi. Dopodiché, il personaggio otterrà il beneficio di 1º livello del retaggio selezionato.\n\nQuando raggiunge i livelli 3 e 5, apprenderà un incantesimo di livello superiore, come mostrato nella tabella. Tale incantesimo è sempre considerato come preparato. Può lanciarlo una volta senza consumare uno slot incantesimo e ne recupera l'utilizzo in questo modo dopo aver completato un riposo lungo. Può anche lanciarlo usando gli slot incantesimo a sua disposizione del livello appropriato.\n\nLa caratteristica da incantatore del personaggio può essere Intelligenza, Saggezza o Carisma per gli incantesimi lanciati con questo tratto (decidi l'abilità quando scegli il retaggio).\n\n**Retaggi immondi**\n\n| Retaggio | Livello 1 | Livello 3 | Livello 5 |\n| --- | --- | --- | --- |\n| Abissale | Possiede resistenza ai danni da veleno. Inoltre, conosce il trucchetto spruzzo velenoso. | Raggio di infermità | Blocca persone |\n| Ctonio | Possiede resistenza ai danni necrotici. Inoltre, conosce il trucchetto tocco gelido. | Vita falsata | Raggio di affaticamento |\n| Infernale | Possiede resistenza ai danni da fuoco. Inoltre, conosce il trucchetto dardo di fuoco. | Intimorire infernale | Oscurità |\n\n**Presenza ultraterrena.** Conosce il trucchetto taumaturgia. Quando lo lancia sfruttando questo tratto, l'incantesimo utilizza la stessa caratteristica da incantatore del tratto Retaggio immondo.\n\n**Scurovisione.** Ha scurovisione fino a un raggio di 18 metri.",
+    "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 4–7 feet tall) or Small (about 3–4 feet tall), chosen when you select this species\n\n**Speed:** 30 feet\n\nAs a Tiefling, you have the following special traits.\n\n**Darkvision.** You have Darkvision with a range of 60 feet.\n\n**Fiendish Legacy.** You are the recipient of a legacy that grants you supernatural abilities. Choose a legacy from the Fiendish Legacies table. You gain the level 1 benefit of the chosen legacy.\n\nWhen you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have of the appropriate level.\n\nIntelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the legacy).\n\n**Fiendish Legacies**\n\n| Legacy | Level 1 | Level 3 | Level 5 |\n| --- | --- | --- | --- |\n| Abyssal | You have Resistance to Poison damage. You also know the Poison Spray cantrip. | Ray of Sickness | Hold Person |\n| Chthonic | You have Resistance to Necrotic damage. You also know the Chill Touch cantrip. | False Life | Ray of Enfeeblement |\n| Infernal | You have Resistance to Fire damage. You also know the Fire Bolt cantrip. | Hellish Rebuke | Darkness |\n\n**Otherworldly Presence.** You know the Thaumaturgy cantrip. When you cast it with this trait, the spell uses the same spellcasting ability you use for your Fiendish Legacy trait."
+   },
+   "links": [
+    "CAN033",
+    "AST004",
+    "AST005",
+    "AST006",
+    "DMG009",
+    "CAN030",
+    "SPL049",
+    "SPL074",
+    "DMG007",
+    "CAN034",
+    "SPL064",
+    "SPL106",
+    "DMG004",
+    "CAN005",
+    "SPL032",
+    "SPL097"
+   ]
+  },
+  {
+   "id": "SPC010",
+   "slug": "species.human",
+   "type": "species",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Umano",
+    "en": "Human"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "creatureType": "humanoid",
+    "sizes": [
+     "medium",
+     "small"
+    ],
+    "speed": 30,
+    "traits": [
+     {
+      "code": "resourceful",
+      "rule": "REG006"
+     },
+     {
+      "code": "skillful",
+      "skills": []
+     },
+     {
+      "code": "versatile",
+      "feat": {
+       "category": "origin",
+       "recommended": "TLN001"
+      }
+     }
+    ]
+   },
+   "text": {
+    "it": "**Tipo di creatura:** umanoide\n\n**Taglia:** Media (altezza di circa 120-210 centimetri) o Piccola (altezza di circa 60-120 centimetri), a tua scelta quando scegli la specie\n\n**Velocità:** 9 metri\n\nIn quanto umano, il personaggio ha i seguenti tratti speciali.\n\n**Intraprendente.** Ottiene Ispirazione eroica ogni volta che completa un riposo lungo.\n\n**Pluriabilità.** Acquisisce competenza in un'abilità a sua scelta.\n\n**Versatile.** Ottiene un talento Origini a sua scelta (vedi capitolo \"Talenti\"). È consigliato il talento Abile.",
+    "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 4–7 feet tall) or Small (about 2–4 feet tall), chosen when you select this species\n\n**Speed:** 30 feet\n\nAs a Human, you have these special traits.\n\n**Resourceful.** You gain Heroic Inspiration whenever you finish a Long Rest.\n\n**Skillful.** You gain proficiency in one skill of your choice.\n\n**Versatile.** You gain an Origin feat of your choice (see “Feats”). Skilled is recommended."
+   },
+   "links": [
+    "REG006",
+    "TLN001"
+   ]
+  }
+ ]
+}

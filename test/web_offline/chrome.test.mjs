@@ -164,6 +164,8 @@ try {
   // 23/12/2026 (v0.87.0): approvate anche dotazioni (7) e lingue (19) → Oggetti 182, Regole 129.
   // 24/12/2026 (v0.89.0): approvati talenti (17), background (4) e REG051-055 → Regole 134.
   ok('senza rete: Biblioteca SRD da ospite (339 incantesimi, 182 oggetti, 134 regole, 17 talenti, 4 background)', t.includes('339') && t.includes('182') && t.includes('134') && t.includes('17') && t.includes('Sei ospite'), t.slice(0, 300));
+  // Specie (24/12/2026, v0.92.0): 9 voci da approvare → per l'ospite la categoria resta "In arrivo".
+  ok('ospite: Specie ancora "In arrivo" (voci da approvare)', t.includes('Specie, In arrivo'), t.slice(0, 300));
   await shot(page, '1_biblioteca_senza_rete');
   t = await open(page, '/#/compendium/items');
   ok('senza rete: categoria Oggetti con le sue voci', t.includes('Ampolla') || t.includes('Barile'));
@@ -206,6 +208,13 @@ try {
     return [a.entries.length > 0, a.entries.every((e) => e.source === 'srd52' && e.type === 'spell_action'), s.entries.length, s.entries.every((e) => e.status === 'approvata')];
   });
   ok('senza rete: dati di tiro nella copia (solo SRD), 339 incantesimi approvati', JSON.stringify(acts) === '[true,true,339,true]', JSON.stringify(acts));
+  // Specie: nella copia, solo SRD, tutte da approvare; icone SPC scure e chiare.
+  const species = await page.evaluate(async () => {
+    const j = await fetch('assets/assets/compendium/species_srd.json').then((r) => r.json());
+    const icons = await Promise.all(['items/SPC002', 'items_light/SPC010'].map((i) => fetch(`assets/assets/models/${i}.png`).then((r) => r.ok, () => false)));
+    return [j.entries.length, j.entries.every((e) => e.source === 'srd52' && e.status !== 'approvata'), icons.every(Boolean)];
+  });
+  ok('senza rete: 9 specie nella copia, solo SRD, da approvare, icone scure e chiare', JSON.stringify(species) === '[9,true,true]', JSON.stringify(species));
   t = await open(page, '/#/compendium/feats');
   ok('ospite: Talenti con le voci (Abile, 17 voci)', t.includes('Abile') && t.includes('17 voci'), t.slice(0, 200));
   t = await open(page, '/#/compendium/backgrounds');
