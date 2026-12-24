@@ -1,0 +1,31 @@
+{
+ "id": "SPC008",
+ "slug": "species.orc",
+ "type": "species",
+ "source": "srd52",
+ "data": {
+  "creatureType": "humanoid",
+  "sizes": [
+   "medium"
+  ],
+  "speed": 30,
+  "traits": [
+   {
+    "code": "adrenalineRush",
+    "uses": "pb",
+    "recharge": "shortRest",
+    "action": "bonus"
+   },
+   {
+    "code": "darkvision",
+    "range": 120
+   },
+   {
+    "code": "relentlessEndurance",
+    "uses": 1,
+    "recharge": "longRest"
+   }
+  ]
+ },
+ "links": []
+}

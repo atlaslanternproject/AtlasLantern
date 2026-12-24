@@ -1,0 +1,22 @@
+{
+ "id": "SAZ017",
+ "slug": "spell_action.poison_spray",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "CAN030",
+  "batch": 2,
+  "attack": "ranged",
+  "cantrip": "dice",
+  "rolls": [
+   {
+    "dice": "1d12",
+    "kind": "damage",
+    "damage": "DMG009"
+   }
+  ]
+ },
+ "links": [
+  "CAN030"
+ ]
+}

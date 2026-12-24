@@ -1,0 +1,29 @@
+{
+ "id": "SAZ046",
+ "slug": "spell_action.mass_healing_word",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL165",
+  "batch": 3,
+  "upcast": {
+   "from": 3,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d4"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "2d4",
+    "kind": "heal",
+    "addMod": true
+   }
+  ]
+ },
+ "links": [
+  "SPL165"
+ ]
+}

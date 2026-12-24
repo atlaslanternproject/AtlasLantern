@@ -1,0 +1,114 @@
+{
+ "id": "SPC003",
+ "slug": "species.elf",
+ "type": "species",
+ "source": "srd52",
+ "data": {
+  "creatureType": "humanoid",
+  "sizes": [
+   "medium"
+  ],
+  "speed": 30,
+  "traits": [
+   {
+    "code": "darkvision",
+    "range": 60
+   },
+   {
+    "code": "elvenLineage",
+    "uses": 1,
+    "recharge": "longRest"
+   },
+   {
+    "code": "feyAncestry",
+    "conditions": [
+     "CND002"
+    ]
+   },
+   {
+    "code": "keenSenses",
+    "skills": [
+     "ABL010",
+     "ABL013",
+     "ABL017"
+    ]
+   },
+   {
+    "code": "trance"
+   }
+  ],
+  "choice": {
+   "trait": "elvenLineage",
+   "spellAbility": [
+    "AST004",
+    "AST005",
+    "AST006"
+   ],
+   "options": [
+    {
+     "code": "drow",
+     "darkvision": 120,
+     "spells": {
+      "1": [
+       "CAN016"
+      ],
+      "3": [
+       "SPL034"
+      ],
+      "5": [
+       "SPL097"
+      ]
+     }
+    },
+    {
+     "code": "highElf",
+     "swapCantrip": "wizard",
+     "spells": {
+      "1": [
+       "CAN020"
+      ],
+      "3": [
+       "SPL030"
+      ],
+      "5": [
+       "SPL099"
+      ]
+     }
+    },
+    {
+     "code": "woodElf",
+     "speed": 35,
+     "spells": {
+      "1": [
+       "CAN002"
+      ],
+      "3": [
+       "SPL041"
+      ],
+      "5": [
+       "SPL098"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "links": [
+  "CND002",
+  "ABL010",
+  "ABL013",
+  "ABL017",
+  "AST004",
+  "AST005",
+  "AST006",
+  "CAN016",
+  "SPL034",
+  "SPL097",
+  "CAN020",
+  "SPL030",
+  "SPL099",
+  "CAN002",
+  "SPL041",
+  "SPL098"
+ ]
+}

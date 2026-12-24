@@ -1,0 +1,19 @@
+{
+ "id": "SAZ073",
+ "slug": "spell_action.regenerate",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL316",
+  "batch": 3,
+  "rolls": [
+   {
+    "dice": "4d8+15",
+    "kind": "heal"
+   }
+  ]
+ },
+ "links": [
+  "SPL316"
+ ]
+}

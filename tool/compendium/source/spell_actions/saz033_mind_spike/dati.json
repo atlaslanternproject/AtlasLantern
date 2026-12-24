@@ -1,0 +1,31 @@
+{
+ "id": "SAZ033",
+ "slug": "spell_action.mind_spike",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL065",
+  "batch": 2,
+  "save": "AST005",
+  "onSave": "half",
+  "upcast": {
+   "from": 2,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "3d8",
+    "kind": "damage",
+    "damage": "DMG010"
+   }
+  ]
+ },
+ "links": [
+  "SPL065"
+ ]
+}

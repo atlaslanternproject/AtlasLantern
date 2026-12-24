@@ -10,6 +10,7 @@
 //   Furtività e Sopravvivenza, che mancano nell'SRD italiano): sotto il testo la dicitura.
 // - 23/12/2026: nomi delle voci collegate da [nameOf] (entryNamesIn); armi e armature senza
 //   testo SRD (solo tabella): niente riquadro del testo.
+// - 24/12/2026: sotto un incantesimo con dati di tiro, "Tira dalla carta" (spell/spell_roll_section.dart).
 // Colori, spazi e caratteri dai token del tema.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,6 +23,7 @@ import 'entry_icon.dart';
 import '../../features/settings/provider/regional_provider.dart';
 import '../domain/compendium_entry.dart';
 import 'entry_facts.dart';
+import 'spell/spell_roll_section.dart';
 
 /// Dimensione dell'icona nella scheda (se troppo grande: cambiare qui).
 const double _iconSize = 64;
@@ -113,6 +115,7 @@ class EntryView extends ConsumerWidget {
           ],
         ]),
       ),
+      if (e.type == 'spell') SpellRollSection(spell: e),
     ]);
   }
 }

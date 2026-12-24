@@ -1,0 +1,32 @@
+{
+ "id": "SAZ069",
+ "slug": "spell_action.conjure_fey",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL282",
+  "batch": 3,
+  "attack": "melee",
+  "upcast": {
+   "from": 6,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d12"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "3d12",
+    "kind": "damage",
+    "damage": "DMG010",
+    "addMod": true,
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL282"
+ ]
+}

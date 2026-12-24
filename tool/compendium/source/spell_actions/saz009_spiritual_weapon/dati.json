@@ -1,0 +1,32 @@
+{
+ "id": "SAZ009",
+ "slug": "spell_action.spiritual_weapon",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL071",
+  "batch": 1,
+  "attack": "melee",
+  "upcast": {
+   "from": 2,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "1d8",
+    "kind": "damage",
+    "damage": "DMG005",
+    "addMod": true,
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL071"
+ ]
+}

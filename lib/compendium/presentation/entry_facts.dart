@@ -7,6 +7,7 @@
 // Oggetti (F4): item_facts.dart. Strumenti, armi, armature (23/12/2026): equipment_facts.dart;
 // [nameOf] dà i nomi delle voci collegate (proprietà, munizioni…). Dotazioni e lingue
 // (24/12/2026): pack_language_facts.dart. Talenti e background (24/12/2026): feat_background_facts.dart.
+// Specie (24/12/2026): species_facts.dart.
 // Valori ancora in inglese nei dati (es. durata "1 minute"): si traducono quando si
 // scrivono i testi italiani.
 import 'package:flutter/material.dart';
@@ -18,6 +19,7 @@ import 'equipment_facts.dart';
 import 'feat_background_facts.dart';
 import 'item_facts.dart';
 import 'pack_language_facts.dart';
+import 'species_facts.dart';
 
 export 'equipment_facts.dart' show EntryName;
 
@@ -49,6 +51,8 @@ List<(String, String)> entryFacts(AppLocalizations l10n, CompendiumEntry e, Atla
       return featFacts(l10n, e);
     case 'background':
       return backgroundFacts(l10n, e, formats.locale, names);
+    case 'species':
+      return speciesFacts(l10n, e, formats, names);
     case 'tool':
       return toolFacts(l10n, e, formats, names);
     case 'weapon':

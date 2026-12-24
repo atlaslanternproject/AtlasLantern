@@ -65,8 +65,9 @@ void main() {
     // 23/12/2026: approvate anche 119 voci di equipaggiamento e regole REG038-050 → 639.
     // 23/12/2026: approvate anche 7 dotazioni e 19 lingue → 665.
     // 24/12/2026: approvati anche 17 talenti, 4 background e REG051-055 → 691.
+    // 24/12/2026 (v0.92.1): approvati anche 80 dati di tiro, 9 specie e REG056-064 → 789.
     // Le voci nuove resteranno bozze finché non le approva nella revisione.
-    expect(data.visible(includeDrafts: false).length, 691);
+    expect(data.visible(includeDrafts: false).length, 789);
     expect(data.visible(includeDrafts: true).length, _allEntries());
     expect(_allEntries(), greaterThan(433));
   });

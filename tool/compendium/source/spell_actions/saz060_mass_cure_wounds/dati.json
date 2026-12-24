@@ -1,0 +1,29 @@
+{
+ "id": "SAZ060",
+ "slug": "spell_action.mass_cure_wounds",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL234",
+  "batch": 3,
+  "upcast": {
+   "from": 5,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "5d8",
+    "kind": "heal",
+    "addMod": true
+   }
+  ]
+ },
+ "links": [
+  "SPL234"
+ ]
+}

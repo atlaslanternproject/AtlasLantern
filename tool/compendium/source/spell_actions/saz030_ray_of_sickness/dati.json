@@ -1,0 +1,30 @@
+{
+ "id": "SAZ030",
+ "slug": "spell_action.ray_of_sickness",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL049",
+  "batch": 2,
+  "attack": "ranged",
+  "upcast": {
+   "from": 1,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "2d8",
+    "kind": "damage",
+    "damage": "DMG009"
+   }
+  ]
+ },
+ "links": [
+  "SPL049"
+ ]
+}

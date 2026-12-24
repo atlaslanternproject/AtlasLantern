@@ -1745,3 +1745,311 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
   6. Apri un campo di testo (es. Cerca): la tastiera non copre il campo.
   7. Da ospite: Biblioteca con Talenti 17 e Background 4; apri "Abile" e "Soldato".
   8. Al primo avvio della v0.89.0 Lucien presenta le Novità una volta; alla prossima correzione (es. 0.89.1) nessun fumetto.
+
+## PROPOSTA — Incantesimi funzionanti — branch `tappa-incantesimi-motore` (da `tappa-talenti-background`, 24/12/2026) — SOLO PROPOSTA, nessun codice
+Obiettivo: gli incantesimi SRD della Biblioteca diventano "usabili" al tavolo (tiri, CD, danni, cure, condizioni, slot), sempre con la **conferma del giocatore** e con l'ultima parola al DM.
+
+**1. Cosa si riusa (c'è già)**
+- **Dati**: 339 incantesimi SRD approvati in `spells_srd.json`. Per ognuno ci sono già livello, scuola, classi, tempo di lancio, gittata, componenti, durata, concentrazione e rituale. Testi IT/EN approvati, compreso "Ai livelli superiori".
+- **Dadi**: `dice_service.dart` e `dice_roll_result.dart` (tiro con modificatore, vantaggio/svantaggio, CD facoltativa nascosta dal DM).
+- **Regole già pronte**:
+  - test d20 ed esito: REG004–REG008;
+  - bonus del tiro salvezza: REG010;
+  - dadi di danno e critico: REG017;
+  - resistenze e immunità: REG018;
+  - effetti delle condizioni: REG013–REG016 (con le 15 condizioni CND e i tipi di danno DMG nel compendio);
+  - punti ferita e tiri contro la morte: REG019–REG020;
+  - riposi: REG021–REG022;
+  - caratteristiche e competenza: REG002–REG003.
+- **Calcoli già scritti ma senza codice REG** (cartella `lib/rules/incantesimi/`): attacco con incantesimo, CD del tiro salvezza, CD della concentrazione, crescita dei trucchetti. Vanno controllati sull'SRD e diventano regole REG con i loro test.
+- **Interfaccia**: carta dell'incantesimo (`EntryView`), filtri e ricerca della Biblioteca, riquadro errori, istanze del compendio (l'originale non si tocca mai).
+
+**2. Cosa manca**
+- **Slot incantesimo** (quanti per livello, spesi e recuperati): servono le Classi.
+- **Incantesimi del personaggio**: conosciuti/preparati e caratteristica da incantatore. Servono Classi e Specie.
+- **Dati di comportamento** degli incantesimi: tipo di tiro, caratteristica del tiro salvezza, dadi e tipo di danno, area, condizioni applicate, potenziamento con slot superiore. Oggi c'è solo il testo.
+- **Stato in gioco**: concentrazione attiva, durata, condizioni su sé o sugli altri.
+- **Schermata "Lancia"**: riepilogo, dadi, conferma.
+
+**3. Incantesimi SRD divisi per comportamento**
+Conteggio automatico sul testo inglese (339 voci): è **approssimato** e ogni voce va confermata a mano prima del codice. I gruppi si sovrappongono: Palla di fuoco, per esempio, è tiro salvezza, area, danni e potenziamento.
+
+| Gruppo | Voci (circa) | Note |
+|---|---|---|
+| Tiro per colpire (attacco con incantesimo) | 21 | es. Dardo di fuoco, Raggio rovente |
+| Tiro salvezza del bersaglio | 139 | CD dell'incantatore, caratteristica nei dati |
+| Danni con dadi | 102 | tipo di danno dal compendio DMG |
+| Cura (recupero di punti ferita) | 11 | es. Cura ferite, Parola guaritrice |
+| Punti ferita temporanei | 6 | |
+| Applica una condizione | 87 | le 15 condizioni CND |
+| Area (sfera, cono, cubo, linea, emanazione, cilindro) | 97 | per ora solo indicazione, niente mappa |
+| Concentrazione | 133 | dato già presente |
+| Rituale | 29 | dato già presente |
+| Potenziamento con slot superiore o trucchetto che cresce | 124 | |
+| Modifica valori (CA, bonus, vantaggio) | 38 | es. Armatura magica, Scudo |
+| Evocazioni (schede di creature) | 17 | aspettano i Mostri |
+| Lancio come reazione / azione bonus | 4 / 23 | |
+
+Divisione **esclusiva** per comportamento principale:
+- tiro salvezza 137;
+- solo testo 136, cioè effetti narrativi o di utilità: la decisione resta al DM e l'app mostra solo il testo;
+- tiro per colpire 21;
+- condizione senza tiro 19;
+- danni automatici 15 (es. Dardo incantato);
+- cura 7;
+- PF temporanei 4.
+
+**4. Regole fisse della proposta**
+- **Dati nel JSON, comportamento nel codice**. Nei `dati.json` degli incantesimi vanno solo codici, mai parole:
+  - `attack: ranged|melee`;
+  - `save: dex`;
+  - `damage: [{dice: "8d6", type: "DMG006"}]`;
+  - `area: {shape: "sphere", feet: 20}`;
+  - `conditions: ["CND..."]`;
+  - `upcast: {dicePerSlot: "1d6"}`.
+
+  Il comportamento sta in `lib/rules/incantesimi/`, un file per regola. **I testi approvati restano identici**: cambiano solo i dati, quindi la voce torna "da approvare" solo per i dati e il testo non si tocca.
+- **Niente si applica da solo**: l'app calcola e propone (es. "8d6 fuoco, TS Destrezza CD 15, metà se riesce"); il giocatore conferma ogni passo e il DM può correggere. Niente decisioni sugli altri personaggi.
+- **Incantesimi privati** (fuori SRD): i loro dati di comportamento vanno solo nel pacchetto privato su Storage, generato dallo script, mai nel repository.
+
+**5. Con il personaggio di oggi (nome, Forza, taglia, borsa, inventario)**
+- **Si può già fare**:
+  - leggere e filtrare gli incantesimi;
+  - "Scelti da me";
+  - tirare i dadi di danno o di cura di una voce (es. 8d6), con il risultato spiegato e il critico (REG017);
+  - applicare resistenze e immunità a un numero inserito a mano (REG018);
+  - calcolare la CD della concentrazione da un danno (`concentrationDc`);
+  - vedere quali condizioni impone un incantesimo, con gli effetti (REG013).
+- **Aspetta Specie e Classi**:
+  - caratteristica da incantatore e bonus di competenza, quindi CD e bonus di attacco del personaggio;
+  - slot per livello e loro recupero;
+  - incantesimi conosciuti o preparati;
+  - crescita dei trucchetti con il livello;
+  - incantesimi innati delle specie.
+- **Aspetta i Mostri**: evocazioni con scheda e tiri salvezza dei bersagli.
+
+**6. Passi piccoli proposti** (ogni passo: analisi, test e pubblicazione, come sempre)
+1. **REG per i 4 calcoli già scritti**: attacco, CD, concentrazione, trucchetti. Si verificano sull'SRD.
+   - Rischio: basso.
+   - Prove: test con esempi dell'SRD e prova Lucien.
+2. **Schema dei dati di comportamento** e validatore del pacchetto. Prima si fanno 10 incantesimi campione, uno per gruppo.
+   - Rischio: medio, perché tocca le voci approvate (solo i dati).
+   - Prove: il validatore rifiuta codici sconosciuti; testi invariati (confronto automatico).
+3. **"Tira dalla carta"**: sulla carta dell'incantesimo, i pulsanti "Tira danni" / "Tira cura" con lo slot scelto (potenziamento). Non serve la scheda.
+   - Rischio: basso.
+   - Prove: dadi giusti per ogni livello di slot; 48 px; tema chiaro e scuro.
+4. **Dati per gruppo**, a lotti di circa 30 voci, ognuno da approvare: prima tiro per colpire e danni automatici, poi tiri salvezza, cure, condizioni.
+   - Rischio: è lavoro lungo; per non sbagliare, uno script confronta i numeri con il testo.
+   - Prove: per ogni lotto, conteggi e controllo sul testo.
+5. **Dopo Classi e Specie**: slot e incantesimi del personaggio, e la schermata "Lancia" con conferma, concentrazione attiva e durata.
+   - Rischio: alto, perché tocca la scheda.
+   - Prove: prova Lucien, annulla, due dispositivi, senza rete.
+
+**7. Scelte per te (massimo 5, con il mio consiglio)**
+1. **Da dove partire?**
+   - A) "Tira dalla carta" subito, senza scheda;
+   - B) aspettare Classi e Specie.
+
+   **Consiglio A**: è utile già al tavolo e prepara i dati.
+2. **Quanti incantesimi con i dati di comportamento?**
+   - A) tutti i 339;
+   - B) solo quelli con numeri (circa 200), mentre i "solo testo" restano testo.
+
+   **Consiglio B**: per gli altri decide il DM.
+3. **Aree.**
+   - A) solo l'indicazione (forma e misura);
+   - B) un aiuto per contare le creature colpite.
+
+   **Consiglio A**: niente mappa né tavolo virtuale (Q10).
+4. **Applicare condizioni e danni agli altri.**
+   - A) l'app mostra solo il risultato da dire al tavolo;
+   - B) li segna sui bersagli in campagna.
+
+   **Consiglio A** per ora; B quando ci sarà la modalità campagna con il DM.
+5. **Approvazione dei dati.**
+   - A) un lotto alla volta, in Revisione;
+   - B) tutto insieme alla fine.
+
+   **Consiglio A**: lotti piccoli, errori trovati presto.
+
+## Unione della v0.89.0 e idea rimandata (24/12/2026)
+- `tappa-talenti-background` unito in `main` e inviato su GitHub (merge `fced8a9`), con l'ok del proprietario: nessuna modifica in sospeso, analisi pulita, 753 test superati, nessun conflitto.
+- **Idea rimandata**: guida di Lucien su un dispositivo nuovo. Resta com'è: può comparire una volta per dispositivo. Nessun campo su Firestore, decisione del proprietario. Se un giorno serve: campo `guideSeen` nel profilo, con una regola Firestore da approvare.
+
+## Incantesimi funzionanti, passi 1–4 della proposta — branch `tappa-incantesimi-motore` — v0.90.0+128
+Scelte del proprietario: 1A ("Tira dalla carta" subito), 2B (solo incantesimi con numeri), 3A (aree solo come indicazione), 4A (il risultato si legge al tavolo, non si applica), 5A (un lotto alla volta). Il passo 5 aspetta Classi e Specie.
+- **Valutazione**:
+  - Esiste già? Sì: 4 calcoli in `lib/rules/incantesimi/` senza REG, i dadi dell'app (`DiceService`), la scheda unica `EntryView`, la Revisione. Si riusano; i moduli nuovi sono `spell_action.dart` (schema), `spell_roll.dart` (tiro), `presentation/spell/` (sezione, risultato, dati per la Revisione) e `spell_action_providers.dart`.
+  - Tocca: pacchetto nuovo `spell_actions`, controlli dei pacchetti, Revisione (tipo e filtro Lotto). Gli incantesimi non cambiano.
+  - Test: regole, schema, tiro, visibilità, 320 px scuro e chiaro.
+- **Approvazioni separate**: i dati di tiro sono voci SAZ### in un pacchetto a parte. I 339 incantesimi restano approvati e visibili, con i testi identici ("0 cambiate"). Finché un dato SAZ non è approvato, i pulsanti si vedono solo in modalità sviluppatore; approvato, li vedono tutti, ospiti compresi. Test: `test/compendium/spell_roll_ui_test.dart`.
+- **Regole REG056–059** (da approvare), controllate sull'SRD 5.2.1 inglese:
+  - REG056 attacco con incantesimo (p. 106);
+  - REG057 CD del tiro salvezza (p. 106);
+  - REG058 concentrazione (p. 179), con il massimo 30;
+  - REG059 trucchetti (p. 25).
+
+  Le differenze dal 2014 sono in DA-CONFERMARE 45 (da verificare).
+- **Schema e validatore** (`lib/rules/incantesimi/spell_action.dart`, usato anche dal controllo dei pacchetti). Gestisce:
+  - tiro per colpire o tiro salvezza, con la metà se il tiro salvezza riesce;
+  - più tipi di danno;
+  - modificatore da incantatore sommato;
+  - dardi o raggi;
+  - danni che si ripetono nei turni;
+  - cura e PF temporanei;
+  - slot superiore (dadi, numero fisso o raggi in più);
+  - trucchetti che crescono (dadi o raggi).
+- **Campione (lotto 1, 10 voci)**, uno per gruppo:
+  - Dardo di fuoco, Deflagrazione occulta, Dardo incantato, Raggio rovente, Palla di fuoco;
+  - Colpo infuocato, Bagliore lunare, Cura ferite, Arma spirituale, Vita falsata.
+- **Tira dalla carta**: sotto la carta dell'incantesimo ci sono i pulsanti "Tira danni", "Tira cura" e "Tira PF temporanei".
+  - Si sceglie lo slot, oppure il livello del personaggio per i trucchetti.
+  - Il modificatore lo scrivi tu: se serve e manca, l'app avvisa e non tira.
+  - Il critico c'è solo con il tiro per colpire.
+  - Il risultato è spiegato riga per riga, con la metà se serve e "non si applica a nessuno". Tutto locale, quindi anche senza rete.
+- **Controllo dei numeri**: uno script (fuori dal repository) confronta ogni dado, tipo, caratteristica, numero di raggi e slot con il testo italiano e quello inglese. Campione: tutto confermato.
+
+## Lotti dei dati di tiro e filtro in Revisione — branch `tappa-incantesimi-motore` — v0.91.0+129
+- **Lotti** (un commit ciascuno, tutti da approvare; ogni numero confrontato con il testo IT ed EN, 745 controlli sugli 80 dati, 0 problemi):
+  - lotto 1, campione: 10 voci (v0.90.0);
+  - lotto 2: 35 voci, trucchetti e livelli 1–3 (`55af3d2`);
+  - lotto 3: 35 voci, livelli 3–9 (`428c5a0`).
+  - Totale: **80 incantesimi con i dati di tiro**. Per uno solo, Evoca celestiale, ho corretto a mano il risultato dello script: il testo dice che crescono sia la cura sia i danni.
+- **Revisione**: tipo "Dati di tiro" e filtro **Lotto** (1, 2, 3). Nella scheda di una voce SAZ ci sono i dati in parole e, sotto, il testo dell'incantesimo (approvato, invariato) con "Tira dalla carta" per provarli. Test: `test/compendium/review_batch_test.dart`.
+- **Icone**: nessuna mancante. Le voci SAZ usano l'icona del loro incantesimo.
+- **Rimasti solo testo** (23, hanno numeri ma non rientrano nello schema), con il motivo:
+  - Coltello di ghiaccio: tiro per colpire e tiro salvezza insieme.
+  - Punizione divina: dadi in più a certe condizioni.
+  - Freccia acida: danni in momenti diversi.
+  - Evoca animali: più tiri salvezza diversi.
+  - Guardiani spirituali: tipo di danno a scelta tra due.
+  - Invocare il fulmine: dadi in più a certe condizioni; danni che cambiano secondo i casi.
+  - Controllare acqua: danni che cambiano secondo i casi.
+  - Scudo di fuoco: tipo di danno a scelta tra due.
+  - Sfera al vetriolo: danni in momenti diversi.
+  - Contattare altri piani: danni che cambiano secondo i casi.
+  - Ferire: danni che cambiano secondo i casi.
+  - Muro di ghiaccio: danni in momenti diversi; più tiri salvezza diversi.
+  - Muro di spine: danni in momenti diversi.
+  - Simbolo: più tiri salvezza diversi.
+  - Spruzzo prismatico: dadi in più a certe condizioni; più tiri salvezza diversi.
+  - Teletrasporto: dadi in più a certe condizioni; danni che cambiano secondo i casi.
+  - Terremoto: dadi in più a certe condizioni.
+  - Tsunami: dadi in più a certe condizioni; danni in momenti diversi.
+  - Desiderio: dadi in più a certe condizioni.
+  - Fatale: danni in momenti diversi.
+  - Muro prismatico: più tiri salvezza diversi.
+  - Tempesta di vendetta: più tiri salvezza diversi.
+  - Mano arcana: dadi in più a certe condizioni; danni che cambiano secondo i casi; più tiri salvezza diversi; tiro per colpire e tiro salvezza insieme.
+  - Anche i 6 con tipo di danno a scelta (Stregoneria esplosiva, Globo cromatico, Soffio del drago, Glifo di interdizione, Proibizione, Evoca elementale) e quelli con dadi che non sono danni o cure (es. Benedizione, Intermittenza).
+- **Dubbi**: DA-CONFERMARE 45 (Nube mortale IT/EN, "onSave: none", danni nei turni, critico con più raggi, Tocco del vampiro, righe in più nel testo italiano di Tocco gelido, 2014 da verificare).
+- **Controlli**: `flutter analyze` pulito, `flutter test` 778 superati (Lucien compresa), compendio `--check` superato, `git diff --check` pulito.
+- **Pubblicate su Hosting** il 24/12/2026 la v0.90.0 (dopo "Tira dalla carta") e la v0.91.0 (dopo i lotti), ognuna dopo la prova in Chrome (27/27 + 7). Controllo sul sito vero 25/25 per entrambe:
+  - da ospite 339 incantesimi, 182 oggetti, 134 regole, 17 talenti, 4 background;
+  - nei pacchetti pubblicati solo voci `srd52` (nessun contenuto privato); senza rete tutto a posto.
+  - Novità senza fumetto di Lucien: le funzioni nuove per ora si vedono solo in modalità sviluppatore.
+- **Prove da fare** (modalità sviluppatore accesa):
+  1. Biblioteca > Incantesimi > Palla di fuoco: in fondo "Tira dalla carta" con "Dati da approvare". Slot 5 → "Tira danni": 10 dadi, la metà per il tiro salvezza riuscito, "non si applica a nessuno".
+  2. Dardo di fuoco: livello del personaggio 5 → 2 dadi; con "Colpo critico" acceso → 4 dadi.
+  3. Cura ferite: "Tira cura" senza modificatore → avviso; scrivi 3 → il risultato mostra "+ 3 mod.".
+  4. Dardo incantato allo slot 3: 5 dardi, ognuno 1d4 + 1, e il totale.
+  5. Modalità sviluppatore spenta (o da ospite): nessun pulsante di tiro; gli incantesimi ci sono tutti (339).
+  6. Revisione: tipo "Dati di tiro", filtro Lotto 1 → 10 voci. Apri "Palla di fuoco": dati in parole e, sotto, il testo dell'incantesimo.
+  7. Regole: cerca "REG058" (concentrazione, CD massima 30), da approvare.
+  8. In modalità aereo: "Tira danni" funziona lo stesso.
+
+## Correzioni ai dati di tiro e ai testi — branch `tappa-incantesimi-motore` — v0.91.1+130
+Valutazione: esiste già tutto (schema, motore, pulsanti); si modifica, senza nuovi moduli. Lo schema è diviso in due file (`spell_action.dart` dati, `spell_action_check.dart` controllo) per restare sotto le 200 righe. Tocca 23 voci SAZ, 13 testi di incantesimi, il validatore e i test di tiro, schema e interfaccia.
+- **"Si ripete nei turni"**: ricontrollato una voce per volta sul testo. Tolto a Contagio, Esplosione solare, Scagliare maledizione e Ragnatela. Aggiunto a Bagliore solare, Barriera di lame, Riscaldare il metallo, Evoca folletto, Produrre fiamma, Lama infuocata e Crescita di spine, più la cura di Evoca celestiale.
+- **Critico sui danni aggiunti a un colpo**: c'è un dato nuovo, `onHit`, su Sortilegio, Marchio del cacciatore, Favore divino, Punizione incandescente, Punizione splendente e Scagliare maledizione. Per Punizione incandescente il risultato ricorda che il critico vale solo per il colpo.
+- **Più raggi**: un critico per raggio (Raggio rovente, Deflagrazione occulta); il Dardo incantato resta senza critico.
+- **Danni a una condizione**: c'è un dato nuovo, `trigger`, con una frase accanto al pulsante (Parola del potere uccidere, Porta dimensionale, Fondersi nella pietra).
+- **Testi**: tolte le righe finite per errore in 13 incantesimi (IT ed EN), che restano approvati. Il controllo dei pacchetti ora le segnala (`test/compendium/stray_headers_test.dart`).
+- **Dubbi**: DA-CONFERMARE 46. La 45 è confermata, i 23 incantesimi restano solo testo.
+- **Controlli**: `flutter analyze` pulito, `flutter test` 786 superati (Lucien compresa), compendio `--check` superato, confronto dei numeri 745/0.
+- **Pubblicata su Hosting** la v0.91.1 il 24/12/2026. Controllo sul sito vero 25/25 (il primo giro aveva dato un "NO" per il ritardo della rete; il secondo è passato tutto): da ospite 339 incantesimi, solo voci `srd52`.
+
+## Specie — branch `tappa-specie` (da `tappa-incantesimi-motore`) — v0.92.0+131
+Valutazione: le specie non esistevano; ho copiato la struttura di talenti e background (pacchetto a cartelle, dati + testi) e riusato le regole che ci sono già (REG003, REG031, REG033, REG057, REG059). Nuovi file: schema (`lib/rules/specie/species_data.dart` + `species_check.dart`), regole REG060–064, la scheda in parole (`species_facts.dart`) e i test.
+- **9 specie SRD 5.2.1**, stesso numero del manuale: Dragonide, Elfo, Gnomo, Goliath, Halfling, Nano, Orco, Tiefling, Umano (SPC002–SPC010). Testo italiano ufficiale e inglese per tutte, controllato frase per frase con i PDF (459 su 462 uguali; le altre 3 sono spezzate dall'impaginazione e le ho controllate a mano).
+- **Dati**: tipo di creatura, taglia (a scelta per Umano e Tiefling), velocità, tratti con il livello in cui arrivano, usi e recupero, scelte interne (10 discendenze draconiche, 3 lignaggi elfici, 2 lignaggi gnomeschi, 6 discendenze giganti, 3 retaggi immondi). I collegamenti agli incantesimi, condizioni, danni, abilità, talenti e regole che esistono già sono fatti senza copie.
+- **Regole da approvare**: REG060 taglia, velocità e scurovisione; REG061 tratti e incantesimi per livello; REG062 usi e recupero; REG063 Soffio; REG064 Robustezza nanica. Ognuna ha il suo test in `test/rules/specie/`.
+- **Visibilità**: tutte da approvare, quindi utenti e ospiti vedono "Specie: In arrivo"; la modalità sviluppatore le vede in Biblioteca e in Revisione. Non sono collegate ai personaggi (c'è un test che lo controlla).
+- **Icone**: nessuna mancante (ICONE.md, sezione K).
+- **Dubbi e differenze dal 2014**: DA-CONFERMARE 47.
+- **FAQ 61**: "Quando potrò scegliere la specie del mio personaggio?".
+- **Pubblicata su Hosting** la v0.92.0 il 24/12/2026, dopo la prova in Chrome (29 prove). Controllo sul sito vero 25/25: da ospite 339 incantesimi e "Specie: In arrivo"; 12 pacchetti, solo voci `srd52`.
+
+## PROPOSTA — Classi — da fare su un branch `tappa-classi` (da `tappa-specie`) — SOLO PROPOSTA, nessun codice
+**Cosa c'è nell'SRD 5.2.1** (EN pp. 28-82): **12 classi**, ognuna con **una sola sottoclasse**:
+- Barbaro (Cammino del berserker), Bardo (Collegio della sapienza), Chierico (Dominio della vita);
+- Druido (Circolo della terra), Guerriero (Campione), Monaco (Guerriero della mano aperta);
+- Paladino (Giuramento di devozione), Ranger (Cacciatore), Ladro (Ladro);
+- Stregone (Stregoneria draconica), Warlock (Patrono immondo), Mago (Invocatore).
+I nomi italiani sono da prendere dall'SRD italiano, come per le specie. Per ogni classe ci sono:
+- la tabella dei privilegi dal 1º al 20º livello, il Dado Vita e la caratteristica primaria;
+- i tiri salvezza, le competenze (abilità, armi, armature, strumenti) e l'equipaggiamento iniziale (A/B/C, come i background);
+- i dati del multiclasse;
+- per gli incantatori: trucchetti, slot per livello e lista degli incantesimi;
+- gli elenchi di scelte: suppliche del warlock, metamagia, stili di combattimento (talenti già nel compendio), padronanze delle armi.
+Le icone ci sono già: CLS001–012.
+
+**Cosa si riusa (senza copie)**:
+- REG003 bonus di competenza, REG023 livelli dei talenti di classe, REG024 livello della sottoclasse;
+- REG056–059 incantesimi, REG053 aumento dei punteggi, REG045 padronanze, REG046–050 armature, REG033 usi (come per le specie);
+- le voci di incantesimi, armi, armature, strumenti, abilità e talenti (Stili di combattimento, Doni epici, Aumento dei punteggi);
+- lo schema a "tratti con livello, usi e recupero" delle specie, che vale anche per i privilegi di classe;
+- la pagina di Revisione e il pacchetto a cartelle.
+
+**Passi piccoli** (ognuno con versione, test, Novità e pubblicazione; tutto "da approvare"):
+1. Pacchetto `classes` con le 12 classi, i dati base (Dado Vita, tiri salvezza, competenze, equipaggiamento, multiclasse) e i testi IT/EN. Regole: punti ferita al 1º livello e per livello, competenze, equipaggiamento.
+2. Tabelle dei privilegi 1–20 come dati (un privilegio = codice, livello, usi, recupero), più la scheda in parole. Regola: privilegi attivi a un livello.
+3. Incantatori: slot per livello (incantatore pieno, a metà e Magia del patto) e numero di trucchetti e incantesimi preparati, come regole REG con test.
+4. Le 12 sottoclassi (pacchetto `subclasses`) collegate alla classe, dal livello 3 (REG024).
+5. Multiclasse: prerequisiti, competenze ridotte, slot combinati.
+6. **Solo dopo l'approvazione dei passi 1–5**: collegamento al personaggio (vedi sotto).
+
+**Come collegare specie, background e classi al personaggio**:
+- Nel documento del personaggio si salvano **solo le scelte**, mai copie dei dati:
+  - `origin: { species: "SPC003", speciesOption: "drow", size: "medium", spellAbility: "AST005", background: "BCK001", bgIncrease: {AST005: 2, AST006: 1}, skills: [...], feat: "TLN048" }`;
+  - `classes: [{ id: "CLS…", level: 3, subclass: "…", choices: {...} }]`.
+- Tutto il resto (velocità, scurovisione, PF in più, usi) lo calcolano le regole REG dal compendio. Se una voce viene corretta, il personaggio si aggiorna da solo (regola 6 di CLAUDE.md: originali + istanze).
+- La creazione guidata è a passi: specie → background → classe → caratteristiche. Ogni passo ha un controllo che avvisa e non blocca: il DM ha l'ultima parola.
+
+**Serve cambiare Firestore? Sì.** Oggi `validCharacter` in `firestore.rules` ammette in `base` solo `name`, `strength` e `size`, quindi un campo nuovo verrebbe rifiutato dal server.
+- Servirà ammettere `origin` e `classes`, con controlli di forma: codici e numeri, liste con un massimo.
+- Prima: spiegazione dell'impatto, prova sull'emulatore e **pubblicazione delle regole solo con il tuo ok**.
+- Nessuna migrazione: i personaggi di oggi restano validi (campi nuovi facoltativi), e lo `schema` passa a 2 con lettura tollerante.
+
+**Rischi**:
+- è la tappa più grande, circa 12 × 20 livelli di privilegi: i passi vanno tenuti piccoli, con un lotto per gruppo di classi;
+- i testi italiani di alcune classi potrebbero mancare o avere refusi (da segnalare, mai tradurre);
+- le scelte interne sono tante (suppliche, metamagia, incantesimi conosciuti): rischio di complicare la creazione;
+- le regole Firestore sono da cambiare (vedi sopra);
+- alcuni privilegi sono fuori schema, come la Forma selvatica del druido con le bestie (che non sono nell'app) e i compagni: restano solo testo e vanno messi in un elenco, come gli incantesimi.
+
+**Scelte per te** (massimo 5, con il mio consiglio):
+1. **Ordine**: (A) tutte le 12 classi con i dati base, poi i privilegi; oppure (B) una classe completa alla volta. **Consiglio A**: si vede subito tutto in Biblioteca e i controlli restano uniformi.
+2. **Sottoclassi**: (A) un pacchetto a parte `subclasses`; oppure (B) dentro la classe. **Consiglio A**: si approvano a parte, come i dati di tiro, e il pacchetto privato potrà aggiungerne altre senza toccare la classe.
+3. **Privilegi senza numeri** (es. Attacco extra): (A) solo codice e livello, con il testo; oppure (B) un effetto calcolato per ognuno. **Consiglio A** per ora; i calcoli si aggiungono quando servono alla scheda.
+4. **Quando collegare al personaggio**: (A) dopo classi e sottoclassi approvate; oppure (B) subito specie e background, poi le classi. **Consiglio B**: specie e background sono pronti e piccoli, la creazione guidata si prova prima, e le regole Firestore si cambiano una volta sola per `origin`.
+5. **Multiclasse**: (A) nella v1; oppure (B) dopo la v1. **Consiglio B**: al tavolo si inizia quasi sempre con una classe, e si risparmia una parte delicata (slot combinati).
+
+## Approvazioni del 24/12/2026 — branch `tappa-specie` — v0.92.1+132
+Valutazione: esiste già tutto (script del compendio `--reviews-in`, campo `trigger`); si segnano solo gli stati e si aggiungono due valori di `trigger`; tocca reviews.json, i pacchetti, due `dati.json`, l'arb e i test dei numeri.
+- **98 voci approvate** con lo script: SAZ001–080, SPC002–010, REG056–064. Nessuna era cambiata dopo la v0.92.0 (confronto con il commit 3a4e1af: nessuna differenza). Testi e dati non toccati.
+- **Costrizione** (`against_command`) e **Sogno** (`wakes_after_failed_save`): frase "quando si tira" accanto ai pulsanti. Unica aggiunta approvata: le due voci restano approvate.
+- Utenti e ospiti, anche senza rete, vedono le 9 specie, 143 regole e i pulsanti "Tira danni"/"Tira cura".
+- DA-CONFERMARE 46 e 47: confermate. Refusi dell'SRD italiano e tabelle restano come sono; righe sul 2014 DA VERIFICARE.
+- **Passo futuro: tabelle vere nel compendio.** Oggi le tabelle (Antenati draconici, Lignaggi elfici, Retaggi immondi, tabelle degli incantesimi come Presagio) sono righe con "|". Un disegno di tabella unico per tutto il compendio, in un modulo condiviso, da fare in una tappa a parte.
+- Pubblicata su Hosting il 24/12/2026: prova in Chrome senza rete 29/29, controllo del sito vero da ospite 26 OK, 0 NO (9 specie, 80 dati di tiro, REG056–064 approvati, 143 regole).
+
+## Prove da fare (v0.91.1 e v0.92.0, modalità sviluppatore accesa)
+1. Raggio rovente allo slot 2: tre caselle "Dardo o raggio 1, 2, 3"; tocca solo la 2 → nel risultato solo quel raggio ha "critico" e il doppio dei dadi.
+2. Sortilegio: c'è l'interruttore "Colpo critico" e funziona. Palla di fuoco e Dardo incantato non ce l'hanno.
+3. Parola del potere uccidere: sotto i pulsanti c'è la frase "Si tira solo se il bersaglio ha più di 100 punti ferita".
+4. Contagio: nel risultato non c'è più "si può rifare nei turni"; c'è invece in Bagliore solare.
+5. Tocco gelido e Punizione divina: il testo comincia senza "Tempo di lancio…" né la tabellina "Componente", in italiano e in inglese.
+6. Biblioteca > Specie: 9 voci con le icone. Apri Elfo: tipo di creatura, taglia, velocità, tratti, poi Drow, Elfo alto ed Elfo dei boschi con gli incantesimi per livello.
+7. Modalità sviluppatore spenta (o da ospite): "Specie: In arrivo" e sempre 339 incantesimi.
+8. Revisione: tipo "Specie" con 9 voci; in Regole, REG060–064 da approvare.

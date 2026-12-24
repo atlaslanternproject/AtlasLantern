@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Halfling",
+  "en": "Halfling"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Tipo di creatura:** umanoide\n\n**Taglia:** Piccola (altezza di circa 60-90 centimetri)\n\n**Velocità:** 9 metri\n\nIn quanto halfling, il personaggio ha i seguenti tratti speciali.\n\n**Agilità halfling.** Può attraversare lo spazio occupato da qualsiasi creatura più grande di lui, ma non può soffermarcisi.\n\n**Coraggioso.** Dispone di vantaggio ai tiri salvezza eseguiti per evitare o terminare la condizione spaventato su se stesso.\n\n**Fortuna.** Quando effettui una prova con d20 e ottieni 1, puoi ritirare il dado e devi utilizzare il nuovo risultato.\n\n**Furtività innata.** Può effettuare l'azione di Nascondersi anche se è oscurato solo da una singola creatura, purché questa sia più grande di lui di almeno una taglia.",
+  "en": "**Creature Type:** Humanoid\n\n**Size:** Small (about 2–3 feet tall)\n\n**Speed:** 30 feet\n\nAs a Halfling, you have these special traits.\n\n**Brave.** You have Advantage on saving throws you make to avoid or end the Frightened condition.\n\n**Halfling Nimbleness.** You can move through the space of any creature that is a size larger than you, but you can’t stop in the same space.\n\n**Luck.** When you roll a 1 on the d20 of a D20 Test, you can reroll the die, and you must use the new roll.\n\n**Naturally Stealthy.** You can take the Hide action even when you are obscured only by a creature that is at least one size larger than you."
+ }
+}

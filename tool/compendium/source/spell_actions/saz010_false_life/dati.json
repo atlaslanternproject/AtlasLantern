@@ -1,0 +1,28 @@
+{
+ "id": "SAZ010",
+ "slug": "spell_action.false_life",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL064",
+  "batch": 1,
+  "upcast": {
+   "from": 1,
+   "add": [
+    {
+     "roll": 0,
+     "flat": 5
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "2d4+4",
+    "kind": "tempHp"
+   }
+  ]
+ },
+ "links": [
+  "SPL064"
+ ]
+}

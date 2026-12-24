@@ -1,0 +1,23 @@
+{
+ "id": "SAZ013",
+ "slug": "spell_action.acid_splash",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "CAN009",
+  "batch": 2,
+  "save": "AST002",
+  "onSave": "none",
+  "cantrip": "dice",
+  "rolls": [
+   {
+    "dice": "1d6",
+    "kind": "damage",
+    "damage": "DMG001"
+   }
+  ]
+ },
+ "links": [
+  "CAN009"
+ ]
+}

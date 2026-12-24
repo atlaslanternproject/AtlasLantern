@@ -1,0 +1,32 @@
+{
+ "id": "SAZ050",
+ "slug": "spell_action.conjure_woodland_beings",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL190",
+  "batch": 3,
+  "save": "AST005",
+  "onSave": "half",
+  "upcast": {
+   "from": 4,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "5d8",
+    "kind": "damage",
+    "damage": "DMG005",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL190"
+ ]
+}

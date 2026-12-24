@@ -1,0 +1,28 @@
+{
+ "id": "SAZ038",
+ "slug": "spell_action.prayer_of_healing",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL102",
+  "batch": 2,
+  "upcast": {
+   "from": 2,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "2d8",
+    "kind": "heal"
+   }
+  ]
+ },
+ "links": [
+  "SPL102"
+ ]
+}

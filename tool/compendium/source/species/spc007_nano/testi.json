@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Nano",
+  "en": "Dwarf"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Tipo di creatura:** umanoide\n\n**Taglia:** Media (altezza di circa 120-150centimetri)\n\n**Velocità:** 9 metri\n\nIn quanto nano, il personaggio ha i seguenti tratti speciali.\n\n**Esperto minatore.** Come azione bonus, il personaggio ottiene percezione tellurica con un raggio di 18 metri per 10 minuti. Per poterla utilizzare, deve trovarsi su una superficie di pietra o toccarla. La pietra deve essere naturale o lavorata.\n\nIl personaggio può utilizzare questa azione bonus un numero di volte pari al valore del suo bonus di competenza, recuperando tutti gli utilizzi spesi quando completa un riposo lungo.\n\n**Resilienza nanica.** Ha resistenza ai danni da veleno. Dispone di vantaggio sui tiri salvezza eseguiti per evitare o terminare la condizione avvelenato su se stesso.\n\n**Robustezza nanica.** I punti ferita massimi di un nano aumentano di 1 e aumentano di nuovo di 1 ogni volta che acquisisce un livello.\n\n**Scurovisione.** Ha scurovisione fino a un raggio di 36 metri.",
+  "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 4–5 feet tall)\n\n**Speed:** 30 feet\n\nAs a Dwarf, you have these special traits.\n\n**Darkvision.** You have Darkvision with a range of 120 feet.\n\n**Dwarven Resilience.** You have Resistance to Poison damage. You also have Advantage on saving throws you make to avoid or end the Poisoned condition.\n\n**Dwarven Toughness.** Your Hit Point maximum increases by 1, and it increases by 1 again whenever you gain a level.\n\n**Stonecunning.** As a Bonus Action, you gain Tremorsense with a range of 60 feet for 10 minutes. You must be on a stone surface or touching a stone surface to use this Tremorsense. The stone can be natural or worked.\n\nYou can use this Bonus Action a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "SAZ035",
+ "slug": "spell_action.spike_growth",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL081",
+  "batch": 2,
+  "rolls": [
+   {
+    "dice": "2d4",
+    "kind": "damage",
+    "damage": "DMG008",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL081"
+ ]
+}

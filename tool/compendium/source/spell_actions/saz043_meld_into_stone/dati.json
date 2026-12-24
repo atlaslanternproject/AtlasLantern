@@ -1,0 +1,21 @@
+{
+ "id": "SAZ043",
+ "slug": "spell_action.meld_into_stone",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL145",
+  "batch": 2,
+  "rolls": [
+   {
+    "dice": "6d6",
+    "kind": "damage",
+    "damage": "DMG005"
+   }
+  ],
+  "trigger": "stone_broken"
+ },
+ "links": [
+  "SPL145"
+ ]
+}

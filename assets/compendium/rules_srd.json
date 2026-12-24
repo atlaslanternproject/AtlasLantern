@@ -1,7 +1,7 @@
 {
  "pack": "rules",
  "source": "srd52",
- "version": 11,
+ "version": 14,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -2548,6 +2548,240 @@
    },
    "text": {
     "it": "**Regola.** Ogni background offre una scelta tra il suo equipaggiamento (A) e 50 mo (B). In A alcune voci sono a scelta (es. il simbolo sacro) o \"lo stesso scelto sopra\" (il gioco del Soldato).\n\n**Esempio.** Soldato, A con i dadi come strumento → lancia, arco corto, 20 frecce, dadi, borsa del guaritore, faretra, abiti da viaggiatore e 14 mo; B → 50 mo."
+   },
+   "links": []
+  },
+  {
+   "id": "REG056",
+   "slug": "rule.attacco_incantesimo",
+   "type": "rule",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Modificatore di attacco con incantesimo",
+    "en": "Spell attack modifier"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "incantesimi",
+    "file": "reg056_attacco_incantesimo",
+    "page": 106,
+    "test": "test/rules/incantesimi/reg056_attacco_incantesimo_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Quando un incantesimo richiede un tiro per colpire, al d20 si somma il modificatore della caratteristica da incantatore più il bonus di competenza.\n\n**Esempio.** Carisma +4 e competenza +3 → +7 al tiro per colpire."
+   },
+   "links": []
+  },
+  {
+   "id": "REG057",
+   "slug": "rule.cd_tiro_salvezza",
+   "type": "rule",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "CD del tiro salvezza degli incantesimi",
+    "en": "Spell save DC"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "incantesimi",
+    "file": "reg057_cd_tiro_salvezza",
+    "page": 106,
+    "test": "test/rules/incantesimi/reg057_cd_tiro_salvezza_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** La CD dei tiri salvezza contro i propri incantesimi è 8 più il modificatore della caratteristica da incantatore più il bonus di competenza.\n\n**Esempio.** Carisma +4 e competenza +3 → CD 15."
+   },
+   "links": []
+  },
+  {
+   "id": "REG058",
+   "slug": "rule.concentrazione",
+   "type": "rule",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Concentrazione dopo aver subito danni",
+    "en": "Concentration after taking damage"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "incantesimi",
+    "file": "reg058_concentrazione",
+    "page": 179,
+    "test": "test/rules/incantesimi/reg058_concentrazione_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Chi si concentra su un incantesimo e subisce danni fa un tiro salvezza su Costituzione. La CD è 10 o metà dei danni (per difetto), il numero più alto, ma mai oltre 30.\n\n**Esempio.** 25 danni → CD 12; 5 danni → CD 10; 100 danni → CD 30."
+   },
+   "links": []
+  },
+  {
+   "id": "REG059",
+   "slug": "rule.trucchetti",
+   "type": "rule",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Trucchetti che crescono con il livello",
+    "en": "Cantrips that improve with level"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "incantesimi",
+    "file": "reg059_trucchetti",
+    "page": 25,
+    "test": "test/rules/incantesimi/reg059_trucchetti_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Un trucchetto che aumenta di potenza lo fa ai livelli 5, 11 e 17 del personaggio (livello totale, anche in multiclasse), salvo che l'incantesimo dica altro. Di quanto aumenta lo dice l'incantesimo.\n\n**Esempio.** Dardo di fuoco al 5º livello: 2d10 invece di 1d10."
+   },
+   "links": []
+  },
+  {
+   "id": "REG060",
+   "slug": "rule.taglia_velocita",
+   "type": "rule",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Taglia, velocità e scurovisione della specie",
+    "en": "Species size, Speed and Darkvision"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "specie",
+    "file": "reg060_taglia_velocita",
+    "page": 84,
+    "test": "test/rules/specie/reg060_taglia_velocita_test.dart"
+   },
+   "text": {
+    "it": "La specie stabilisce taglia e velocità; con due taglie (Umano, Tiefling) si sceglie Piccola o Media. Una scelta interna può cambiare i numeri: Elfo dei boschi 35 piedi, Drow scurovisione 120 piedi. Forma Grande: +10 piedi finché dura."
+   },
+   "links": []
+  },
+  {
+   "id": "REG061",
+   "slug": "rule.tratti_per_livello",
+   "type": "rule",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Tratti e incantesimi della specie per livello",
+    "en": "Species traits and spells by level"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "specie",
+    "file": "reg061_tratti_per_livello",
+    "page": 84,
+    "test": "test/rules/specie/reg061_tratti_per_livello_test.dart"
+   },
+   "text": {
+    "it": "Tutti i tratti della specie; alcuni arrivano a un livello del personaggio (Volo draconico e Forma Grande al 5º). Lignaggi e retaggi: beneficio di 1º livello subito, un incantesimo al 3º e uno al 5º, sempre preparati."
+   },
+   "links": []
+  },
+  {
+   "id": "REG062",
+   "slug": "rule.usi_tratti",
+   "type": "rule",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Usi dei tratti della specie e recupero",
+    "en": "Species trait uses and recovery"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "specie",
+    "file": "reg062_usi_tratti",
+    "page": 84,
+    "test": "test/rules/specie/reg062_usi_tratti_test.dart"
+   },
+   "text": {
+    "it": "Usi pari al bonus di competenza o una volta; tornano con il riposo lungo, o anche con il breve se il tratto lo dice. Incantesimi di lignaggio dal 3º livello: uno ciascuno senza slot per riposo lungo; trucchetti senza limite."
+   },
+   "links": []
+  },
+  {
+   "id": "REG063",
+   "slug": "rule.soffio",
+   "type": "rule",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Soffio del dragonide",
+    "en": "Dragonborn Breath Weapon"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "specie",
+    "file": "reg063_soffio",
+    "page": 84,
+    "test": "test/rules/specie/reg063_soffio_test.dart"
+   },
+   "text": {
+    "it": "Tiro salvezza su Destrezza, CD 8 + modificatore di Costituzione + bonus di competenza; 1d10 danni del tipo della discendenza (metà se riesce), 2d10 al 5º, 3d10 all'11º, 4d10 al 17º livello. Resistenza allo stesso tipo."
+   },
+   "links": []
+  },
+  {
+   "id": "REG064",
+   "slug": "rule.robustezza_nanica",
+   "type": "rule",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Robustezza nanica",
+    "en": "Dwarven Toughness"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "specie",
+    "file": "reg064_robustezza_nanica",
+    "page": 84,
+    "test": "test/rules/specie/reg064_robustezza_nanica_test.dart"
+   },
+   "text": {
+    "it": "I punti ferita massimi del Nano aumentano di 1 per ogni livello del personaggio."
    },
    "links": []
   }

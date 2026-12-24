@@ -1440,6 +1440,8 @@ class AppLocalizationsIt extends AppLocalizations {
         'language': 'Lingua',
         'feat': 'Talento',
         'background': 'Background',
+        'spell_action': 'Dati di tiro',
+        'species': 'Specie',
         'other': '$type',
       },
     );
@@ -3684,4 +3686,456 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA58 => 'Solo la prima volta che entri con il tuo account. \"Salta\", \"Non mostrare più\" e la fine della guida la segnano vista per sempre, anche se esci e rientri o aggiorni l\'app. Su un altro telefono o computer può comparire una volta. Per rivederla: Torre (Impostazioni) > Informazioni > Guida di Lucien, oppure il \"?\" in alto nelle pagine che hanno una guida.';
+
+  @override
+  String get spellRollTitle => 'Tira dalla carta';
+
+  @override
+  String get spellRollDraft => 'Dati da approvare: li vedi solo in modalità sviluppatore.';
+
+  @override
+  String get spellRollSlot => 'Slot incantesimo';
+
+  @override
+  String spellRollSlotValue(int level) {
+    return '$levelº livello';
+  }
+
+  @override
+  String get spellRollCharLevel => 'Livello del personaggio';
+
+  @override
+  String get spellRollMod => 'Modificatore da incantatore';
+
+  @override
+  String get spellRollModHint => 'Scrivilo tu, es. 3';
+
+  @override
+  String get spellRollModMissing => 'Questo incantesimo somma il modificatore da incantatore: scrivilo nel campo qui sopra. L\'app non lo inventa.';
+
+  @override
+  String get spellRollCritical => 'Colpo critico: dadi di danno tirati due volte';
+
+  @override
+  String get spellRollDamage => 'Tira danni';
+
+  @override
+  String get spellRollHeal => 'Tira cura';
+
+  @override
+  String get spellRollTempHp => 'Tira PF temporanei';
+
+  @override
+  String get spellRollResult => 'Risultato del tiro';
+
+  @override
+  String spellRollInstance(int n) {
+    return 'Dardo o raggio $n';
+  }
+
+  @override
+  String spellRollLine(String what, String formula, int total) {
+    return '$what: $formula = $total';
+  }
+
+  @override
+  String spellRollTotal(int total) {
+    return 'Totale: $total';
+  }
+
+  @override
+  String spellRollHalf(int total) {
+    return 'Se il bersaglio riesce il tiro salvezza: $total (metà, per difetto).';
+  }
+
+  @override
+  String get spellRollPerTurn => 'Questo tiro si può rifare nei turni successivi: leggi il testo.';
+
+  @override
+  String get spellRollNotApplied => 'Il risultato non si applica a nessuno: leggilo al tavolo, il DM decide.';
+
+  @override
+  String get spellRollModifierWord => 'mod.';
+
+  @override
+  String get spellKindHeal => 'Cura';
+
+  @override
+  String get spellKindTempHp => 'PF temporanei';
+
+  @override
+  String get spellFactsTitle => 'Dati di tiro (si approvano a parte)';
+
+  @override
+  String spellFactBatch(int n) {
+    return 'Lotto $n';
+  }
+
+  @override
+  String spellFactAttack(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'melee': 'Tiro per colpire in mischia',
+        'ranged': 'Tiro per colpire a distanza',
+        'other': 'Tiro per colpire',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String spellFactSave(String ability) {
+    return 'Tiro salvezza su $ability';
+  }
+
+  @override
+  String get spellFactSaveHalf => 'se riesce: metà dei danni';
+
+  @override
+  String spellFactRoll(int n) {
+    return 'Tiro $n';
+  }
+
+  @override
+  String get spellFactAddMod => '+ modificatore da incantatore';
+
+  @override
+  String get spellFactPerTurn => 'si ripete nei turni (vedi testo)';
+
+  @override
+  String get spellFactCount => 'Dardi o raggi';
+
+  @override
+  String spellFactUpcast(int from, int every) {
+    return 'Slot superiore (dal $fromº, ogni $every)';
+  }
+
+  @override
+  String spellFactUpcastAdd(int n, String what) {
+    return 'tiro $n: +$what';
+  }
+
+  @override
+  String spellFactUpcastCount(int n) {
+    return '+$n dardi o raggi';
+  }
+
+  @override
+  String spellFactCantrip(String how) {
+    String _temp0 = intl.Intl.selectLogic(
+      how,
+      {
+        'count': 'Trucchetto: crescono i raggi al 5º, 11º e 17º livello',
+        'other': 'Trucchetto: crescono i dadi al 5º, 11º e 17º livello',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spellFactSpellText => 'Testo dell\'incantesimo (approvato, non cambia)';
+
+  @override
+  String get reviewBatchFilter => 'Lotto';
+
+  @override
+  String get faqQ59 => 'Posso tirare i danni di un incantesimo dalla sua carta?';
+
+  @override
+  String get faqA59 => 'Sì, per gli incantesimi con numeri (danni, cure, punti ferita temporanei), quando i loro dati di tiro saranno approvati. Scegli lo slot (o il livello del personaggio per i trucchetti), scrivi il tuo modificatore da incantatore se serve e tocca \"Tira danni\" o \"Tira cura\". L\'app spiega il risultato ma non lo applica a nessuno: lo leggi al tavolo e il DM decide. Funziona anche senza rete.';
+
+  @override
+  String get faqQ60 => 'Perché alcuni incantesimi non hanno i pulsanti di tiro?';
+
+  @override
+  String get faqA60 => 'I pulsanti ci sono solo per gli incantesimi con danni, cure o punti ferita temporanei da tirare, e solo dopo che i loro dati sono stati controllati e approvati. Gli incantesimi con effetti che cambiano secondo i casi (per esempio un tipo di danno a scelta) restano solo testo: decide il DM leggendo la descrizione.';
+
+  @override
+  String get spellRollCritRays => 'Colpo critico, raggio per raggio: tocca quelli che hanno fatto critico';
+
+  @override
+  String get spellRollCritOnHit => 'Il critico raddoppia solo i dadi dei danni del colpo, non quelli dei turni successivi.';
+
+  @override
+  String get spellFactOnHit => 'danni aggiunti al colpo: critico ammesso';
+
+  @override
+  String spellTrigger(String when) {
+    String _temp0 = intl.Intl.selectLogic(
+      when,
+      {
+        'hp_over_100': 'Si tira solo se il bersaglio ha più di 100 punti ferita.',
+        'teleport_blocked': 'Si tira solo se lo spazio d\'arrivo è occupato: il teletrasporto fallisce.',
+        'stone_broken': 'Si tira solo se la pietra viene distrutta in parte o cambia forma; se è distrutta del tutto i danni sono 50, senza tiro.',
+        'against_command': 'Si tira solo se il bersaglio agisce contro il comando, al massimo una volta al giorno.',
+        'wakes_after_failed_save': 'Si tira solo al risveglio, se il bersaglio ha fallito il tiro salvezza.',
+        'other': 'Si tira solo in un caso preciso: leggi il testo.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spellRollCriticalShort => 'critico';
+
+  @override
+  String get compSpeciesCreatureTypeLabel => 'Tipo di creatura';
+
+  @override
+  String compSpeciesCreatureType(String type) {
+    String _temp0 = intl.Intl.selectLogic(
+      type,
+      {
+        'humanoid': 'Umanoide',
+        'other': '$type',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compSpeciesSizeChoice(String sizes) {
+    return '$sizes, a scelta quando si sceglie la specie';
+  }
+
+  @override
+  String get compSpeciesOr => ' o ';
+
+  @override
+  String get compSpeciesSpeedLabel => 'Velocità';
+
+  @override
+  String get compSpeciesDarkvisionLabel => 'Scurovisione';
+
+  @override
+  String compSpeciesFromLevel(int level) {
+    return 'dal $levelº livello';
+  }
+
+  @override
+  String get compSpeciesUsesPb => 'usi pari al bonus di competenza';
+
+  @override
+  String compSpeciesUses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n usi',
+      one: '1 uso',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compSpeciesRecharge(String when) {
+    String _temp0 = intl.Intl.selectLogic(
+      when,
+      {
+        'shortRest': 'tornano con un riposo breve o lungo',
+        'longRest': 'tornano con un riposo lungo',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compSpeciesResist(String types) {
+    return 'resistenza: $types';
+  }
+
+  @override
+  String get compSpeciesResistChoice => 'resistenza al tipo scelto';
+
+  @override
+  String get compSpeciesDamageChoice => 'danni del tipo scelto';
+
+  @override
+  String compSpeciesConditions(String names) {
+    return 'condizioni: $names';
+  }
+
+  @override
+  String compSpeciesSaves(String names) {
+    return 'tiri salvezza: $names';
+  }
+
+  @override
+  String compSpeciesSpellsAt(int level, String names) {
+    return '$levelº: $names';
+  }
+
+  @override
+  String compSpeciesSkillChoice(String names) {
+    return 'un\'abilità tra $names';
+  }
+
+  @override
+  String get compSpeciesAnySkill => 'un\'abilità a scelta';
+
+  @override
+  String compSpeciesFeat(String category, String name) {
+    return '$category a scelta (consigliato: $name)';
+  }
+
+  @override
+  String get compSpeciesSpellAbility => 'Caratteristica da incantatore';
+
+  @override
+  String compSpeciesAnyOf(String names) {
+    return '$names, a scelta';
+  }
+
+  @override
+  String compSpeciesSpeedValue(String speed) {
+    return 'Velocità $speed';
+  }
+
+  @override
+  String compSpeciesDarkvisionValue(String range) {
+    return 'scurovisione $range';
+  }
+
+  @override
+  String compSpeciesRule(String name) {
+    return 'regola $name';
+  }
+
+  @override
+  String speciesTraitName(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'draconicAncestry': 'Discendenza draconica',
+        'breathWeapon': 'Soffio',
+        'damageResistance': 'Resistenza ai danni',
+        'darkvision': 'Scurovisione',
+        'draconicFlight': 'Volo draconico',
+        'elvenLineage': 'Lignaggio elfico',
+        'feyAncestry': 'Retaggio fatato',
+        'keenSenses': 'Sensi acuti',
+        'trance': 'Trance',
+        'gnomishCunning': 'Astuzia gnomesca',
+        'gnomishLineage': 'Lignaggio gnomesco',
+        'giantAncestry': 'Discendenza gigantica',
+        'largeForm': 'Forma Grande',
+        'powerfulBuild': 'Costituzione robusta',
+        'brave': 'Coraggioso',
+        'halflingNimbleness': 'Agilità halfling',
+        'luck': 'Fortuna',
+        'naturallyStealthy': 'Furtività innata',
+        'dwarvenResilience': 'Resilienza nanica',
+        'dwarvenToughness': 'Robustezza nanica',
+        'stonecunning': 'Esperto minatore',
+        'adrenalineRush': 'Scarica di adrenalina',
+        'relentlessEndurance': 'Resistenza implacabile',
+        'fiendishLegacy': 'Retaggio immondo',
+        'otherworldlyPresence': 'Presenza ultraterrena',
+        'resourceful': 'Intraprendente',
+        'skillful': 'Pluriabilità',
+        'versatile': 'Versatile',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String speciesOptionName(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'black': 'Nero',
+        'blue': 'Blu',
+        'brass': 'Ottone',
+        'bronze': 'Bronzo',
+        'copper': 'Rame',
+        'gold': 'Oro',
+        'green': 'Verde',
+        'red': 'Rosso',
+        'silver': 'Argento',
+        'white': 'Bianco',
+        'drow': 'Drow',
+        'highElf': 'Elfo alto',
+        'woodElf': 'Elfo dei boschi',
+        'forestGnome': 'Gnomo delle foreste',
+        'rockGnome': 'Gnomo delle rocce',
+        'cloud': 'Salta-nuvole (gigante delle nuvole)',
+        'fire': 'Fuoco bruciante (gigante del fuoco)',
+        'frost': 'Brivido gelante (gigante del gelo)',
+        'hill': 'Forza della collina (gigante delle colline)',
+        'stone': 'Resistenza della pietra (gigante delle pietre)',
+        'storm': 'Tuono tempestoso (gigante delle tempeste)',
+        'abyssal': 'Abissale',
+        'chthonic': 'Ctonio',
+        'infernal': 'Infernale',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compSpeciesSeeText => 'vedi il testo';
+
+  @override
+  String compSpeciesHpPerLevel(int n) {
+    return '+$n ai punti ferita massimi per livello';
+  }
+
+  @override
+  String compSpeciesTremorsense(String range) {
+    return 'percezione tellurica $range';
+  }
+
+  @override
+  String compSpeciesSizeTo(String size) {
+    return 'taglia $size';
+  }
+
+  @override
+  String compSpeciesSpeedBonus(String speed) {
+    return 'Velocità +$speed';
+  }
+
+  @override
+  String get compSpeciesCarryUp => 'capacità di trasporto di una taglia superiore';
+
+  @override
+  String compSpeciesAction(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'bonus': 'azione bonus',
+        'reaction': 'reazione',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compSpeciesPlusMod(String ability) {
+    return '+ modificatore di $ability';
+  }
+
+  @override
+  String compSpeciesSaveDc(String save, String ability) {
+    return 'tiro salvezza su $save, CD 8 + $ability + competenza';
+  }
+
+  @override
+  String compSpeciesFreeCast(String uses) {
+    return 'incantesimi dal 3º livello senza slot: $uses';
+  }
+
+  @override
+  String get compSpeciesDiceGrow => 'cresce al 5º, 11º e 17º livello';
+
+  @override
+  String get faqQ61 => 'Quando potrò scegliere la specie del mio personaggio?';
+
+  @override
+  String get faqA61 => 'Le 9 specie dell\'SRD sono già nel compendio, ma sono da approvare: finché non lo sono, la Biblioteca mostra \"Specie: In arrivo\". Dopo l\'approvazione le vedrai in Biblioteca; il collegamento alla scheda del personaggio arriverà insieme alle classi.';
 }

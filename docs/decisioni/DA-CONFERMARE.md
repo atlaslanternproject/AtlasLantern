@@ -687,3 +687,110 @@ Fonte: SRD 5.2.1 inglese pp. 83, 87–88 e italiano pp. 93, 98–100 (`risorse/d
 - **Background** (p. 83):
   - 2024: tre caratteristiche da aumentare (+2/+1 o +1/+1/+1), un talento Origini, due abilità, uno strumento, equipaggiamento A o 50 mo.
   - 2014: l'SRD aveva solo l'Accolito; gli aumenti di caratteristica venivano dalla razza, non c'era il talento; il background dava abilità, lingue o strumenti, equipaggiamento fisso, un privilegio (es. "Rifugio dei fedeli") e i tratti di personalità.
+
+### 45. Incantesimi: regole REG056–059 e dati di tiro (24/12/2026, branch `tappa-incantesimi-motore`) — CONFERMATA dal proprietario (24/12/2026), tranne le righe sul 2014 (restano DA VERIFICARE). I dubbi 3, 4 e 6 sono stati corretti nella v0.91.1 (vedi 46); i 23 incantesimi restano solo testo.
+Scelte confermate dal proprietario: 1A, 2B, 3A, 4A, 5A. Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e ho scelto la strada più semplice da annullare.
+
+**Approvazioni separate.** I dati di tiro stanno in un pacchetto a parte, `spell_actions`, con una voce SAZ### per incantesimo.
+- I 339 incantesimi non cambiano: lo script del compendio dà "0 cambiate".
+- Per annullare tutto basta togliere il pacchetto.
+- Le voci SAZ non compaiono in Biblioteca né nella ricerca: solo in Revisione, con il tipo "Dati di tiro" e il filtro Lotto.
+
+**Regole (da approvare).** I quattro calcoli già scritti diventano REG056–059, con gli stessi nomi di funzione: la prova Lucien non cambia.
+- REG056 attacco con incantesimo e REG057 CD: p. 106. Nei file vecchi c'era "p. 104": corretto.
+- REG058 concentrazione: p. 179, CD 10 o metà dei danni, **massimo 30** (controllato con 60, 61 e 100 danni). Nei file vecchi c'era "p. 180": corretto.
+- REG059 trucchetti: livelli 5, 11 e 17 del personaggio (p. 25 e "Cantrip Upgrade" di ogni trucchetto).
+
+**Differenze dal 2014.** Il PDF del 2014 non è in `risorse/database`: tutte queste righe sono **DA VERIFICARE** sul testo.
+- CD e attacco: stessa formula (8 + modificatore + competenza; modificatore + competenza).
+- Concentrazione: nel 2014 la CD era 10 o metà dei danni, **senza il massimo di 30**.
+- Trucchetti: anche nel 2014 crescevano ai livelli 5, 11 e 17 del personaggio. Nel 2024 la crescita è scritta in ogni incantesimo ("Cantrip Upgrade").
+
+**Quanti incantesimi.**
+- Nella proposta avevo stimato "circa 200 con numeri": era troppo. Con dadi di danno, cura o PF temporanei sono **103**.
+- **80 rientrano nello schema**: campione 10, lotto 2 35, lotto 3 35.
+- Gli altri restano solo testo. Hanno dadi, ma non sono danni o cure da tirare: per esempio Benedizione (+1d4) e Intermittenza (1d6 per sparire).
+
+**Rimasti solo testo (23, con numeri ma fuori schema).** Per ognuno il motivo è in `PROGRESS.md`.
+- Coltello di ghiaccio, Punizione divina, Freccia acida, Evoca animali, Guardiani spirituali, Invocare il fulmine.
+- Controllare acqua, Scudo di fuoco, Sfera al vetriolo, Contattare altri piani, Ferire, Muro di ghiaccio.
+- Muro di spine, Simbolo, Spruzzo prismatico, Teletrasporto, Terremoto, Tsunami.
+- Desiderio, Fatale, Muro prismatico, Tempesta di vendetta, Mano arcana.
+- Anche gli incantesimi con tipo di danno a scelta restano solo testo, perché lo schema vuole un tipo fisso: Stregoneria esplosiva, Globo cromatico, Soffio del drago, Glifo di interdizione, Proibizione, Evoca elementale.
+
+**Dubbi (decidi tu).**
+1. **Nube mortale (Cloudkill)**: l'SRD inglese dice "above 5", quello italiano "superiore al 4º". L'incantesimo è di 5º livello: ho seguito l'inglese, cioè i dadi crescono dal 6º.
+2. **"onSave: none"** vuol dire "il tiro salvezza c'è, cosa succede lo dice il testo" (es. Riscaldare il metallo: il tiro salvezza serve a non lasciar cadere l'oggetto). L'app non scrive mai "nessun danno se riesce": dice solo "metà" quando il testo lo dice.
+3. **"Si ripete nei turni"** è riconosciuto dal testo ("all'inizio di ogni suo turno", "entra nell'area"…). È un promemoria, non un conto: il tiro è sempre uno.
+4. **Critico con più raggi** (Raggio rovente, Deflagrazione occulta): un solo interruttore vale per tutti i raggi tirati insieme.
+5. **Tocco del vampiro** e **Evoca celestiale**: la cura (metà dei danni, oppure 4d12 + mod.) ha un pulsante solo dove il testo la dà come tiro a sé (Evoca celestiale). Per il Tocco del vampiro la cura resta nel testo.
+6. **Tocco gelido, testo italiano approvato**: contiene per errore le righe "Tempo di lancio / Gittata / Componenti / Durata". Non l'ho toccato (testo approvato): se vuoi lo correggo in una tappa a parte.
+
+### 46. Correzioni ai dati di tiro e ai testi (24/12/2026, branch `tappa-incantesimi-motore`, v0.91.1) — CONFERMATA il 24/12/2026
+**Esito (24/12/2026, v0.92.1)**: confermate tutte le scelte qui sotto. Aggiunta, come chiesto, la frase "quando si tira" (`trigger`) a Costrizione (`against_command`: se agisce contro il comando, al massimo una volta al giorno) e a Sogno (`wakes_after_failed_save`: al risveglio, se ha fallito il tiro salvezza). Le due voci restano approvate.
+
+Fatte come chiesto. Dove il testo lasciava un dubbio ho seguito l'SRD 5.2.1 alla lettera e ho scelto la strada più semplice da annullare: basta cambiare un campo nel file `dati.json` della voce.
+
+**"Si ripete nei turni"** vuol dire che lo stesso tiro di danni (o di cura) si rifà nei turni dopo, non solo il tiro salvezza. Ho riletto le 80 voci una per una sul testo inglese.
+- Tolto, come chiesto: Contagio, Esplosione solare, Scagliare maledizione.
+- Aggiunto, come chiesto (il testo lo conferma): Bagliore solare ("una nuova Linea" con un'azione Magia), Barriera di lame (chi entra o finisce il turno nel muro), Riscaldare il metallo (Azione bonus nei turni dopo), Evoca folletto (Azione bonus nei turni dopo).
+- **Aggiunto anche, trovato rileggendo** (decidi tu):
+  1. Produrre fiamma: con un'azione Magia si scaglia di nuovo la fiamma finché dura.
+  2. Lama infuocata: con un'azione Magia si attacca di nuovo con la lama.
+  3. Crescita di spine: i danni arrivano ogni volta che la creatura si muove nell'area.
+  4. Evoca celestiale: anche la **cura** si rifà nei turni dopo, non solo i danni.
+- **Tolto anche**: Ragnatela. Il fuoco brucia la ragnatela in 1 round, quindi i danni arrivano una volta sola.
+- Lasciati senza: Sortilegio, Marchio del cacciatore, Favore divino. Il danno si aggiunge a ogni colpo, come per Scagliare maledizione, per cui l'hai fatto togliere.
+
+**Critico sui danni aggiunti a un colpo.** C'è un dato nuovo nello schema, `onHit: true` su un tiro di danni: con un critico i dadi si tirano due volte. Nel codice non c'è nessun elenco di nomi.
+- Messo su Sortilegio, Marchio del cacciatore, Favore divino, Punizione incandescente e Punizione splendente.
+- **Trovato anche**: Scagliare maledizione. Il danno in più vale "con un tiro per colpire o un incantesimo": il critico lo scegli tu solo se è un tiro per colpire.
+- **Punizione incandescente**: il critico vale solo per i danni del colpo. Il risultato lo ricorda: "non quelli dei turni successivi".
+- Aggiungono danni a un colpo anche Punizione divina, Ingrandire/Ridurre ed Evoca elementali minori. Restano solo testo: la prima per la decisione di oggi, le altre due perché il tipo di danno cambia.
+
+**Più raggi.** C'è un critico per ogni raggio: Raggio rovente, e Deflagrazione occulta dal 5º livello. Si toccano i raggi che hanno fatto critico. Il Dardo incantato resta senza critico.
+
+**Danni a una condizione.** C'è un dato nuovo, `trigger`, con una frase breve accanto al pulsante:
+- Parola del potere uccidere: "più di 100 punti ferita";
+- Porta dimensionale: "spazio d'arrivo occupato";
+- Fondersi nella pietra: "pietra distrutta in parte o che cambia forma; distrutta del tutto: 50 danni, senza tiro".
+- Una frase simile servirebbe anche a Costrizione (agire contro il comando) e Sogno (al risveglio): non l'ho aggiunta perché non era chiesta. Dimmi se la vuoi.
+
+**Testi.** Ho tolto solo le righe finite per errore, in italiano e in inglese. Nessun'altra parola è cambiata e le voci restano approvate:
+- Tocco gelido: le righe "Tempo di lancio / Gittata / Componenti / Durata";
+- la tabellina "Componente" in CAN011, CAN024, CAN031, SPL044, SPL045, SPL052, SPL100, SPL105, SPL122, SPL230, SPL349 e SPL350.
+
+I dati stanno già nei campi giusti (componenti, materiale, tempo di lancio, gittata, durata). Il controllo dei pacchetti ora segnala queste righe se tornano (`strayHeaders` in `pack_validator.dart`); le tabelle vere degli incantesimi, come quella di Presagio, restano.
+
+### 47. Specie (24/12/2026, branch `tappa-specie`, v0.92.0) — CONFERMATA il 24/12/2026
+**Esito (24/12/2026, v0.92.1)**: confermate. I refusi del testo italiano ufficiale e le tabelle restano come sono; "tabelle vere nel compendio" è un passo futuro in PROGRESS. Le righe sul 2014 restano DA VERIFICARE. Specie SPC002–010 e regole REG056–064 approvate dal proprietario.
+
+Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice da annullare.
+
+**Quante sono.** L'SRD 5.2.1 ha **9 specie** (EN pp. 84-86, IT pp. 94-97): Dragonide, Elfo, Gnomo, Goliath, Halfling, Nano, Orco, Tiefling, Umano. Sono tutte nel pacchetto `species`, con il testo italiano ufficiale e quello inglese: non manca nessun testo italiano.
+- Gli ID seguono le icone già disegnate (ordine alfabetico italiano), da SPC002 a SPC010. SPC001 è l'Aasimar, che non è nell'SRD.
+- Stessa struttura di talenti e background: una cartella per specie con `dati.json` e `testi.json`.
+- Sono tutte "da approvare": utenti e ospiti vedono "Specie: In arrivo". Non sono collegate ai personaggi.
+
+**Dati e regole.**
+- I dati di ogni specie (tipo di creatura, taglia anche a scelta, velocità, tratti con il livello, usi e recupero, scelte interne) stanno nel JSON. Lo schema è in `lib/rules/specie/species_data.dart`.
+- Il comportamento è nelle regole da approvare: REG060 taglia, velocità e scurovisione; REG061 tratti e incantesimi per livello; REG062 usi e recupero; REG063 Soffio; REG064 Robustezza nanica.
+- Le regole riusano quelle che ci sono già: competenza (REG003), CD (REG057), crescita ai livelli 5/11/17 (REG059), usi e ricarica (REG033), taglie (REG031).
+- Collegamenti senza copie: ogni codice citato (21 incantesimi, condizioni, danni, abilità, caratteristiche, talento Abile, regola Ispirazione eroica REG006) sta anche in `links`, e il controllo dei pacchetti lo verifica.
+
+**Dubbi (decidi tu).**
+1. **Testo italiano dell'Orco**: nel PDF la frase "Il personaggio può usare questo tratto un numero di volte pari…" viene prima di Resistenza implacabile. Dal senso, e dall'inglese, appartiene a Scarica di adrenalina: l'ho messa dopo quel tratto. Nessuna parola cambiata.
+2. **Refusi del testo italiano ufficiale lasciati com'erano**: "vantaggio a i tiri salvezza" (Gnomo), "120-150centimetri" (Nano), "il tipo soffio" (Dragonide). Dimmi se vuoi correggerli.
+3. **Tabelle** (Antenati draconici, Lignaggi elfici, Retaggi immondi): sono scritte a righe con "|", come le tabelle degli incantesimi, e oggi si vedono così, come testo. Un vero disegno di tabella servirebbe a tutto il compendio: lo propongo come passo a parte.
+4. **Usi del lignaggio**: "1 uso, riposo lungo" vale per ciascun incantesimo dal 3º livello. I trucchetti si lanciano senza limite (REG062).
+5. **Forma Grande**: la regola dà solo taglia Grande e Velocità +10 piedi. Il vantaggio alle prove di Forza resta nel testo.
+
+**Differenze dal 2014.** Il PDF del 2014 non è in `risorse/database`: tutte queste righe sono **DA VERIFICARE** sul testo.
+- Il nome passa da "razza" a "specie".
+- **Gli aumenti di caratteristica** venivano dalla razza (es. Nano +2 Costituzione); nel 2024 stanno nel **background** (REG054).
+- **Le lingue** venivano dalla razza (es. Nanico); nel 2024 si scelgono quando si crea il personaggio, non dalla specie.
+- Le **competenze in armi, armature e strumenti** date dalla razza (es. addestramento nanico, armi elfiche) non ci sono più.
+- Le **sottorazze** (es. Nano delle colline, Elfo alto) diventano **lignaggi e retaggi**, con incantesimi al 3º e 5º livello.
+- Nel 2014 l'SRD aveva anche **Mezzelfo e Mezzorco**; nel 2024 ci sono **Goliath e Orco** e non ci sono più i "mezzi".
+- Soffio e Robustezza nanica cambiano. Il Soffio ora sostituisce un attacco, si usa un numero di volte pari al bonus di competenza, e dà il volo al 5º livello. La Robustezza nanica ora vale per ogni Nano, non solo per quello delle colline.
+- L'Umano nel 2014 aveva +1 a tutte le caratteristiche; nel 2024 ha Ispirazione eroica, un'abilità e un talento Origini.

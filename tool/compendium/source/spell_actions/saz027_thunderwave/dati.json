@@ -1,0 +1,31 @@
+{
+ "id": "SAZ027",
+ "slug": "spell_action.thunderwave",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL038",
+  "batch": 2,
+  "save": "AST003",
+  "onSave": "half",
+  "upcast": {
+   "from": 1,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "2d8",
+    "kind": "damage",
+    "damage": "DMG013"
+   }
+  ]
+ },
+ "links": [
+  "SPL038"
+ ]
+}

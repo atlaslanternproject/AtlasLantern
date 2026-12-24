@@ -1440,6 +1440,8 @@ class AppLocalizationsEn extends AppLocalizations {
         'language': 'Language',
         'feat': 'Feat',
         'background': 'Background',
+        'spell_action': 'Roll data',
+        'species': 'Species',
         'other': '$type',
       },
     );
@@ -3684,4 +3686,456 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA58 => 'Only the first time you sign in with your account. \"Skip\", \"Don\'t show again\" and the end of the guide mark it as seen for good, even if you sign out and back in or update the app. On another phone or computer it may appear once. To see it again: Tower (Settings) > Information > Lucien\'s guide, or the \"?\" at the top of pages that have a guide.';
+
+  @override
+  String get spellRollTitle => 'Roll from the card';
+
+  @override
+  String get spellRollDraft => 'Data awaiting approval: visible only in developer mode.';
+
+  @override
+  String get spellRollSlot => 'Spell slot';
+
+  @override
+  String spellRollSlotValue(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get spellRollCharLevel => 'Character level';
+
+  @override
+  String get spellRollMod => 'Spellcasting ability modifier';
+
+  @override
+  String get spellRollModHint => 'Type it yourself, e.g. 3';
+
+  @override
+  String get spellRollModMissing => 'This spell adds your spellcasting ability modifier: type it in the field above. The app never makes it up.';
+
+  @override
+  String get spellRollCritical => 'Critical Hit: damage dice rolled twice';
+
+  @override
+  String get spellRollDamage => 'Roll damage';
+
+  @override
+  String get spellRollHeal => 'Roll healing';
+
+  @override
+  String get spellRollTempHp => 'Roll Temporary HP';
+
+  @override
+  String get spellRollResult => 'Roll result';
+
+  @override
+  String spellRollInstance(int n) {
+    return 'Dart or ray $n';
+  }
+
+  @override
+  String spellRollLine(String what, String formula, int total) {
+    return '$what: $formula = $total';
+  }
+
+  @override
+  String spellRollTotal(int total) {
+    return 'Total: $total';
+  }
+
+  @override
+  String spellRollHalf(int total) {
+    return 'If the target succeeds on the saving throw: $total (half, rounded down).';
+  }
+
+  @override
+  String get spellRollPerTurn => 'This roll can be made again on later turns: read the text.';
+
+  @override
+  String get spellRollNotApplied => 'The result isn\'t applied to anyone: read it out at the table, the GM decides.';
+
+  @override
+  String get spellRollModifierWord => 'mod.';
+
+  @override
+  String get spellKindHeal => 'Healing';
+
+  @override
+  String get spellKindTempHp => 'Temporary HP';
+
+  @override
+  String get spellFactsTitle => 'Roll data (approved separately)';
+
+  @override
+  String spellFactBatch(int n) {
+    return 'Batch $n';
+  }
+
+  @override
+  String spellFactAttack(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'melee': 'Melee spell attack',
+        'ranged': 'Ranged spell attack',
+        'other': 'Spell attack',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String spellFactSave(String ability) {
+    return '$ability saving throw';
+  }
+
+  @override
+  String get spellFactSaveHalf => 'on a success: half damage';
+
+  @override
+  String spellFactRoll(int n) {
+    return 'Roll $n';
+  }
+
+  @override
+  String get spellFactAddMod => '+ spellcasting ability modifier';
+
+  @override
+  String get spellFactPerTurn => 'repeats on later turns (see text)';
+
+  @override
+  String get spellFactCount => 'Darts or rays';
+
+  @override
+  String spellFactUpcast(int from, int every) {
+    return 'Higher slot (from $from, every $every)';
+  }
+
+  @override
+  String spellFactUpcastAdd(int n, String what) {
+    return 'roll $n: +$what';
+  }
+
+  @override
+  String spellFactUpcastCount(int n) {
+    return '+$n darts or rays';
+  }
+
+  @override
+  String spellFactCantrip(String how) {
+    String _temp0 = intl.Intl.selectLogic(
+      how,
+      {
+        'count': 'Cantrip: more beams at levels 5, 11 and 17',
+        'other': 'Cantrip: more dice at levels 5, 11 and 17',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spellFactSpellText => 'Spell text (approved, unchanged)';
+
+  @override
+  String get reviewBatchFilter => 'Batch';
+
+  @override
+  String get faqQ59 => 'Can I roll a spell\'s damage from its card?';
+
+  @override
+  String get faqA59 => 'Yes, for spells with numbers (damage, healing, Temporary Hit Points), once their roll data is approved. Choose the slot (or the character level for cantrips), type your spellcasting ability modifier if needed and tap \"Roll damage\" or \"Roll healing\". The app explains the result but doesn\'t apply it to anyone: you read it at the table and the GM decides. It also works offline.';
+
+  @override
+  String get faqQ60 => 'Why do some spells have no roll buttons?';
+
+  @override
+  String get faqA60 => 'Buttons are only there for spells with damage, healing or Temporary Hit Points to roll, and only after their data has been checked and approved. Spells whose effects change case by case (for example a damage type of your choice) stay text only: the GM decides by reading the description.';
+
+  @override
+  String get spellRollCritRays => 'Critical hit, ray by ray: tap the ones that scored a critical';
+
+  @override
+  String get spellRollCritOnHit => 'A critical doubles only the dice of the hit\'s damage, not those of later turns.';
+
+  @override
+  String get spellFactOnHit => 'damage added to a hit: critical allowed';
+
+  @override
+  String spellTrigger(String when) {
+    String _temp0 = intl.Intl.selectLogic(
+      when,
+      {
+        'hp_over_100': 'Roll only if the target has more than 100 Hit Points.',
+        'teleport_blocked': 'Roll only if the arrival space is occupied: the teleport fails.',
+        'stone_broken': 'Roll only if the stone is partly destroyed or changes shape; if it is destroyed completely the damage is 50, with no roll.',
+        'against_command': 'Roll only if the target acts against the command, no more than once a day.',
+        'wakes_after_failed_save': 'Roll only when the target wakes up, if it failed the saving throw.',
+        'other': 'Roll only in a specific case: read the text.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spellRollCriticalShort => 'critical';
+
+  @override
+  String get compSpeciesCreatureTypeLabel => 'Creature Type';
+
+  @override
+  String compSpeciesCreatureType(String type) {
+    String _temp0 = intl.Intl.selectLogic(
+      type,
+      {
+        'humanoid': 'Humanoid',
+        'other': '$type',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compSpeciesSizeChoice(String sizes) {
+    return '$sizes, chosen when you select this species';
+  }
+
+  @override
+  String get compSpeciesOr => ' or ';
+
+  @override
+  String get compSpeciesSpeedLabel => 'Speed';
+
+  @override
+  String get compSpeciesDarkvisionLabel => 'Darkvision';
+
+  @override
+  String compSpeciesFromLevel(int level) {
+    return 'from level $level';
+  }
+
+  @override
+  String get compSpeciesUsesPb => 'uses equal to your Proficiency Bonus';
+
+  @override
+  String compSpeciesUses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n uses',
+      one: '1 use',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compSpeciesRecharge(String when) {
+    String _temp0 = intl.Intl.selectLogic(
+      when,
+      {
+        'shortRest': 'regained on a Short or Long Rest',
+        'longRest': 'regained on a Long Rest',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compSpeciesResist(String types) {
+    return 'Resistance: $types';
+  }
+
+  @override
+  String get compSpeciesResistChoice => 'Resistance to the chosen type';
+
+  @override
+  String get compSpeciesDamageChoice => 'damage of the chosen type';
+
+  @override
+  String compSpeciesConditions(String names) {
+    return 'conditions: $names';
+  }
+
+  @override
+  String compSpeciesSaves(String names) {
+    return 'saving throws: $names';
+  }
+
+  @override
+  String compSpeciesSpellsAt(int level, String names) {
+    return 'level $level: $names';
+  }
+
+  @override
+  String compSpeciesSkillChoice(String names) {
+    return 'one skill among $names';
+  }
+
+  @override
+  String get compSpeciesAnySkill => 'one skill of your choice';
+
+  @override
+  String compSpeciesFeat(String category, String name) {
+    return '$category of your choice (recommended: $name)';
+  }
+
+  @override
+  String get compSpeciesSpellAbility => 'Spellcasting ability';
+
+  @override
+  String compSpeciesAnyOf(String names) {
+    return '$names, your choice';
+  }
+
+  @override
+  String compSpeciesSpeedValue(String speed) {
+    return 'Speed $speed';
+  }
+
+  @override
+  String compSpeciesDarkvisionValue(String range) {
+    return 'Darkvision $range';
+  }
+
+  @override
+  String compSpeciesRule(String name) {
+    return 'rule $name';
+  }
+
+  @override
+  String speciesTraitName(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'draconicAncestry': 'Draconic Ancestry',
+        'breathWeapon': 'Breath Weapon',
+        'damageResistance': 'Damage Resistance',
+        'darkvision': 'Darkvision',
+        'draconicFlight': 'Draconic Flight',
+        'elvenLineage': 'Elven Lineage',
+        'feyAncestry': 'Fey Ancestry',
+        'keenSenses': 'Keen Senses',
+        'trance': 'Trance',
+        'gnomishCunning': 'Gnomish Cunning',
+        'gnomishLineage': 'Gnomish Lineage',
+        'giantAncestry': 'Giant Ancestry',
+        'largeForm': 'Large Form',
+        'powerfulBuild': 'Powerful Build',
+        'brave': 'Brave',
+        'halflingNimbleness': 'Halfling Nimbleness',
+        'luck': 'Luck',
+        'naturallyStealthy': 'Naturally Stealthy',
+        'dwarvenResilience': 'Dwarven Resilience',
+        'dwarvenToughness': 'Dwarven Toughness',
+        'stonecunning': 'Stonecunning',
+        'adrenalineRush': 'Adrenaline Rush',
+        'relentlessEndurance': 'Relentless Endurance',
+        'fiendishLegacy': 'Fiendish Legacy',
+        'otherworldlyPresence': 'Otherworldly Presence',
+        'resourceful': 'Resourceful',
+        'skillful': 'Skillful',
+        'versatile': 'Versatile',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String speciesOptionName(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'black': 'Black',
+        'blue': 'Blue',
+        'brass': 'Brass',
+        'bronze': 'Bronze',
+        'copper': 'Copper',
+        'gold': 'Gold',
+        'green': 'Green',
+        'red': 'Red',
+        'silver': 'Silver',
+        'white': 'White',
+        'drow': 'Drow',
+        'highElf': 'High Elf',
+        'woodElf': 'Wood Elf',
+        'forestGnome': 'Forest Gnome',
+        'rockGnome': 'Rock Gnome',
+        'cloud': 'Cloud’s Jaunt (Cloud Giant)',
+        'fire': 'Fire’s Burn (Fire Giant)',
+        'frost': 'Frost’s Chill (Frost Giant)',
+        'hill': 'Hill’s Tumble (Hill Giant)',
+        'stone': 'Stone’s Endurance (Stone Giant)',
+        'storm': 'Storm’s Thunder (Storm Giant)',
+        'abyssal': 'Abyssal',
+        'chthonic': 'Chthonic',
+        'infernal': 'Infernal',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compSpeciesSeeText => 'see the text';
+
+  @override
+  String compSpeciesHpPerLevel(int n) {
+    return '+$n Hit Point maximum per level';
+  }
+
+  @override
+  String compSpeciesTremorsense(String range) {
+    return 'Tremorsense $range';
+  }
+
+  @override
+  String compSpeciesSizeTo(String size) {
+    return 'size $size';
+  }
+
+  @override
+  String compSpeciesSpeedBonus(String speed) {
+    return 'Speed +$speed';
+  }
+
+  @override
+  String get compSpeciesCarryUp => 'carrying capacity of one size larger';
+
+  @override
+  String compSpeciesAction(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'bonus': 'Bonus Action',
+        'reaction': 'Reaction',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compSpeciesPlusMod(String ability) {
+    return '+ $ability modifier';
+  }
+
+  @override
+  String compSpeciesSaveDc(String save, String ability) {
+    return '$save saving throw, DC 8 + $ability + Proficiency Bonus';
+  }
+
+  @override
+  String compSpeciesFreeCast(String uses) {
+    return 'spells from level 3 without a slot: $uses';
+  }
+
+  @override
+  String get compSpeciesDiceGrow => 'grows at levels 5, 11 and 17';
+
+  @override
+  String get faqQ61 => 'When can I choose my character\'s species?';
+
+  @override
+  String get faqA61 => 'The 9 SRD species are already in the compendium, but they await approval: until then, the Library shows \"Species: Coming soon\". After approval you will see them in the Library; linking them to the character sheet will come together with classes.';
 }

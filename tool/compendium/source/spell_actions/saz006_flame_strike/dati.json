@@ -1,0 +1,40 @@
+{
+ "id": "SAZ006",
+ "slug": "spell_action.flame_strike",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL225",
+  "batch": 1,
+  "save": "AST002",
+  "onSave": "half",
+  "upcast": {
+   "from": 5,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d6"
+    },
+    {
+     "roll": 1,
+     "dice": "1d6"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "5d6",
+    "kind": "damage",
+    "damage": "DMG004"
+   },
+   {
+    "dice": "5d6",
+    "kind": "damage",
+    "damage": "DMG011"
+   }
+  ]
+ },
+ "links": [
+  "SPL225"
+ ]
+}

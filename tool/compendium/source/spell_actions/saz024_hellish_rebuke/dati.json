@@ -1,0 +1,31 @@
+{
+ "id": "SAZ024",
+ "slug": "spell_action.hellish_rebuke",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL032",
+  "batch": 2,
+  "save": "AST002",
+  "onSave": "half",
+  "upcast": {
+   "from": 1,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d10"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "2d10",
+    "kind": "damage",
+    "damage": "DMG004"
+   }
+  ]
+ },
+ "links": [
+  "SPL032"
+ ]
+}

@@ -4,7 +4,8 @@
 // - "da riportare" = decisione sul dispositivo diversa da reviews.json;
 // - filtri: Da rivedere / Approvate / Da correggere, e tipo (incantesimo, regola…);
 // - "una voce alla volta": dopo Approva o Da correggere si apre la prossima da rivedere;
-// - filtri in più: EntryFilters (domain/entry_filters.dart), gli stessi del compendio.
+// - filtri in più: EntryFilters (domain/entry_filters.dart), gli stessi del compendio;
+// - 24/12/2026: filtro Lotto per i dati di tiro degli incantesimi (spell_action).
 import '../../data/review_store.dart';
 import '../../domain/compendium_entry.dart';
 export '../../domain/entry_filters.dart';
@@ -14,7 +15,15 @@ enum ReviewFilter { toReview, approved, toFix }
 /// Ordine dei tipi nel filtro della revisione (se ne arriva uno nuovo: aggiungerlo qui
 /// e in compTypeName nei file di traduzione).
 const List<String> reviewTypes = ['spell', 'condition', 'ability', 'skill', 'damage_type', 'coin', 'rule', 'item', 'tool',
-    'weapon', 'weapon_property', 'weapon_mastery', 'armor', 'language', 'feat', 'background'];
+    'weapon', 'weapon_property', 'weapon_mastery', 'armor', 'language', 'feat', 'background', 'spell_action', 'species'];
+
+/// Lotti dei dati di tiro presenti (filtro "Lotto" della revisione, 24/12/2026).
+List<int> spellActionBatches(Iterable<CompendiumEntry> all) =>
+    ({for (final e in all) if (e.type == 'spell_action' && e.data['batch'] is int) e.data['batch']! as int}.toList()..sort());
+
+/// La voce rientra nei lotti scelti (vuoto = tutti; solo i dati di tiro hanno un lotto).
+bool matchesBatch(CompendiumEntry e, Set<int> batches) =>
+    batches.isEmpty || (e.type == 'spell_action' && batches.contains(e.data['batch']));
 
 /// Stato attuale: 'approvata', 'da_correggere' o null (= bozza da rivedere).
 String? effectiveStatus(CompendiumEntry e, Map<String, EntryReview> local,

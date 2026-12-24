@@ -1,0 +1,42 @@
+{
+ "id": "SAZ072",
+ "slug": "spell_action.conjure_celestial",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL305",
+  "batch": 3,
+  "save": "AST002",
+  "onSave": "half",
+  "upcast": {
+   "from": 7,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d12"
+    },
+    {
+     "roll": 1,
+     "dice": "1d12"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "6d12",
+    "kind": "damage",
+    "damage": "DMG011",
+    "perTurn": true
+   },
+   {
+    "dice": "4d12",
+    "kind": "heal",
+    "addMod": true,
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL305"
+ ]
+}

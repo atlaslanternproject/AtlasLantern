@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Umano",
+  "en": "Human"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Tipo di creatura:** umanoide\n\n**Taglia:** Media (altezza di circa 120-210 centimetri) o Piccola (altezza di circa 60-120 centimetri), a tua scelta quando scegli la specie\n\n**Velocità:** 9 metri\n\nIn quanto umano, il personaggio ha i seguenti tratti speciali.\n\n**Intraprendente.** Ottiene Ispirazione eroica ogni volta che completa un riposo lungo.\n\n**Pluriabilità.** Acquisisce competenza in un'abilità a sua scelta.\n\n**Versatile.** Ottiene un talento Origini a sua scelta (vedi capitolo \"Talenti\"). È consigliato il talento Abile.",
+  "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 4–7 feet tall) or Small (about 2–4 feet tall), chosen when you select this species\n\n**Speed:** 30 feet\n\nAs a Human, you have these special traits.\n\n**Resourceful.** You gain Heroic Inspiration whenever you finish a Long Rest.\n\n**Skillful.** You gain proficiency in one skill of your choice.\n\n**Versatile.** You gain an Origin feat of your choice (see “Feats”). Skilled is recommended."
+ }
+}

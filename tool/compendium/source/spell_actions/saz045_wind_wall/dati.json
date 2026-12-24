@@ -1,0 +1,22 @@
+{
+ "id": "SAZ045",
+ "slug": "spell_action.wind_wall",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL160",
+  "batch": 2,
+  "save": "AST001",
+  "onSave": "half",
+  "rolls": [
+   {
+    "dice": "4d8",
+    "kind": "damage",
+    "damage": "DMG002"
+   }
+  ]
+ },
+ "links": [
+  "SPL160"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "SAZ014",
+ "slug": "spell_action.starry_wisp",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "CAN015",
+  "batch": 2,
+  "attack": "ranged",
+  "cantrip": "dice",
+  "rolls": [
+   {
+    "dice": "1d8",
+    "kind": "damage",
+    "damage": "DMG011"
+   }
+  ]
+ },
+ "links": [
+  "CAN015"
+ ]
+}

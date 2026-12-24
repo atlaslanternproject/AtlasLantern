@@ -1,0 +1,32 @@
+{
+ "id": "SAZ042",
+ "slug": "spell_action.flaming_sphere",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL117",
+  "batch": 2,
+  "save": "AST002",
+  "onSave": "half",
+  "upcast": {
+   "from": 2,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d6"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "2d6",
+    "kind": "damage",
+    "damage": "DMG004",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL117"
+ ]
+}

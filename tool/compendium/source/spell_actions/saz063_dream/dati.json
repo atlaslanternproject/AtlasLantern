@@ -1,0 +1,23 @@
+{
+ "id": "SAZ063",
+ "slug": "spell_action.dream",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL264",
+  "batch": 3,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": [
+   {
+    "dice": "3d6",
+    "kind": "damage",
+    "damage": "DMG010"
+   }
+  ],
+  "trigger": "wakes_after_failed_save"
+ },
+ "links": [
+  "SPL264"
+ ]
+}

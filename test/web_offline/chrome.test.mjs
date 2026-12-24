@@ -163,7 +163,10 @@ try {
   // 23/12/2026: equipaggiamento approvato → Oggetti 175 (87 + 88), Regole 110.
   // 23/12/2026 (v0.87.0): approvate anche dotazioni (7) e lingue (19) → Oggetti 182, Regole 129.
   // 24/12/2026 (v0.89.0): approvati talenti (17), background (4) e REG051-055 → Regole 134.
-  ok('senza rete: Biblioteca SRD da ospite (339 incantesimi, 182 oggetti, 134 regole, 17 talenti, 4 background)', t.includes('339') && t.includes('182') && t.includes('134') && t.includes('17') && t.includes('Sei ospite'), t.slice(0, 300));
+  // 24/12/2026 (v0.92.1): approvati REG056-064 → Regole 143; specie e dati di tiro approvati.
+  ok('senza rete: Biblioteca SRD da ospite (339 incantesimi, 182 oggetti, 143 regole, 17 talenti, 4 background)', t.includes('339') && t.includes('182') && t.includes('143') && t.includes('17') && t.includes('Sei ospite'), t.slice(0, 300));
+  // Specie: approvate il 24/12/2026 (v0.92.1) → l'ospite le vede anche senza rete.
+  ok('ospite: Specie con le voci (9 voci)', t.includes('Specie, 9 voci'), t.slice(0, 300));
   await shot(page, '1_biblioteca_senza_rete');
   t = await open(page, '/#/compendium/items');
   ok('senza rete: categoria Oggetti con le sue voci', t.includes('Ampolla') || t.includes('Barile'));
@@ -199,13 +202,28 @@ try {
     return [f.entries.length, fine(f), b.entries.length, fine(b)];
   });
   ok('senza rete: 17 talenti e 4 background nella copia, tutti approvati e SRD', JSON.stringify(origins) === '[17,true,4,true]', JSON.stringify(origins));
+  // Dati di tiro degli incantesimi (24/12/2026): nella copia, solo SRD; gli incantesimi restano 339 approvati.
+  const acts = await page.evaluate(async () => {
+    const get = (p) => fetch(`assets/assets/compendium/${p}_srd.json`).then((r) => r.json());
+    const [a, s] = await Promise.all([get('spell_actions'), get('spells')]);
+    return [a.entries.length, a.entries.every((e) => e.source === 'srd52' && e.type === 'spell_action' && e.status === 'approvata'), s.entries.length, s.entries.every((e) => e.status === 'approvata')];
+  });
+  ok('senza rete: 80 dati di tiro approvati nella copia (solo SRD), 339 incantesimi approvati', JSON.stringify(acts) === '[80,true,339,true]', JSON.stringify(acts));
+  // I pulsanti "Tira danni"/"Tira cura" da ospite sono provati in test/compendium/spell_roll_ui_test.dart.
+  // Specie: nella copia, solo SRD, approvate; icone SPC scure e chiare.
+  const species = await page.evaluate(async () => {
+    const j = await fetch('assets/assets/compendium/species_srd.json').then((r) => r.json());
+    const icons = await Promise.all(['items/SPC002', 'items_light/SPC010'].map((i) => fetch(`assets/assets/models/${i}.png`).then((r) => r.ok, () => false)));
+    return [j.entries.length, j.entries.every((e) => e.source === 'srd52' && e.status === 'approvata'), icons.every(Boolean)];
+  });
+  ok('senza rete: 9 specie nella copia, solo SRD, approvate, icone scure e chiare', JSON.stringify(species) === '[9,true,true]', JSON.stringify(species));
   t = await open(page, '/#/compendium/feats');
   ok('ospite: Talenti con le voci (Abile, 17 voci)', t.includes('Abile') && t.includes('17 voci'), t.slice(0, 200));
   t = await open(page, '/#/compendium/backgrounds');
   ok('ospite: Background con le voci (Accolito, 4 voci)', t.includes('Accolito') && t.includes('4 voci'), t.slice(0, 200));
   t = await open(page, '/#/compendium/rules');
   // L'elenco mostra solo le prime carte: il numero dice che lingue e REG051-055 ci sono (110 + 19 + 5).
-  ok('ospite: lingue e regole dei talenti approvate fra le Regole (134 voci)', t.includes('134 voci'), t.slice(0, 200));
+  ok('ospite: lingue e regole approvate fra le Regole (143 voci)', t.includes('143 voci'), t.slice(0, 200));
   ok('senza rete: nessun file del sito mancante (icone, caratteri, motore)', failed.length === 0, failed.slice(0, 5).join(' '));
   // Dadi senza rete: il visore 3D ha i suoi file (altrimenti rotellina infinita), il modello
   // 3D del dado manca ma risponde subito (il tiro dà il risultato dopo l'animazione).

@@ -1,0 +1,21 @@
+{
+ "id": "SAZ053",
+ "slug": "spell_action.dimension_door",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL205",
+  "batch": 3,
+  "rolls": [
+   {
+    "dice": "4d6",
+    "kind": "damage",
+    "damage": "DMG005"
+   }
+  ],
+  "trigger": "teleport_blocked"
+ },
+ "links": [
+  "SPL205"
+ ]
+}

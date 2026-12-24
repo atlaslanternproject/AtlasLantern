@@ -1,0 +1,36 @@
+{
+ "id": "SAZ055",
+ "slug": "spell_action.ice_storm",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL218",
+  "batch": 3,
+  "save": "AST002",
+  "onSave": "half",
+  "upcast": {
+   "from": 4,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d10"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "2d10",
+    "kind": "damage",
+    "damage": "DMG002"
+   },
+   {
+    "dice": "4d6",
+    "kind": "damage",
+    "damage": "DMG003"
+   }
+  ]
+ },
+ "links": [
+  "SPL218"
+ ]
+}

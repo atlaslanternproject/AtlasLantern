@@ -1,0 +1,27 @@
+{
+ "id": "SAZ080",
+ "slug": "spell_action.meteor_swarm",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL355",
+  "batch": 3,
+  "save": "AST002",
+  "onSave": "half",
+  "rolls": [
+   {
+    "dice": "20d6",
+    "kind": "damage",
+    "damage": "DMG004"
+   },
+   {
+    "dice": "20d6",
+    "kind": "damage",
+    "damage": "DMG002"
+   }
+  ]
+ },
+ "links": [
+  "SPL355"
+ ]
+}

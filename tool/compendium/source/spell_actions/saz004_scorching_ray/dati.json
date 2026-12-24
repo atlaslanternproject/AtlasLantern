@@ -1,0 +1,26 @@
+{
+ "id": "SAZ004",
+ "slug": "spell_action.scorching_ray",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL107",
+  "batch": 1,
+  "attack": "ranged",
+  "count": 3,
+  "upcast": {
+   "from": 2,
+   "count": 1
+  },
+  "rolls": [
+   {
+    "dice": "2d6",
+    "kind": "damage",
+    "damage": "DMG004"
+   }
+  ]
+ },
+ "links": [
+  "SPL107"
+ ]
+}

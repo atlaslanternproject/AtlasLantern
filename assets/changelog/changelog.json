@@ -2,6 +2,73 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.92.1",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Le 9 specie dell'SRD 5.2.1 sono approvate: si vedono in Biblioteca anche da ospite e senza rete.",
+        "I dati di tiro degli incantesimi e le regole REG056–064 sono approvati: \"Tira danni\" e \"Tira cura\" ci sono per tutti.",
+        "Costrizione e Sogno dicono quando si tira: contro il comando, oppure al risveglio dopo un tiro salvezza fallito."
+      ],
+      "en": [
+        "The 9 SRD 5.2.1 species are approved: they show in the Library for guests too, even offline.",
+        "Spell roll data and rules REG056–064 are approved: \"Roll damage\" and \"Roll healing\" are there for everyone.",
+        "Geas and Dream say when to roll: against the command, or on waking after a failed saving throw."
+      ]
+    },
+    {
+      "version": "0.92.0",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Specie: le 9 specie dell'SRD 5.2.1 (Dragonide, Elfo, Gnomo, Goliath, Halfling, Nano, Orco, Tiefling, Umano), con testo italiano e inglese, tratti per livello, usi e scelte interne (discendenze, lignaggi, retaggi). Sono da approvare: per ora le vede solo la modalità sviluppatore, per gli altri la Biblioteca dice ancora \"In arrivo\".",
+        "Regole nuove da approvare: taglia e velocità della specie, tratti per livello, usi dei tratti, Soffio del dragonide, Robustezza nanica."
+      ],
+      "en": [
+        "Species: the 9 species of SRD 5.2.1 (Dragonborn, Elf, Gnome, Goliath, Halfling, Dwarf, Orc, Tiefling, Human), with Italian and English text, traits by level, uses and inner choices (ancestries, lineages, legacies). They await approval: for now only developer mode shows them; for everyone else the Library still says \"Coming soon\".",
+        "New rules awaiting approval: species size and Speed, traits by level, trait uses, Dragonborn Breath Weapon, Dwarven Toughness."
+      ]
+    },
+    {
+      "version": "0.91.1",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Dati di tiro degli incantesimi (da approvare): critico anche per i danni aggiunti a un colpo (Sortilegio, Marchio del cacciatore, Favore divino, punizioni), un critico per ogni raggio, una frase su quando si tirano i danni per Parola del potere uccidere, Porta dimensionale e Fondersi nella pietra, e \"si ripete nei turni\" ricontrollato su tutte le 80 voci.",
+        "Testi di 13 incantesimi: tolte le righe finite per errore (\"Tempo di lancio…\", tabellina \"Componente\"). Nessun'altra parola è cambiata."
+      ],
+      "en": [
+        "Spell roll data (awaiting approval): critical also for damage added to a hit (Hex, Hunter's Mark, Divine Favor, smites), one critical per ray, a short line on when to roll the damage for Power Word Kill, Dimension Door and Meld into Stone, and \"repeats on later turns\" rechecked on all 80 entries.",
+        "Texts of 13 spells: removed lines that ended up there by mistake (\"Casting Time…\", \"Component\" table). No other word changed."
+      ]
+    },
+    {
+      "version": "0.91.0",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Incantesimi: dati di tiro per 80 incantesimi SRD (danni, cure, PF temporanei), in tre lotti da approvare. Finché non sono approvati li vede solo la modalità sviluppatore.",
+        "Revisione: filtro per lotto dei dati di tiro; accanto ai dati si legge il testo dell'incantesimo."
+      ],
+      "en": [
+        "Spells: roll data for 80 SRD spells (damage, healing, Temporary HP), in three batches awaiting approval. Until approved, only developer mode shows them.",
+        "Review: filter roll data by batch; the spell text is shown next to the data."
+      ]
+    },
+    {
+      "version": "0.90.0",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Incantesimi, \"Tira dalla carta\": sotto un incantesimo con i dati di tiro ci sono i pulsanti \"Tira danni\" e \"Tira cura\", con lo slot o il livello del personaggio, il modificatore scritto da te e il critico solo per i tiri per colpire. Il risultato è spiegato e non si applica a nessuno. Per ora c'è un campione di 10 incantesimi da approvare: lo vede solo la modalità sviluppatore.",
+        "Regole: 4 regole nuove per gli incantesimi (attacco, CD, concentrazione con CD massima 30, trucchetti che crescono), da approvare."
+      ],
+      "en": [
+        "Spells, \"Roll from the card\": below a spell with roll data there are \"Roll damage\" and \"Roll healing\" buttons, with the slot or character level, the modifier you type and the Critical Hit only for spell attacks. The result is explained and isn't applied to anyone. For now there is a sample of 10 spells awaiting approval: only developer mode shows it.",
+        "Rules: 4 new spell rules (attack, DC, Concentration with a maximum DC of 30, cantrips that improve), awaiting approval."
+      ]
+    },
+    {
       "version": "0.89.0",
       "date": "2026-12-24",
       "it": [

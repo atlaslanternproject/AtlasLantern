@@ -7,6 +7,8 @@
 //   sul dispositivo si cancella e non si legge (ricerca, categorie, recenti, preferiti
 //   partono tutti da qui);
 // - compendiumSearchProvider: indice di ricerca IT + EN + alias + ID.
+// 24/12/2026: i dati di comportamento degli incantesimi (tipo spell_action) NON sono voci
+// della Biblioteca: restano fuori da qui e si leggono con spellActionsProvider.
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,6 +22,7 @@ import '../data/pack_updater.dart';
 import '../data/private_pack.dart';
 import '../domain/compendium_entry.dart';
 import '../domain/search_index.dart';
+import '../../rules/incantesimi/spell_action.dart' show spellActionType;
 
 final packStoreProvider = Provider<PackStore>((ref) => PrefsPackStore());
 
@@ -51,7 +54,10 @@ Future<List<int>> _fetch(Uri url) async {
 final visibleCompendiumProvider = Provider<AsyncValue<List<CompendiumEntry>>>((ref) {
   final guest = ref.watch(preferencesUidProvider) == null;
   final drafts = !guest && ref.watch(devModeProvider).enabled;
-  return ref.watch(compendiumProvider).whenData((d) => guest ? d.guestVisible : d.visible(includeDrafts: drafts));
+  return ref.watch(compendiumProvider).whenData((d) => [
+        for (final e in guest ? d.guestVisible : d.visible(includeDrafts: drafts))
+          if (e.type != spellActionType) e,
+      ]);
 });
 
 final compendiumSearchProvider = Provider<SearchIndex?>((ref) {

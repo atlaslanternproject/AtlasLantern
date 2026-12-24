@@ -1,0 +1,23 @@
+{
+ "id": "SAZ011",
+ "slug": "spell_action.vicious_mockery",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "CAN003",
+  "batch": 2,
+  "save": "AST005",
+  "onSave": "none",
+  "cantrip": "dice",
+  "rolls": [
+   {
+    "dice": "1d6",
+    "kind": "damage",
+    "damage": "DMG010"
+   }
+  ]
+ },
+ "links": [
+  "CAN003"
+ ]
+}

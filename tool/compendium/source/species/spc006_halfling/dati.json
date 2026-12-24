@@ -1,0 +1,33 @@
+{
+ "id": "SPC006",
+ "slug": "species.halfling",
+ "type": "species",
+ "source": "srd52",
+ "data": {
+  "creatureType": "humanoid",
+  "sizes": [
+   "small"
+  ],
+  "speed": 30,
+  "traits": [
+   {
+    "code": "brave",
+    "conditions": [
+     "CND013"
+    ]
+   },
+   {
+    "code": "halflingNimbleness"
+   },
+   {
+    "code": "luck"
+   },
+   {
+    "code": "naturallyStealthy"
+   }
+  ]
+ },
+ "links": [
+  "CND013"
+ ]
+}

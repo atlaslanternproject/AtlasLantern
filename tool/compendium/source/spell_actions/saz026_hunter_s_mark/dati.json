@@ -1,0 +1,21 @@
+{
+ "id": "SAZ026",
+ "slug": "spell_action.hunter_s_mark",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL036",
+  "batch": 2,
+  "rolls": [
+   {
+    "dice": "1d6",
+    "kind": "damage",
+    "damage": "DMG005",
+    "onHit": true
+   }
+  ]
+ },
+ "links": [
+  "SPL036"
+ ]
+}
