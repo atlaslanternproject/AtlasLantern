@@ -12,8 +12,7 @@
    {
     "dice": "2d4",
     "kind": "damage",
-    "damage": "DMG004",
-    "perTurn": true
+    "damage": "DMG004"
    }
   ]
  },

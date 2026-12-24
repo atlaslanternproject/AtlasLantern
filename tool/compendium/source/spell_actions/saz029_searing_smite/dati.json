@@ -22,7 +22,8 @@
     "dice": "1d6",
     "kind": "damage",
     "damage": "DMG004",
-    "perTurn": true
+    "perTurn": true,
+    "onHit": true
    }
   ]
  },

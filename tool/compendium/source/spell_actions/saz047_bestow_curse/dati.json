@@ -13,7 +13,7 @@
     "dice": "1d8",
     "kind": "damage",
     "damage": "DMG007",
-    "perTurn": true
+    "onHit": true
    }
   ]
  },

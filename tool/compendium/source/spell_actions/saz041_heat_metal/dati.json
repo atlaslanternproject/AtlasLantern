@@ -21,7 +21,8 @@
    {
     "dice": "2d8",
     "kind": "damage",
-    "damage": "DMG004"
+    "damage": "DMG004",
+    "perTurn": true
    }
   ]
  },

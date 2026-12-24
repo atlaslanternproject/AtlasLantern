@@ -2,6 +2,19 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.91.1",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Dati di tiro degli incantesimi (da approvare): critico anche per i danni aggiunti a un colpo (Sortilegio, Marchio del cacciatore, Favore divino, punizioni), un critico per ogni raggio, una frase su quando si tirano i danni per Parola del potere uccidere, Porta dimensionale e Fondersi nella pietra, e \"si ripete nei turni\" ricontrollato su tutte le 80 voci.",
+        "Testi di 13 incantesimi: tolte le righe finite per errore (\"Tempo di lancio…\", tabellina \"Componente\"). Nessun'altra parola è cambiata."
+      ],
+      "en": [
+        "Spell roll data (awaiting approval): critical also for damage added to a hit (Hex, Hunter's Mark, Divine Favor, smites), one critical per ray, a short line on when to roll the damage for Power Word Kill, Dimension Door and Meld into Stone, and \"repeats on later turns\" rechecked on all 80 entries.",
+        "Texts of 13 spells: removed lines that ended up there by mistake (\"Casting Time…\", \"Component\" table). No other word changed."
+      ]
+    },
+    {
       "version": "0.91.0",
       "date": "2026-12-24",
       "lucien": false,

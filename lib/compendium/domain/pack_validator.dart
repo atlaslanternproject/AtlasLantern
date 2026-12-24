@@ -6,7 +6,9 @@
 // - nomi IT ed EN presenti (IT può mancare solo nelle bozze);
 // - pacchetto pubblico: solo voci con source = srd52 (le altre vanno nel privato);
 // - niente nomi fuori licenza (maghi famosi: Tenser, Mordenkainen… non sono SRD);
-// - campi obbligatori per tipo; collegamenti [[ID]] esistenti; unità in piedi.
+// - campi obbligatori per tipo; collegamenti [[ID]] esistenti; unità in piedi;
+// - niente righe di intestazione finite nel testo ("Tempo di lancio", tabellina
+//   "Componente"…): quei dati stanno nei campi di `data` (24/12/2026).
 // Se serve un tipo nuovo: aggiungere prefisso e campi obbligatori qui sotto.
 // Solo Dart puro.
 import 'compendium_entry.dart';
@@ -70,6 +72,12 @@ const Map<String, List<String>> requiredData = {
 final RegExp nonSrdNames = RegExp(
     r"\b(Tenser|Tasha|Melf|Leomund|Mordenkainen|Bigby|Otiluke|Rary|Drawmij|Evard|Nystul|Snilloc|Aganazzar|Maximilian|Abi-Dalzim)\b|\bOtto['’]s\b|\bdi Otto\b");
 
+/// Righe d'intestazione dell'incantesimo copiate per errore nel testo (IT/EN, 24/12/2026).
+/// Se segnala un falso allarme: restringere qui le parole.
+final RegExp strayHeaders = RegExp(
+    r'^\| *(Component|Components|Componente|Componenti) *:|^\*\*(Casting Time|Range|Components|Duration|Tempo di lancio|Gittata|Componenti|Durata):\*\*',
+    multiLine: true);
+
 final RegExp _link = RegExp(r'\[\[([A-Z]{3}\d{3})\]\]');
 
 /// Elenco dei problemi (vuoto = pacchetto valido). [knownIds] = ID di tutti i
@@ -113,6 +121,9 @@ List<String> validatePack(CompendiumPack p, {required bool public, Set<String> k
         problems.add(bad(why));
       }
       if (!all.contains(e.data['spell'])) problems.add(bad('incantesimo ${e.data['spell']} inesistente (o privato)'));
+    }
+    for (final t in [...e.text.values, ...e.higherLevels.values]) {
+      if (strayHeaders.hasMatch(t)) problems.add(bad('riga d\'intestazione nel testo ("${strayHeaders.firstMatch(t)![0]}"): toglierla, il dato sta nei campi'));
     }
     final range = e.data['range'];
     if (range is Map && range['feet'] != null && range['feet'] is! int) problems.add(bad('gittata non in piedi interi'));

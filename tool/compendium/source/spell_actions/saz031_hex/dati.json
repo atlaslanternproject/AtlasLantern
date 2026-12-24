@@ -10,7 +10,8 @@
    {
     "dice": "1d6",
     "kind": "damage",
-    "damage": "DMG007"
+    "damage": "DMG007",
+    "onHit": true
    }
   ]
  },

@@ -3748,7 +3748,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get spellRollPerTurn => 'Some damage repeats on later turns: read the text.';
+  String get spellRollPerTurn => 'This roll can be made again on later turns: read the text.';
 
   @override
   String get spellRollNotApplied => 'The result isn\'t applied to anyone: read it out at the table, the GM decides.';
@@ -3849,4 +3849,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA60 => 'Buttons are only there for spells with damage, healing or Temporary Hit Points to roll, and only after their data has been checked and approved. Spells whose effects change case by case (for example a damage type of your choice) stay text only: the GM decides by reading the description.';
+
+  @override
+  String get spellRollCritRays => 'Critical hit, ray by ray: tap the ones that scored a critical';
+
+  @override
+  String get spellRollCritOnHit => 'A critical doubles only the dice of the hit\'s damage, not those of later turns.';
+
+  @override
+  String get spellFactOnHit => 'damage added to a hit: critical allowed';
+
+  @override
+  String spellTrigger(String when) {
+    String _temp0 = intl.Intl.selectLogic(
+      when,
+      {
+        'hp_over_100': 'Roll only if the target has more than 100 Hit Points.',
+        'teleport_blocked': 'Roll only if the arrival space is occupied: the teleport fails.',
+        'stone_broken': 'Roll only if the stone is partly destroyed or changes shape; if it is destroyed completely the damage is 50, with no roll.',
+        'other': 'Roll only in a specific case: read the text.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spellRollCriticalShort => 'critical';
 }

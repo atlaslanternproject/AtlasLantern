@@ -44,14 +44,14 @@
   },
   "spell_actions": {
    "file": "spell_actions_srd.json",
-   "version": 3,
-   "sha256": "45df47c7bf455a7c44c7fb3c6a7ec05b50f0ed223b7a1183787d78111ba594b8",
+   "version": 4,
+   "sha256": "7138214c344b6a89aeb554f5cc3ab9c3ac5d0e05f1c2e3507e7ee7e1f37c1af7",
    "entries": 80
   },
   "spells": {
    "file": "spells_srd.json",
-   "version": 3,
-   "sha256": "35a649685869c51d279376620786b7387dcb0b0a4af43117fee70e2e0b67e49a",
+   "version": 4,
+   "sha256": "1833ad4cd35175f58f4675d646a3edef96b3dadc0818e4246e5a9ce4e6c170d0",
    "entries": 339
   },
   "tools": {

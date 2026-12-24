@@ -1957,3 +1957,13 @@ Scelte del proprietario: 1A ("Tira dalla carta" subito), 2B (solo incantesimi co
   6. Revisione: tipo "Dati di tiro", filtro Lotto 1 → 10 voci. Apri "Palla di fuoco": dati in parole e, sotto, il testo dell'incantesimo.
   7. Regole: cerca "REG058" (concentrazione, CD massima 30), da approvare.
   8. In modalità aereo: "Tira danni" funziona lo stesso.
+
+## Correzioni ai dati di tiro e ai testi — branch `tappa-incantesimi-motore` — v0.91.1+130
+Valutazione: esiste già tutto (schema, motore, pulsanti); si modifica, senza nuovi moduli. Lo schema è diviso in due file (`spell_action.dart` dati, `spell_action_check.dart` controllo) per restare sotto le 200 righe. Tocca 23 voci SAZ, 13 testi di incantesimi, il validatore e i test di tiro, schema e interfaccia.
+- **"Si ripete nei turni"**: ricontrollato una voce per volta sul testo. Tolto a Contagio, Esplosione solare, Scagliare maledizione e Ragnatela. Aggiunto a Bagliore solare, Barriera di lame, Riscaldare il metallo, Evoca folletto, Produrre fiamma, Lama infuocata e Crescita di spine, più la cura di Evoca celestiale.
+- **Critico sui danni aggiunti a un colpo**: c'è un dato nuovo, `onHit`, su Sortilegio, Marchio del cacciatore, Favore divino, Punizione incandescente, Punizione splendente e Scagliare maledizione. Per Punizione incandescente il risultato ricorda che il critico vale solo per il colpo.
+- **Più raggi**: un critico per raggio (Raggio rovente, Deflagrazione occulta); il Dardo incantato resta senza critico.
+- **Danni a una condizione**: c'è un dato nuovo, `trigger`, con una frase accanto al pulsante (Parola del potere uccidere, Porta dimensionale, Fondersi nella pietra).
+- **Testi**: tolte le righe finite per errore in 13 incantesimi (IT ed EN), che restano approvati. Il controllo dei pacchetti ora le segnala (`test/compendium/stray_headers_test.dart`).
+- **Dubbi**: DA-CONFERMARE 46. La 45 è confermata, i 23 incantesimi restano solo testo.
+- **Controlli**: `flutter analyze` pulito, `flutter test` 786 superati (Lucien compresa), compendio `--check` superato, confronto dei numeri 745/0.

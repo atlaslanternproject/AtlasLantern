@@ -126,6 +126,33 @@ void main() {
     expect(find.textContaining('+ 3 mod.'), findsOneWidget);
   });
 
+  testWidgets('Raggio rovente: un critico per ogni raggio; Dardo incantato senza critico', (t) async {
+    await _pump(t, 'SPL107', dev: true, width: 320);
+    expect(find.byKey(const Key('spell-roll-critical')), findsNothing);
+    expect(find.byKey(const Key('spell-roll-crit-2')), findsOneWidget);
+    expect(t.getSize(find.byKey(const Key('spell-roll-crit-0'))).height, greaterThanOrEqualTo(48));
+    await t.ensureVisible(find.byKey(const Key('spell-roll-crit-1')));
+    await t.tap(find.byKey(const Key('spell-roll-crit-1')));
+    await t.pumpAndSettle();
+    await t.ensureVisible(_damage);
+    await t.tap(_damage);
+    await t.pumpAndSettle();
+    expect(find.text('${l.spellRollInstance(2)} · ${l.spellRollCriticalShort}'), findsOneWidget);
+    expect(find.byKey(const Key('spell-roll-result')), findsOneWidget);
+    expect(t.takeException(), isNull);
+    await _pump(t, 'SPL018', dev: true);
+    expect(find.byKey(const Key('spell-roll-crit-0')), findsNothing);
+    expect(find.byKey(const Key('spell-roll-critical')), findsNothing);
+  });
+
+  testWidgets('Sortilegio: critico sui danni aggiunti al colpo; Parola del potere uccidere: quando si tira', (t) async {
+    await _pump(t, 'SPL059', dev: true);
+    expect(find.byKey(const Key('spell-roll-critical')), findsOneWidget);
+    await _pump(t, 'SPL350', dev: true, width: 320);
+    expect(find.text(l.spellTrigger('hp_over_100')), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
   for (final light in [false, true]) {
     testWidgets('320 px, tema ${light ? 'chiaro' : 'scuro'}: Dardo di fuoco con critico e livello del personaggio', (t) async {
       await _pump(t, 'CAN005', dev: true, light: light, width: 320);

@@ -21,7 +21,8 @@
     "dice": "3d12",
     "kind": "damage",
     "damage": "DMG010",
-    "addMod": true
+    "addMod": true,
+    "perTurn": true
    }
   ]
  },

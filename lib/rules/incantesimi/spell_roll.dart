@@ -4,7 +4,9 @@
 // - slot superiore: per ogni gradino ([SpellUpcast.every] livelli sopra [SpellUpcast.from])
 //   si aggiungono dadi, numeri fissi o dardi/raggi, come dice l'incantesimo;
 // - trucchetti: i dadi o i raggi si moltiplicano con il livello del personaggio (REG059);
-// - critico: solo con tiro per colpire, si tirano due volte i dadi di danno (REG017);
+// - critico: solo con tiro per colpire o per i danni aggiunti a un colpo (onHit), si
+//   tirano due volte i dadi di danno (REG017); con più raggi si sceglie raggio per raggio
+//   (24/12/2026: ogni raggio ha il suo tiro per colpire);
 // - modificatore da incantatore: lo scrive il giocatore, mai inventato (null = manca);
 // - tiro salvezza riuscito con "metà": metà del totale, per difetto.
 // Test: test/rules/incantesimi/spell_roll_test.dart. Solo Dart puro.
@@ -54,7 +56,7 @@ SpellRollPlan planSpellRoll(SpellAction a, int level) {
 
 /// Un pezzo del risultato: un tiro di un dardo/raggio.
 class RolledPart {
-  const RolledPart({required this.instance, required this.spec, required this.sides, required this.values, required this.bonus, required this.mod, required this.total});
+  const RolledPart({required this.instance, required this.spec, required this.sides, required this.values, required this.bonus, required this.mod, required this.total, this.critical = false});
 
   final int instance;
   final SpellRollSpec spec;
@@ -63,13 +65,16 @@ class RolledPart {
   final int bonus;
   final int mod;
   final int total;
+  final bool critical;
 }
 
 class SpellRollResult {
-  const SpellRollResult(this.parts, {required this.critical, required this.halfOnSave});
+  const SpellRollResult(this.parts, {required this.halfOnSave});
 
   final List<RolledPart> parts;
-  final bool critical;
+
+  /// Almeno un pezzo con il critico.
+  bool get critical => parts.any((p) => p.critical);
   final bool halfOnSave;
 
   /// Totale per tipo (danni per tipo di danno, cura, PF temporanei).
@@ -95,26 +100,28 @@ class MissingSpellModifier implements Exception {
 
 /// Tira i dadi del piano. [die] dà un numero da 1 a sides (dadi dell'app o fissi nei test).
 /// [kinds] = quali tiri fare (danni, oppure cura e PF temporanei).
+/// [critical] = numeri (da 0) dei dardi/raggi che hanno fatto critico; con un solo
+/// bersaglio basta {0}. Vale solo dove [SpellAction.critFor] lo ammette.
 SpellRollResult rollSpell(
   SpellAction a,
   SpellRollPlan plan, {
   required Set<SpellRollKind> kinds,
   required int Function(int sides) die,
   int? mod,
-  bool critical = false,
+  Set<int> critical = const {},
 }) {
-  final crit = critical && a.attack != null;
   final parts = <RolledPart>[];
   for (var i = 0; i < plan.instances; i++) {
     for (final r in plan.rolls) {
       if (!kinds.contains(r.spec.kind)) continue;
       if (r.spec.addMod && mod == null) throw const MissingSpellModifier();
-      final n = crit && r.spec.kind == SpellRollKind.damage ? r.dice.count * 2 : r.dice.count;
+      final crit = critical.contains(i) && a.critFor(r.spec);
+      final n = crit ? r.dice.count * 2 : r.dice.count;
       final values = [for (var k = 0; k < n; k++) die(r.dice.sides)];
       final m = r.spec.addMod ? mod! : 0;
       final raw = values.fold(0, (s, v) => s + v) + r.dice.bonus + m;
-      parts.add(RolledPart(instance: i, spec: r.spec, sides: r.dice.sides, values: values, bonus: r.dice.bonus, mod: m, total: raw < 0 ? 0 : raw));
+      parts.add(RolledPart(instance: i, spec: r.spec, sides: r.dice.sides, values: values, bonus: r.dice.bonus, mod: m, total: raw < 0 ? 0 : raw, critical: crit));
     }
   }
-  return SpellRollResult(parts, critical: crit, halfOnSave: a.onSave == 'half' && kinds.contains(SpellRollKind.damage));
+  return SpellRollResult(parts, halfOnSave: a.onSave == 'half' && kinds.contains(SpellRollKind.damage));
 }

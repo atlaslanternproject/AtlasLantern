@@ -12,7 +12,8 @@
     "kind": "damage",
     "damage": "DMG005"
    }
-  ]
+  ],
+  "trigger": "stone_broken"
  },
  "links": [
   "SPL145"

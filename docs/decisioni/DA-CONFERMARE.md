@@ -688,7 +688,7 @@ Fonte: SRD 5.2.1 inglese pp. 83, 87–88 e italiano pp. 93, 98–100 (`risorse/d
   - 2024: tre caratteristiche da aumentare (+2/+1 o +1/+1/+1), un talento Origini, due abilità, uno strumento, equipaggiamento A o 50 mo.
   - 2014: l'SRD aveva solo l'Accolito; gli aumenti di caratteristica venivano dalla razza, non c'era il talento; il background dava abilità, lingue o strumenti, equipaggiamento fisso, un privilegio (es. "Rifugio dei fedeli") e i tratti di personalità.
 
-### 45. Incantesimi: regole REG056–059 e dati di tiro (24/12/2026, branch `tappa-incantesimi-motore`) — DA CONFERMARE
+### 45. Incantesimi: regole REG056–059 e dati di tiro (24/12/2026, branch `tappa-incantesimi-motore`) — CONFERMATA dal proprietario (24/12/2026), tranne le righe sul 2014 (restano DA VERIFICARE). I dubbi 3, 4 e 6 sono stati corretti nella v0.91.1 (vedi 46); i 23 incantesimi restano solo testo.
 Scelte confermate dal proprietario: 1A, 2B, 3A, 4A, 5A. Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e ho scelto la strada più semplice da annullare.
 
 **Approvazioni separate.** I dati di tiro stanno in un pacchetto a parte, `spell_actions`, con una voce SAZ### per incantesimo.
@@ -725,3 +725,37 @@ Scelte confermate dal proprietario: 1A, 2B, 3A, 4A, 5A. Nel dubbio ho seguito l'
 4. **Critico con più raggi** (Raggio rovente, Deflagrazione occulta): un solo interruttore vale per tutti i raggi tirati insieme.
 5. **Tocco del vampiro** e **Evoca celestiale**: la cura (metà dei danni, oppure 4d12 + mod.) ha un pulsante solo dove il testo la dà come tiro a sé (Evoca celestiale). Per il Tocco del vampiro la cura resta nel testo.
 6. **Tocco gelido, testo italiano approvato**: contiene per errore le righe "Tempo di lancio / Gittata / Componenti / Durata". Non l'ho toccato (testo approvato): se vuoi lo correggo in una tappa a parte.
+
+### 46. Correzioni ai dati di tiro e ai testi (24/12/2026, branch `tappa-incantesimi-motore`, v0.91.1) — DA CONFERMARE
+Fatte come chiesto. Dove il testo lasciava un dubbio ho seguito l'SRD 5.2.1 alla lettera e ho scelto la strada più semplice da annullare: basta cambiare un campo nel file `dati.json` della voce.
+
+**"Si ripete nei turni"** vuol dire che lo stesso tiro di danni (o di cura) si rifà nei turni dopo, non solo il tiro salvezza. Ho riletto le 80 voci una per una sul testo inglese.
+- Tolto, come chiesto: Contagio, Esplosione solare, Scagliare maledizione.
+- Aggiunto, come chiesto (il testo lo conferma): Bagliore solare ("una nuova Linea" con un'azione Magia), Barriera di lame (chi entra o finisce il turno nel muro), Riscaldare il metallo (Azione bonus nei turni dopo), Evoca folletto (Azione bonus nei turni dopo).
+- **Aggiunto anche, trovato rileggendo** (decidi tu):
+  1. Produrre fiamma: con un'azione Magia si scaglia di nuovo la fiamma finché dura.
+  2. Lama infuocata: con un'azione Magia si attacca di nuovo con la lama.
+  3. Crescita di spine: i danni arrivano ogni volta che la creatura si muove nell'area.
+  4. Evoca celestiale: anche la **cura** si rifà nei turni dopo, non solo i danni.
+- **Tolto anche**: Ragnatela. Il fuoco brucia la ragnatela in 1 round, quindi i danni arrivano una volta sola.
+- Lasciati senza: Sortilegio, Marchio del cacciatore, Favore divino. Il danno si aggiunge a ogni colpo, come per Scagliare maledizione, per cui l'hai fatto togliere.
+
+**Critico sui danni aggiunti a un colpo.** C'è un dato nuovo nello schema, `onHit: true` su un tiro di danni: con un critico i dadi si tirano due volte. Nel codice non c'è nessun elenco di nomi.
+- Messo su Sortilegio, Marchio del cacciatore, Favore divino, Punizione incandescente e Punizione splendente.
+- **Trovato anche**: Scagliare maledizione. Il danno in più vale "con un tiro per colpire o un incantesimo": il critico lo scegli tu solo se è un tiro per colpire.
+- **Punizione incandescente**: il critico vale solo per i danni del colpo. Il risultato lo ricorda: "non quelli dei turni successivi".
+- Aggiungono danni a un colpo anche Punizione divina, Ingrandire/Ridurre ed Evoca elementali minori. Restano solo testo: la prima per la decisione di oggi, le altre due perché il tipo di danno cambia.
+
+**Più raggi.** C'è un critico per ogni raggio: Raggio rovente, e Deflagrazione occulta dal 5º livello. Si toccano i raggi che hanno fatto critico. Il Dardo incantato resta senza critico.
+
+**Danni a una condizione.** C'è un dato nuovo, `trigger`, con una frase breve accanto al pulsante:
+- Parola del potere uccidere: "più di 100 punti ferita";
+- Porta dimensionale: "spazio d'arrivo occupato";
+- Fondersi nella pietra: "pietra distrutta in parte o che cambia forma; distrutta del tutto: 50 danni, senza tiro".
+- Una frase simile servirebbe anche a Costrizione (agire contro il comando) e Sogno (al risveglio): non l'ho aggiunta perché non era chiesta. Dimmi se la vuoi.
+
+**Testi.** Ho tolto solo le righe finite per errore, in italiano e in inglese. Nessun'altra parola è cambiata e le voci restano approvate:
+- Tocco gelido: le righe "Tempo di lancio / Gittata / Componenti / Durata";
+- la tabellina "Componente" in CAN011, CAN024, CAN031, SPL044, SPL045, SPL052, SPL100, SPL105, SPL122, SPL230, SPL349 e SPL350.
+
+I dati stanno già nei campi giusti (componenti, materiale, tempo di lancio, gittata, durata). Il controllo dei pacchetti ora segnala queste righe se tornano (`strayHeaders` in `pack_validator.dart`); le tabelle vere degli incantesimi, come quella di Presagio, restano.

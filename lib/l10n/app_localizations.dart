@@ -6338,7 +6338,7 @@ abstract class AppLocalizations {
   /// No description provided for @spellRollPerTurn.
   ///
   /// In en, this message translates to:
-  /// **'Some damage repeats on later turns: read the text.'**
+  /// **'This roll can be made again on later turns: read the text.'**
   String get spellRollPerTurn;
 
   /// No description provided for @spellRollNotApplied.
@@ -6478,6 +6478,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Buttons are only there for spells with damage, healing or Temporary Hit Points to roll, and only after their data has been checked and approved. Spells whose effects change case by case (for example a damage type of your choice) stay text only: the GM decides by reading the description.'**
   String get faqA60;
+
+  /// No description provided for @spellRollCritRays.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical hit, ray by ray: tap the ones that scored a critical'**
+  String get spellRollCritRays;
+
+  /// No description provided for @spellRollCritOnHit.
+  ///
+  /// In en, this message translates to:
+  /// **'A critical doubles only the dice of the hit\'s damage, not those of later turns.'**
+  String get spellRollCritOnHit;
+
+  /// No description provided for @spellFactOnHit.
+  ///
+  /// In en, this message translates to:
+  /// **'damage added to a hit: critical allowed'**
+  String get spellFactOnHit;
+
+  /// No description provided for @spellTrigger.
+  ///
+  /// In en, this message translates to:
+  /// **'{when, select, hp_over_100{Roll only if the target has more than 100 Hit Points.} teleport_blocked{Roll only if the arrival space is occupied: the teleport fails.} stone_broken{Roll only if the stone is partly destroyed or changes shape; if it is destroyed completely the damage is 50, with no roll.} other{Roll only in a specific case: read the text.}}'**
+  String spellTrigger(String when);
+
+  /// No description provided for @spellRollCriticalShort.
+  ///
+  /// In en, this message translates to:
+  /// **'critical'**
+  String get spellRollCriticalShort;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

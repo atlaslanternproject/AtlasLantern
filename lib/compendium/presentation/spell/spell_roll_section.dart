@@ -2,7 +2,9 @@
 // di comportamento (spell_action_providers.dart), i pulsanti "Tira danni", "Tira cura" e
 // "Tira PF temporanei". Si sceglie lo slot (o il livello del personaggio per i trucchetti);
 // il modificatore da incantatore lo scrive il giocatore se serve (mai inventato, mai la
-// Forza); il critico solo per gli incantesimi con tiro per colpire. Il risultato si
+// Forza); il critico solo per gli incantesimi con tiro per colpire o per i danni aggiunti
+// a un colpo (Sortilegio, punizioni…), raggio per raggio se i raggi sono più di uno; se i
+// danni si tirano solo in un caso preciso, una frase lo dice accanto ai pulsanti. Il risultato si
 // spiega in un pop-up e non si applica a nessuno. Funziona senza rete (tutto locale).
 // Dadi: quelli dell'app (core/dice/dice_service.dart). Calcolo: rules/incantesimi/spell_roll.dart.
 import 'package:flutter/material.dart';
@@ -34,7 +36,8 @@ class SpellRollSection extends ConsumerStatefulWidget {
 
 class _SpellRollSectionState extends ConsumerState<SpellRollSection> {
   int? _level;
-  bool _critical = false;
+  /// Dardi/raggi con il critico (da 0). Con un solo bersaglio si usa solo lo 0.
+  final Set<int> _crits = {};
   final _mod = TextEditingController();
   final _dice = DiceService();
 
@@ -49,7 +52,7 @@ class _SpellRollSectionState extends ConsumerState<SpellRollSection> {
   /// Modificatore scritto (accetta anche il meno tipografico); null se vuoto o non valido.
   int? get _modValue => int.tryParse(_mod.text.trim().replaceAll('−', '-').replaceAll('+', ''));
 
-  Future<void> _roll(SpellAction a, int level, Set<SpellRollKind> kinds) async {
+  Future<void> _roll(SpellAction a, int level, Set<SpellRollKind> kinds, int instances) async {
     final l10n = context.l10n;
     final mod = _modValue;
     final usesMod = a.rolls.any((r) => kinds.contains(r.kind) && r.addMod);
@@ -57,7 +60,8 @@ class _SpellRollSectionState extends ConsumerState<SpellRollSection> {
       await showAtlasMessage(context, l10n.spellRollModMissing);
       return;
     }
-    final result = rollSpell(a, planSpellRoll(a, level), kinds: kinds, die: _die, mod: mod, critical: _critical);
+    final crits = _crits.where((i) => i < instances).toSet();
+    final result = rollSpell(a, planSpellRoll(a, level), kinds: kinds, die: _die, mod: mod, critical: crits);
     if (mounted) await showSpellRollResult(context, ref, a, result);
   }
 
@@ -71,6 +75,7 @@ class _SpellRollSectionState extends ConsumerState<SpellRollSection> {
     final base = (widget.spell.data['level'] as num?)?.toInt() ?? 1;
     final options = cantrip ? [for (var i = 1; i <= 20; i++) i] : [for (var i = base < 1 ? 1 : base; i <= 9; i++) i];
     final level = options.contains(_level) ? _level! : options.first;
+    final instances = planSpellRoll(a, level).instances;
     final muted = AtlasText.body.copyWith(color: context.atlas.textMuted);
     const tall = Size(0, AtlasLayout.minTouchTarget);
     return Padding(
@@ -99,37 +104,51 @@ class _SpellRollSectionState extends ConsumerState<SpellRollSection> {
               keyboardType: const TextInputType.numberWithOptions(signed: true),
               decoration: InputDecoration(labelText: l10n.spellRollMod, hintText: l10n.spellRollModHint),
             ),
-          if (a.attack != null && a.has(SpellRollKind.damage))
+          if (a.canCrit && instances == 1)
             Row(children: [
               Expanded(child: Text(l10n.spellRollCritical, style: AtlasText.body.copyWith(color: context.atlas.textPrimary))),
               Switch(
                 key: const Key('spell-roll-critical'),
                 materialTapTargetSize: MaterialTapTargetSize.padded,
-                value: _critical,
-                onChanged: (v) => setState(() => _critical = v),
+                value: _crits.contains(0),
+                onChanged: (v) => setState(() => v ? _crits.add(0) : _crits.remove(0)),
               ),
             ]),
+          if (a.canCrit && instances > 1) ...[
+            Text(l10n.spellRollCritRays, style: muted),
+            Wrap(spacing: AtlasSpacing.sm, children: [
+              for (var i = 0; i < instances; i++)
+                FilterChip(
+                  key: Key('spell-roll-crit-$i'),
+                  materialTapTargetSize: MaterialTapTargetSize.padded,
+                  label: Text(l10n.spellRollInstance(i + 1)),
+                  selected: _crits.contains(i),
+                  onSelected: (v) => setState(() => v ? _crits.add(i) : _crits.remove(i)),
+                ),
+            ]),
+          ],
+          if (a.trigger != null) Text(l10n.spellTrigger(a.trigger!), key: const Key('spell-roll-trigger'), style: muted),
           const SizedBox(height: AtlasSpacing.sm),
           Wrap(spacing: AtlasSpacing.sm, runSpacing: AtlasSpacing.sm, children: [
             if (a.has(SpellRollKind.damage))
               FilledButton(
                 key: const Key('spell-roll-damage'),
                 style: FilledButton.styleFrom(minimumSize: tall),
-                onPressed: () => _roll(a, level, {SpellRollKind.damage}),
+                onPressed: () => _roll(a, level, {SpellRollKind.damage}, instances),
                 child: Text(l10n.spellRollDamage),
               ),
             if (a.has(SpellRollKind.heal))
               FilledButton(
                 key: const Key('spell-roll-heal'),
                 style: FilledButton.styleFrom(minimumSize: tall),
-                onPressed: () => _roll(a, level, {SpellRollKind.heal}),
+                onPressed: () => _roll(a, level, {SpellRollKind.heal}, instances),
                 child: Text(l10n.spellRollHeal),
               ),
             if (a.has(SpellRollKind.tempHp))
               FilledButton(
                 key: const Key('spell-roll-temp'),
                 style: FilledButton.styleFrom(minimumSize: tall),
-                onPressed: () => _roll(a, level, {SpellRollKind.tempHp}),
+                onPressed: () => _roll(a, level, {SpellRollKind.tempHp}, instances),
                 child: Text(l10n.spellRollTempHp),
               ),
           ]),

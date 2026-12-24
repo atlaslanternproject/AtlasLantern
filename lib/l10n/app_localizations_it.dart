@@ -3748,7 +3748,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get spellRollPerTurn => 'Alcuni danni si ripetono nei turni successivi: leggi il testo.';
+  String get spellRollPerTurn => 'Questo tiro si può rifare nei turni successivi: leggi il testo.';
 
   @override
   String get spellRollNotApplied => 'Il risultato non si applica a nessuno: leggilo al tavolo, il DM decide.';
@@ -3849,4 +3849,30 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA60 => 'I pulsanti ci sono solo per gli incantesimi con danni, cure o punti ferita temporanei da tirare, e solo dopo che i loro dati sono stati controllati e approvati. Gli incantesimi con effetti che cambiano secondo i casi (per esempio un tipo di danno a scelta) restano solo testo: decide il DM leggendo la descrizione.';
+
+  @override
+  String get spellRollCritRays => 'Colpo critico, raggio per raggio: tocca quelli che hanno fatto critico';
+
+  @override
+  String get spellRollCritOnHit => 'Il critico raddoppia solo i dadi dei danni del colpo, non quelli dei turni successivi.';
+
+  @override
+  String get spellFactOnHit => 'danni aggiunti al colpo: critico ammesso';
+
+  @override
+  String spellTrigger(String when) {
+    String _temp0 = intl.Intl.selectLogic(
+      when,
+      {
+        'hp_over_100': 'Si tira solo se il bersaglio ha più di 100 punti ferita.',
+        'teleport_blocked': 'Si tira solo se lo spazio d\'arrivo è occupato: il teletrasporto fallisce.',
+        'stone_broken': 'Si tira solo se la pietra viene distrutta in parte o cambia forma; se è distrutta del tutto i danni sono 50, senza tiro.',
+        'other': 'Si tira solo in un caso preciso: leggi il testo.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spellRollCriticalShort => 'critico';
 }

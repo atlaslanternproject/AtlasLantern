@@ -35,6 +35,7 @@ class SpellActionFacts extends ConsumerWidget {
           '${r.dice} ${rollKindName(l10n, ref, r, lang)}',
           if (r.addMod) l10n.spellFactAddMod,
           if (r.perTurn) l10n.spellFactPerTurn,
+          if (r.onHit) l10n.spellFactOnHit,
         ].join(', ');
     final up = a.upcast;
     return AtlasCard(
@@ -51,6 +52,7 @@ class SpellActionFacts extends ConsumerWidget {
         for (var i = 0; i < a.rolls.length; i++) row(l10n.spellFactRoll(i + 1), rollText(a.rolls[i])),
         if (a.count > 1) row(l10n.spellFactCount, '${a.count}'),
         if (a.cantrip != null) Text(l10n.spellFactCantrip(a.cantrip!), style: body),
+        if (a.trigger != null) Text(l10n.spellTrigger(a.trigger!), style: body),
         if (up != null)
           row(
             l10n.spellFactUpcast(up.from, up.every),

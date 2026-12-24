@@ -31,7 +31,8 @@
    {
     "dice": "4d12",
     "kind": "heal",
-    "addMod": true
+    "addMod": true,
+    "perTurn": true
    }
   ]
  },

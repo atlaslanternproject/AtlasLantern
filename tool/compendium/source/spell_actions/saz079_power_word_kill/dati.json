@@ -12,7 +12,8 @@
     "kind": "damage",
     "damage": "DMG010"
    }
-  ]
+  ],
+  "trigger": "hp_over_100"
  },
  "links": [
   "SPL350"

@@ -43,7 +43,8 @@ Future<void> showSpellRollResult(BuildContext context, WidgetRef ref, SpellActio
   final instances = r.parts.map((p) => p.instance).toSet().length;
   final lines = <Widget>[];
   for (var i = 0; i < instances; i++) {
-    if (instances > 1) lines.add(Text(l10n.spellRollInstance(i + 1), style: bold));
+    final crit = r.parts.any((p) => p.instance == i && p.critical);
+    if (instances > 1) lines.add(Text('${l10n.spellRollInstance(i + 1)}${crit ? ' · ${l10n.spellRollCriticalShort}' : ''}', style: bold));
     for (final p in r.parts.where((p) => p.instance == i)) {
       lines.add(Text(l10n.spellRollLine(rollKindName(l10n, ref, p.spec, lang), _formula(l10n, p), p.total), style: body));
     }
@@ -61,7 +62,8 @@ Future<void> showSpellRollResult(BuildContext context, WidgetRef ref, SpellActio
     lines.add(Text(l10n.spellFactSave(codeName(ref, a.save!.code, lang)), style: body));
   }
   if (r.onSuccessfulSave != null) lines.add(Text(l10n.spellRollHalf(r.onSuccessfulSave!), style: body));
-  if (r.critical) lines.add(Text(l10n.spellRollCritical, style: body));
+  if (r.critical && instances == 1) lines.add(Text(l10n.spellRollCritical, style: body));
+  if (r.parts.any((p) => p.critical && p.spec.perTurn)) lines.add(Text(l10n.spellRollCritOnHit, style: muted));
   if (r.parts.any((p) => p.spec.perTurn)) lines.add(Text(l10n.spellRollPerTurn, style: muted));
   lines.add(const SizedBox(height: AtlasSpacing.sm));
   lines.add(Text(l10n.spellRollNotApplied, style: muted.copyWith(fontStyle: FontStyle.italic)));

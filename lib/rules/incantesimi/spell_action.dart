@@ -9,15 +9,22 @@
 //   save    "AST002"   caratteristica del tiro salvezza del bersaglio
 //   onSave  "half" | "none"               cosa succede se il tiro salvezza riesce
 //   rolls   [{dice: "2d4+4", kind: "damage"|"heal"|"tempHp", damage: "DMG004",
-//             addMod: true (somma il modificatore da incantatore), perTurn: true (si ripete
-//             nei turni successivi, vedi testo)}]
+//             addMod: true (somma il modificatore da incantatore), perTurn: true (lo stesso
+//             tiro si rifà nei turni successivi: danno o cura, non solo il tiro salvezza),
+//             onHit: true (danni aggiunti al colpo di un attacco con tiro per colpire:
+//             con un critico si tirano due volte i dadi, REG017)}]
 //   count   3          dardi, raggi o fasci: ognuno tira tutti i rolls (di base 1)
 //   upcast  {from: 1, every: 1, count: 1, add: [{roll: 0, dice: "1d6"} | {roll: 0, flat: 5}]}
 //   cantrip "dice" | "count"   trucchetto: crescono i dadi o i raggi (REG059)
+//   trigger "hp_over_100" | "teleport_blocked" | "stone_broken"   i danni si tirano solo
+//           in quel caso: una frase accanto al pulsante lo dice (vedi [spellTriggers])
 // Se un incantesimo non rientra nello schema resta solo testo (nessuna voce SAZ).
 // Test: test/rules/incantesimi/spell_action_test.dart. Solo Dart puro.
 import '../caratteristiche/ast.dart';
 import '../danni/dmg.dart';
+import 'spell_action_check.dart';
+
+export 'spell_action_check.dart';
 
 /// Tipo delle voci nel compendio.
 const String spellActionType = 'spell_action';
@@ -25,6 +32,9 @@ const String spellActionType = 'spell_action';
 enum SpellAttack { melee, ranged }
 
 enum SpellRollKind { damage, heal, tempHp }
+
+/// Casi in cui i danni si tirano solo a una condizione (testo IT/EN: spellTrigger…).
+const List<String> spellTriggers = ['hp_over_100', 'teleport_blocked', 'stone_broken'];
 
 /// "2d4+4" → 2 dadi da 4 + 4. Solo i dadi che esistono nell'app (d4–d12).
 final RegExp _diceRe = RegExp(r'^(\d+)d(4|6|8|10|12)(?:\+(\d+))?$');
@@ -47,13 +57,14 @@ class SpellDice {
 }
 
 class SpellRollSpec {
-  const SpellRollSpec({required this.dice, required this.kind, this.damage, this.addMod = false, this.perTurn = false});
+  const SpellRollSpec({required this.dice, required this.kind, this.damage, this.addMod = false, this.perTurn = false, this.onHit = false});
 
   final SpellDice dice;
   final SpellRollKind kind;
   final Dmg? damage;
   final bool addMod;
   final bool perTurn;
+  final bool onHit;
 }
 
 /// Aumento per ogni gradino di slot: altri dadi ([dice]) o un numero fisso ([flat]) al tiro [roll].
@@ -85,6 +96,7 @@ class SpellAction {
     this.count = 1,
     this.upcast,
     this.cantrip,
+    this.trigger,
   });
 
   final String spell;
@@ -96,9 +108,16 @@ class SpellAction {
   final int count;
   final SpellUpcast? upcast;
   final String? cantrip;
+  final String? trigger;
 
   bool get needsMod => rolls.any((r) => r.addMod);
   bool has(SpellRollKind k) => rolls.any((r) => r.kind == k);
+
+  /// Il critico vale per questo tiro: incantesimo con tiro per colpire, o danni aggiunti a un colpo.
+  bool critFor(SpellRollSpec r) => r.kind == SpellRollKind.damage && (attack != null || r.onHit);
+
+  /// Si può scegliere il critico (almeno un tiro di danni lo ammette).
+  bool get canCrit => rolls.any(critFor);
 
   /// Lettura dei dati; null se non sono validi (vedi [spellActionProblems]).
   static SpellAction? fromData(Map<String, Object?> d) {
@@ -112,6 +131,7 @@ class SpellAction {
       onSave: d['onSave'] as String?,
       count: (d['count'] as num?)?.toInt() ?? 1,
       cantrip: d['cantrip'] as String?,
+      trigger: d['trigger'] as String?,
       rolls: [
         for (final r in d['rolls']! as List)
           SpellRollSpec(
@@ -120,6 +140,7 @@ class SpellAction {
             damage: Dmg.byCode(r['damage'] as String?),
             addMod: r['addMod'] == true,
             perTurn: r['perTurn'] == true,
+            onHit: r['onHit'] == true,
           ),
       ],
       upcast: up == null
@@ -135,43 +156,4 @@ class SpellAction {
             ),
     );
   }
-}
-
-/// Problemi dei dati (vuoto = validi). Lo usa il controllo dei pacchetti.
-List<String> spellActionProblems(Map<String, Object?> d) {
-  final p = <String>[];
-  if (d['spell'] is! String || !RegExp(r'^(SPL|CAN)\d{3}$').hasMatch(d['spell']! as String)) p.add('spell non valido');
-  if (d['batch'] is! int || (d['batch']! as int) < 1) p.add('batch non valido');
-  if (d['attack'] != null && !SpellAttack.values.any((a) => a.name == d['attack'])) p.add('attack sconosciuto');
-  if (d['save'] != null && Ast.byCode(d['save'] as String?) == null) p.add('save sconosciuto');
-  if (d['onSave'] != null && !['half', 'none'].contains(d['onSave'])) p.add('onSave sconosciuto');
-  if ((d['onSave'] != null) != (d['save'] != null)) p.add('onSave e save vanno insieme');
-  if (d['count'] != null && (d['count'] is! int || (d['count']! as int) < 1)) p.add('count non valido');
-  if (d['cantrip'] != null && !['dice', 'count'].contains(d['cantrip'])) p.add('cantrip sconosciuto');
-  final rolls = d['rolls'];
-  if (rolls is! List || rolls.isEmpty) return p..add('rolls mancante');
-  for (final r in rolls) {
-    if (r is! Map) {
-      p.add('roll non valido');
-      continue;
-    }
-    if (SpellDice.parse(r['dice']) == null) p.add('dadi "${r['dice']}" non validi');
-    final kind = SpellRollKind.values.where((k) => k.name == r['kind']).firstOrNull;
-    if (kind == null) p.add('kind sconosciuto');
-    if (kind == SpellRollKind.damage && Dmg.byCode(r['damage'] as String?) == null) p.add('tipo di danno mancante');
-    if (kind != SpellRollKind.damage && r['damage'] != null) p.add('tipo di danno solo per i danni');
-  }
-  final up = d['upcast'];
-  if (up != null) {
-    if (up is! Map || up['from'] is! int || (up['from']! as int) < 1 || (up['from']! as int) > 9) return p..add('upcast.from non valido');
-    if (up['every'] != null && (up['every'] is! int || (up['every']! as int) < 1)) p.add('upcast.every non valido');
-    for (final a in (up['add'] as List?) ?? const []) {
-      final ok = a is Map && a['roll'] is int && (a['roll']! as int) >= 0 && (a['roll']! as int) < rolls.length &&
-          (SpellDice.parse(a['dice']) != null || (a['flat'] is int && (a['flat']! as int) > 0));
-      if (!ok) p.add('upcast.add non valido');
-    }
-    if (((up['add'] as List?) ?? const []).isEmpty && (up['count'] ?? 0) == 0) p.add('upcast senza aumento');
-  }
-  if (d['cantrip'] != null && up != null) p.add('un trucchetto non usa slot superiori');
-  return p;
 }

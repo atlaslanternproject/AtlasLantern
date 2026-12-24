@@ -12,7 +12,8 @@
    {
     "dice": "6d10",
     "kind": "damage",
-    "damage": "DMG005"
+    "damage": "DMG005",
+    "perTurn": true
    }
   ]
  },

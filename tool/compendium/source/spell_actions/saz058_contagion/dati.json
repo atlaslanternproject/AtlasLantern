@@ -12,8 +12,7 @@
    {
     "dice": "11d8",
     "kind": "damage",
-    "damage": "DMG007",
-    "perTurn": true
+    "damage": "DMG007"
    }
   ]
  },

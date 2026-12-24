@@ -54,5 +54,9 @@ void main() {
     expect(spellActionProblems({...ok(), 'upcast': {'from': 3}}), contains('upcast senza aumento'));
     expect(spellActionProblems({...ok(), 'upcast': {'from': 3, 'add': [{'roll': 4, 'dice': '1d6'}]}}), contains('upcast.add non valido'));
     expect(spellActionProblems({...ok(), 'cantrip': 'dice', 'upcast': {'from': 1, 'count': 1}}), contains('un trucchetto non usa slot superiori'));
+    expect(spellActionProblems({...ok(), 'trigger': 'sempre'}), contains('trigger sconosciuto'));
+    expect(spellActionProblems({...ok(), 'rolls': [{'dice': '2d8', 'kind': 'heal', 'onHit': true}]}), contains('onHit solo per i danni'));
+    expect(spellActionProblems({...ok(), 'attack': 'melee', 'rolls': [{'dice': '1d6', 'kind': 'damage', 'damage': 'DMG004', 'onHit': true}]}),
+        contains(startsWith('onHit non serve')));
   });
 }

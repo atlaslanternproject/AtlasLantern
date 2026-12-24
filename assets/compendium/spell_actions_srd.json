@@ -1,7 +1,7 @@
 {
  "pack": "spell_actions",
  "source": "srd52",
- "version": 3,
+ "version": 4,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -542,7 +542,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Produrre fiamma",
     "en": "Produce Flame"
@@ -560,7 +560,8 @@
      {
       "dice": "1d8",
       "kind": "damage",
-      "damage": "DMG004"
+      "damage": "DMG004",
+      "perTurn": true
      }
     ]
    },
@@ -791,7 +792,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Favore divino",
     "en": "Divine Favor"
@@ -807,7 +808,8 @@
      {
       "dice": "1d4",
       "kind": "damage",
-      "damage": "DMG011"
+      "damage": "DMG011",
+      "onHit": true
      }
     ]
    },
@@ -948,7 +950,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Marchio del cacciatore",
     "en": "Hunter's Mark"
@@ -964,7 +966,8 @@
      {
       "dice": "1d6",
       "kind": "damage",
-      "damage": "DMG005"
+      "damage": "DMG005",
+      "onHit": true
      }
     ]
    },
@@ -1061,7 +1064,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Punizione incandescente",
     "en": "Searing Smite"
@@ -1089,7 +1092,8 @@
       "dice": "1d6",
       "kind": "damage",
       "damage": "DMG004",
-      "perTurn": true
+      "perTurn": true,
+      "onHit": true
      }
     ]
    },
@@ -1145,7 +1149,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Sortilegio",
     "en": "Hex"
@@ -1161,7 +1165,8 @@
      {
       "dice": "1d6",
       "kind": "damage",
-      "damage": "DMG007"
+      "damage": "DMG007",
+      "onHit": true
      }
     ]
    },
@@ -1294,7 +1299,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Crescita di spine",
     "en": "Spike Growth"
@@ -1310,7 +1315,8 @@
      {
       "dice": "2d4",
       "kind": "damage",
-      "damage": "DMG008"
+      "damage": "DMG008",
+      "perTurn": true
      }
     ]
    },
@@ -1367,7 +1373,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Lama infuocata",
     "en": "Flame Blade"
@@ -1394,7 +1400,8 @@
       "dice": "3d6",
       "kind": "damage",
       "damage": "DMG004",
-      "addMod": true
+      "addMod": true,
+      "perTurn": true
      }
     ]
    },
@@ -1448,7 +1455,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Punizione splendente",
     "en": "Shining Smite"
@@ -1473,7 +1480,8 @@
      {
       "dice": "2d6",
       "kind": "damage",
-      "damage": "DMG011"
+      "damage": "DMG011",
+      "onHit": true
      }
     ]
    },
@@ -1488,7 +1496,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Ragnatela",
     "en": "Web"
@@ -1506,8 +1514,7 @@
      {
       "dice": "2d4",
       "kind": "damage",
-      "damage": "DMG004",
-      "perTurn": true
+      "damage": "DMG004"
      }
     ]
    },
@@ -1522,7 +1529,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Riscaldare il metallo",
     "en": "Heat Metal"
@@ -1549,7 +1556,8 @@
      {
       "dice": "2d8",
       "kind": "damage",
-      "damage": "DMG004"
+      "damage": "DMG004",
+      "perTurn": true
      }
     ]
    },
@@ -1607,7 +1615,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Fondersi nella pietra",
     "en": "Meld into Stone"
@@ -1625,7 +1633,8 @@
       "kind": "damage",
       "damage": "DMG005"
      }
-    ]
+    ],
+    "trigger": "stone_broken"
    },
    "text": {},
    "links": [
@@ -1753,7 +1762,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Scagliare maledizione",
     "en": "Bestow Curse"
@@ -1772,7 +1781,7 @@
       "dice": "1d8",
       "kind": "damage",
       "damage": "DMG007",
-      "perTurn": true
+      "onHit": true
      }
     ]
    },
@@ -2000,7 +2009,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Porta dimensionale",
     "en": "Dimension Door"
@@ -2018,7 +2027,8 @@
       "kind": "damage",
       "damage": "DMG005"
      }
-    ]
+    ],
+    "trigger": "teleport_blocked"
    },
    "text": {},
    "links": [
@@ -2188,7 +2198,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Contagio",
     "en": "Contagion"
@@ -2206,8 +2216,7 @@
      {
       "dice": "11d8",
       "kind": "damage",
-      "damage": "DMG007",
-      "perTurn": true
+      "damage": "DMG007"
      }
     ]
    },
@@ -2414,7 +2423,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Bagliore solare",
     "en": "Sunbeam"
@@ -2432,7 +2441,8 @@
      {
       "dice": "6d8",
       "kind": "damage",
-      "damage": "DMG011"
+      "damage": "DMG011",
+      "perTurn": true
      }
     ]
    },
@@ -2447,7 +2457,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Barriera di lame",
     "en": "Blade Barrier"
@@ -2465,7 +2475,8 @@
      {
       "dice": "6d10",
       "kind": "damage",
-      "damage": "DMG005"
+      "damage": "DMG005",
+      "perTurn": true
      }
     ]
    },
@@ -2597,7 +2608,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Evoca folletto",
     "en": "Conjure Fey"
@@ -2624,7 +2635,8 @@
       "dice": "3d12",
       "kind": "damage",
       "damage": "DMG010",
-      "addMod": true
+      "addMod": true,
+      "perTurn": true
      }
     ]
    },
@@ -2714,7 +2726,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Evoca celestiale",
     "en": "Conjure Celestial"
@@ -2751,7 +2763,8 @@
      {
       "dice": "4d12",
       "kind": "heal",
-      "addMod": true
+      "addMod": true,
+      "perTurn": true
      }
     ]
    },
@@ -2896,7 +2909,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Esplosione solare",
     "en": "Sunburst"
@@ -2914,8 +2927,7 @@
      {
       "dice": "12d6",
       "kind": "damage",
-      "damage": "DMG011",
-      "perTurn": true
+      "damage": "DMG011"
      }
     ]
    },
@@ -2964,7 +2976,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Parola del potere uccidere",
     "en": "Power Word Kill"
@@ -2982,7 +2994,8 @@
       "kind": "damage",
       "damage": "DMG010"
      }
-    ]
+    ],
+    "trigger": "hp_over_100"
    },
    "text": {},
    "links": [
