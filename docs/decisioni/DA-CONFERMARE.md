@@ -643,7 +643,7 @@ Fonte: SRD 5.2.1 inglese pp. 20, 95–97 e italiano pp. 22–23, 108–110 (`ris
   - 2014: c'erano chiodi da rocciatore e martello, che nell'SRD 5.2.1 non esistono più come oggetti.
   - Prezzo del sacerdote: 2024 33 mo; 2014 19 mo.
 
-### 44. Talenti e background (24/12/2026, branch `tappa-talenti-background`) — DA CONFERMARE
+### 44. Talenti e background (24/12/2026, branch `tappa-talenti-background`) — CONFERMATA dal proprietario (24/12/2026), tranne le righe sul 2014 (restano DA VERIFICARE). Voci approvate nella v0.89.0. Da fare quando si collega la scheda: prima di un aumento che fa perdere un punto (dubbio 1), l'app avvisa e chiede conferma.
 Fonte: SRD 5.2.1 inglese pp. 83, 87–88 e italiano pp. 93, 98–100 (`risorse/database/*_SRD_CC_v5.2.1.pdf`). Le voci nuove sono **da approvare**: si vedono solo in Revisione, mai agli ospiti. Nel dubbio ho seguito l'SRD alla lettera. Non sono collegate alla scheda del personaggio: per ora ci sono solo le regole di calcolo, con i loro test.
 
 **Talenti: conteggi con l'SRD.** 17 talenti: 4 Origini (Abile, Aggressore selvaggio, Allerta, Iniziato alla magia), 2 Generali (Aumento dei punteggi di caratteristica, Lottatore), 4 Stile di combattimento (Combattere con armi possenti, Combattere con due armi, Difesa, Tiro), 7 Doni epici.

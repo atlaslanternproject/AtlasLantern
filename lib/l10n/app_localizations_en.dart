@@ -2185,7 +2185,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ28 => 'Does Lucien also explain single pages?';
 
   @override
-  String get faqA28 => 'Yes. The first time you open a page with a guide (for now the Library), Lucien explains it in a few steps and lights up the part he is talking about. \"Skip\" closes it until the next time you open the app, \"Don\'t show again\" turns it off. To see it again tap the \"?\" at the top. Guides don\'t appear if you turn tips off in Tower (Settings) > Gameplay, and they come back with \"Restore tips\".';
+  String get faqA28 => 'Yes. The first time you open a page with a guide (for now the Library), Lucien explains it in a few steps and lights up the part he is talking about. \"Skip\" and \"Don\'t show again\" close it for good. To see it again tap the \"?\" at the top. Guides don\'t appear if you turn tips off in Tower (Settings) > Gameplay, and they come back with \"Restore tips\".';
 
   @override
   String get faqQ29 => 'What changes when I pick a class style?';
@@ -3678,4 +3678,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA57 => 'Not yet. Feats and backgrounds are in the Library and the app can already check their rules: prerequisites, ability score increases, equipment. The link to the character sheet will come in a later version. Meanwhile you can read them and note them on your paper sheet.';
+
+  @override
+  String get faqQ58 => 'When does Lucien\'s guide appear?';
+
+  @override
+  String get faqA58 => 'Only the first time you sign in with your account. \"Skip\", \"Don\'t show again\" and the end of the guide mark it as seen for good, even if you sign out and back in or update the app. On another phone or computer it may appear once. To see it again: Tower (Settings) > Information > Lucien\'s guide, or the \"?\" at the top of pages that have a guide.';
 }

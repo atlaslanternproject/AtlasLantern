@@ -1,7 +1,7 @@
 // Guida di Lucien alla prima apertura (Q11-2, mockup Guida.dc.html): 4 passi sopra la
 // Mappa. Dal 09/12/2026 usa il sistema delle guide delle pagine (guide/guide_overlay.dart):
-// il passo 2 evidenzia la mappa, il 3 le card in alto; in ogni passo "Salta" (torna alla
-// prossima apertura), "Non mostrare più", "Rivedi" e "Avanti"/"Iniziamo".
+// il passo 2 evidenzia la mappa, il 3 le card in alto; in ogni passo "Salta" (dal 24/12/2026
+// vale come vista per sempre), "Non mostrare più", "Rivedi" e "Avanti"/"Iniziamo".
 // Compare UNA volta per account (LucienGuideGate, mascot_provider.dart) e si rivede
 // da Impostazioni > Informazioni > "Guida di Lucien".
 // I testi sono fissi nei file di traduzione (guideStep1..4): niente di generato.

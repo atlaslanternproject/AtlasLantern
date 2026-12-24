@@ -57,6 +57,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Pagine dopo l'accesso dentro la cornice comune con la navigazione
       // (main_shell.dart): su tablet e computer la barra laterale resta sempre.
       ShellRoute(
+        navigatorKey: shellNavigatorKey,
         builder: (context, state, child) =>
             MainShell(location: state.uri.path, child: child),
         routes: [

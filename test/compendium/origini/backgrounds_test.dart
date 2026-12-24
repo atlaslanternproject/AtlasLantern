@@ -51,13 +51,14 @@ void main() {
     }
   });
 
-  test('voci nuove da approvare: visibili solo in Revisione, mai a un ospite', () async {
+  // Approvate dal proprietario il 24/12/2026 (con le regole REG051-055).
+  test('approvate il 24/12/2026: le vede anche un ospite', () async {
     final rules = packEntries('rules_srd.json', 'rule').where((e) => ['REG054', 'REG055'].contains(e.id)).toList();
     expect(rules.length, 2);
-    expectAllDrafts([...bgs, ...rules]);
+    expectAllApproved([...bgs, ...rules]);
     final guest = await guestIds();
-    expect(guest.where((id) => id.startsWith('BCK')), isEmpty);
-    expect(guest.intersection({'REG054', 'REG055'}), isEmpty);
+    expect(guest.where((id) => id.startsWith('BCK')).length, 4);
+    expect(guest.containsAll({'REG054', 'REG055'}), isTrue);
   });
 
   test('scheda: caratteristiche, talento, abilità, strumento, equipaggiamento A e B', () async {

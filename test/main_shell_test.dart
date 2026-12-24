@@ -1,9 +1,10 @@
 // Cornice comune con la navigazione (app/main_shell.dart), decisione del 03/12/2026:
 // - tablet e computer: barra laterale SEMPRE visibile, anche nelle sottopagine,
 //   con "Impostazioni" evidenziata;
-// - telefono: barra in basso solo sulla pagina principale (come prima);
+// - telefono: barra in basso SEMPRE, anche nelle sottopagine e nelle pagine aperte sopra
+//   (decisione del 24/12/2026; prima solo sulla pagina principale);
 // - scelta "Barra in basso" su computer: come il telefono.
-// Se fallisce: controllare AtlasNavigation (mainPage, preferSideBar) e MainShell.
+// Se fallisce: controllare AtlasNavigation (preferSideBar) e MainShell (onTap, shellNavigatorKey).
 import 'package:atlaslantern_flutter/app/app_routes.dart';
 import 'package:atlaslantern_flutter/app/main_shell.dart';
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
@@ -23,6 +24,7 @@ Widget _app(AppearanceSettings appearance) {
     initialLocation: AppRoutes.home,
     routes: [
       ShellRoute(
+        navigatorKey: shellNavigatorKey,
         builder: (context, state, child) =>
             MainShell(location: state.uri.path, child: child),
         routes: [
@@ -37,7 +39,15 @@ Widget _app(AppearanceSettings appearance) {
           ),
           GoRoute(
             path: AppRoutes.accountSettings,
-            builder: (context, state) => const Scaffold(body: Text('sottopagina')),
+            builder: (context, state) => Scaffold(
+              body: TextButton(
+                // Pagina aperta sopra senza router (come la carta del compendio o i dadi).
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const Scaffold(body: Text('sopra'))),
+                ),
+                child: const Text('sottopagina'),
+              ),
+            ),
           ),
         ],
       ),
@@ -87,14 +97,42 @@ void main() {
     expect(selected.properties.selected, isTrue);
   });
 
-  testWidgets('telefono: barra in basso solo sulla pagina principale', (tester) async {
+  testWidgets('telefono: barra in basso sempre, anche nelle sottopagine e nelle pagine sopra', (tester) async {
     _size(tester, 390);
     await tester.pumpWidget(_app(const AppearanceSettings()));
     await tester.pumpAndSettle();
     expect(find.byType(AtlasBottomBar), findsOneWidget);
     await _openSubpage(tester);
-    expect(find.byType(AtlasBottomBar), findsNothing);
+    expect(find.byType(AtlasBottomBar), findsOneWidget);
     expect(find.byType(AtlasSideBar), findsNothing);
+    // Nella sottopagina delle impostazioni è evidenziata "Torre".
+    final selected = tester.widget<Semantics>(find.ancestor(
+      of: find.text('Torre'),
+      matching: find.byWidgetPredicate((w) => w is Semantics && w.properties.selected != null),
+    ).first);
+    expect(selected.properties.selected, isTrue);
+    // Pagina aperta sopra: la barra resta e la pagina finisce sopra la barra.
+    await tester.tap(find.text('sottopagina'));
+    await tester.pumpAndSettle();
+    expect(find.text('sopra'), findsOneWidget);
+    expect(find.byType(AtlasBottomBar), findsOneWidget);
+    expect(tester.getRect(find.byType(AtlasBottomBar)).top, greaterThanOrEqualTo(tester.getBottomLeft(find.text('sopra')).dy));
+    // Toccare una voce chiude la pagina sopra e torna alla pagina principale.
+    await tester.tap(find.text('Mappa'));
+    await tester.pumpAndSettle();
+    expect(find.text('sopra'), findsNothing);
+    expect(find.text('apri'), findsOneWidget);
+  });
+
+  testWidgets('telefono: il tasto Indietro funziona come prima', (tester) async {
+    _size(tester, 390);
+    await tester.pumpWidget(_app(const AppearanceSettings()));
+    await tester.pumpAndSettle();
+    await _openSubpage(tester);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('apri'), findsOneWidget);
+    expect(find.byType(AtlasBottomBar), findsOneWidget);
   });
 
   testWidgets('computer con "Barra in basso": come il telefono', (tester) async {

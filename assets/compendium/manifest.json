@@ -8,8 +8,8 @@
   },
   "backgrounds": {
    "file": "backgrounds_srd.json",
-   "version": 1,
-   "sha256": "3d7a1c5d28c80424a7df8de9a65498abf148f69d46a65a41484ff618f992c92c",
+   "version": 2,
+   "sha256": "bd947d2f300d0150e5a7f213e16951e3ce5bcf9d16f97c4f067976166a74efaa",
    "entries": 4
   },
   "conditions": {
@@ -20,8 +20,8 @@
   },
   "feats": {
    "file": "feats_srd.json",
-   "version": 1,
-   "sha256": "87e16ad7af3e528db058ccacf3aaf3f562d377779dfe1bc873b37b6bf4e8a1f2",
+   "version": 2,
+   "sha256": "33882a0964301944878217d7db89fa9cb50c6493629b90fdd6094bb0aa2dfca8",
    "entries": 17
   },
   "languages": {
@@ -38,8 +38,8 @@
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 10,
-   "sha256": "93b8e19e448ec5846aa22094358bb42232aa9dcbca1f570f241e9e7bceeaecd2",
+   "version": 11,
+   "sha256": "9e54229afdfa4dac573256555fc0a873825c29e32e1f3190c26e5c1b2b701030",
    "entries": 97
   },
   "spells": {

@@ -41,12 +41,13 @@ void main() {
     }
   });
 
-  test('voci nuove da approvare: visibili solo in Revisione, mai a un ospite', () async {
-    expectAllDrafts([...feats, ...rules]);
+  // Approvate dal proprietario il 24/12/2026 (con le regole REG051-055).
+  test('approvate il 24/12/2026: le vede anche un ospite', () async {
+    expectAllApproved([...feats, ...rules]);
     expect(rules.length, 3);
     final guest = await guestIds();
-    expect(guest.where((id) => id.startsWith('TLN')), isEmpty);
-    expect(guest.intersection({'REG051', 'REG052', 'REG053'}), isEmpty);
+    expect(guest.where((id) => id.startsWith('TLN')).length, 17);
+    expect(guest.containsAll({'REG051', 'REG052', 'REG053'}), isTrue);
   });
 
   test('scheda: categoria, prerequisito, ripetibile e aumento', () async {

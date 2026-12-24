@@ -2185,7 +2185,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ28 => 'Lucien mi spiega anche le singole pagine?';
 
   @override
-  String get faqA28 => 'Sì. La prima volta che apri una pagina con una guida (per ora la Biblioteca), Lucien la spiega in pochi passi e illumina la parte di cui parla. \"Salta\" la chiude fino alla prossima apertura dell\'app, \"Non mostrare più\" la spegne. Per rivederla tocca il \"?\" in alto. Le guide non compaiono se spegni i suggerimenti in Torre (Impostazioni) > Gameplay, e tornano con \"Ripristina i suggerimenti\".';
+  String get faqA28 => 'Sì. La prima volta che apri una pagina con una guida (per ora la Biblioteca), Lucien la spiega in pochi passi e illumina la parte di cui parla. \"Salta\" e \"Non mostrare più\" la chiudono per sempre. Per rivederla tocca il \"?\" in alto. Le guide non compaiono se spegni i suggerimenti in Torre (Impostazioni) > Gameplay, e tornano con \"Ripristina i suggerimenti\".';
 
   @override
   String get faqQ29 => 'Cosa cambia quando scelgo lo stile di una classe?';
@@ -3678,4 +3678,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA57 => 'Non ancora. Talenti e background sono nella Biblioteca e l\'app sa già controllare le loro regole: prerequisiti, aumenti dei punteggi, equipaggiamento. Il collegamento alla scheda del personaggio arriverà in una prossima versione. Intanto puoi leggerli e segnarli sulla tua scheda di carta.';
+
+  @override
+  String get faqQ58 => 'Quando compare la guida di Lucien?';
+
+  @override
+  String get faqA58 => 'Solo la prima volta che entri con il tuo account. \"Salta\", \"Non mostrare più\" e la fine della guida la segnano vista per sempre, anche se esci e rientri o aggiorni l\'app. Su un altro telefono o computer può comparire una volta. Per rivederla: Torre (Impostazioni) > Informazioni > Guida di Lucien, oppure il \"?\" in alto nelle pagine che hanno una guida.';
 }

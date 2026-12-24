@@ -1,7 +1,7 @@
 {
  "pack": "feats",
  "source": "srd52",
- "version": 1,
+ "version": 2,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -9,7 +9,7 @@
    "slug": "feat.skilled",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Abile",
@@ -46,7 +46,7 @@
    "slug": "feat.savage_attacker",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Aggressore selvaggio",
@@ -79,7 +79,7 @@
    "slug": "feat.alert",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Allerta",
@@ -114,7 +114,7 @@
    "slug": "feat.ability_score_improvement",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Aumento dei punteggi di caratteristica",
@@ -174,7 +174,7 @@
    "slug": "feat.great_weapon_fighting",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Combattere con armi possenti",
@@ -220,7 +220,7 @@
    "slug": "feat.two_weapon_fighting",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Combattere con due armi",
@@ -254,7 +254,7 @@
    "slug": "feat.defense",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Difesa",
@@ -294,7 +294,7 @@
    "slug": "feat.boon_of_fate",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dono del fato",
@@ -356,7 +356,7 @@
    "slug": "feat.boon_of_spell_recall",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dono del richiamo degli incantesimi",
@@ -415,7 +415,7 @@
    "slug": "feat.boon_of_dimensional_travel",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dono del viaggio dimensionale",
@@ -475,7 +475,7 @@
    "slug": "feat.boon_of_irresistible_offense",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dono dell'offensiva irresistibile",
@@ -537,7 +537,7 @@
    "slug": "feat.boon_of_truesight",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dono della vista pura",
@@ -597,7 +597,7 @@
    "slug": "feat.boon_of_combat_prowess",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dono delle abilità di combattimento",
@@ -657,7 +657,7 @@
    "slug": "feat.boon_of_the_night_spirit",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dono dello spirito notturno",
@@ -727,7 +727,7 @@
    "slug": "feat.magic_initiate",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Iniziato alla magia",
@@ -783,7 +783,7 @@
    "slug": "feat.grappler",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Lottatore",
@@ -848,7 +848,7 @@
    "slug": "feat.archery",
    "type": "feat",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tiro",

@@ -618,7 +618,7 @@
   "faqQ27": "Perché le sezioni hanno nomi di luoghi (Taverna, Tavolo, Biblioteca, Torre)?",
   "faqA27": "Sono i luoghi della Mappa di Atlas: la Taverna sono i personaggi, il Tavolo le campagne, la Biblioteca il compendio e la Torre le impostazioni. La barra e il titolo di ogni pagina usano lo stesso nome, con accanto la funzione (per esempio \"Torre · Impostazioni\"). Il lettore di schermo legge sempre tutti e due i nomi.",
   "faqQ28": "Lucien mi spiega anche le singole pagine?",
-  "faqA28": "Sì. La prima volta che apri una pagina con una guida (per ora la Biblioteca), Lucien la spiega in pochi passi e illumina la parte di cui parla. \"Salta\" la chiude fino alla prossima apertura dell'app, \"Non mostrare più\" la spegne. Per rivederla tocca il \"?\" in alto. Le guide non compaiono se spegni i suggerimenti in Torre (Impostazioni) > Gameplay, e tornano con \"Ripristina i suggerimenti\".",
+  "faqA28": "Sì. La prima volta che apri una pagina con una guida (per ora la Biblioteca), Lucien la spiega in pochi passi e illumina la parte di cui parla. \"Salta\" e \"Non mostrare più\" la chiudono per sempre. Per rivederla tocca il \"?\" in alto. Le guide non compaiono se spegni i suggerimenti in Torre (Impostazioni) > Gameplay, e tornano con \"Ripristina i suggerimenti\".",
   "faqQ29": "Cosa cambia quando scelgo lo stile di una classe?",
   "faqA29": "Lo scegli in Torre (Impostazioni) > Aspetto > Stile. Ogni classe ha il suo fondo (per esempio velluto per il Warlock, metallo per il Guerriero), i bordi decorati ai lati della pagina, il suo simbolo grande in alto nelle pagine principali e un bagliore del suo colore quando tocchi i pulsanti principali. I testi restano sempre su card piene e ben leggibili. Con \"Riduci animazioni\" il simbolo resta fermo e il bagliore non compare. Il Bardo resta com'era.",
   "achievementsTitle": "Traguardi",
@@ -1033,5 +1033,7 @@
   "compBgSameTool": "lo stesso scelto sopra",
   "compBgFeatList": "{feat} ({list})",
   "faqQ57": "Posso già scegliere talenti e background per il mio personaggio?",
-  "faqA57": "Non ancora. Talenti e background sono nella Biblioteca e l'app sa già controllare le loro regole: prerequisiti, aumenti dei punteggi, equipaggiamento. Il collegamento alla scheda del personaggio arriverà in una prossima versione. Intanto puoi leggerli e segnarli sulla tua scheda di carta."
+  "faqA57": "Non ancora. Talenti e background sono nella Biblioteca e l'app sa già controllare le loro regole: prerequisiti, aumenti dei punteggi, equipaggiamento. Il collegamento alla scheda del personaggio arriverà in una prossima versione. Intanto puoi leggerli e segnarli sulla tua scheda di carta.",
+  "faqQ58": "Quando compare la guida di Lucien?",
+  "faqA58": "Solo la prima volta che entri con il tuo account. \"Salta\", \"Non mostrare più\" e la fine della guida la segnano vista per sempre, anche se esci e rientri o aggiorni l'app. Su un altro telefono o computer può comparire una volta. Per rivederla: Torre (Impostazioni) > Informazioni > Guida di Lucien, oppure il \"?\" in alto nelle pagine che hanno una guida."
 }

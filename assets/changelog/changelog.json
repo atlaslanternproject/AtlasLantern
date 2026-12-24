@@ -2,7 +2,24 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.89.0",
+      "date": "2026-12-24",
+      "it": [
+        "Biblioteca: i 17 talenti, i 4 background e le 5 regole nuove sono approvati e si vedono da tutti, anche dagli ospiti.",
+        "Sul telefono la barra in basso c'è sempre, in ogni pagina: toccando una voce torni alla sua pagina principale.",
+        "La guida di Lucien compare solo al primo accesso del tuo account: \"Salta\" vale per sempre, anche se esci e rientri. Puoi sempre rivederla da Informazioni.",
+        "Lucien presenta le Novità solo quando c'è qualcosa di nuovo da usare; se hai saltato più versioni, un solo fumetto riassume tutto."
+      ],
+      "en": [
+        "Library: the 17 feats, the 4 backgrounds and the 5 new rules are approved and visible to everyone, guests included.",
+        "On phones the bottom bar is always there, on every page: tapping an item takes you back to its main page.",
+        "Lucien's guide appears only the first time your account signs in: \"Skip\" counts for good, even if you sign out and back in. You can always see it again from Information.",
+        "Lucien presents What's new only when there is something new to use; if you skipped several versions, one bubble sums it all up."
+      ]
+    },
+    {
       "version": "0.88.0",
+      "lucien": false,
       "date": "2026-12-24",
       "it": [
         "Biblioteca: arrivano i 17 talenti dell'SRD (Origini, Generali, Stile di combattimento, Doni epici) e i 4 background (Accolito, Criminale, Sapiente, Soldato), con prerequisiti, aumenti di caratteristica ed equipaggiamento. Sono da approvare: per ora si vedono solo in Revisione.",
@@ -27,6 +44,7 @@
     },
     {
       "version": "0.86.0",
+      "lucien": false,
       "date": "2026-12-24",
       "it": [
         "Biblioteca: arrivano le 7 dotazioni (avventuriero, diplomatico, esploratore, intrattenitore, sacerdote, scassinatore, studioso) con il loro contenuto, e le 19 lingue dell'SRD (10 standard e 9 rare). Sono da approvare: per ora si vedono solo in Revisione.",
@@ -51,6 +69,7 @@
     },
     {
       "version": "0.84.0",
+      "lucien": false,
       "date": "2026-12-23",
       "it": [
         "Biblioteca: arrivano strumenti, armi e armature dell'SRD 5.2.1 (106 voci, con proprietà e padronanze delle armi). Per ora sono da approvare: si vedono solo con la modalità sviluppatore (Revisione compendio), non dagli ospiti.",
@@ -401,6 +420,7 @@
     },
     {
       "version": "0.71.0",
+      "lucien": false,
       "date": "2026-12-09",
       "it": [
         "Revisione unica per incantesimi, condizioni, fondamenta e regole, con il filtro per tipo.",
@@ -765,6 +785,7 @@
     },
     {
       "version": "0.47.0",
+      "lucien": false,
       "date": "2026-12-08",
       "it": [
         "Revisione del compendio (per ora solo per il proprietario): ogni voce si controlla una alla volta, con Approva o Da correggere e una nota. Nella scheda, finché manca il testo italiano, compare quello inglese ufficiale.",
@@ -797,6 +818,7 @@
     },
     {
       "version": "0.44.0",
+      "lucien": false,
       "date": "2026-12-08",
       "it": [
         "Motore delle regole, primo passo: caratteristiche, prova con il d20, vantaggio e svantaggio, successo e fallimento con la CD (anche nascosta). Per ora si prova solo in modalità sviluppatore."
@@ -839,6 +861,7 @@
     },
     {
       "version": "0.43.0",
+      "lucien": false,
       "date": "2026-12-07",
       "it": [
         "Modalità sviluppatore: prototipo di dadi 3D disegnati che rotolano su tutto lo schermo e si fermano sul risultato (d6 e d20). Il lancio normale non cambia."
@@ -967,6 +990,7 @@
     },
     {
       "version": "0.36.0",
+      "lucien": false,
       "date": "2026-12-04",
       "it": [
         "Modalità sviluppatore preparata: si chiederà con 7 tocchi sul logo in Informazioni, solo per il team (controllo sul server, in arrivo)."

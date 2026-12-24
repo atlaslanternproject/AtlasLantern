@@ -2,6 +2,9 @@
 // (chiave mascot.v1) e lette in main.dart prima di aprire l'app, come Gameplay.
 // Qui ci sono anche: chi è l'account per la guida ("una volta per account") e
 // la richiesta "Rivedi la guida" da Informazioni.
+// 24/12/2026: la chiave mascot.v1 resta anche all'uscita dall'account (core/storage/
+// device_wipe.dart, keepOnWipe): prima l'uscita la cancellava e la guida tornava a ogni
+// nuovo accesso. Contiene solo codici di account (uid, mai email) e scelte di Lucien.
 import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../auth/providers/access_provider.dart';
@@ -52,8 +55,10 @@ class MascotController extends Notifier<MascotSettings> {
 }
 
 /// Identificativo dell'account per la guida (uid; "local" se non c'è un account).
-final mascotAccountProvider = Provider<String>(
-  (ref) => ref.watch(userChangesProvider.select((u) => u.value?.uid)) ?? 'local',
+/// null = account non ancora caricato: in quel momento la guida NON si decide (24/12/2026:
+/// prima valeva "local" per un attimo e la guida compariva a chi l'aveva già vista).
+final mascotAccountProvider = Provider<String?>(
+  (ref) => ref.watch(userChangesProvider.select((u) => u.hasValue ? (u.value?.uid ?? 'local') : null)),
 );
 
 /// true = mostrare la guida adesso: prima apertura dell'account o "Rivedi la guida".

@@ -162,7 +162,8 @@ try {
   t = await open(page, '/#/compendium');
   // 23/12/2026: equipaggiamento approvato → Oggetti 175 (87 + 88), Regole 110.
   // 23/12/2026 (v0.87.0): approvate anche dotazioni (7) e lingue (19) → Oggetti 182, Regole 129.
-  ok('senza rete: Biblioteca SRD da ospite (339 incantesimi, 182 oggetti, 129 regole)', t.includes('339') && t.includes('182') && t.includes('129') && t.includes('Sei ospite'));
+  // 24/12/2026 (v0.89.0): approvati talenti (17), background (4) e REG051-055 → Regole 134.
+  ok('senza rete: Biblioteca SRD da ospite (339 incantesimi, 182 oggetti, 134 regole, 17 talenti, 4 background)', t.includes('339') && t.includes('182') && t.includes('134') && t.includes('17') && t.includes('Sei ospite'), t.slice(0, 300));
   await shot(page, '1_biblioteca_senza_rete');
   t = await open(page, '/#/compendium/items');
   ok('senza rete: categoria Oggetti con le sue voci', t.includes('Ampolla') || t.includes('Barile'));
@@ -190,16 +191,21 @@ try {
     return [packs.length, packs.every((e) => e.status === 'approvata'), langs.entries.length, langs.entries.every((e) => e.status === 'approvata'), icon];
   });
   ok('senza rete: 7 dotazioni e 19 lingue nella copia, tutte approvate, icona delle lingue scura e chiara', JSON.stringify(drafts) === '[7,true,19,true,true]', JSON.stringify(drafts));
-  // Talenti (17) e background (4), v0.88.0: nella copia ma da approvare, quindi invisibili all'ospite.
+  // Talenti (17) e background (4): approvati il 24/12/2026 (v0.89.0), visibili all'ospite, solo SRD.
   const origins = await page.evaluate(async () => {
     const get = (p) => fetch(`assets/assets/compendium/${p}_srd.json`).then((r) => r.json());
     const [f, b] = await Promise.all([get('feats'), get('backgrounds')]);
-    return [f.entries.length, f.entries.some((e) => e.status === 'approvata'), b.entries.length, b.entries.some((e) => e.status === 'approvata')];
+    const fine = (j) => j.entries.every((e) => e.status === 'approvata' && e.source === 'srd52');
+    return [f.entries.length, fine(f), b.entries.length, fine(b)];
   });
-  ok('senza rete: 17 talenti e 4 background nella copia, tutti da approvare', JSON.stringify(origins) === '[17,false,4,false]', JSON.stringify(origins));
+  ok('senza rete: 17 talenti e 4 background nella copia, tutti approvati e SRD', JSON.stringify(origins) === '[17,true,4,true]', JSON.stringify(origins));
+  t = await open(page, '/#/compendium/feats');
+  ok('ospite: Talenti con le voci (Abile, 17 voci)', t.includes('Abile') && t.includes('17 voci'), t.slice(0, 200));
+  t = await open(page, '/#/compendium/backgrounds');
+  ok('ospite: Background con le voci (Accolito, 4 voci)', t.includes('Accolito') && t.includes('4 voci'), t.slice(0, 200));
   t = await open(page, '/#/compendium/rules');
-  // L'elenco mostra solo le prime carte: il numero dice che le 19 lingue ci sono (110 + 19).
-  ok('ospite: le lingue approvate sono fra le Regole (129 voci)', t.includes('129 voci'), t.slice(0, 200));
+  // L'elenco mostra solo le prime carte: il numero dice che lingue e REG051-055 ci sono (110 + 19 + 5).
+  ok('ospite: lingue e regole dei talenti approvate fra le Regole (134 voci)', t.includes('134 voci'), t.slice(0, 200));
   ok('senza rete: nessun file del sito mancante (icone, caratteri, motore)', failed.length === 0, failed.slice(0, 5).join(' '));
   // Dadi senza rete: il visore 3D ha i suoi file (altrimenti rotellina infinita), il modello
   // 3D del dado manca ma risponde subito (il tiro dà il risultato dopo l'animazione).

@@ -7,10 +7,11 @@
 // sopra la barra di navigazione), così il passo 3 illumina davvero Biblioteca e Torre.
 // Decisione del 09/12/2026 (DA-CONFERMARE 33): per ultima, una volta sola, la domanda
 // di Lucien sulle animazioni del sistema (lucien_motion_ask.dart).
+// 24/12/2026: SOLO al primo accesso dell'account. "Salta" vale come vista per sempre;
+// finché l'account non è caricato la guida non compare (mascotAccountProvider null).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/changelog/whats_new.dart';
-import '../provider/guide_session_provider.dart';
 import '../provider/mascot_provider.dart';
 import 'lucien_guide.dart';
 import 'lucien_motion_ask.dart';
@@ -18,11 +19,10 @@ import 'lucien_news.dart';
 
 /// true = la guida è da mostrare adesso.
 final guideVisibleProvider = Provider<bool>((ref) {
+  if (ref.watch(guideRequestProvider)) return true; // "Rivedi la guida"
   final account = ref.watch(mascotAccountProvider);
-  final seen = ref.watch(mascotProvider.select((m) => m.guideSeen(account)));
-  // "Salta" la chiude fino alla prossima apertura dell'app (guide_session_provider.dart).
-  final skipped = ref.watch(guideSessionProvider.select((g) => g.skipped.contains(startGuideId)));
-  return (!seen && !skipped) || ref.watch(guideRequestProvider);
+  if (account == null) return false; // account ancora da caricare: non si decide
+  return !ref.watch(mascotProvider.select((m) => m.guideSeen(account)));
 });
 
 class LucienGuideGate extends ConsumerWidget {
@@ -37,8 +37,10 @@ class LucienGuideGate extends ConsumerWidget {
     // Novità ancora da vedere (null = niente, o non ancora lette dal dispositivo).
     final news = showNews ? ref.watch(whatsNewProvider).value : null;
     final askMotion = ref.watch(motionAskVisibleProvider);
+    // Fine o "Salta": vista per sempre per questo account.
     void done() {
-      ref.read(mascotProvider.notifier).markGuideSeen(ref.read(mascotAccountProvider));
+      final account = ref.read(mascotAccountProvider);
+      if (account != null) ref.read(mascotProvider.notifier).markGuideSeen(account);
       ref.read(guideRequestProvider.notifier).close();
     }
 
@@ -51,10 +53,7 @@ class LucienGuideGate extends ConsumerWidget {
             child: _FullScreen(
               child: LucienGuide(
                 onDone: done,
-                onSkip: () {
-                  ref.read(guideSessionProvider.notifier).skip(startGuideId);
-                  ref.read(guideRequestProvider.notifier).close();
-                },
+                onSkip: done,
               ),
             ),
           )

@@ -8,6 +8,9 @@
 // Alla prima installazione non mostra nulla (ricorda solo la versione).
 // La regola è in decideWhatsNew (pura, coperta da test/whats_new_test.dart).
 // WhatsNewGate controlla anche la nuova versione del sito al ritorno sulla scheda.
+// 24/12/2026: il fumetto compare solo se c'è una funzione o un contenuto nuovo, e con più
+// versioni saltate uno solo (news_rule.dart). Se non c'è niente da presentare la versione
+// si segna vista subito, in silenzio: le righe restano nell'elenco Novità.
 import 'package:flutter/material.dart';
 import '../widgets/icons/atlas_icon.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +20,7 @@ import '../widgets/feedback/atlas_popup.dart';
 import '../update/update_notice.dart';
 import '../utils/app_info.dart';
 import 'changelog.dart';
+import 'news_rule.dart';
 
 /// Ultima versione di cui l'utente ha visto le novità (salvata sul dispositivo).
 const String whatsNewStorageKey = 'whats_new_last_version';
@@ -42,7 +46,10 @@ class WhatsNewController extends AsyncNotifier<ChangelogEntry?> {
     if (lastSeen == null) await prefs.setString(whatsNewStorageKey, current);
     if (!decideWhatsNew(lastSeen: lastSeen, current: current)) return null;
     final entries = await ref.watch(changelogProvider.future);
-    return entries.where((e) => e.version == current).firstOrNull;
+    final news = newsToShow(entries, lastSeen: lastSeen!, current: current);
+    // Solo correzioni o lavori interni: niente fumetto, versione vista.
+    if (news == null) await prefs.setString(whatsNewStorageKey, current);
+    return news;
   }
 
   /// L'utente ha chiuso o saltato il fumetto: la versione è vista.

@@ -1706,3 +1706,28 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
   5. Regole: cerca "REG053" e "REG055" (da approvare, con esempio).
   6. Da ospite: Talenti e Background "In arrivo", Regole sempre 129.
   7. In modalità aereo: Talenti e Background si aprono in Revisione.
+
+## Approvazioni, guida di Lucien una volta sola, Novità e barra sempre presente — branch `tappa-talenti-background` — v0.89.0+127
+- **Valutazione**:
+  - Esiste già? Sì: guida (`lucien_guide_gate.dart`, `page_guide_gate.dart`, `guide_session_provider.dart`), Novità (`whats_new.dart`), cornice (`main_shell.dart`, `atlas_navigation.dart`). Si modificano; un solo modulo nuovo, `core/changelog/news_rule.dart` (regola pura delle Novità).
+  - Tocca: preferenze di Lucien (chiave `mascot.v1`), pulizia all'uscita (`device_wipe.dart`), router (navigatore della cornice), Novità (campo `lucien`). Nessuna regola Firestore/Storage, nessuna funzione.
+  - Test: prove nuove `lucien_once_test`, `news_rule_test`, `bottom_bar_always_test`; aggiornati `main_shell_test` e `page_guide_test`.
+- **Approvazioni (24/12/2026)**: registrate con lo script del compendio 17 talenti, 4 background e REG051–055. Prima ho controllato che nulla fosse cambiato dopo la v0.88.0: nessun cambio, 0 voci cambiate. Ora: Regole **134**, Talenti **17**, Background **4**, visibili anche agli ospiti.
+- **Dubbi**: DA-CONFERMARE 44 confermata; zaino della 43 confermato; righe sul 2014 restano DA VERIFICARE.
+  - **Da fare quando collegheremo la scheda**: prima di un aumento di caratteristica che fa perdere un punto (es. Forza 19 con +2), l'app deve **avvisare e chiedere conferma**.
+- **Guida di Lucien solo al primo accesso: le cause vere del ritorno** (tre, tutte corrette):
+  1. **L'uscita dall'account cancellava il "visto"**: `wipeDeviceData()` toglieva tutte le preferenze, compresa `mascot.v1`. Ora `mascot.v1` è fra le chiavi tenute (`keepOnWipe`): contiene solo codici di account (uid) e scelte di Lucien.
+  2. **"Salta" valeva solo fino alla chiusura dell'app** (`guide_session_provider.dart`). Ora "Salta" segna la guida vista per sempre, sia la guida iniziale sia quelle delle pagine.
+  3. **Mentre l'account si caricava, l'app usava "local"**: la guida poteva comparire per un attimo e il "visto" finire sotto "local" invece che sotto l'account. Ora finché l'account non è caricato la guida non si decide.
+  - Controllato: ricarica del sito e aggiornamento di versione non toccano `mascot.v1`; "Ripristina i suggerimenti" non fa tornare la guida iniziale; "Rivedi la guida", il "?" e "Ripristina impostazioni" funzionano come prima. L'eliminazione dell'account azzera tutto (giusto).
+  - **Proposta (non fatta, serve una regola Firestore)**: su un dispositivo nuovo la guida può comparire una volta. Per evitarlo: un campo `guideSeen: true` nel profilo dell'utente in Firestore, letto all'accesso. Richiede di permettere quel campo nelle regole di `users/{uid}`: si fa solo con il tuo ok e una prova sull'emulatore.
+- **Novità di Lucien**: il fumetto compare una volta e solo se fra l'ultima versione vista e quella installata c'è una funzione o un contenuto nuovo (campo `lucien` nelle Novità; di base sì per le versioni `x.y.0`, no per le correzioni). Correzioni e lavori interni restano solo nell'elenco Novità. Più versioni saltate: un solo fumetto con la prima riga di ciascuna (al massimo 6).
+- **Barra in basso sempre presente sul telefono** (sostituisce la vecchia scelta "solo sulla pagina principale" in `atlas_navigation.dart`):
+  - in ogni pagina dopo l'accesso: Home, sottopagine, schede dei personaggi, carte aperte, scelta del dado, impostazioni;
+  - voce giusta evidenziata; toccarla chiude ciò che sta sopra e porta alla pagina principale della voce; il tasto Indietro funziona come prima;
+  - dalle pagine dei personaggi, con modifiche non salvate online, prima compare l'avviso "Modifica non salvata";
+  - niente coperto: le pagine finiscono sopra la barra; con la tastiera aperta il contenuto resta sopra la tastiera; 320 px con testo al 200% senza errori;
+  - accesso e registrazione restano senza barra; gli ospiti tengono la loro cornice; computer e tablet non cambiano.
+  - **Nota per il futuro**: la modalità campagna avrà una **navigazione a parte**, da progettare con la sua tappa.
+- **Foto da telefono**: 40 pagine × tema scuro e chiaro = 80 foto in `risorse\verifica_barra` (fuori dal repository). La barra c'è in tutte. Nei test il dado 3D e la lista del gruppo restano vuoti (servono il browser e Firestore): è atteso.
+- **FAQ 58**: "Quando compare la guida di Lucien?". FAQ 28 corretta ("Salta" ora vale per sempre).
