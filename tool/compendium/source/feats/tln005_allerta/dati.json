@@ -1,0 +1,21 @@
+{
+ "id": "TLN005",
+ "slug": "feat.alert",
+ "type": "feat",
+ "source": "srd52",
+ "data": {
+  "category": "origin",
+  "prerequisite": null,
+  "repeatable": false,
+  "abilityIncrease": null,
+  "effects": [
+   {
+    "code": "initiativeProficiency"
+   },
+   {
+    "code": "initiativeSwap"
+   }
+  ]
+ },
+ "links": []
+}

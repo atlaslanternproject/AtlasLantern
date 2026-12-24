@@ -1623,3 +1623,125 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
   5. Scheda > Borsa: icona Cambio monete; contatore con − e + nuovi.
   6. Personaggi: pulsante Nuovo personaggio con l'icona nuova.
   7. Modalità aereo: Biblioteca e Oggetti si aprono con le icone.
+
+## Unione in main (24/12/2026)
+- Con l'ok del proprietario: `tappa-equipaggiamento` (v0.85.0, che contiene tutto `tappa-prima-apertura`) unita in `main` senza conflitti e inviata su GitHub. Prima: nessuna modifica non salvata, analisi pulita e 707 test superati. Branch non cancellati.
+- Foto della v0.85.0 spostate in `risorse/verifica_equipaggiamento` (fuori dal repository).
+
+## Dotazioni e lingue — branch `tappa-dotazioni-lingue` — v0.86.0+124
+- **Valutazione**:
+  - Esiste già? Le dotazioni avevano già i codici OBJ029–035 e le icone; le lingue i codici LNG001–019 nel vecchio database. Nessuna era nel compendio.
+  - Riuso: dotazioni come Oggetti (categoria nuova `pack`, stesse schede, filtri e Cerca); lingue come proprietà e padronanze (categoria Regole). "Aggiungi all'inventario" usa `addFromCatalog`, con una sola opzione nuova (`newRow`).
+  - Tocca: sorgenti del compendio, tipi e categorie (`pack_validator`, `compendium_category`, `item_price`, `review_logic`), schede (`pack_language_facts.dart`), inventario (`pack_actions.dart`, pop-up), test.
+- **Voci (SRD 5.2.1, IT ed EN ufficiali, da approvare)**: 7 dotazioni (OBJ029–035) e 19 lingue (LNG001–019: 10 standard, 9 rare), come le tabelle SRD. Nessun testo italiano mancante, nessuna voce approvata cambiata.
+- **Peso**: per tutte le dotazioni la somma del contenuto è uguale al peso della tabella inglese (controllo nel generatore e nei test).
+- **Inventario**: la dotazione porta il suo contenitore (zaino, o forziere per il diplomatico) con dentro gli oggetti. La dotazione non è una riga, quindi il peso si conta una volta sola.
+- **Dubbi e differenze**: DA-CONFERMARE 43 (pesi della tabella italiana, acciarino mancante nell'intrattenitore, zaino oltre 30 lb in 4 dotazioni, 2014 da verificare).
+- **Icone**: nessuna creata. Le dotazioni le avevano già; mancano le 19 lingue (ICONE.md, sezione I).
+- **Controlli**: `flutter analyze` pulito, `flutter test` 716 superati (Lucien compreso), compendio `--check` superato, `git diff --check` pulito, Chrome locale tutto OK.
+- **Pubblicata su Hosting** il 24/12/2026. Sito vero 21/21: versione 0.86.0+124; da ospite Biblioteca 339/175/110, dotazioni e lingue presenti nella copia ma da approvare e invisibili; senza rete tutto a posto.
+- **Prove da fare**:
+  1. Revisione: filtro tipo "Lingua" (19 voci) e "Oggetto" con le 7 dotazioni da approvare.
+  2. Apri "Dotazione da scassinatore": prezzo 16 mo, peso 21 kg, Contenuto con "10 × Candela".
+  3. Apri "Nanico": Lingua standard, Tiro su 1d12 3–4.
+  4. Da utente (modalità sviluppatore): "Aggiungi all'inventario" sulla dotazione: arriva lo zaino con 10 righe dentro, carico +21 kg.
+  5. Stessa prova con la dotazione da diplomatico: tutto nel forziere.
+  6. Da ospite: Biblioteca sempre 339 / 175 / 110, nessuna dotazione né lingua.
+  7. In modalità aereo: Biblioteca e Revisione si aprono.
+
+## Approvazioni, zaino e icona delle lingue — branch `tappa-dotazioni-lingue` — v0.87.0+125
+- **Valutazione**:
+  - Le approvazioni si registrano con lo script del compendio, come nella v0.85.0.
+  - Zaino: si modifica `pack_actions.dart` (una funzione nuova, `splitPack`) e il messaggio del pop-up. Nessun modulo nuovo; gli inventari salvati non si toccano.
+  - Icona: un solo punto, `entry_icon.dart`. Tocca: pacchetti, conteggi nei test, prova in Chrome, ICONE.md, DA-CONFERMARE 43.
+- **Approvazioni**: registrate le 26 voci del 23/12/2026 (OBJ029–035, LNG001–019). Prima ho controllato che nessuna fosse cambiata dopo la v0.86.0: nessun cambio, 0 voci cambiate nei pacchetti. La Biblioteca ora conta **182 oggetti** e **129 regole**, anche per gli ospiti.
+- **Zaino** (DA-CONFERMARE 43, proposta B): quando si aggiunge una dotazione, il contenitore non supera la sua capacità.
+  - Se il contenuto è troppo, la riga più pesante va addosso, e si ripete finché il resto ci sta. Il messaggio finale lo dice.
+  - Fuori restano: le razioni per avventuriero, esploratore e scassinatore; razioni e costumi per l'intrattenitore. Il peso totale è uguale.
+  - Test per tutte e 7 le dotazioni.
+- **Icona delle lingue**: LNG000 (tua) e la sua versione chiara, scelta in `entry_icon.dart` per tutte le LNG001–019. Nessuna icona chiara esistente cambiata. Foto controllate in scuro e chiaro (Revisione e carta della lingua). ICONE.md sezione I: FATTO.
+- **Controlli**: `flutter analyze` pulito, `flutter test` 718 superati (Lucien compreso), compendio `--check` superato, `git diff --check` pulito.
+- **Pubblicata su Hosting** il 24/12/2026, dopo la prova in Chrome sul computer (30/30). Controllo sul sito vero 22/22:
+  - versione 0.87.0+125;
+  - da ospite Biblioteca 339/182/129, con le 26 voci approvate e visibili;
+  - nei pacchetti pubblicati solo voci `srd52` (nessun contenuto privato);
+  - icona LNG000 scura e chiara; senza rete tutto a posto.
+- **Prove da fare**:
+  1. Da ospite: Biblioteca > Regole, cerca "Nanico": icona della lingua, Tiro su 1d12 3–4.
+  2. Da ospite: Oggetti, filtro Categoria "Dotazione": 7 voci.
+  3. "Aggiungi all'inventario" sulla dotazione da esploratore: il messaggio dice "10 × Razioni addosso"; nello zaino restano 30 lb.
+  4. Stessa prova con l'intrattenitore: razioni e costumi addosso. Con il diplomatico tutto nel forziere, nessuna frase in più.
+  5. Revisione, filtro "Lingua" con "Approvate": 19 voci con l'icona, in tema scuro e chiaro.
+  6. Modalità aereo: Regole e Revisione si aprono con l'icona delle lingue.
+
+## Talenti e background — branch `tappa-talenti-background` (da `tappa-dotazioni-lingue`) — v0.88.0+126
+- **Valutazione**:
+  - Esiste già? Le categorie Talenti e Background c'erano già, vuote ("In arrivo"); codici e icone TLN e BCK nel vecchio database; REG023 (livelli dei talenti) c'era già e non cambia.
+  - Riuso: stesse sorgenti a cartelle, stesse schede (`entry_facts`), lo stesso filtro Categoria degli oggetti (`data.category`), Cerca e Revisione. Regole di calcolo nuove in `lib/rules/origini/`, un file per regola.
+  - Tocca: pacchetti nuovi `feats` e `backgrounds`, tipi (`pack_validator`, `review_logic`, `compendium_repository`), etichette e ordine, regole e test. Nessun collegamento alla scheda del personaggio.
+- **Voci (SRD 5.2.1, IT ed EN ufficiali, da approvare)**:
+  - 17 talenti: 4 Origini, 2 Generali, 4 Stile di combattimento, 7 Doni epici.
+  - 4 background: Accolito, Criminale, Sapiente, Soldato.
+  - 5 regole: REG051–055.
+  - Conteggi uguali all'SRD, nessun testo italiano mancante. Ogni frase è controllata sul PDF da uno script.
+- **Regole di calcolo** (solo motore, con test sui dati veri):
+  - REG051 prerequisiti;
+  - REG052 talenti ripetibili;
+  - REG053 aumento di caratteristica (massimo 20 o 30);
+  - REG054 aumento del background;
+  - REG055 equipaggiamento A o B.
+- **Dubbi e differenze**: DA-CONFERMARE 44 (simbolo sacro a scelta, libro, virgola mancante nel Sapiente, valore del pacchetto A, punto perso al massimo; 2014 da verificare).
+- **Icone**: nessuna mancante (ICONE.md, sezione J).
+- **Controlli**: `flutter analyze` pulito, `flutter test` 737 superati (Lucien compreso), compendio `--check` superato, `git diff --check` pulito.
+- **Pubblicata su Hosting** il 24/12/2026, dopo la prova in Chrome sul computer (31/31). Controllo sul sito vero 24/24:
+  - versione 0.88.0+126;
+  - talenti, background e REG051–055 pubblicati ma da approvare;
+  - da ospite Biblioteca sempre 339/182/129, con Talenti e Background "In arrivo";
+  - senza rete tutto a posto.
+- **Prove da fare**:
+  1. Revisione: filtro tipo "Talento" (17 voci) e "Background" (4 voci), da approvare.
+  2. Apri "Lottatore": Talento Generale, prerequisito 4º livello e Forza / Destrezza 13, aumento +1 fino a 20.
+  3. Apri "Soldato": equipaggiamento A con "lo stesso scelto sopra", B 50 mo.
+  4. Da utente (modalità sviluppatore) in Biblioteca > Talenti: filtro Categoria "Talento Dono epico" (7 voci).
+  5. Regole: cerca "REG053" e "REG055" (da approvare, con esempio).
+  6. Da ospite: Talenti e Background "In arrivo", Regole sempre 129.
+  7. In modalità aereo: Talenti e Background si aprono in Revisione.
+
+## Approvazioni, guida di Lucien una volta sola, Novità e barra sempre presente — branch `tappa-talenti-background` — v0.89.0+127
+- **Valutazione**:
+  - Esiste già? Sì: guida (`lucien_guide_gate.dart`, `page_guide_gate.dart`, `guide_session_provider.dart`), Novità (`whats_new.dart`), cornice (`main_shell.dart`, `atlas_navigation.dart`). Si modificano; un solo modulo nuovo, `core/changelog/news_rule.dart` (regola pura delle Novità).
+  - Tocca: preferenze di Lucien (chiave `mascot.v1`), pulizia all'uscita (`device_wipe.dart`), router (navigatore della cornice), Novità (campo `lucien`). Nessuna regola Firestore/Storage, nessuna funzione.
+  - Test: prove nuove `lucien_once_test`, `news_rule_test`, `bottom_bar_always_test`; aggiornati `main_shell_test` e `page_guide_test`.
+- **Approvazioni (24/12/2026)**: registrate con lo script del compendio 17 talenti, 4 background e REG051–055. Prima ho controllato che nulla fosse cambiato dopo la v0.88.0: nessun cambio, 0 voci cambiate. Ora: Regole **134**, Talenti **17**, Background **4**, visibili anche agli ospiti.
+- **Dubbi**: DA-CONFERMARE 44 confermata; zaino della 43 confermato; righe sul 2014 restano DA VERIFICARE.
+  - **Da fare quando collegheremo la scheda**: prima di un aumento di caratteristica che fa perdere un punto (es. Forza 19 con +2), l'app deve **avvisare e chiedere conferma**.
+- **Guida di Lucien solo al primo accesso: le cause vere del ritorno** (tre, tutte corrette):
+  1. **L'uscita dall'account cancellava il "visto"**: `wipeDeviceData()` toglieva tutte le preferenze, compresa `mascot.v1`. Ora `mascot.v1` è fra le chiavi tenute (`keepOnWipe`): contiene solo codici di account (uid) e scelte di Lucien.
+  2. **"Salta" valeva solo fino alla chiusura dell'app** (`guide_session_provider.dart`). Ora "Salta" segna la guida vista per sempre, sia la guida iniziale sia quelle delle pagine.
+  3. **Mentre l'account si caricava, l'app usava "local"**: la guida poteva comparire per un attimo e il "visto" finire sotto "local" invece che sotto l'account. Ora finché l'account non è caricato la guida non si decide.
+  - Controllato: ricarica del sito e aggiornamento di versione non toccano `mascot.v1`; "Ripristina i suggerimenti" non fa tornare la guida iniziale; "Rivedi la guida", il "?" e "Ripristina impostazioni" funzionano come prima. L'eliminazione dell'account azzera tutto (giusto).
+  - **Proposta (non fatta, serve una regola Firestore)**: su un dispositivo nuovo la guida può comparire una volta. Per evitarlo: un campo `guideSeen: true` nel profilo dell'utente in Firestore, letto all'accesso. Richiede di permettere quel campo nelle regole di `users/{uid}`: si fa solo con il tuo ok e una prova sull'emulatore.
+- **Novità di Lucien**: il fumetto compare una volta e solo se fra l'ultima versione vista e quella installata c'è una funzione o un contenuto nuovo (campo `lucien` nelle Novità; di base sì per le versioni `x.y.0`, no per le correzioni). Correzioni e lavori interni restano solo nell'elenco Novità. Più versioni saltate: un solo fumetto con la prima riga di ciascuna (al massimo 6).
+- **Barra in basso sempre presente sul telefono** (sostituisce la vecchia scelta "solo sulla pagina principale" in `atlas_navigation.dart`):
+  - in ogni pagina dopo l'accesso: Home, sottopagine, schede dei personaggi, carte aperte, scelta del dado, impostazioni;
+  - voce giusta evidenziata; toccarla chiude ciò che sta sopra e porta alla pagina principale della voce; il tasto Indietro funziona come prima;
+  - dalle pagine dei personaggi, con modifiche non salvate online, prima compare l'avviso "Modifica non salvata";
+  - niente coperto: le pagine finiscono sopra la barra; con la tastiera aperta il contenuto resta sopra la tastiera; 320 px con testo al 200% senza errori;
+  - accesso e registrazione restano senza barra; gli ospiti tengono la loro cornice; computer e tablet non cambiano.
+  - **Nota per il futuro**: la modalità campagna avrà una **navigazione a parte**, da progettare con la sua tappa.
+- **Foto da telefono**: 40 pagine × tema scuro e chiaro = 80 foto in `risorse\verifica_barra` (fuori dal repository). La barra c'è in tutte. Nei test il dado 3D e la lista del gruppo restano vuoti (servono il browser e Firestore): è atteso.
+- **FAQ 58**: "Quando compare la guida di Lucien?". FAQ 28 corretta ("Salta" ora vale per sempre).
+- **Controlli**: `flutter analyze` pulito, `flutter test` 753 superati (Lucien compresa), compendio `--check` superato, `git diff --check` pulito.
+- **Pubblicata su Hosting** il 24/12/2026, dopo la prova in Chrome sul computer (26/26 + 7). Controllo sul sito vero 25/25:
+  - versione 0.89.0+127;
+  - da ospite Biblioteca 339/182/134, Talenti 17 e Background 4 visibili e apribili;
+  - nei pacchetti pubblicati solo voci `srd52` (nessun contenuto privato); senza rete tutto a posto.
+- **Prove da fare**:
+  1. Accedi con il tuo account: la guida di Lucien NON compare (l'avevi già vista). Se compare una volta, tocca "Salta": non deve tornare più.
+  2. Esci e rientra, poi ricarica il sito: la guida non torna.
+  3. Torre > Informazioni > "Guida di Lucien": si riapre. Il "?" della Biblioteca riapre la sua guida.
+  4. Sul telefono apri una carta della Biblioteca, la scheda di un personaggio e Torre > Gameplay > "Scegli il dado": la barra in basso c'è sempre, con la voce giusta accesa.
+  5. Da una sottopagina tocca "Mappa" nella barra: torni alla Mappa. Il tasto Indietro funziona come prima.
+  6. Apri un campo di testo (es. Cerca): la tastiera non copre il campo.
+  7. Da ospite: Biblioteca con Talenti 17 e Background 4; apri "Abile" e "Soldato".
+  8. Al primo avvio della v0.89.0 Lucien presenta le Novità una volta; alla prossima correzione (es. 0.89.1) nessun fumetto.

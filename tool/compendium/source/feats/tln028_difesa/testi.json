@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Difesa",
+  "en": "Defense"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Finché il personaggio indossa un'armatura leggera, media o pesante, ottiene un +1 alla Classe Armatura.",
+  "en": "While you’re wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class."
+ }
+}

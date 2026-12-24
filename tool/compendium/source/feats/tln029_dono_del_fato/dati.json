@@ -1,0 +1,48 @@
+{
+ "id": "TLN029",
+ "slug": "feat.boon_of_fate",
+ "type": "feat",
+ "source": "srd52",
+ "data": {
+  "category": "epicBoon",
+  "prerequisite": {
+   "level": 19
+  },
+  "repeatable": false,
+  "abilityIncrease": {
+   "abilities": [
+    "AST001",
+    "AST002",
+    "AST003",
+    "AST004",
+    "AST005",
+    "AST006"
+   ],
+   "options": [
+    [
+     1
+    ]
+   ],
+   "max": 30
+  },
+  "effects": [
+   {
+    "code": "abilityScoreIncrease"
+   },
+   {
+    "code": "improveFate",
+    "dice": "2d4",
+    "feet": 60,
+    "recharge": "initiativeOrRest"
+   }
+  ]
+ },
+ "links": [
+  "AST001",
+  "AST002",
+  "AST003",
+  "AST004",
+  "AST005",
+  "AST006"
+ ]
+}

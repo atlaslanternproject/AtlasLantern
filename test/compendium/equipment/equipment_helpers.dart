@@ -34,6 +34,16 @@ void expectAllApproved(List<CompendiumEntry> entries) {
   }
 }
 
+/// Voci nuove (dotazioni e lingue, 24/12/2026): ancora da approvare, le approva il
+/// proprietario in Revisione.
+void expectAllDrafts(List<CompendiumEntry> entries) {
+  final reviews = (jsonDecode(File('tool/compendium/reviews.json').readAsStringSync()) as Map)['reviews'] as Map;
+  for (final e in entries) {
+    expect(e.isApproved, isFalse, reason: '${e.id} approvata senza revisione');
+    expect(reviews.containsKey(e.id), isFalse, reason: '${e.id} già in reviews.json');
+  }
+}
+
 /// Voci che vede un ospite, dai pacchetti veri dell'app.
 Future<Set<String>> guestIds() async {
   final repo = CompendiumRepository(

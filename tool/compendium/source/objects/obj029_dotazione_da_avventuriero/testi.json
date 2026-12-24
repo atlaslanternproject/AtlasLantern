@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Dotazione da avventuriero",
+  "en": "Dungeoneer’s Pack"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Una dotazione da avventuriero contiene i seguenti oggetti: zaino, triboli, piede di porco, 2 ampolle di olio, 10 razioni giornaliere, corda, acciarino con pietra focaia, 10 torce e un otre.",
+  "en": "A Dungeoneer’s Pack contains the following items: Backpack, Caltrops, Crowbar, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin."
+ }
+}

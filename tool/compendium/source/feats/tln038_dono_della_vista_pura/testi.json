@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Dono della vista pura",
+  "en": "Boon of Truesight"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30.\n\n**Vista pura.** Il personaggio ottiene vista pura con un raggio di 18 metri.",
+  "en": "You gain the following benefits.\n\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n\n**Truesight.** You have Truesight with a range of 60 feet."
+ }
+}

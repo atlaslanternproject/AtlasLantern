@@ -2,6 +2,60 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.89.0",
+      "date": "2026-12-24",
+      "it": [
+        "Biblioteca: i 17 talenti, i 4 background e le 5 regole nuove sono approvati e si vedono da tutti, anche dagli ospiti.",
+        "Sul telefono la barra in basso c'è sempre, in ogni pagina: toccando una voce torni alla sua pagina principale.",
+        "La guida di Lucien compare solo al primo accesso del tuo account: \"Salta\" vale per sempre, anche se esci e rientri. Puoi sempre rivederla da Informazioni.",
+        "Lucien presenta le Novità solo quando c'è qualcosa di nuovo da usare; se hai saltato più versioni, un solo fumetto riassume tutto."
+      ],
+      "en": [
+        "Library: the 17 feats, the 4 backgrounds and the 5 new rules are approved and visible to everyone, guests included.",
+        "On phones the bottom bar is always there, on every page: tapping an item takes you back to its main page.",
+        "Lucien's guide appears only the first time your account signs in: \"Skip\" counts for good, even if you sign out and back in. You can always see it again from Information.",
+        "Lucien presents What's new only when there is something new to use; if you skipped several versions, one bubble sums it all up."
+      ]
+    },
+    {
+      "version": "0.88.0",
+      "lucien": false,
+      "date": "2026-12-24",
+      "it": [
+        "Biblioteca: arrivano i 17 talenti dell'SRD (Origini, Generali, Stile di combattimento, Doni epici) e i 4 background (Accolito, Criminale, Sapiente, Soldato), con prerequisiti, aumenti di caratteristica ed equipaggiamento. Sono da approvare: per ora si vedono solo in Revisione.",
+        "Regole: 5 regole nuove per talenti e background (prerequisiti, talenti ripetibili, aumenti dei punteggi, equipaggiamento A o B). Non sono ancora collegate alla scheda del personaggio."
+      ],
+      "en": [
+        "Library: the 17 SRD feats (Origin, General, Fighting Style, Epic Boon) and the 4 backgrounds (Acolyte, Criminal, Sage, Soldier), with prerequisites, ability score increases and equipment. They still need approval: for now they appear only in Review.",
+        "Rules: 5 new rules for feats and backgrounds (prerequisites, repeatable feats, ability score increases, equipment A or B). They are not linked to the character sheet yet."
+      ]
+    },
+    {
+      "version": "0.87.0",
+      "date": "2026-12-24",
+      "it": [
+        "Biblioteca: le 7 dotazioni e le 19 lingue sono approvate e le vedono tutti, anche gli ospiti. Le lingue hanno la loro icona.",
+        "Inventario: se il contenuto di una dotazione non sta nello zaino (30 libbre), gli oggetti più pesanti restano addosso al personaggio e il messaggio lo dice. Il peso totale non cambia."
+      ],
+      "en": [
+        "Library: the 7 equipment packs and the 19 languages are approved and visible to everyone, guests included. Languages have their own icon.",
+        "Inventory: if a pack's contents do not fit in the backpack (30 pounds), the heaviest items stay on the character and the message says so. The total weight does not change."
+      ]
+    },
+    {
+      "version": "0.86.0",
+      "lucien": false,
+      "date": "2026-12-24",
+      "it": [
+        "Biblioteca: arrivano le 7 dotazioni (avventuriero, diplomatico, esploratore, intrattenitore, sacerdote, scassinatore, studioso) con il loro contenuto, e le 19 lingue dell'SRD (10 standard e 9 rare). Sono da approvare: per ora si vedono solo in Revisione.",
+        "Inventario: \"Aggiungi all'inventario\" su una dotazione mette lo zaino (o il forziere) con dentro i singoli oggetti; il peso si conta una volta sola."
+      ],
+      "en": [
+        "Library: the 7 equipment packs (dungeoneer's, diplomat's, explorer's, entertainer's, priest's, burglar's, scholar's) with their contents, and the 19 SRD languages (10 standard and 9 rare). They still need approval: for now they appear only in Review.",
+        "Inventory: \"Add to inventory\" on a pack adds the backpack (or the chest) with the single items inside; the weight is counted only once."
+      ]
+    },
+    {
       "version": "0.85.0",
       "date": "2026-12-23",
       "it": [
@@ -15,6 +69,7 @@
     },
     {
       "version": "0.84.0",
+      "lucien": false,
       "date": "2026-12-23",
       "it": [
         "Biblioteca: arrivano strumenti, armi e armature dell'SRD 5.2.1 (106 voci, con proprietà e padronanze delle armi). Per ora sono da approvare: si vedono solo con la modalità sviluppatore (Revisione compendio), non dagli ospiti.",
@@ -365,6 +420,7 @@
     },
     {
       "version": "0.71.0",
+      "lucien": false,
       "date": "2026-12-09",
       "it": [
         "Revisione unica per incantesimi, condizioni, fondamenta e regole, con il filtro per tipo.",
@@ -729,6 +785,7 @@
     },
     {
       "version": "0.47.0",
+      "lucien": false,
       "date": "2026-12-08",
       "it": [
         "Revisione del compendio (per ora solo per il proprietario): ogni voce si controlla una alla volta, con Approva o Da correggere e una nota. Nella scheda, finché manca il testo italiano, compare quello inglese ufficiale.",
@@ -761,6 +818,7 @@
     },
     {
       "version": "0.44.0",
+      "lucien": false,
       "date": "2026-12-08",
       "it": [
         "Motore delle regole, primo passo: caratteristiche, prova con il d20, vantaggio e svantaggio, successo e fallimento con la CD (anche nascosta). Per ora si prova solo in modalità sviluppatore."
@@ -803,6 +861,7 @@
     },
     {
       "version": "0.43.0",
+      "lucien": false,
       "date": "2026-12-07",
       "it": [
         "Modalità sviluppatore: prototipo di dadi 3D disegnati che rotolano su tutto lo schermo e si fermano sul risultato (d6 e d20). Il lancio normale non cambia."
@@ -931,6 +990,7 @@
     },
     {
       "version": "0.36.0",
+      "lucien": false,
       "date": "2026-12-04",
       "it": [
         "Modalità sviluppatore preparata: si chiederà con 7 tocchi sul logo in Informazioni, solo per il team (controllo sul server, in arrivo)."

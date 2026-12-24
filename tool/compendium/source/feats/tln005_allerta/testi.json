@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Allerta",
+  "en": "Alert"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Il personaggio ottiene i seguenti benefici.\n\n**Competenza in iniziativa.** Quando tiri per l'iniziativa, puoi aggiungere il bonus di competenza del personaggio al risultato del tiro.\n\n**Scambio di iniziativa.** Subito dopo aver tirato per l'iniziativa, puoi scambiare il risultato ottenuto con quello di un alleato consenziente durante il medesimo combattimento. Se il tuo personaggio o il suo alleato è incapacitato, non è possibile eseguire lo scambio.",
+  "en": "You gain the following benefits.\n\n**Initiative Proficiency.** When you roll Initiative, you can add your Proficiency Bonus to the roll.\n\n**Initiative Swap.** Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can’t make this swap if you or the ally has the Incapacitated condition."
+ }
+}

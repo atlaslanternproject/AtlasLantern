@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Dono delle abilità di combattimento",
+  "en": "Boon of Combat Prowess"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30.\n\n**Mira impareggiabile.** Quando il tiro per colpire del personaggio non va a segno, è possibile colpire comunque il bersaglio. Una volta sfruttato questo beneficio, non può essere riutilizzato fino all'inizio del turno successivo del personaggio.",
+  "en": "You gain the following benefits.\n\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n\n**Peerless Aim.** When you miss with an attack roll, you can hit instead. Once you use this benefit, you can’t use it again until the start of your next turn."
+ }
+}

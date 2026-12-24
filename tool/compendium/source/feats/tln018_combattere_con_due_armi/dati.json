@@ -1,0 +1,20 @@
+{
+ "id": "TLN018",
+ "slug": "feat.two_weapon_fighting",
+ "type": "feat",
+ "source": "srd52",
+ "data": {
+  "category": "fightingStyle",
+  "prerequisite": {
+   "feature": "fightingStyle"
+  },
+  "repeatable": false,
+  "abilityIncrease": null,
+  "effects": [
+   {
+    "code": "lightExtraAttackModifier"
+   }
+  ]
+ },
+ "links": []
+}

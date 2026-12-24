@@ -1,0 +1,26 @@
+{
+ "id": "TLN028",
+ "slug": "feat.defense",
+ "type": "feat",
+ "source": "srd52",
+ "data": {
+  "category": "fightingStyle",
+  "prerequisite": {
+   "feature": "fightingStyle"
+  },
+  "repeatable": false,
+  "abilityIncrease": null,
+  "effects": [
+   {
+    "code": "armorClassBonus",
+    "value": 1,
+    "whileWearing": [
+     "light",
+     "medium",
+     "heavy"
+    ]
+   }
+  ]
+ },
+ "links": []
+}

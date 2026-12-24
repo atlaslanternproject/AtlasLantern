@@ -1,0 +1,72 @@
+{
+ "id": "OBJ030",
+ "slug": "item.diplomats_pack",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "pack",
+  "priceCp": 3900,
+  "weightLb": 39,
+  "consumable": false,
+  "attunement": false,
+  "contents": [
+   {
+    "id": "OBJ047",
+    "count": 1
+   },
+   {
+    "id": "OBJ002",
+    "count": 1
+   },
+   {
+    "id": "OBJ050",
+    "count": 1
+   },
+   {
+    "id": "OBJ066",
+    "count": 5
+   },
+   {
+    "id": "OBJ051",
+    "count": 1
+   },
+   {
+    "id": "OBJ027",
+    "count": 2
+   },
+   {
+    "id": "OBJ063",
+    "count": 4
+   },
+   {
+    "id": "OBJ021",
+    "count": 5
+   },
+   {
+    "id": "OBJ070",
+    "count": 5
+   },
+   {
+    "id": "OBJ073",
+    "count": 1
+   },
+   {
+    "id": "OBJ003",
+    "count": 1
+   }
+  ]
+ },
+ "links": [
+  "OBJ047",
+  "OBJ002",
+  "OBJ050",
+  "OBJ066",
+  "OBJ051",
+  "OBJ027",
+  "OBJ063",
+  "OBJ021",
+  "OBJ070",
+  "OBJ073",
+  "OBJ003"
+ ]
+}

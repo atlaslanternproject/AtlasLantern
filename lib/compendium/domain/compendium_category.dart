@@ -15,7 +15,8 @@ enum CompendiumCategory {
   feats(['feat'], 'TLN001'),
   monsters(['monster'], null),
   // Proprietà e padronanze delle armi (23/12/2026): voci di regola, collegate alle armi.
-  rules(['ability', 'skill', 'damage_type', 'coin', 'rule', 'weapon_property', 'weapon_mastery'], 'AST002');
+  // Lingue (24/12/2026): anche loro qui, finché non sono collegate al personaggio.
+  rules(['ability', 'skill', 'damage_type', 'coin', 'rule', 'weapon_property', 'weapon_mastery', 'language'], 'AST002');
 
   const CompendiumCategory(this.types, this.iconId);
 

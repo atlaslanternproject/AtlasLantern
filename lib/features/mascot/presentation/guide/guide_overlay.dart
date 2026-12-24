@@ -2,7 +2,7 @@
 // della pagina si scurisce, l'elemento del passo (GuideTarget) resta chiaro dentro un
 // riquadro luminoso (anche più elementi insieme), Lucien parla nel fumetto. Prove del
 // 09/12/2026: il fumetto va nella striscia libera più alta tra gli elementi illuminati
-// (guide_layout.dart), così non copre mai ciò di cui parla. Pulsanti di ogni passo: "Salta" (chiude per ora), "Non mostrare
+// (guide_layout.dart), così non copre mai ciò di cui parla. Pulsanti di ogni passo: "Salta" (segna vista, 24/12/2026), "Non mostrare
 // più", "Rivedi la guida di questa pagina" (dal secondo passo: si riparte dal primo) e
 // "Avanti"/fine. Testi fissi: guide_steps.dart. Se il riquadro è storto: _pad.
 import 'package:flutter/material.dart';

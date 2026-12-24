@@ -6,23 +6,41 @@
    "sha256": "944fd5fc11db703e9efc1e1be5272cbac9634e2c3a677194f63432ff250f9497",
    "entries": 13
   },
+  "backgrounds": {
+   "file": "backgrounds_srd.json",
+   "version": 2,
+   "sha256": "bd947d2f300d0150e5a7f213e16951e3ce5bcf9d16f97c4f067976166a74efaa",
+   "entries": 4
+  },
   "conditions": {
    "file": "conditions_srd.json",
    "version": 2,
    "sha256": "f7472fc6992c04ea9b3754ae380c832d491c0cfa492ccd9c26e54cf8d21c0b2c",
    "entries": 15
   },
+  "feats": {
+   "file": "feats_srd.json",
+   "version": 2,
+   "sha256": "33882a0964301944878217d7db89fa9cb50c6493629b90fdd6094bb0aa2dfca8",
+   "entries": 17
+  },
+  "languages": {
+   "file": "languages_srd.json",
+   "version": 2,
+   "sha256": "aa23774d5d727dc2db4a5ebbe3ed60d6a5bdcc7d352e729b65b81a6710e208df",
+   "entries": 19
+  },
   "objects": {
    "file": "objects_srd.json",
-   "version": 8,
-   "sha256": "ea202d61f0a72a207afb92c94d76c4b3e48070e66e2fd2084363f9f2e32118ea",
-   "entries": 87
+   "version": 10,
+   "sha256": "0fde5a53eb54a9180463a5b144dc74c7f2c30f4b67347a783351a219aa3bafa5",
+   "entries": 94
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 8,
-   "sha256": "ecb8053a71a03dd5a4f23318e7e79ae37df0265b609f5ba66a15a3ceba42bb9e",
-   "entries": 92
+   "version": 11,
+   "sha256": "9e54229afdfa4dac573256555fc0a873825c29e32e1f3190c26e5c1b2b701030",
+   "entries": 97
   },
   "spells": {
    "file": "spells_srd.json",

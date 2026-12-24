@@ -2738,7 +2738,7 @@ abstract class AppLocalizations {
   /// No description provided for @compTypeName.
   ///
   /// In en, this message translates to:
-  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} other{{type}}}'**
+  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} feat{Feat} background{Background} other{{type}}}'**
   String compTypeName(String type);
 
   /// No description provided for @ruleAbilityName.
@@ -2774,7 +2774,7 @@ abstract class AppLocalizations {
   /// No description provided for @compItemCategory.
   ///
   /// In en, this message translates to:
-  /// **'{category, select, container{Container} light{Light and fire} consumable{Consumable} focus{Spellcasting focus} utility{Gear} camp{Clothes and camp} tool{Tool} weapon{Weapon} armor{Armor} other{Item}}'**
+  /// **'{category, select, container{Container} light{Light and fire} consumable{Consumable} focus{Spellcasting focus} utility{Gear} camp{Clothes and camp} pack{Equipment pack} tool{Tool} weapon{Weapon} armor{Armor} other{Item}}'**
   String compItemCategory(String category);
 
   /// No description provided for @compItemRarity.
@@ -3740,7 +3740,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA28.
   ///
   /// In en, this message translates to:
-  /// **'Yes. The first time you open a page with a guide (for now the Library), Lucien explains it in a few steps and lights up the part he is talking about. \"Skip\" closes it until the next time you open the app, \"Don\'t show again\" turns it off. To see it again tap the \"?\" at the top. Guides don\'t appear if you turn tips off in Tower (Settings) > Gameplay, and they come back with \"Restore tips\".'**
+  /// **'Yes. The first time you open a page with a guide (for now the Library), Lucien explains it in a few steps and lights up the part he is talking about. \"Skip\" and \"Don\'t show again\" close it for good. To see it again tap the \"?\" at the top. Guides don\'t appear if you turn tips off in Tower (Settings) > Gameplay, and they come back with \"Restore tips\".'**
   String get faqA28;
 
   /// No description provided for @faqQ29.
@@ -6028,6 +6028,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The app converts the English book\'s feet into metres (25 feet = 7.5 m), like every distance. The Italian SRD table says 7 m: the official text stays, the calculation follows the original. You can switch to feet in Settings > Gameplay.'**
   String get faqA54;
+
+  /// No description provided for @compPackContents.
+  ///
+  /// In en, this message translates to:
+  /// **'Contents'**
+  String get compPackContents;
+
+  /// No description provided for @compPackItem.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} × {name}'**
+  String compPackItem(int count, String name);
+
+  /// No description provided for @compLanguageRarityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get compLanguageRarityLabel;
+
+  /// No description provided for @compLanguageRarity.
+  ///
+  /// In en, this message translates to:
+  /// **'{rarity, select, standard{Standard language} rare{Rare language} other{{rarity}}}'**
+  String compLanguageRarity(String rarity);
+
+  /// No description provided for @compLanguageRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'1d12 roll'**
+  String get compLanguageRoll;
+
+  /// No description provided for @inventoryPackNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You get {container} with all the pack\'s contents inside.'**
+  String inventoryPackNote(String container);
+
+  /// No description provided for @faqQ55.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens when I add an equipment pack to the inventory?'**
+  String get faqQ55;
+
+  /// No description provided for @faqA55.
+  ///
+  /// In en, this message translates to:
+  /// **'You get its container (the backpack, or the chest for the diplomat\'s pack) with all the items inside, each with its quantity. The pack is not a separate item, so the weight is not counted twice. If not everything fits in the backpack (30 pounds), the heaviest items stay on the character, and the app tells you: the total weight does not change and you can move them as usual.'**
+  String get faqA55;
+
+  /// No description provided for @inventoryPackOutside.
+  ///
+  /// In en, this message translates to:
+  /// **'Not everything fit in {container}: {items} carried on the person.'**
+  String inventoryPackOutside(String container, String items);
+
+  /// No description provided for @faqQ56.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are some items on my character instead of in the backpack after adding a pack?'**
+  String get faqQ56;
+
+  /// No description provided for @faqA56.
+  ///
+  /// In en, this message translates to:
+  /// **'A backpack holds at most 30 pounds. If the pack\'s contents weigh more, the app leaves out the heaviest items (usually the rations) until the rest fits, and tells you. The total weight is the same and you can move them wherever you like, like any item.'**
+  String get faqA56;
+
+  /// No description provided for @compFeatCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, origin{Origin Feat} general{General Feat} fightingStyle{Fighting Style Feat} epicBoon{Epic Boon Feat} other{{category}}}'**
+  String compFeatCategory(String category);
+
+  /// No description provided for @compFeatPrerequisite.
+  ///
+  /// In en, this message translates to:
+  /// **'Prerequisite'**
+  String get compFeatPrerequisite;
+
+  /// No description provided for @compFeatNoPrerequisite.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get compFeatNoPrerequisite;
+
+  /// No description provided for @compFeatLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}+'**
+  String compFeatLevel(int level);
+
+  /// No description provided for @compFeatAbilityMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{abilities} {min}+'**
+  String compFeatAbilityMin(String abilities, int min);
+
+  /// No description provided for @compFeatFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'{feature, select, fightingStyle{Fighting Style Feature} spellcasting{Spellcasting Feature} other{{feature}}}'**
+  String compFeatFeature(String feature);
+
+  /// No description provided for @compFeatRepeatable.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeatable'**
+  String get compFeatRepeatable;
+
+  /// No description provided for @compFeatIncreaseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability Score Increase'**
+  String get compFeatIncreaseLabel;
+
+  /// No description provided for @compFeatIncreaseAny.
+  ///
+  /// In en, this message translates to:
+  /// **'one of your choice'**
+  String get compFeatIncreaseAny;
+
+  /// No description provided for @compFeatIncreaseOne.
+  ///
+  /// In en, this message translates to:
+  /// **'{abilities}: +{amount}, up to {max}'**
+  String compFeatIncreaseOne(String abilities, int amount, int max);
+
+  /// No description provided for @compFeatIncreaseSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'+2 to one or +1 to two, up to {max}'**
+  String compFeatIncreaseSplit(int max);
+
+  /// No description provided for @compBgAbilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability Scores'**
+  String get compBgAbilities;
+
+  /// No description provided for @compBgFeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Feat'**
+  String get compBgFeat;
+
+  /// No description provided for @compBgSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill Proficiencies'**
+  String get compBgSkills;
+
+  /// No description provided for @compBgTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool Proficiency'**
+  String get compBgTool;
+
+  /// No description provided for @compBgEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment {option}'**
+  String compBgEquipment(String option);
+
+  /// No description provided for @compBgChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'one of {items}'**
+  String compBgChoice(String items);
+
+  /// No description provided for @compBgSameTool.
+  ///
+  /// In en, this message translates to:
+  /// **'same as above'**
+  String get compBgSameTool;
+
+  /// No description provided for @compBgFeatList.
+  ///
+  /// In en, this message translates to:
+  /// **'{feat} ({list})'**
+  String compBgFeatList(String feat, String list);
+
+  /// No description provided for @faqQ57.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I already choose feats and backgrounds for my character?'**
+  String get faqQ57;
+
+  /// No description provided for @faqA57.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet. Feats and backgrounds are in the Library and the app can already check their rules: prerequisites, ability score increases, equipment. The link to the character sheet will come in a later version. Meanwhile you can read them and note them on your paper sheet.'**
+  String get faqA57;
+
+  /// No description provided for @faqQ58.
+  ///
+  /// In en, this message translates to:
+  /// **'When does Lucien\'s guide appear?'**
+  String get faqQ58;
+
+  /// No description provided for @faqA58.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first time you sign in with your account. \"Skip\", \"Don\'t show again\" and the end of the guide mark it as seen for good, even if you sign out and back in or update the app. On another phone or computer it may appear once. To see it again: Tower (Settings) > Information > Lucien\'s guide, or the \"?\" at the top of pages that have a guide.'**
+  String get faqA58;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

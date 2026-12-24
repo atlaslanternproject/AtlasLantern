@@ -6,6 +6,7 @@
 // posto del livello e, al posto della scuola, la sigla (FOR, DES… o mr, mo…: F1 09/12/2026).
 // Oggetti (F4): rarità (se magici) o categoria al posto del livello, prezzo al posto della scuola.
 // Strumenti, armi e armature (23/12/2026) come gli oggetti (isInventoryItem).
+// Talenti (24/12/2026): la categoria del talento ("Talento Origini") al posto del livello.
 import 'package:flutter/widgets.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../l10n/app_localizations.dart';
@@ -27,6 +28,8 @@ class EntryLabels {
     final typed = CompendiumCategory.rules.types.contains(e.type);
     final kind = typed
         ? l10n.compTypeName(e.type)
+        : e.type == 'feat'
+            ? l10n.compFeatCategory('${d['category']}')
         : isInventoryItem(e)
             ? (d['rarity'] is String ? l10n.compItemRarity(d['rarity'] as String) : l10n.compItemCategory('${d['category']}'))
             : category == null

@@ -1437,6 +1437,9 @@ class AppLocalizationsIt extends AppLocalizations {
         'weapon_property': 'Proprietà delle armi',
         'weapon_mastery': 'Padronanza delle armi',
         'armor': 'Armatura',
+        'language': 'Lingua',
+        'feat': 'Talento',
+        'background': 'Background',
         'other': '$type',
       },
     );
@@ -1510,6 +1513,7 @@ class AppLocalizationsIt extends AppLocalizations {
         'focus': 'Focus da incantatore',
         'utility': 'Attrezzatura',
         'camp': 'Vestiti e campo',
+        'pack': 'Dotazione',
         'tool': 'Strumento',
         'weapon': 'Arma',
         'armor': 'Armatura',
@@ -2181,7 +2185,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ28 => 'Lucien mi spiega anche le singole pagine?';
 
   @override
-  String get faqA28 => 'Sì. La prima volta che apri una pagina con una guida (per ora la Biblioteca), Lucien la spiega in pochi passi e illumina la parte di cui parla. \"Salta\" la chiude fino alla prossima apertura dell\'app, \"Non mostrare più\" la spegne. Per rivederla tocca il \"?\" in alto. Le guide non compaiono se spegni i suggerimenti in Torre (Impostazioni) > Gameplay, e tornano con \"Ripristina i suggerimenti\".';
+  String get faqA28 => 'Sì. La prima volta che apri una pagina con una guida (per ora la Biblioteca), Lucien la spiega in pochi passi e illumina la parte di cui parla. \"Salta\" e \"Non mostrare più\" la chiudono per sempre. Per rivederla tocca il \"?\" in alto. Le guide non compaiono se spegni i suggerimenti in Torre (Impostazioni) > Gameplay, e tornano con \"Ripristina i suggerimenti\".';
 
   @override
   String get faqQ29 => 'Cosa cambia quando scelgo lo stile di una classe?';
@@ -3526,4 +3530,158 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA54 => 'L\'app calcola i metri dai piedi del manuale inglese (25 piedi = 7,5 m), come per tutte le distanze. La tabella italiana dell\'SRD scrive 7 m: il testo resta quello ufficiale, il calcolo segue l\'originale. Puoi passare ai piedi in Impostazioni > Gameplay.';
+
+  @override
+  String get compPackContents => 'Contenuto';
+
+  @override
+  String compPackItem(int count, String name) {
+    return '$count × $name';
+  }
+
+  @override
+  String get compLanguageRarityLabel => 'Tipo';
+
+  @override
+  String compLanguageRarity(String rarity) {
+    String _temp0 = intl.Intl.selectLogic(
+      rarity,
+      {
+        'standard': 'Lingua standard',
+        'rare': 'Lingua rara',
+        'other': '$rarity',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compLanguageRoll => 'Tiro su 1d12';
+
+  @override
+  String inventoryPackNote(String container) {
+    return 'Arriva $container con dentro tutto il contenuto della dotazione.';
+  }
+
+  @override
+  String get faqQ55 => 'Cosa succede se aggiungo una dotazione all\'inventario?';
+
+  @override
+  String get faqA55 => 'Arriva il suo contenitore (lo zaino, o il forziere per la dotazione da diplomatico) con dentro tutti gli oggetti, ognuno con la sua quantità. La dotazione non diventa un oggetto a parte, così il peso non si conta due volte. Se non ci sta tutto nello zaino (30 libbre), gli oggetti più pesanti restano addosso al personaggio, e l\'app lo dice: il peso totale non cambia e puoi spostarli come sempre.';
+
+  @override
+  String inventoryPackOutside(String container, String items) {
+    return 'Non stava tutto in $container: $items addosso.';
+  }
+
+  @override
+  String get faqQ56 => 'Perché dopo aver aggiunto una dotazione alcuni oggetti sono addosso e non nello zaino?';
+
+  @override
+  String get faqA56 => 'Lo zaino porta al massimo 30 libbre. Se il contenuto della dotazione pesa di più, l\'app lascia fuori gli oggetti più pesanti (di solito le razioni) finché il resto ci sta, e te lo dice. Il peso totale è lo stesso e puoi spostarli dove vuoi, come ogni oggetto.';
+
+  @override
+  String compFeatCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(
+      category,
+      {
+        'origin': 'Talento Origini',
+        'general': 'Talento Generale',
+        'fightingStyle': 'Talento Stile di combattimento',
+        'epicBoon': 'Talento Dono epico',
+        'other': '$category',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compFeatPrerequisite => 'Prerequisito';
+
+  @override
+  String get compFeatNoPrerequisite => 'Nessuno';
+
+  @override
+  String compFeatLevel(int level) {
+    return '$levelº livello o superiore';
+  }
+
+  @override
+  String compFeatAbilityMin(String abilities, int min) {
+    return '$abilities $min o superiore';
+  }
+
+  @override
+  String compFeatFeature(String feature) {
+    String _temp0 = intl.Intl.selectLogic(
+      feature,
+      {
+        'fightingStyle': 'privilegio Stile di combattimento',
+        'spellcasting': 'privilegio Incantesimi',
+        'other': '$feature',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compFeatRepeatable => 'Ripetibile';
+
+  @override
+  String get compFeatIncreaseLabel => 'Aumento di caratteristica';
+
+  @override
+  String get compFeatIncreaseAny => 'una a scelta';
+
+  @override
+  String compFeatIncreaseOne(String abilities, int amount, int max) {
+    return '$abilities: +$amount, fino a $max';
+  }
+
+  @override
+  String compFeatIncreaseSplit(int max) {
+    return '+2 a una o +1 a due, fino a $max';
+  }
+
+  @override
+  String get compBgAbilities => 'Punteggi di caratteristica';
+
+  @override
+  String get compBgFeat => 'Talento';
+
+  @override
+  String get compBgSkills => 'Competenze nelle abilità';
+
+  @override
+  String get compBgTool => 'Competenza negli strumenti';
+
+  @override
+  String compBgEquipment(String option) {
+    return 'Equipaggiamento $option';
+  }
+
+  @override
+  String compBgChoice(String items) {
+    return 'uno a scelta tra $items';
+  }
+
+  @override
+  String get compBgSameTool => 'lo stesso scelto sopra';
+
+  @override
+  String compBgFeatList(String feat, String list) {
+    return '$feat ($list)';
+  }
+
+  @override
+  String get faqQ57 => 'Posso già scegliere talenti e background per il mio personaggio?';
+
+  @override
+  String get faqA57 => 'Non ancora. Talenti e background sono nella Biblioteca e l\'app sa già controllare le loro regole: prerequisiti, aumenti dei punteggi, equipaggiamento. Il collegamento alla scheda del personaggio arriverà in una prossima versione. Intanto puoi leggerli e segnarli sulla tua scheda di carta.';
+
+  @override
+  String get faqQ58 => 'Quando compare la guida di Lucien?';
+
+  @override
+  String get faqA58 => 'Solo la prima volta che entri con il tuo account. \"Salta\", \"Non mostrare più\" e la fine della guida la segnano vista per sempre, anche se esci e rientri o aggiorni l\'app. Su un altro telefono o computer può comparire una volta. Per rivederla: Torre (Impostazioni) > Informazioni > Guida di Lucien, oppure il \"?\" in alto nelle pagine che hanno una guida.';
 }

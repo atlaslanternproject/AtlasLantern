@@ -13,7 +13,7 @@ import '../rules/fondamenta_helpers.dart';
 
 const _src = 'tool/compendium/source/objects';
 
-/// Dotazioni (tappa 5): non devono entrare ora.
+/// Dotazioni (24/12/2026): categoria 'pack', da approvare (test in packs_test.dart).
 const _packs = ['OBJ029', 'OBJ030', 'OBJ031', 'OBJ032', 'OBJ033', 'OBJ034', 'OBJ035'];
 
 void main() {
@@ -32,15 +32,14 @@ void main() {
     }
   });
 
-  test('ogni oggetto: tipo item, categoria nota, icona, prezzo e peso; niente dotazioni', () {
+  test('ogni oggetto: tipo item, categoria nota, icona, prezzo e peso; dotazioni solo OBJ029-035', () {
     expect(items, isNotEmpty);
     for (final e in items) {
       expect(e.source, EntrySource.srd52);
-      expect(itemCategoryCodes, contains(e.data['category']), reason: e.id);
+      expect(_packs.contains(e.id) ? [packCategory] : itemCategoryCodes, contains(e.data['category']), reason: e.id);
       expect(File('assets/models/items/${e.id}.png').existsSync(), isTrue, reason: e.id);
       expect(e.data['priceCp'], isA<int>(), reason: e.id);
       expect(e.data['weightLb'], isA<num>(), reason: e.id);
-      expect(_packs, isNot(contains(e.id)));
     }
   });
 
@@ -131,14 +130,14 @@ void main() {
     expect(u['OBJ025']!.text['en'], contains('DC 20 Strength')); // corda
   });
 
-  test('vestiti e campo: 14 voci; in tutto 87 oggetti in 6 categorie', () {
+  test('vestiti e campo: 14 voci; in tutto 87 oggetti in 6 categorie più 7 dotazioni', () {
     expect(items.where((e) => e.data['category'] == 'camp').length, 14);
-    expect(items.length, 87);
+    expect(items.length, 94);
     final byCat = <String, int>{};
     for (final e in items) {
       byCat.update(e.data['category'] as String, (n) => n + 1, ifAbsent: () => 1);
     }
-    expect(byCat, {'container': 16, 'light': 7, 'consumable': 14, 'focus': 12, 'utility': 24, 'camp': 14});
+    expect(byCat, {'container': 16, 'light': 7, 'consumable': 14, 'focus': 12, 'utility': 24, 'camp': 14, 'pack': 7});
     final mapCase = items.firstWhere((e) => e.id == 'OBJ027'); // custodia per mappe o pergamene
     expect(mapCase.links, containsAll(['OBJ021', 'OBJ070'])); // carta e pergamena
   });

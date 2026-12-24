@@ -12,13 +12,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../compendium/data/review_store.dart';
 import '../firebase/firestore_offline.dart';
 import '../../features/auth/data/deletion_marker.dart';
+import '../../features/mascot/provider/mascot_provider.dart' show mascotStorageKey;
 
 /// Chiavi che restano (vedi sopra). Se si aggiunge una chiave qui: spiegare perché.
 /// F5.2: [cacheClearPendingKey] resta perché dice all'app di riprovare a svuotare la
 /// copia di Firestore alla prossima apertura (non è un dato personale).
 /// 22/12/2026: [deletionPendingKey] resta perché, se l'eliminazione dell'account si è
 /// fermata a metà, al rientro l'app propone di finirla (solo il codice dell'account).
-const Set<String> keepOnWipe = {reviewStoreKey, cacheClearPendingKey, deletionPendingKey};
+/// 24/12/2026: [mascotStorageKey] resta perché ricorda quali account hanno già visto la
+/// guida di Lucien (solo uid, mai email) e le guide delle pagine già viste: senza, la guida
+/// tornava a ogni nuovo accesso (decisione del proprietario: solo al primo accesso).
+const Set<String> keepOnWipe = {reviewStoreKey, cacheClearPendingKey, deletionPendingKey, mascotStorageKey};
 
 Future<void> wipeDeviceData() async {
   final prefs = await SharedPreferences.getInstance();

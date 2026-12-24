@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Soldato",
+  "en": "Soldier"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Punteggi di caratteristica:** Forza, Destrezza, Costituzione\n\n**Talento:** Aggressore selvaggio (vedi capitolo \"Talenti\")\n\n**Competenze nelle abilità:** Atletica e Intimidire\n\n**Competenza negli strumenti:** Un tipo di gioco a scelta (vedi \"Equipaggiamento\")\n\n**Equipaggiamento:** a scelta tra A e B: (A) lancia, arco corto, 20 frecce, gioco (lo stesso scelto sopra), borsa del guaritore, faretra, abiti da viaggiatore, 14 mo; o (B) 50 mo",
+  "en": "**Ability Scores:** Strength, Dexterity, Constitution\n\n**Feat:** Savage Attacker (see “Feats”)\n\n**Skill Proficiencies:** Athletics and Intimidation\n\n**Tool Proficiency:** Choose one kind of Gaming Set (see “Equipment”)\n\n**Equipment:** Choose A or B: (A) Spear, Shortbow, 20 Arrows, Gaming Set (same as above), Healer’s Kit, Quiver, Traveler’s Clothes, 14 GP; or (B) 50 GP"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "id": "LNG001",
+ "slug": "language.common",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "common",
+  "rarity": "standard",
+  "roll": null,
+  "everyCharacter": true
+ },
+ "links": []
+}

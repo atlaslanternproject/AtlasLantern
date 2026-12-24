@@ -1,0 +1,15 @@
+{
+ "id": "LNG004",
+ "slug": "language.giant",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "giant",
+  "rarity": "standard",
+  "roll": {
+   "min": 7,
+   "max": 7
+  }
+ },
+ "links": []
+}

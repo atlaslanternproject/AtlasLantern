@@ -1,0 +1,62 @@
+{
+ "id": "OBJ029",
+ "slug": "item.dungeoneers_pack",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "pack",
+  "priceCp": 1200,
+  "weightLb": 55,
+  "consumable": false,
+  "attunement": false,
+  "contents": [
+   {
+    "id": "OBJ094",
+    "count": 1
+   },
+   {
+    "id": "OBJ091",
+    "count": 1
+   },
+   {
+    "id": "OBJ071",
+    "count": 1
+   },
+   {
+    "id": "OBJ063",
+    "count": 2
+   },
+   {
+    "id": "OBJ075",
+    "count": 10
+   },
+   {
+    "id": "OBJ025",
+    "count": 1
+   },
+   {
+    "id": "OBJ003",
+    "count": 1
+   },
+   {
+    "id": "OBJ090",
+    "count": 10
+   },
+   {
+    "id": "OBJ064",
+    "count": 1
+   }
+  ]
+ },
+ "links": [
+  "OBJ094",
+  "OBJ091",
+  "OBJ071",
+  "OBJ063",
+  "OBJ075",
+  "OBJ025",
+  "OBJ003",
+  "OBJ090",
+  "OBJ064"
+ ]
+}

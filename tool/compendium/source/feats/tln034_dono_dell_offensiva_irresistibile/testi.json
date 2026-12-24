@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Dono dell'offensiva irresistibile",
+  "en": "Boon of Irresistible Offense"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il suo punteggio di Forza o Destrezza aumenta di 1, fino a un massimo di 30.\n\n**Ignora difese.** I danni contundenti, perforanti e taglienti inflitti dal personaggio ignorano sempre la resistenza.\n\n**Colpo soverchiante.** Quando tira per colpire con il d20 e ottiene un 20, il personaggio può infliggere una quantità di danni extra al bersaglio pari al punteggio di caratteristica incrementato da questo talento. Il danno aggiuntivo è dello stesso tipo di quello dell'attacco.",
+  "en": "You gain the following benefits.\n\n**Ability Score Increase.** Increase your Strength or Dexterity score by 1, to a maximum of 30.\n\n**Overcome Defenses.** The Bludgeoning, Piercing, and Slashing damage you deal always ignores Resistance.\n\n**Overwhelming Strike.** When you roll a 20 on the d20 for an attack roll, you can deal extra damage to the target equal to the ability score increased by this feat. The extra damage’s type is the same as the attack’s type."
+ }
+}

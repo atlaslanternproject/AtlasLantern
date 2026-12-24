@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Tiro",
+  "en": "Archery"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Il personaggio ottiene un bonus di +2 ai tiri per colpire che effettua con le armi a distanza.",
+  "en": "You gain a +2 bonus to attack rolls you make with Ranged weapons."
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "id": "LNG003",
+ "slug": "language.elvish",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "elvish",
+  "rarity": "standard",
+  "roll": {
+   "min": 5,
+   "max": 6
+  }
+ },
+ "links": []
+}

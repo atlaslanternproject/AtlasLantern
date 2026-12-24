@@ -87,7 +87,11 @@ void main() {
 
   test('tutte approvate (anche REG038-050) e visibili anche a un ospite', () async {
     expectAllApproved([...weapons, ...props, ...mastery]);
-    expectAllApproved(packEntries('rules_srd.json', 'rule').where((r) => int.parse(r.id.substring(3)) >= 38).toList());
+    // Solo REG038-050: le regole dopo la 50 (talenti, background) sono di altre tappe.
+    expectAllApproved(packEntries('rules_srd.json', 'rule').where((r) {
+      final n = int.parse(r.id.substring(3));
+      return n >= 38 && n <= 50;
+    }).toList());
     final guest = await guestIds();
     expect(guest.where((id) => id.startsWith('WP')).length, 56);
     expect(guest.containsAll([for (var i = 38; i <= 50; i++) 'REG0$i']), isTrue);

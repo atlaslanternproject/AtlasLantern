@@ -1437,6 +1437,9 @@ class AppLocalizationsEn extends AppLocalizations {
         'weapon_property': 'Weapon property',
         'weapon_mastery': 'Weapon mastery',
         'armor': 'Armor',
+        'language': 'Language',
+        'feat': 'Feat',
+        'background': 'Background',
         'other': '$type',
       },
     );
@@ -1510,6 +1513,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'focus': 'Spellcasting focus',
         'utility': 'Gear',
         'camp': 'Clothes and camp',
+        'pack': 'Equipment pack',
         'tool': 'Tool',
         'weapon': 'Weapon',
         'armor': 'Armor',
@@ -2181,7 +2185,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ28 => 'Does Lucien also explain single pages?';
 
   @override
-  String get faqA28 => 'Yes. The first time you open a page with a guide (for now the Library), Lucien explains it in a few steps and lights up the part he is talking about. \"Skip\" closes it until the next time you open the app, \"Don\'t show again\" turns it off. To see it again tap the \"?\" at the top. Guides don\'t appear if you turn tips off in Tower (Settings) > Gameplay, and they come back with \"Restore tips\".';
+  String get faqA28 => 'Yes. The first time you open a page with a guide (for now the Library), Lucien explains it in a few steps and lights up the part he is talking about. \"Skip\" and \"Don\'t show again\" close it for good. To see it again tap the \"?\" at the top. Guides don\'t appear if you turn tips off in Tower (Settings) > Gameplay, and they come back with \"Restore tips\".';
 
   @override
   String get faqQ29 => 'What changes when I pick a class style?';
@@ -3526,4 +3530,158 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA54 => 'The app converts the English book\'s feet into metres (25 feet = 7.5 m), like every distance. The Italian SRD table says 7 m: the official text stays, the calculation follows the original. You can switch to feet in Settings > Gameplay.';
+
+  @override
+  String get compPackContents => 'Contents';
+
+  @override
+  String compPackItem(int count, String name) {
+    return '$count × $name';
+  }
+
+  @override
+  String get compLanguageRarityLabel => 'Type';
+
+  @override
+  String compLanguageRarity(String rarity) {
+    String _temp0 = intl.Intl.selectLogic(
+      rarity,
+      {
+        'standard': 'Standard language',
+        'rare': 'Rare language',
+        'other': '$rarity',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compLanguageRoll => '1d12 roll';
+
+  @override
+  String inventoryPackNote(String container) {
+    return 'You get $container with all the pack\'s contents inside.';
+  }
+
+  @override
+  String get faqQ55 => 'What happens when I add an equipment pack to the inventory?';
+
+  @override
+  String get faqA55 => 'You get its container (the backpack, or the chest for the diplomat\'s pack) with all the items inside, each with its quantity. The pack is not a separate item, so the weight is not counted twice. If not everything fits in the backpack (30 pounds), the heaviest items stay on the character, and the app tells you: the total weight does not change and you can move them as usual.';
+
+  @override
+  String inventoryPackOutside(String container, String items) {
+    return 'Not everything fit in $container: $items carried on the person.';
+  }
+
+  @override
+  String get faqQ56 => 'Why are some items on my character instead of in the backpack after adding a pack?';
+
+  @override
+  String get faqA56 => 'A backpack holds at most 30 pounds. If the pack\'s contents weigh more, the app leaves out the heaviest items (usually the rations) until the rest fits, and tells you. The total weight is the same and you can move them wherever you like, like any item.';
+
+  @override
+  String compFeatCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(
+      category,
+      {
+        'origin': 'Origin Feat',
+        'general': 'General Feat',
+        'fightingStyle': 'Fighting Style Feat',
+        'epicBoon': 'Epic Boon Feat',
+        'other': '$category',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compFeatPrerequisite => 'Prerequisite';
+
+  @override
+  String get compFeatNoPrerequisite => 'None';
+
+  @override
+  String compFeatLevel(int level) {
+    return 'Level $level+';
+  }
+
+  @override
+  String compFeatAbilityMin(String abilities, int min) {
+    return '$abilities $min+';
+  }
+
+  @override
+  String compFeatFeature(String feature) {
+    String _temp0 = intl.Intl.selectLogic(
+      feature,
+      {
+        'fightingStyle': 'Fighting Style Feature',
+        'spellcasting': 'Spellcasting Feature',
+        'other': '$feature',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compFeatRepeatable => 'Repeatable';
+
+  @override
+  String get compFeatIncreaseLabel => 'Ability Score Increase';
+
+  @override
+  String get compFeatIncreaseAny => 'one of your choice';
+
+  @override
+  String compFeatIncreaseOne(String abilities, int amount, int max) {
+    return '$abilities: +$amount, up to $max';
+  }
+
+  @override
+  String compFeatIncreaseSplit(int max) {
+    return '+2 to one or +1 to two, up to $max';
+  }
+
+  @override
+  String get compBgAbilities => 'Ability Scores';
+
+  @override
+  String get compBgFeat => 'Feat';
+
+  @override
+  String get compBgSkills => 'Skill Proficiencies';
+
+  @override
+  String get compBgTool => 'Tool Proficiency';
+
+  @override
+  String compBgEquipment(String option) {
+    return 'Equipment $option';
+  }
+
+  @override
+  String compBgChoice(String items) {
+    return 'one of $items';
+  }
+
+  @override
+  String get compBgSameTool => 'same as above';
+
+  @override
+  String compBgFeatList(String feat, String list) {
+    return '$feat ($list)';
+  }
+
+  @override
+  String get faqQ57 => 'Can I already choose feats and backgrounds for my character?';
+
+  @override
+  String get faqA57 => 'Not yet. Feats and backgrounds are in the Library and the app can already check their rules: prerequisites, ability score increases, equipment. The link to the character sheet will come in a later version. Meanwhile you can read them and note them on your paper sheet.';
+
+  @override
+  String get faqQ58 => 'When does Lucien\'s guide appear?';
+
+  @override
+  String get faqA58 => 'Only the first time you sign in with your account. \"Skip\", \"Don\'t show again\" and the end of the guide mark it as seen for good, even if you sign out and back in or update the app. On another phone or computer it may appear once. To see it again: Tower (Settings) > Information > Lucien\'s guide, or the \"?\" at the top of pages that have a guide.';
 }

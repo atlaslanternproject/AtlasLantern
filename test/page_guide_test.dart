@@ -1,8 +1,8 @@
 // Guide di Lucien per pagina (09/12/2026): la guida della Biblioteca compare la prima
 // volta con l'elemento evidenziato; "Rivedi" riparte dal primo passo, la fine e "Non
-// mostrare più" la segnano vista, "Salta" la chiude solo per ora, il "?" la fa
-// rivedere; con i suggerimenti spenti non compare; la guida iniziale con "Salta" torna
-// alla prossima apertura. Se fallisce: features/mascot/presentation/guide/.
+// mostrare più" la segnano vista; dal 24/12/2026 anche "Salta" la segna vista per sempre
+// (guida della pagina e guida iniziale); il "?" e "Rivedi la guida" la fanno rivedere;
+// con i suggerimenti spenti non compare. Se fallisce: features/mascot/presentation/guide/.
 import 'package:atlaslantern_flutter/compendium/data/compendium_repository.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/browse/compendium_home_page.dart';
 import 'package:atlaslantern_flutter/compendium/providers/compendium_providers.dart';
@@ -78,12 +78,12 @@ void main() {
     expect(c.read(mascotProvider).tipSeen(pageGuideSeenId(PageGuides.library)), isTrue);
   });
 
-  testWidgets('"Salta" chiude per ora, il "?" la fa rivedere, "Non mostrare più" la salva', (t) async {
+  testWidgets('"Salta" la segna vista per sempre, il "?" la fa rivedere', (t) async {
     final c = await _pump(t, const CompendiumHomePage());
     await t.tap(find.byKey(const Key('guide-skip')));
     await t.pumpAndSettle();
     expect(find.byType(GuideOverlay), findsNothing);
-    expect(c.read(mascotProvider).tipSeen(pageGuideSeenId(PageGuides.library)), isFalse);
+    expect(c.read(mascotProvider).tipSeen(pageGuideSeenId(PageGuides.library)), isTrue);
     await t.tap(find.byKey(const Key('page-guide-replay-library')));
     await t.pumpAndSettle();
     expect(find.text(l.libraryGuide1), findsOneWidget);
@@ -98,20 +98,19 @@ void main() {
     expect(find.byType(GuideOverlay), findsNothing);
   });
 
-  testWidgets('guida iniziale: "Salta" torna alla prossima apertura, "Non mostrare più" no', (t) async {
+  testWidgets('guida iniziale: "Salta" la segna vista; "Rivedi la guida" la riapre', (t) async {
     final c = await _pump(t, const Scaffold(body: LucienGuideGate(child: Text('casa'))),
         mascot: const MascotSettings());
     expect(find.byType(LucienGuide), findsOneWidget);
     await t.tap(find.byKey(const Key('guide-skip')));
     await t.pumpAndSettle();
     expect(find.byType(LucienGuide), findsNothing);
-    expect(c.read(mascotProvider).guideSeen('acc'), isFalse, reason: 'tornerà alla prossima apertura');
-    c.read(guideSessionProvider.notifier).replay(startGuideId); // nuova apertura simulata
-    c.invalidate(guideSessionProvider);
+    expect(c.read(mascotProvider).guideSeen('acc'), isTrue, reason: 'non torna più');
+    c.invalidate(guideSessionProvider); // nuova apertura simulata
+    await t.pumpAndSettle();
+    expect(find.byType(LucienGuide), findsNothing);
+    c.read(guideRequestProvider.notifier).open(); // Informazioni > "Rivedi la guida"
     await t.pumpAndSettle();
     expect(find.byType(LucienGuide), findsOneWidget);
-    await t.tap(find.byKey(const Key('guide-never')));
-    await t.pumpAndSettle();
-    expect(c.read(mascotProvider).guideSeen('acc'), isTrue);
   });
 }

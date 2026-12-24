@@ -1,0 +1,11 @@
+{
+ "id": "LNG013",
+ "slug": "language.druidic",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "druidic",
+  "rarity": "rare"
+ },
+ "links": []
+}

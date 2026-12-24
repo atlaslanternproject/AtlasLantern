@@ -589,3 +589,101 @@ Fonte: SRD 5.2.1 inglese pp. 89–94 e italiano pp. 101–107 (`risorse/database
 9. **Cornice colorata**: strumenti, armi e armature restano **senza colore di cornice**. I colori degli oggetti hanno già 6 categorie con contrasto controllato. Se li vuoi, va aggiunta una riga alla tabella di coerenza.
 10. **Proprietà e padronanze** stanno nella categoria **Regole** della Biblioteca, accanto ai tipi di danno. Armi, armature e strumenti stanno in **Oggetti**, con un filtro per categoria.
 11. **Scheda del personaggio**: non è cambiata (solo nome, Forza e taglia). Le regole REG038–REG050 sono pronte e provate, ma non sono collegate alla scheda.
+
+### 43. Dotazioni e lingue (24/12/2026, branch `tappa-dotazioni-lingue`) — CONFERMATA dal proprietario (23/12/2026), tranne le righe sul 2014 (restano DA VERIFICARE)
+**Decisioni del 23/12/2026.** Le 26 voci sono approvate. Pesi inglesi convertiti, acciarino incluso, testo italiano identico, niente origine delle lingue, d12 dell'SRD: confermati. Dubbio 1: scelta la **proposta B** (fatta nella v0.87.0, vedi sotto "Zaino: come funziona ora"). Icona: una sola per tutte le lingue (LNG000).
+
+**Zaino: come funziona ora (v0.87.0).** Quando si aggiunge una dotazione, il contenitore non supera la sua capacità: se il contenuto è troppo, la riga più pesante va addosso al personaggio, e si ripete finché il resto ci sta. Il peso totale non cambia, gli inventari già salvati non cambiano e il messaggio finale dice cosa è rimasto addosso. Risultato con i dati SRD:
+- avventuriero ed esploratore: 10 razioni addosso (nello zaino 30 lb);
+- intrattenitore: 9 razioni e 3 costumi addosso (nello zaino 23,5 lb);
+- scassinatore: 5 razioni addosso (nello zaino 27 lb);
+- sacerdote e studioso: tutto nello zaino;
+- diplomatico: tutto nel forziere. Per l'SRD il forziere porta "12 piedi cubi", senza un limite in libbre, quindi non c'è un peso da superare.
+
+**Scelte fatte di notte (23/12/2026), facili da cambiare** (`lib/features/characters/domain/pack_actions.dart`).
+- A pari peso esce la prima riga nell'ordine dell'SRD.
+- "Addosso" vuol dire proprio addosso al personaggio, anche se lo zaino è stato messo dentro un altro contenitore (es. un barile). L'alternativa è lasciare il resto accanto allo zaino, nello stesso contenitore.
+- Le righe che vanno addosso si sommano a righe uguali già addosso (es. altre razioni), come ogni oggetto aggiunto dalla Biblioteca.
+
+Fonte: SRD 5.2.1 inglese pp. 20, 95–97 e italiano pp. 22–23, 108–110 (`risorse/database/*_SRD_CC_v5.2.1.pdf`). Le 26 voci nuove sono **da approvare**: si vedono solo in Revisione, mai agli ospiti. Nel dubbio ho seguito l'SRD alla lettera.
+
+**Conteggi con le tabelle SRD.**
+- Dotazioni: **7** (tabella "Equipaggiamento d'avventura"). Avevano già i codici OBJ029–035 nel vecchio elenco e le icone, quindi le ho messe tra gli Oggetti con la categoria nuova **Dotazione**. Nessun doppione: nessuna dotazione c'era già.
+- Lingue: **10 standard + 9 rare = 19** (tabelle "Lingue standard" e "Lingue rare"). Codici LNG001–019 del vecchio database, nella categoria **Regole** come proprietà e padronanze. Non sono collegate al personaggio.
+- Testi italiani: presenti per tutte le 26 voci. Nessuno è tradotto da me.
+
+**Dati usati.**
+- Dotazione: prezzo e peso della tabella, più il **contenuto** collegato agli oggetti già approvati (`data.contents`, con le quantità). Per tutte e 7 il peso della tabella inglese è **esattamente la somma** del contenuto: il controllo è nel generatore e nel test.
+- Lingua: standard o rara; per le standard il risultato del **d12** della tabella (il Comune ha "—"). Testo della carta: il paragrafo dell'SRD sopra la tabella (l'SRD non descrive le singole lingue). Il Primordiale ha anche la nota sui dialetti.
+- **Non presi dal vecchio database**: l'"origine" delle lingue (es. "Nani") e l'ordine del d12. L'origine non è nell'SRD 5.2.1. Il d12 del vecchio file era in ordine alfabetico ed era diverso dall'SRD (es. Nanico 10–11 invece di 3–4).
+
+**Testo italiano diverso dall'inglese.** Ho seguito l'inglese e ho lasciato il testo italiano com'è.
+1. **Pesi della tabella italiana** (IT p. 108):
+   - scassinatore: IT 19 kg, EN 42 lb (= 21 kg);
+   - sacerdote: IT 14 kg, EN 29 lb (= 14,5 kg);
+   - intrattenitore: IT 29 kg, EN 58,5 lb (= 29,25 kg).
+   Uso l'inglese convertito (1 lb = 0,5 kg), come già deciso al punto 28 C. La somma degli oggetti dà l'inglese.
+2. **Intrattenitore senza acciarino** (IT p. 109): l'elenco italiano non ha "acciarino con pietra focaia", quello inglese (p. 96) sì ("Tinderbox"). Il contenuto segue l'inglese, così il peso torna a 58,5 lb. Nel testo italiano c'è anche un refuso dell'SRD ("i seguenti i oggetti"), lasciato com'è.
+3. **Nome**: "Dungeoneer's Pack" in italiano è "Dotazione da avventuriero" (già notato al punto 28 C).
+
+**Dubbi (decidi tu).**
+1. **Zaino troppo pieno.** Per l'SRD lo zaino porta 30 lb. In 4 dotazioni il contenuto pesa di più: avventuriero 50 lb, esploratore 50, intrattenitore 53,5, scassinatore 37. Così com'è, dopo "Aggiungi all'inventario" la scheda mostra l'avviso "contenitore troppo pieno" (solo un avviso, mai un blocco).
+   - Proposta A (fatta ora): tutto nello zaino, avviso visibile, il DM decide.
+   - Proposta B: nello zaino fino a 30 lb, il resto **addosso** (es. giaciglio e corda).
+2. **"Aggiungi all'inventario" su una dotazione.** Prima non c'era nessuna dotazione, quindi non funzionava in nessun altro modo. Ora arriva il contenitore (zaino, o il forziere per il diplomatico) come riga nuova con dentro i singoli oggetti. La dotazione non diventa una riga, così il peso si conta una volta sola. Con 2 dotazioni arrivano 2 zaini.
+3. **Sfere metalliche e candele.** Ho usato gli oggetti già approvati così come sono: 1 sacchetto di sfere metalliche, 10 candele.
+4. **Cornice**: le dotazioni restano senza colore di cornice, come strumenti, armi e armature (punto 42).
+
+**Differenze dal 2014.** Lato 2024: SRD 5.2.1, pagina indicata. Lato 2014: SRD 5.1. **Il PDF del 2014 non è in `risorse/database`**, quindi le righe sul 2014 sono DA VERIFICARE sul testo.
+- **Lingue** (p. 20):
+  - 2024: il Draconico è standard; c'è la Lingua dei segni comune; Druidico e Gergo ladresco sono lingue rare; c'è il tiro sul d12.
+  - 2014: il Draconico era "esotico"; non c'era la lingua dei segni; Druidico e Gergo ladresco erano solo privilegi di classe; le tabelle avevano "parlanti tipici" e "alfabeto" e non c'era il d12.
+- **Dotazioni** (p. 96):
+  - 2024: il contenuto cambia (es. avventuriero con triboli, piede di porco e olio; scassinatore con zaino, sfere metalliche e lanterna schermabile).
+  - 2014: c'erano chiodi da rocciatore e martello, che nell'SRD 5.2.1 non esistono più come oggetti.
+  - Prezzo del sacerdote: 2024 33 mo; 2014 19 mo.
+
+### 44. Talenti e background (24/12/2026, branch `tappa-talenti-background`) — CONFERMATA dal proprietario (24/12/2026), tranne le righe sul 2014 (restano DA VERIFICARE). Voci approvate nella v0.89.0. Da fare quando si collega la scheda: prima di un aumento che fa perdere un punto (dubbio 1), l'app avvisa e chiede conferma.
+Fonte: SRD 5.2.1 inglese pp. 83, 87–88 e italiano pp. 93, 98–100 (`risorse/database/*_SRD_CC_v5.2.1.pdf`). Le voci nuove sono **da approvare**: si vedono solo in Revisione, mai agli ospiti. Nel dubbio ho seguito l'SRD alla lettera. Non sono collegate alla scheda del personaggio: per ora ci sono solo le regole di calcolo, con i loro test.
+
+**Talenti: conteggi con l'SRD.** 17 talenti: 4 Origini (Abile, Aggressore selvaggio, Allerta, Iniziato alla magia), 2 Generali (Aumento dei punteggi di caratteristica, Lottatore), 4 Stile di combattimento (Combattere con armi possenti, Combattere con due armi, Difesa, Tiro), 7 Doni epici.
+- Codici TLN del vecchio database, che ha 75 talenti: gli altri 58 non sono nell'SRD e non ci sono.
+- Testi italiani presenti per tutti e 17, nessuno tradotto da me. Uno script ha controllato che ogni frase, IT ed EN, sia nell'SRD parola per parola. Ho aggiunto solo il grassetto sui nomi dei benefici ("**Competenza in iniziativa.**"), come negli altri testi.
+
+**Dati dei talenti.** Categoria, prerequisito (livello, caratteristica minima, privilegio), ripetibile, aumento di caratteristica (quali, in che modo, fino a quanto), effetti. Gli effetti sono solo codici (es. `truesight` con 60 piedi), senza parole: le parole stanno nel testo.
+
+**Regole di calcolo nuove (da approvare, voci REG in Biblioteca > Regole).**
+- REG051 prerequisiti di un talento: l'app dice cosa manca, il DM decide.
+- REG052 talenti ripetibili, con Iniziato alla magia ripetibile solo con un'altra lista di incantesimi.
+- REG053 aumento di caratteristica, usato anche dai background: un punteggio non supera il massimo (20, o 30 per i doni epici).
+
+**Dubbi sui talenti (decidi tu).**
+1. **Punto perso al massimo.** Con l'Aumento dei punteggi, Forza 19 e +2 a Forza dà 20: un punto si perde. È l'SRD alla lettera ("non può incrementare un punteggio oltre il 20"). L'app lo segnala (`capped`), senza spostare il punto altrove.
+2. **Prerequisiti "salvo privilegio".** L'SRD permette a un privilegio di saltare i prerequisiti. L'app quindi avvisa e non blocca mai.
+3. **Categoria nelle carte.** Al posto del livello le carte mostrano la categoria ("Talento Origini"), con il nome dell'SRD italiano. C'è anche il filtro Categoria, lo stesso degli oggetti.
+
+**Background: conteggi con l'SRD.** 4 background: Accolito, Criminale, Sapiente, Soldato. Codici BCK del vecchio database, che ne ha 16: gli altri 12 non sono nell'SRD e non ci sono. I testi italiani ci sono per tutti e 4, e uno script li ha controllati parola per parola, IT ed EN.
+
+**Dati dei background, collegati alle voci esistenti.**
+- Le tre caratteristiche e il talento: Iniziato alla magia con la lista del chierico o del mago.
+- Le due abilità e lo strumento: per il Soldato, uno dei 4 giochi a scelta.
+- L'equipaggiamento A (oggetti, armi e strumenti già approvati, con le quantità, più le monete) oppure B (50 mo).
+
+**Regole di calcolo nuove (da approvare).**
+- REG054 aumento del background: +2 e +1, oppure +1 a tutte e tre, mai oltre 20. Usa il calcolo di REG053.
+- REG055 equipaggiamento A o B, con le scelte (simbolo sacro, gioco del Soldato). Dice solo cosa arriva: non tocca l'inventario finché il background non è collegato al personaggio.
+
+**Dubbi sui background (decidi tu).**
+1. **Simbolo sacro dell'Accolito.** L'SRD dice solo "simbolo sacro". Nel catalogo ce ne sono 3 (amuleto, emblema, reliquiario): è a scelta tra i 3.
+2. **Libro (preghiere) e libro (storia).** Ho collegato il Libro normale: l'argomento resta nel testo, non nei dati.
+3. **Sapiente, testo italiano.** Manca una virgola dopo "libro (storia)". L'ho lasciato com'è, perché il testo dell'SRD non si cambia.
+4. **Valore del pacchetto A.** Non sempre fa 50 mo: Accolito e Criminale arrivano a 50, il Sapiente a 45, il Soldato a 49 più il gioco scelto. È l'SRD così com'è: nessun controllo né correzione.
+5. **Strumenti nel testo introduttivo.** L'italiano dice "descritti nel capitolo Strumenti", l'inglese "Equipment". Solo nel testo generale dei background, che non è nelle voci.
+
+**Differenze dal 2014.** Lato 2024: SRD 5.2.1, pagina indicata. Lato 2014: SRD 5.1. **Il PDF del 2014 non è in `risorse/database`**, quindi le righe sul 2014 sono DA VERIFICARE sul testo.
+- **Talenti** (pp. 87–88):
+  - 2024: 17 talenti divisi in 4 categorie con prerequisiti di livello; l'Aumento dei punteggi è un talento; gli stili di combattimento sono talenti; i doni epici arrivano al 19º livello.
+  - 2014: l'SRD aveva un solo talento (Lottatore, prerequisito Forza 13, senza livello); l'aumento dei punteggi era un privilegio di classe; gli stili di combattimento erano privilegi di classe; niente categorie, niente talenti delle origini, niente doni epici nell'SRD.
+- **Background** (p. 83):
+  - 2024: tre caratteristiche da aumentare (+2/+1 o +1/+1/+1), un talento Origini, due abilità, uno strumento, equipaggiamento A o 50 mo.
+  - 2014: l'SRD aveva solo l'Accolito; gli aumenti di caratteristica venivano dalla razza, non c'era il talento; il background dava abilità, lingue o strumenti, equipaggiamento fisso, un privilegio (es. "Rifugio dei fedeli") e i tratti di personalità.

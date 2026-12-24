@@ -3,11 +3,14 @@
 // Si combinano con Fonte e tra loro. Stesso pulsante e stesso pop-up degli altri filtri
 // (entry_filters_bar.dart, entry_filter_popup.dart); valori presi dai dati.
 // Fasce di prezzo e peso: soglie in compendium/domain/item_price.dart.
+// Talenti (24/12/2026): solo Categoria (Origini, Generale…), stesso filtro (data.category);
+// solo dove non ci sono oggetti, così in Revisione non si confonde con quello degli oggetti.
 import 'package:flutter/material.dart';
 import '../../../features/settings/provider/regional_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../domain/compendium_entry.dart';
 import '../../domain/entry_filters.dart';
+import '../../domain/feat_categories.dart';
 import '../../domain/item_price.dart';
 import '../item_facts.dart';
 import 'entry_filter_popup.dart';
@@ -24,7 +27,7 @@ List<Widget> itemFilterButtons(
   FilterButton button,
 ) {
   final items = all.where(isInventoryItem).toList();
-  if (items.isEmpty) return const [];
+  if (items.isEmpty) return _featButtons(context, l10n, all, f, onChanged, button);
   List<String> present(List<String> order, String? Function(CompendiumEntry) of) {
     final have = {for (final e in items) of(e)};
     return order.where(have.contains).toList();
@@ -71,5 +74,24 @@ List<Widget> itemFilterButtons(
         (v) => f.copyWith(attunement: () => v)),
     pick<bool>('consumable', Icons.hourglass_bottom, l10n.compItemConsumable, const [true, false], f.consumable,
         yesNo, (v) => f.copyWith(consumable: () => v)),
+  ];
+}
+
+// Filtro Categoria dei talenti: valori presi dai dati, nell'ordine dell'SRD.
+List<Widget> _featButtons(BuildContext context, AppLocalizations l10n, List<CompendiumEntry> all, EntryFilters f,
+    ValueChanged<EntryFilters> onChanged, FilterButton button) {
+  final have = {for (final e in all) if (e.type == 'feat') e.data['category']};
+  final cats = featCategories.where(have.contains).toList();
+  if (cats.length < 2) return const [];
+  final current = f.itemCategory;
+  return [
+    button(
+      const Key('filter-category'),
+      Icons.category_outlined,
+      current == null ? l10n.compItemCategoryLabel : l10n.compFeatCategory(current),
+      current != null,
+      () => pickFilter<String>(context, l10n.compItemCategoryLabel, cats, current, l10n.compFeatCategory,
+          (v) => onChanged(f.copyWith(itemCategory: () => v))),
+    ),
   ];
 }

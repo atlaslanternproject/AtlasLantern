@@ -1,0 +1,11 @@
+{
+ "id": "LNG018",
+ "slug": "language.sylvan",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "sylvan",
+  "rarity": "rare"
+ },
+ "links": []
+}

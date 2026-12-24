@@ -1,0 +1,15 @@
+{
+ "id": "LNG002",
+ "slug": "language.draconic",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "draconic",
+  "rarity": "standard",
+  "roll": {
+   "min": 2,
+   "max": 2
+  }
+ },
+ "links": []
+}

@@ -1,0 +1,57 @@
+{
+ "id": "OBJ035",
+ "slug": "item.scholars_pack",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "pack",
+  "priceCp": 4000,
+  "weightLb": 22,
+  "consumable": false,
+  "attunement": false,
+  "contents": [
+   {
+    "id": "OBJ094",
+    "count": 1
+   },
+   {
+    "id": "OBJ055",
+    "count": 1
+   },
+   {
+    "id": "OBJ050",
+    "count": 1
+   },
+   {
+    "id": "OBJ066",
+    "count": 1
+   },
+   {
+    "id": "OBJ051",
+    "count": 1
+   },
+   {
+    "id": "OBJ063",
+    "count": 10
+   },
+   {
+    "id": "OBJ070",
+    "count": 10
+   },
+   {
+    "id": "OBJ003",
+    "count": 1
+   }
+  ]
+ },
+ "links": [
+  "OBJ094",
+  "OBJ055",
+  "OBJ050",
+  "OBJ066",
+  "OBJ051",
+  "OBJ063",
+  "OBJ070",
+  "OBJ003"
+ ]
+}

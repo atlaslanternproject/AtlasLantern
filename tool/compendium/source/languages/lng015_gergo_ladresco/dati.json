@@ -1,0 +1,11 @@
+{
+ "id": "LNG015",
+ "slug": "language.thieves_cant",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "thieves_cant",
+  "rarity": "rare"
+ },
+ "links": []
+}

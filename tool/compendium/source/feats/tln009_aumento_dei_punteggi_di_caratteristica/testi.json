@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Aumento dei punteggi di caratteristica",
+  "en": "Ability Score Improvement"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Aumenta un punteggio di caratteristica a sua scelta di 2, oppure aumenta due punteggi di caratteristica di 1. Questo talento non può incrementare un punteggio di caratteristica oltre il 20.\n\n**Ripetibile.** Questo talento è ottenibile più di una volta.",
+  "en": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can’t increase an ability score above 20.\n\n**Repeatable.** You can take this feat more than once."
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "id": "LNG007",
+ "slug": "language.halfling",
+ "type": "language",
+ "source": "srd52",
+ "data": {
+  "code": "halfling",
+  "rarity": "standard",
+  "roll": {
+   "min": 10,
+   "max": 11
+  }
+ },
+ "links": []
+}
