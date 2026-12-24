@@ -6,7 +6,8 @@
 // - filtri Da rivedere / Approvate / Da correggere, ricerca IT/EN/codice, e in più
 //   fonte, livello, scuola, classe, testo italiano mancante (browse/entry_filters_bar.dart, la stessa barra del compendio);
 // - "Approva tutti quelli filtrati" con conferma e "Annulla l'ultima approvazione multipla";
-// - tocco su una voce → scheda con Approva / Da correggere.
+// - tocco su una voce → scheda con Approva / Da correggere;
+// - 24/12/2026: filtro Lotto per i dati di tiro degli incantesimi.
 // Fuori dalla modalità sviluppatore la pagina è vuota (come la pagina sviluppatore).
 import 'package:flutter/material.dart';
 import '../../../core/widgets/icons/atlas_icon.dart';
@@ -46,6 +47,9 @@ class _CompendiumReviewPageState extends ConsumerState<CompendiumReviewPage> {
 
   /// Tipi scelti nel filtro Tipo (vuoto = tutti).
   Set<String> _types = const {};
+
+  /// Lotti scelti dei dati di tiro (vuoto = tutti).
+  Set<int> _batches = const {};
   List<CompendiumEntry> _shown = const [];
   List<CompendiumEntry> _all = const [];
 
@@ -92,7 +96,8 @@ class _CompendiumReviewPageState extends ConsumerState<CompendiumReviewPage> {
             .where((e) =>
                 matchesFilter(e, local, _filter, shipped) &&
                 _more.matches(e) &&
-                (_types.isEmpty || _types.contains(e.type)))
+                (_types.isEmpty || _types.contains(e.type)) &&
+                matchesBatch(e, _batches))
             .toList();
         _shown = shown;
         _all = all;
@@ -146,6 +151,18 @@ class _CompendiumReviewPageState extends ConsumerState<CompendiumReviewPage> {
                 onSelected: (on) => setState(() => _types = on ? {..._types, t} : ({..._types}..remove(t))),
               ),
         ]),
+        if (spellActionBatches(_all).isNotEmpty)
+          Wrap(spacing: AtlasSpacing.sm, runSpacing: AtlasSpacing.xs, children: [
+            Text(l10n.compFactLabel(l10n.reviewBatchFilter), style: TextStyle(color: context.atlas.textMuted)),
+            for (final b in spellActionBatches(_all))
+              FilterChip(
+                key: Key('review-batch-$b'),
+                materialTapTargetSize: MaterialTapTargetSize.padded,
+                label: Text(l10n.spellFactBatch(b)),
+                selected: _batches.contains(b),
+                onSelected: (on) => setState(() => _batches = on ? {..._batches, b} : ({..._batches}..remove(b))),
+              ),
+          ]),
         EntryFiltersBar(all: _all, filters: _more, review: true, onChanged: (f) => setState(() => _more = f)),
         if (_shown.isNotEmpty && _filter != ReviewFilter.approved)
           AtlasSettingsCard(

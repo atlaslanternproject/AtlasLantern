@@ -38,9 +38,15 @@
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 11,
-   "sha256": "9e54229afdfa4dac573256555fc0a873825c29e32e1f3190c26e5c1b2b701030",
-   "entries": 97
+   "version": 12,
+   "sha256": "97cce827f882d573adeed16a1726aa84fdeba46c416a9ffe0957f611025579a8",
+   "entries": 101
+  },
+  "spell_actions": {
+   "file": "spell_actions_srd.json",
+   "version": 1,
+   "sha256": "eb33673795bf192ba9ade006a3cd21e3ad264dfc038674e06dd1fbc7e7e990c1",
+   "entries": 10
   },
   "spells": {
    "file": "spells_srd.json",

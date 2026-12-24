@@ -1,0 +1,32 @@
+{
+ "id": "SAZ007",
+ "slug": "spell_action.moonbeam",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL073",
+  "batch": 1,
+  "save": "AST003",
+  "onSave": "half",
+  "upcast": {
+   "from": 2,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d10"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "2d10",
+    "kind": "damage",
+    "damage": "DMG011",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL073"
+ ]
+}

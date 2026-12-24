@@ -2738,7 +2738,7 @@ abstract class AppLocalizations {
   /// No description provided for @compTypeName.
   ///
   /// In en, this message translates to:
-  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} feat{Feat} background{Background} other{{type}}}'**
+  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} feat{Feat} background{Background} spell_action{Roll data} other{{type}}}'**
   String compTypeName(String type);
 
   /// No description provided for @ruleAbilityName.
@@ -6232,6 +6232,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only the first time you sign in with your account. \"Skip\", \"Don\'t show again\" and the end of the guide mark it as seen for good, even if you sign out and back in or update the app. On another phone or computer it may appear once. To see it again: Tower (Settings) > Information > Lucien\'s guide, or the \"?\" at the top of pages that have a guide.'**
   String get faqA58;
+
+  /// No description provided for @spellRollTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll from the card'**
+  String get spellRollTitle;
+
+  /// No description provided for @spellRollDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Data awaiting approval: visible only in developer mode.'**
+  String get spellRollDraft;
+
+  /// No description provided for @spellRollSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell slot'**
+  String get spellRollSlot;
+
+  /// No description provided for @spellRollSlotValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String spellRollSlotValue(int level);
+
+  /// No description provided for @spellRollCharLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Character level'**
+  String get spellRollCharLevel;
+
+  /// No description provided for @spellRollMod.
+  ///
+  /// In en, this message translates to:
+  /// **'Spellcasting ability modifier'**
+  String get spellRollMod;
+
+  /// No description provided for @spellRollModHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type it yourself, e.g. 3'**
+  String get spellRollModHint;
+
+  /// No description provided for @spellRollModMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This spell adds your spellcasting ability modifier: type it in the field above. The app never makes it up.'**
+  String get spellRollModMissing;
+
+  /// No description provided for @spellRollCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical Hit: damage dice rolled twice'**
+  String get spellRollCritical;
+
+  /// No description provided for @spellRollDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll damage'**
+  String get spellRollDamage;
+
+  /// No description provided for @spellRollHeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll healing'**
+  String get spellRollHeal;
+
+  /// No description provided for @spellRollTempHp.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll Temporary HP'**
+  String get spellRollTempHp;
+
+  /// No description provided for @spellRollResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll result'**
+  String get spellRollResult;
+
+  /// No description provided for @spellRollInstance.
+  ///
+  /// In en, this message translates to:
+  /// **'Dart or ray {n}'**
+  String spellRollInstance(int n);
+
+  /// No description provided for @spellRollLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{what}: {formula} = {total}'**
+  String spellRollLine(String what, String formula, int total);
+
+  /// No description provided for @spellRollTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {total}'**
+  String spellRollTotal(int total);
+
+  /// No description provided for @spellRollHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'If the target succeeds on the saving throw: {total} (half, rounded down).'**
+  String spellRollHalf(int total);
+
+  /// No description provided for @spellRollPerTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Some damage repeats on later turns: read the text.'**
+  String get spellRollPerTurn;
+
+  /// No description provided for @spellRollNotApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'The result isn\'t applied to anyone: read it out at the table, the GM decides.'**
+  String get spellRollNotApplied;
+
+  /// No description provided for @spellRollModifierWord.
+  ///
+  /// In en, this message translates to:
+  /// **'mod.'**
+  String get spellRollModifierWord;
+
+  /// No description provided for @spellKindHeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing'**
+  String get spellKindHeal;
+
+  /// No description provided for @spellKindTempHp.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary HP'**
+  String get spellKindTempHp;
+
+  /// No description provided for @spellFactsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll data (approved separately)'**
+  String get spellFactsTitle;
+
+  /// No description provided for @spellFactBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch {n}'**
+  String spellFactBatch(int n);
+
+  /// No description provided for @spellFactAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, melee{Melee spell attack} ranged{Ranged spell attack} other{Spell attack}}'**
+  String spellFactAttack(String kind);
+
+  /// No description provided for @spellFactSave.
+  ///
+  /// In en, this message translates to:
+  /// **'{ability} saving throw'**
+  String spellFactSave(String ability);
+
+  /// No description provided for @spellFactSaveHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'on a success: half damage'**
+  String get spellFactSaveHalf;
+
+  /// No description provided for @spellFactRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll {n}'**
+  String spellFactRoll(int n);
+
+  /// No description provided for @spellFactAddMod.
+  ///
+  /// In en, this message translates to:
+  /// **'+ spellcasting ability modifier'**
+  String get spellFactAddMod;
+
+  /// No description provided for @spellFactPerTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'repeats on later turns (see text)'**
+  String get spellFactPerTurn;
+
+  /// No description provided for @spellFactCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Darts or rays'**
+  String get spellFactCount;
+
+  /// No description provided for @spellFactUpcast.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher slot (from {from}, every {every})'**
+  String spellFactUpcast(int from, int every);
+
+  /// No description provided for @spellFactUpcastAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'roll {n}: +{what}'**
+  String spellFactUpcastAdd(int n, String what);
+
+  /// No description provided for @spellFactUpcastCount.
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} darts or rays'**
+  String spellFactUpcastCount(int n);
+
+  /// No description provided for @spellFactCantrip.
+  ///
+  /// In en, this message translates to:
+  /// **'{how, select, count{Cantrip: more beams at levels 5, 11 and 17} other{Cantrip: more dice at levels 5, 11 and 17}}'**
+  String spellFactCantrip(String how);
+
+  /// No description provided for @spellFactSpellText.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell text (approved, unchanged)'**
+  String get spellFactSpellText;
+
+  /// No description provided for @reviewBatchFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch'**
+  String get reviewBatchFilter;
+
+  /// No description provided for @faqQ59.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I roll a spell\'s damage from its card?'**
+  String get faqQ59;
+
+  /// No description provided for @faqA59.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, for spells with numbers (damage, healing, Temporary Hit Points), once their roll data is approved. Choose the slot (or the character level for cantrips), type your spellcasting ability modifier if needed and tap \"Roll damage\" or \"Roll healing\". The app explains the result but doesn\'t apply it to anyone: you read it at the table and the GM decides. It also works offline.'**
+  String get faqA59;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -58,6 +58,10 @@ import '../origini/reg052_talenti_ripetibili.dart';
 import '../origini/reg053_aumento_caratteristica.dart';
 import '../origini/reg054_aumenti_background.dart';
 import '../origini/reg055_equipaggiamento_background.dart';
+import '../incantesimi/reg056_attacco_incantesimo.dart';
+import '../incantesimi/reg057_cd_tiro_salvezza.dart';
+import '../incantesimi/reg058_concentrazione.dart';
+import '../incantesimi/reg059_trucchetti.dart';
 
 const List<RuleInfo> allRules = [
   reg001Info,
@@ -115,4 +119,8 @@ const List<RuleInfo> allRules = [
   reg053Info,
   reg054Info,
   reg055Info,
+  reg056Info,
+  reg057Info,
+  reg058Info,
+  reg059Info,
 ];

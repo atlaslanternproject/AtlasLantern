@@ -1871,3 +1871,40 @@ Divisione **esclusiva** per comportamento principale:
    - B) tutto insieme alla fine.
 
    **Consiglio A**: lotti piccoli, errori trovati presto.
+
+## Unione della v0.89.0 e idea rimandata (24/12/2026)
+- `tappa-talenti-background` unito in `main` e inviato su GitHub (merge `fced8a9`), con l'ok del proprietario: nessuna modifica in sospeso, analisi pulita, 753 test superati, nessun conflitto.
+- **Idea rimandata**: guida di Lucien su un dispositivo nuovo. Resta com'è: può comparire una volta per dispositivo. Nessun campo su Firestore, decisione del proprietario. Se un giorno serve: campo `guideSeen` nel profilo, con una regola Firestore da approvare.
+
+## Incantesimi funzionanti, passi 1–4 della proposta — branch `tappa-incantesimi-motore` — v0.90.0+128
+Scelte del proprietario: 1A ("Tira dalla carta" subito), 2B (solo incantesimi con numeri), 3A (aree solo come indicazione), 4A (il risultato si legge al tavolo, non si applica), 5A (un lotto alla volta). Il passo 5 aspetta Classi e Specie.
+- **Valutazione**:
+  - Esiste già? Sì: 4 calcoli in `lib/rules/incantesimi/` senza REG, i dadi dell'app (`DiceService`), la scheda unica `EntryView`, la Revisione. Si riusano; i moduli nuovi sono `spell_action.dart` (schema), `spell_roll.dart` (tiro), `presentation/spell/` (sezione, risultato, dati per la Revisione) e `spell_action_providers.dart`.
+  - Tocca: pacchetto nuovo `spell_actions`, controlli dei pacchetti, Revisione (tipo e filtro Lotto). Gli incantesimi non cambiano.
+  - Test: regole, schema, tiro, visibilità, 320 px scuro e chiaro.
+- **Approvazioni separate**: i dati di tiro sono voci SAZ### in un pacchetto a parte. I 339 incantesimi restano approvati e visibili, con i testi identici ("0 cambiate"). Finché un dato SAZ non è approvato, i pulsanti si vedono solo in modalità sviluppatore; approvato, li vedono tutti, ospiti compresi. Test: `test/compendium/spell_roll_ui_test.dart`.
+- **Regole REG056–059** (da approvare), controllate sull'SRD 5.2.1 inglese:
+  - REG056 attacco con incantesimo (p. 106);
+  - REG057 CD del tiro salvezza (p. 106);
+  - REG058 concentrazione (p. 179), con il massimo 30;
+  - REG059 trucchetti (p. 25).
+
+  Le differenze dal 2014 sono in DA-CONFERMARE 45 (da verificare).
+- **Schema e validatore** (`lib/rules/incantesimi/spell_action.dart`, usato anche dal controllo dei pacchetti). Gestisce:
+  - tiro per colpire o tiro salvezza, con la metà se il tiro salvezza riesce;
+  - più tipi di danno;
+  - modificatore da incantatore sommato;
+  - dardi o raggi;
+  - danni che si ripetono nei turni;
+  - cura e PF temporanei;
+  - slot superiore (dadi, numero fisso o raggi in più);
+  - trucchetti che crescono (dadi o raggi).
+- **Campione (lotto 1, 10 voci)**, uno per gruppo:
+  - Dardo di fuoco, Deflagrazione occulta, Dardo incantato, Raggio rovente, Palla di fuoco;
+  - Colpo infuocato, Bagliore lunare, Cura ferite, Arma spirituale, Vita falsata.
+- **Tira dalla carta**: sotto la carta dell'incantesimo ci sono i pulsanti "Tira danni", "Tira cura" e "Tira PF temporanei".
+  - Si sceglie lo slot, oppure il livello del personaggio per i trucchetti.
+  - Il modificatore lo scrivi tu: se serve e manca, l'app avvisa e non tira.
+  - Il critico c'è solo con il tiro per colpire.
+  - Il risultato è spiegato riga per riga, con la metà se serve e "non si applica a nessuno". Tutto locale, quindi anche senza rete.
+- **Controllo dei numeri**: uno script (fuori dal repository) confronta ogni dado, tipo, caratteristica, numero di raggi e slot con il testo italiano e quello inglese. Campione: tutto confermato.

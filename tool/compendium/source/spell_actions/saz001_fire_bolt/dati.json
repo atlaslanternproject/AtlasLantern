@@ -1,0 +1,22 @@
+{
+ "id": "SAZ001",
+ "slug": "spell_action.fire_bolt",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "CAN005",
+  "batch": 1,
+  "attack": "ranged",
+  "cantrip": "dice",
+  "rolls": [
+   {
+    "dice": "1d10",
+    "kind": "damage",
+    "damage": "DMG004"
+   }
+  ]
+ },
+ "links": [
+  "CAN005"
+ ]
+}

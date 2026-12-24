@@ -199,6 +199,13 @@ try {
     return [f.entries.length, fine(f), b.entries.length, fine(b)];
   });
   ok('senza rete: 17 talenti e 4 background nella copia, tutti approvati e SRD', JSON.stringify(origins) === '[17,true,4,true]', JSON.stringify(origins));
+  // Dati di tiro degli incantesimi (24/12/2026): nella copia, solo SRD; gli incantesimi restano 339 approvati.
+  const acts = await page.evaluate(async () => {
+    const get = (p) => fetch(`assets/assets/compendium/${p}_srd.json`).then((r) => r.json());
+    const [a, s] = await Promise.all([get('spell_actions'), get('spells')]);
+    return [a.entries.length > 0, a.entries.every((e) => e.source === 'srd52' && e.type === 'spell_action'), s.entries.length, s.entries.every((e) => e.status === 'approvata')];
+  });
+  ok('senza rete: dati di tiro nella copia (solo SRD), 339 incantesimi approvati', JSON.stringify(acts) === '[true,true,339,true]', JSON.stringify(acts));
   t = await open(page, '/#/compendium/feats');
   ok('ospite: Talenti con le voci (Abile, 17 voci)', t.includes('Abile') && t.includes('17 voci'), t.slice(0, 200));
   t = await open(page, '/#/compendium/backgrounds');

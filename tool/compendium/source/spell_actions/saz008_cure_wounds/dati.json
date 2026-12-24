@@ -1,0 +1,29 @@
+{
+ "id": "SAZ008",
+ "slug": "spell_action.cure_wounds",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL017",
+  "batch": 1,
+  "upcast": {
+   "from": 1,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "2d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "2d8",
+    "kind": "heal",
+    "addMod": true
+   }
+  ]
+ },
+ "links": [
+  "SPL017"
+ ]
+}

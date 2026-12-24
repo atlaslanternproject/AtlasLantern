@@ -1,0 +1,22 @@
+{
+ "id": "SAZ002",
+ "slug": "spell_action.eldritch_blast",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "CAN006",
+  "batch": 1,
+  "attack": "ranged",
+  "cantrip": "count",
+  "rolls": [
+   {
+    "dice": "1d10",
+    "kind": "damage",
+    "damage": "DMG005"
+   }
+  ]
+ },
+ "links": [
+  "CAN006"
+ ]
+}

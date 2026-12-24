@@ -1,0 +1,79 @@
+// COMPENDIO — pop-up con il risultato di "Tira dalla carta" (24/12/2026), spiegato riga per
+// riga: per ogni dardo/raggio i dadi usciti, il numero fisso e il modificatore; poi il
+// totale per tipo, la metà se il tiro salvezza riesce, gli avvisi (critico, danni che si
+// ripetono) e sempre "non si applica a nessuno". Nomi dei tipi di danno e delle
+// caratteristiche dal compendio (voci DMG e AST), quindi nella lingua scelta.
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/l10n/l10n_extension.dart';
+import '../../../core/theme/atlas_palette.dart';
+import '../../../core/theme/atlas_spacing.dart';
+import '../../../core/theme/atlas_typography.dart';
+import '../../../core/widgets/feedback/atlas_popup.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../rules/incantesimi/spell_action.dart';
+import '../../../rules/incantesimi/spell_roll.dart';
+import '../../providers/compendium_providers.dart';
+
+/// Nome di una voce codificata (DMG…, AST…) nella lingua [lang]; il codice se manca.
+String codeName(WidgetRef ref, String code, String lang) =>
+    ref.read(compendiumProvider).value?.byId[code]?.displayName(lang) ?? code;
+
+/// Che cosa tira un pezzo: tipo di danno, cura o PF temporanei.
+String rollKindName(AppLocalizations l10n, WidgetRef ref, SpellRollSpec spec, String lang) => switch (spec.kind) {
+      SpellRollKind.damage => codeName(ref, spec.damage!.code, lang),
+      SpellRollKind.heal => l10n.spellKindHeal,
+      SpellRollKind.tempHp => l10n.spellKindTempHp,
+    };
+
+/// "3 + 5 + 1 + 2 mod." (il meno tipografico per i modificatori negativi).
+String _formula(AppLocalizations l10n, RolledPart p) {
+  final parts = [...p.values.map((v) => '$v'), if (p.bonus > 0) '${p.bonus}'];
+  var s = parts.join(' + ');
+  if (p.mod != 0) s += ' ${p.mod > 0 ? '+' : '−'} ${p.mod.abs()} ${l10n.spellRollModifierWord}';
+  return s;
+}
+
+Future<void> showSpellRollResult(BuildContext context, WidgetRef ref, SpellAction a, SpellRollResult r) {
+  final l10n = context.l10n;
+  final lang = Localizations.localeOf(context).languageCode;
+  final body = AtlasText.body.copyWith(color: context.atlas.textPrimary);
+  final muted = AtlasText.body.copyWith(color: context.atlas.textMuted);
+  final bold = body.copyWith(fontWeight: FontWeight.bold);
+  final instances = r.parts.map((p) => p.instance).toSet().length;
+  final lines = <Widget>[];
+  for (var i = 0; i < instances; i++) {
+    if (instances > 1) lines.add(Text(l10n.spellRollInstance(i + 1), style: bold));
+    for (final p in r.parts.where((p) => p.instance == i)) {
+      lines.add(Text(l10n.spellRollLine(rollKindName(l10n, ref, p.spec, lang), _formula(l10n, p), p.total), style: body));
+    }
+  }
+  final totals = r.totals;
+  if (totals.length > 1 || instances > 1) {
+    lines.add(const SizedBox(height: AtlasSpacing.sm));
+    for (final MapEntry(:key, :value) in totals.entries) {
+      final name = key.startsWith('DMG') ? codeName(ref, key, lang) : (key == 'heal' ? l10n.spellKindHeal : l10n.spellKindTempHp);
+      lines.add(Text('$name: $value', style: body));
+    }
+  }
+  lines.add(Text(l10n.spellRollTotal(r.total), style: AtlasText.sectionTitle.copyWith(color: context.atlas.primary)));
+  if (a.save != null && r.parts.any((p) => p.spec.kind == SpellRollKind.damage)) {
+    lines.add(Text(l10n.spellFactSave(codeName(ref, a.save!.code, lang)), style: body));
+  }
+  if (r.onSuccessfulSave != null) lines.add(Text(l10n.spellRollHalf(r.onSuccessfulSave!), style: body));
+  if (r.critical) lines.add(Text(l10n.spellRollCritical, style: body));
+  if (r.parts.any((p) => p.spec.perTurn)) lines.add(Text(l10n.spellRollPerTurn, style: muted));
+  lines.add(const SizedBox(height: AtlasSpacing.sm));
+  lines.add(Text(l10n.spellRollNotApplied, style: muted.copyWith(fontStyle: FontStyle.italic)));
+  return showAtlasPopup<void>(
+    context,
+    (popup) => AtlasPopup(
+      title: l10n.spellRollResult,
+      content: SingleChildScrollView(
+        key: const Key('spell-roll-result'),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: lines),
+      ),
+      actions: [AtlasPopupButton(text: popup.l10n.commonUnderstood, onPressed: () => Navigator.pop(popup))],
+    ),
+  );
+}

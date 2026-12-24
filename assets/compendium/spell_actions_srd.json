@@ -1,0 +1,405 @@
+{
+ "pack": "spell_actions",
+ "source": "srd52",
+ "version": 1,
+ "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+ "entries": [
+  {
+   "id": "SAZ001",
+   "slug": "spell_action.fire_bolt",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dardo di fuoco",
+    "en": "Fire Bolt"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "CAN005",
+    "batch": 1,
+    "attack": "ranged",
+    "cantrip": "dice",
+    "rolls": [
+     {
+      "dice": "1d10",
+      "kind": "damage",
+      "damage": "DMG004"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "CAN005"
+   ]
+  },
+  {
+   "id": "SAZ002",
+   "slug": "spell_action.eldritch_blast",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Deflagrazione occulta",
+    "en": "Eldritch Blast"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "CAN006",
+    "batch": 1,
+    "attack": "ranged",
+    "cantrip": "count",
+    "rolls": [
+     {
+      "dice": "1d10",
+      "kind": "damage",
+      "damage": "DMG005"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "CAN006"
+   ]
+  },
+  {
+   "id": "SAZ003",
+   "slug": "spell_action.magic_missile",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dardo incantato",
+    "en": "Magic Missile"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL018",
+    "batch": 1,
+    "count": 3,
+    "upcast": {
+     "from": 1,
+     "count": 1
+    },
+    "rolls": [
+     {
+      "dice": "1d4+1",
+      "kind": "damage",
+      "damage": "DMG005"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL018"
+   ]
+  },
+  {
+   "id": "SAZ004",
+   "slug": "spell_action.scorching_ray",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Raggio rovente",
+    "en": "Scorching Ray"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL107",
+    "batch": 1,
+    "attack": "ranged",
+    "count": 3,
+    "upcast": {
+     "from": 2,
+     "count": 1
+    },
+    "rolls": [
+     {
+      "dice": "2d6",
+      "kind": "damage",
+      "damage": "DMG004"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL107"
+   ]
+  },
+  {
+   "id": "SAZ005",
+   "slug": "spell_action.fireball",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Palla di fuoco",
+    "en": "Fireball"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL162",
+    "batch": 1,
+    "save": "AST002",
+    "onSave": "half",
+    "upcast": {
+     "from": 3,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d6"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "8d6",
+      "kind": "damage",
+      "damage": "DMG004"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL162"
+   ]
+  },
+  {
+   "id": "SAZ006",
+   "slug": "spell_action.flame_strike",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Colpo infuocato",
+    "en": "Flame Strike"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL225",
+    "batch": 1,
+    "save": "AST002",
+    "onSave": "half",
+    "upcast": {
+     "from": 5,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d6"
+      },
+      {
+       "roll": 1,
+       "dice": "1d6"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "5d6",
+      "kind": "damage",
+      "damage": "DMG004"
+     },
+     {
+      "dice": "5d6",
+      "kind": "damage",
+      "damage": "DMG011"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL225"
+   ]
+  },
+  {
+   "id": "SAZ007",
+   "slug": "spell_action.moonbeam",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Bagliore lunare",
+    "en": "Moonbeam"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL073",
+    "batch": 1,
+    "save": "AST003",
+    "onSave": "half",
+    "upcast": {
+     "from": 2,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d10"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "2d10",
+      "kind": "damage",
+      "damage": "DMG011",
+      "perTurn": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL073"
+   ]
+  },
+  {
+   "id": "SAZ008",
+   "slug": "spell_action.cure_wounds",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Cura ferite",
+    "en": "Cure Wounds"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL017",
+    "batch": 1,
+    "upcast": {
+     "from": 1,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "2d8"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "2d8",
+      "kind": "heal",
+      "addMod": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL017"
+   ]
+  },
+  {
+   "id": "SAZ009",
+   "slug": "spell_action.spiritual_weapon",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Arma spirituale",
+    "en": "Spiritual Weapon"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL071",
+    "batch": 1,
+    "attack": "melee",
+    "upcast": {
+     "from": 2,
+     "add": [
+      {
+       "roll": 0,
+       "dice": "1d8"
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "1d8",
+      "kind": "damage",
+      "damage": "DMG005",
+      "addMod": true,
+      "perTurn": true
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL071"
+   ]
+  },
+  {
+   "id": "SAZ010",
+   "slug": "spell_action.false_life",
+   "type": "spell_action",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Vita falsata",
+    "en": "False Life"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "spell": "SPL064",
+    "batch": 1,
+    "upcast": {
+     "from": 1,
+     "add": [
+      {
+       "roll": 0,
+       "flat": 5
+      }
+     ]
+    },
+    "rolls": [
+     {
+      "dice": "2d4+4",
+      "kind": "tempHp"
+     }
+    ]
+   },
+   "text": {},
+   "links": [
+    "SPL064"
+   ]
+  }
+ ]
+}

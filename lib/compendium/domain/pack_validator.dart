@@ -11,6 +11,7 @@
 // Solo Dart puro.
 import 'compendium_entry.dart';
 import 'compendium_pack.dart';
+import '../../rules/incantesimi/spell_action.dart';
 
 /// Prefissi dell'ID per tipo (uguali ai nomi delle icone in assets/models/items).
 const Map<String, List<String>> idPrefixes = {
@@ -38,6 +39,9 @@ const Map<String, List<String>> idPrefixes = {
   'feat': ['TLN'],
   // Background (24/12/2026): pacchetto "backgrounds", una cartella per background.
   'background': ['BCK'],
+  // Dati di comportamento degli incantesimi (24/12/2026): pacchetto "spell_actions",
+  // approvati a parte; l'incantesimo collegato non cambia (rules/incantesimi/spell_action.dart).
+  'spell_action': ['SAZ'],
 };
 
 /// Campi obbligatori in `data` per tipo.
@@ -58,6 +62,7 @@ const Map<String, List<String>> requiredData = {
   'language': ['code', 'rarity'],
   'feat': ['category', 'prerequisite', 'repeatable', 'abilityIncrease', 'effects'],
   'background': ['abilities', 'feat', 'skills', 'tool', 'equipment'],
+  'spell_action': ['spell', 'batch', 'rolls'],
 };
 
 /// Nomi propri fuori dall'SRD (product identity): vietati nei pacchetti pubblici.
@@ -102,6 +107,12 @@ List<String> validatePack(CompendiumPack p, {required bool public, Set<String> k
     }
     for (final f in requiredData[e.type]!) {
       if (!e.data.containsKey(f)) problems.add(bad('manca data.$f'));
+    }
+    if (e.type == spellActionType) {
+      for (final why in spellActionProblems(e.data)) {
+        problems.add(bad(why));
+      }
+      if (!all.contains(e.data['spell'])) problems.add(bad('incantesimo ${e.data['spell']} inesistente (o privato)'));
     }
     final range = e.data['range'];
     if (range is Map && range['feet'] != null && range['feet'] is! int) problems.add(bad('gittata non in piedi interi'));

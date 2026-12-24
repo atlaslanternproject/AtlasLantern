@@ -1440,6 +1440,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'language': 'Language',
         'feat': 'Feat',
         'background': 'Background',
+        'spell_action': 'Roll data',
         'other': '$type',
       },
     );
@@ -3684,4 +3685,162 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA58 => 'Only the first time you sign in with your account. \"Skip\", \"Don\'t show again\" and the end of the guide mark it as seen for good, even if you sign out and back in or update the app. On another phone or computer it may appear once. To see it again: Tower (Settings) > Information > Lucien\'s guide, or the \"?\" at the top of pages that have a guide.';
+
+  @override
+  String get spellRollTitle => 'Roll from the card';
+
+  @override
+  String get spellRollDraft => 'Data awaiting approval: visible only in developer mode.';
+
+  @override
+  String get spellRollSlot => 'Spell slot';
+
+  @override
+  String spellRollSlotValue(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get spellRollCharLevel => 'Character level';
+
+  @override
+  String get spellRollMod => 'Spellcasting ability modifier';
+
+  @override
+  String get spellRollModHint => 'Type it yourself, e.g. 3';
+
+  @override
+  String get spellRollModMissing => 'This spell adds your spellcasting ability modifier: type it in the field above. The app never makes it up.';
+
+  @override
+  String get spellRollCritical => 'Critical Hit: damage dice rolled twice';
+
+  @override
+  String get spellRollDamage => 'Roll damage';
+
+  @override
+  String get spellRollHeal => 'Roll healing';
+
+  @override
+  String get spellRollTempHp => 'Roll Temporary HP';
+
+  @override
+  String get spellRollResult => 'Roll result';
+
+  @override
+  String spellRollInstance(int n) {
+    return 'Dart or ray $n';
+  }
+
+  @override
+  String spellRollLine(String what, String formula, int total) {
+    return '$what: $formula = $total';
+  }
+
+  @override
+  String spellRollTotal(int total) {
+    return 'Total: $total';
+  }
+
+  @override
+  String spellRollHalf(int total) {
+    return 'If the target succeeds on the saving throw: $total (half, rounded down).';
+  }
+
+  @override
+  String get spellRollPerTurn => 'Some damage repeats on later turns: read the text.';
+
+  @override
+  String get spellRollNotApplied => 'The result isn\'t applied to anyone: read it out at the table, the GM decides.';
+
+  @override
+  String get spellRollModifierWord => 'mod.';
+
+  @override
+  String get spellKindHeal => 'Healing';
+
+  @override
+  String get spellKindTempHp => 'Temporary HP';
+
+  @override
+  String get spellFactsTitle => 'Roll data (approved separately)';
+
+  @override
+  String spellFactBatch(int n) {
+    return 'Batch $n';
+  }
+
+  @override
+  String spellFactAttack(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'melee': 'Melee spell attack',
+        'ranged': 'Ranged spell attack',
+        'other': 'Spell attack',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String spellFactSave(String ability) {
+    return '$ability saving throw';
+  }
+
+  @override
+  String get spellFactSaveHalf => 'on a success: half damage';
+
+  @override
+  String spellFactRoll(int n) {
+    return 'Roll $n';
+  }
+
+  @override
+  String get spellFactAddMod => '+ spellcasting ability modifier';
+
+  @override
+  String get spellFactPerTurn => 'repeats on later turns (see text)';
+
+  @override
+  String get spellFactCount => 'Darts or rays';
+
+  @override
+  String spellFactUpcast(int from, int every) {
+    return 'Higher slot (from $from, every $every)';
+  }
+
+  @override
+  String spellFactUpcastAdd(int n, String what) {
+    return 'roll $n: +$what';
+  }
+
+  @override
+  String spellFactUpcastCount(int n) {
+    return '+$n darts or rays';
+  }
+
+  @override
+  String spellFactCantrip(String how) {
+    String _temp0 = intl.Intl.selectLogic(
+      how,
+      {
+        'count': 'Cantrip: more beams at levels 5, 11 and 17',
+        'other': 'Cantrip: more dice at levels 5, 11 and 17',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spellFactSpellText => 'Spell text (approved, unchanged)';
+
+  @override
+  String get reviewBatchFilter => 'Batch';
+
+  @override
+  String get faqQ59 => 'Can I roll a spell\'s damage from its card?';
+
+  @override
+  String get faqA59 => 'Yes, for spells with numbers (damage, healing, Temporary Hit Points), once their roll data is approved. Choose the slot (or the character level for cantrips), type your spellcasting ability modifier if needed and tap \"Roll damage\" or \"Roll healing\". The app explains the result but doesn\'t apply it to anyone: you read it at the table and the GM decides. It also works offline.';
 }

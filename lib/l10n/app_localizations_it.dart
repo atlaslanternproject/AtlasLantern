@@ -1440,6 +1440,7 @@ class AppLocalizationsIt extends AppLocalizations {
         'language': 'Lingua',
         'feat': 'Talento',
         'background': 'Background',
+        'spell_action': 'Dati di tiro',
         'other': '$type',
       },
     );
@@ -3684,4 +3685,162 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA58 => 'Solo la prima volta che entri con il tuo account. \"Salta\", \"Non mostrare più\" e la fine della guida la segnano vista per sempre, anche se esci e rientri o aggiorni l\'app. Su un altro telefono o computer può comparire una volta. Per rivederla: Torre (Impostazioni) > Informazioni > Guida di Lucien, oppure il \"?\" in alto nelle pagine che hanno una guida.';
+
+  @override
+  String get spellRollTitle => 'Tira dalla carta';
+
+  @override
+  String get spellRollDraft => 'Dati da approvare: li vedi solo in modalità sviluppatore.';
+
+  @override
+  String get spellRollSlot => 'Slot incantesimo';
+
+  @override
+  String spellRollSlotValue(int level) {
+    return '$levelº livello';
+  }
+
+  @override
+  String get spellRollCharLevel => 'Livello del personaggio';
+
+  @override
+  String get spellRollMod => 'Modificatore da incantatore';
+
+  @override
+  String get spellRollModHint => 'Scrivilo tu, es. 3';
+
+  @override
+  String get spellRollModMissing => 'Questo incantesimo somma il modificatore da incantatore: scrivilo nel campo qui sopra. L\'app non lo inventa.';
+
+  @override
+  String get spellRollCritical => 'Colpo critico: dadi di danno tirati due volte';
+
+  @override
+  String get spellRollDamage => 'Tira danni';
+
+  @override
+  String get spellRollHeal => 'Tira cura';
+
+  @override
+  String get spellRollTempHp => 'Tira PF temporanei';
+
+  @override
+  String get spellRollResult => 'Risultato del tiro';
+
+  @override
+  String spellRollInstance(int n) {
+    return 'Dardo o raggio $n';
+  }
+
+  @override
+  String spellRollLine(String what, String formula, int total) {
+    return '$what: $formula = $total';
+  }
+
+  @override
+  String spellRollTotal(int total) {
+    return 'Totale: $total';
+  }
+
+  @override
+  String spellRollHalf(int total) {
+    return 'Se il bersaglio riesce il tiro salvezza: $total (metà, per difetto).';
+  }
+
+  @override
+  String get spellRollPerTurn => 'Alcuni danni si ripetono nei turni successivi: leggi il testo.';
+
+  @override
+  String get spellRollNotApplied => 'Il risultato non si applica a nessuno: leggilo al tavolo, il DM decide.';
+
+  @override
+  String get spellRollModifierWord => 'mod.';
+
+  @override
+  String get spellKindHeal => 'Cura';
+
+  @override
+  String get spellKindTempHp => 'PF temporanei';
+
+  @override
+  String get spellFactsTitle => 'Dati di tiro (si approvano a parte)';
+
+  @override
+  String spellFactBatch(int n) {
+    return 'Lotto $n';
+  }
+
+  @override
+  String spellFactAttack(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'melee': 'Tiro per colpire in mischia',
+        'ranged': 'Tiro per colpire a distanza',
+        'other': 'Tiro per colpire',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String spellFactSave(String ability) {
+    return 'Tiro salvezza su $ability';
+  }
+
+  @override
+  String get spellFactSaveHalf => 'se riesce: metà dei danni';
+
+  @override
+  String spellFactRoll(int n) {
+    return 'Tiro $n';
+  }
+
+  @override
+  String get spellFactAddMod => '+ modificatore da incantatore';
+
+  @override
+  String get spellFactPerTurn => 'si ripete nei turni (vedi testo)';
+
+  @override
+  String get spellFactCount => 'Dardi o raggi';
+
+  @override
+  String spellFactUpcast(int from, int every) {
+    return 'Slot superiore (dal $fromº, ogni $every)';
+  }
+
+  @override
+  String spellFactUpcastAdd(int n, String what) {
+    return 'tiro $n: +$what';
+  }
+
+  @override
+  String spellFactUpcastCount(int n) {
+    return '+$n dardi o raggi';
+  }
+
+  @override
+  String spellFactCantrip(String how) {
+    String _temp0 = intl.Intl.selectLogic(
+      how,
+      {
+        'count': 'Trucchetto: crescono i raggi al 5º, 11º e 17º livello',
+        'other': 'Trucchetto: crescono i dadi al 5º, 11º e 17º livello',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spellFactSpellText => 'Testo dell\'incantesimo (approvato, non cambia)';
+
+  @override
+  String get reviewBatchFilter => 'Lotto';
+
+  @override
+  String get faqQ59 => 'Posso tirare i danni di un incantesimo dalla sua carta?';
+
+  @override
+  String get faqA59 => 'Sì, per gli incantesimi con numeri (danni, cure, punti ferita temporanei), quando i loro dati di tiro saranno approvati. Scegli lo slot (o il livello del personaggio per i trucchetti), scrivi il tuo modificatore da incantatore se serve e tocca \"Tira danni\" o \"Tira cura\". L\'app spiega il risultato ma non lo applica a nessuno: lo leggi al tavolo e il DM decide. Funziona anche senza rete.';
 }

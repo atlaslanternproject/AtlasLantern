@@ -17,6 +17,8 @@ import '../../data/review_store.dart';
 import '../../data/shipped_reviews.dart';
 import '../../providers/compendium_providers.dart';
 import '../entry_view.dart';
+import '../spell/spell_action_facts.dart';
+import '../../../rules/incantesimi/spell_action.dart';
 import 'review_logic.dart';
 
 class ReviewEntryPage extends ConsumerWidget {
@@ -54,6 +56,9 @@ class ReviewEntryPage extends ConsumerWidget {
       title: entry.displayName(Localizations.localeOf(context).languageCode),
       subtitle: l10n.devCompendiumReview,
       children: [
+        // Dati di tiro (24/12/2026): i dati in parole e, sotto, il testo dell'incantesimo.
+        if (entry.type == spellActionType) ..._spellActionView(context, ref, entry.data)
+        else
         // Revisione (solo sviluppatore): i nomi collegati anche tra le bozze.
         EntryView(
             entry: entry,
@@ -87,6 +92,17 @@ class ReviewEntryPage extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Dati di tiro + testo dell'incantesimo collegato (con "Tira dalla carta" per provarli).
+List<Widget> _spellActionView(BuildContext context, WidgetRef ref, Map<String, Object?> data) {
+  final action = SpellAction.fromData(data);
+  final spell = ref.watch(compendiumProvider).value?.byId[data['spell']];
+  return [
+    if (action != null) SpellActionFacts(action: action),
+    Text(context.l10n.spellFactSpellText, style: TextStyle(color: context.atlas.textMuted)),
+    if (spell != null) EntryView(entry: spell),
+  ];
 }
 
 /// Nota per "Da correggere"; null se si annulla.

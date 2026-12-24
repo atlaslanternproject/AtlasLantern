@@ -2,6 +2,19 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.90.0",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Incantesimi, \"Tira dalla carta\": sotto un incantesimo con i dati di tiro ci sono i pulsanti \"Tira danni\" e \"Tira cura\", con lo slot o il livello del personaggio, il modificatore scritto da te e il critico solo per i tiri per colpire. Il risultato è spiegato e non si applica a nessuno. Per ora c'è un campione di 10 incantesimi da approvare: lo vede solo la modalità sviluppatore.",
+        "Regole: 4 regole nuove per gli incantesimi (attacco, CD, concentrazione con CD massima 30, trucchetti che crescono), da approvare."
+      ],
+      "en": [
+        "Spells, \"Roll from the card\": below a spell with roll data there are \"Roll damage\" and \"Roll healing\" buttons, with the slot or character level, the modifier you type and the Critical Hit only for spell attacks. The result is explained and isn't applied to anyone. For now there is a sample of 10 spells awaiting approval: only developer mode shows it.",
+        "Rules: 4 new spell rules (attack, DC, Concentration with a maximum DC of 30, cantrips that improve), awaiting approval."
+      ]
+    },
+    {
       "version": "0.89.0",
       "date": "2026-12-24",
       "it": [

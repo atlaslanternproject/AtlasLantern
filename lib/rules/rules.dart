@@ -1,7 +1,7 @@
 // MOTORE DELLE REGOLE — RACCOLTA (F2, 09/12/2026): solo `export`, nessuna regola qui.
 // Un file per regola nelle cartelle per argomento (codici REG in base/rule_catalog.dart);
 // fondamenta codificate: caratteristiche/ast.dart, abl.dart, danni/dmg.dart,
-// monete/mon.dart, condizioni/cnd.dart; incantesimi/ = da rivedere alla tappa 9.
+// monete/mon.dart, condizioni/cnd.dart; incantesimi/ = REG056-059 dal 24/12/2026.
 // Il resto dell'app importa solo questo file.
 export 'base/explain.dart';
 export 'base/rule_catalog.dart';
@@ -37,10 +37,12 @@ export 'equipaggiamento/reg047_forza_armatura.dart';
 export 'equipaggiamento/reg048_furtivita_armatura.dart';
 export 'equipaggiamento/reg049_addestramento_armature.dart';
 export 'equipaggiamento/reg050_indossare_armature.dart';
-export 'incantesimi/attacco_incantesimo.dart';
-export 'incantesimi/cd_tiro_salvezza.dart';
-export 'incantesimi/concentrazione.dart';
-export 'incantesimi/trucchetti.dart';
+export 'incantesimi/reg056_attacco_incantesimo.dart';
+export 'incantesimi/reg057_cd_tiro_salvezza.dart';
+export 'incantesimi/reg058_concentrazione.dart';
+export 'incantesimi/reg059_trucchetti.dart';
+export 'incantesimi/spell_action.dart';
+export 'incantesimi/spell_roll.dart';
 export 'monete/mon.dart';
 export 'monete/reg029_cambio_monete.dart';
 export 'monete/reg030_peso_monete.dart';

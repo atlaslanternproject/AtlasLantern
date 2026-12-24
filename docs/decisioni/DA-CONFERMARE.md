@@ -687,3 +687,41 @@ Fonte: SRD 5.2.1 inglese pp. 83, 87–88 e italiano pp. 93, 98–100 (`risorse/d
 - **Background** (p. 83):
   - 2024: tre caratteristiche da aumentare (+2/+1 o +1/+1/+1), un talento Origini, due abilità, uno strumento, equipaggiamento A o 50 mo.
   - 2014: l'SRD aveva solo l'Accolito; gli aumenti di caratteristica venivano dalla razza, non c'era il talento; il background dava abilità, lingue o strumenti, equipaggiamento fisso, un privilegio (es. "Rifugio dei fedeli") e i tratti di personalità.
+
+### 45. Incantesimi: regole REG056–059 e dati di tiro (24/12/2026, branch `tappa-incantesimi-motore`) — DA CONFERMARE
+Scelte confermate dal proprietario: 1A, 2B, 3A, 4A, 5A. Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e ho scelto la strada più semplice da annullare.
+
+**Approvazioni separate.** I dati di tiro stanno in un pacchetto a parte, `spell_actions`, con una voce SAZ### per incantesimo.
+- I 339 incantesimi non cambiano: lo script del compendio dà "0 cambiate".
+- Per annullare tutto basta togliere il pacchetto.
+- Le voci SAZ non compaiono in Biblioteca né nella ricerca: solo in Revisione, con il tipo "Dati di tiro" e il filtro Lotto.
+
+**Regole (da approvare).** I quattro calcoli già scritti diventano REG056–059, con gli stessi nomi di funzione: la prova Lucien non cambia.
+- REG056 attacco con incantesimo e REG057 CD: p. 106. Nei file vecchi c'era "p. 104": corretto.
+- REG058 concentrazione: p. 179, CD 10 o metà dei danni, **massimo 30** (controllato con 60, 61 e 100 danni). Nei file vecchi c'era "p. 180": corretto.
+- REG059 trucchetti: livelli 5, 11 e 17 del personaggio (p. 25 e "Cantrip Upgrade" di ogni trucchetto).
+
+**Differenze dal 2014.** Il PDF del 2014 non è in `risorse/database`: tutte queste righe sono **DA VERIFICARE** sul testo.
+- CD e attacco: stessa formula (8 + modificatore + competenza; modificatore + competenza).
+- Concentrazione: nel 2014 la CD era 10 o metà dei danni, **senza il massimo di 30**.
+- Trucchetti: anche nel 2014 crescevano ai livelli 5, 11 e 17 del personaggio. Nel 2024 la crescita è scritta in ogni incantesimo ("Cantrip Upgrade").
+
+**Quanti incantesimi.**
+- Nella proposta avevo stimato "circa 200 con numeri": era troppo. Con dadi di danno, cura o PF temporanei sono **103**.
+- **80 rientrano nello schema**: campione 10, lotto 2 35, lotto 3 35.
+- Gli altri restano solo testo. Hanno dadi, ma non sono danni o cure da tirare: per esempio Benedizione (+1d4) e Intermittenza (1d6 per sparire).
+
+**Rimasti solo testo (23, con numeri ma fuori schema).** Per ognuno il motivo è in `PROGRESS.md`.
+- Coltello di ghiaccio, Punizione divina, Freccia acida, Evoca animali, Guardiani spirituali, Invocare il fulmine.
+- Controllare acqua, Scudo di fuoco, Sfera al vetriolo, Contattare altri piani, Ferire, Muro di ghiaccio.
+- Muro di spine, Simbolo, Spruzzo prismatico, Teletrasporto, Terremoto, Tsunami.
+- Desiderio, Fatale, Muro prismatico, Tempesta di vendetta, Mano arcana.
+- Anche gli incantesimi con tipo di danno a scelta restano solo testo, perché lo schema vuole un tipo fisso: Stregoneria esplosiva, Globo cromatico, Soffio del drago, Glifo di interdizione, Proibizione, Evoca elementale.
+
+**Dubbi (decidi tu).**
+1. **Nube mortale (Cloudkill)**: l'SRD inglese dice "above 5", quello italiano "superiore al 4º". L'incantesimo è di 5º livello: ho seguito l'inglese, cioè i dadi crescono dal 6º.
+2. **"onSave: none"** vuol dire "il tiro salvezza c'è, cosa succede lo dice il testo" (es. Riscaldare il metallo: il tiro salvezza serve a non lasciar cadere l'oggetto). L'app non scrive mai "nessun danno se riesce": dice solo "metà" quando il testo lo dice.
+3. **"Si ripete nei turni"** è riconosciuto dal testo ("all'inizio di ogni suo turno", "entra nell'area"…). È un promemoria, non un conto: il tiro è sempre uno.
+4. **Critico con più raggi** (Raggio rovente, Deflagrazione occulta): un solo interruttore vale per tutti i raggi tirati insieme.
+5. **Tocco del vampiro** e **Evoca celestiale**: la cura (metà dei danni, oppure 4d12 + mod.) ha un pulsante solo dove il testo la dà come tiro a sé (Evoca celestiale). Per il Tocco del vampiro la cura resta nel testo.
+6. **Tocco gelido, testo italiano approvato**: contiene per errore le righe "Tempo di lancio / Gittata / Componenti / Durata". Non l'ho toccato (testo approvato): se vuoi lo correggo in una tappa a parte.

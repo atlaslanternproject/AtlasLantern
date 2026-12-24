@@ -1,0 +1,25 @@
+{
+ "id": "SAZ003",
+ "slug": "spell_action.magic_missile",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL018",
+  "batch": 1,
+  "count": 3,
+  "upcast": {
+   "from": 1,
+   "count": 1
+  },
+  "rolls": [
+   {
+    "dice": "1d4+1",
+    "kind": "damage",
+    "damage": "DMG005"
+   }
+  ]
+ },
+ "links": [
+  "SPL018"
+ ]
+}
