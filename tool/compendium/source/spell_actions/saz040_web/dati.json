@@ -1,0 +1,23 @@
+{
+ "id": "SAZ040",
+ "slug": "spell_action.web",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL108",
+  "batch": 2,
+  "save": "AST002",
+  "onSave": "none",
+  "rolls": [
+   {
+    "dice": "2d4",
+    "kind": "damage",
+    "damage": "DMG004",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL108"
+ ]
+}

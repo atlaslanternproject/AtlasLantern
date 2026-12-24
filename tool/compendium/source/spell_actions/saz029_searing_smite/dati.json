@@ -1,0 +1,32 @@
+{
+ "id": "SAZ029",
+ "slug": "spell_action.searing_smite",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL045",
+  "batch": 2,
+  "save": "AST003",
+  "onSave": "none",
+  "upcast": {
+   "from": 1,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d6"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "1d6",
+    "kind": "damage",
+    "damage": "DMG004",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL045"
+ ]
+}

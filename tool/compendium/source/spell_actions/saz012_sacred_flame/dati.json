@@ -1,0 +1,23 @@
+{
+ "id": "SAZ012",
+ "slug": "spell_action.sacred_flame",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "CAN008",
+  "batch": 2,
+  "save": "AST002",
+  "onSave": "none",
+  "cantrip": "dice",
+  "rolls": [
+   {
+    "dice": "1d8",
+    "kind": "damage",
+    "damage": "DMG011"
+   }
+  ]
+ },
+ "links": [
+  "CAN008"
+ ]
+}

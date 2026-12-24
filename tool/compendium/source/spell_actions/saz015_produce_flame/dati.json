@@ -1,0 +1,22 @@
+{
+ "id": "SAZ015",
+ "slug": "spell_action.produce_flame",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "CAN021",
+  "batch": 2,
+  "attack": "ranged",
+  "cantrip": "dice",
+  "rolls": [
+   {
+    "dice": "1d8",
+    "kind": "damage",
+    "damage": "DMG004"
+   }
+  ]
+ },
+ "links": [
+  "CAN021"
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SAZ031",
+ "slug": "spell_action.hex",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL059",
+  "batch": 2,
+  "rolls": [
+   {
+    "dice": "1d6",
+    "kind": "damage",
+    "damage": "DMG007"
+   }
+  ]
+ },
+ "links": [
+  "SPL059"
+ ]
+}

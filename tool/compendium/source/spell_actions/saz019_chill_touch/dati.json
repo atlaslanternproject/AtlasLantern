@@ -1,0 +1,22 @@
+{
+ "id": "SAZ019",
+ "slug": "spell_action.chill_touch",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "CAN034",
+  "batch": 2,
+  "attack": "melee",
+  "cantrip": "dice",
+  "rolls": [
+   {
+    "dice": "1d10",
+    "kind": "damage",
+    "damage": "DMG007"
+   }
+  ]
+ },
+ "links": [
+  "CAN034"
+ ]
+}

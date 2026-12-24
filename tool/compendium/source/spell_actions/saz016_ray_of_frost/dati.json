@@ -1,0 +1,22 @@
+{
+ "id": "SAZ016",
+ "slug": "spell_action.ray_of_frost",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "CAN022",
+  "batch": 2,
+  "attack": "ranged",
+  "cantrip": "dice",
+  "rolls": [
+   {
+    "dice": "1d8",
+    "kind": "damage",
+    "damage": "DMG003"
+   }
+  ]
+ },
+ "links": [
+  "CAN022"
+ ]
+}

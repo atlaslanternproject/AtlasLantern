@@ -1,0 +1,31 @@
+{
+ "id": "SAZ036",
+ "slug": "spell_action.shatter",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL085",
+  "batch": 2,
+  "save": "AST003",
+  "onSave": "half",
+  "upcast": {
+   "from": 2,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "3d8",
+    "kind": "damage",
+    "damage": "DMG013"
+   }
+  ]
+ },
+ "links": [
+  "SPL085"
+ ]
+}

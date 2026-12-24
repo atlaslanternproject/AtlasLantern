@@ -1,0 +1,32 @@
+{
+ "id": "SAZ020",
+ "slug": "spell_action.ensnaring_strike",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL012",
+  "batch": 2,
+  "save": "AST001",
+  "onSave": "none",
+  "upcast": {
+   "from": 1,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d6"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "1d6",
+    "kind": "damage",
+    "damage": "DMG008",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL012"
+ ]
+}

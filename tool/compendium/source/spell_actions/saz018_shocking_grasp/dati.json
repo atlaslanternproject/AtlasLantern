@@ -1,0 +1,22 @@
+{
+ "id": "SAZ018",
+ "slug": "spell_action.shocking_grasp",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "CAN032",
+  "batch": 2,
+  "attack": "melee",
+  "cantrip": "dice",
+  "rolls": [
+   {
+    "dice": "1d8",
+    "kind": "damage",
+    "damage": "DMG006"
+   }
+  ]
+ },
+ "links": [
+  "CAN032"
+ ]
+}

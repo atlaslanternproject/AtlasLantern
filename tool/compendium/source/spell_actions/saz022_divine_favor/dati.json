@@ -1,0 +1,20 @@
+{
+ "id": "SAZ022",
+ "slug": "spell_action.divine_favor",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL024",
+  "batch": 2,
+  "rolls": [
+   {
+    "dice": "1d4",
+    "kind": "damage",
+    "damage": "DMG011"
+   }
+  ]
+ },
+ "links": [
+  "SPL024"
+ ]
+}

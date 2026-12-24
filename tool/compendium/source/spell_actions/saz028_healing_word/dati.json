@@ -1,0 +1,29 @@
+{
+ "id": "SAZ028",
+ "slug": "spell_action.healing_word",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL040",
+  "batch": 2,
+  "upcast": {
+   "from": 1,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "2d4"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "2d4",
+    "kind": "heal",
+    "addMod": true
+   }
+  ]
+ },
+ "links": [
+  "SPL040"
+ ]
+}

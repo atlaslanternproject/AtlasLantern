@@ -1,0 +1,29 @@
+{
+ "id": "SAZ039",
+ "slug": "spell_action.shining_smite",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL105",
+  "batch": 2,
+  "upcast": {
+   "from": 2,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d6"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "2d6",
+    "kind": "damage",
+    "damage": "DMG011"
+   }
+  ]
+ },
+ "links": [
+  "SPL105"
+ ]
+}

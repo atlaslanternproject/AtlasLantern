@@ -1,0 +1,30 @@
+{
+ "id": "SAZ021",
+ "slug": "spell_action.guiding_bolt",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL020",
+  "batch": 2,
+  "attack": "ranged",
+  "upcast": {
+   "from": 1,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d6"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "4d6",
+    "kind": "damage",
+    "damage": "DMG011"
+   }
+  ]
+ },
+ "links": [
+  "SPL020"
+ ]
+}

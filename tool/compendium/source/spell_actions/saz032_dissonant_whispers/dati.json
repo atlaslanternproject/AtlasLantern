@@ -1,0 +1,31 @@
+{
+ "id": "SAZ032",
+ "slug": "spell_action.dissonant_whispers",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL061",
+  "batch": 2,
+  "save": "AST005",
+  "onSave": "half",
+  "upcast": {
+   "from": 1,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d6"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "3d6",
+    "kind": "damage",
+    "damage": "DMG010"
+   }
+  ]
+ },
+ "links": [
+  "SPL061"
+ ]
+}

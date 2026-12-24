@@ -1,0 +1,23 @@
+{
+ "id": "SAZ034",
+ "slug": "spell_action.phantasmal_force",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL067",
+  "batch": 2,
+  "save": "AST004",
+  "onSave": "none",
+  "rolls": [
+   {
+    "dice": "2d8",
+    "kind": "damage",
+    "damage": "DMG010",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL067"
+ ]
+}
