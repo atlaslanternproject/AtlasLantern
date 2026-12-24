@@ -1,7 +1,7 @@
 {
  "pack": "rules",
  "source": "srd52",
- "version": 13,
+ "version": 14,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -2556,7 +2556,7 @@
    "slug": "rule.attacco_incantesimo",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Modificatore di attacco con incantesimo",
@@ -2582,7 +2582,7 @@
    "slug": "rule.cd_tiro_salvezza",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "CD del tiro salvezza degli incantesimi",
@@ -2608,7 +2608,7 @@
    "slug": "rule.concentrazione",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Concentrazione dopo aver subito danni",
@@ -2634,7 +2634,7 @@
    "slug": "rule.trucchetti",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Trucchetti che crescono con il livello",
@@ -2660,7 +2660,7 @@
    "slug": "rule.taglia_velocita",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Taglia, velocità e scurovisione della specie",
@@ -2686,7 +2686,7 @@
    "slug": "rule.tratti_per_livello",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tratti e incantesimi della specie per livello",
@@ -2712,7 +2712,7 @@
    "slug": "rule.usi_tratti",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Usi dei tratti della specie e recupero",
@@ -2738,7 +2738,7 @@
    "slug": "rule.soffio",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Soffio del dragonide",
@@ -2764,7 +2764,7 @@
    "slug": "rule.robustezza_nanica",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Robustezza nanica",

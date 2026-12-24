@@ -3868,6 +3868,8 @@ class AppLocalizationsIt extends AppLocalizations {
         'hp_over_100': 'Si tira solo se il bersaglio ha più di 100 punti ferita.',
         'teleport_blocked': 'Si tira solo se lo spazio d\'arrivo è occupato: il teletrasporto fallisce.',
         'stone_broken': 'Si tira solo se la pietra viene distrutta in parte o cambia forma; se è distrutta del tutto i danni sono 50, senza tiro.',
+        'against_command': 'Si tira solo se il bersaglio agisce contro il comando, al massimo una volta al giorno.',
+        'wakes_after_failed_save': 'Si tira solo al risveglio, se il bersaglio ha fallito il tiro salvezza.',
         'other': 'Si tira solo in un caso preciso: leggi il testo.',
       },
     );

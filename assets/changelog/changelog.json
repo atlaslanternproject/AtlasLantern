@@ -2,6 +2,21 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.92.1",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Le 9 specie dell'SRD 5.2.1 sono approvate: si vedono in Biblioteca anche da ospite e senza rete.",
+        "I dati di tiro degli incantesimi e le regole REG056–064 sono approvati: \"Tira danni\" e \"Tira cura\" ci sono per tutti.",
+        "Costrizione e Sogno dicono quando si tira: contro il comando, oppure al risveglio dopo un tiro salvezza fallito."
+      ],
+      "en": [
+        "The 9 SRD 5.2.1 species are approved: they show in the Library for guests too, even offline.",
+        "Spell roll data and rules REG056–064 are approved: \"Roll damage\" and \"Roll healing\" are there for everyone.",
+        "Geas and Dream say when to roll: against the command, or on waking after a failed saving throw."
+      ]
+    },
+    {
       "version": "0.92.0",
       "date": "2026-12-24",
       "lucien": false,

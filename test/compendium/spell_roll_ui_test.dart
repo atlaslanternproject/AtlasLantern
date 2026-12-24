@@ -23,28 +23,29 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Pacchetti veri; con [approveActions] i dati di tiro risultano approvati.
-CompendiumData _data({bool approveActions = false}) {
+/// Pacchetti veri (dal 24/12/2026 i dati di tiro sono approvati); con [draftActions] i dati
+/// di tiro tornano bozze, per provare la regola "prima dell'approvazione solo sviluppatore".
+CompendiumData _data({bool draftActions = false}) {
   final m = jsonDecode(File('assets/compendium/manifest.json').readAsStringSync())['packs'] as Map;
   return CompendiumData([
     for (final v in m.values)
       () {
         final p = CompendiumPack.fromJson(
             jsonDecode(File('assets/compendium/${(v as Map)['file']}').readAsStringSync()) as Map<String, Object?>);
-        if (!approveActions || p.pack != 'spell_actions') return p;
+        if (!draftActions || p.pack != 'spell_actions') return p;
         return CompendiumPack(pack: p.pack, source: p.source, version: p.version, attribution: p.attribution,
-            entries: [for (final e in p.entries) e.copyWith(status: EntryStatus.approvata)]);
+            entries: [for (final e in p.entries) e.copyWith(status: EntryStatus.bozza)]);
       }(),
   ]);
 }
 
 Future<ProviderContainer> _pump(WidgetTester t, String spellId,
-    {String? uid = 'u1', bool dev = false, bool approve = false, bool light = false, double width = 412}) async {
+    {String? uid = 'u1', bool dev = false, bool draft = false, bool light = false, double width = 412}) async {
   SharedPreferences.setMockInitialValues({});
   t.view.physicalSize = Size(width, 1400);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
-  final data = _data(approveActions: approve);
+  final data = _data(draftActions: draft);
   final c = ProviderContainer(overrides: [
     compendiumProvider.overrideWith((ref) async => data),
     preferencesUidProvider.overrideWithValue(uid),
@@ -84,19 +85,21 @@ void main() {
   });
 
   testWidgets('dati da approvare: niente pulsanti per ospiti e utenti, sì in modalità sviluppatore', (t) async {
-    await _pump(t, 'SPL162', uid: null);
+    await _pump(t, 'SPL162', uid: null, draft: true);
     expect(_damage, findsNothing);
-    await _pump(t, 'SPL162');
+    await _pump(t, 'SPL162', draft: true);
     expect(_damage, findsNothing);
-    await _pump(t, 'SPL162', dev: true);
+    await _pump(t, 'SPL162', dev: true, draft: true);
     expect(_damage, findsOneWidget);
     expect(find.text(l.spellRollDraft), findsOneWidget);
   });
 
-  testWidgets('dati approvati: i pulsanti li vede anche un ospite', (t) async {
-    await _pump(t, 'SPL162', uid: null, approve: true);
+  testWidgets('dati approvati (24/12/2026): i pulsanti li vedono ospiti e utenti', (t) async {
+    await _pump(t, 'SPL162', uid: null);
     expect(_damage, findsOneWidget);
     expect(find.text(l.spellRollDraft), findsNothing);
+    await _pump(t, 'SPL017');
+    expect(find.byKey(const Key('spell-roll-heal')), findsOneWidget);
   });
 
   testWidgets('Palla di fuoco: niente critico, risultato con la metà e "non si applica"', (t) async {

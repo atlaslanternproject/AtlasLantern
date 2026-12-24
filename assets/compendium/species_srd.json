@@ -1,7 +1,7 @@
 {
  "pack": "species",
  "source": "srd52",
- "version": 2,
+ "version": 3,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -9,7 +9,7 @@
    "slug": "species.dragonborn",
    "type": "species",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Dragonide",
@@ -123,7 +123,7 @@
    "slug": "species.elf",
    "type": "species",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Elfo",
@@ -251,7 +251,7 @@
    "slug": "species.gnome",
    "type": "species",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Gnomo",
@@ -335,7 +335,7 @@
    "slug": "species.goliath",
    "type": "species",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Goliath",
@@ -430,7 +430,7 @@
    "slug": "species.halfling",
    "type": "species",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Halfling",
@@ -477,7 +477,7 @@
    "slug": "species.dwarf",
    "type": "species",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Nano",
@@ -532,7 +532,7 @@
    "slug": "species.orc",
    "type": "species",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Orco",
@@ -577,7 +577,7 @@
    "slug": "species.tiefling",
    "type": "species",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tiefling",
@@ -697,7 +697,7 @@
    "slug": "species.human",
    "type": "species",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Umano",

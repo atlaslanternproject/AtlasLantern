@@ -36,7 +36,7 @@ void main() {
     expect([n(1), n(2), n(3)], [10, 35, 35]);
     expect(all.where((e) => matchesBatch(e, const {})).length, all.length, reason: 'nessun lotto scelto = tutto');
     expect(all.where((e) => e.type == 'spell' && matchesBatch(e, {1})), isEmpty);
-    expect(all.where((e) => e.type == 'spell_action').every((e) => !e.isApproved), isTrue, reason: 'tutti da approvare');
+    expect(all.where((e) => e.type == 'spell_action').every((e) => e.isApproved), isTrue, reason: 'approvati il 24/12/2026');
   });
 
   testWidgets('scheda di revisione SAZ: dati in parole + testo dell\'incantesimo', (t) async {

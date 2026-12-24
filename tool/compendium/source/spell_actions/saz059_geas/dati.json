@@ -14,7 +14,8 @@
     "kind": "damage",
     "damage": "DMG010"
    }
-  ]
+  ],
+  "trigger": "against_command"
  },
  "links": [
   "SPL232"

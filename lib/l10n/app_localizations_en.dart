@@ -3868,6 +3868,8 @@ class AppLocalizationsEn extends AppLocalizations {
         'hp_over_100': 'Roll only if the target has more than 100 Hit Points.',
         'teleport_blocked': 'Roll only if the arrival space is occupied: the teleport fails.',
         'stone_broken': 'Roll only if the stone is partly destroyed or changes shape; if it is destroyed completely the damage is 50, with no roll.',
+        'against_command': 'Roll only if the target acts against the command, no more than once a day.',
+        'wakes_after_failed_save': 'Roll only when the target wakes up, if it failed the saving throw.',
         'other': 'Roll only in a specific case: read the text.',
       },
     );

@@ -1,7 +1,7 @@
 {
  "pack": "spell_actions",
  "source": "srd52",
- "version": 4,
+ "version": 6,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -9,7 +9,7 @@
    "slug": "spell_action.fire_bolt",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dardo di fuoco",
@@ -42,7 +42,7 @@
    "slug": "spell_action.eldritch_blast",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Deflagrazione occulta",
@@ -75,7 +75,7 @@
    "slug": "spell_action.magic_missile",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dardo incantato",
@@ -111,7 +111,7 @@
    "slug": "spell_action.scorching_ray",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Raggio rovente",
@@ -148,7 +148,7 @@
    "slug": "spell_action.fireball",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Palla di fuoco",
@@ -190,7 +190,7 @@
    "slug": "spell_action.flame_strike",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Colpo infuocato",
@@ -241,7 +241,7 @@
    "slug": "spell_action.moonbeam",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Bagliore lunare",
@@ -284,7 +284,7 @@
    "slug": "spell_action.cure_wounds",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Cura ferite",
@@ -324,7 +324,7 @@
    "slug": "spell_action.spiritual_weapon",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Arma spirituale",
@@ -367,7 +367,7 @@
    "slug": "spell_action.false_life",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Vita falsata",
@@ -406,7 +406,7 @@
    "slug": "spell_action.vicious_mockery",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Beffa crudele",
@@ -440,7 +440,7 @@
    "slug": "spell_action.sacred_flame",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Fiamma sacra",
@@ -474,7 +474,7 @@
    "slug": "spell_action.acid_splash",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Fiotto acido",
@@ -508,7 +508,7 @@
    "slug": "spell_action.starry_wisp",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Luce splendente",
@@ -541,7 +541,7 @@
    "slug": "spell_action.produce_flame",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Produrre fiamma",
@@ -575,7 +575,7 @@
    "slug": "spell_action.ray_of_frost",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Raggio di gelo",
@@ -608,7 +608,7 @@
    "slug": "spell_action.poison_spray",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Spruzzo velenoso",
@@ -641,7 +641,7 @@
    "slug": "spell_action.shocking_grasp",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Stretta folgorante",
@@ -674,7 +674,7 @@
    "slug": "spell_action.chill_touch",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tocco gelido",
@@ -707,7 +707,7 @@
    "slug": "spell_action.ensnaring_strike",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Colpo intrappolante",
@@ -750,7 +750,7 @@
    "slug": "spell_action.guiding_bolt",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dardo tracciante",
@@ -791,7 +791,7 @@
    "slug": "spell_action.divine_favor",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Favore divino",
@@ -823,7 +823,7 @@
    "slug": "spell_action.inflict_wounds",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Infliggi ferite",
@@ -865,7 +865,7 @@
    "slug": "spell_action.hellish_rebuke",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Intimorire infernale",
@@ -907,7 +907,7 @@
    "slug": "spell_action.burning_hands",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Mani brucianti",
@@ -949,7 +949,7 @@
    "slug": "spell_action.hunter_s_mark",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Marchio del cacciatore",
@@ -981,7 +981,7 @@
    "slug": "spell_action.thunderwave",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Onda tonante",
@@ -1023,7 +1023,7 @@
    "slug": "spell_action.healing_word",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Parola guaritrice",
@@ -1063,7 +1063,7 @@
    "slug": "spell_action.searing_smite",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Punizione incandescente",
@@ -1107,7 +1107,7 @@
    "slug": "spell_action.ray_of_sickness",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Raggio di infermità",
@@ -1148,7 +1148,7 @@
    "slug": "spell_action.hex",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Sortilegio",
@@ -1180,7 +1180,7 @@
    "slug": "spell_action.dissonant_whispers",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Sussurri dissonanti",
@@ -1222,7 +1222,7 @@
    "slug": "spell_action.mind_spike",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Aculeo mentale",
@@ -1264,7 +1264,7 @@
    "slug": "spell_action.phantasmal_force",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Allucinazione di forza",
@@ -1298,7 +1298,7 @@
    "slug": "spell_action.spike_growth",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Crescita di spine",
@@ -1330,7 +1330,7 @@
    "slug": "spell_action.shatter",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Frantumare",
@@ -1372,7 +1372,7 @@
    "slug": "spell_action.flame_blade",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Lama infuocata",
@@ -1415,7 +1415,7 @@
    "slug": "spell_action.prayer_of_healing",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Preghiera di guarigione",
@@ -1454,7 +1454,7 @@
    "slug": "spell_action.shining_smite",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Punizione splendente",
@@ -1495,7 +1495,7 @@
    "slug": "spell_action.web",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Ragnatela",
@@ -1528,7 +1528,7 @@
    "slug": "spell_action.heat_metal",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Riscaldare il metallo",
@@ -1571,7 +1571,7 @@
    "slug": "spell_action.flaming_sphere",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Sfera infuocata",
@@ -1614,7 +1614,7 @@
    "slug": "spell_action.meld_into_stone",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Fondersi nella pietra",
@@ -1646,7 +1646,7 @@
    "slug": "spell_action.lightning_bolt",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Fulmine",
@@ -1688,7 +1688,7 @@
    "slug": "spell_action.wind_wall",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Muro di vento",
@@ -1721,7 +1721,7 @@
    "slug": "spell_action.mass_healing_word",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Parola guaritrice di massa",
@@ -1761,7 +1761,7 @@
    "slug": "spell_action.bestow_curse",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Scagliare maledizione",
@@ -1795,7 +1795,7 @@
    "slug": "spell_action.vampiric_touch",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tocco del vampiro",
@@ -1837,7 +1837,7 @@
    "slug": "spell_action.phantasmal_killer",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Allucinazione mortale",
@@ -1880,7 +1880,7 @@
    "slug": "spell_action.conjure_woodland_beings",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Evoca creature boschive",
@@ -1923,7 +1923,7 @@
    "slug": "spell_action.blight",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Inaridire",
@@ -1965,7 +1965,7 @@
    "slug": "spell_action.wall_of_fire",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Muro di fuoco",
@@ -2008,7 +2008,7 @@
    "slug": "spell_action.dimension_door",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Porta dimensionale",
@@ -2040,7 +2040,7 @@
    "slug": "spell_action.faithful_hound",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Segugio fedele",
@@ -2074,7 +2074,7 @@
    "slug": "spell_action.ice_storm",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tempesta di ghiaccio",
@@ -2121,7 +2121,7 @@
    "slug": "spell_action.black_tentacles",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tentacoli neri",
@@ -2155,7 +2155,7 @@
    "slug": "spell_action.cone_of_cold",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Cono di freddo",
@@ -2197,7 +2197,7 @@
    "slug": "spell_action.contagion",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Contagio",
@@ -2230,8 +2230,8 @@
    "slug": "spell_action.geas",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Costrizione",
     "en": "Geas"
@@ -2251,7 +2251,8 @@
       "kind": "damage",
       "damage": "DMG010"
      }
-    ]
+    ],
+    "trigger": "against_command"
    },
    "text": {},
    "links": [
@@ -2263,7 +2264,7 @@
    "slug": "spell_action.mass_cure_wounds",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Cura ferite di massa",
@@ -2303,7 +2304,7 @@
    "slug": "spell_action.cloudkill",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Nube mortale",
@@ -2346,7 +2347,7 @@
    "slug": "spell_action.insect_plague",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Piaga degli insetti",
@@ -2389,8 +2390,8 @@
    "slug": "spell_action.dream",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Sogno",
     "en": "Dream"
@@ -2410,7 +2411,8 @@
       "kind": "damage",
       "damage": "DMG010"
      }
-    ]
+    ],
+    "trigger": "wakes_after_failed_save"
    },
    "text": {},
    "links": [
@@ -2422,7 +2424,7 @@
    "slug": "spell_action.sunbeam",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Bagliore solare",
@@ -2456,7 +2458,7 @@
    "slug": "spell_action.blade_barrier",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Barriera di lame",
@@ -2490,7 +2492,7 @@
    "slug": "spell_action.chain_lightning",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Catena di fulmini",
@@ -2523,7 +2525,7 @@
    "slug": "spell_action.circle_of_death",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Cerchio di morte",
@@ -2565,7 +2567,7 @@
    "slug": "spell_action.disintegrate",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Disintegrazione",
@@ -2607,7 +2609,7 @@
    "slug": "spell_action.conjure_fey",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Evoca folletto",
@@ -2650,7 +2652,7 @@
    "slug": "spell_action.freezing_sphere",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Sfera congelante",
@@ -2692,7 +2694,7 @@
    "slug": "spell_action.finger_of_death",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dito della morte",
@@ -2725,7 +2727,7 @@
    "slug": "spell_action.conjure_celestial",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Evoca celestiale",
@@ -2778,7 +2780,7 @@
    "slug": "spell_action.regenerate",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Rigenerazione",
@@ -2808,7 +2810,7 @@
    "slug": "spell_action.arcane_sword",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Spada arcana",
@@ -2842,7 +2844,7 @@
    "slug": "spell_action.fire_storm",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tempesta di fuoco",
@@ -2875,7 +2877,7 @@
    "slug": "spell_action.befuddlement",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Disorientare",
@@ -2908,7 +2910,7 @@
    "slug": "spell_action.sunburst",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Esplosione solare",
@@ -2941,7 +2943,7 @@
    "slug": "spell_action.incendiary_cloud",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Nube incendiaria",
@@ -2975,7 +2977,7 @@
    "slug": "spell_action.power_word_kill",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Parola del potere uccidere",
@@ -3007,7 +3009,7 @@
    "slug": "spell_action.meteor_swarm",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Sciame di meteore",

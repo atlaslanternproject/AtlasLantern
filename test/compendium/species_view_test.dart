@@ -1,5 +1,5 @@
-// Specie in Biblioteca e Revisione (24/12/2026): tutte da approvare, quindi utenti e ospiti
-// vedono "Specie: In arrivo" (0 voci) e la modalità sviluppatore le vede tutte e 9; la scheda
+// Specie in Biblioteca e Revisione (24/12/2026): approvate dal proprietario il 24/12/2026, le
+// vedono tutti (ospiti compresi, anche senza rete: sono nel pacchetto dell'app); la scheda
 // mostra tipo di creatura, taglia (anche a scelta), velocità, tratti con il livello, usi e scelte
 // interne, con i nomi delle voci collegate; 320 px, tema scuro e chiaro, senza errori.
 // Se fallisce: presentation/species_facts.dart o i dati in tool/compendium/source/species/.
@@ -31,9 +31,10 @@ void main() {
   late AppLocalizations l;
   setUpAll(() async => l = await AppLocalizations.delegate.load(const Locale('it')));
 
-  test('utenti e ospiti: Specie in arrivo (0 voci); modalità sviluppatore: 9 da approvare', () {
+  test('approvate il 24/12/2026: utenti e ospiti vedono le 9 specie', () {
     final data = _data();
-    expect(countByCategory(data.visible(includeDrafts: false))[CompendiumCategory.species], 0);
+    expect(countByCategory(data.visible(includeDrafts: false))[CompendiumCategory.species], 9);
+    expect(data.guestVisible.where((e) => e.type == 'species').length, 9);
     expect(countByCategory(data.visible(includeDrafts: true))[CompendiumCategory.species], 9);
     expect(countByCategory(data.visible(includeDrafts: false))[CompendiumCategory.spells], 339);
   });

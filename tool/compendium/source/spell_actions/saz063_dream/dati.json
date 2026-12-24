@@ -14,7 +14,8 @@
     "kind": "damage",
     "damage": "DMG010"
    }
-  ]
+  ],
+  "trigger": "wakes_after_failed_save"
  },
  "links": [
   "SPL264"

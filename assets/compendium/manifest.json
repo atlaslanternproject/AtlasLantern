@@ -38,20 +38,20 @@
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 13,
-   "sha256": "6f2fe470c85f11cd6fb5cba6fe195bb6bd5d1b18798ecde2afd8b9f1e48d223b",
+   "version": 14,
+   "sha256": "5d10895c89c3c76f32d12b972c23e7d8293adbe97d55ca770432c26adc99d5de",
    "entries": 106
   },
   "species": {
    "file": "species_srd.json",
-   "version": 2,
-   "sha256": "97127bd72ebdca27be1f77a263e74ee91341fd1dbf8644f24fdb9a52e7cf7e9a",
+   "version": 3,
+   "sha256": "3d50b4cf155c7d2b8e39bda3a216d64f875aa26297dfdd8532540b141e84b767",
    "entries": 9
   },
   "spell_actions": {
    "file": "spell_actions_srd.json",
-   "version": 4,
-   "sha256": "7138214c344b6a89aeb554f5cc3ab9c3ac5d0e05f1c2e3507e7ee7e1f37c1af7",
+   "version": 6,
+   "sha256": "256f8f5b3f246153e0bfbffbb21aa3256126e9a5a0f7421e1dfb4d1d43095928",
    "entries": 80
   },
   "spells": {

@@ -16,7 +16,8 @@
 //   count   3          dardi, raggi o fasci: ognuno tira tutti i rolls (di base 1)
 //   upcast  {from: 1, every: 1, count: 1, add: [{roll: 0, dice: "1d6"} | {roll: 0, flat: 5}]}
 //   cantrip "dice" | "count"   trucchetto: crescono i dadi o i raggi (REG059)
-//   trigger "hp_over_100" | "teleport_blocked" | "stone_broken"   i danni si tirano solo
+//   trigger "hp_over_100" | "teleport_blocked" | "stone_broken" | "against_command" |
+//           "wakes_after_failed_save"   i danni si tirano solo
 //           in quel caso: una frase accanto al pulsante lo dice (vedi [spellTriggers])
 // Se un incantesimo non rientra nello schema resta solo testo (nessuna voce SAZ).
 // Test: test/rules/incantesimi/spell_action_test.dart. Solo Dart puro.
@@ -34,7 +35,7 @@ enum SpellAttack { melee, ranged }
 enum SpellRollKind { damage, heal, tempHp }
 
 /// Casi in cui i danni si tirano solo a una condizione (testo IT/EN: spellTrigger…).
-const List<String> spellTriggers = ['hp_over_100', 'teleport_blocked', 'stone_broken'];
+const List<String> spellTriggers = ['hp_over_100', 'teleport_blocked', 'stone_broken', 'against_command', 'wakes_after_failed_save'];
 
 /// "2d4+4" → 2 dadi da 4 + 4. Solo i dadi che esistono nell'app (d4–d12).
 final RegExp _diceRe = RegExp(r'^(\d+)d(4|6|8|10|12)(?:\+(\d+))?$');

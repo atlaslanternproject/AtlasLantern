@@ -2035,6 +2035,14 @@ Le icone ci sono già: CLS001–012.
 4. **Quando collegare al personaggio**: (A) dopo classi e sottoclassi approvate; oppure (B) subito specie e background, poi le classi. **Consiglio B**: specie e background sono pronti e piccoli, la creazione guidata si prova prima, e le regole Firestore si cambiano una volta sola per `origin`.
 5. **Multiclasse**: (A) nella v1; oppure (B) dopo la v1. **Consiglio B**: al tavolo si inizia quasi sempre con una classe, e si risparmia una parte delicata (slot combinati).
 
+## Approvazioni del 24/12/2026 — branch `tappa-specie` — v0.92.1+132
+Valutazione: esiste già tutto (script del compendio `--reviews-in`, campo `trigger`); si segnano solo gli stati e si aggiungono due valori di `trigger`; tocca reviews.json, i pacchetti, due `dati.json`, l'arb e i test dei numeri.
+- **98 voci approvate** con lo script: SAZ001–080, SPC002–010, REG056–064. Nessuna era cambiata dopo la v0.92.0 (confronto con il commit 3a4e1af: nessuna differenza). Testi e dati non toccati.
+- **Costrizione** (`against_command`) e **Sogno** (`wakes_after_failed_save`): frase "quando si tira" accanto ai pulsanti. Unica aggiunta approvata: le due voci restano approvate.
+- Utenti e ospiti, anche senza rete, vedono le 9 specie, 143 regole e i pulsanti "Tira danni"/"Tira cura".
+- DA-CONFERMARE 46 e 47: confermate. Refusi dell'SRD italiano e tabelle restano come sono; righe sul 2014 DA VERIFICARE.
+- **Passo futuro: tabelle vere nel compendio.** Oggi le tabelle (Antenati draconici, Lignaggi elfici, Retaggi immondi, tabelle degli incantesimi come Presagio) sono righe con "|". Un disegno di tabella unico per tutto il compendio, in un modulo condiviso, da fare in una tappa a parte.
+
 ## Prove da fare (v0.91.1 e v0.92.0, modalità sviluppatore accesa)
 1. Raggio rovente allo slot 2: tre caselle "Dardo o raggio 1, 2, 3"; tocca solo la 2 → nel risultato solo quel raggio ha "critico" e il doppio dei dadi.
 2. Sortilegio: c'è l'interruttore "Colpo critico" e funziona. Palla di fuoco e Dardo incantato non ce l'hanno.

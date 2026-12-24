@@ -12,6 +12,7 @@ import 'package:atlaslantern_flutter/compendium/presentation/review/review_entry
 import 'package:atlaslantern_flutter/compendium/presentation/review/review_logic.dart';
 import 'package:atlaslantern_flutter/compendium/providers/compendium_providers.dart';
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
+import 'package:atlaslantern_flutter/features/settings/data/account_preferences_sync.dart';
 import 'package:atlaslantern_flutter/features/settings/provider/dev_mode_provider.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -66,7 +67,9 @@ void main() {
     tester.view.physicalSize = const Size(1200, 4000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final c = ProviderContainer(overrides: [compendiumProvider.overrideWith((ref) async => data)]);
+    // La Revisione si apre solo con un account (modalità sviluppatore): dal 24/12/2026 i dati di
+    // tiro sono approvati e la scheda di Palla di fuoco mostra "Tira dalla carta", che legge l'account.
+    final c = ProviderContainer(overrides: [compendiumProvider.overrideWith((ref) async => data), preferencesUidProvider.overrideWithValue('u1')]);
     addTearDown(c.dispose);
     c.read(devModeProvider.notifier).enable();
     await c.read(compendiumProvider.future);

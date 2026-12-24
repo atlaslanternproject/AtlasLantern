@@ -726,7 +726,9 @@ Scelte confermate dal proprietario: 1A, 2B, 3A, 4A, 5A. Nel dubbio ho seguito l'
 5. **Tocco del vampiro** e **Evoca celestiale**: la cura (metà dei danni, oppure 4d12 + mod.) ha un pulsante solo dove il testo la dà come tiro a sé (Evoca celestiale). Per il Tocco del vampiro la cura resta nel testo.
 6. **Tocco gelido, testo italiano approvato**: contiene per errore le righe "Tempo di lancio / Gittata / Componenti / Durata". Non l'ho toccato (testo approvato): se vuoi lo correggo in una tappa a parte.
 
-### 46. Correzioni ai dati di tiro e ai testi (24/12/2026, branch `tappa-incantesimi-motore`, v0.91.1) — DA CONFERMARE
+### 46. Correzioni ai dati di tiro e ai testi (24/12/2026, branch `tappa-incantesimi-motore`, v0.91.1) — CONFERMATA il 24/12/2026
+**Esito (24/12/2026, v0.92.1)**: confermate tutte le scelte qui sotto. Aggiunta, come chiesto, la frase "quando si tira" (`trigger`) a Costrizione (`against_command`: se agisce contro il comando, al massimo una volta al giorno) e a Sogno (`wakes_after_failed_save`: al risveglio, se ha fallito il tiro salvezza). Le due voci restano approvate.
+
 Fatte come chiesto. Dove il testo lasciava un dubbio ho seguito l'SRD 5.2.1 alla lettera e ho scelto la strada più semplice da annullare: basta cambiare un campo nel file `dati.json` della voce.
 
 **"Si ripete nei turni"** vuol dire che lo stesso tiro di danni (o di cura) si rifà nei turni dopo, non solo il tiro salvezza. Ho riletto le 80 voci una per una sul testo inglese.
@@ -760,7 +762,9 @@ Fatte come chiesto. Dove il testo lasciava un dubbio ho seguito l'SRD 5.2.1 alla
 
 I dati stanno già nei campi giusti (componenti, materiale, tempo di lancio, gittata, durata). Il controllo dei pacchetti ora segnala queste righe se tornano (`strayHeaders` in `pack_validator.dart`); le tabelle vere degli incantesimi, come quella di Presagio, restano.
 
-### 47. Specie (24/12/2026, branch `tappa-specie`, v0.92.0) — DA CONFERMARE
+### 47. Specie (24/12/2026, branch `tappa-specie`, v0.92.0) — CONFERMATA il 24/12/2026
+**Esito (24/12/2026, v0.92.1)**: confermate. I refusi del testo italiano ufficiale e le tabelle restano come sono; "tabelle vere nel compendio" è un passo futuro in PROGRESS. Le righe sul 2014 restano DA VERIFICARE. Specie SPC002–010 e regole REG056–064 approvate dal proprietario.
+
 Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice da annullare.
 
 **Quante sono.** L'SRD 5.2.1 ha **9 specie** (EN pp. 84-86, IT pp. 94-97): Dragonide, Elfo, Gnomo, Goliath, Halfling, Nano, Orco, Tiefling, Umano. Sono tutte nel pacchetto `species`, con il testo italiano ufficiale e quello inglese: non manca nessun testo italiano.

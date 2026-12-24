@@ -89,8 +89,8 @@ void main() {
     expect(a('SPL305').rolls.every((r) => r.perTurn), isTrue, reason: 'Evoca celestiale: danni e cura');
   });
 
-  test('danni a una condizione: Parola del potere uccidere, Porta dimensionale, Fondersi nella pietra', () {
-    expect([a('SPL350').trigger, a('SPL205').trigger, a('SPL145').trigger], spellTriggers);
+  test('danni a una condizione: Parola del potere uccidere, Porta dimensionale, Fondersi nella pietra, Costrizione, Sogno', () {
+    expect([a('SPL350').trigger, a('SPL205').trigger, a('SPL145').trigger, a('SPL232').trigger, a('SPL264').trigger], spellTriggers);
   });
 
   test('Vita falsata: PF temporanei 2d4+4, +5 per slot sopra il 1º', () {

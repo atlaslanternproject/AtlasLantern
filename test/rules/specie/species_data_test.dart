@@ -1,6 +1,6 @@
 // Specie (24/12/2026): le 9 specie dell'SRD 5.2.1 sono tutte nel pacchetto, con testo IT ed EN,
 // icona SPC già disegnata, dati validi, collegamenti alle voci che esistono (senza copie),
-// nomi dei tratti e delle opzioni tradotti, tutte "da approvare" e mai collegate ai personaggi.
+// nomi dei tratti e delle opzioni tradotti, approvate il 24/12/2026, mai collegate ai personaggi.
 // Se fallisce: tool/compendium/source/species/ o lib/rules/specie/species_data.dart.
 import 'dart:io';
 import 'package:atlaslantern_flutter/compendium/domain/compendium_entry.dart';
@@ -17,12 +17,12 @@ void main() {
     expect(all.map((e) => e.id), ['SPC002', 'SPC003', 'SPC004', 'SPC005', 'SPC006', 'SPC007', 'SPC008', 'SPC009', 'SPC010']);
   });
 
-  test('ogni specie: testo IT ed EN, icona SPC, da approvare, dati validi', () {
+  test('ogni specie: testo IT ed EN, icona SPC, approvata, dati validi', () {
     for (final e in all) {
       expect(e.text['it'], contains('**Tipo di creatura:** umanoide'), reason: e.id);
       expect(e.text['en'], contains('**Creature Type:** Humanoid'), reason: e.id);
       expect(File('assets/models/items/${e.id}.png').existsSync(), isTrue, reason: e.id);
-      expect(e.status, isNot(EntryStatus.approvata), reason: '${e.id}: tutto da approvare');
+      expect(e.status, EntryStatus.approvata, reason: '${e.id}: approvata il 24/12/2026');
       expect(speciesProblems(e.data), isEmpty, reason: e.id);
       expect(e.links.toSet(), speciesLinkedIds(e.data), reason: '${e.id}: collegamenti = voci citate');
     }
