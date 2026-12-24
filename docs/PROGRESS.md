@@ -1745,3 +1745,129 @@ Ok del proprietario dopo le sue prove (ospite, inventario, modifica senza rete):
   6. Apri un campo di testo (es. Cerca): la tastiera non copre il campo.
   7. Da ospite: Biblioteca con Talenti 17 e Background 4; apri "Abile" e "Soldato".
   8. Al primo avvio della v0.89.0 Lucien presenta le Novità una volta; alla prossima correzione (es. 0.89.1) nessun fumetto.
+
+## PROPOSTA — Incantesimi funzionanti — branch `tappa-incantesimi-motore` (da `tappa-talenti-background`, 24/12/2026) — SOLO PROPOSTA, nessun codice
+Obiettivo: gli incantesimi SRD della Biblioteca diventano "usabili" al tavolo (tiri, CD, danni, cure, condizioni, slot), sempre con la **conferma del giocatore** e con l'ultima parola al DM.
+
+**1. Cosa si riusa (c'è già)**
+- **Dati**: 339 incantesimi SRD approvati in `spells_srd.json`. Per ognuno ci sono già livello, scuola, classi, tempo di lancio, gittata, componenti, durata, concentrazione e rituale. Testi IT/EN approvati, compreso "Ai livelli superiori".
+- **Dadi**: `dice_service.dart` e `dice_roll_result.dart` (tiro con modificatore, vantaggio/svantaggio, CD facoltativa nascosta dal DM).
+- **Regole già pronte**:
+  - test d20 ed esito: REG004–REG008;
+  - bonus del tiro salvezza: REG010;
+  - dadi di danno e critico: REG017;
+  - resistenze e immunità: REG018;
+  - effetti delle condizioni: REG013–REG016 (con le 15 condizioni CND e i tipi di danno DMG nel compendio);
+  - punti ferita e tiri contro la morte: REG019–REG020;
+  - riposi: REG021–REG022;
+  - caratteristiche e competenza: REG002–REG003.
+- **Calcoli già scritti ma senza codice REG** (cartella `lib/rules/incantesimi/`): attacco con incantesimo, CD del tiro salvezza, CD della concentrazione, crescita dei trucchetti. Vanno controllati sull'SRD e diventano regole REG con i loro test.
+- **Interfaccia**: carta dell'incantesimo (`EntryView`), filtri e ricerca della Biblioteca, riquadro errori, istanze del compendio (l'originale non si tocca mai).
+
+**2. Cosa manca**
+- **Slot incantesimo** (quanti per livello, spesi e recuperati): servono le Classi.
+- **Incantesimi del personaggio**: conosciuti/preparati e caratteristica da incantatore. Servono Classi e Specie.
+- **Dati di comportamento** degli incantesimi: tipo di tiro, caratteristica del tiro salvezza, dadi e tipo di danno, area, condizioni applicate, potenziamento con slot superiore. Oggi c'è solo il testo.
+- **Stato in gioco**: concentrazione attiva, durata, condizioni su sé o sugli altri.
+- **Schermata "Lancia"**: riepilogo, dadi, conferma.
+
+**3. Incantesimi SRD divisi per comportamento**
+Conteggio automatico sul testo inglese (339 voci): è **approssimato** e ogni voce va confermata a mano prima del codice. I gruppi si sovrappongono: Palla di fuoco, per esempio, è tiro salvezza, area, danni e potenziamento.
+
+| Gruppo | Voci (circa) | Note |
+|---|---|---|
+| Tiro per colpire (attacco con incantesimo) | 21 | es. Dardo di fuoco, Raggio rovente |
+| Tiro salvezza del bersaglio | 139 | CD dell'incantatore, caratteristica nei dati |
+| Danni con dadi | 102 | tipo di danno dal compendio DMG |
+| Cura (recupero di punti ferita) | 11 | es. Cura ferite, Parola guaritrice |
+| Punti ferita temporanei | 6 | |
+| Applica una condizione | 87 | le 15 condizioni CND |
+| Area (sfera, cono, cubo, linea, emanazione, cilindro) | 97 | per ora solo indicazione, niente mappa |
+| Concentrazione | 133 | dato già presente |
+| Rituale | 29 | dato già presente |
+| Potenziamento con slot superiore o trucchetto che cresce | 124 | |
+| Modifica valori (CA, bonus, vantaggio) | 38 | es. Armatura magica, Scudo |
+| Evocazioni (schede di creature) | 17 | aspettano i Mostri |
+| Lancio come reazione / azione bonus | 4 / 23 | |
+
+Divisione **esclusiva** per comportamento principale:
+- tiro salvezza 137;
+- solo testo 136, cioè effetti narrativi o di utilità: la decisione resta al DM e l'app mostra solo il testo;
+- tiro per colpire 21;
+- condizione senza tiro 19;
+- danni automatici 15 (es. Dardo incantato);
+- cura 7;
+- PF temporanei 4.
+
+**4. Regole fisse della proposta**
+- **Dati nel JSON, comportamento nel codice**. Nei `dati.json` degli incantesimi vanno solo codici, mai parole:
+  - `attack: ranged|melee`;
+  - `save: dex`;
+  - `damage: [{dice: "8d6", type: "DMG006"}]`;
+  - `area: {shape: "sphere", feet: 20}`;
+  - `conditions: ["CND..."]`;
+  - `upcast: {dicePerSlot: "1d6"}`.
+
+  Il comportamento sta in `lib/rules/incantesimi/`, un file per regola. **I testi approvati restano identici**: cambiano solo i dati, quindi la voce torna "da approvare" solo per i dati e il testo non si tocca.
+- **Niente si applica da solo**: l'app calcola e propone (es. "8d6 fuoco, TS Destrezza CD 15, metà se riesce"); il giocatore conferma ogni passo e il DM può correggere. Niente decisioni sugli altri personaggi.
+- **Incantesimi privati** (fuori SRD): i loro dati di comportamento vanno solo nel pacchetto privato su Storage, generato dallo script, mai nel repository.
+
+**5. Con il personaggio di oggi (nome, Forza, taglia, borsa, inventario)**
+- **Si può già fare**:
+  - leggere e filtrare gli incantesimi;
+  - "Scelti da me";
+  - tirare i dadi di danno o di cura di una voce (es. 8d6), con il risultato spiegato e il critico (REG017);
+  - applicare resistenze e immunità a un numero inserito a mano (REG018);
+  - calcolare la CD della concentrazione da un danno (`concentrationDc`);
+  - vedere quali condizioni impone un incantesimo, con gli effetti (REG013).
+- **Aspetta Specie e Classi**:
+  - caratteristica da incantatore e bonus di competenza, quindi CD e bonus di attacco del personaggio;
+  - slot per livello e loro recupero;
+  - incantesimi conosciuti o preparati;
+  - crescita dei trucchetti con il livello;
+  - incantesimi innati delle specie.
+- **Aspetta i Mostri**: evocazioni con scheda e tiri salvezza dei bersagli.
+
+**6. Passi piccoli proposti** (ogni passo: analisi, test e pubblicazione, come sempre)
+1. **REG per i 4 calcoli già scritti**: attacco, CD, concentrazione, trucchetti. Si verificano sull'SRD.
+   - Rischio: basso.
+   - Prove: test con esempi dell'SRD e prova Lucien.
+2. **Schema dei dati di comportamento** e validatore del pacchetto. Prima si fanno 10 incantesimi campione, uno per gruppo.
+   - Rischio: medio, perché tocca le voci approvate (solo i dati).
+   - Prove: il validatore rifiuta codici sconosciuti; testi invariati (confronto automatico).
+3. **"Tira dalla carta"**: sulla carta dell'incantesimo, i pulsanti "Tira danni" / "Tira cura" con lo slot scelto (potenziamento). Non serve la scheda.
+   - Rischio: basso.
+   - Prove: dadi giusti per ogni livello di slot; 48 px; tema chiaro e scuro.
+4. **Dati per gruppo**, a lotti di circa 30 voci, ognuno da approvare: prima tiro per colpire e danni automatici, poi tiri salvezza, cure, condizioni.
+   - Rischio: è lavoro lungo; per non sbagliare, uno script confronta i numeri con il testo.
+   - Prove: per ogni lotto, conteggi e controllo sul testo.
+5. **Dopo Classi e Specie**: slot e incantesimi del personaggio, e la schermata "Lancia" con conferma, concentrazione attiva e durata.
+   - Rischio: alto, perché tocca la scheda.
+   - Prove: prova Lucien, annulla, due dispositivi, senza rete.
+
+**7. Scelte per te (massimo 5, con il mio consiglio)**
+1. **Da dove partire?**
+   - A) "Tira dalla carta" subito, senza scheda;
+   - B) aspettare Classi e Specie.
+
+   **Consiglio A**: è utile già al tavolo e prepara i dati.
+2. **Quanti incantesimi con i dati di comportamento?**
+   - A) tutti i 339;
+   - B) solo quelli con numeri (circa 200), mentre i "solo testo" restano testo.
+
+   **Consiglio B**: per gli altri decide il DM.
+3. **Aree.**
+   - A) solo l'indicazione (forma e misura);
+   - B) un aiuto per contare le creature colpite.
+
+   **Consiglio A**: niente mappa né tavolo virtuale (Q10).
+4. **Applicare condizioni e danni agli altri.**
+   - A) l'app mostra solo il risultato da dire al tavolo;
+   - B) li segna sui bersagli in campagna.
+
+   **Consiglio A** per ora; B quando ci sarà la modalità campagna con il DM.
+5. **Approvazione dei dati.**
+   - A) un lotto alla volta, in Revisione;
+   - B) tutto insieme alla fine.
+
+   **Consiglio A**: lotti piccoli, errori trovati presto.
