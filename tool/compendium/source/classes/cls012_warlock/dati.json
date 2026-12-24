@@ -1,0 +1,645 @@
+{
+ "id": "CLS012",
+ "slug": "class.warlock",
+ "type": "class",
+ "source": "srd52",
+ "data": {
+  "hitDie": 8,
+  "primary": {
+   "all": [
+    "AST006"
+   ]
+  },
+  "saves": [
+   "AST005",
+   "AST006"
+  ],
+  "skills": {
+   "count": 2,
+   "from": [
+    "ABL003",
+    "ABL007",
+    "ABL018",
+    "ABL008",
+    "ABL006",
+    "ABL012",
+    "ABL016"
+   ]
+  },
+  "weapons": [
+   "simple"
+  ],
+  "armor": [
+   "light"
+  ],
+  "equipment": {
+   "a": {
+    "items": [
+     {
+      "id": "ARM002",
+      "count": 1
+     },
+     {
+      "id": "WPN003",
+      "count": 1
+     },
+     {
+      "id": "WPN008",
+      "count": 2
+     },
+     {
+      "id": "OBJ042",
+      "count": 1
+     },
+     {
+      "id": "OBJ055",
+      "count": 1
+     },
+     {
+      "id": "OBJ035",
+      "count": 1
+     }
+    ],
+    "gp": 15
+   },
+   "b": {
+    "items": [],
+    "gp": 100
+   }
+  },
+  "subclassLevel": 3,
+  "features": [
+   {
+    "code": "eldritchInvocations",
+    "level": 1,
+    "name": {
+     "it": "Suppliche occulte",
+     "en": "Eldritch Invocations"
+    }
+   },
+   {
+    "code": "pactMagic",
+    "level": 1,
+    "name": {
+     "it": "Magia del patto",
+     "en": "Pact Magic"
+    }
+   },
+   {
+    "code": "magicalCunning",
+    "level": 2,
+    "name": {
+     "it": "Scaltrezza magica",
+     "en": "Magical Cunning"
+    }
+   },
+   {
+    "code": "warlockSubclass",
+    "level": 3,
+    "name": {
+     "it": "Sottoclasse del warlock",
+     "en": "Warlock Subclass"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 4,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 6,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 8,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "contactPatron",
+    "level": 9,
+    "name": {
+     "it": "Contatta patrono",
+     "en": "Contact Patron"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 10,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "mysticArcanum",
+    "level": 11,
+    "name": {
+     "it": "Arcanum mistico (incantesimo di 6º livello)",
+     "en": "Mystic Arcanum (level 6 spell)"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 12,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "mysticArcanum",
+    "level": 13,
+    "name": {
+     "it": "Arcanum mistico (incantesimo di 7º livello)",
+     "en": "Mystic Arcanum (level 7 spell)"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 14,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "mysticArcanum",
+    "level": 15,
+    "name": {
+     "it": "Arcanum mistico (incantesimo di 8º livello)",
+     "en": "Mystic Arcanum (level 8 spell)"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 16,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "mysticArcanum",
+    "level": 17,
+    "name": {
+     "it": "Arcanum mistico (incantesimo di 9º livello)",
+     "en": "Mystic Arcanum (level 9 spell)"
+    }
+   },
+   {
+    "code": "epicBoon",
+    "level": 19,
+    "name": {
+     "it": "Dono epico",
+     "en": "Epic Boon"
+    }
+   },
+   {
+    "code": "eldritchMaster",
+    "level": 20,
+    "name": {
+     "it": "Maestro dell'occulto",
+     "en": "Eldritch Master"
+    }
+   }
+  ],
+  "columns": [
+   {
+    "code": "invocations",
+    "name": {
+     "it": "Suppliche occulte",
+     "en": "Eldritch Invocations"
+    },
+    "values": [
+     1,
+     3,
+     3,
+     3,
+     5,
+     5,
+     6,
+     6,
+     7,
+     7,
+     7,
+     8,
+     8,
+     8,
+     9,
+     9,
+     9,
+     10,
+     10,
+     10
+    ]
+   }
+  ],
+  "spellcasting": {
+   "ability": "AST006",
+   "kind": "pact",
+   "cantrips": [
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "prepared": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    13,
+    13,
+    14,
+    14,
+    15,
+    15
+   ],
+   "pactSlots": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4
+   ],
+   "slotLevel": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  "choices": [
+   {
+    "feature": "eldritchInvocations",
+    "level": 1,
+    "countColumn": "invocations",
+    "options": [
+     {
+      "code": "agonizingBlast",
+      "name": {
+       "it": "Deflagrazione agonizzante",
+       "en": "Agonizing Blast"
+      },
+      "prerequisite": {
+       "level": 2,
+       "cantrip": "damage"
+      },
+      "repeatable": true
+     },
+     {
+      "code": "armorOfShadows",
+      "name": {
+       "it": "Armatura delle ombre",
+       "en": "Armor of Shadows"
+      }
+     },
+     {
+      "code": "ascendantStep",
+      "name": {
+       "it": "Passo ascendente",
+       "en": "Ascendant Step"
+      },
+      "prerequisite": {
+       "level": 5
+      }
+     },
+     {
+      "code": "devilsSight",
+      "name": {
+       "it": "Vista del diavolo",
+       "en": "Devil’s Sight"
+      },
+      "prerequisite": {
+       "level": 2
+      }
+     },
+     {
+      "code": "devouringBlade",
+      "name": {
+       "it": "Lama divoratrice",
+       "en": "Devouring Blade"
+      },
+      "prerequisite": {
+       "level": 12,
+       "invocation": "thirstingBlade"
+      }
+     },
+     {
+      "code": "eldritchMind",
+      "name": {
+       "it": "Mente occulta",
+       "en": "Eldritch Mind"
+      }
+     },
+     {
+      "code": "eldritchSmite",
+      "name": {
+       "it": "Punizione occulta",
+       "en": "Eldritch Smite"
+      },
+      "prerequisite": {
+       "level": 5,
+       "invocation": "pactOfTheBlade"
+      }
+     },
+     {
+      "code": "eldritchSpear",
+      "name": {
+       "it": "Lancia occulta",
+       "en": "Eldritch Spear"
+      },
+      "prerequisite": {
+       "level": 2,
+       "cantrip": "damage"
+      },
+      "repeatable": true
+     },
+     {
+      "code": "fiendishVigor",
+      "name": {
+       "it": "Vigore immondo",
+       "en": "Fiendish Vigor"
+      },
+      "prerequisite": {
+       "level": 2
+      }
+     },
+     {
+      "code": "gazeOfTwoMinds",
+      "name": {
+       "it": "Sguardo delle due menti",
+       "en": "Gaze of Two Minds"
+      },
+      "prerequisite": {
+       "level": 5
+      }
+     },
+     {
+      "code": "giftOfTheDepths",
+      "name": {
+       "it": "Dono degli abissi",
+       "en": "Gift of the Depths"
+      },
+      "prerequisite": {
+       "level": 5
+      }
+     },
+     {
+      "code": "giftOfTheProtectors",
+      "name": {
+       "it": "Dono del protettore",
+       "en": "Gift of the Protectors"
+      },
+      "prerequisite": {
+       "level": 9,
+       "invocation": "pactOfTheTome"
+      }
+     },
+     {
+      "code": "investmentOfTheChainMaster",
+      "name": {
+       "it": "Investitura del Signore delle Catene",
+       "en": "Investment of the Chain Master"
+      },
+      "prerequisite": {
+       "level": 5,
+       "invocation": "pactOfTheChain"
+      }
+     },
+     {
+      "code": "lessonsOfTheFirstOnes",
+      "name": {
+       "it": "Conoscenze degli Antichi",
+       "en": "Lessons of the First Ones"
+      },
+      "prerequisite": {
+       "level": 2
+      },
+      "repeatable": true
+     },
+     {
+      "code": "lifedrinker",
+      "name": {
+       "it": "Succhiavita",
+       "en": "Lifedrinker"
+      },
+      "prerequisite": {
+       "level": 9,
+       "invocation": "pactOfTheBlade"
+      }
+     },
+     {
+      "code": "maskOfManyFaces",
+      "name": {
+       "it": "Maschera dei molti volti",
+       "en": "Mask of Many Faces"
+      },
+      "prerequisite": {
+       "level": 2
+      }
+     },
+     {
+      "code": "masterOfMyriadForms",
+      "name": {
+       "it": "Maestro di mille forme",
+       "en": "Master of Myriad Forms"
+      },
+      "prerequisite": {
+       "level": 5
+      }
+     },
+     {
+      "code": "mistyVisions",
+      "name": {
+       "it": "Visioni velate",
+       "en": "Misty Visions"
+      },
+      "prerequisite": {
+       "level": 2
+      }
+     },
+     {
+      "code": "oneWithShadows",
+      "name": {
+       "it": "Tutt'uno con le ombre",
+       "en": "One with Shadows"
+      },
+      "prerequisite": {
+       "level": 5
+      }
+     },
+     {
+      "code": "otherworldlyLeap",
+      "name": {
+       "it": "Balzo ultraterreno",
+       "en": "Otherworldly Leap"
+      },
+      "prerequisite": {
+       "level": 2
+      }
+     },
+     {
+      "code": "pactOfTheBlade",
+      "name": {
+       "it": "Patto della lama",
+       "en": "Pact of the Blade"
+      }
+     },
+     {
+      "code": "pactOfTheChain",
+      "name": {
+       "it": "Patto della catena",
+       "en": "Pact of the Chain"
+      }
+     },
+     {
+      "code": "pactOfTheTome",
+      "name": {
+       "it": "Patto del tomo",
+       "en": "Pact of the Tome"
+      }
+     },
+     {
+      "code": "repellingBlast",
+      "name": {
+       "it": "Deflagrazione respingente",
+       "en": "Repelling Blast"
+      },
+      "prerequisite": {
+       "level": 2,
+       "cantrip": "attackDamage"
+      },
+      "repeatable": true
+     },
+     {
+      "code": "thirstingBlade",
+      "name": {
+       "it": "Lama assetata",
+       "en": "Thirsting Blade"
+      },
+      "prerequisite": {
+       "level": 5,
+       "invocation": "pactOfTheBlade"
+      }
+     },
+     {
+      "code": "visionsOfDistantRealms",
+      "name": {
+       "it": "Visione dei Reami Lontani",
+       "en": "Visions of Distant Realms"
+      },
+      "prerequisite": {
+       "level": 9
+      }
+     },
+     {
+      "code": "whispersOfTheGrave",
+      "name": {
+       "it": "Sussurri dalla tomba",
+       "en": "Whispers of the Grave"
+      },
+      "prerequisite": {
+       "level": 7
+      }
+     },
+     {
+      "code": "witchSight",
+      "name": {
+       "it": "Vista stregata",
+       "en": "Witch Sight"
+      },
+      "prerequisite": {
+       "level": 15
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "links": [
+  "AST006",
+  "AST005",
+  "ABL003",
+  "ABL007",
+  "ABL018",
+  "ABL008",
+  "ABL006",
+  "ABL012",
+  "ABL016",
+  "ARM002",
+  "WPN003",
+  "WPN008",
+  "OBJ042",
+  "OBJ055",
+  "OBJ035"
+ ]
+}

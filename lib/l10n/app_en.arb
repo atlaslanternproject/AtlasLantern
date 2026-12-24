@@ -1364,5 +1364,13 @@
   "faqQ63": "Why are Classes \"Coming soon\" in the Library?",
   "faqA63": "The classes are in the compendium but still have to be checked and approved one by one. Until then only reviewers see them, in Review. After that everyone sees them, guests and offline included.",
   "compClassFeatChoice": "a {category} of your choice",
-  "@compClassFeatChoice": {"placeholders":{"category":{"type":"String"}}}
+  "@compClassFeatChoice": {"placeholders":{"category":{"type":"String"}}},
+  "compClassOptionLevel": "{name} (level {level}+)",
+  "@compClassOptionLevel": {"placeholders":{"name":{"type":"String"},"level":{"type":"int"}}},
+  "compClassChoiceColumn": "as many as the {column} column shows, chosen from: {list}",
+  "@compClassChoiceColumn": {"placeholders":{"column":{"type":"String"},"list":{"type":"String"}}},
+  "compClassCountAt": "{count} from level {level}",
+  "@compClassCountAt": {"placeholders":{"count":{"type":"int"},"level":{"type":"int"}}},
+  "compClassChoiceCounts": "{counts}, chosen from: {list}",
+  "@compClassChoiceCounts": {"placeholders":{"counts":{"type":"String"},"list":{"type":"String"}}}
 }

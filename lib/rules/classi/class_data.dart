@@ -13,7 +13,8 @@
 //   subclassLevel 3 (REG024)
 //   features      [{code, level, name: {it, en}}]  un elemento per privilegio e livello
 //   columns       [{code, name: {it, en}, unit?: "feet", values: [20 valori]}]  (null = "—")
-//   choices       [{feature, level, count, featCategory?, options: [{code, name: {it, en}, prerequisite?: {…}}]}]
+//   choices       [{feature, level, count | countColumn | countByLevel, featCategory?,
+//                   options: [{code, name: {it, en}, prerequisite?: {level?, invocation?, cantrip?}, repeatable?}]}]
 //                 featCategory = un talento di quella categoria (es. "fightingStyle"), opzioni vuote
 //                 scelte dei privilegi (Ordine divino, Colpo brutale…), nomi delle opzioni dall'SRD
 //   spellcasting  {ability: AST…, kind: "full" | "half" | "pact", cantrips?: [20], prepared: [20],
@@ -58,17 +59,21 @@ class ClassColumn {
 
 /// Un'opzione di una scelta (es. Protettore dell'Ordine divino).
 class ClassOption {
-  const ClassOption(this.code, this.name, {this.prerequisite});
+  const ClassOption(this.code, this.name, {this.prerequisite, this.repeatable = false});
   final String code;
   final Map<String, String> name;
 
   /// Prerequisito come nei dati (livello, privilegio, altra opzione…), null se non c'è.
   final Map<String, Object?>? prerequisite;
+
+  /// Si può scegliere più volte (es. Deflagrazione agonizzante, ogni volta con un trucchetto diverso).
+  final bool repeatable;
 }
 
 /// Una scelta di un privilegio: [count] opzioni a scelta tra [options] dal livello [level].
 class ClassChoice {
-  const ClassChoice(this.feature, this.level, this.count, this.options, {this.featCategory});
+  const ClassChoice(this.feature, this.level, this.count, this.options,
+      {this.featCategory, this.countColumn, this.countByLevel = const {}});
   final String feature;
   final int level;
   final int count;
@@ -76,6 +81,12 @@ class ClassChoice {
 
   /// Categoria di talenti tra cui scegliere (es. "fightingStyle"), null se le opzioni sono elencate.
   final String? featCategory;
+
+  /// Colonna della tabella che dice quante opzioni si hanno (es. "invocations"), o null.
+  final String? countColumn;
+
+  /// Quante opzioni in tutto da un livello in poi (es. Metamagia {2: 2, 10: 4, 17: 6}); vuoto = [count].
+  final Map<int, int> countByLevel;
 }
 
 enum CasterKind { full, half, pact }
@@ -136,10 +147,16 @@ class ClassData {
       ],
       choices: [
         for (final ch in ((d['choices'] as List?) ?? const []).cast<Map>())
-          ClassChoice('${ch['feature']}', (ch['level']! as num).toInt(), (ch['count']! as num).toInt(), [
+          ClassChoice('${ch['feature']}', (ch['level']! as num).toInt(), (ch['count'] as num? ?? 0).toInt(), [
             for (final o in (ch['options']! as List).cast<Map>())
-              ClassOption('${o['code']}', names(o['name']), prerequisite: (o['prerequisite'] as Map?)?.cast<String, Object?>()),
-          ], featCategory: ch['featCategory'] as String?),
+              ClassOption('${o['code']}', names(o['name']),
+                  prerequisite: (o['prerequisite'] as Map?)?.cast<String, Object?>(), repeatable: o['repeatable'] == true),
+          ],
+              featCategory: ch['featCategory'] as String?,
+              countColumn: ch['countColumn'] as String?,
+              countByLevel: {
+                for (final MapEntry(:key, :value) in ((ch['countByLevel'] as Map?) ?? const {}).entries) int.parse('$key'): (value as num).toInt(),
+              }),
       ],
       spellcasting: sc == null
           ? null

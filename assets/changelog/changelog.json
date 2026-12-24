@@ -2,6 +2,19 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.96.0",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Compendio: le ultime 4 classi dell'SRD 5.2.1 (Paladino, Ranger, Stregone, Warlock), ancora da approvare: per ora si vedono solo in Revisione.",
+        "Classi: 28 Suppliche occulte con i loro prerequisiti, 10 opzioni di Metamagia e gli Stili di combattimento come scelte della scheda; tabella vera \"Creare slot incantesimo\" dello Stregone."
+      ],
+      "en": [
+        "Compendium: the last 4 SRD 5.2.1 classes (Paladin, Ranger, Sorcerer, Warlock), still to be approved: for now they only show in Review.",
+        "Classes: 28 Eldritch Invocations with their prerequisites, 10 Metamagic options and Fighting Styles as page choices; real \"Creating Spell Slots\" table for the Sorcerer."
+      ]
+    },
+    {
       "version": "0.95.0",
       "date": "2026-12-24",
       "lucien": false,

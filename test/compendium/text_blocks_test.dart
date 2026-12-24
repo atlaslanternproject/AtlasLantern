@@ -59,7 +59,7 @@ void main() {
     expect(withTables.toSet(), {
       'SPC002', 'SPC003', 'SPC009', 'SPL103', 'SPL185', 'SPL233', 'SPL254', //
       'SPL262', 'SPL313', 'SPL321', 'SPL322', 'SPL328', 'SPL348', //
-      'CLS004', // Druido: Forme bestiali
+      'CLS004', 'CLS011', // Druido: Forme bestiali; Stregone: Creare slot incantesimo
     });
   });
 

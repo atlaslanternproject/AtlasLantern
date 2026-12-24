@@ -6982,6 +6982,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'a {category} of your choice'**
   String compClassFeatChoice(String category);
+
+  /// No description provided for @compClassOptionLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (level {level}+)'**
+  String compClassOptionLevel(String name, int level);
+
+  /// No description provided for @compClassChoiceColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'as many as the {column} column shows, chosen from: {list}'**
+  String compClassChoiceColumn(String column, String list);
+
+  /// No description provided for @compClassCountAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} from level {level}'**
+  String compClassCountAt(int count, int level);
+
+  /// No description provided for @compClassChoiceCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{counts}, chosen from: {list}'**
+  String compClassChoiceCounts(String counts, String list);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -4,7 +4,8 @@
 //   quelli della riga del livello.
 // Fonte: SRD 5.2.1 p. 23 (inglese), "Gaining a Level", passo 3; tabelle delle classi pp. 28-82.
 // Esempio: Barbaro di 3° livello → Sottoclasse del barbaro, Conoscenza primordiale; Ire 3.
-// Dati: features e columns della classe (class_data.dart).
+//   Le scelte (Suppliche occulte, Metamagia…) si contano con choiceCountAt: es. Warlock 5° → 5 suppliche.
+// Dati: features, columns e choices della classe (class_data.dart).
 // Test: test/rules/classi/reg066_privilegi_livello_test.dart. Solo Dart puro.
 import '../base/rule_info.dart';
 import 'class_data.dart';
@@ -32,4 +33,18 @@ List<ClassFeature> classFeaturesUpTo(ClassData c, int level) {
 Object? classColumnAt(ClassData c, String code, int level) {
   _checkLevel(level);
   return c.column(code)?.values[level - 1];
+}
+
+/// Quante opzioni della scelta [choice] si hanno al livello [level] (0 prima del suo livello):
+/// numero fisso, valore della colonna (Suppliche occulte) o quante in tutto da quel livello (Metamagia).
+int choiceCountAt(ClassData c, ClassChoice choice, int level) {
+  _checkLevel(level);
+  if (level < choice.level) return 0;
+  if (choice.countColumn != null) return (classColumnAt(c, choice.countColumn!, level) as num?)?.toInt() ?? 0;
+  if (choice.countByLevel.isEmpty) return choice.count;
+  var n = 0;
+  for (final MapEntry(:key, :value) in choice.countByLevel.entries) {
+    if (key <= level && key >= 1) n = value > n ? value : n;
+  }
+  return n;
 }

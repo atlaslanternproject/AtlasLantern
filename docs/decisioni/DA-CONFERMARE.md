@@ -816,3 +816,6 @@ Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice 
 9. **Gruppo 2, testi**: il riquadro del Mago "Ampliare e sostituire un libro degli incantesimi" sta dopo il 5° livello (Memorizzare incantesimi), dove lo mette il PDF italiano; in inglese l'ho spostato nello stesso punto perché spezzava a metà il testo del 3° livello. "Copiare un incantesimo nel libro." in grassetto anche in italiano, come in inglese.
 10. **Costo dei Colpi astuti e subdoli** (1d6, 2d6…): resta nel testo, non nei dati.
 11. **Movimento senza armatura**: nella tabella si legge "+3 m" / "+10 ft", come nell'SRD, con le unità scelte nelle impostazioni.
+12. **Gruppo 3, testi**: "Breaking Your Oath" (EN) spostato dopo la Punizione del paladino come nel PDF italiano (in inglese spezzava Incanalare divinità). Prerequisiti delle suppliche in grassetto su una riga a parte anche dove il PDF li attacca al testo.
+13. **Metamagia**: l'ordine delle opzioni nel testo è quello alfabetico di ogni lingua (diverso tra IT e EN, come nel PDF); nei dati sono abbinate per contenuto (es. Careful Spell = Incantesimo preciso, Seeking Spell = Incantesimo mirato, Subtle Spell = Incantesimo celato).
+14. **Costi in punti stregoneria** e **"Ripetibile"**: il costo resta nel testo; "ripetibile" è anche nei dati delle suppliche.

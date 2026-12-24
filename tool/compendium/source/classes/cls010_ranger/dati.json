@@ -1,0 +1,508 @@
+{
+ "id": "CLS010",
+ "slug": "class.ranger",
+ "type": "class",
+ "source": "srd52",
+ "data": {
+  "hitDie": 10,
+  "primary": {
+   "all": [
+    "AST002",
+    "AST005"
+   ]
+  },
+  "saves": [
+   "AST001",
+   "AST002"
+  ],
+  "skills": {
+   "count": 3,
+   "from": [
+    "ABL002",
+    "ABL004",
+    "ABL010",
+    "ABL006",
+    "ABL012",
+    "ABL013",
+    "ABL005",
+    "ABL017"
+   ]
+  },
+  "weapons": [
+   "simple",
+   "martial"
+  ],
+  "armor": [
+   "light",
+   "medium",
+   "shields"
+  ],
+  "equipment": {
+   "a": {
+    "items": [
+     {
+      "id": "ARM003",
+      "count": 1
+     },
+     {
+      "id": "WPN026",
+      "count": 1
+     },
+     {
+      "id": "WPN027",
+      "count": 1
+     },
+     {
+      "id": "WPN033",
+      "count": 1
+     },
+     {
+      "id": "OBJ058",
+      "count": 20
+     },
+     {
+      "id": "OBJ036",
+      "count": 1
+     },
+     {
+      "id": "OBJ046",
+      "count": 1
+     },
+     {
+      "id": "OBJ031",
+      "count": 1
+     }
+    ],
+    "gp": 7
+   },
+   "b": {
+    "items": [],
+    "gp": 150
+   }
+  },
+  "subclassLevel": 3,
+  "features": [
+   {
+    "code": "spellcasting",
+    "level": 1,
+    "name": {
+     "it": "Incantesimi",
+     "en": "Spellcasting"
+    }
+   },
+   {
+    "code": "favoredEnemy",
+    "level": 1,
+    "name": {
+     "it": "Nemico prescelto",
+     "en": "Favored Enemy"
+    }
+   },
+   {
+    "code": "weaponMastery",
+    "level": 1,
+    "name": {
+     "it": "Padronanza d'armi",
+     "en": "Weapon Mastery"
+    }
+   },
+   {
+    "code": "deftExplorer",
+    "level": 2,
+    "name": {
+     "it": "Esploratore esperto",
+     "en": "Deft Explorer"
+    }
+   },
+   {
+    "code": "fightingStyle",
+    "level": 2,
+    "name": {
+     "it": "Stile di combattimento",
+     "en": "Fighting Style"
+    }
+   },
+   {
+    "code": "rangerSubclass",
+    "level": 3,
+    "name": {
+     "it": "Sottoclasse del ranger",
+     "en": "Ranger Subclass"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 4,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "extraAttack",
+    "level": 5,
+    "name": {
+     "it": "Attacco extra",
+     "en": "Extra Attack"
+    }
+   },
+   {
+    "code": "roving",
+    "level": 6,
+    "name": {
+     "it": "Girovago",
+     "en": "Roving"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 7,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 8,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "expertise",
+    "level": 9,
+    "name": {
+     "it": "Maestria",
+     "en": "Expertise"
+    }
+   },
+   {
+    "code": "tireless",
+    "level": 10,
+    "name": {
+     "it": "Instancabile",
+     "en": "Tireless"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 11,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 12,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "relentlessHunter",
+    "level": 13,
+    "name": {
+     "it": "Cacciatore implacabile",
+     "en": "Relentless Hunter"
+    }
+   },
+   {
+    "code": "naturesVeil",
+    "level": 14,
+    "name": {
+     "it": "Velo della natura",
+     "en": "Nature’s Veil"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 15,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 16,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "preciseHunter",
+    "level": 17,
+    "name": {
+     "it": "Precisione del cacciatore",
+     "en": "Precise Hunter"
+    }
+   },
+   {
+    "code": "feralSenses",
+    "level": 18,
+    "name": {
+     "it": "Sensi ferini",
+     "en": "Feral Senses"
+    }
+   },
+   {
+    "code": "epicBoon",
+    "level": 19,
+    "name": {
+     "it": "Dono epico",
+     "en": "Epic Boon"
+    }
+   },
+   {
+    "code": "foeSlayer",
+    "level": 20,
+    "name": {
+     "it": "Sterminatore di nemici",
+     "en": "Foe Slayer"
+    }
+   }
+  ],
+  "columns": [
+   {
+    "code": "favoredEnemy",
+    "name": {
+     "it": "Nemico prescelto",
+     "en": "Favored Enemy"
+    },
+    "values": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  ],
+  "spellcasting": {
+   "ability": "AST005",
+   "kind": "half",
+   "prepared": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    6,
+    7,
+    7,
+    9,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    14,
+    14,
+    15,
+    15
+   ],
+   "slots": [
+    [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     2,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     2,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     1,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     1,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     2,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     2,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     1
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     1
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2
+    ]
+   ]
+  },
+  "choices": [
+   {
+    "feature": "fightingStyle",
+    "level": 2,
+    "count": 1,
+    "featCategory": "fightingStyle",
+    "options": [
+     {
+      "code": "druidicWarrior",
+      "name": {
+       "it": "Guerriero druidico",
+       "en": "Druidic Warrior"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "links": [
+  "AST002",
+  "AST005",
+  "AST001",
+  "ABL002",
+  "ABL004",
+  "ABL010",
+  "ABL006",
+  "ABL012",
+  "ABL013",
+  "ABL005",
+  "ABL017",
+  "ARM003",
+  "WPN026",
+  "WPN027",
+  "WPN033",
+  "OBJ058",
+  "OBJ036",
+  "OBJ046",
+  "OBJ031"
+ ]
+}

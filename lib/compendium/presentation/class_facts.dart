@@ -32,7 +32,11 @@ List<(String, String)> classFacts(AppLocalizations l10n, CompendiumEntry e, Stri
     return f == null ? code : f.name[lang] ?? f.name['en'] ?? code;
   }
 
-  String optionName(ClassOption o) => o.name[lang] ?? o.name['en'] ?? o.code;
+  String optionName(ClassOption o) {
+    final name = o.name[lang] ?? o.name['en'] ?? o.code;
+    final level = o.prerequisite?['level'];
+    return level is int ? l10n.compClassOptionLevel(name, level) : name;
+  }
   return [
     (l10n.compClassHitDie, 'd${c.hitDie}'),
     (l10n.compClassHpFirst, l10n.compClassHpFirstValue(firstLevelHitPoints(c.hitDie, 0))),
@@ -58,11 +62,26 @@ List<(String, String)> classFacts(AppLocalizations l10n, CompendiumEntry e, Stri
     for (final ch in c.choices)
       (
         l10n.compClassChoice(featureName(ch.feature), ch.level),
-        ch.featCategory != null
-            ? l10n.compClassFeatChoice(l10n.compFeatCategory(ch.featCategory!))
-            : ch.count == 1
-            ? l10n.compBgChoice(ch.options.map(optionName).join(' / '))
-            : l10n.compClassToolChoice(ch.count, ch.options.map(optionName).join(', ')),
+        _choiceText(l10n, c, ch, optionName, lang),
       ),
   ];
+}
+
+/// Valore di una scelta: un talento di una categoria (più le opzioni in alternativa), quante
+/// dalla colonna (Suppliche occulte), quante per livello (Metamagia) o un numero fisso.
+String _choiceText(AppLocalizations l10n, ClassData c, ClassChoice ch, String Function(ClassOption) optionName, String lang) {
+  final list = ch.options.map(optionName).join(', ');
+  if (ch.featCategory != null) {
+    final feat = l10n.compClassFeatChoice(l10n.compFeatCategory(ch.featCategory!));
+    return ch.options.isEmpty ? feat : '$feat${l10n.compClassOr}${ch.options.map(optionName).join(l10n.compClassOr)}';
+  }
+  if (ch.countColumn != null) {
+    final col = c.column(ch.countColumn!);
+    return l10n.compClassChoiceColumn(col?.name[lang] ?? col?.name['en'] ?? ch.countColumn!, list);
+  }
+  if (ch.countByLevel.isNotEmpty) {
+    final counts = [for (final k in (ch.countByLevel.keys.toList()..sort())) l10n.compClassCountAt(ch.countByLevel[k]!, k)].join(', ');
+    return l10n.compClassChoiceCounts(counts, list);
+  }
+  return ch.count == 1 ? l10n.compBgChoice(ch.options.map(optionName).join(' / ')) : l10n.compClassToolChoice(ch.count, list);
 }

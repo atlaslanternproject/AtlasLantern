@@ -1,0 +1,501 @@
+{
+ "id": "CLS009",
+ "slug": "class.paladin",
+ "type": "class",
+ "source": "srd52",
+ "data": {
+  "hitDie": 10,
+  "primary": {
+   "all": [
+    "AST001",
+    "AST006"
+   ]
+  },
+  "saves": [
+   "AST005",
+   "AST006"
+  ],
+  "skills": {
+   "count": 2,
+   "from": [
+    "ABL004",
+    "ABL010",
+    "ABL008",
+    "ABL011",
+    "ABL014",
+    "ABL016"
+   ]
+  },
+  "weapons": [
+   "simple",
+   "martial"
+  ],
+  "armor": [
+   "light",
+   "medium",
+   "heavy",
+   "shields"
+  ],
+  "equipment": {
+   "a": {
+    "items": [
+     {
+      "id": "ARM010",
+      "count": 1
+     },
+     {
+      "id": "ARM013",
+      "count": 1
+     },
+     {
+      "id": "WPN028",
+      "count": 1
+     },
+     {
+      "id": "WPN004",
+      "count": 6
+     },
+     {
+      "choose": [
+       "OBJ082",
+       "OBJ083",
+       "OBJ084"
+      ],
+      "count": 1
+     },
+     {
+      "id": "OBJ033",
+      "count": 1
+     }
+    ],
+    "gp": 9
+   },
+   "b": {
+    "items": [],
+    "gp": 150
+   }
+  },
+  "subclassLevel": 3,
+  "features": [
+   {
+    "code": "layOnHands",
+    "level": 1,
+    "name": {
+     "it": "Imposizione delle mani",
+     "en": "Lay On Hands"
+    }
+   },
+   {
+    "code": "spellcasting",
+    "level": 1,
+    "name": {
+     "it": "Incantesimi",
+     "en": "Spellcasting"
+    }
+   },
+   {
+    "code": "weaponMastery",
+    "level": 1,
+    "name": {
+     "it": "Padronanza d'armi",
+     "en": "Weapon Mastery"
+    }
+   },
+   {
+    "code": "fightingStyle",
+    "level": 2,
+    "name": {
+     "it": "Stile di combattimento",
+     "en": "Fighting Style"
+    }
+   },
+   {
+    "code": "paladinsSmite",
+    "level": 2,
+    "name": {
+     "it": "Punizione del paladino",
+     "en": "Paladin’s Smite"
+    }
+   },
+   {
+    "code": "channelDivinity",
+    "level": 3,
+    "name": {
+     "it": "Incanalare divinità",
+     "en": "Channel Divinity"
+    }
+   },
+   {
+    "code": "paladinSubclass",
+    "level": 3,
+    "name": {
+     "it": "Sottoclasse del paladino",
+     "en": "Paladin Subclass"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 4,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "extraAttack",
+    "level": 5,
+    "name": {
+     "it": "Attacco extra",
+     "en": "Extra Attack"
+    }
+   },
+   {
+    "code": "faithfulSteed",
+    "level": 5,
+    "name": {
+     "it": "Fido destriero",
+     "en": "Faithful Steed"
+    }
+   },
+   {
+    "code": "auraOfProtection",
+    "level": 6,
+    "name": {
+     "it": "Aura di protezione",
+     "en": "Aura of Protection"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 7,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 8,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "abjureFoes",
+    "level": 9,
+    "name": {
+     "it": "Abiurare nemici",
+     "en": "Abjure Foes"
+    }
+   },
+   {
+    "code": "auraOfCourage",
+    "level": 10,
+    "name": {
+     "it": "Aura di coraggio",
+     "en": "Aura of Courage"
+    }
+   },
+   {
+    "code": "radiantStrikes",
+    "level": 11,
+    "name": {
+     "it": "Colpi radiosi",
+     "en": "Radiant Strikes"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 12,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "restoringTouch",
+    "level": 14,
+    "name": {
+     "it": "Tocco rigenerante",
+     "en": "Restoring Touch"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 15,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 16,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "auraExpansion",
+    "level": 18,
+    "name": {
+     "it": "Ampliamento dell'aura",
+     "en": "Aura Expansion"
+    }
+   },
+   {
+    "code": "epicBoon",
+    "level": 19,
+    "name": {
+     "it": "Dono epico",
+     "en": "Epic Boon"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 20,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   }
+  ],
+  "columns": [
+   {
+    "code": "channelDivinity",
+    "name": {
+     "it": "Incanalare divinità",
+     "en": "Channel Divinity"
+    },
+    "values": [
+     null,
+     null,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  ],
+  "spellcasting": {
+   "ability": "AST006",
+   "kind": "half",
+   "prepared": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    6,
+    7,
+    7,
+    9,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    14,
+    14,
+    15,
+    15
+   ],
+   "slots": [
+    [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     2,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     2,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     1,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     1,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     2,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     2,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     1
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     1
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2
+    ]
+   ]
+  },
+  "choices": [
+   {
+    "feature": "fightingStyle",
+    "level": 2,
+    "count": 1,
+    "featCategory": "fightingStyle",
+    "options": [
+     {
+      "code": "blessedWarrior",
+      "name": {
+       "it": "Guerriero benedetto",
+       "en": "Blessed Warrior"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "links": [
+  "AST001",
+  "AST006",
+  "AST005",
+  "ABL004",
+  "ABL010",
+  "ABL008",
+  "ABL011",
+  "ABL014",
+  "ABL016",
+  "ARM010",
+  "ARM013",
+  "WPN028",
+  "WPN004",
+  "OBJ082",
+  "OBJ083",
+  "OBJ084",
+  "OBJ033"
+ ]
+}

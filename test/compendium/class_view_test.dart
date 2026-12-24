@@ -74,6 +74,9 @@ void main() {
     expect(facts('CLS008')['Competenza nelle armi'], 'Armi semplici e armi da guerra con la proprietà leggera');
     expect(facts('CLS007')['Equipaggiamento A'], contains('Libro degli incantesimi'));
     expect(facts('CLS008')['Equipaggiamento A'], contains('lo stesso scelto sopra'));
+    expect(facts('CLS009')['Stile di combattimento (2° livello)'], 'un Talento Stile di combattimento a scelta o Guerriero benedetto');
+    expect(facts('CLS011')['Metamagia (2° livello)'], startsWith('2 dal 2° livello, 4 dal 10° livello, 6 dal 17° livello, a scelta tra: '));
+    expect(facts('CLS012')['Suppliche occulte (1° livello)'], allOf(startsWith('quante indica la colonna Suppliche occulte'), contains('Lama divoratrice (12°+)')));
   });
 
   test('Monaco: Movimento senza armatura in metri con il segno +', () async {
@@ -82,6 +85,13 @@ void main() {
     final col = header.indexOf('Movimento senza armatura');
     expect(rows[0][col], '—');
     expect(rows[1][col], startsWith('+'));
+  });
+
+  test('tabella del Warlock: Slot incantesimo e Livello degli slot, niente colonne di slot per livello', () async {
+    final l10n = await AppLocalizations.delegate.load(const Locale('it'));
+    final (header, rows) = classTableRows(l10n, ClassData.fromData(data.byId['CLS012']!.data)!, 'it', AtlasFormats(const RegionalSettings(), 'it'));
+    expect(header, ['Livello', 'Bonus di competenza', 'Privilegi di classe', 'Suppliche occulte', 'Trucchetti', 'Incantesimi preparati', 'Slot incantesimo', 'Livello degli slot']);
+    expect(rows[10].skip(6), ['3', '5']);
   });
 
   test('tabella del Druido: 20 righe, colonne uguali in IT ed EN, slot fino al 9°', () async {

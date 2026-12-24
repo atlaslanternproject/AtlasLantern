@@ -4333,4 +4333,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String compClassFeatChoice(String category) {
     return 'a $category of your choice';
   }
+
+  @override
+  String compClassOptionLevel(String name, int level) {
+    return '$name (level $level+)';
+  }
+
+  @override
+  String compClassChoiceColumn(String column, String list) {
+    return 'as many as the $column column shows, chosen from: $list';
+  }
+
+  @override
+  String compClassCountAt(int count, int level) {
+    return '$count from level $level';
+  }
+
+  @override
+  String compClassChoiceCounts(String counts, String list) {
+    return '$counts, chosen from: $list';
+  }
 }

@@ -28,6 +28,44 @@ void main() {
     expect(spellSlotsAt(c, 5).take(3), [4, 3, 2]);
   });
 
+  test('Paladino e Ranger: incantatori a metà, slot e preparati in tutti i 20 livelli', () {
+    const half = [
+      [2], [2], [3], [3], [4, 2], [4, 2], [4, 3], [4, 3], [4, 3, 2], [4, 3, 2], [4, 3, 3], [4, 3, 3], //
+      [4, 3, 3, 1], [4, 3, 3, 1], [4, 3, 3, 2], [4, 3, 3, 2], [4, 3, 3, 3, 1], [4, 3, 3, 3, 1], [4, 3, 3, 3, 2], [4, 3, 3, 3, 2],
+    ];
+    const prepared = [2, 3, 4, 5, 6, 6, 7, 7, 9, 9, 10, 10, 11, 11, 12, 12, 14, 14, 15, 15];
+    for (final id in ['CLS009', 'CLS010']) {
+      final c = klass(id);
+      for (var l = 1; l <= 20; l++) {
+        expect(spellSlotsAt(c, l), nine(half[l - 1]), reason: '$id livello $l');
+        expect(preparedSpells(c, l), prepared[l - 1], reason: '$id livello $l');
+        expect(cantripsKnown(c, l), 0, reason: id);
+      }
+      expect(highestSpellLevel(c, 20), 5, reason: id);
+    }
+  });
+
+  test('Stregone: trucchetti 4→5→6 e preparati in tutti i 20 livelli', () {
+    final c = klass('CLS011');
+    expect([for (var l = 1; l <= 20; l++) preparedSpells(c, l)], [2, 4, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16, 17, 17, 18, 18, 19, 20, 21, 22]);
+    expect([for (var l = 1; l <= 20; l++) cantripsKnown(c, l)], [...List.filled(3, 4), ...List.filled(6, 5), ...List.filled(11, 6)]);
+  });
+
+  test('Warlock: Magia del patto, slot e livello degli slot in tutti i 20 livelli', () {
+    final c = klass('CLS012');
+    const slots = [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4];
+    const level = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5];
+    for (var l = 1; l <= 20; l++) {
+      expect(pactSlotLevel(c, l), level[l - 1], reason: 'livello $l');
+      final row = spellSlotsAt(c, l);
+      expect(row[level[l - 1] - 1], slots[l - 1], reason: 'livello $l');
+      expect(row.fold(0, (a, b) => a + b), slots[l - 1], reason: 'livello $l');
+    }
+    expect([for (var l = 1; l <= 20; l++) preparedSpells(c, l)], [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15]);
+    expect([for (var l = 1; l <= 20; l++) cantripsKnown(c, l)], [...List.filled(3, 2), ...List.filled(6, 3), ...List.filled(11, 4)]);
+    expect(highestSpellLevel(c, 20), 5);
+  });
+
   test('Guerriero, Ladro e Monaco: niente incantesimi', () {
     for (final id in ['CLS005', 'CLS006', 'CLS008']) {
       expect(klass(id).spellcasting, isNull, reason: id);

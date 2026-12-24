@@ -46,6 +46,30 @@ void main() {
     expect(classFeaturesAt(klass('CLS006'), 20).single.name['en'], 'Stroke of Luck');
   });
 
+  test('Paladino, Ranger, Stregone, Warlock: colonne della tabella in tutti i 20 livelli', () {
+    List<Object?> col(String id, String code) => [for (var l = 1; l <= 20; l++) classColumnAt(klass(id), code, l)];
+    expect(col('CLS009', 'channelDivinity'), [null, null, ...List.filled(8, 2), ...List.filled(10, 3)]);
+    expect(col('CLS010', 'favoredEnemy'), [...List.filled(4, 2), ...List.filled(4, 3), ...List.filled(4, 4), ...List.filled(4, 5), ...List.filled(4, 6)]);
+    expect(col('CLS011', 'sorceryPoints'), [null, for (var l = 2; l <= 20; l++) l]);
+    expect(col('CLS012', 'invocations'), [1, 3, 3, 3, 5, 5, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 10]);
+  });
+
+  test('scelte contate per livello: suppliche dalla colonna, metamagia 2/4/6, stile di combattimento', () {
+    final warlock = klass('CLS012'), sorcerer = klass('CLS011'), paladin = klass('CLS009');
+    final inv = warlock.choices.single;
+    expect(inv.options, hasLength(28));
+    expect([for (var l = 1; l <= 20; l++) choiceCountAt(warlock, inv, l)], [1, 3, 3, 3, 5, 5, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 10]);
+    expect(inv.options.firstWhere((o) => o.code == 'devouringBlade').prerequisite, {'level': 12, 'invocation': 'thirstingBlade'});
+    expect(inv.options.where((o) => o.repeatable).map((o) => o.code), ['agonizingBlast', 'eldritchSpear', 'lessonsOfTheFirstOnes', 'repellingBlast']);
+    final meta = sorcerer.choices.single;
+    expect(meta.options, hasLength(10));
+    expect([1, 2, 9, 10, 16, 17, 20].map((l) => choiceCountAt(sorcerer, meta, l)), [0, 2, 2, 4, 4, 6, 6]);
+    final style = paladin.choices.single;
+    expect((style.level, style.featCategory, style.options.single.code), (2, 'fightingStyle', 'blessedWarrior'));
+    expect(choiceCountAt(paladin, style, 1), 0);
+    expect(choiceCountAt(paladin, style, 2), 1);
+  });
+
   test('privilegi fino a un livello: in ordine, senza quelli dei livelli dopo', () {
     final upTo5 = classFeaturesUpTo(klass('CLS002'), 5);
     expect(upTo5.every((f) => f.level <= 5), isTrue);

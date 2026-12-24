@@ -1,0 +1,605 @@
+{
+ "id": "CLS011",
+ "slug": "class.sorcerer",
+ "type": "class",
+ "source": "srd52",
+ "data": {
+  "hitDie": 6,
+  "primary": {
+   "all": [
+    "AST006"
+   ]
+  },
+  "saves": [
+   "AST003",
+   "AST006"
+  ],
+  "skills": {
+   "count": 2,
+   "from": [
+    "ABL003",
+    "ABL007",
+    "ABL010",
+    "ABL008",
+    "ABL014",
+    "ABL016"
+   ]
+  },
+  "weapons": [
+   "simple"
+  ],
+  "armor": [],
+  "equipment": {
+   "a": {
+    "items": [
+     {
+      "id": "WPN005",
+      "count": 1
+     },
+     {
+      "id": "WPN008",
+      "count": 2
+     },
+     {
+      "id": "OBJ041",
+      "count": 1
+     },
+     {
+      "id": "OBJ029",
+      "count": 1
+     }
+    ],
+    "gp": 28
+   },
+   "b": {
+    "items": [],
+    "gp": 50
+   }
+  },
+  "subclassLevel": 3,
+  "features": [
+   {
+    "code": "spellcasting",
+    "level": 1,
+    "name": {
+     "it": "Incantesimi",
+     "en": "Spellcasting"
+    }
+   },
+   {
+    "code": "innateSorcery",
+    "level": 1,
+    "name": {
+     "it": "Stregoneria innata",
+     "en": "Innate Sorcery"
+    }
+   },
+   {
+    "code": "fontOfMagic",
+    "level": 2,
+    "name": {
+     "it": "Fonte di magia",
+     "en": "Font of Magic"
+    }
+   },
+   {
+    "code": "metamagic",
+    "level": 2,
+    "name": {
+     "it": "Metamagia",
+     "en": "Metamagic"
+    }
+   },
+   {
+    "code": "sorcererSubclass",
+    "level": 3,
+    "name": {
+     "it": "Sottoclasse dello stregone",
+     "en": "Sorcerer Subclass"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 4,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "sorcerousRestoration",
+    "level": 5,
+    "name": {
+     "it": "Ripristino stregonesco",
+     "en": "Sorcerous Restoration"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 6,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "sorceryIncarnate",
+    "level": 7,
+    "name": {
+     "it": "Stregoneria incarnata",
+     "en": "Sorcery Incarnate"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 8,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "metamagic",
+    "level": 10,
+    "name": {
+     "it": "Metamagia",
+     "en": "Metamagic"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 12,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 14,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 16,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "metamagic",
+    "level": 17,
+    "name": {
+     "it": "Metamagia",
+     "en": "Metamagic"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 18,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "epicBoon",
+    "level": 19,
+    "name": {
+     "it": "Dono epico",
+     "en": "Epic Boon"
+    }
+   },
+   {
+    "code": "arcaneApotheosis",
+    "level": 20,
+    "name": {
+     "it": "Apoteosi arcana",
+     "en": "Arcane Apotheosis"
+    }
+   }
+  ],
+  "columns": [
+   {
+    "code": "sorceryPoints",
+    "name": {
+     "it": "Punti stregoneria",
+     "en": "Sorcery Points"
+    },
+    "values": [
+     null,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  ],
+  "spellcasting": {
+   "ability": "AST006",
+   "kind": "full",
+   "cantrips": [
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "prepared": [
+    2,
+    4,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    16,
+    17,
+    17,
+    18,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "slots": [
+    [
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     3,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     3,
+     2,
+     2,
+     1,
+     1
+    ]
+   ]
+  },
+  "choices": [
+   {
+    "feature": "metamagic",
+    "level": 2,
+    "countByLevel": {
+     "2": 2,
+     "10": 4,
+     "17": 6
+    },
+    "options": [
+     {
+      "code": "carefulSpell",
+      "name": {
+       "it": "Incantesimo preciso",
+       "en": "Careful Spell"
+      }
+     },
+     {
+      "code": "distantSpell",
+      "name": {
+       "it": "Incantesimo distante",
+       "en": "Distant Spell"
+      }
+     },
+     {
+      "code": "empoweredSpell",
+      "name": {
+       "it": "Incantesimo potenziato",
+       "en": "Empowered Spell"
+      }
+     },
+     {
+      "code": "extendedSpell",
+      "name": {
+       "it": "Incantesimo esteso",
+       "en": "Extended Spell"
+      }
+     },
+     {
+      "code": "heightenedSpell",
+      "name": {
+       "it": "Incantesimo intensificato",
+       "en": "Heightened Spell"
+      }
+     },
+     {
+      "code": "quickenedSpell",
+      "name": {
+       "it": "Incantesimo rapido",
+       "en": "Quickened Spell"
+      }
+     },
+     {
+      "code": "seekingSpell",
+      "name": {
+       "it": "Incantesimo mirato",
+       "en": "Seeking Spell"
+      }
+     },
+     {
+      "code": "subtleSpell",
+      "name": {
+       "it": "Incantesimo celato",
+       "en": "Subtle Spell"
+      }
+     },
+     {
+      "code": "transmutedSpell",
+      "name": {
+       "it": "Incantesimo trasmutato",
+       "en": "Transmuted Spell"
+      }
+     },
+     {
+      "code": "twinnedSpell",
+      "name": {
+       "it": "Incantesimo raddoppiato",
+       "en": "Twinned Spell"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "links": [
+  "AST006",
+  "AST003",
+  "ABL003",
+  "ABL007",
+  "ABL010",
+  "ABL008",
+  "ABL014",
+  "ABL016",
+  "WPN005",
+  "WPN008",
+  "OBJ041",
+  "OBJ029"
+ ]
+}

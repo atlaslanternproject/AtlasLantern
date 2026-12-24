@@ -2074,6 +2074,14 @@ Valutazione: stessi moduli del gruppo 1 (dati, regole REG065–067, scheda, tabe
 - **Scheda**: la tabella dei livelli ora sta tra i dati e il testo (prima era sotto un testo molto lungo).
 - **Solo testo**: Arti marziali (benefici), Recuperare energie, Azione impetuosa, Indomabile, Gergo dei ladri, Libro degli incantesimi (copiare incantesimi), Recupero arcano, Padronanza degli incantesimi, Incantesimi personali, i benefici dei Punti concentrazione.
 
+## Classi, gruppo 3 (Paladino, Ranger, Stregone, Warlock) — branch `tappa-classi` — v0.96.0+136
+Valutazione: stessi moduli; le scelte si contano anche da una colonna (Suppliche occulte) o per livello (Metamagia 2/4/6): nuova funzione `choiceCountAt` nella regola REG066, nessun modulo nuovo. Test dei 20 livelli estesi a incantatori a metà e Magia del patto.
+- **Dati**: Paladino e Ranger incantatori a metà (slot fino al 5°), Stregone (Punti stregoneria), Warlock (Magia del patto: slot e livello degli slot; Suppliche occulte).
+- **Scelte come dati**: 28 Suppliche occulte con prerequisiti (livello, altra supplica, trucchetto che infligge danni) e le 4 ripetibili; 10 opzioni di Metamagia (2 dal 2°, 4 dal 10°, 6 dal 17°); Stile di combattimento di Paladino e Ranger (talento o Guerriero benedetto / Guerriero druidico).
+- **Testi ripuliti**: tolti titoli e righe di tabelle (Paladino, Ranger, Stregone IT); tabella vera "Creare slot incantesimo" dello Stregone (IT e EN); riquadro "Giuramenti infranti" nello stesso punto in IT e EN; i prerequisiti delle suppliche attaccati al testo vanno su una riga a parte in grassetto, come gli altri.
+- **Solo testo**: Imposizione delle mani, Punizione del paladino, Aure, Esploratore esperto, Nemico prescelto (usi in colonna), Stregoneria innata, Fonte di magia, Arcano mistico, Contattare il patrono, Maestro occulto.
+- **Tabelle IT/EN**: controllate livello per livello in tutte le 12 classi (privilegi, bonus di competenza, colonne, trucchetti, preparati, slot, usi): uguali.
+
 ## Prove da fare (v0.91.1 e v0.92.0, modalità sviluppatore accesa)
 1. Raggio rovente allo slot 2: tre caselle "Dardo o raggio 1, 2, 3"; tocca solo la 2 → nel risultato solo quel raggio ha "critico" e il doppio dei dadi.
 2. Sortilegio: c'è l'interruttore "Colpo critico" e funziona. Palla di fuoco e Dardo incantato non ce l'hanno.

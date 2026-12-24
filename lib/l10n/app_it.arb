@@ -1160,5 +1160,9 @@
   "compClassChoice": "{feature} ({level}° livello)",
   "faqQ63": "Perché in Biblioteca le Classi sono \"In arrivo\"?",
   "faqA63": "Le classi sono nel compendio ma vanno ancora controllate e approvate una per una. Finché non sono approvate le vedono solo i revisori, in Revisione. Poi compaiono a tutti, anche agli ospiti e senza rete.",
-  "compClassFeatChoice": "un {category} a scelta"
+  "compClassFeatChoice": "un {category} a scelta",
+  "compClassOptionLevel": "{name} ({level}°+)",
+  "compClassChoiceColumn": "quante indica la colonna {column}, a scelta tra: {list}",
+  "compClassCountAt": "{count} dal {level}° livello",
+  "compClassChoiceCounts": "{counts}, a scelta tra: {list}"
 }

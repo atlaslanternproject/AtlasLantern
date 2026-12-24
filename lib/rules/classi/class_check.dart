@@ -38,15 +38,26 @@ List<String> _spellProblems(Object? sc) {
   return p;
 }
 
-//// Scelte dei privilegi (Ordine divino, Colpo brutale, Suppliche occulte…): ogni scelta sta
+/// Scelte dei privilegi (Ordine divino, Colpo brutale, Suppliche occulte…): ogni scelta sta
 /// su un privilegio che esiste, al suo livello o dopo; opzioni con codice unico e nomi IT/EN.
-List<String> _choiceProblems(Object? choices, Map<String, int> featureLevels) {
+/// Quante: count (numero fisso), countColumn (una colonna della tabella, es. Suppliche occulte)
+/// o countByLevel ({"2": 2, "10": 4}: quante in tutto da quel livello).
+List<String> _choiceProblems(Object? choices, Map<String, int> featureLevels, Set<String> columns) {
+  bool countOk(Map c) {
+    final byLevel = c['countByLevel'];
+    if (byLevel != null) {
+      return byLevel is Map && byLevel.isNotEmpty && byLevel.entries.every((e) => (int.tryParse('${e.key}') ?? 0) >= 1 && (int.tryParse('${e.key}') ?? 0) <= 20 && e.value is int);
+    }
+    if (c['countColumn'] != null) return columns.contains(c['countColumn']);
+    return c['count'] is int && (c['count'] as int) > 0;
+  }
+
   if (choices == null) return const [];
   if (choices is! List) return ['choices non valido'];
   final p = <String>[];
   for (final c in choices) {
     final feature = c is Map ? c['feature'] : null;
-    if (c is! Map || feature is! String || !featureLevels.containsKey(feature) || c['level'] is! int || c['count'] is! int || c['options'] is! List ||
+    if (c is! Map || feature is! String || !featureLevels.containsKey(feature) || c['level'] is! int || !countOk(c) || c['options'] is! List ||
         ((c['options'] as List).isEmpty && c['featCategory'] is! String)) {
       p.add('scelta non valida: ${c is Map ? feature : c}');
       continue;
@@ -101,6 +112,7 @@ List<String> classProblems(Map<String, Object?> d) {
     if (c is! Map || c['code'] is! String || !_names(c['name']) || !_twenty(c['values'])) p.add('colonna non valida: ${c is Map ? c['code'] : c}');
   }
   p.addAll(_spellProblems(d['spellcasting']));
-  p.addAll(_choiceProblems(d['choices'], firstLevel));
+  final columns = {for (final c in (d['columns'] as List?) ?? const []) if (c is Map) '${c['code']}'};
+  p.addAll(_choiceProblems(d['choices'], firstLevel, columns));
   return p;
 }
