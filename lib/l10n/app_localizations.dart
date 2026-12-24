@@ -6742,6 +6742,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The 9 SRD species are already in the compendium, but they await approval: until then, the Library shows \"Species: Coming soon\". After approval you will see them in the Library; linking them to the character sheet will come together with classes.'**
   String get faqA61;
+
+  /// No description provided for @faqQ62.
+  ///
+  /// In en, this message translates to:
+  /// **'A table doesn\'t fit on my phone screen: how do I read it?'**
+  String get faqQ62;
+
+  /// No description provided for @faqA62.
+  ///
+  /// In en, this message translates to:
+  /// **'If the columns don\'t fit, the table scrolls sideways inside itself: drag it with your finger, the first column stays fixed. If it\'s still not readable (narrow screen or very large text), each row becomes a box with \"header: value\". Screen readers read every cell with its header.'**
+  String get faqA62;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

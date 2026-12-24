@@ -4138,4 +4138,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA61 => 'The 9 SRD species are already in the compendium, but they await approval: until then, the Library shows \"Species: Coming soon\". After approval you will see them in the Library; linking them to the character sheet will come together with classes.';
+
+  @override
+  String get faqQ62 => 'A table doesn\'t fit on my phone screen: how do I read it?';
+
+  @override
+  String get faqA62 => 'If the columns don\'t fit, the table scrolls sideways inside itself: drag it with your finger, the first column stays fixed. If it\'s still not readable (narrow screen or very large text), each row becomes a box with \"header: value\". Screen readers read every cell with its header.';
 }

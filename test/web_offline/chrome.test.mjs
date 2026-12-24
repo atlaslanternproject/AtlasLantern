@@ -210,6 +210,22 @@ try {
   });
   ok('senza rete: 80 dati di tiro approvati nella copia (solo SRD), 339 incantesimi approvati', JSON.stringify(acts) === '[80,true,339,true]', JSON.stringify(acts));
   // I pulsanti "Tira danni"/"Tira cura" da ospite sono provati in test/compendium/spell_roll_ui_test.dart.
+  // Tabelle vere (24/12/2026, v0.93.0): nella copia le tabelle hanno righe intere e Teletrasporto 5 colonne.
+  const tabs = await page.evaluate(async () => {
+    const j = await fetch('assets/assets/compendium/spells_srd.json').then((r) => r.json());
+    const cells = (l) => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').length;
+    let bad = 0;
+    for (const e of j.entries) for (const t of Object.values(e.text || {})) {
+      let first = null;
+      for (const l of t.split('\n')) {
+        if (!l.startsWith('|')) { first = null; continue; }
+        if (first === null) first = cells(l); else if (cells(l) !== first) bad++;
+      }
+    }
+    const tele = j.entries.find((e) => e.id === 'SPL322').text.it.split('\n').find((l) => l.includes('Familiarità') && l.startsWith('|'));
+    return [bad, cells(tele)];
+  });
+  ok('senza rete: tabelle con righe intere, Teletrasporto con 5 colonne', JSON.stringify(tabs) === '[0,5]', JSON.stringify(tabs));
   // Specie: nella copia, solo SRD, approvate; icone SPC scure e chiare.
   const species = await page.evaluate(async () => {
     const j = await fetch('assets/assets/compendium/species_srd.json').then((r) => r.json());

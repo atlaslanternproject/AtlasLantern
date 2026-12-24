@@ -1120,5 +1120,7 @@
   "compSpeciesFreeCast": "incantesimi dal 3º livello senza slot: {uses}",
   "compSpeciesDiceGrow": "cresce al 5º, 11º e 17º livello",
   "faqQ61": "Quando potrò scegliere la specie del mio personaggio?",
-  "faqA61": "Le 9 specie dell'SRD sono già nel compendio, ma sono da approvare: finché non lo sono, la Biblioteca mostra \"Specie: In arrivo\". Dopo l'approvazione le vedrai in Biblioteca; il collegamento alla scheda del personaggio arriverà insieme alle classi."
+  "faqA61": "Le 9 specie dell'SRD sono già nel compendio, ma sono da approvare: finché non lo sono, la Biblioteca mostra \"Specie: In arrivo\". Dopo l'approvazione le vedrai in Biblioteca; il collegamento alla scheda del personaggio arriverà insieme alle classi.",
+  "faqQ62": "Una tabella non sta nello schermo del telefono: come la leggo?",
+  "faqA62": "Se le colonne non ci stanno, la tabella scorre di lato dentro di sé: trascinala con il dito, la prima colonna resta ferma. Se nemmeno così è leggibile (schermo stretto o testo molto grande), ogni riga diventa un riquadro con \"intestazione: valore\". Il lettore di schermo legge ogni cella con la sua intestazione."
 }

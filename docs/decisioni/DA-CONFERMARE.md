@@ -763,7 +763,7 @@ Fatte come chiesto. Dove il testo lasciava un dubbio ho seguito l'SRD 5.2.1 alla
 I dati stanno già nei campi giusti (componenti, materiale, tempo di lancio, gittata, durata). Il controllo dei pacchetti ora segnala queste righe se tornano (`strayHeaders` in `pack_validator.dart`); le tabelle vere degli incantesimi, come quella di Presagio, restano.
 
 ### 47. Specie (24/12/2026, branch `tappa-specie`, v0.92.0) — CONFERMATA il 24/12/2026
-**Esito (24/12/2026, v0.92.1)**: confermate. I refusi del testo italiano ufficiale e le tabelle restano come sono; "tabelle vere nel compendio" è un passo futuro in PROGRESS. Le righe sul 2014 restano DA VERIFICARE. Specie SPC002–010 e regole REG056–064 approvate dal proprietario.
+**Esito (24/12/2026, v0.92.1)**: confermate. I refusi del testo italiano ufficiale restano come sono. Le tabelle: sostituito dall'aggiunta del 24/12/2026, tabelle vere in tutta l'app (v0.93.0, voce 48). Le righe sul 2014 restano DA VERIFICARE. Specie SPC002–010 e regole REG056–064 approvate dal proprietario.
 
 Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice da annullare.
 
@@ -794,3 +794,11 @@ Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice 
 - Nel 2014 l'SRD aveva anche **Mezzelfo e Mezzorco**; nel 2024 ci sono **Goliath e Orco** e non ci sono più i "mezzi".
 - Soffio e Robustezza nanica cambiano. Il Soffio ora sostituisce un attacco, si usa un numero di volte pari al bonus di competenza, e dà il volo al 5º livello. La Robustezza nanica ora vale per ogni Nano, non solo per quello delle colline.
 - L'Umano nel 2014 aveva +1 a tutte le caratteristiche; nel 2024 ha Ispirazione eroica, un'abilità e un talento Origini.
+
+### 48. Tabelle vere (24/12/2026, branch `tappa-specie`, v0.93.0) — DA CONFERMARE
+Fatte come chiesto. Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice da annullare.
+1. **Ordine**: ho prima chiuso il passo in corso (v0.92.1) e fatto l'unione in main che avevi autorizzato; poi le tabelle, su `tappa-specie`, **non** unite in main. Il branch `tappa-classi` parte da `tappa-specie`, perché le classi devono usare lo stesso componente.
+2. **Intestazioni ripetute** dal cambio pagina (Spruzzo prismatico EN, Muro prismatico IT: una seconda riga "1d8 | Ray" e "Ordine | Effetti" in mezzo alla tabella): tolte, perché in una tabella unica sono la stessa intestazione. Nessuna altra parola cambiata.
+3. **Scrutare**: le due tabelle non hanno un titolo nell'SRD: restano senza, con le loro intestazioni.
+4. **Scelta della vista**: scorrimento laterale solo con almeno 3 colonne e se la prima colonna occupa al massimo il 45% dello spazio; colonne che scorrono larghe al massimo 220 px (×grandezza del testo). Se vuoi altre soglie: `lib/core/widgets/tables/atlas_table_layout.dart`.
+5. **Spazi prima della punteggiatura** nei testi dell'SRD (es. "ristorare superiore ." e "Additional Effects :"): lasciati come sono, perché non sono struttura della tabella.

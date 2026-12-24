@@ -4138,4 +4138,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA61 => 'Le 9 specie dell\'SRD sono già nel compendio, ma sono da approvare: finché non lo sono, la Biblioteca mostra \"Specie: In arrivo\". Dopo l\'approvazione le vedrai in Biblioteca; il collegamento alla scheda del personaggio arriverà insieme alle classi.';
+
+  @override
+  String get faqQ62 => 'Una tabella non sta nello schermo del telefono: come la leggo?';
+
+  @override
+  String get faqA62 => 'Se le colonne non ci stanno, la tabella scorre di lato dentro di sé: trascinala con il dito, la prima colonna resta ferma. Se nemmeno così è leggibile (schermo stretto o testo molto grande), ogni riga diventa un riquadro con \"intestazione: valore\". Il lettore di schermo legge ogni cella con la sua intestazione.';
 }

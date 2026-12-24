@@ -2,6 +2,23 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.93.0",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Tabelle vere in tutte le schede: intestazione in evidenza, righe separate, testo a capo nelle celle. Niente più \"|\" o \"---\".",
+        "Sul telefono le tabelle larghe scorrono di lato con la prima colonna ferma; se non ci stanno, ogni riga diventa un riquadro \"intestazione: valore\".",
+        "Il lettore di schermo legge ogni cella con la sua intestazione.",
+        "Ricomposte le tabelle di Presagio, Creazione, Scrutare, Parola divina, Spruzzo prismatico, Teletrasporto, Controllare tempo atmosferico e Muro prismatico, come nell'SRD."
+      ],
+      "en": [
+        "Real tables in every card: highlighted header, separated rows, text that wraps inside cells. No more \"|\" or \"---\".",
+        "On phones, wide tables scroll sideways with the first column fixed; if they still don't fit, each row becomes a \"header: value\" box.",
+        "Screen readers read every cell with its header.",
+        "Fixed the tables of Augury, Creation, Scrying, Divine Word, Prismatic Spray, Teleport, Control Weather and Prismatic Wall to match the SRD."
+      ]
+    },
+    {
       "version": "0.92.1",
       "date": "2026-12-24",
       "lucien": false,
