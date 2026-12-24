@@ -1978,3 +1978,59 @@ Valutazione: le specie non esistevano; ho copiato la struttura di talenti e back
 - **Icone**: nessuna mancante (ICONE.md, sezione K).
 - **Dubbi e differenze dal 2014**: DA-CONFERMARE 47.
 - **FAQ 61**: "Quando potrò scegliere la specie del mio personaggio?".
+- **Pubblicata su Hosting** la v0.92.0 il 24/12/2026, dopo la prova in Chrome (29 prove). Controllo sul sito vero 25/25: da ospite 339 incantesimi e "Specie: In arrivo"; 12 pacchetti, solo voci `srd52`.
+
+## PROPOSTA — Classi — da fare su un branch `tappa-classi` (da `tappa-specie`) — SOLO PROPOSTA, nessun codice
+**Cosa c'è nell'SRD 5.2.1** (EN pp. 28-82): **12 classi**, ognuna con **una sola sottoclasse**:
+- Barbaro (Cammino del berserker), Bardo (Collegio della sapienza), Chierico (Dominio della vita);
+- Druido (Circolo della terra), Guerriero (Campione), Monaco (Guerriero della mano aperta);
+- Paladino (Giuramento di devozione), Ranger (Cacciatore), Ladro (Ladro);
+- Stregone (Stregoneria draconica), Warlock (Patrono immondo), Mago (Invocatore).
+I nomi italiani sono da prendere dall'SRD italiano, come per le specie. Per ogni classe ci sono:
+- la tabella dei privilegi dal 1º al 20º livello, il Dado Vita e la caratteristica primaria;
+- i tiri salvezza, le competenze (abilità, armi, armature, strumenti) e l'equipaggiamento iniziale (A/B/C, come i background);
+- i dati del multiclasse;
+- per gli incantatori: trucchetti, slot per livello e lista degli incantesimi;
+- gli elenchi di scelte: suppliche del warlock, metamagia, stili di combattimento (talenti già nel compendio), padronanze delle armi.
+Le icone ci sono già: CLS001–012.
+
+**Cosa si riusa (senza copie)**:
+- REG003 bonus di competenza, REG023 livelli dei talenti di classe, REG024 livello della sottoclasse;
+- REG056–059 incantesimi, REG053 aumento dei punteggi, REG045 padronanze, REG046–050 armature, REG033 usi (come per le specie);
+- le voci di incantesimi, armi, armature, strumenti, abilità e talenti (Stili di combattimento, Doni epici, Aumento dei punteggi);
+- lo schema a "tratti con livello, usi e recupero" delle specie, che vale anche per i privilegi di classe;
+- la pagina di Revisione e il pacchetto a cartelle.
+
+**Passi piccoli** (ognuno con versione, test, Novità e pubblicazione; tutto "da approvare"):
+1. Pacchetto `classes` con le 12 classi, i dati base (Dado Vita, tiri salvezza, competenze, equipaggiamento, multiclasse) e i testi IT/EN. Regole: punti ferita al 1º livello e per livello, competenze, equipaggiamento.
+2. Tabelle dei privilegi 1–20 come dati (un privilegio = codice, livello, usi, recupero), più la scheda in parole. Regola: privilegi attivi a un livello.
+3. Incantatori: slot per livello (incantatore pieno, a metà e Magia del patto) e numero di trucchetti e incantesimi preparati, come regole REG con test.
+4. Le 12 sottoclassi (pacchetto `subclasses`) collegate alla classe, dal livello 3 (REG024).
+5. Multiclasse: prerequisiti, competenze ridotte, slot combinati.
+6. **Solo dopo l'approvazione dei passi 1–5**: collegamento al personaggio (vedi sotto).
+
+**Come collegare specie, background e classi al personaggio**:
+- Nel documento del personaggio si salvano **solo le scelte**, mai copie dei dati:
+  - `origin: { species: "SPC003", speciesOption: "drow", size: "medium", spellAbility: "AST005", background: "BCK001", bgIncrease: {AST005: 2, AST006: 1}, skills: [...], feat: "TLN048" }`;
+  - `classes: [{ id: "CLS…", level: 3, subclass: "…", choices: {...} }]`.
+- Tutto il resto (velocità, scurovisione, PF in più, usi) lo calcolano le regole REG dal compendio. Se una voce viene corretta, il personaggio si aggiorna da solo (regola 6 di CLAUDE.md: originali + istanze).
+- La creazione guidata è a passi: specie → background → classe → caratteristiche. Ogni passo ha un controllo che avvisa e non blocca: il DM ha l'ultima parola.
+
+**Serve cambiare Firestore? Sì.** Oggi `validCharacter` in `firestore.rules` ammette in `base` solo `name`, `strength` e `size`, quindi un campo nuovo verrebbe rifiutato dal server.
+- Servirà ammettere `origin` e `classes`, con controlli di forma: codici e numeri, liste con un massimo.
+- Prima: spiegazione dell'impatto, prova sull'emulatore e **pubblicazione delle regole solo con il tuo ok**.
+- Nessuna migrazione: i personaggi di oggi restano validi (campi nuovi facoltativi), e lo `schema` passa a 2 con lettura tollerante.
+
+**Rischi**:
+- è la tappa più grande, circa 12 × 20 livelli di privilegi: i passi vanno tenuti piccoli, con un lotto per gruppo di classi;
+- i testi italiani di alcune classi potrebbero mancare o avere refusi (da segnalare, mai tradurre);
+- le scelte interne sono tante (suppliche, metamagia, incantesimi conosciuti): rischio di complicare la creazione;
+- le regole Firestore sono da cambiare (vedi sopra);
+- alcuni privilegi sono fuori schema, come la Forma selvatica del druido con le bestie (che non sono nell'app) e i compagni: restano solo testo e vanno messi in un elenco, come gli incantesimi.
+
+**Scelte per te** (massimo 5, con il mio consiglio):
+1. **Ordine**: (A) tutte le 12 classi con i dati base, poi i privilegi; oppure (B) una classe completa alla volta. **Consiglio A**: si vede subito tutto in Biblioteca e i controlli restano uniformi.
+2. **Sottoclassi**: (A) un pacchetto a parte `subclasses`; oppure (B) dentro la classe. **Consiglio A**: si approvano a parte, come i dati di tiro, e il pacchetto privato potrà aggiungerne altre senza toccare la classe.
+3. **Privilegi senza numeri** (es. Attacco extra): (A) solo codice e livello, con il testo; oppure (B) un effetto calcolato per ognuno. **Consiglio A** per ora; i calcoli si aggiungono quando servono alla scheda.
+4. **Quando collegare al personaggio**: (A) dopo classi e sottoclassi approvate; oppure (B) subito specie e background, poi le classi. **Consiglio B**: specie e background sono pronti e piccoli, la creazione guidata si prova prima, e le regole Firestore si cambiano una volta sola per `origin`.
+5. **Multiclasse**: (A) nella v1; oppure (B) dopo la v1. **Consiglio B**: al tavolo si inizia quasi sempre con una classe, e si risparmia una parte delicata (slot combinati).
