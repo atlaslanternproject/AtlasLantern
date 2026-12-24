@@ -1,0 +1,54 @@
+{
+ "id": "SCL007",
+ "slug": "subclass.evoker",
+ "type": "subclass",
+ "source": "srd52",
+ "data": {
+  "class": "CLS007",
+  "features": [
+   {
+    "code": "evocationSavant",
+    "level": 3,
+    "name": {
+     "it": "Invocatore sapiente",
+     "en": "Evocation Savant"
+    }
+   },
+   {
+    "code": "potentCantrip",
+    "level": 3,
+    "name": {
+     "it": "Trucchetto potente",
+     "en": "Potent Cantrip"
+    }
+   },
+   {
+    "code": "sculptSpells",
+    "level": 6,
+    "name": {
+     "it": "Plasmare incantesimi",
+     "en": "Sculpt Spells"
+    }
+   },
+   {
+    "code": "empoweredEvocation",
+    "level": 10,
+    "name": {
+     "it": "Invocazione potente",
+     "en": "Empowered Evocation"
+    }
+   },
+   {
+    "code": "overchannel",
+    "level": 14,
+    "name": {
+     "it": "Saturazione magica",
+     "en": "Overchannel"
+    }
+   }
+  ]
+ },
+ "links": [
+  "CLS007"
+ ]
+}

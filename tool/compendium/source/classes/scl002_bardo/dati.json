@@ -1,0 +1,46 @@
+{
+ "id": "SCL002",
+ "slug": "subclass.college_of_lore",
+ "type": "subclass",
+ "source": "srd52",
+ "data": {
+  "class": "CLS002",
+  "features": [
+   {
+    "code": "bonusProficiencies",
+    "level": 3,
+    "name": {
+     "it": "Competenze bonus",
+     "en": "Bonus Proficiencies"
+    }
+   },
+   {
+    "code": "cuttingWords",
+    "level": 3,
+    "name": {
+     "it": "Parole taglienti",
+     "en": "Cutting Words"
+    }
+   },
+   {
+    "code": "magicalDiscoveries",
+    "level": 6,
+    "name": {
+     "it": "Scoperte magiche",
+     "en": "Magical Discoveries"
+    }
+   },
+   {
+    "code": "peerlessSkill",
+    "level": 14,
+    "name": {
+     "it": "Abilità impareggiabile",
+     "en": "Peerless Skill"
+    }
+   }
+  ]
+ },
+ "links": [
+  "CLS002"
+ ]
+}

@@ -1164,5 +1164,8 @@
   "compClassOptionLevel": "{name} ({level}°+)",
   "compClassChoiceColumn": "quante indica la colonna {column}, a scelta tra: {list}",
   "compClassCountAt": "{count} dal {level}° livello",
-  "compClassChoiceCounts": "{counts}, a scelta tra: {list}"
+  "compClassChoiceCounts": "{counts}, a scelta tra: {list}",
+  "compSubclassFeaturesAt": "Privilegi al {level}° livello",
+  "compSubclassSpells": "Incantesimi sempre preparati",
+  "compSubclassSpellLevel": "{level}° livello: {spells}"
 }

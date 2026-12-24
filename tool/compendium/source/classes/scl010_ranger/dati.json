@@ -1,0 +1,98 @@
+{
+ "id": "SCL010",
+ "slug": "subclass.hunter",
+ "type": "subclass",
+ "source": "srd52",
+ "data": {
+  "class": "CLS010",
+  "features": [
+   {
+    "code": "huntersLore",
+    "level": 3,
+    "name": {
+     "it": "Sapienza del cacciatore",
+     "en": "Hunter’s Lore"
+    }
+   },
+   {
+    "code": "huntersPrey",
+    "level": 3,
+    "name": {
+     "it": "Preda del cacciatore",
+     "en": "Hunter’s Prey"
+    }
+   },
+   {
+    "code": "defensiveTactics",
+    "level": 7,
+    "name": {
+     "it": "Tattiche difensive",
+     "en": "Defensive Tactics"
+    }
+   },
+   {
+    "code": "superiorHuntersPrey",
+    "level": 11,
+    "name": {
+     "it": "Preda del cacciatore superiore",
+     "en": "Superior Hunter’s Prey"
+    }
+   },
+   {
+    "code": "superiorHuntersDefense",
+    "level": 15,
+    "name": {
+     "it": "Difesa del cacciatore superiore",
+     "en": "Superior Hunter’s Defense"
+    }
+   }
+  ],
+  "choices": [
+   {
+    "feature": "huntersPrey",
+    "level": 3,
+    "count": 1,
+    "options": [
+     {
+      "code": "colossusSlayer",
+      "name": {
+       "it": "Sterminatore di colossi",
+       "en": "Colossus Slayer"
+      }
+     },
+     {
+      "code": "hordeBreaker",
+      "name": {
+       "it": "Devastatore dell'orda",
+       "en": "Horde Breaker"
+      }
+     }
+    ]
+   },
+   {
+    "feature": "defensiveTactics",
+    "level": 7,
+    "count": 1,
+    "options": [
+     {
+      "code": "escapeTheHorde",
+      "name": {
+       "it": "Sfuggire all'orda",
+       "en": "Escape the Horde"
+      }
+     },
+     {
+      "code": "multiattackDefense",
+      "name": {
+       "it": "Difesa dal multiattacco",
+       "en": "Multiattack Defense"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "links": [
+  "CLS010"
+ ]
+}

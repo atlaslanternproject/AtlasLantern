@@ -1372,5 +1372,11 @@
   "compClassCountAt": "{count} from level {level}",
   "@compClassCountAt": {"placeholders":{"count":{"type":"int"},"level":{"type":"int"}}},
   "compClassChoiceCounts": "{counts}, chosen from: {list}",
-  "@compClassChoiceCounts": {"placeholders":{"counts":{"type":"String"},"list":{"type":"String"}}}
+  "@compClassChoiceCounts": {"placeholders":{"counts":{"type":"String"},"list":{"type":"String"}}},
+  "compSubclassFeaturesAt": "Level {level} features",
+  "@compSubclassFeaturesAt": {"placeholders":{"level":{"type":"int"}}},
+  "compSubclassSpells": "Always-prepared spells",
+  "@compSubclassSpells": {"placeholders":{}},
+  "compSubclassSpellLevel": "level {level}: {spells}",
+  "@compSubclassSpellLevel": {"placeholders":{"level":{"type":"int"},"spells":{"type":"String"}}}
 }

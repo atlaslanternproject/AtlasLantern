@@ -1,0 +1,84 @@
+{
+ "id": "SCL012",
+ "slug": "subclass.fiend_patron",
+ "type": "subclass",
+ "source": "srd52",
+ "data": {
+  "class": "CLS012",
+  "features": [
+   {
+    "code": "darkOnesBlessing",
+    "level": 3,
+    "name": {
+     "it": "Benedizione dell'oscuro",
+     "en": "Dark One’s Blessing"
+    }
+   },
+   {
+    "code": "fiendSpells",
+    "level": 3,
+    "name": {
+     "it": "Incantesimi immondi",
+     "en": "Fiend Spells"
+    }
+   },
+   {
+    "code": "darkOnesOwnLuck",
+    "level": 6,
+    "name": {
+     "it": "Fortuna dell'Oscuro",
+     "en": "Dark One’s Own Luck"
+    }
+   },
+   {
+    "code": "fiendishResilience",
+    "level": 10,
+    "name": {
+     "it": "Resilienza immonda",
+     "en": "Fiendish Resilience"
+    }
+   },
+   {
+    "code": "hurlThroughHell",
+    "level": 14,
+    "name": {
+     "it": "Scagliare all'Inferno",
+     "en": "Hurl Through Hell"
+    }
+   }
+  ],
+  "spells": {
+   "3": [
+    "SPL035",
+    "SPL014",
+    "SPL107",
+    "SPL121"
+   ],
+   "5": [
+    "SPL162",
+    "SPL161"
+   ],
+   "7": [
+    "SPL214",
+    "SPL202"
+   ],
+   "9": [
+    "SPL232",
+    "SPL251"
+   ]
+  }
+ },
+ "links": [
+  "CLS012",
+  "SPL035",
+  "SPL014",
+  "SPL107",
+  "SPL121",
+  "SPL162",
+  "SPL161",
+  "SPL214",
+  "SPL202",
+  "SPL232",
+  "SPL251"
+ ]
+}

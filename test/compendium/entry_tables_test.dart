@@ -41,7 +41,7 @@ void main() {
       if (e.text.values.any((t) => parseTextBlocks(t).any((b) => b is TextTable))) e.id,
   ]..sort();
 
-  test('le voci con tabelle sono 15 (13 + Forme bestiali del Druido + Creare slot dello Stregone)', () => expect(ids.length, 15));
+  test('le voci con tabelle sono 20 (13 + 2 classi + 5 sottoclassi)', () => expect(ids.length, 20));
 
   for (final (width, scale) in [(320.0, 1.0), (320.0, 2.0), (1280.0, 1.0)]) {
     for (final light in [false, true]) {

@@ -1,0 +1,62 @@
+{
+ "id": "SCL005",
+ "slug": "subclass.champion",
+ "type": "subclass",
+ "source": "srd52",
+ "data": {
+  "class": "CLS005",
+  "features": [
+   {
+    "code": "improvedCritical",
+    "level": 3,
+    "name": {
+     "it": "Critico migliorato",
+     "en": "Improved Critical"
+    }
+   },
+   {
+    "code": "remarkableAthlete",
+    "level": 3,
+    "name": {
+     "it": "Atleta straordinario",
+     "en": "Remarkable Athlete"
+    }
+   },
+   {
+    "code": "additionalFightingStyle",
+    "level": 7,
+    "name": {
+     "it": "Stile di combattimento aggiuntivo",
+     "en": "Additional Fighting Style"
+    }
+   },
+   {
+    "code": "heroicWarrior",
+    "level": 10,
+    "name": {
+     "it": "Guerriero eroico",
+     "en": "Heroic Warrior"
+    }
+   },
+   {
+    "code": "superiorCritical",
+    "level": 15,
+    "name": {
+     "it": "Critico superiore",
+     "en": "Superior Critical"
+    }
+   },
+   {
+    "code": "survivor",
+    "level": 18,
+    "name": {
+     "it": "Sopravvissuto",
+     "en": "Survivor"
+    }
+   }
+  ]
+ },
+ "links": [
+  "CLS005"
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "id": "SCL011",
+ "slug": "subclass.draconic_sorcery",
+ "type": "subclass",
+ "source": "srd52",
+ "data": {
+  "class": "CLS011",
+  "features": [
+   {
+    "code": "draconicResilience",
+    "level": 3,
+    "name": {
+     "it": "Resilienza draconica",
+     "en": "Draconic Resilience"
+    }
+   },
+   {
+    "code": "draconicSpells",
+    "level": 3,
+    "name": {
+     "it": "Incantesimi draconici",
+     "en": "Draconic Spells"
+    }
+   },
+   {
+    "code": "elementalAffinity",
+    "level": 6,
+    "name": {
+     "it": "Affinità elementale",
+     "en": "Elemental Affinity"
+    }
+   },
+   {
+    "code": "dragonWings",
+    "level": 14,
+    "name": {
+     "it": "Ali di drago",
+     "en": "Dragon Wings"
+    }
+   },
+   {
+    "code": "dragonCompanion",
+    "level": 18,
+    "name": {
+     "it": "Seguace draconico",
+     "en": "Dragon Companion"
+    }
+   }
+  ],
+  "spells": {
+   "3": [
+    "SPL068",
+    "SPL025",
+    "SPL014",
+    "SPL120"
+   ],
+   "5": [
+    "SPL166",
+    "SPL179"
+   ],
+   "7": [
+    "SPL203",
+    "SPL183"
+   ],
+   "9": [
+    "SPL229",
+    "SPL257"
+   ]
+  }
+ },
+ "links": [
+  "CLS011",
+  "SPL068",
+  "SPL025",
+  "SPL014",
+  "SPL120",
+  "SPL166",
+  "SPL179",
+  "SPL203",
+  "SPL183",
+  "SPL229",
+  "SPL257"
+ ]
+}

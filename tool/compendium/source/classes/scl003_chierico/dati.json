@@ -1,0 +1,84 @@
+{
+ "id": "SCL003",
+ "slug": "subclass.life_domain",
+ "type": "subclass",
+ "source": "srd52",
+ "data": {
+  "class": "CLS003",
+  "features": [
+   {
+    "code": "discipleOfLife",
+    "level": 3,
+    "name": {
+     "it": "Discepolo della vita",
+     "en": "Disciple of Life"
+    }
+   },
+   {
+    "code": "lifeDomainSpells",
+    "level": 3,
+    "name": {
+     "it": "Incantesimi del Dominio della Vita",
+     "en": "Life Domain Spells"
+    }
+   },
+   {
+    "code": "preserveLife",
+    "level": 3,
+    "name": {
+     "it": "Preservare vita",
+     "en": "Preserve Life"
+    }
+   },
+   {
+    "code": "blessedHealer",
+    "level": 6,
+    "name": {
+     "it": "Guaritore benedetto",
+     "en": "Blessed Healer"
+    }
+   },
+   {
+    "code": "supremeHealing",
+    "level": 17,
+    "name": {
+     "it": "Guarigione suprema",
+     "en": "Supreme Healing"
+    }
+   }
+  ],
+  "spells": {
+   "3": [
+    "SPL066",
+    "SPL007",
+    "SPL017",
+    "SPL112"
+   ],
+   "5": [
+    "SPL165",
+    "SPL173"
+   ],
+   "7": [
+    "SPL182",
+    "SPL197"
+   ],
+   "9": [
+    "SPL258",
+    "SPL234"
+   ]
+  }
+ },
+ "links": [
+  "CLS003",
+  "SPL066",
+  "SPL007",
+  "SPL017",
+  "SPL112",
+  "SPL165",
+  "SPL173",
+  "SPL182",
+  "SPL197",
+  "SPL258",
+  "SPL234"
+ ]
+}

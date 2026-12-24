@@ -819,3 +819,6 @@ Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice 
 12. **Gruppo 3, testi**: "Breaking Your Oath" (EN) spostato dopo la Punizione del paladino come nel PDF italiano (in inglese spezzava Incanalare divinità). Prerequisiti delle suppliche in grassetto su una riga a parte anche dove il PDF li attacca al testo.
 13. **Metamagia**: l'ordine delle opzioni nel testo è quello alfabetico di ogni lingua (diverso tra IT e EN, come nel PDF); nei dati sono abbinate per contenuto (es. Careful Spell = Incantesimo preciso, Seeking Spell = Incantesimo mirato, Subtle Spell = Incantesimo celato).
 14. **Costi in punti stregoneria** e **"Ripetibile"**: il costo resta nel testo; "ripetibile" è anche nei dati delle suppliche.
+15. **Sottoclassi nello stesso pacchetto delle classi** (cartelle `scl0xx_*`), non in un pacchetto a parte: è la strada più semplice; si può separare dopo senza cambiare gli ID.
+16. **Tabelle degli incantesimi di sottoclasse**: celle copiate dal PDF di ogni lingua (in italiano l'ordine e le "e" sono quelli del PDF, es. "Aiuto, benedizione, cura ferite e ristorare inferiore"); i dati collegano gli incantesimi per ID.
+17. **Tecnica della mano aperta** (Disorientamento, Spinta, Rovesciamento) e **Affinità elementale** (tipo di danno): restano testo, perché si scelgono a ogni uso e non una volta per tutte.

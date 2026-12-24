@@ -18,6 +18,7 @@ import 'compendium_pack.dart';
 import 'text_blocks.dart';
 import '../../rules/incantesimi/spell_action.dart';
 import '../../rules/classi/class_data.dart';
+import '../../rules/classi/subclass_data.dart';
 import '../../rules/specie/species_data.dart';
 
 /// Prefissi dell'ID per tipo (uguali ai nomi delle icone in assets/models/items).
@@ -53,7 +54,7 @@ const Map<String, List<String>> idPrefixes = {
   // (ordine alfabetico italiano: SPC001 Aasimar non è nell'SRD). rules/specie/species_data.dart.
   'species': ['SPC'],
   // Classi (24/12/2026): pacchetto "classes", una cartella per classe; ID = icona CLS (ordine
-  // alfabetico italiano). Sottoclassi: pacchetto "subclasses", SCL nello stesso ordine.
+  // alfabetico italiano). Sottoclassi: stesso pacchetto, SCL nello stesso ordine (subclass_data.dart).
   // rules/classi/class_data.dart.
   'class': ['CLS'],
   'subclass': ['SCL'],
@@ -144,8 +145,8 @@ List<String> validatePack(CompendiumPack p, {required bool public, Set<String> k
         problems.add(bad('$why: ricomporre la tabella (formato in text_blocks.dart)'));
       }
     }
-    if (e.type == classType) {
-      for (final why in classProblems(e.data)) {
+    if (e.type == classType || e.type == subclassType) {
+      for (final why in e.type == classType ? classProblems(e.data) : subclassProblems(e.data)) {
         problems.add(bad(why));
       }
     }

@@ -2082,6 +2082,16 @@ Valutazione: stessi moduli; le scelte si contano anche da una colonna (Suppliche
 - **Solo testo**: Imposizione delle mani, Punizione del paladino, Aure, Esploratore esperto, Nemico prescelto (usi in colonna), Stregoneria innata, Fonte di magia, Arcano mistico, Contattare il patrono, Maestro occulto.
 - **Tabelle IT/EN**: controllate livello per livello in tutte le 12 classi (privilegi, bonus di competenza, colonne, trucchetti, preparati, slot, usi): uguali.
 
+## Sottoclassi (12, una per classe) — branch `tappa-classi` — v0.97.0+137
+Valutazione: nuovo modello `lib/rules/classi/subclass_data.dart` (privilegi e scelte con le stesse funzioni delle classi, estratte in `class_data.dart`/`class_check.dart`); scheda `subclass_facts.dart` che riusa il testo delle scelte delle classi; stesso pacchetto `classes`, cartelle `scl0xx_*`. Test nuovi in `test/rules/classi/subclass_data_test.dart` e nella scheda.
+- **SCL001–012**: Cammino del berserker, Collegio della Sapienza, Dominio della Vita, Circolo della Terra, Campione, Furfante, Invocatore, Guerriero della Mano Aperta, Giuramento di devozione, Cacciatore, Stregoneria draconica, Patrono immondo. Privilegi ai livelli "Privilegio della sottoclasse" della classe (controllato nei test).
+- **Incantesimi sempre preparati come dati collegati** (nessuna copia): Dominio della Vita, Giuramento di devozione, Stregoneria draconica, Patrono immondo; Circolo della Terra con 4 liste a scelta (arida, polare, temperata, tropicale). Nella scheda i nomi vengono dal compendio.
+- **Tabelle vere** con le celle del PDF (IT e EN): incantesimi di sottoclasse, tipi di terra, Interdizione della Natura.
+- **Scelte come dati**: Preda del cacciatore e Tattiche difensive (Cacciatore).
+- **Testi ripuliti**: tolto l'inizio del capitolo "Origini dei personaggi" finito in coda al Mago (EN) e al Warlock (IT); celle di tabella sparse; motto del Furfante separato dal testo; "Attacco nascosto" su un paragrafo a parte anche in inglese.
+- **Icone**: le sottoclassi usano l'icona della loro classe; mancano icone dedicate (ICONE.md, sezione L).
+- **Solo testo**: Frenesia, Parole taglienti, Scoperte magiche, Preservare vita, Ausilio dalla terra, Critico migliorato, Mani veloci, Plasmare incantesimi, Tecnica della mano aperta (Disorientamento, Spinta, Rovesciamento), Arma consacrata, Affinità elementale, Scagliare all'Inferno e gli altri privilegi senza numeri da calcolare.
+
 ## Prove da fare (v0.91.1 e v0.92.0, modalità sviluppatore accesa)
 1. Raggio rovente allo slot 2: tre caselle "Dardo o raggio 1, 2, 3"; tocca solo la 2 → nel risultato solo quel raggio ha "critico" e il doppio dei dadi.
 2. Sortilegio: c'è l'interruttore "Colpo critico" e funziona. Palla di fuoco e Dardo incantato non ce l'hanno.

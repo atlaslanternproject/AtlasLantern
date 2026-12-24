@@ -1,0 +1,54 @@
+{
+ "id": "SCL006",
+ "slug": "subclass.thief",
+ "type": "subclass",
+ "source": "srd52",
+ "data": {
+  "class": "CLS006",
+  "features": [
+   {
+    "code": "fastHands",
+    "level": 3,
+    "name": {
+     "it": "Mani veloci",
+     "en": "Fast Hands"
+    }
+   },
+   {
+    "code": "secondStoryWork",
+    "level": 3,
+    "name": {
+     "it": "Lavoro al secondo piano",
+     "en": "Second-Story Work"
+    }
+   },
+   {
+    "code": "supremeSneak",
+    "level": 9,
+    "name": {
+     "it": "Furtività suprema",
+     "en": "Supreme Sneak"
+    }
+   },
+   {
+    "code": "useMagicDevice",
+    "level": 13,
+    "name": {
+     "it": "Usare oggetto magico",
+     "en": "Use Magic Device"
+    }
+   },
+   {
+    "code": "thiefsReflexes",
+    "level": 17,
+    "name": {
+     "it": "Riflessi da furfante",
+     "en": "Thief’s Reflexes"
+    }
+   }
+  ]
+ },
+ "links": [
+  "CLS006"
+ ]
+}

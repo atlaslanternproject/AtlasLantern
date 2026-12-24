@@ -132,32 +132,16 @@ class ClassData {
   static ClassData? fromData(Map<String, Object?> d) {
     if (classProblems(d).isNotEmpty) return null;
     List<int?> ints(Object? l) => [for (final v in l! as List) (v as num?)?.toInt()];
-    Map<String, String> names(Object? n) => {for (final MapEntry(:key, :value) in (n! as Map).entries) '$key': '$value'};
     final sc = d['spellcasting'] as Map?;
     return ClassData(
       hitDie: (d['hitDie']! as num).toInt(),
       subclassLevel: (d['subclassLevel']! as num).toInt(),
-      features: [
-        for (final f in (d['features']! as List).cast<Map>())
-          ClassFeature('${f['code']}', (f['level']! as num).toInt(), {for (final MapEntry(:key, :value) in (f['name']! as Map).entries) '$key': '$value'}),
-      ],
+      features: classFeaturesFrom(d['features']),
       columns: [
         for (final c in ((d['columns'] as List?) ?? const []).cast<Map>())
           ClassColumn('${c['code']}', {for (final MapEntry(:key, :value) in (c['name']! as Map).entries) '$key': '$value'}, List.of(c['values']! as List), unit: c['unit'] as String?),
       ],
-      choices: [
-        for (final ch in ((d['choices'] as List?) ?? const []).cast<Map>())
-          ClassChoice('${ch['feature']}', (ch['level']! as num).toInt(), (ch['count'] as num? ?? 0).toInt(), [
-            for (final o in (ch['options']! as List).cast<Map>())
-              ClassOption('${o['code']}', names(o['name']),
-                  prerequisite: (o['prerequisite'] as Map?)?.cast<String, Object?>(), repeatable: o['repeatable'] == true),
-          ],
-              featCategory: ch['featCategory'] as String?,
-              countColumn: ch['countColumn'] as String?,
-              countByLevel: {
-                for (final MapEntry(:key, :value) in ((ch['countByLevel'] as Map?) ?? const {}).entries) int.parse('$key'): (value as num).toInt(),
-              }),
-      ],
+      choices: classChoicesFrom(d['choices']),
       spellcasting: sc == null
           ? null
           : ClassSpellcasting(
@@ -172,3 +156,30 @@ class ClassData {
     );
   }
 }
+
+Map<String, String> _names(Object? n) => {for (final MapEntry(:key, :value) in (n! as Map).entries) '$key': '$value'};
+
+/// Privilegi dai dati (classi e sottoclassi, già controllati).
+List<ClassFeature> classFeaturesFrom(Object? features) => [
+      for (final f in (features! as List).cast<Map>()) ClassFeature('${f['code']}', (f['level']! as num).toInt(), _names(f['name'])),
+    ];
+
+/// Scelte dai dati (classi e sottoclassi, già controllate).
+List<ClassChoice> classChoicesFrom(Object? choices) => [
+      for (final ch in ((choices as List?) ?? const []).cast<Map>())
+        ClassChoice(
+          '${ch['feature']}',
+          (ch['level']! as num).toInt(),
+          (ch['count'] as num? ?? 0).toInt(),
+          [
+            for (final o in (ch['options']! as List).cast<Map>())
+              ClassOption('${o['code']}', _names(o['name']),
+                  prerequisite: (o['prerequisite'] as Map?)?.cast<String, Object?>(), repeatable: o['repeatable'] == true),
+          ],
+          featCategory: ch['featCategory'] as String?,
+          countColumn: ch['countColumn'] as String?,
+          countByLevel: {
+            for (final MapEntry(:key, :value) in ((ch['countByLevel'] as Map?) ?? const {}).entries) int.parse('$key'): (value as num).toInt(),
+          },
+        ),
+    ];

@@ -4353,4 +4353,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String compClassChoiceCounts(String counts, String list) {
     return '$counts, chosen from: $list';
   }
+
+  @override
+  String compSubclassFeaturesAt(int level) {
+    return 'Level $level features';
+  }
+
+  @override
+  String get compSubclassSpells => 'Always-prepared spells';
+
+  @override
+  String compSubclassSpellLevel(int level, String spells) {
+    return 'level $level: $spells';
+  }
 }

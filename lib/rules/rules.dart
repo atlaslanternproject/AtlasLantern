@@ -19,6 +19,7 @@ export 'caratteristiche/reg028_acquisto_punti.dart';
 export 'carico/reg031_carico.dart';
 export 'carico/reg032_contenitori.dart';
 export 'classi/class_data.dart';
+export 'classi/subclass_data.dart';
 export 'classi/reg066_privilegi_livello.dart';
 export 'classi/reg067_incantesimi_classe.dart';
 export 'condizioni/cnd.dart';

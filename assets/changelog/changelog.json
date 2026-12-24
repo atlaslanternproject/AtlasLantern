@@ -2,6 +2,19 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.97.0",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Compendio: le 12 sottoclassi dell'SRD 5.2.1 (una per classe), ancora da approvare: per ora si vedono solo in Revisione, anche con il filtro Classe.",
+        "Scheda di una sottoclasse: classe, privilegi per livello, incantesimi sempre preparati collegati agli incantesimi del compendio e tabelle vere (incantesimi, tipi di terra)."
+      ],
+      "en": [
+        "Compendium: the 12 SRD 5.2.1 subclasses (one per class), still to be approved: for now they only show in Review, also with the Class filter.",
+        "Subclass page: class, features by level, always-prepared spells linked to the compendium spells and real tables (spells, land types)."
+      ]
+    },
+    {
       "version": "0.96.0",
       "date": "2026-12-24",
       "lucien": false,

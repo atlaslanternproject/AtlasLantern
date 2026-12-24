@@ -1,7 +1,7 @@
 {
  "pack": "classes",
  "source": "srd52",
- "version": 4,
+ "version": 5,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -6241,6 +6241,1090 @@
     "OBJ042",
     "OBJ055",
     "OBJ035"
+   ]
+  },
+  {
+   "id": "SCL001",
+   "slug": "subclass.path_of_the_berserker",
+   "type": "subclass",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Cammino del berserker",
+    "en": "Path of the Berserker"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "class": "CLS001",
+    "features": [
+     {
+      "code": "frenzy",
+      "level": 3,
+      "name": {
+       "it": "Frenesia",
+       "en": "Frenzy"
+      }
+     },
+     {
+      "code": "mindlessRage",
+      "level": 6,
+      "name": {
+       "it": "Ira incontenibile",
+       "en": "Mindless Rage"
+      }
+     },
+     {
+      "code": "retaliation",
+      "level": 10,
+      "name": {
+       "it": "Ritorsione",
+       "en": "Retaliation"
+      }
+     },
+     {
+      "code": "intimidatingPresence",
+      "level": 14,
+      "name": {
+       "it": "Presenza intimidatoria",
+       "en": "Intimidating Presence"
+      }
+     }
+    ]
+   },
+   "text": {
+    "it": "**Incanala l'ira in furia violenta**\n\nL'ira dei barbari che percorrono il Cammino del berserker è diretta principalmente verso la violenza. È un cammino di furia indiscriminata in cui i barbari si esaltano nel caos della battaglia, lasciando che l'ira si impadronisca di loro e li renda più forti.\n\n**Livello 3: Frenesia**\n\nSe il personaggio usa Attacco irruento mentre è in preda all'ira, infligge danni extra al primo bersaglio che colpisce nel suo turno con un attacco basato sulla Forza. Per determinare i danni extra, il personaggio tira un numero di d6 pari al suo bonus Danni dell'ira e li somma. I danni sono dello stesso tipo dell'arma o del colpo senz'armi che il personaggio ha utilizzato per l'attacco.\n\n**Livello 6: Ira incontenibile**\n\nIl barbaro non può essere affascinato o spaventato mentre è in ira. Se è affascinato o spaventato quando entra in ira, quella condizione ha fine.\n\n**Livello 10: Ritorsione**\n\nQuando il barbaro subisce danni da una creatura che si trova entro 1,5 metri da sé, può usare la sua reazione per effettuare un attacco in mischia contro quella creatura, utilizzando un'arma o un colpo senz'armi.\n\n**Livello 14: Presenza intimidatoria**\n\nCome azione bonus, il barbaro può incutere terrore con la sua presenza minacciosa e il suo potere primordiale. Quando lo fa, ogni creatura a scelta del personaggio in un'emanazione del raggio di 9 metri di cui il personaggio è il punto di origine deve effettuare un tiro salvezza su Saggezza (CD pari a 8 + il modificatore di Forza del barbaro + il bonus di competenza). Se lo fallisce, la creatura è spaventata per 1 minuto. Alla fine del turno di ogni creatura spaventata, la creatura ripete il tiro salvezza e, se lo supera, l'effetto svanisce.\n\nDopo aver usato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo; può ignorare questo limite spendendo un utilizzo dell'ira (nessuna azione richiesta).",
+    "en": "**Channel Rage into Violent Fury**\n\nBarbarians who walk the Path of the Berserker direct their Rage primarily toward violence. Their path is one of untrammeled fury, and they thrill in the chaos of battle as they allow their Rage to seize and empower them.\n\n**Level 3: Frenzy**\n\nIf you use Reckless Attack while your Rage is active, you deal extra damage to the first target you hit on your turn with a Strength-based attack. To determine the extra damage, roll a number of d6s equal to your Rage Damage bonus, and add them together. The damage has the same type as the weapon or Unarmed Strike used for the attack.\n\n**Level 6: Mindless Rage**\n\nYou have Immunity to the Charmed and Frightened conditions while your Rage is active. If you’re Charmed or Frightened when you enter your Rage, the condition ends on you.\n\n**Level 10: Retaliation**\n\nWhen you take damage from a creature that is within 5 feet of you, you can take a Reaction to make one melee attack against that creature, using a weapon or an Unarmed Strike.\n\n**Level 14: Intimidating Presence**\n\nAs a Bonus Action, you can strike terror into others with your menacing presence and primal power. When you do so, each creature of your choice in a 30-foot Emanation originating from you must make a Wisdom saving throw (DC 8 plus your Strength modifier and Proficiency Bonus). On a failed save, a creature has the Frightened condition for 1 minute. At the end of each of the Frightened creature’s turns, the creature repeats the save, ending the effect on itself on a success.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you expend a use of your Rage (no action required) to restore your use of it."
+   },
+   "links": [
+    "CLS001"
+   ]
+  },
+  {
+   "id": "SCL002",
+   "slug": "subclass.college_of_lore",
+   "type": "subclass",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Collegio della Sapienza",
+    "en": "College of Lore"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "class": "CLS002",
+    "features": [
+     {
+      "code": "bonusProficiencies",
+      "level": 3,
+      "name": {
+       "it": "Competenze bonus",
+       "en": "Bonus Proficiencies"
+      }
+     },
+     {
+      "code": "cuttingWords",
+      "level": 3,
+      "name": {
+       "it": "Parole taglienti",
+       "en": "Cutting Words"
+      }
+     },
+     {
+      "code": "magicalDiscoveries",
+      "level": 6,
+      "name": {
+       "it": "Scoperte magiche",
+       "en": "Magical Discoveries"
+      }
+     },
+     {
+      "code": "peerlessSkill",
+      "level": 14,
+      "name": {
+       "it": "Abilità impareggiabile",
+       "en": "Peerless Skill"
+      }
+     }
+    ]
+   },
+   "text": {
+    "it": "**Scandaglia le profondità della conoscenza magica**\n\nI bardi del Collegio della Sapienza accumulano incantesimi e segreti da varie fonti, come tomi accademici, riti mistici e racconti della tradizione contadina. I membri del collegio si riuniscono nelle biblioteche e nelle università per condividere la loro sapienza con gli altri. Si incontrano anche in occasione di feste popolari e ricevimenti di stato, dove possono denunciare casi di corruzione, smascherare bugie e farsi beffe dei più pomposi esponenti delle autorità.\n\n**Livello 3: Competenze bonus**\n\nIl bardo acquisisce competenza in tre abilità a scelta.\n\n**Livello 3: Parole taglienti**\n\nIl bardo impara a fare buon uso del suo ingegno per distrarre, confondere e fiaccare la determinazione e la competenza altrui in maniera soprannaturale.\n\nQuando una creatura che il bardo è in grado di vedere situata entro 18 metri da sé effettua un tiro per i danni, o supera una prova di caratteristica o un tiro per colpire, il bardo può usare una reazione per spendere un utilizzo di Ispirazione bardica; il bardo tira il dado di Ispirazione bardica e sottrae il numero ottenuto dal tiro della creatura, riducendo il danno o trasformando potenzialmente il successo in un fallimento.\n\n**Livello 6: Scoperte magiche**\n\nIl bardo apprende due incantesimi a scelta che possono far parte della lista degli incantesimi del chierico, del druido o del mago o di una loro combinazione (vedi la sezione di ciascuna classe per i rispettivi incantesimi). L'incantesimo scelto deve essere un trucchetto o un incantesimo per il quale il personaggio dispone di slot incantesimo, come indicato nella tabella Privilegi del bardo.\n\nGli incantesimi scelti sono sempre considerati preparati e ogni volta che il personaggio ottiene un livello da bardo può sostituire uno degli incantesimi con un altro che soddisfi questi requisiti.\n\n**Livello 14: Abilità impareggiabile**\n\nQuando un bardo effettua una prova di caratteristica o un tiro per colpire e fallisce, può spendere un utilizzo di Ispirazione bardica; se lo fa, tira un dado di Ispirazione bardica e aggiunge il risultato ottenuto al d20, trasformando potenzialmente il fallimento in un successo. In caso di fallimento, l'Ispirazione bardica non viene consumata.",
+    "en": "**Plumb the Depths of Magical Knowledge**\n\nBards of the College of Lore collect spells and secrets from diverse sources, such as scholarly tomes, mystical rites, and peasant tales. The college’s members gather in libraries and universities to share their lore with one another. They also meet at festivals or affairs of state, where they can expose corruption, unravel lies, and poke fun at self-important figures of authority.\n\n**Level 3: Bonus Proficiencies**\n\nYou gain proficiency with three skills of your choice.\n\n**Level 3: Cutting Words**\n\nYou learn to use your wit to supernaturally distract, confuse, and otherwise sap the confidence and competence of others. When a creature that you can see within 60 feet of yourself makes a damage roll or succeeds on an ability check or attack roll, you can take a Reaction to expend one use of your Bardic Inspiration; roll your Bardic Inspiration die, and subtract the number rolled from the creature’s roll, reducing the damage or potentially turning the success into a failure.\n\n**Level 6: Magical Discoveries**\n\nYou learn two spells of your choice. These spells can come from the Cleric, Druid, or Wizard spell list or any combination thereof (see a class’s section for its spell list). A spell you choose must be a cantrip or a spell for which you have spell slots, as shown in the Bard Features table.\n\nYou always have the chosen spells prepared, and whenever you gain a Bard level, you can replace one of the spells with another spell that meets these requirements.\n\n**Level 14: Peerless Skill**\n\nWhen you make an ability check or attack roll and fail, you can expend one use of Bardic Inspiration; roll the Bardic Inspiration die, and add the number rolled to the d20, potentially turning a failure into a success. On a failure, the Bardic Inspiration isn’t expended."
+   },
+   "links": [
+    "CLS002"
+   ]
+  },
+  {
+   "id": "SCL003",
+   "slug": "subclass.life_domain",
+   "type": "subclass",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Dominio della Vita",
+    "en": "Life Domain"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "class": "CLS003",
+    "features": [
+     {
+      "code": "discipleOfLife",
+      "level": 3,
+      "name": {
+       "it": "Discepolo della vita",
+       "en": "Disciple of Life"
+      }
+     },
+     {
+      "code": "lifeDomainSpells",
+      "level": 3,
+      "name": {
+       "it": "Incantesimi del Dominio della Vita",
+       "en": "Life Domain Spells"
+      }
+     },
+     {
+      "code": "preserveLife",
+      "level": 3,
+      "name": {
+       "it": "Preservare vita",
+       "en": "Preserve Life"
+      }
+     },
+     {
+      "code": "blessedHealer",
+      "level": 6,
+      "name": {
+       "it": "Guaritore benedetto",
+       "en": "Blessed Healer"
+      }
+     },
+     {
+      "code": "supremeHealing",
+      "level": 17,
+      "name": {
+       "it": "Guarigione suprema",
+       "en": "Supreme Healing"
+      }
+     }
+    ],
+    "spells": {
+     "3": [
+      "SPL066",
+      "SPL007",
+      "SPL017",
+      "SPL112"
+     ],
+     "5": [
+      "SPL165",
+      "SPL173"
+     ],
+     "7": [
+      "SPL182",
+      "SPL197"
+     ],
+     "9": [
+      "SPL258",
+      "SPL234"
+     ]
+    }
+   },
+   "text": {
+    "it": "**Allevia le ferite del mondo**\n\nIl Dominio della Vita si concentra sull'energia positiva che aiuta a sostenere ogni essere vivente del multiverso. I chierici che attingono a questo dominio sono maestri della guarigione e usano la forza vitale per curare molte ferite.\n\nL'esistenza stessa si basa sull'energia positiva associata a questo dominio, rendendolo adatto a pressoché qualsiasi tradizione religiosa. Questo dominio è associato in particolare alle divinità dell'agricoltura, agli dèi della guarigione o della resistenza e agli dèi della casa e della comunità. La magia di questo dominio viene cercata anche dagli ordini religiosi dei guaritori.\n\n**Livello 3: Discepolo della vita**\n\nQuando un incantesimo lanciato dal chierico con uno slot incantesimo ripristina i punti ferita di una creatura, quella creatura recupera un ammontare di punti ferita aggiuntivi nel turno in cui l'incantesimo viene lanciato. I punti ferita aggiuntivi sono pari a 2 più il livello dello slot incantesimo.\n\n**Livello 3: Incantesimi del Dominio della Vita**\n\nLa connessione con questo dominio divino permette al chierico di avere sempre pronti alcuni incantesimi. Quando il chierico raggiunge un livello specificato nella tabella Incantesimi del Dominio della Vita, gli incantesimi lì elencati sono considerati come preparati.\n\n**Incantesimi del Dominio della Vita**\n\n| **Livello da chierico** | **Incantesimi preparati** |\n| --- | --- |\n| 3 | Aiuto, benedizione, cura ferite e ristorare inferiore |\n| 5 | Parola guaritrice di massa e rinascita |\n| 7 | Aura di vita e interdizione alla morte |\n| 9 | Ristorare superiore e cura ferite di massa |\n\n**Livello 3: Preservare vita**\n\nCome azione di Magia, il chierico brandisce il suo simbolo sacro e spende un utilizzo di Incanalare divinità per evocare un flusso di energia curativa che può ripristinare un numero di punti ferita pari a cinque volte il suo livello da chierico. Il personaggio sceglie delle creature sanguinanti entro 9 metri da sé (incluso se stesso) e divide quei punti ferita tra loro. Questo privilegio può ripristinare un ammontare di punti ferita di una creatura che la riporti a non più della metà dei suoi punti ferita massimi.\n\n**Livello 6: Guaritore benedetto**\n\nGli incantesimi curativi che il chierico lancia sugli altri guariscono anche il chierico stesso. Subito dopo aver lanciato un incantesimo con uno slot incantesimo che ripristina i punti ferita di una o più creature diverse da se stesso, il chierico recupera punti ferita pari a 2 più il livello dello slot incantesimo.\n\n**Livello 17: Guarigione suprema**\n\nQuando il chierico sta per lanciare normalmente uno o più dadi per ripristinare i punti ferita di una creatura con un incantesimo o con Incanalare divinità, anziché tirare quei dadi per la guarigione, usa il numero più alto possibile per ogni dado. Ad esempio, invece di ripristinare 2d6 punti ferita di una creatura con un incantesimo, un chierico ne ripristina 12.",
+    "en": "**Soothe the Hurts of the World**\n\nThe Life Domain focuses on the positive energy that helps sustain all life in the multiverse. Clerics who tap into this domain are masters of healing, using that life force to cure many hurts.\n\nExistence itself relies on the positive energy associated with this domain, so a Cleric of almost any religious tradition might choose it. This domain is particularly associated with agricultural deities, gods of healing or endurance, and gods of home and community. Religious orders of healing also seek the magic of this domain.\n\n**Level 3: Disciple of Life**\n\nWhen a spell you cast with a spell slot restores Hit Points to a creature, that creature regains additional Hit Points on the turn you cast the spell. The additional Hit Points equal 2 plus the spell slot’s level.\n\n**Level 3: Life Domain Spells**\n\nYour connection to this divine domain ensures you always have certain spells ready. When you reach a Cleric level specified in the Life Domain Spells table, you thereafter always have the listed spells prepared.\n\n**Life Domain Spells**\n\n| **Cleric Level** | **Prepared Spells** |\n| --- | --- |\n| 3 | Aid, Bless, Cure Wounds, Lesser Restoration |\n| 5 | Mass Healing Word, Revivify |\n| 7 | Aura of Life, Death Ward |\n| 9 | Greater Restoration, Mass Cure Wounds |\n\n**Level 3: Preserve Life**\n\nAs a Magic action, you present your Holy Symbol and expend a use of your Channel Divinity to evoke healing energy that can restore a number of Hit Points equal to five times your Cleric level. Choose Bloodied creatures within 30 feet of yourself (which can include you), and divide those Hit Points among them. This feature can restore a creature to no more than half its Hit Point maximum.\n\n**Level 6: Blessed Healer**\n\nThe healing spells you cast on others heal you as well. Immediately after you cast a spell with a spell slot that restores Hit Points to one or more creatures other than yourself, you regain Hit Points equal to 2 plus the spell slot’s level.\n\n**Level 17: Supreme Healing**\n\nWhen you would normally roll one or more dice to restore Hit Points to a creature with a spell or Channel Divinity, don’t roll those dice for the healing; instead use the highest number possible for each die. For example, instead of restoring 2d6 Hit Points to a creature with a spell, you restore 12."
+   },
+   "links": [
+    "CLS003",
+    "SPL066",
+    "SPL007",
+    "SPL017",
+    "SPL112",
+    "SPL165",
+    "SPL173",
+    "SPL182",
+    "SPL197",
+    "SPL258",
+    "SPL234"
+   ]
+  },
+  {
+   "id": "SCL004",
+   "slug": "subclass.circle_of_the_land",
+   "type": "subclass",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Circolo della Terra",
+    "en": "Circle of the Land"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "class": "CLS004",
+    "features": [
+     {
+      "code": "circleOfTheLandSpells",
+      "level": 3,
+      "name": {
+       "it": "Incantesimi del Circolo della Terra",
+       "en": "Circle of the Land Spells"
+      }
+     },
+     {
+      "code": "landsAid",
+      "level": 3,
+      "name": {
+       "it": "Ausilio dalla terra",
+       "en": "Land’s Aid"
+      }
+     },
+     {
+      "code": "naturalRecovery",
+      "level": 6,
+      "name": {
+       "it": "Recupero naturale",
+       "en": "Natural Recovery"
+      }
+     },
+     {
+      "code": "naturesWard",
+      "level": 10,
+      "name": {
+       "it": "Interdizione della Natura",
+       "en": "Nature’s Ward"
+      }
+     },
+     {
+      "code": "naturesSanctuary",
+      "level": 14,
+      "name": {
+       "it": "Rifugio della Natura",
+       "en": "Nature’s Sanctuary"
+      }
+     }
+    ],
+    "spellOptions": [
+     {
+      "code": "arid",
+      "name": {
+       "it": "Terra arida",
+       "en": "Arid Land"
+      },
+      "spells": {
+       "3": [
+        "SPL118",
+        "SPL035",
+        "CAN005"
+       ],
+       "5": [
+        "SPL162"
+       ],
+       "7": [
+        "SPL195"
+       ],
+       "9": [
+        "SPL247"
+       ]
+      }
+     },
+     {
+      "code": "polar",
+      "name": {
+       "it": "Terra polare",
+       "en": "Polar Land"
+      },
+      "spells": {
+       "3": [
+        "SPL037",
+        "SPL074",
+        "CAN022"
+       ],
+       "5": [
+        "SPL175"
+       ],
+       "7": [
+        "SPL218"
+       ],
+       "9": [
+        "SPL228"
+       ]
+      }
+     },
+     {
+      "code": "temperate",
+      "name": {
+       "it": "Terra temperata",
+       "en": "Temperate Land"
+      },
+      "spells": {
+       "3": [
+        "SPL099",
+        "CAN032",
+        "SPL058"
+       ],
+       "5": [
+        "SPL148"
+       ],
+       "7": [
+        "SPL199"
+       ],
+       "9": [
+        "SPL267"
+       ]
+      }
+     },
+     {
+      "code": "tropical",
+      "name": {
+       "it": "Terra tropicale",
+       "en": "Tropical Land"
+      },
+      "spells": {
+       "3": [
+        "CAN009",
+        "SPL049",
+        "SPL108"
+       ],
+       "5": [
+        "SPL161"
+       ],
+       "7": [
+        "SPL201"
+       ],
+       "9": [
+        "SPL251"
+       ]
+      }
+     }
+    ]
+   },
+   "text": {
+    "it": "**Celebra la connessione con il mondo naturale**\n\nIl Circolo della Terra è composto da mistici e sapienti che preservano i riti e le conoscenze dei tempi antichi. Questi druidi si incontrano all'interno di circoli sacri di alberi o monoliti, per rivelarsi in Druidico i segreti primordiali che hanno appreso. I più saggi membri del circolo presiedono come sommi sacerdoti delle comunità.\n\n**Livello 3: Incantesimi del Circolo della Terra**\n\nAl termine di un riposo lungo, il druido sceglie un tipo di terra: arida, polare, temperata o tropicale.\n\nConsulta la tabella qui di seguito corrispondente al tipo di terra scelto; gli incantesimi elencati per il livello da druido attuale e per i livelli inferiori si considerano preparati.\n\n**Terra arida**\n\n| **Livello da druido** | **Incantesimi del Circolo** |\n| --- | --- |\n| 3 | Dardo di fuoco, mani brucianti, sfocatura |\n| 5 | Palla di fuoco |\n| 7 | Inaridire |\n| 9 | Muro di pietra |\n\n**Terra polare**\n\n| **Livello da druido** | **Incantesimi del Circolo** |\n| --- | --- |\n| 3 | Blocca persone, nube di nebbia, raggio di gelo |\n| 5 | Tempesta di nevischio |\n| 7 | Tempesta di ghiaccio |\n| 9 | Cono di freddo |\n\n**Terra temperata**\n\n| **Livello da druido** | **Incantesimi del Circolo** |\n| --- | --- |\n| 3 | Passo velato, sonno e stretta folgorante |\n| 5 | Fulmine |\n| 7 | Libertà di movimento |\n| 9 | Traslazione arborea |\n\n**Terra tropicale**\n\n| **Livello da druido** | **Incantesimi del Circolo** |\n| --- | --- |\n| 3 | Fiotto acido, raggio di infermità, ragnatela |\n| 5 | Nube maleodorante |\n| 7 | Metamorfosi |\n| 9 | Piaga degli insetti |\n\n**Livello 3: Ausilio dalla terra**\n\nCome azione di Magia, può spendere un utilizzo di Forma selvatica e scegliere un punto entro 18 metri da sé. Per un istante, in una sfera del raggio di 3 metri centrata su quel punto appaiono fiori che donano vitalità e spine che risucchiano la vita. Ogni creatura nella sfera a scelta del druido deve effettuare un tiro salvezza su Costituzione contro la CD del tiro salvezza sul suo incantesimo. La creatura subisce 2d6 danni necrotici in caso di fallimento, o la metà in caso di successo. Una creatura a scelta del druido in quell'area recupera 2d6 punti ferita.\n\nI danni e la guarigione del personaggio aumentano di 1d6 quando raggiunge il 10º (3d6) e il 14º (4d6) livello da druido.\n\n**Livello 6: Recupero naturale**\n\nIl druido può lanciare uno degli incantesimi di 1º livello o superiore che ha preparato con il privilegio Incantesimi del Circolo senza spendere uno slot incantesimo; deve completare un riposo lungo prima di poterlo fare di nuovo.\n\nInoltre, quando completa un riposo breve, sceglie quali slot incantesimo spesi desidera recuperare. Questi slot incantesimo possono avere un livello totale pari o inferiore alla metà del livello da druido (arrotondato per eccesso) e nessuno slot può essere di livello superiore al 6º. Per esempio, se il personaggio è un druido di 6º livello, può recuperare slot incantesimo per un valore totale di tre livelli. Il druido può recuperare uno slot incantesimo di 3º livello, uno slot incantesimo di 2º livello e uno di 1º livello, o tre slot incantesimo di 1º livello. Dopo aver recuperato gli slot incantesimo con questo privilegio, il druido non può farlo di nuovo prima di aver completato un riposo lungo.\n\n**Livello 10: Interdizione della Natura**\n\nIl druido è immune alla condizione avvelenato ed è dotato di resistenza a un tipo di danno associato alla terra che ha scelto per il privilegio Incantesimi del Circolo, come indicato nella tabella Interdizione della Natura.\n\n**Interdizione della Natura**\n\n| **Tipo di terra** | **Resistenza** |\n| --- | --- |\n| Arida | Fuoco |\n| Polare | Freddo |\n| Temperata | Fulmine |\n| Tropicale | Veleno |\n\n**Livello 14: Rifugio della Natura**\n\nCome azione di Magia, il druido può spendere un utilizzo della sua Forma selvatica per far apparire alberi e viticci spettrali in un cubo con spigolo di 4,5 metri in un punto del terreno entro 36 metri da sé. La vegetazione permane per 1 minuto, o finché il druido non è incapacitato o morto. Mentre si trovano in quell'area, il druido e i suoi alleati ottengono mezza copertura, e gli alleati ottengono la resistenza conferita da Interdizione della Natura.\n\nCome azione bonus, il druido può muovere il cubo fino a 18 metri sul terreno entro 36 metri da sé.",
+    "en": "**Celebrate Connection to the Natural World**\n\nThe Circle of the Land comprises mystics and sages who safeguard ancient knowledge and rites. These Druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle’s wisest members preside as the chief priests of their communities.\n\n**Level 3: Circle of the Land Spells**\n\nWhenever you finish a Long Rest, choose one type of land: arid, polar, temperate, or tropical. Consult the table below that corresponds to the chosen type; you have the spells listed for your Druid level and lower prepared.\n\n**Arid Land**\n\n| **Druid Level** | **Circle Spells** |\n| --- | --- |\n| 3 | Blur, Burning Hands, Fire Bolt |\n| 5 | Fireball |\n| 7 | Blight |\n| 9 | Wall of Stone |\n\n**Polar Land**\n\n| **Druid Level** | **Circle Spells** |\n| --- | --- |\n| 3 | Fog Cloud, Hold Person, Ray of Frost |\n| 5 | Sleet Storm |\n| 7 | Ice Storm |\n| 9 | Cone of Cold |\n\n**Temperate Land**\n\n| **Druid Level** | **Circle Spells** |\n| --- | --- |\n| 3 | Misty Step, Shocking Grasp, Sleep |\n| 5 | Lightning Bolt |\n| 7 | Freedom of Movement |\n| 9 | Tree Stride |\n\n**Tropical Land**\n\n| **Druid Level** | **Circle Spells** |\n| --- | --- |\n| 3 | Acid Splash, Ray of Sickness, Web |\n| 5 | Stinking Cloud |\n| 7 | Polymorph |\n| 9 | Insect Plague |\n\n**Level 3: Land’s Aid**\n\nAs a Magic action, you can expend a use of your Wild Shape and choose a point within 60 feet of yourself. Vitality-giving flowers and life-draining thorns appear for a moment in a 10-foot-radius Sphere centered on that point. Each creature of your choice in the Sphere must make a Constitution saving throw against your spell save DC, taking 2d6 Necrotic damage on a failed save or half as much damage on a successful one. One creature of your choice in that area regains 2d6 Hit Points.\n\nThe damage and healing increase by 1d6 when you reach Druid levels 10 (3d6) and 14 (4d6).\n\n**Level 6: Natural Recovery**\n\nYou can cast one of the level 1+ spells that you have prepared from your Circle Spells feature without expending a spell slot, and you must finish a Long Rest before you do so again.\n\nIn addition, when you finish a Short Rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your Druid level (round up), and none of them can be level 6+. For example, if you’re a level 6 Druid, you can recover up to three levels’ worth of spell slots. You can recover a level 3 spell slot, a level 2 and a level 1 spell slot, or three level 1 spell slots. Once you recover spell slots with this feature, you can’t do so again until you finish a Long Rest.\n\n**Level 10: Nature’s Ward**\n\nYou are immune to the Poisoned condition, and you have Resistance to a damage type associated with your current land choice in the Circle Spells feature, as shown in the Nature’s Ward table.\n\n**Nature’s Ward**\n\n| **Land Type** | **Resistance** |\n| --- | --- |\n| Arid | Fire |\n| Polar | Cold |\n| Temperate | Lightning |\n| Tropical | Poison |\n\n**Level 14: Nature’s Sanctuary**\n\nAs a Magic action, you can expend a use of your Wild Shape and cause spectral trees and vines to appear in a 15-foot Cube on the ground within 120 feet of yourself. They last there for 1 minute or until you have the Incapacitated condition or die. You and your allies have Half Cover while in that area, and your allies gain the current Resistance of your Nature’s Ward while there.\n\nAs a Bonus Action, you can move the Cube up to 60 feet to ground within 120 feet of yourself."
+   },
+   "links": [
+    "CLS004",
+    "SPL118",
+    "SPL035",
+    "CAN005",
+    "SPL162",
+    "SPL195",
+    "SPL247",
+    "SPL037",
+    "SPL074",
+    "CAN022",
+    "SPL175",
+    "SPL218",
+    "SPL228",
+    "SPL099",
+    "CAN032",
+    "SPL058",
+    "SPL148",
+    "SPL199",
+    "SPL267",
+    "CAN009",
+    "SPL049",
+    "SPL108",
+    "SPL161",
+    "SPL201",
+    "SPL251"
+   ]
+  },
+  {
+   "id": "SCL005",
+   "slug": "subclass.champion",
+   "type": "subclass",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Campione",
+    "en": "Champion"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "class": "CLS005",
+    "features": [
+     {
+      "code": "improvedCritical",
+      "level": 3,
+      "name": {
+       "it": "Critico migliorato",
+       "en": "Improved Critical"
+      }
+     },
+     {
+      "code": "remarkableAthlete",
+      "level": 3,
+      "name": {
+       "it": "Atleta straordinario",
+       "en": "Remarkable Athlete"
+      }
+     },
+     {
+      "code": "additionalFightingStyle",
+      "level": 7,
+      "name": {
+       "it": "Stile di combattimento aggiuntivo",
+       "en": "Additional Fighting Style"
+      }
+     },
+     {
+      "code": "heroicWarrior",
+      "level": 10,
+      "name": {
+       "it": "Guerriero eroico",
+       "en": "Heroic Warrior"
+      }
+     },
+     {
+      "code": "superiorCritical",
+      "level": 15,
+      "name": {
+       "it": "Critico superiore",
+       "en": "Superior Critical"
+      }
+     },
+     {
+      "code": "survivor",
+      "level": 18,
+      "name": {
+       "it": "Sopravvissuto",
+       "en": "Survivor"
+      }
+     }
+    ]
+   },
+   "text": {
+    "it": "**Raggiungi l'eccellenza fisica nel combattimento**\n\nIl campione si concentra sullo sviluppo delle abilità marziali in un'incessante ricerca della vittoria. Unisce un rigoroso addestramento a una condizione fisica eccellente per infliggere colpi devastanti, resistere ai pericoli e ottenere la gloria. Che si tratti di gare atletiche o di battaglie sanguinose, i campioni lottano per la corona del vincitore.\n\n**Livello 3: Critico migliorato**\n\nI tiri per colpire con armi e con colpi senz'armi possono mettere a segno un colpo critico con un risultato di 19 o 20 al tiro del d20.\n\n**Livello 3: Atleta straordinario**\n\nGrazie alle sue doti atletiche, il guerriero dispone di vantaggio ai tiri per l'iniziativa e alle prove di Forza (Atletica).\n\nInoltre, subito dopo aver messo a segno un colpo critico, può muoversi fino a metà della propria ­velocità senza provocare attacchi di opportunità.\n\n**Livello 7: Stile di combattimento aggiuntivo**\n\nIl guerriero può scegliere un altro talento Stile di combattimento.\n\n**Livello 10: Guerriero eroico**\n\nIl brivido della battaglia conduce il guerriero verso la vittoria. Durante il combattimento, può concedere a se stesso Ispirazione eroica ogni volta che inizia il turno senza di essa.\n\n**Livello 15: Critico superiore**\n\nI tiri per colpire con armi e con colpi senz'armi possono mettere a segno un colpo critico con un risultato di 18–20 al tiro del d20.\n\n**Livello 18: Sopravvissuto**\n\nIl guerriero giunge all'apice della sua resilienza in battaglia, ottenendo i seguenti benefici.\n\n**Sfuggire alla morte.** Dispone di vantaggio ai tiri salvezza contro morte. Inoltre, quando ottiene 18–20 a un tiro salvezza contro morte, possiede il beneficio di ottenere un 20.\n\n**Incoraggiamento eroico.** All'inizio di ogni suo turno, il guerriero recupera punti ferita pari a 5 più il suo modificatore di Costituzione se è sanguinante e possiede almeno 1 punto ferita.",
+    "en": "**Pursue Physical Excellence in Combat**\n\nA Champion focuses on the development of martial prowess in a relentless pursuit of victory. Champions combine rigorous training with physical excellence to deal devastating blows, withstand peril, and garner glory. Whether in athletic contests or bloody battle, Champions strive for the crown of the victor.\n\n**Level 3: Improved Critical**\n\nYour attack rolls with weapons and Unarmed Strikes can score a Critical Hit on a roll of 19 or 20 on the d20.\n\n**Level 3: Remarkable Athlete**\n\nThanks to your athleticism, you have Advantage on Initiative rolls and Strength (Athletics) checks.\n\nIn addition, immediately after you score a Critical Hit, you can move up to half your Speed without provoking Opportunity Attacks.\n\n**Level 7: Additional Fighting Style**\n\nYou gain another Fighting Style feat of your choice.\n\n**Level 10: Heroic Warrior**\n\nThe thrill of battle drives you toward victory. During combat, you can give yourself Heroic Inspiration whenever you start your turn without it.\n\n**Level 15: Superior Critical**\n\nYour attack rolls with weapons and Unarmed Strikes can now score a Critical Hit on a roll of 18–20 on the d20.\n\n**Level 18: Survivor**\n\nYou attain the pinnacle of resilience in battle, giving you these benefits.\n\n**Defy Death.** You have Advantage on Death Saving Throws. Moreover, when you roll 18–20 on a Death Saving Throw, you gain the benefit of rolling a 20 on it.\n\n**Heroic Rally.** At the start of each of your turns, you regain Hit Points equal to 5 plus your Constitution modifier if you are Bloodied and have at least 1 Hit Point."
+   },
+   "links": [
+    "CLS005"
+   ]
+  },
+  {
+   "id": "SCL006",
+   "slug": "subclass.thief",
+   "type": "subclass",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Furfante",
+    "en": "Thief"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "class": "CLS006",
+    "features": [
+     {
+      "code": "fastHands",
+      "level": 3,
+      "name": {
+       "it": "Mani veloci",
+       "en": "Fast Hands"
+      }
+     },
+     {
+      "code": "secondStoryWork",
+      "level": 3,
+      "name": {
+       "it": "Lavoro al secondo piano",
+       "en": "Second-Story Work"
+      }
+     },
+     {
+      "code": "supremeSneak",
+      "level": 9,
+      "name": {
+       "it": "Furtività suprema",
+       "en": "Supreme Sneak"
+      }
+     },
+     {
+      "code": "useMagicDevice",
+      "level": 13,
+      "name": {
+       "it": "Usare oggetto magico",
+       "en": "Use Magic Device"
+      }
+     },
+     {
+      "code": "thiefsReflexes",
+      "level": 17,
+      "name": {
+       "it": "Riflessi da furfante",
+       "en": "Thief’s Reflexes"
+      }
+     }
+    ]
+   },
+   "text": {
+    "it": "**Vai a caccia di tesori nei panni di un autentico avventuriero**\n\nGrazie alle capacità da scassinatore, cacciatore di tesori ed esploratore, il personaggio ormai rappresenta l'avventuriero per antonomasia. Oltre a vantare agilità e furtività migliorate, ottiene abilità utili per addentrarsi in rovine inesplorate e acquisire il massimo beneficio dagli oggetti magici al loro interno.\n\n**Livello 3: Mani veloci**\n\nCome azione bonus, puoi scegliere una delle opzioni elencate di seguito.\n\n**Rapidità di mano.** Il ladro effettua una prova di Destrezza (Rapidità di mano) per scassinare una serratura, disattivare una trappola con gli arnesi da scasso o borseggiare qualcuno.\n\n**Usare un oggetto.** Puoi effettuare l'azione di Utilizzo o di Magia per utilizzare un oggetto magico che richiede una di quelle azioni.\n\n**Livello 3: Lavoro al secondo piano**\n\nGrazie a un duro addestramento, riesci ad arrivare in luoghi particolarmente difficili da raggiungere, ottenendo i seguenti benefici.\n\n**Scalatore.** Il personaggio ottiene una velocità di scalata pari alla propria velocità.\n\n**Saltatore.** Il ladro può determinare la distanza dei suoi salti usando il modificatore di Destrezza anziché quello di Forza.\n\n**Livello 9: Furtività suprema**\n\nIl ladro ottiene la seguente opzione per il Colpo astuto.\n\nAttacco nascosto (costo: 1d6). Se il ladro è invisibile per via dell'azione Nascondersi, l'attacco non interrompe tale condizione se termina il turno dietro a tre quarti di copertura o a una copertura totale.\n\n**Livello 13: Usare oggetto magico**\n\nIl ladro ha imparato a trarre il massimo dall'utilizzo degli oggetti magici, ottenendo i seguenti benefici.\n\n**Cariche.** Quando il ladro usa la proprietà di un oggetto magico che ne consuma delle cariche, tira 1d6. Se il risultato è 6, la proprietà viene utilizzata senza consumare cariche.\n\n**Pergamene.** Il ladro può utilizzare qualunque ­pergamena magica sfruttando Intelligenza come caratteristica da incantatore. Se l'incantesimo è un trucchetto o un incantesimo di 1º livello, può lanciarlo senza effettuare alcuna prova. Invece, se la pergamena contiene un incantesimo di livello superiore, deve prima superare una prova di Intelligenza (Arcano) (CD 10 più il livello ­dell'incantesimo). Se la prova viene superata, lancerà l'incantesimo. In caso di fallimento, la ­pergamena si disintegra.\n\n**Sintonia.** Il ladro può entrare in sintonia con un massimo di quattro oggetti magici contemporaneamente.\n\n**Livello 17: Riflessi da furfante**\n\nIl ladro è diventato abile nel tendere imboscate e sfuggire rapidamente alle situazioni di pericolo. Per questo, può effettuare due turni durante il primo round di ogni combattimento. Effettua il suo primo turno alla sua normale iniziativa e il secondo turno alla sua iniziativa meno 10.",
+    "en": "**Hunt for Treasure as a Classic Adventurer**\n\nA mix of burglar, treasure hunter, and explorer, you are the epitome of an adventurer. In addition to improving your agility and stealth, you gain abilities useful for delving into ruins and getting maximum benefit from the magic items you find there.\n\n**Level 3: Fast Hands**\n\nAs a Bonus Action, you can do one of the following.\n\n**Sleight of Hand.** Make a Dexterity (Sleight of Hand) check to pick a lock or disarm a trap with Thieves’ Tools or to pick a pocket.\n\n**Use an Object.** Take the Utilize action, or take the Magic action to use a magic item that requires that action.\n\n**Level 3: Second-Story Work**\n\nYou’ve trained to get into especially hard-to-reach places, granting you these benefits.\n\n**Climber.** You gain a Climb Speed equal to your Speed.\n\n**Jumper.** You can determine your jump distance using your Dexterity rather than your Strength.\n\n**Level 9: Supreme Sneak**\n\nYou gain the following Cunning Strike option.\n\nStealth Attack (Cost: 1d6). If you have the Hide action’s Invisible condition, this attack doesn’t end that condition on you if you end the turn behind Three-Quarters Cover or Total Cover.\n\n**Level 13: Use Magic Device**\n\nYou’ve learned how to maximize use of magic items, granting you the following benefits.\n\n**Attunement.** You can attune to up to four magic items at once.\n\n**Charges.** Whenever you use a magic item property that expends charges, roll 1d6. On a roll of 6, you use the property without expending the charges.\n\n**Scrolls.** You can use any Spell Scroll, using Intelligence as your spellcasting ability for the spell. If the spell is a cantrip or a level 1 spell, you can cast it reliably. If the scroll contains a higher-level spell, you must first succeed on an Intelligence (Arcana) check (DC 10 plus the spell’s level). On a successful check, you cast the spell from the scroll. On a failed check, the scroll disintegrates.\n\n**Level 17: Thief’s Reflexes**\n\nYou are adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal Initiative and your second turn at your Initiative minus 10."
+   },
+   "links": [
+    "CLS006"
+   ]
+  },
+  {
+   "id": "SCL007",
+   "slug": "subclass.evoker",
+   "type": "subclass",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Invocatore",
+    "en": "Evoker"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "class": "CLS007",
+    "features": [
+     {
+      "code": "evocationSavant",
+      "level": 3,
+      "name": {
+       "it": "Invocatore sapiente",
+       "en": "Evocation Savant"
+      }
+     },
+     {
+      "code": "potentCantrip",
+      "level": 3,
+      "name": {
+       "it": "Trucchetto potente",
+       "en": "Potent Cantrip"
+      }
+     },
+     {
+      "code": "sculptSpells",
+      "level": 6,
+      "name": {
+       "it": "Plasmare incantesimi",
+       "en": "Sculpt Spells"
+      }
+     },
+     {
+      "code": "empoweredEvocation",
+      "level": 10,
+      "name": {
+       "it": "Invocazione potente",
+       "en": "Empowered Evocation"
+      }
+     },
+     {
+      "code": "overchannel",
+      "level": 14,
+      "name": {
+       "it": "Saturazione magica",
+       "en": "Overchannel"
+      }
+     }
+    ]
+   },
+   "text": {
+    "it": "**Crea effetti elementali esplosivi**\n\nUn invocatore concentra i suoi studi sulle magie che generano potenti effetti elementali come un freddo pungente, una fiamma incandescente, un rombo di tuono, un fulmine crepitante o un acido sfrigolante. Alcuni invocatori prestano servizio nelle forze militari come unità di artiglieria in grado di colpire gli eserciti nemici da lontano. Altri usano i loro poteri per proteggere il prossimo, mentre altri ancora li sfruttano per il proprio tornaconto personale.\n\n**Livello 3: Invocatore sapiente**\n\nScegli due incantesimi da mago della scuola di Invocazione che non siano di livello superiore al 2º, e aggiungili gratuitamente al libro degli incantesimi del mago.\n\nInoltre, ogni volta che il personaggio ottiene accesso a un nuovo livello di slot incantesimo in questa classe, puoi aggiungere gratuitamente al libro un ulteriore incantesimo da mago della scuola di Invocazione. L'incantesimo scelto deve essere di un livello di cui possiede degli slot incantesimo.\n\n**Livello 3: Trucchetto potente**\n\nI trucchetti del mago che infliggono danni possono influenzare perfino le creature che altrimenti eviterebbero il grosso dell'effetto. Quando il personaggio lancia un trucchetto contro una creatura e la manca con il tiro per colpire o questa supera il tiro salvezza contro il trucchetto, il bersaglio subisce metà dei danni (se applicabile), ma non gli vengono inflitti eventuali effetti aggiuntivi.\n\n**Livello 6: Plasmare incantesimi**\n\nIl mago è in grado di creare delle sacche di relativa sicurezza all'interno degli effetti delle sue invocazioni. Quando il mago lancia un incantesimo di Invocazione che influenza le altre creature nel suo campo visivo, può scegliere un numero di quelle creature pari a 1 più il livello dell'incantesimo. Le creature scelte superano automaticamente i loro tiri salvezza contro l'incantesimo e non subiscono alcun danno se normalmente subirebbero la metà dei danni in caso di tiro salvezza superato.\n\n**Livello 10: Invocazione potente**\n\nQuando il mago lancio un incantesimo della scuola di Invocazione, può aggiungere a un tiro per i danni il suo modificatore di Intelligenza.\n\n**Livello 14: Saturazione magica**\n\nIl mago può aumentare il potere dei suoi incantesimi. Quando lancia un incantesimo con uno slot di livello da 1 a 5 che infligge danni, con quell'incantesimo può infliggere il massimo dei danni nel turno in cui lo lancia.\n\nLa prima volta che lo fa, il mago non subisce alcun effetto avverso. Se però utilizza questo privilegio di nuovo prima di avere completato un riposo lungo, subisce 2d12 danni necrotici per ogni livello ­dell'incantesimo in questione, subito dopo averlo lanciato. Questi danni ignorano le varie forme di resistenza e immunità.\n\nOgni volta che utilizza di nuovo questo privilegio prima di aver completato un riposo lungo, i danni necrotici per livello dell'incantesimo aumentano di 1d12.",
+    "en": "**Create Explosive Elemental Effects**\n\nYour studies focus on magic that creates powerful elemental effects such as bitter cold, searing flame, rolling thunder, crackling lightning, and burning acid. Some Evokers find employment in military forces, serving as artillery to blast armies from afar. Others use their power to protect others, while some seek their own gain.\n\n**Level 3: Evocation Savant**\n\nChoose two Wizard spells from the Evocation school, each of which must be no higher than level 2, and add them to your spellbook for free.\n\nIn addition, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Evocation school to your spellbook for free. The chosen spell must be of a level for which you have spell slots.\n\n**Level 3: Potent Cantrip**\n\nYour damaging cantrips affect even creatures that avoid the brunt of the effect. When you cast a cantrip at a creature and you miss with the attack roll or the target succeeds on a saving throw against the cantrip, the target takes half the cantrip’s damage (if any) but suffers no additional effect from the cantrip.\n\n**Level 6: Sculpt Spells**\n\nYou can create pockets of relative safety within the effects of your evocations. When you cast an Evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 plus the spell’s level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save.\n\n**Level 10: Empowered Evocation**\n\nWhenever you cast a Wizard spell from the Evocation school, you can add your Intelligence modifier to one damage roll of that spell.\n\n**Level 14: Overchannel**\n\nYou can increase the power of your spells. When you cast a Wizard spell with a spell slot of levels 1–5 that deals damage, you can deal maximum damage with that spell on the turn you cast it.\n\nThe first time you do so, you suffer no adverse effect. If you use this feature again before you finish a Long Rest, you take 2d12 Necrotic damage for each level of the spell slot immediately after you cast it. This damage ignores Resistance and Immunity.\n\nEach time you use this feature again before finishing a Long Rest, the Necrotic damage per spell level increases by 1d12."
+   },
+   "links": [
+    "CLS007"
+   ]
+  },
+  {
+   "id": "SCL008",
+   "slug": "subclass.warrior_of_the_open_hand",
+   "type": "subclass",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Guerriero della Mano Aperta",
+    "en": "Warrior of the Open Hand"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "class": "CLS008",
+    "features": [
+     {
+      "code": "openHandTechnique",
+      "level": 3,
+      "name": {
+       "it": "Tecnica della mano aperta",
+       "en": "Open Hand Technique"
+      }
+     },
+     {
+      "code": "wholenessOfBody",
+      "level": 6,
+      "name": {
+       "it": "Integrità del corpo",
+       "en": "Wholeness of Body"
+      }
+     },
+     {
+      "code": "fleetStep",
+      "level": 11,
+      "name": {
+       "it": "Passo lesto",
+       "en": "Fleet Step"
+      }
+     },
+     {
+      "code": "quiveringPalm",
+      "level": 17,
+      "name": {
+       "it": "Palmo tremante",
+       "en": "Quivering Palm"
+      }
+     }
+    ]
+   },
+   "text": {
+    "it": "**Padroneggia le tecniche di combattimento senz'armi**\n\nI Guerrieri della Mano Aperta sono i maestri del combattimento senz'armi. Apprendono tecniche speciali per spingere e sbilanciare i loro avversari e manipolano la propria energia per proteggersi dai danni.\n\n**Livello 3: Tecnica della mano aperta**\n\nOgni volta che il monaco colpisce una creatura con un attacco concessogli dalla sua Raffica di colpi, può imporre a quel bersaglio uno degli effetti seguenti:\n\n**Disorientamento.** Il bersaglio non può effettuare attacchi di opportunità fino all'inizio del suo turno successivo.\n\n**Spinta.** Il bersaglio deve effettuare un tiro salvezza su Forza. Se lo fallisce, il monaco spinge il bersaglio via da sé fino a un massimo di 4,5 metri.\n\n**Rovesciamento.** Il bersaglio deve superare un tiro salvezza su Destrezza, altrimenti cade a terra prono.\n\n**Livello 6: Integrità del corpo**\n\nIl monaco ottiene la capacità di curarsi. Come azione bonus, può tirare il dado di Arti marziali. In questo modo, recupera un numero di punti ferita pari al risultato ottenuto più il suo modificatore di Saggezza (minimo di 1 punto ferita recuperato).\n\nIl personaggio può utilizzare questo privilegio un numero di volte pari al valore del suo modificatore di Saggezza (minimo una volta) e recupera tutti gli utilizzi consumati quando completa un riposo lungo.\n\n**Livello 11: Passo lesto**\n\nQuando il monaco effettua un'azione bonus diversa da Passo del vento, può usare anche Passo del vento subito dopo l'azione bonus.\n\n**Livello 17: Palmo tremante**\n\nIl monaco ottiene la capacità di scatenare vibrazioni letali nel corpo di un altro. Quando il monaco colpisce una creatura con un colpo senz'armi, può spendere 4 punti concentrazione per dare il via a queste vibrazioni impercettibili, che durano un numero di giorni pari al suo livello da monaco. Le vibrazioni sono innocue, a meno che il monaco non effettui un'azione per interromperle. In alternativa, quando effettua l'azione di Attacco nel proprio turno, può rinunciare a uno degli attacchi per porre fine alle vibrazioni. Per farlo, il monaco e il bersaglio devono trovarsi sullo stesso piano di esistenza. Quando il monaco pone fine alle vibrazioni, il bersaglio deve effettuare un tiro salvezza su Costituzione; subisce 10d12 danni da forza in caso di fallimento, o la metà dei danni in caso di successo.\n\nIl monaco può tenere soltanto una creatura alla volta sotto l'effetto di questo privilegio. Le vibrazioni possono essere interrotte senza provocare danni (nessuna azione richiesta).",
+    "en": "**Master Unarmed Combat Techniques**\n\nWarriors of the Open Hand are masters of unarmed combat. They learn techniques to push and trip their opponents and manipulate their own energy to protect themselves from harm.\n\n**Level 3: Open Hand Technique**\n\nWhenever you hit a creature with an attack granted by your Flurry of Blows, you can impose one of the following effects on that target.\n\n**Addle.** The target can’t make Opportunity Attacks until the start of its next turn.\n\n**Push.** The target must succeed on a Strength saving throw or be pushed up to 15 feet away from you.\n\n**Topple.** The target must succeed on a Dexterity saving throw or have the Prone condition.\n\n**Level 6: Wholeness of Body**\n\nYou gain the ability to heal yourself. As a Bonus Action, you can roll your Martial Arts die. You regain a number of Hit Points equal to the number rolled plus your Wisdom modifier (minimum of 1 Hit Point regained).\n\nYou can use this feature a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest.\n\n**Level 11: Fleet Step**\n\nWhen you take a Bonus Action other than Step of the Wind, you can also use Step of the Wind immediately after that Bonus Action.\n\n**Level 17: Quivering Palm**\n\nYou gain the ability to set up lethal vibrations in someone’s body. When you hit a creature with an Unarmed Strike, you can expend 4 Focus Points to start these imperceptible vibrations, which last for a number of days equal to your Monk level. The vibrations are harmless unless you take an action to end them. Alternatively, when you take the Attack action on your turn, you can forgo one of the attacks to end the vibrations. To end them, you and the target must be on the same plane of existence. When you end them, the target must make a Constitution saving throw, taking 10d12 Force damage on a failed save or half as much damage on a successful one.\n\nYou can have only one creature under the effect of this feature at a time. You can end the vibrations harmlessly (no action required)."
+   },
+   "links": [
+    "CLS008"
+   ]
+  },
+  {
+   "id": "SCL009",
+   "slug": "subclass.oath_of_devotion",
+   "type": "subclass",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Giuramento di devozione",
+    "en": "Oath of Devotion"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "class": "CLS009",
+    "features": [
+     {
+      "code": "oathOfDevotionSpells",
+      "level": 3,
+      "name": {
+       "it": "Incantesimi del Giuramento di devozione",
+       "en": "Oath of Devotion Spells"
+      }
+     },
+     {
+      "code": "sacredWeapon",
+      "level": 3,
+      "name": {
+       "it": "Arma consacrata",
+       "en": "Sacred Weapon"
+      }
+     },
+     {
+      "code": "auraOfDevotion",
+      "level": 7,
+      "name": {
+       "it": "Aura di devozione",
+       "en": "Aura of Devotion"
+      }
+     },
+     {
+      "code": "smiteOfProtection",
+      "level": 15,
+      "name": {
+       "it": "Punizione protettiva",
+       "en": "Smite of Protection"
+      }
+     },
+     {
+      "code": "holyNimbus",
+      "level": 20,
+      "name": {
+       "it": "Nube sacra",
+       "en": "Holy Nimbus"
+      }
+     }
+    ],
+    "spells": {
+     "3": [
+      "SPL042",
+      "SPL056"
+     ],
+     "5": [
+      "SPL066",
+      "SPL127"
+     ],
+     "9": [
+      "SPL144",
+      "SPL140"
+     ],
+     "13": [
+      "SPL199",
+      "SPL194"
+     ],
+     "17": [
+      "SPL226",
+      "SPL225"
+     ]
+    }
+   },
+   "text": {
+    "it": "**Tieni fede agli ideali di giustizia e ordine**\n\nIl Giuramento di devozione vincola i paladini agli ideali di giustizia e ordine, avvicinandoli all'archetipo del \"cavaliere senza macchia e senza paura\". Si considerano modelli esemplari di condotta e alcuni di loro, nel bene e nel male, applicano gli stessi parametri al resto del mondo.\n\nMolti di coloro che prestano questo giuramento sono devoti agli dèi della legalità e del bene, e usano i dettami delle loro divinità come misura della propria devozione. Altri, invece, prendono gli angeli come esempi dei propri ideali e integrano immagini di ali angeliche nei propri elmi o stemmi.\n\nCondividono i seguenti dettami:\n\n• Che la tua parola sia vincolante come una promessa.\n\n• Proteggi i deboli e non aver mai paura di agire.\n• Che le tue onorevoli gesta siano da esempio per gli altri.\n\n**Livello 3: Incantesimi del Giuramento di devozione**\n\nLa magia del giuramento del paladino gli consente di avere sempre pronti determinati incantesimi. Una volta raggiunto un livello specificato nella tabella Incantesimi del Giuramento di devozione, gli incantesimi lì elencati saranno sempre considerati come preparati.\n\n**Incantesimi del Giuramento di devozione**\n\n| **Livello da paladino** | **Incantesimi** |\n| --- | --- |\n| 3 | Protezione dal bene e dal male, scudo della fede |\n| 5 | Aiuto, zona di verità |\n| 9 | Faro di speranza, dissolvi magie |\n| 13 | Libertà di movimento, guardiano della fede |\n| 17 | Comunione, colpo infuocato |\n\n**Livello 3: Arma consacrata**\n\nQuando il paladino effettua l'azione di Attacco, può consumare uno degli usi di Incanalare divinità per infondere energia positiva nell'arma da mischia che impugna. Per 10 minuti o fino al prossimo utilizzo del privilegio, il paladino aggiunge il suo modificatore di Carisma ai tiri per colpire eseguiti con quell'arma (fino a un bonus minimo di +1) e, ogni volta che colpisce, può infliggere danni normali o radiosi.\n\nInoltre, l'arma emette luce intensa in un raggio di 6 metri e luce fioca per ulteriori 6 metri.\n\nQuesto effetto può essere interrotto in anticipo (nessuna azione richiesta). L'effetto termina se il paladino non ha più con sé l'arma interessata.\n\n**Livello 7: Aura di devozione**\n\nIl paladino e i suoi alleati non possono essere affascinati finché si trovano all'interno dell'Aura di protezione. Se un alleato affascinato entra nel suo raggio d'influenza, non subirà più quell'effetto finché sarà al suo interno.\n\n**Livello 15: Punizione protettiva**\n\nLa punizione magica del paladino ora emana energia protettiva. Ogni volta che utilizza punizione divina, il paladino e i suoi alleati ottengono mezza copertura finché sono nell'Aura di protezione. Questo beneficio rimane attivo fino all'inizio del suo turno successivo.\n\n**Livello 20: Nube sacra**\n\nCome azione bonus, il paladino può infondere la sua Aura di protezione con del potere sacro, conferendo i benefici sottostanti per 10 minuti o finché non vengono interrotti (nessuna azione richiesta). Dopo aver utilizzato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo. Tuttavia, è possibile ripristinarne l'uso consumando uno slot incantesimo di 5º livello (nessuna azione richiesta).\n\n**Danni radiosi.** Se un nemico comincia il suo turno all'interno dell'aura, subisce danni radiosi pari al modificatore di Carisma più il bonus di competenza del paladino.\n\n**Luce del sole.** L'aura rifulge di luce intensa, ovvero la luce solare.\n\n**Sentinella sacra.** Se costretto a effettuare dei tiri salvezza da un immondo o un non morto, il paladino dispone di vantaggio.",
+    "en": "**Uphold the Ideals of Justice and Order**\n\nThe Oath of Devotion binds Paladins to the ideals of justice and order. These Paladins meet the archetype of the knight in shining armor. They hold themselves to the highest standards of conduct, and some—for better or worse—hold the rest of the world to the same standards.\n\nMany who swear this oath are devoted to gods of law and good and use their gods’ tenets as the measure of personal devotion. Others hold angels as their ideals and incorporate images of angelic wings into their helmets or coats of arms.\n\nThese paladins share the following tenets:\n\n• Let your word be your promise.\n• Protect the weak and never fear to act.\n• Let your honorable deeds be an example.\n\n**Level 3: Oath of Devotion Spells**\n\nThe magic of your oath ensures you always have certain spells ready; when you reach a Paladin level specified in the Oath of Devotion Spells table, you thereafter always have the listed spells prepared.\n\n**Oath of Devotion Spells**\n\n| **Paladin Level** | **Spells** |\n| --- | --- |\n| 3 | Protection from Evil and Good, Shield of Faith |\n| 5 | Aid, Zone of Truth |\n| 9 | Beacon of Hope, Dispel Magic |\n| 13 | Freedom of Movement, Guardian of Faith |\n| 17 | Commune, Flame Strike |\n\n**Level 3: Sacred Weapon**\n\nWhen you take the Attack action, you can expend one use of your Channel Divinity to imbue one Melee weapon that you are holding with positive energy. For 10 minutes or until you use this feature again, you add your Charisma modifier to attack rolls you make with that weapon (minimum bonus of +1), and each time you hit with it, you cause it to deal its normal damage type or Radiant damage.\n\nThe weapon also emits Bright Light in a 20-foot radius and Dim Light 20 feet beyond that.\n\nYou can end this effect early (no action required). This effect also ends if you aren’t carrying the weapon.\n\n**Level 7: Aura of Devotion**\n\nYou and your allies have Immunity to the Charmed condition while in your Aura of Protection. If a Charmed ally enters the aura, that condition has no effect on that ally while there.\n\n**Level 15: Smite of Protection**\n\nYour magical smite now radiates protective energy. Whenever you cast Divine Smite, you and your allies have Half Cover while in your Aura of Protection. The aura has this benefit until the start of your next turn.\n\n**Level 20: Holy Nimbus**\n\nAs a Bonus Action, you can imbue your Aura of Protection with holy power, granting the benefits below for 10 minutes or until you end them (no action required). Once you use this feature, you can’t use it again until you finish a Long Rest. You can also restore your use of it by expending a level 5 spell slot (no action required).\n\n**Holy Ward.** You have Advantage on any saving throw you are forced to make by a Fiend or an Undead.\n\n**Radiant Damage.** Whenever an enemy starts its turn in the aura, that creature takes Radiant damage equal to your Charisma modifier plus your Proficiency Bonus.\n\n**Sunlight.** The aura is filled with Bright Light that is sunlight."
+   },
+   "links": [
+    "CLS009",
+    "SPL042",
+    "SPL056",
+    "SPL066",
+    "SPL127",
+    "SPL144",
+    "SPL140",
+    "SPL199",
+    "SPL194",
+    "SPL226",
+    "SPL225"
+   ]
+  },
+  {
+   "id": "SCL010",
+   "slug": "subclass.hunter",
+   "type": "subclass",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Cacciatore",
+    "en": "Hunter"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "class": "CLS010",
+    "features": [
+     {
+      "code": "huntersLore",
+      "level": 3,
+      "name": {
+       "it": "Sapienza del cacciatore",
+       "en": "Hunter’s Lore"
+      }
+     },
+     {
+      "code": "huntersPrey",
+      "level": 3,
+      "name": {
+       "it": "Preda del cacciatore",
+       "en": "Hunter’s Prey"
+      }
+     },
+     {
+      "code": "defensiveTactics",
+      "level": 7,
+      "name": {
+       "it": "Tattiche difensive",
+       "en": "Defensive Tactics"
+      }
+     },
+     {
+      "code": "superiorHuntersPrey",
+      "level": 11,
+      "name": {
+       "it": "Preda del cacciatore superiore",
+       "en": "Superior Hunter’s Prey"
+      }
+     },
+     {
+      "code": "superiorHuntersDefense",
+      "level": 15,
+      "name": {
+       "it": "Difesa del cacciatore superiore",
+       "en": "Superior Hunter’s Defense"
+      }
+     }
+    ],
+    "choices": [
+     {
+      "feature": "huntersPrey",
+      "level": 3,
+      "count": 1,
+      "options": [
+       {
+        "code": "colossusSlayer",
+        "name": {
+         "it": "Sterminatore di colossi",
+         "en": "Colossus Slayer"
+        }
+       },
+       {
+        "code": "hordeBreaker",
+        "name": {
+         "it": "Devastatore dell'orda",
+         "en": "Horde Breaker"
+        }
+       }
+      ]
+     },
+     {
+      "feature": "defensiveTactics",
+      "level": 7,
+      "count": 1,
+      "options": [
+       {
+        "code": "escapeTheHorde",
+        "name": {
+         "it": "Sfuggire all'orda",
+         "en": "Escape the Horde"
+        }
+       },
+       {
+        "code": "multiattackDefense",
+        "name": {
+         "it": "Difesa dal multiattacco",
+         "en": "Multiattack Defense"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "text": {
+    "it": "**Proteggi la natura e le persone dalla distruzione**\n\nBracchi la preda sia nelle terre selvagge che in ogni altro luogo, utilizzando le tue abilità di cacciatore per proteggere la natura e le persone dalle forze che intendono distruggerle.\n\n**Livello 3: Sapienza del cacciatore**\n\nIl cacciatore può fare appello alle forze della natura per scoprire punti di forza e debolezza della propria preda. Se una creatura ha su di sé il marchio del cacciatore del personaggio, questi saprà se il bersaglio ha immunità, resistenze e vulnerabilità, e quali sono.\n\n**Livello 3: Preda del cacciatore**\n\nIl ranger ottiene una delle seguenti opzioni di privilegio a scelta. Ogni volta che completa un riposo breve o lungo, può sostituire l'opzione selezionata con l'altra.\n\n**Devastatore dell'orda.** Una volta per turno quando il ranger effettua un attacco con un'arma, può sferrare un altro attacco con la stessa arma contro una creatura diversa che sia entro 1,5 metri dal bersaglio originale e a portata dell'arma, e che non abbia già attaccato nel corso del turno corrente.\n\n**Sterminatore di colossi.** La tenacia del ranger scoraggia anche i nemici più resilienti. Quando colpisce una creatura con un'arma, questa infligge 1d8 danni aggiuntivi al bersaglio se gli mancano dei punti ferita. Può infliggere questi danni extra solo una volta per turno.\n\n**Livello 7: Tattiche difensive**\n\nIl ranger ottiene una delle seguenti opzioni di privilegio a scelta. Ogni volta che completa un riposo breve o lungo, può sostituire l'opzione selezionata con l'altra.\n\n**Difesa dal multiattacco.** Se una creatura colpisce il ranger con un tiro per colpire subirà svantaggio a tutti gli altri tiri per colpire effettuati contro il ranger durante il turno.\n\n**Sfuggire all'orda.** Gli attacchi di opportunità effettuati contro il personaggio subiscono svantaggio.\n\n**Livello 11: Preda del cacciatore superiore**\n\nUna volta per turno, quando il ranger infligge danni a una creatura su cui è posto il suo marchio del cacciatore, può infliggere i danni aggiuntivi dell'incantesimo anche a una creatura nel suo campo visivo che si trovi entro 9 metri dal primo bersaglio.\n\n**Livello 15: Difesa del cacciatore superiore**\n\nQuando il ranger subisce danni, può utilizzare una reazione per ottenere resistenza a quel danno e ad altri dello stesso tipo fino al termine del turno in corso.",
+    "en": "**Protect Nature and People from Destruction**\n\nYou stalk prey in the wilds and elsewhere, using your abilities as a Hunter to protect nature and people everywhere from forces that would destroy them.\n\n**Level 3: Hunter’s Lore**\n\nYou can call on the forces of nature to reveal certain strengths and weaknesses of your prey. While a creature is marked by your Hunter’s Mark, you know whether that creature has any Immunities, Resistances, or Vulnerabilities, and if the creature has any, you know what they are.\n\n**Level 3: Hunter’s Prey**\n\nYou gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n**Colossus Slayer.** Your tenacity can wear down even the most resilient foes. When you hit a creature with a weapon, the weapon deals an extra 1d8 damage to the target if it’s missing any of its Hit Points. You can deal this extra damage only once per turn.\n\n**Horde Breaker.** Once on each of your turns when you make an attack with a weapon, you can make another attack with the same weapon against a different creature that is within 5 feet of the original target, that is within the weapon’s range, and that you haven’t attacked this turn.\n\n**Level 7: Defensive Tactics**\n\nYou gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n**Escape the Horde.** Opportunity Attacks have Disadvantage against you.\n\n**Multiattack Defense.** When a creature hits you with an attack roll, that creature has Disadvantage on all other attack rolls against you this turn.\n\n**Level 11: Superior Hunter’s Prey**\n\nOnce per turn when you deal damage to a creature marked by your Hunter’s Mark, you can also deal that spell’s extra damage to a different creature that you can see within 30 feet of the first creature.\n\n**Level 15: Superior Hunter’s Defense**\n\nWhen you take damage, you can take a Reaction to give yourself Resistance to that damage and any other damage of the same type until the end of the current turn."
+   },
+   "links": [
+    "CLS010"
+   ]
+  },
+  {
+   "id": "SCL011",
+   "slug": "subclass.draconic_sorcery",
+   "type": "subclass",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Stregoneria draconica",
+    "en": "Draconic Sorcery"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "class": "CLS011",
+    "features": [
+     {
+      "code": "draconicResilience",
+      "level": 3,
+      "name": {
+       "it": "Resilienza draconica",
+       "en": "Draconic Resilience"
+      }
+     },
+     {
+      "code": "draconicSpells",
+      "level": 3,
+      "name": {
+       "it": "Incantesimi draconici",
+       "en": "Draconic Spells"
+      }
+     },
+     {
+      "code": "elementalAffinity",
+      "level": 6,
+      "name": {
+       "it": "Affinità elementale",
+       "en": "Elemental Affinity"
+      }
+     },
+     {
+      "code": "dragonWings",
+      "level": 14,
+      "name": {
+       "it": "Ali di drago",
+       "en": "Dragon Wings"
+      }
+     },
+     {
+      "code": "dragonCompanion",
+      "level": 18,
+      "name": {
+       "it": "Seguace draconico",
+       "en": "Dragon Companion"
+      }
+     }
+    ],
+    "spells": {
+     "3": [
+      "SPL068",
+      "SPL025",
+      "SPL014",
+      "SPL120"
+     ],
+     "5": [
+      "SPL166",
+      "SPL179"
+     ],
+     "7": [
+      "SPL203",
+      "SPL183"
+     ],
+     "9": [
+      "SPL229",
+      "SPL257"
+     ]
+    }
+   },
+   "text": {
+    "it": "**Lasciati inebriare dalla magia dei draghi**\n\nLa magia innata dello stregone proviene dal dono di un drago. Potrebbe averla ereditata da un drago antico che, prossimo alla morte, ha conferito il proprio potere magico a lui o a un suo antenato, o magari l'ha assorbito da un luogo pregno di energia draconica o da uno dei tesori di queste creature. Oppure uno dei suoi antenati era un drago.\n\n**Livello 3: Resilienza draconica**\n\nLa magia nel corpo dello stregone fa sì che il suo corpo mostri i tratti fisici del proprio dono draconico. I punti ferita massimi del personaggio salgono di 3 e aumentano di nuovo di 1 ogni volta che acquisisce un livello da stregone.\n\nInoltre, alcune parti del suo corpo sono ricoperte da scaglie di drago. Se non indossa armatura, la Classe Armatura base corrisponde a 10 più i modificatori di Destrezza e Carisma.\n\n**Livello 3: Incantesimi draconici**\n\nQuando lo stregone raggiunge un livello specificato nella tabella Incantesimi draconici, gli incantesimi lì elencati sono considerati come preparati.\n\n**Incantesimi draconici**\n\n| **Livello da stregone** | **Incantesimi** |\n| --- | --- |\n| 3 | Alterare se stesso, globo cromatico, comando, soffio del drago |\n| 5 | Paura, volare |\n| 7 | Occhio arcano, charme sui mostri |\n| 9 | Conoscenza delle leggende, richiama drago |\n\n**Livello 6: Affinità elementale**\n\nGrazie alla sua magia draconica, lo stregone ha affinità con un tipo di danno associato ai draghi e può sceglierne uno fra quelli seguenti: acido, freddo, fulmine, fuoco o veleno.\n\nLo stregone è dotato di resistenza al tipo di danno selezionato e, quando lancia un incantesimo di quell'elemento, può aggiungere il proprio modificatore di Carisma a un tiro per i danni per quell'incantesimo.\n\n**Livello 14: Ali di drago**\n\nCome azione bonus, lo stregone può far apparire delle ali draconiche sulla sua schiena per 1 ora o finché non le fa scomparire (nessuna azione richiesta). Per tutta la durata dell'abilità, il personaggio ha velocità di volo di 18 metri.\n\nDopo aver usato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo; può ignorare questo limite spendendo 3 punti stregoneria (nessuna azione richiesta).\n\n**Livello 18: Seguace draconico**\n\nLo stregone può lanciare richiama drago senza usare una componente materiale. Inoltre, può anche lanciarlo una volta senza consumare uno slot incantesimo e recupera l'abilità di lanciarlo in questo modo dopo aver completato un riposo lungo.\n\nOgni volta che lo stregone lancia l'incantesimo, può modificarlo in modo che non richieda concentrazione. Così facendo, per quel lancio la durata dell'incantesimo diventa di 1 minuto.",
+    "en": "**Breathe the Magic of Dragons**\n\nYour innate magic comes from the gift of a dragon. Perhaps an ancient dragon facing death bequeathed some of its magical power to you or your ancestor. You might have absorbed magic from a site infused with dragons’ power. Or perhaps you handled a treasure taken from a dragon’s hoard that was steeped in draconic power. Or you might have a dragon for an ancestor.\n\n**Level 3: Draconic Resilience**\n\nThe magic in your body manifests physical traits of your draconic gift. Your Hit Point maximum increases by 3, and it increases by 1 whenever you gain another Sorcerer level.\n\nParts of you are also covered by dragon-like scales. While you aren’t wearing armor, your base Armor Class equals 10 plus your Dexterity and Charisma modifiers.\n\n**Level 3: Draconic Spells**\n\nWhen you reach a Sorcerer level specified in the Draconic Spells table, you thereafter always have the listed spells prepared.\n\n**Draconic Spells**\n\n| **Sorcerer Level** | **Spells** |\n| --- | --- |\n| 3 | Alter Self, Chromatic Orb, Command, Dragon’s Breath |\n| 5 | Fear, Fly |\n| 7 | Arcane Eye, Charm Monster |\n| 9 | Legend Lore, Summon Dragon |\n\n**Level 6: Elemental Affinity**\n\nYour draconic magic has an affinity with a damage type associated with dragons. Choose one of those types: Acid, Cold, Fire, Lightning, or Poison.\n\nYou have Resistance to that damage type, and when you cast a spell that deals damage of that type, you can add your Charisma modifier to one damage roll of that spell.\n\n**Level 14: Dragon Wings**\n\nAs a Bonus Action, you can cause draconic wings to appear on your back. The wings last for 1 hour or until you dismiss them (no action required). For the duration, you have a Fly Speed of 60 feet.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you spend 3 Sorcery Points (no action required) to restore your use of it.\n\n**Level 18: Dragon Companion**\n\nYou can cast Summon Dragon without a Material component. You can also cast it once without a spell slot, and you regain the ability to cast it in this way when you finish a Long Rest.\n\nWhenever you start casting the spell, you can modify it so that it doesn’t require Concentration. If you do so, the spell’s duration becomes 1 minute for that casting."
+   },
+   "links": [
+    "CLS011",
+    "SPL068",
+    "SPL025",
+    "SPL014",
+    "SPL120",
+    "SPL166",
+    "SPL179",
+    "SPL203",
+    "SPL183",
+    "SPL229",
+    "SPL257"
+   ]
+  },
+  {
+   "id": "SCL012",
+   "slug": "subclass.fiend_patron",
+   "type": "subclass",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Patrono immondo",
+    "en": "Fiend Patron"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "class": "CLS012",
+    "features": [
+     {
+      "code": "darkOnesBlessing",
+      "level": 3,
+      "name": {
+       "it": "Benedizione dell'oscuro",
+       "en": "Dark One’s Blessing"
+      }
+     },
+     {
+      "code": "fiendSpells",
+      "level": 3,
+      "name": {
+       "it": "Incantesimi immondi",
+       "en": "Fiend Spells"
+      }
+     },
+     {
+      "code": "darkOnesOwnLuck",
+      "level": 6,
+      "name": {
+       "it": "Fortuna dell'Oscuro",
+       "en": "Dark One’s Own Luck"
+      }
+     },
+     {
+      "code": "fiendishResilience",
+      "level": 10,
+      "name": {
+       "it": "Resilienza immonda",
+       "en": "Fiendish Resilience"
+      }
+     },
+     {
+      "code": "hurlThroughHell",
+      "level": 14,
+      "name": {
+       "it": "Scagliare all'Inferno",
+       "en": "Hurl Through Hell"
+      }
+     }
+    ],
+    "spells": {
+     "3": [
+      "SPL035",
+      "SPL014",
+      "SPL107",
+      "SPL121"
+     ],
+     "5": [
+      "SPL162",
+      "SPL161"
+     ],
+     "7": [
+      "SPL214",
+      "SPL202"
+     ],
+     "9": [
+      "SPL232",
+      "SPL251"
+     ]
+    }
+   },
+   "text": {
+    "it": "**Stringi un patto con i Piani Inferiori**\n\nGrazie al patto stretto, il warlock attinge i suoi poteri dai Piani Inferiori, ovvero i regni della perdizione. Potrebbe aver stipulato un accordo con un signore dei demoni, un arcidiavolo o un altro immondo particolarmente potente. Il patrono ha obiettivi malvagi, come la corruzione o la distruzione di tutto (incluso il warlock stesso) e il percorso del personaggio sarà plasmato dalla misura in cui si batterà per sabotarli.\n\n**Livello 3: Benedizione dell'oscuro**\n\nQuando il personaggio fa scendere un nemico a 0 punti ferita, ottiene una quantità di punti ferita temporanei pari al modificatore di Carisma più il proprio livello da warlock (minimo 1 punto ferita temporaneo). Questo beneficio viene ottenuto anche nel caso in cui un nemico entro 3 metri dal warlock sia ridotto a 0 punti ferita da qualcun altro.\n\n**Livello 3: Incantesimi immondi**\n\nLa magia del patrono consente al warlock di avere sempre pronti determinati incantesimi. Una volta raggiunto un livello specificato nella tabella Incantesimi immondi, gli incantesimi lì elencati saranno sempre considerati come preparati.\n\n**Incantesimi immondi**\n\n| **Livello da warlock** | **Incantesimi** |\n| --- | --- |\n| 3 | Comando, mani brucianti, raggio rovente, suggestione |\n| 5 | Nube maleodorante, palla di fuoco |\n| 7 | Muro di fuoco, scudo di fuoco |\n| 9 | Costrizione, piaga degli insetti |\n\n**Livello 6: Fortuna dell'Oscuro**\n\nIl warlock può appellarsi al proprio patrono immondo per alterare il fato in suo favore. Quando effettua una prova di caratteristica o un tiro salvezza, può utilizzare questo privilegio per aggiungere 1d10 al suo tiro. Può farlo dopo avere visto il tiro, ma prima che qualsiasi effetto del tiro sia applicato.\n\nQuesto privilegio è utilizzabile un numero di volte pari al modificatore di Carisma del personaggio (minimo una volta), ma non più di una volta per ogni tiro. Tutti gli utilizzi spesi vengono recuperati quando il personaggio completa un riposo lungo.\n\n**Livello 10: Resilienza immonda**\n\nOgni volta che il personaggio completa un riposo breve o lungo, è possibile scegliere un tipo di danno (tranne forza). Così facendo, ottiene resistenza a quel tipo di danno finché non ne sceglie uno diverso tramite questo privilegio.\n\n**Livello 14: Scagliare all'Inferno**\n\nUna volta per turno, quando il warlock colpisce una creatura con un tiro per colpire, può tentare di trasferire istantaneamente il bersaglio nei Piani Inferiori. Quest'ultimo deve superare un tiro salvezza su Carisma contro la CD del tiro salvezza sull'incantesimo del personaggio, altrimenti scomparirà e piomberà in un luogo raccapricciante. Se il bersaglio non è un immondo, subisce 8d10 danni psichici ed è incapacitato fino alla fine del turno successivo del personaggio, quando tornerà nello spazio precedentemente occupato o in quello libero più vicino.\n\nDopo aver usato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo; può ignorare questo limite spendendo uno slot incantesimo della Magia del patto (nessuna azione richiesta).",
+    "en": "**Make a Deal with the Lower Planes**\n\nYour pact draws on the Lower Planes, the realms of perdition. You might forge a bargain with a demon lord, an archdevil, or another fiend that is especially mighty. That patron’s aims are evil—the corruption or destruction of all things, ultimately including you—and your path is defined by the extent to which you strive against those aims.\n\n**Level 3: Dark One’s Blessing**\n\nWhen you reduce an enemy to 0 Hit Points, you gain Temporary Hit Points equal to your Charisma modifier plus your Warlock level (minimum of 1 Temporary Hit Point). You also gain this benefit if someone else reduces an enemy within 10 feet of you to 0 Hit Points.\n\n**Level 3: Fiend Spells**\n\nThe magic of your patron ensures you always have certain spells ready; when you reach a Warlock level specified in the Fiend Spells table, you thereafter always have the listed spells prepared.\n\n**Fiend Spells**\n\n| **Warlock Level** | **Spells** |\n| --- | --- |\n| 3 | Burning Hands, Command, Scorching Ray, Suggestion |\n| 5 | Fireball, Stinking Cloud |\n| 7 | Fire Shield, Wall of Fire |\n| 9 | Geas, Insect Plague |\n\n**Level 6: Dark One’s Own Luck**\n\nYou can call on your fiendish patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add 1d10 to your roll. You can do so after seeing the roll but before any of the roll’s effects occur.\n\nYou can use this feature a number of times equal to your Charisma modifier (minimum of once), but you can use it no more than once per roll. You regain all expended uses when you finish a Long Rest.\n\n**Level 10: Fiendish Resilience**\n\nChoose one damage type, other than Force, whenever you finish a Short or Long Rest. You have Resistance to that damage type until you choose a different one with this feature.\n\n**Level 14: Hurl Through Hell**\n\nOnce per turn when you hit a creature with an attack roll, you can try to instantly transport the target through the Lower Planes. The target must succeed on a Charisma saving throw against your spell save DC, or the target disappears and hurtles through a nightmare landscape. The target takes 8d10 Psychic damage if it isn’t a Fiend, and it has the Incapacitated condition until the end of your next turn, when it returns to the space it previously occupied or the nearest unoccupied space.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you expend a Pact Magic spell slot (no action required) to restore your use of it."
+   },
+   "links": [
+    "CLS012",
+    "SPL035",
+    "SPL014",
+    "SPL107",
+    "SPL121",
+    "SPL162",
+    "SPL161",
+    "SPL214",
+    "SPL202",
+    "SPL232",
+    "SPL251"
    ]
   }
  ]

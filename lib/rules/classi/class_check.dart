@@ -75,6 +75,27 @@ List<String> _choiceProblems(Object? choices, Map<String, int> featureLevels, Se
   return p;
 }
 
+/// Problemi delle scelte (anche delle sottoclassi): [featureLevels] = primo livello di ogni privilegio.
+List<String> classChoiceProblems(Object? choices, Map<String, int> featureLevels, [Set<String> columns = const {}]) =>
+    _choiceProblems(choices, featureLevels, columns);
+
+/// Problemi dei privilegi (codice, livello 1-20, nomi IT/EN); riempie [firstLevel] col primo livello di ciascuno.
+List<String> classFeatureProblems(Object? features, Map<String, int> firstLevel) {
+  if (features is! List || features.isEmpty) return ['features mancante'];
+  final p = <String>[];
+  for (final f in features) {
+    if (f is! Map || f['code'] is! String || !_code.hasMatch(f['code'] as String) || f['level'] is! int || !_names(f['name'])) {
+      p.add('privilegio non valido: $f');
+      continue;
+    }
+    final l = f['level'] as int;
+    if (l < 1 || l > 20) p.add('privilegio ${f['code']}: level fuori da 1-20');
+    final code = f['code'] as String;
+    if (!firstLevel.containsKey(code) || firstLevel[code]! > l) firstLevel[code] = l;
+  }
+  return p;
+}
+
 /// Problemi dei dati (vuoto = validi).
 List<String> classProblems(Map<String, Object?> d) {
   final p = <String>[];
@@ -92,22 +113,11 @@ List<String> classProblems(Map<String, Object?> d) {
   if (d['armor'] is! List || (d['armor'] as List).any((a) => !_armor.contains(a))) p.add('armor non valido');
   if (d['equipment'] is! Map || !(d['equipment'] as Map).containsKey('a')) p.add('equipment non valido');
   if (d['subclassLevel'] != 3) p.add('subclassLevel: nel 2024 è sempre 3 (REG024)');
-  final features = d['features'];
-  if (features is! List || features.isEmpty) return p..add('features mancante');
-  final levels = <int>{};
   final firstLevel = <String, int>{};
-  for (final f in features) {
-    if (f is! Map || f['code'] is! String || !_code.hasMatch(f['code'] as String) || f['level'] is! int || !_names(f['name'])) {
-      p.add('privilegio non valido: $f');
-      continue;
-    }
-    final l = f['level'] as int;
-    if (l < 1 || l > 20) p.add('privilegio ${f['code']}: level fuori da 1-20');
-    levels.add(l);
-    final code = f['code'] as String;
-    if (!firstLevel.containsKey(code) || firstLevel[code]! > l) firstLevel[code] = l;
-  }
-  if (!levels.contains(1)) p.add('nessun privilegio al 1° livello');
+  final featureProblems = classFeatureProblems(d['features'], firstLevel);
+  p.addAll(featureProblems);
+  if (featureProblems.contains('features mancante')) return p;
+  if (!firstLevel.containsValue(1)) p.add('nessun privilegio al 1° livello');
   for (final c in (d['columns'] as List?) ?? const []) {
     if (c is! Map || c['code'] is! String || !_names(c['name']) || !_twenty(c['values'])) p.add('colonna non valida: ${c is Map ? c['code'] : c}');
   }

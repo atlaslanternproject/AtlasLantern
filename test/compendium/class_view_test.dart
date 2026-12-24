@@ -33,10 +33,26 @@ CompendiumData _data() {
 void main() {
   final data = _data();
   final classes = data.byId.values.where((e) => e.type == classType).toList()..sort((a, b) => a.id.compareTo(b.id));
+  final subclasses = data.byId.values.where((e) => e.type == subclassType).toList()..sort((a, b) => a.id.compareTo(b.id));
 
-  test('classi tutte da approvare: utenti e ospiti vedono "Classi: In arrivo"', () {
-    expect(classes, isNotEmpty);
-    expect(classes.where((e) => e.isApproved), isEmpty);
+  test('classi e sottoclassi tutte da approvare: utenti e ospiti vedono "Classi: In arrivo"', () {
+    expect(classes, hasLength(12));
+    expect(subclasses, hasLength(12));
+    expect([...classes, ...subclasses].where((e) => e.isApproved), isEmpty);
+  });
+
+  test('sottoclasse: classe, privilegi per livello e incantesimi con i nomi del compendio', () async {
+    final l10n = await AppLocalizations.delegate.load(const Locale('it'));
+    Map<String, String> facts(String id) => {
+          for (final (k, v) in entryFacts(l10n, data.byId[id]!, AtlasFormats(const RegionalSettings(), 'it'), nameOf: entryNamesIn(data.byId.values, 'it'))) k: v,
+        };
+    final life = facts('SCL003');
+    expect(life['Classe'], 'Chierico');
+    expect(life['Privilegi al 3° livello'], contains('Discepolo della vita'));
+    expect(life['Incantesimi sempre preparati'], startsWith('3° livello: '));
+    expect(life['Incantesimi sempre preparati'], isNot(contains('SPL')));
+    expect(facts('SCL004')['Terra arida'], contains('9° livello: '));
+    expect(facts('SCL010')['Preda del cacciatore (3° livello)'], 'uno a scelta tra Sterminatore di colossi / Devastatore dell\'orda');
   });
 
   test('ogni classe ha la sua icona CLS, scura e chiara', () {
@@ -135,6 +151,26 @@ void main() {
             await t.pump();
             expect(t.takeException(), isNull, reason: '${e.id}: errore o testo fuori dallo schermo');
             expect(find.byType(ClassLevelTable), findsOneWidget, reason: e.id);
+          }
+          for (final e in subclasses) {
+            await t.pumpWidget(ProviderScope(
+              overrides: [compendiumProvider.overrideWith((ref) async => data), preferencesUidProvider.overrideWithValue(null)],
+              child: MaterialApp(
+                theme: buildAppTheme(light: light),
+                locale: Locale(lang),
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                builder: (context, child) => MediaQuery(
+                  data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
+                  child: child!,
+                ),
+                home: Scaffold(
+                  body: SingleChildScrollView(child: EntryView(entry: e, nameOf: entryNamesIn(data.byId.values, lang))),
+                ),
+              ),
+            ));
+            await t.pump();
+            expect(t.takeException(), isNull, reason: '${e.id}: errore o testo fuori dallo schermo');
           }
         });
       }

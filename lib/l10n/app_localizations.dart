@@ -7006,6 +7006,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{counts}, chosen from: {list}'**
   String compClassChoiceCounts(String counts, String list);
+
+  /// No description provided for @compSubclassFeaturesAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} features'**
+  String compSubclassFeaturesAt(int level);
+
+  /// No description provided for @compSubclassSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Always-prepared spells'**
+  String get compSubclassSpells;
+
+  /// No description provided for @compSubclassSpellLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'level {level}: {spells}'**
+  String compSubclassSpellLevel(int level, String spells);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

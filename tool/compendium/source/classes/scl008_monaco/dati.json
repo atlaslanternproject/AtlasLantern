@@ -1,0 +1,46 @@
+{
+ "id": "SCL008",
+ "slug": "subclass.warrior_of_the_open_hand",
+ "type": "subclass",
+ "source": "srd52",
+ "data": {
+  "class": "CLS008",
+  "features": [
+   {
+    "code": "openHandTechnique",
+    "level": 3,
+    "name": {
+     "it": "Tecnica della mano aperta",
+     "en": "Open Hand Technique"
+    }
+   },
+   {
+    "code": "wholenessOfBody",
+    "level": 6,
+    "name": {
+     "it": "Integrità del corpo",
+     "en": "Wholeness of Body"
+    }
+   },
+   {
+    "code": "fleetStep",
+    "level": 11,
+    "name": {
+     "it": "Passo lesto",
+     "en": "Fleet Step"
+    }
+   },
+   {
+    "code": "quiveringPalm",
+    "level": 17,
+    "name": {
+     "it": "Palmo tremante",
+     "en": "Quivering Palm"
+    }
+   }
+  ]
+ },
+ "links": [
+  "CLS008"
+ ]
+}

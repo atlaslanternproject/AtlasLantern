@@ -1,0 +1,172 @@
+{
+ "id": "SCL004",
+ "slug": "subclass.circle_of_the_land",
+ "type": "subclass",
+ "source": "srd52",
+ "data": {
+  "class": "CLS004",
+  "features": [
+   {
+    "code": "circleOfTheLandSpells",
+    "level": 3,
+    "name": {
+     "it": "Incantesimi del Circolo della Terra",
+     "en": "Circle of the Land Spells"
+    }
+   },
+   {
+    "code": "landsAid",
+    "level": 3,
+    "name": {
+     "it": "Ausilio dalla terra",
+     "en": "Land’s Aid"
+    }
+   },
+   {
+    "code": "naturalRecovery",
+    "level": 6,
+    "name": {
+     "it": "Recupero naturale",
+     "en": "Natural Recovery"
+    }
+   },
+   {
+    "code": "naturesWard",
+    "level": 10,
+    "name": {
+     "it": "Interdizione della Natura",
+     "en": "Nature’s Ward"
+    }
+   },
+   {
+    "code": "naturesSanctuary",
+    "level": 14,
+    "name": {
+     "it": "Rifugio della Natura",
+     "en": "Nature’s Sanctuary"
+    }
+   }
+  ],
+  "spellOptions": [
+   {
+    "code": "arid",
+    "name": {
+     "it": "Terra arida",
+     "en": "Arid Land"
+    },
+    "spells": {
+     "3": [
+      "SPL118",
+      "SPL035",
+      "CAN005"
+     ],
+     "5": [
+      "SPL162"
+     ],
+     "7": [
+      "SPL195"
+     ],
+     "9": [
+      "SPL247"
+     ]
+    }
+   },
+   {
+    "code": "polar",
+    "name": {
+     "it": "Terra polare",
+     "en": "Polar Land"
+    },
+    "spells": {
+     "3": [
+      "SPL037",
+      "SPL074",
+      "CAN022"
+     ],
+     "5": [
+      "SPL175"
+     ],
+     "7": [
+      "SPL218"
+     ],
+     "9": [
+      "SPL228"
+     ]
+    }
+   },
+   {
+    "code": "temperate",
+    "name": {
+     "it": "Terra temperata",
+     "en": "Temperate Land"
+    },
+    "spells": {
+     "3": [
+      "SPL099",
+      "CAN032",
+      "SPL058"
+     ],
+     "5": [
+      "SPL148"
+     ],
+     "7": [
+      "SPL199"
+     ],
+     "9": [
+      "SPL267"
+     ]
+    }
+   },
+   {
+    "code": "tropical",
+    "name": {
+     "it": "Terra tropicale",
+     "en": "Tropical Land"
+    },
+    "spells": {
+     "3": [
+      "CAN009",
+      "SPL049",
+      "SPL108"
+     ],
+     "5": [
+      "SPL161"
+     ],
+     "7": [
+      "SPL201"
+     ],
+     "9": [
+      "SPL251"
+     ]
+    }
+   }
+  ]
+ },
+ "links": [
+  "CLS004",
+  "SPL118",
+  "SPL035",
+  "CAN005",
+  "SPL162",
+  "SPL195",
+  "SPL247",
+  "SPL037",
+  "SPL074",
+  "CAN022",
+  "SPL175",
+  "SPL218",
+  "SPL228",
+  "SPL099",
+  "CAN032",
+  "SPL058",
+  "SPL148",
+  "SPL199",
+  "SPL267",
+  "CAN009",
+  "SPL049",
+  "SPL108",
+  "SPL161",
+  "SPL201",
+  "SPL251"
+ ]
+}

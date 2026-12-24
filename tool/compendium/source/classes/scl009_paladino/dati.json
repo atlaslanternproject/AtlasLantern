@@ -1,0 +1,86 @@
+{
+ "id": "SCL009",
+ "slug": "subclass.oath_of_devotion",
+ "type": "subclass",
+ "source": "srd52",
+ "data": {
+  "class": "CLS009",
+  "features": [
+   {
+    "code": "oathOfDevotionSpells",
+    "level": 3,
+    "name": {
+     "it": "Incantesimi del Giuramento di devozione",
+     "en": "Oath of Devotion Spells"
+    }
+   },
+   {
+    "code": "sacredWeapon",
+    "level": 3,
+    "name": {
+     "it": "Arma consacrata",
+     "en": "Sacred Weapon"
+    }
+   },
+   {
+    "code": "auraOfDevotion",
+    "level": 7,
+    "name": {
+     "it": "Aura di devozione",
+     "en": "Aura of Devotion"
+    }
+   },
+   {
+    "code": "smiteOfProtection",
+    "level": 15,
+    "name": {
+     "it": "Punizione protettiva",
+     "en": "Smite of Protection"
+    }
+   },
+   {
+    "code": "holyNimbus",
+    "level": 20,
+    "name": {
+     "it": "Nube sacra",
+     "en": "Holy Nimbus"
+    }
+   }
+  ],
+  "spells": {
+   "3": [
+    "SPL042",
+    "SPL056"
+   ],
+   "5": [
+    "SPL066",
+    "SPL127"
+   ],
+   "9": [
+    "SPL144",
+    "SPL140"
+   ],
+   "13": [
+    "SPL199",
+    "SPL194"
+   ],
+   "17": [
+    "SPL226",
+    "SPL225"
+   ]
+  }
+ },
+ "links": [
+  "CLS009",
+  "SPL042",
+  "SPL056",
+  "SPL066",
+  "SPL127",
+  "SPL144",
+  "SPL140",
+  "SPL199",
+  "SPL194",
+  "SPL226",
+  "SPL225"
+ ]
+}
