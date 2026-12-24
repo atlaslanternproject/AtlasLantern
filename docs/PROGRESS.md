@@ -2042,6 +2042,7 @@ Valutazione: esiste già tutto (script del compendio `--reviews-in`, campo `trig
 - Utenti e ospiti, anche senza rete, vedono le 9 specie, 143 regole e i pulsanti "Tira danni"/"Tira cura".
 - DA-CONFERMARE 46 e 47: confermate. Refusi dell'SRD italiano e tabelle restano come sono; righe sul 2014 DA VERIFICARE.
 - **Passo futuro: tabelle vere nel compendio.** Oggi le tabelle (Antenati draconici, Lignaggi elfici, Retaggi immondi, tabelle degli incantesimi come Presagio) sono righe con "|". Un disegno di tabella unico per tutto il compendio, in un modulo condiviso, da fare in una tappa a parte.
+- Pubblicata su Hosting il 24/12/2026: prova in Chrome senza rete 29/29, controllo del sito vero da ospite 26 OK, 0 NO (9 specie, 80 dati di tiro, REG056–064 approvati, 143 regole).
 
 ## Prove da fare (v0.91.1 e v0.92.0, modalità sviluppatore accesa)
 1. Raggio rovente allo slot 2: tre caselle "Dardo o raggio 1, 2, 3"; tocca solo la 2 → nel risultato solo quel raggio ha "critico" e il doppio dei dadi.
