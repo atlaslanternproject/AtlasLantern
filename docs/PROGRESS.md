@@ -1943,3 +1943,17 @@ Scelte del proprietario: 1A ("Tira dalla carta" subito), 2B (solo incantesimi co
   - Mano arcana: dadi in più a certe condizioni; danni che cambiano secondo i casi; più tiri salvezza diversi; tiro per colpire e tiro salvezza insieme.
   - Anche i 6 con tipo di danno a scelta (Stregoneria esplosiva, Globo cromatico, Soffio del drago, Glifo di interdizione, Proibizione, Evoca elementale) e quelli con dadi che non sono danni o cure (es. Benedizione, Intermittenza).
 - **Dubbi**: DA-CONFERMARE 45 (Nube mortale IT/EN, "onSave: none", danni nei turni, critico con più raggi, Tocco del vampiro, righe in più nel testo italiano di Tocco gelido, 2014 da verificare).
+- **Controlli**: `flutter analyze` pulito, `flutter test` 778 superati (Lucien compresa), compendio `--check` superato, `git diff --check` pulito.
+- **Pubblicate su Hosting** il 24/12/2026 la v0.90.0 (dopo "Tira dalla carta") e la v0.91.0 (dopo i lotti), ognuna dopo la prova in Chrome (27/27 + 7). Controllo sul sito vero 25/25 per entrambe:
+  - da ospite 339 incantesimi, 182 oggetti, 134 regole, 17 talenti, 4 background;
+  - nei pacchetti pubblicati solo voci `srd52` (nessun contenuto privato); senza rete tutto a posto.
+  - Novità senza fumetto di Lucien: le funzioni nuove per ora si vedono solo in modalità sviluppatore.
+- **Prove da fare** (modalità sviluppatore accesa):
+  1. Biblioteca > Incantesimi > Palla di fuoco: in fondo "Tira dalla carta" con "Dati da approvare". Slot 5 → "Tira danni": 10 dadi, la metà per il tiro salvezza riuscito, "non si applica a nessuno".
+  2. Dardo di fuoco: livello del personaggio 5 → 2 dadi; con "Colpo critico" acceso → 4 dadi.
+  3. Cura ferite: "Tira cura" senza modificatore → avviso; scrivi 3 → il risultato mostra "+ 3 mod.".
+  4. Dardo incantato allo slot 3: 5 dardi, ognuno 1d4 + 1, e il totale.
+  5. Modalità sviluppatore spenta (o da ospite): nessun pulsante di tiro; gli incantesimi ci sono tutti (339).
+  6. Revisione: tipo "Dati di tiro", filtro Lotto 1 → 10 voci. Apri "Palla di fuoco": dati in parole e, sotto, il testo dell'incantesimo.
+  7. Regole: cerca "REG058" (concentrazione, CD massima 30), da approvare.
+  8. In modalità aereo: "Tira danni" funziona lo stesso.
