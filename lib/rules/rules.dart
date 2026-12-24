@@ -3,6 +3,7 @@
 // fondamenta codificate: caratteristiche/ast.dart, abl.dart, danni/dmg.dart,
 // monete/mon.dart, condizioni/cnd.dart; incantesimi/ = REG056-059 dal 24/12/2026;
 // specie/ = REG060-064 e lo schema dei dati delle specie dal 24/12/2026.
+// classi/ = REG066-067 e lo schema dei dati delle classi dal 24/12/2026 (REG065 in punti_ferita/).
 // Il resto dell'app importa solo questo file.
 export 'base/explain.dart';
 export 'base/rule_catalog.dart';
@@ -17,6 +18,9 @@ export 'caratteristiche/reg027_quattro_d6.dart';
 export 'caratteristiche/reg028_acquisto_punti.dart';
 export 'carico/reg031_carico.dart';
 export 'carico/reg032_contenitori.dart';
+export 'classi/class_data.dart';
+export 'classi/reg066_privilegi_livello.dart';
+export 'classi/reg067_incantesimi_classe.dart';
 export 'condizioni/cnd.dart';
 export 'condizioni/reg013_effetti_condizioni.dart';
 export 'condizioni/reg014_condizioni_tiri_d20.dart';
@@ -59,6 +63,7 @@ export 'origini/reg054_aumenti_background.dart';
 export 'origini/reg055_equipaggiamento_background.dart';
 export 'punti_ferita/reg019_punti_ferita.dart';
 export 'punti_ferita/reg020_tiri_contro_morte.dart';
+export 'punti_ferita/reg065_punti_ferita_livello.dart';
 export 'riposo/reg021_riposo_breve.dart';
 export 'riposo/reg022_riposo_lungo.dart';
 export 'scheda/reg023_livelli_talenti.dart';

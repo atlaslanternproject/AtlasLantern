@@ -2738,7 +2738,7 @@ abstract class AppLocalizations {
   /// No description provided for @compTypeName.
   ///
   /// In en, this message translates to:
-  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} feat{Feat} background{Background} spell_action{Roll data} species{Species} other{{type}}}'**
+  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} feat{Feat} background{Background} spell_action{Roll data} species{Species} class{Class} subclass{Subclass} other{{type}}}'**
   String compTypeName(String type);
 
   /// No description provided for @ruleAbilityName.
@@ -6754,6 +6754,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'If the columns don\'t fit, the table scrolls sideways inside itself: drag it with your finger, the first column stays fixed. If it\'s still not readable (narrow screen or very large text), each row becomes a box with \"header: value\". Screen readers read every cell with its header.'**
   String get faqA62;
+
+  /// No description provided for @compClassHitDie.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit Point Die'**
+  String get compClassHitDie;
+
+  /// No description provided for @compClassHpFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit Points at Level 1'**
+  String get compClassHpFirst;
+
+  /// No description provided for @compClassHpFirstValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{max} + Constitution modifier'**
+  String compClassHpFirstValue(int max);
+
+  /// No description provided for @compClassHpNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit Points per Level after 1'**
+  String get compClassHpNext;
+
+  /// No description provided for @compClassHpNextValue.
+  ///
+  /// In en, this message translates to:
+  /// **'1d{die} (or {fixed}) + Constitution modifier'**
+  String compClassHpNextValue(int die, int fixed);
+
+  /// No description provided for @compClassPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary Ability'**
+  String get compClassPrimary;
+
+  /// No description provided for @compClassSaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving Throw Proficiencies'**
+  String get compClassSaves;
+
+  /// No description provided for @compClassAnd.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get compClassAnd;
+
+  /// No description provided for @compClassOr.
+  ///
+  /// In en, this message translates to:
+  /// **' or '**
+  String get compClassOr;
+
+  /// No description provided for @compClassSkillChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose {count}: {list}'**
+  String compClassSkillChoice(int count, String list);
+
+  /// No description provided for @compClassSkillAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose any {count} skills'**
+  String compClassSkillAny(int count);
+
+  /// No description provided for @compClassWeapons.
+  ///
+  /// In en, this message translates to:
+  /// **'Weapon Proficiencies'**
+  String get compClassWeapons;
+
+  /// No description provided for @compClassWeapon.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, simple{simple weapons} martial{martial weapons} martialFinesseOrLight{martial weapons that have the Finesse or Light property} martialLight{martial weapons that have the Light property} other{{kind}}}'**
+  String compClassWeapon(String kind);
+
+  /// No description provided for @compClassArmorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Armor Training'**
+  String get compClassArmorLabel;
+
+  /// No description provided for @compClassArmor.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, light{light armor} medium{medium armor} heavy{heavy armor} shields{shields} other{{kind}}}'**
+  String compClassArmor(String kind);
+
+  /// No description provided for @compClassNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get compClassNone;
+
+  /// No description provided for @compClassToolKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, instrument{Musical Instruments} artisan{Artisan\'s Tools} other{{kind}}}'**
+  String compClassToolKind(String kind);
+
+  /// No description provided for @compClassToolChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose {count}: {kinds}'**
+  String compClassToolChoice(int count, String kinds);
+
+  /// No description provided for @compClassFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'{item} ({kind, select, druidic{Druidic Focus} arcane{Arcane Focus} other{{kind}}})'**
+  String compClassFocus(String item, String kind);
+
+  /// No description provided for @compClassSubclass.
+  ///
+  /// In en, this message translates to:
+  /// **'Subclass'**
+  String get compClassSubclass;
+
+  /// No description provided for @compClassSubclassAt.
+  ///
+  /// In en, this message translates to:
+  /// **'at level {level}'**
+  String compClassSubclassAt(int level);
+
+  /// No description provided for @compClassSpellAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'Spellcasting Ability'**
+  String get compClassSpellAbility;
+
+  /// No description provided for @compClassCaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Spellcaster'**
+  String get compClassCaster;
+
+  /// No description provided for @compClassCasterKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, full{spells up to level 9} half{spells up to level 5} pact{Pact Magic} other{{kind}}}'**
+  String compClassCasterKind(String kind);
+
+  /// No description provided for @compClassTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Class Table'**
+  String get compClassTable;
+
+  /// No description provided for @compClassLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get compClassLevel;
+
+  /// No description provided for @compClassPb.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficiency Bonus'**
+  String get compClassPb;
+
+  /// No description provided for @compClassFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Class Features'**
+  String get compClassFeatures;
+
+  /// No description provided for @compClassCantrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrips'**
+  String get compClassCantrips;
+
+  /// No description provided for @compClassPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared Spells'**
+  String get compClassPrepared;
+
+  /// No description provided for @compClassSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} Slots'**
+  String compClassSlot(int level);
+
+  /// No description provided for @compClassPactSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell Slots'**
+  String get compClassPactSlots;
+
+  /// No description provided for @compClassSlotLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Slot Level'**
+  String get compClassSlotLevel;
+
+  /// No description provided for @reviewClassFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get reviewClassFilter;
+
+  /// No description provided for @compClassChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'{feature} (level {level})'**
+  String compClassChoice(String feature, int level);
+
+  /// No description provided for @faqQ63.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are Classes \"Coming soon\" in the Library?'**
+  String get faqQ63;
+
+  /// No description provided for @faqA63.
+  ///
+  /// In en, this message translates to:
+  /// **'The classes are in the compendium but still have to be checked and approved one by one. Until then only reviewers see them, in Review. After that everyone sees them, guests and offline included.'**
+  String get faqA63;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

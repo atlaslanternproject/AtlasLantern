@@ -13,7 +13,7 @@ import '../domain/compendium_pack.dart';
 import 'pack_store.dart';
 
 /// Pacchetti pubblici inclusi nell'app (se se ne aggiunge uno: scriverlo qui).
-const List<String> bundledPacks = ['armor', 'backgrounds', 'conditions', 'feats', 'languages', 'objects', 'rules', 'species', 'spell_actions', 'spells', 'tools', 'weapons'];
+const List<String> bundledPacks = ['armor', 'backgrounds', 'classes', 'conditions', 'feats', 'languages', 'objects', 'rules', 'species', 'spell_actions', 'spells', 'tools', 'weapons'];
 
 /// Prefisso dei pacchetti privati salvati sul dispositivo ('privato.spells', …).
 const String privatePackPrefix = 'privato.';

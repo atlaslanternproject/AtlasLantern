@@ -1,0 +1,563 @@
+{
+ "id": "CLS003",
+ "slug": "class.cleric",
+ "type": "class",
+ "source": "srd52",
+ "data": {
+  "hitDie": 8,
+  "primary": {
+   "all": [
+    "AST005"
+   ]
+  },
+  "saves": [
+   "AST005",
+   "AST006"
+  ],
+  "skills": {
+   "count": 2,
+   "from": [
+    "ABL018",
+    "ABL010",
+    "ABL011",
+    "ABL014",
+    "ABL016"
+   ]
+  },
+  "weapons": [
+   "simple"
+  ],
+  "armor": [
+   "light",
+   "medium",
+   "shields"
+  ],
+  "equipment": {
+   "a": {
+    "items": [
+     {
+      "id": "ARM005",
+      "count": 1
+     },
+     {
+      "id": "ARM013",
+      "count": 1
+     },
+     {
+      "id": "WPN007",
+      "count": 1
+     },
+     {
+      "choose": [
+       "OBJ082",
+       "OBJ083",
+       "OBJ084"
+      ],
+      "count": 1
+     },
+     {
+      "id": "OBJ033",
+      "count": 1
+     }
+    ],
+    "gp": 7
+   },
+   "b": {
+    "items": [],
+    "gp": 110
+   }
+  },
+  "subclassLevel": 3,
+  "features": [
+   {
+    "code": "spellcasting",
+    "level": 1,
+    "name": {
+     "it": "Incantesimi",
+     "en": "Spellcasting"
+    }
+   },
+   {
+    "code": "divineOrder",
+    "level": 1,
+    "name": {
+     "it": "Ordine divino",
+     "en": "Divine Order"
+    }
+   },
+   {
+    "code": "channelDivinity",
+    "level": 2,
+    "name": {
+     "it": "Incanalare divinità",
+     "en": "Channel Divinity"
+    }
+   },
+   {
+    "code": "clericSubclass",
+    "level": 3,
+    "name": {
+     "it": "Sottoclasse del chierico",
+     "en": "Cleric Subclass"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 4,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "searUndead",
+    "level": 5,
+    "name": {
+     "it": "Bruciare i non morti",
+     "en": "Sear Undead"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 6,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "blessedStrikes",
+    "level": 7,
+    "name": {
+     "it": "Colpi benedetti",
+     "en": "Blessed Strikes"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 8,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "divineIntervention",
+    "level": 10,
+    "name": {
+     "it": "Intervento divino",
+     "en": "Divine Intervention"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 12,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "improvedBlessedStrikes",
+    "level": 14,
+    "name": {
+     "it": "Colpi benedetti migliorati",
+     "en": "Improved Blessed Strikes"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 16,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 17,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "epicBoon",
+    "level": 19,
+    "name": {
+     "it": "Dono epico",
+     "en": "Epic Boon"
+    }
+   },
+   {
+    "code": "greaterDivineIntervention",
+    "level": 20,
+    "name": {
+     "it": "Intervento divino",
+     "en": "Greater Divine Intervention"
+    }
+   }
+  ],
+  "columns": [
+   {
+    "code": "channelDivinity",
+    "name": {
+     "it": "Incanalare divinità",
+     "en": "Channel Divinity"
+    },
+    "values": [
+     null,
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4
+    ]
+   }
+  ],
+  "spellcasting": {
+   "ability": "AST005",
+   "kind": "full",
+   "cantrips": [
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "prepared": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    16,
+    17,
+    17,
+    18,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "slots": [
+    [
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     3,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     3,
+     2,
+     2,
+     1,
+     1
+    ]
+   ]
+  },
+  "choices": [
+   {
+    "feature": "divineOrder",
+    "level": 1,
+    "count": 1,
+    "options": [
+     {
+      "code": "protector",
+      "name": {
+       "it": "Protettore",
+       "en": "Protector"
+      }
+     },
+     {
+      "code": "thaumaturge",
+      "name": {
+       "it": "Taumaturgo",
+       "en": "Thaumaturge"
+      }
+     }
+    ]
+   },
+   {
+    "feature": "blessedStrikes",
+    "level": 7,
+    "count": 1,
+    "options": [
+     {
+      "code": "divineStrike",
+      "name": {
+       "it": "Colpo divino",
+       "en": "Divine Strike"
+      }
+     },
+     {
+      "code": "potentSpellcasting",
+      "name": {
+       "it": "Incantesimi potenti",
+       "en": "Potent Spellcasting"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "links": [
+  "AST005",
+  "AST006",
+  "ABL018",
+  "ABL010",
+  "ABL011",
+  "ABL014",
+  "ABL016",
+  "ARM005",
+  "ARM013",
+  "WPN007",
+  "OBJ082",
+  "OBJ083",
+  "OBJ084",
+  "OBJ033"
+ ]
+}

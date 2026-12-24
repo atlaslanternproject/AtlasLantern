@@ -2,6 +2,21 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.94.0",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Compendio: arrivano le prime 4 classi dell'SRD 5.2.1 (Barbaro, Bardo, Chierico, Druido), ancora da approvare: per ora si vedono solo in Revisione.",
+        "Scheda di una classe: Dado Vita, punti ferita, competenze, equipaggiamento con le voci collegate, scelte dei privilegi e la tabella dei livelli 1–20 con lo stesso componente delle altre tabelle.",
+        "Revisione: nuovo filtro Classe (la classe e le sue sottoclassi). Nuove regole REG065–067 (punti ferita per livello, privilegi, incantesimi della classe)."
+      ],
+      "en": [
+        "Compendium: the first 4 SRD 5.2.1 classes arrive (Barbarian, Bard, Cleric, Druid), still to be approved: for now they only show in Review.",
+        "Class page: Hit Point Die, hit points, proficiencies, equipment with linked entries, feature choices and the level 1–20 table with the same component as the other tables.",
+        "Review: new Class filter (the class and its subclasses). New rules REG065–067 (hit points per level, features, class spells)."
+      ]
+    },
+    {
       "version": "0.93.0",
       "date": "2026-12-24",
       "lucien": false,

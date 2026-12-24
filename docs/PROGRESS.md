@@ -2057,6 +2057,15 @@ Valutazione: non esisteva nessun componente per le tabelle (il testo si mostrava
 - Test: `test/core/atlas_table_test.dart`, `test/compendium/text_blocks_test.dart`, `test/compendium/entry_tables_test.dart` (le 13 voci con tabelle a 320 px con testo 100% e 200%, a 1280 px, scuro e chiaro, IT e EN). FAQ 62.
 - Pubblicata su Hosting il 24/12/2026: prova in Chrome senza rete 30/30, sito vero da ospite 27 OK, 0 NO. Foto dal sito vero in `risorse/verifica_q11/tabelle/` (Tiefling: scorrimento con prima colonna ferma sul telefono; Teletrasporto: riquadri sul telefono a 390 px; tabelle intere sul computer).
 
+## Classi, gruppo 1 (Barbaro, Bardo, Chierico, Druido) — branch `tappa-classi` — v0.94.0+134
+Valutazione: il tipo `class` esisteva solo come categoria vuota (CLS001); nuovo pacchetto `classes` e regole REG065–067 in `lib/rules/classi/` e `punti_ferita/`; equipaggiamento in parole estratto in un MODULO CONDIVISO con i background (`equipment_option_text.dart`, stesso risultato di prima); tabella dei livelli con il componente unico `AtlasTable`; filtro Classe in Revisione in un modulo nuovo (`review_chip_filter.dart`, usato anche dal filtro Lotto). Test nuovi su 20 livelli, scheda a 320 px/200%.
+- **Dati** (`tool/compendium/source/classes/`): Dado Vita, caratteristiche primarie, tiri salvezza, abilità, armi, armature, strumenti, equipaggiamento A/B con le voci che esistono già (senza copie), sottoclasse al 3°, privilegi 1–20 con i nomi IT/EN della tabella SRD, colonne (Ire, Dado bardico, Incanalare divinità, Forma selvatica), incantesimi (trucchetti, preparati, slot 1–9), scelte dei privilegi come dati (Colpo brutale, Ordine divino, Colpi benedetti, Ordine primordiale, Furia degli elementi).
+- **Regole**: REG065 punti ferita per livello, REG066 privilegi e colonne a un livello, REG067 trucchetti, preparati e slot. Tutte da approvare.
+- **Tabelle IT/EN controllate livello per livello** (privilegi, bonus di competenza, colonne, trucchetti, preparati, slot): numeri identici nelle 12 classi; unica differenza voluta il Movimento senza armatura del Monaco (piedi ↔ metri).
+- **Tutto "da approvare"**: utenti e ospiti vedono "Classi: In arrivo". Niente collegato ai personaggi.
+- **Solo testo** (non entrano nello schema, restano nel testo della voce): Forma selvatica (forme conosciute, regole durante il mutamento, tabella Forme bestiali), effetti dell'Ira, Difesa senza armatura, uso dell'Ispirazione bardica, Scacciare non morti e Scintilla divina, Intervento divino, Arcidruido.
+- Test: `test/rules/classi/` (dati su tutti i 20 livelli, REG066, REG067), `test/rules/punti_ferita/reg065_punti_ferita_livello_test.dart`, `test/compendium/class_view_test.dart`. FAQ 63.
+
 ## Prove da fare (v0.91.1 e v0.92.0, modalità sviluppatore accesa)
 1. Raggio rovente allo slot 2: tre caselle "Dardo o raggio 1, 2, 3"; tocca solo la 2 → nel risultato solo quel raggio ha "critico" e il doppio dei dadi.
 2. Sortilegio: c'è l'interruttore "Colpo critico" e funziona. Palla di fuoco e Dardo incantato non ce l'hanno.

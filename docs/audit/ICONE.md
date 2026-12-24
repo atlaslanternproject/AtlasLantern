@@ -189,3 +189,7 @@ Le 5 regole nuove (REG051–055, Biblioteca > Regole) usano il libro di sistema 
 Le 9 specie dell'SRD 5.2.1 usano le icone SPC che esistono già, scure e chiare (`items/` e `items_light/`), nell'ordine alfabetico italiano: SPC002 Dragonide, SPC003 Elfo, SPC004 Gnomo, SPC005 Goliath, SPC006 Halfling, SPC007 Nano, SPC008 Orco, SPC009 Tiefling, SPC010 Umano. Controllo nei test (`test/rules/specie/species_data_test.dart`).
 - **SPC001 (Aasimar)** non è nell'SRD: l'icona resta, ma nessuna voce pubblica la usa.
 - Le scelte interne (discendenze draconiche, lignaggi, retaggi, discendenze giganti) non sono voci a sé, quindi non servono icone. Nessuna icona creata.
+
+## L. Classi e sottoclassi (24/12/2026, branch `tappa-classi`)
+Le 12 classi dell'SRD 5.2.1 usano le icone CLS che esistono già, scure e chiare (`items/` e `items_light/`), nell'ordine alfabetico italiano: CLS001 Barbaro, CLS002 Bardo, CLS003 Chierico, CLS004 Druido, CLS005 Guerriero, CLS006 Ladro, CLS007 Mago, CLS008 Monaco, CLS009 Paladino, CLS010 Ranger, CLS011 Stregone, CLS012 Warlock. Controllo nei test (`test/compendium/class_view_test.dart`).
+- **MANCANO le icone dedicate delle 12 sottoclassi (SCL001–SCL012)**: per ora ognuna usa l'icona della sua classe (`entry_icon.dart`). Se vuoi icone proprie: un PNG scuro e uno chiaro per codice SCL, con lo stesso stile delle CLS.

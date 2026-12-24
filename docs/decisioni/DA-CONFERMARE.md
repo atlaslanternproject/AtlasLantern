@@ -802,3 +802,14 @@ Fatte come chiesto. Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la s
 3. **Scrutare**: le due tabelle non hanno un titolo nell'SRD: restano senza, con le loro intestazioni.
 4. **Scelta della vista**: scorrimento laterale solo con almeno 3 colonne e se la prima colonna occupa al massimo il 45% dello spazio; colonne che scorrono larghe al massimo 220 px (×grandezza del testo). Se vuoi altre soglie: `lib/core/widgets/tables/atlas_table_layout.dart`.
 5. **Spazi prima della punteggiatura** nei testi dell'SRD (es. "ristorare superiore ." e "Additional Effects :"): lasciati come sono, perché non sono struttura della tabella.
+
+### 49. Classi (24/12/2026, branch `tappa-classi`, dalla v0.94.0) — DA CONFERMARE
+Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice da annullare.
+1. **Codici**: CLS001–012 in ordine alfabetico italiano (come le icone che esistono già); sottoclassi con il prefisso **SCL**.
+2. **Nomi di privilegi, colonne e opzioni** stanno nei dati della voce (testo delle tabelle SRD IT/EN), non nei file di traduzione: sono testo SRD come i nomi delle voci. Le etichette della scheda (Dado Vita, Competenza nelle armi…) sono nei file di traduzione, con le parole dell'SRD italiano.
+3. **Due celle della tabella italiana diverse dal titolo del privilegio**: Chierico 20° "Intervento divino" (titolo: "Intervento divino superiore"), Ladro 20° "Pietra della buona fortuna" (titolo: "Colpo di fortuna"). Nella tabella ho lasciato la cella com'è; il testo resta com'è.
+4. **Libro degli incantesimi** (equipaggiamento del Mago) non è una voce del compendio: è scritto per nome IT/EN nei dati, senza codice.
+5. **Bastone ferrato come focus** (Druido, Mago): è l'arma WPN002 con l'indicazione "focus druidico/arcano", nessuna voce nuova.
+6. **Lista degli incantesimi della classe**: non copiata; viene dai dati degli incantesimi (classi di ogni incantesimo).
+7. **Grassetti del testo italiano**: dove il PDF italiano non mette il titoletto in grassetto (es. "Niente incantesimi" e "Oggetti" nella Forma selvatica) l'ho lasciato normale.
+8. **Numeri nelle scelte**: la scheda scrive "2 a scelta tra: …" con la cifra; il PDF scrive "Due a scelta tra: …". Il testo della voce resta quello del PDF.

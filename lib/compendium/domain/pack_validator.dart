@@ -17,6 +17,7 @@ import 'compendium_entry.dart';
 import 'compendium_pack.dart';
 import 'text_blocks.dart';
 import '../../rules/incantesimi/spell_action.dart';
+import '../../rules/classi/class_data.dart';
 import '../../rules/specie/species_data.dart';
 
 /// Prefissi dell'ID per tipo (uguali ai nomi delle icone in assets/models/items).
@@ -51,6 +52,11 @@ const Map<String, List<String>> idPrefixes = {
   // Specie (24/12/2026): pacchetto "species", una cartella per specie; ID = icona SPC
   // (ordine alfabetico italiano: SPC001 Aasimar non è nell'SRD). rules/specie/species_data.dart.
   'species': ['SPC'],
+  // Classi (24/12/2026): pacchetto "classes", una cartella per classe; ID = icona CLS (ordine
+  // alfabetico italiano). Sottoclassi: pacchetto "subclasses", SCL nello stesso ordine.
+  // rules/classi/class_data.dart.
+  'class': ['CLS'],
+  'subclass': ['SCL'],
 };
 
 /// Campi obbligatori in `data` per tipo.
@@ -73,6 +79,8 @@ const Map<String, List<String>> requiredData = {
   'background': ['abilities', 'feat', 'skills', 'tool', 'equipment'],
   'spell_action': ['spell', 'batch', 'rolls'],
   'species': ['creatureType', 'sizes', 'speed', 'traits'],
+  'class': ['hitDie', 'primary', 'saves', 'skills', 'weapons', 'armor', 'equipment', 'subclassLevel', 'features'],
+  'subclass': ['class', 'features'],
 };
 
 /// Nomi propri fuori dall'SRD (product identity): vietati nei pacchetti pubblici.
@@ -136,9 +144,16 @@ List<String> validatePack(CompendiumPack p, {required bool public, Set<String> k
         problems.add(bad('$why: ricomporre la tabella (formato in text_blocks.dart)'));
       }
     }
-    if (e.type == speciesType) {
-      for (final why in speciesProblems(e.data)) {
+    if (e.type == classType) {
+      for (final why in classProblems(e.data)) {
         problems.add(bad(why));
+      }
+    }
+    if (e.type == speciesType || e.type == classType || e.type == subclassType) {
+      if (e.type == speciesType) {
+        for (final why in speciesProblems(e.data)) {
+          problems.add(bad(why));
+        }
       }
       // Collegamenti senza copie: ogni voce citata nei dati sta anche in links.
       for (final id in speciesLinkedIds(e.data)) {

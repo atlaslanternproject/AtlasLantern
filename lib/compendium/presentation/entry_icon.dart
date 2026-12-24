@@ -3,7 +3,7 @@
 // tipi di danno → DamageSymbol (simbolo colorato, F1 09/12/2026), regole REG → libro,
 // dati di tiro SAZ → icona dell'incantesimo collegato,
 // lingue LNG001–019 → un'icona sola LNG000 (approvata il 23/12/2026; è solo un'immagine,
-// non una voce), tutto il resto (condizioni CND, oggetti, armi...) → ItemIcon (assets/models/items).
+// non una voce), sottoclassi SCL → icona della classe, tutto il resto (condizioni CND, oggetti, armi...) → ItemIcon (assets/models/items).
 // Scura o chiara secondo il tema (ThemedPictureIcon). Nessun elenco scritto a mano.
 import 'package:flutter/material.dart';
 import '../../core/widgets/icons/damage_symbol.dart';
@@ -30,6 +30,8 @@ class EntryIcon extends StatelessWidget {
         'rule' => Icon(Icons.menu_book, size: size * 0.8, semanticLabel: semanticLabel),
         'damage_type' => DamageSymbol(code: '${entry.data['code']}', size: size, semanticLabel: semanticLabel),
         'language' => ItemIcon(itemId: languageIconId, size: size, semanticLabel: semanticLabel),
+        // Sottoclassi (24/12/2026): l'icona della loro classe (CLS…), finché non ne hanno una propria.
+        'subclass' => ItemIcon(itemId: '${entry.data['class']}', size: size, semanticLabel: semanticLabel),
         _ => ItemIcon(itemId: entry.id, size: size, semanticLabel: semanticLabel),
       };
 }

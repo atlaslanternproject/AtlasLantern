@@ -1,0 +1,418 @@
+{
+ "id": "CLS001",
+ "slug": "class.barbarian",
+ "type": "class",
+ "source": "srd52",
+ "data": {
+  "hitDie": 12,
+  "primary": {
+   "all": [
+    "AST001"
+   ]
+  },
+  "saves": [
+   "AST001",
+   "AST003"
+  ],
+  "skills": {
+   "count": 2,
+   "from": [
+    "ABL002",
+    "ABL004",
+    "ABL008",
+    "ABL012",
+    "ABL013",
+    "ABL017"
+   ]
+  },
+  "weapons": [
+   "simple",
+   "martial"
+  ],
+  "armor": [
+   "light",
+   "medium",
+   "shields"
+  ],
+  "equipment": {
+   "a": {
+    "items": [
+     {
+      "id": "WPN016",
+      "count": 1
+     },
+     {
+      "id": "WPN001",
+      "count": 4
+     },
+     {
+      "id": "OBJ031",
+      "count": 1
+     }
+    ],
+    "gp": 15
+   },
+   "b": {
+    "items": [],
+    "gp": 75
+   }
+  },
+  "subclassLevel": 3,
+  "features": [
+   {
+    "code": "rage",
+    "level": 1,
+    "name": {
+     "it": "Ira",
+     "en": "Rage"
+    }
+   },
+   {
+    "code": "unarmoredDefense",
+    "level": 1,
+    "name": {
+     "it": "Difesa senza armatura",
+     "en": "Unarmored Defense"
+    }
+   },
+   {
+    "code": "weaponMastery",
+    "level": 1,
+    "name": {
+     "it": "Padronanza d'armi",
+     "en": "Weapon Mastery"
+    }
+   },
+   {
+    "code": "dangerSense",
+    "level": 2,
+    "name": {
+     "it": "Percezione del pericolo",
+     "en": "Danger Sense"
+    }
+   },
+   {
+    "code": "recklessAttack",
+    "level": 2,
+    "name": {
+     "it": "Attacco irruento",
+     "en": "Reckless Attack"
+    }
+   },
+   {
+    "code": "barbarianSubclass",
+    "level": 3,
+    "name": {
+     "it": "Sottoclasse del barbaro",
+     "en": "Barbarian Subclass"
+    }
+   },
+   {
+    "code": "primalKnowledge",
+    "level": 3,
+    "name": {
+     "it": "Conoscenza primordiale",
+     "en": "Primal Knowledge"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 4,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "extraAttack",
+    "level": 5,
+    "name": {
+     "it": "Attacco extra",
+     "en": "Extra Attack"
+    }
+   },
+   {
+    "code": "fastMovement",
+    "level": 5,
+    "name": {
+     "it": "Movimento veloce",
+     "en": "Fast Movement"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 6,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "feralInstinct",
+    "level": 7,
+    "name": {
+     "it": "Istinto ferino",
+     "en": "Feral Instinct"
+    }
+   },
+   {
+    "code": "instinctivePounce",
+    "level": 7,
+    "name": {
+     "it": "Balzo istintivo",
+     "en": "Instinctive Pounce"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 8,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "brutalStrike",
+    "level": 9,
+    "name": {
+     "it": "Colpo brutale",
+     "en": "Brutal Strike"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 10,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "relentlessRage",
+    "level": 11,
+    "name": {
+     "it": "Ira implacabile",
+     "en": "Relentless Rage"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 12,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "improvedBrutalStrike",
+    "level": 13,
+    "name": {
+     "it": "Colpo brutale migliorato",
+     "en": "Improved Brutal Strike"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 14,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "persistentRage",
+    "level": 15,
+    "name": {
+     "it": "Ira persistente",
+     "en": "Persistent Rage"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 16,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "improvedBrutalStrike",
+    "level": 17,
+    "name": {
+     "it": "Colpo brutale migliorato",
+     "en": "Improved Brutal Strike"
+    }
+   },
+   {
+    "code": "indomitableMight",
+    "level": 18,
+    "name": {
+     "it": "Potenza indomabile",
+     "en": "Indomitable Might"
+    }
+   },
+   {
+    "code": "epicBoon",
+    "level": 19,
+    "name": {
+     "it": "Dono epico",
+     "en": "Epic Boon"
+    }
+   },
+   {
+    "code": "primalChampion",
+    "level": 20,
+    "name": {
+     "it": "Campione primordiale",
+     "en": "Primal Champion"
+    }
+   }
+  ],
+  "columns": [
+   {
+    "code": "rages",
+    "name": {
+     "it": "Ire",
+     "en": "Rages"
+    },
+    "values": [
+     2,
+     2,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     6,
+     6
+    ]
+   },
+   {
+    "code": "rageDamage",
+    "name": {
+     "it": "Danni dell'ira",
+     "en": "Rage Damage"
+    },
+    "values": [
+     "+2",
+     "+2",
+     "+2",
+     "+2",
+     "+2",
+     "+2",
+     "+2",
+     "+2",
+     "+3",
+     "+3",
+     "+3",
+     "+3",
+     "+3",
+     "+3",
+     "+3",
+     "+4",
+     "+4",
+     "+4",
+     "+4",
+     "+4"
+    ]
+   },
+   {
+    "code": "weaponMastery",
+    "name": {
+     "it": "Padronanza d'armi",
+     "en": "Weapon Mastery"
+    },
+    "values": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  ],
+  "choices": [
+   {
+    "feature": "brutalStrike",
+    "level": 9,
+    "count": 1,
+    "options": [
+     {
+      "code": "forcefulBlow",
+      "name": {
+       "it": "Colpo violento",
+       "en": "Forceful Blow"
+      }
+     },
+     {
+      "code": "hamstringBlow",
+      "name": {
+       "it": "Colpo spaccaossa",
+       "en": "Hamstring Blow"
+      }
+     }
+    ]
+   },
+   {
+    "feature": "improvedBrutalStrike",
+    "level": 13,
+    "count": 1,
+    "options": [
+     {
+      "code": "staggeringBlow",
+      "name": {
+       "it": "Colpo sbalorditivo",
+       "en": "Staggering Blow"
+      }
+     },
+     {
+      "code": "sunderingBlow",
+      "name": {
+       "it": "Colpo di scissione",
+       "en": "Sundering Blow"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "links": [
+  "AST001",
+  "AST003",
+  "ABL002",
+  "ABL004",
+  "ABL008",
+  "ABL012",
+  "ABL013",
+  "ABL017",
+  "WPN016",
+  "WPN001",
+  "OBJ031"
+ ]
+}

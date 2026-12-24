@@ -1,0 +1,597 @@
+{
+ "id": "CLS004",
+ "slug": "class.druid",
+ "type": "class",
+ "source": "srd52",
+ "data": {
+  "hitDie": 8,
+  "primary": {
+   "all": [
+    "AST005"
+   ]
+  },
+  "saves": [
+   "AST004",
+   "AST005"
+  ],
+  "skills": {
+   "count": 2,
+   "from": [
+    "ABL002",
+    "ABL003",
+    "ABL010",
+    "ABL011",
+    "ABL012",
+    "ABL013",
+    "ABL016",
+    "ABL017"
+   ]
+  },
+  "weapons": [
+   "simple"
+  ],
+  "armor": [
+   "light",
+   "shields"
+  ],
+  "tools": {
+   "ids": [
+    "TLS020"
+   ]
+  },
+  "equipment": {
+   "a": {
+    "items": [
+     {
+      "id": "ARM002",
+      "count": 1
+     },
+     {
+      "id": "ARM013",
+      "count": 1
+     },
+     {
+      "id": "WPN003",
+      "count": 1
+     },
+     {
+      "id": "WPN002",
+      "count": 1,
+      "focus": "druidic"
+     },
+     {
+      "id": "OBJ031",
+      "count": 1
+     },
+     {
+      "id": "TLS020",
+      "count": 1
+     }
+    ],
+    "gp": 9
+   },
+   "b": {
+    "items": [],
+    "gp": 50
+   }
+  },
+  "subclassLevel": 3,
+  "features": [
+   {
+    "code": "spellcasting",
+    "level": 1,
+    "name": {
+     "it": "Incantesimi",
+     "en": "Spellcasting"
+    }
+   },
+   {
+    "code": "druidic",
+    "level": 1,
+    "name": {
+     "it": "Druidico",
+     "en": "Druidic"
+    }
+   },
+   {
+    "code": "primalOrder",
+    "level": 1,
+    "name": {
+     "it": "Ordine primordiale",
+     "en": "Primal Order"
+    }
+   },
+   {
+    "code": "wildShape",
+    "level": 2,
+    "name": {
+     "it": "Forma selvatica",
+     "en": "Wild Shape"
+    }
+   },
+   {
+    "code": "wildCompanion",
+    "level": 2,
+    "name": {
+     "it": "Compagno selvatico",
+     "en": "Wild Companion"
+    }
+   },
+   {
+    "code": "druidSubclass",
+    "level": 3,
+    "name": {
+     "it": "Sottoclasse del druido",
+     "en": "Druid Subclass"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 4,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "wildResurgence",
+    "level": 5,
+    "name": {
+     "it": "Rinascita selvatica",
+     "en": "Wild Resurgence"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 6,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "elementalFury",
+    "level": 7,
+    "name": {
+     "it": "Furia elementale",
+     "en": "Elemental Fury"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 8,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 10,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 12,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "subclassFeature",
+    "level": 14,
+    "name": {
+     "it": "Privilegio della sottoclasse",
+     "en": "Subclass feature"
+    }
+   },
+   {
+    "code": "improvedElementalFury",
+    "level": 15,
+    "name": {
+     "it": "Furia elementale migliorata",
+     "en": "Improved Elemental Fury"
+    }
+   },
+   {
+    "code": "abilityScoreImprovement",
+    "level": 16,
+    "name": {
+     "it": "Aumento dei punteggi di caratteristica",
+     "en": "Ability Score Improvement"
+    }
+   },
+   {
+    "code": "beastSpells",
+    "level": 18,
+    "name": {
+     "it": "Incantesimi bestiali",
+     "en": "Beast Spells"
+    }
+   },
+   {
+    "code": "epicBoon",
+    "level": 19,
+    "name": {
+     "it": "Dono epico",
+     "en": "Epic Boon"
+    }
+   },
+   {
+    "code": "archdruid",
+    "level": 20,
+    "name": {
+     "it": "Arcidruido",
+     "en": "Archdruid"
+    }
+   }
+  ],
+  "columns": [
+   {
+    "code": "wildShape",
+    "name": {
+     "it": "Forma selvatica",
+     "en": "Wild Shape"
+    },
+    "values": [
+     null,
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  ],
+  "spellcasting": {
+   "ability": "AST005",
+   "kind": "full",
+   "cantrips": [
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "prepared": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    16,
+    17,
+    17,
+    18,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "slots": [
+    [
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     3,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     3,
+     2,
+     2,
+     1,
+     1
+    ]
+   ]
+  },
+  "choices": [
+   {
+    "feature": "primalOrder",
+    "level": 1,
+    "count": 1,
+    "options": [
+     {
+      "code": "magician",
+      "name": {
+       "it": "Mago",
+       "en": "Magician"
+      }
+     },
+     {
+      "code": "warden",
+      "name": {
+       "it": "Custode",
+       "en": "Warden"
+      }
+     }
+    ]
+   },
+   {
+    "feature": "elementalFury",
+    "level": 7,
+    "count": 1,
+    "options": [
+     {
+      "code": "potentSpellcasting",
+      "name": {
+       "it": "Incantesimi potenti",
+       "en": "Potent Spellcasting"
+      }
+     },
+     {
+      "code": "primalStrike",
+      "name": {
+       "it": "Colpo primordiale",
+       "en": "Primal Strike"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "links": [
+  "AST005",
+  "AST004",
+  "ABL002",
+  "ABL003",
+  "ABL010",
+  "ABL011",
+  "ABL012",
+  "ABL013",
+  "ABL016",
+  "ABL017",
+  "TLS020",
+  "ARM002",
+  "ARM013",
+  "WPN003",
+  "WPN002",
+  "OBJ031"
+ ]
+}

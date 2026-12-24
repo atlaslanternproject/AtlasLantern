@@ -167,6 +167,8 @@ try {
   ok('senza rete: Biblioteca SRD da ospite (339 incantesimi, 182 oggetti, 143 regole, 17 talenti, 4 background)', t.includes('339') && t.includes('182') && t.includes('143') && t.includes('17') && t.includes('Sei ospite'), t.slice(0, 300));
   // Specie: approvate il 24/12/2026 (v0.92.1) → l'ospite le vede anche senza rete.
   ok('ospite: Specie con le voci (9 voci)', t.includes('Specie, 9 voci'), t.slice(0, 300));
+  // Classi (24/12/2026, v0.94.0): tutte da approvare → l'ospite vede "Classi, In arrivo".
+  ok('ospite: Classi in arrivo', t.includes('Classi, In arrivo'), t.slice(0, 300));
   await shot(page, '1_biblioteca_senza_rete');
   t = await open(page, '/#/compendium/items');
   ok('senza rete: categoria Oggetti con le sue voci', t.includes('Ampolla') || t.includes('Barile'));

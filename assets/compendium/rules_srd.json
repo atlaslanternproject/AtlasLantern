@@ -1,7 +1,7 @@
 {
  "pack": "rules",
  "source": "srd52",
- "version": 14,
+ "version": 15,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -2782,6 +2782,84 @@
    },
    "text": {
     "it": "I punti ferita massimi del Nano aumentano di 1 per ogni livello del personaggio."
+   },
+   "links": []
+  },
+  {
+   "id": "REG065",
+   "slug": "rule.punti_ferita_livello",
+   "type": "rule",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Punti ferita al 1° livello e a ogni livello",
+    "en": "Hit Points at Level 1 and per Level"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "punti_ferita",
+    "file": "reg065_punti_ferita_livello",
+    "page": 23,
+    "test": "test/rules/punti_ferita/reg065_punti_ferita_livello_test.dart"
+   },
+   "text": {
+    "it": "Al 1° livello i punti ferita massimi sono il valore massimo del Dado Vita della classe più il modificatore di Costituzione. A ogni livello successivo si tira il Dado Vita (oppure si usa il valore fisso: metà del dado più 1) e si aggiunge il modificatore di Costituzione, con un minimo di 1."
+   },
+   "links": []
+  },
+  {
+   "id": "REG066",
+   "slug": "rule.privilegi_livello",
+   "type": "rule",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Privilegi e colonne della classe a un livello",
+    "en": "Class Features and Columns per Level"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "classi",
+    "file": "reg066_privilegi_livello",
+    "page": 23,
+    "test": "test/rules/classi/reg066_privilegi_livello_test.dart"
+   },
+   "text": {
+    "it": "A ogni livello di classe si ottengono i privilegi indicati nella tabella della classe per quel livello; i valori delle altre colonne (Ire, Dado bardico, Attacco furtivo…) sono quelli della riga di quel livello."
+   },
+   "links": []
+  },
+  {
+   "id": "REG067",
+   "slug": "rule.incantesimi_classe",
+   "type": "rule",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Trucchetti, incantesimi preparati e slot della classe",
+    "en": "Class Cantrips, Prepared Spells and Spell Slots"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "classi",
+    "file": "reg067_incantesimi_classe",
+    "page": 28,
+    "test": "test/rules/classi/reg067_incantesimi_classe_test.dart"
+   },
+   "text": {
+    "it": "La tabella della classe dice, per ogni livello, quanti trucchetti si conoscono, quanti incantesimi si preparano e quanti slot ci sono per livello di incantesimo. Gli incantatori completi arrivano al 9° livello di incantesimo, quelli a metà (Paladino, Ranger) al 5°; la Magia del patto del Warlock ha pochi slot, tutti dello stesso livello."
    },
    "links": []
   }
