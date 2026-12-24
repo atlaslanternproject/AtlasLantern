@@ -2034,3 +2034,13 @@ Le icone ci sono già: CLS001–012.
 3. **Privilegi senza numeri** (es. Attacco extra): (A) solo codice e livello, con il testo; oppure (B) un effetto calcolato per ognuno. **Consiglio A** per ora; i calcoli si aggiungono quando servono alla scheda.
 4. **Quando collegare al personaggio**: (A) dopo classi e sottoclassi approvate; oppure (B) subito specie e background, poi le classi. **Consiglio B**: specie e background sono pronti e piccoli, la creazione guidata si prova prima, e le regole Firestore si cambiano una volta sola per `origin`.
 5. **Multiclasse**: (A) nella v1; oppure (B) dopo la v1. **Consiglio B**: al tavolo si inizia quasi sempre con una classe, e si risparmia una parte delicata (slot combinati).
+
+## Prove da fare (v0.91.1 e v0.92.0, modalità sviluppatore accesa)
+1. Raggio rovente allo slot 2: tre caselle "Dardo o raggio 1, 2, 3"; tocca solo la 2 → nel risultato solo quel raggio ha "critico" e il doppio dei dadi.
+2. Sortilegio: c'è l'interruttore "Colpo critico" e funziona. Palla di fuoco e Dardo incantato non ce l'hanno.
+3. Parola del potere uccidere: sotto i pulsanti c'è la frase "Si tira solo se il bersaglio ha più di 100 punti ferita".
+4. Contagio: nel risultato non c'è più "si può rifare nei turni"; c'è invece in Bagliore solare.
+5. Tocco gelido e Punizione divina: il testo comincia senza "Tempo di lancio…" né la tabellina "Componente", in italiano e in inglese.
+6. Biblioteca > Specie: 9 voci con le icone. Apri Elfo: tipo di creatura, taglia, velocità, tratti, poi Drow, Elfo alto ed Elfo dei boschi con gli incantesimi per livello.
+7. Modalità sviluppatore spenta (o da ospite): "Specie: In arrivo" e sempre 339 incantesimi.
+8. Revisione: tipo "Specie" con 9 voci; in Regole, REG060–064 da approvare.
