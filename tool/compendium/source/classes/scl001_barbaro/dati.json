@@ -1,0 +1,46 @@
+{
+ "id": "SCL001",
+ "slug": "subclass.path_of_the_berserker",
+ "type": "subclass",
+ "source": "srd52",
+ "data": {
+  "class": "CLS001",
+  "features": [
+   {
+    "code": "frenzy",
+    "level": 3,
+    "name": {
+     "it": "Frenesia",
+     "en": "Frenzy"
+    }
+   },
+   {
+    "code": "mindlessRage",
+    "level": 6,
+    "name": {
+     "it": "Ira incontenibile",
+     "en": "Mindless Rage"
+    }
+   },
+   {
+    "code": "retaliation",
+    "level": 10,
+    "name": {
+     "it": "Ritorsione",
+     "en": "Retaliation"
+    }
+   },
+   {
+    "code": "intimidatingPresence",
+    "level": 14,
+    "name": {
+     "it": "Presenza intimidatoria",
+     "en": "Intimidating Presence"
+    }
+   }
+  ]
+ },
+ "links": [
+  "CLS001"
+ ]
+}

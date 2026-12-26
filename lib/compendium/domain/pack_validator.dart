@@ -8,12 +8,17 @@
 // - niente nomi fuori licenza (maghi famosi: Tenser, Mordenkainen… non sono SRD);
 // - campi obbligatori per tipo; collegamenti [[ID]] esistenti; unità in piedi;
 // - niente righe di intestazione finite nel testo ("Tempo di lancio", tabellina
-//   "Componente"…): quei dati stanno nei campi di `data` (24/12/2026).
+//   "Componente"…): quei dati stanno nei campi di `data` (24/12/2026);
+// - tabelle del testo con la struttura giusta: separatore sotto l'intestazione e righe
+//   con tante celle quante le colonne (text_blocks.dart, 24/12/2026).
 // Se serve un tipo nuovo: aggiungere prefisso e campi obbligatori qui sotto.
 // Solo Dart puro.
 import 'compendium_entry.dart';
 import 'compendium_pack.dart';
+import 'text_blocks.dart';
 import '../../rules/incantesimi/spell_action.dart';
+import '../../rules/classi/class_data.dart';
+import '../../rules/classi/subclass_data.dart';
 import '../../rules/specie/species_data.dart';
 
 /// Prefissi dell'ID per tipo (uguali ai nomi delle icone in assets/models/items).
@@ -48,6 +53,11 @@ const Map<String, List<String>> idPrefixes = {
   // Specie (24/12/2026): pacchetto "species", una cartella per specie; ID = icona SPC
   // (ordine alfabetico italiano: SPC001 Aasimar non è nell'SRD). rules/specie/species_data.dart.
   'species': ['SPC'],
+  // Classi (24/12/2026): pacchetto "classes", una cartella per classe; ID = icona CLS (ordine
+  // alfabetico italiano). Sottoclassi: stesso pacchetto, SCL nello stesso ordine (subclass_data.dart).
+  // rules/classi/class_data.dart.
+  'class': ['CLS'],
+  'subclass': ['SCL'],
 };
 
 /// Campi obbligatori in `data` per tipo.
@@ -70,6 +80,8 @@ const Map<String, List<String>> requiredData = {
   'background': ['abilities', 'feat', 'skills', 'tool', 'equipment'],
   'spell_action': ['spell', 'batch', 'rolls'],
   'species': ['creatureType', 'sizes', 'speed', 'traits'],
+  'class': ['hitDie', 'primary', 'saves', 'skills', 'weapons', 'armor', 'equipment', 'subclassLevel', 'features'],
+  'subclass': ['class', 'features'],
 };
 
 /// Nomi propri fuori dall'SRD (product identity): vietati nei pacchetti pubblici.
@@ -129,10 +141,20 @@ List<String> validatePack(CompendiumPack p, {required bool public, Set<String> k
     }
     for (final t in [...e.text.values, ...e.higherLevels.values]) {
       if (strayHeaders.hasMatch(t)) problems.add(bad('riga d\'intestazione nel testo ("${strayHeaders.firstMatch(t)![0]}"): toglierla, il dato sta nei campi'));
+      for (final why in tableProblems(t)) {
+        problems.add(bad('$why: ricomporre la tabella (formato in text_blocks.dart)'));
+      }
     }
-    if (e.type == speciesType) {
-      for (final why in speciesProblems(e.data)) {
+    if (e.type == classType || e.type == subclassType) {
+      for (final why in e.type == classType ? classProblems(e.data) : subclassProblems(e.data)) {
         problems.add(bad(why));
+      }
+    }
+    if (e.type == speciesType || e.type == classType || e.type == subclassType) {
+      if (e.type == speciesType) {
+        for (final why in speciesProblems(e.data)) {
+          problems.add(bad(why));
+        }
       }
       // Collegamenti senza copie: ogni voce citata nei dati sta anche in links.
       for (final id in speciesLinkedIds(e.data)) {

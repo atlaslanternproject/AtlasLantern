@@ -205,6 +205,42 @@
   "CAN034": {
    "status": "approvata"
   },
+  "CLS001": {
+   "status": "approvata"
+  },
+  "CLS002": {
+   "status": "approvata"
+  },
+  "CLS003": {
+   "status": "approvata"
+  },
+  "CLS004": {
+   "status": "approvata"
+  },
+  "CLS005": {
+   "status": "approvata"
+  },
+  "CLS006": {
+   "status": "approvata"
+  },
+  "CLS007": {
+   "status": "approvata"
+  },
+  "CLS008": {
+   "status": "approvata"
+  },
+  "CLS009": {
+   "status": "approvata"
+  },
+  "CLS010": {
+   "status": "approvata"
+  },
+  "CLS011": {
+   "status": "approvata"
+  },
+  "CLS012": {
+   "status": "approvata"
+  },
   "CND001": {
    "status": "approvata"
   },
@@ -835,6 +871,15 @@
   "REG064": {
    "status": "approvata"
   },
+  "REG065": {
+   "status": "approvata"
+  },
+  "REG066": {
+   "status": "approvata"
+  },
+  "REG067": {
+   "status": "approvata"
+  },
   "SAZ001": {
    "status": "approvata"
   },
@@ -1073,6 +1118,42 @@
    "status": "approvata"
   },
   "SAZ080": {
+   "status": "approvata"
+  },
+  "SCL001": {
+   "status": "approvata"
+  },
+  "SCL002": {
+   "status": "approvata"
+  },
+  "SCL003": {
+   "status": "approvata"
+  },
+  "SCL004": {
+   "status": "approvata"
+  },
+  "SCL005": {
+   "status": "approvata"
+  },
+  "SCL006": {
+   "status": "approvata"
+  },
+  "SCL007": {
+   "status": "approvata"
+  },
+  "SCL008": {
+   "status": "approvata"
+  },
+  "SCL009": {
+   "status": "approvata"
+  },
+  "SCL010": {
+   "status": "approvata"
+  },
+  "SCL011": {
+   "status": "approvata"
+  },
+  "SCL012": {
    "status": "approvata"
   },
   "SPC002": {

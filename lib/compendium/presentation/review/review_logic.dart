@@ -5,7 +5,8 @@
 // - filtri: Da rivedere / Approvate / Da correggere, e tipo (incantesimo, regola…);
 // - "una voce alla volta": dopo Approva o Da correggere si apre la prossima da rivedere;
 // - filtri in più: EntryFilters (domain/entry_filters.dart), gli stessi del compendio;
-// - 24/12/2026: filtro Lotto per i dati di tiro degli incantesimi (spell_action).
+// - 24/12/2026: filtro Lotto per i dati di tiro degli incantesimi (spell_action) e filtro
+//   Classe (la classe e le sue sottoclassi).
 import '../../data/review_store.dart';
 import '../../domain/compendium_entry.dart';
 export '../../domain/entry_filters.dart';
@@ -15,7 +16,7 @@ enum ReviewFilter { toReview, approved, toFix }
 /// Ordine dei tipi nel filtro della revisione (se ne arriva uno nuovo: aggiungerlo qui
 /// e in compTypeName nei file di traduzione).
 const List<String> reviewTypes = ['spell', 'condition', 'ability', 'skill', 'damage_type', 'coin', 'rule', 'item', 'tool',
-    'weapon', 'weapon_property', 'weapon_mastery', 'armor', 'language', 'feat', 'background', 'spell_action', 'species'];
+    'weapon', 'weapon_property', 'weapon_mastery', 'armor', 'language', 'feat', 'background', 'spell_action', 'species', 'class', 'subclass'];
 
 /// Lotti dei dati di tiro presenti (filtro "Lotto" della revisione, 24/12/2026).
 List<int> spellActionBatches(Iterable<CompendiumEntry> all) =>
@@ -65,3 +66,12 @@ String? nextToReview(List<CompendiumEntry> sorted, Map<String, EntryReview> loca
   if (todo.isEmpty) return null;
   return todo.firstWhere((e) => e.id.compareTo(currentId) > 0, orElse: () => todo.first).id;
 }
+
+/// Classi presenti (filtro "Classe" della revisione, 24/12/2026), per codice.
+List<CompendiumEntry> reviewClasses(Iterable<CompendiumEntry> all) => sortedEntries(all.where((e) => e.type == 'class'));
+
+/// La voce è una delle classi scelte o una loro sottoclasse (vuoto = tutte le voci).
+bool matchesClass(CompendiumEntry e, Set<String> classIds) =>
+    classIds.isEmpty ||
+    (e.type == 'class' && classIds.contains(e.id)) ||
+    (e.type == 'subclass' && classIds.contains(e.data['class']));

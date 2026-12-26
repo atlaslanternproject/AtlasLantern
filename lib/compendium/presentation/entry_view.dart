@@ -11,6 +11,8 @@
 // - 23/12/2026: nomi delle voci collegate da [nameOf] (entryNamesIn); armi e armature senza
 //   testo SRD (solo tabella): niente riquadro del testo.
 // - 24/12/2026: sotto un incantesimo con dati di tiro, "Tira dalla carta" (spell/spell_roll_section.dart).
+// - 24/12/2026: testo con tabelle vere (entry_text.dart, componente comune AtlasTable).
+// - 24/12/2026: per una classe la tabella dei livelli 1–20 tra i dati e il testo (class_level_table.dart).
 // Colori, spazi e caratteri dai token del tema.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,10 +21,12 @@ import '../../core/theme/atlas_palette.dart';
 import '../../core/theme/atlas_spacing.dart';
 import '../../core/theme/atlas_typography.dart';
 import '../../core/widgets/cards/atlas_card.dart';
+import 'class_level_table.dart';
 import 'entry_icon.dart';
 import '../../features/settings/provider/regional_provider.dart';
 import '../domain/compendium_entry.dart';
 import 'entry_facts.dart';
+import 'entry_text.dart';
 import 'spell/spell_roll_section.dart';
 
 /// Dimensione dell'icona nella scheda (se troppo grande: cambiare qui).
@@ -57,7 +61,7 @@ class EntryView extends ConsumerWidget {
     };
     // Armi e armature non hanno un testo nell'SRD (solo la tabella): niente "Testo in arrivo".
     final noText = text == null && english == null && (e.type == 'weapon' || e.type == 'armor');
-    Widget rich(String t) => Text.rich(TextSpan(style: body, children: boldSpans(t, bold)));
+    Widget rich(String t) => EntryText(t);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       AtlasCard(
         child: Row(children: [
@@ -91,6 +95,8 @@ class EntryView extends ConsumerWidget {
             ])),
         ]),
       ),
+      // Classi: la tabella dei livelli subito dopo i dati, prima del testo lungo.
+      if (e.type == 'class') ClassLevelTable(data: e.data),
       if (!noText) const SizedBox(height: AtlasSpacing.md),
       if (!noText)
       AtlasCard(

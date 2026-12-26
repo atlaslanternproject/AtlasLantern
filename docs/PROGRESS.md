@@ -2041,15 +2041,110 @@ Valutazione: esiste già tutto (script del compendio `--reviews-in`, campo `trig
 - **Costrizione** (`against_command`) e **Sogno** (`wakes_after_failed_save`): frase "quando si tira" accanto ai pulsanti. Unica aggiunta approvata: le due voci restano approvate.
 - Utenti e ospiti, anche senza rete, vedono le 9 specie, 143 regole e i pulsanti "Tira danni"/"Tira cura".
 - DA-CONFERMARE 46 e 47: confermate. Refusi dell'SRD italiano e tabelle restano come sono; righe sul 2014 DA VERIFICARE.
-- **Passo futuro: tabelle vere nel compendio.** Oggi le tabelle (Antenati draconici, Lignaggi elfici, Retaggi immondi, tabelle degli incantesimi come Presagio) sono righe con "|". Un disegno di tabella unico per tutto il compendio, in un modulo condiviso, da fare in una tappa a parte.
+- ~~Passo futuro: tabelle vere nel compendio~~ → fatto subito dopo, su richiesta del proprietario (v0.93.0, sezione qui sotto).
 - Pubblicata su Hosting il 24/12/2026: prova in Chrome senza rete 29/29, controllo del sito vero da ospite 26 OK, 0 NO (9 specie, 80 dati di tiro, REG056–064 approvati, 143 regole).
 
-## Prove da fare (v0.91.1 e v0.92.0, modalità sviluppatore accesa)
-1. Raggio rovente allo slot 2: tre caselle "Dardo o raggio 1, 2, 3"; tocca solo la 2 → nel risultato solo quel raggio ha "critico" e il doppio dei dadi.
-2. Sortilegio: c'è l'interruttore "Colpo critico" e funziona. Palla di fuoco e Dardo incantato non ce l'hanno.
-3. Parola del potere uccidere: sotto i pulsanti c'è la frase "Si tira solo se il bersaglio ha più di 100 punti ferita".
-4. Contagio: nel risultato non c'è più "si può rifare nei turni"; c'è invece in Bagliore solare.
-5. Tocco gelido e Punizione divina: il testo comincia senza "Tempo di lancio…" né la tabellina "Componente", in italiano e in inglese.
-6. Biblioteca > Specie: 9 voci con le icone. Apri Elfo: tipo di creatura, taglia, velocità, tratti, poi Drow, Elfo alto ed Elfo dei boschi con gli incantesimi per livello.
-7. Modalità sviluppatore spenta (o da ospite): "Specie: In arrivo" e sempre 339 incantesimi.
-8. Revisione: tipo "Specie" con 9 voci; in Regole, REG060–064 da approvare.
+## Unione in main (24/12/2026)
+`tappa-specie` (v0.92.1) unito in `main` con l'ok del proprietario (commit 0cfa715) e inviato su GitHub. Nessun conflitto: l'unico commit di main assente nel branch era l'unione della v0.89.0, che non cambiava file. Le tabelle (v0.93.0) NON sono in main.
+
+## Tabelle vere in tutta l'app — branch `tappa-specie` — v0.93.0+133
+Valutazione: non esisteva nessun componente per le tabelle (il testo si mostrava solo in `entry_view.dart`, con il grassetto di `boldSpans`); nuovo MODULO UNICO `lib/core/widgets/tables/` + divisione del testo in `lib/compendium/domain/text_blocks.dart`, usata da scheda e controllo dei pacchetti; tocca EntryView (tutte le schede: Biblioteca, Revisione, ospiti), `pack_validator.dart`, 8 testi di incantesimi; test nuovi su componente, voci e struttura.
+- **Componente unico `AtlasTable`** (`atlas_table.dart`, `atlas_table_layout.dart`, `atlas_table_cards.dart`): intestazione con l'accento, righe separate e a fasce, testo a capo, grassetto "**" rispettato, colori e angoli dal tema (scuro e chiaro). Lo useranno anche le tabelle delle classi.
+- **Vista scelta dallo spazio**, misurando il testo con il carattere e la grandezza scelti: colonne intere; altrimenti scorrimento laterale con la prima colonna ferma (righe della stessa altezza nelle due parti); altrimenti riquadri "intestazione: valore".
+- **Lettore di schermo**: ogni cella si legge "intestazione: valore"; le intestazioni sono segnate come tali.
+- **8 tabelle ricomposte** (IT e EN, confrontate con l'SRD 5.2.1): titolo sopra la tabella, intestazioni giuste, righe intere, tabelle diverse separate. Parole e numeri invariati (controllato parola per parola); ricomposto "Visto occa - sionalmente"; tolte le intestazioni ripetute dal cambio pagina in Spruzzo prismatico (EN) e Muro prismatico (IT). Teletrasporto 5 colonne, Scrutare 2 tabelle, Controllare tempo atmosferico 3, Muro prismatico 7 strati. Restano approvate.
+- **Controllo dei pacchetti**: segnala separatore mancante e righe con un numero di celle diverso dall'intestazione.
+- Test: `test/core/atlas_table_test.dart`, `test/compendium/text_blocks_test.dart`, `test/compendium/entry_tables_test.dart` (le 13 voci con tabelle a 320 px con testo 100% e 200%, a 1280 px, scuro e chiaro, IT e EN). FAQ 62.
+- Pubblicata su Hosting il 24/12/2026: prova in Chrome senza rete 30/30, sito vero da ospite 27 OK, 0 NO. Foto dal sito vero in `risorse/verifica_q11/tabelle/` (Tiefling: scorrimento con prima colonna ferma sul telefono; Teletrasporto: riquadri sul telefono a 390 px; tabelle intere sul computer).
+
+## Classi, gruppo 1 (Barbaro, Bardo, Chierico, Druido) — branch `tappa-classi` — v0.94.0+134
+Valutazione: il tipo `class` esisteva solo come categoria vuota (CLS001); nuovo pacchetto `classes` e regole REG065–067 in `lib/rules/classi/` e `punti_ferita/`; equipaggiamento in parole estratto in un MODULO CONDIVISO con i background (`equipment_option_text.dart`, stesso risultato di prima); tabella dei livelli con il componente unico `AtlasTable`; filtro Classe in Revisione in un modulo nuovo (`review_chip_filter.dart`, usato anche dal filtro Lotto). Test nuovi su 20 livelli, scheda a 320 px/200%.
+- **Dati** (`tool/compendium/source/classes/`): Dado Vita, caratteristiche primarie, tiri salvezza, abilità, armi, armature, strumenti, equipaggiamento A/B con le voci che esistono già (senza copie), sottoclasse al 3°, privilegi 1–20 con i nomi IT/EN della tabella SRD, colonne (Ire, Dado bardico, Incanalare divinità, Forma selvatica), incantesimi (trucchetti, preparati, slot 1–9), scelte dei privilegi come dati (Colpo brutale, Ordine divino, Colpi benedetti, Ordine primordiale, Furia degli elementi).
+- **Regole**: REG065 punti ferita per livello, REG066 privilegi e colonne a un livello, REG067 trucchetti, preparati e slot. Tutte da approvare.
+- **Tabelle IT/EN controllate livello per livello** (privilegi, bonus di competenza, colonne, trucchetti, preparati, slot): numeri identici nelle 12 classi; unica differenza voluta il Movimento senza armatura del Monaco (piedi ↔ metri).
+- **Tutto "da approvare"**: utenti e ospiti vedono "Classi: In arrivo". Niente collegato ai personaggi.
+- **Solo testo** (non entrano nello schema, restano nel testo della voce): Forma selvatica (forme conosciute, regole durante il mutamento, tabella Forme bestiali), effetti dell'Ira, Difesa senza armatura, uso dell'Ispirazione bardica, Scacciare non morti e Scintilla divina, Intervento divino, Arcidruido.
+- Test: `test/rules/classi/` (dati su tutti i 20 livelli, REG066, REG067), `test/rules/punti_ferita/reg065_punti_ferita_livello_test.dart`, `test/compendium/class_view_test.dart`. FAQ 63.
+
+## Classi, gruppo 2 (Guerriero, Ladro, Mago, Monaco) — branch `tappa-classi` — v0.95.0+135
+Valutazione: stessi moduli del gruppo 1 (dati, regole REG065–067, scheda, tabella), nessun modulo nuovo; le scelte dei privilegi accettano anche "un talento di una categoria" (`featCategory`); test dei 20 livelli estesi.
+- **Dati**: Guerriero (Recuperare energie, Padronanza d'armi, equipaggiamento A/B/C), Ladro (Attacco furtivo, Arnesi da scasso), Mago (Libro degli incantesimi per nome, focus arcano), Monaco (Arti marziali, Punti concentrazione, Movimento senza armatura in piedi/metri con il "+").
+- **Scelte come dati**: Stile di combattimento (un talento Stile di combattimento: i 4 talenti esistono già), Colpo astuto (Veleno, Inciampo, Ritirata), Colpi subdoli (Confusione, Atterramento, Rabbuio).
+- **Testi ripuliti**: tolti frammenti di tabelle finiti nel testo (Guerriero IT/EN, Ladro IT, Mago EN, Monaco IT/EN); ricomposto il riquadro "Ampliare e sostituire un libro degli incantesimi" del Mago (in inglese spezzava il 3° livello). Nessuna parola SRD cambiata.
+- **Scheda**: la tabella dei livelli ora sta tra i dati e il testo (prima era sotto un testo molto lungo).
+- **Solo testo**: Arti marziali (benefici), Recuperare energie, Azione impetuosa, Indomabile, Gergo dei ladri, Libro degli incantesimi (copiare incantesimi), Recupero arcano, Padronanza degli incantesimi, Incantesimi personali, i benefici dei Punti concentrazione.
+
+## Classi, gruppo 3 (Paladino, Ranger, Stregone, Warlock) — branch `tappa-classi` — v0.96.0+136
+Valutazione: stessi moduli; le scelte si contano anche da una colonna (Suppliche occulte) o per livello (Metamagia 2/4/6): nuova funzione `choiceCountAt` nella regola REG066, nessun modulo nuovo. Test dei 20 livelli estesi a incantatori a metà e Magia del patto.
+- **Dati**: Paladino e Ranger incantatori a metà (slot fino al 5°), Stregone (Punti stregoneria), Warlock (Magia del patto: slot e livello degli slot; Suppliche occulte).
+- **Scelte come dati**: 28 Suppliche occulte con prerequisiti (livello, altra supplica, trucchetto che infligge danni) e le 4 ripetibili; 10 opzioni di Metamagia (2 dal 2°, 4 dal 10°, 6 dal 17°); Stile di combattimento di Paladino e Ranger (talento o Guerriero benedetto / Guerriero druidico).
+- **Testi ripuliti**: tolti titoli e righe di tabelle (Paladino, Ranger, Stregone IT); tabella vera "Creare slot incantesimo" dello Stregone (IT e EN); riquadro "Giuramenti infranti" nello stesso punto in IT e EN; i prerequisiti delle suppliche attaccati al testo vanno su una riga a parte in grassetto, come gli altri.
+- **Solo testo**: Imposizione delle mani, Punizione del paladino, Aure, Esploratore esperto, Nemico prescelto (usi in colonna), Stregoneria innata, Fonte di magia, Arcano mistico, Contattare il patrono, Maestro occulto.
+- **Tabelle IT/EN**: controllate livello per livello in tutte le 12 classi (privilegi, bonus di competenza, colonne, trucchetti, preparati, slot, usi): uguali.
+
+## Sottoclassi (12, una per classe) — branch `tappa-classi` — v0.97.0+137
+Valutazione: nuovo modello `lib/rules/classi/subclass_data.dart` (privilegi e scelte con le stesse funzioni delle classi, estratte in `class_data.dart`/`class_check.dart`); scheda `subclass_facts.dart` che riusa il testo delle scelte delle classi; stesso pacchetto `classes`, cartelle `scl0xx_*`. Test nuovi in `test/rules/classi/subclass_data_test.dart` e nella scheda.
+- **SCL001–012**: Cammino del berserker, Collegio della Sapienza, Dominio della Vita, Circolo della Terra, Campione, Furfante, Invocatore, Guerriero della Mano Aperta, Giuramento di devozione, Cacciatore, Stregoneria draconica, Patrono immondo. Privilegi ai livelli "Privilegio della sottoclasse" della classe (controllato nei test).
+- **Incantesimi sempre preparati come dati collegati** (nessuna copia): Dominio della Vita, Giuramento di devozione, Stregoneria draconica, Patrono immondo; Circolo della Terra con 4 liste a scelta (arida, polare, temperata, tropicale). Nella scheda i nomi vengono dal compendio.
+- **Tabelle vere** con le celle del PDF (IT e EN): incantesimi di sottoclasse, tipi di terra, Interdizione della Natura.
+- **Scelte come dati**: Preda del cacciatore e Tattiche difensive (Cacciatore).
+- **Testi ripuliti**: tolto l'inizio del capitolo "Origini dei personaggi" finito in coda al Mago (EN) e al Warlock (IT); celle di tabella sparse; motto del Furfante separato dal testo; "Attacco nascosto" su un paragrafo a parte anche in inglese.
+- **Icone**: le sottoclassi usano l'icona della loro classe; mancano icone dedicate (ICONE.md, sezione L).
+- **Solo testo**: Frenesia, Parole taglienti, Scoperte magiche, Preservare vita, Ausilio dalla terra, Critico migliorato, Mani veloci, Plasmare incantesimi, Tecnica della mano aperta (Disorientamento, Spinta, Rovesciamento), Arma consacrata, Affinità elementale, Scagliare all'Inferno e gli altri privilegi senza numeri da calcolare.
+
+## PROPOSTA — Specie, background e classi nel personaggio, con creazione guidata — SOLO PROPOSTA, nessun codice
+Valutazione: oggi il personaggio salva solo `base = {name, strength, size}` (schema 1) e lo stato di gioco (`play`: borsa, inventario). Esistono già: dati e regole di specie (REG060–064), background (REG054), classi (REG065–067), il codice che legge le versioni vecchie (`character_codec.dart`, `isNewerSchema`), le regole Firestore pubblicate il 22/12/2026, le prove sull'emulatore (`test/firestore_rules/`). Si **estende** il personaggio base, niente moduli rifatti.
+
+**1. Campi nuovi (schema 2, solo in `base`; `play` non cambia)**
+- `abilities`: i 6 punteggi `{AST001…AST006: numero 1–30}` **di partenza** (prima dei bonus). Prende il posto di `strength`.
+- `species`: `{id: "SPC009", option: "infernal", size: "medium"}` (opzione = discendenza, lignaggio o retaggio; taglia solo se la specie la fa scegliere).
+- `background`: `{id: "BCK001", increase: {AST005: 2, AST006: 1}, tool: "TLS…"}` (aumenti +2/+1 o +1/+1/+1 come REG054; strumento solo se a scelta).
+- `classes`: lista `[{id: "CLS003", level: 1, subclass: "SCL003", choices: {divineOrder: ["protector"]}, skills: ["ABL010", "ABL016"], hp: [8]}]`. È una lista per il multiclasse dopo la v1 (scelta 5B); **nella v1 ha un solo elemento**. `hp` = punti ferita presi a ogni livello (REG065: massimo al 1°, poi tiro o valore fisso).
+- `equipment`: `{class: "A", background: "B"}` = quale opzione è stata scelta (gli oggetti vanno nell'inventario che esiste già, come righe che puntano alle voci del compendio).
+- Tutto per **codice** (SPC, BCK, CLS, SCL, AST, ABL, TLS): nessun testo del compendio copiato nel personaggio. Il livello del personaggio si calcola (somma dei livelli di classe), non si salva.
+- Il DM ha l'ultima parola: ogni valore calcolato si può correggere a mano (campo `overrides`, già previsto dalla regola "istanze con campi cambiati a mano").
+
+**2. Regole Firestore da cambiare (spiegate semplici)**
+Oggi la regola `validCharacter` accetta **solo** `name`, `strength` e `size` dentro `base`: qualunque campo nuovo viene rifiutato e il salvataggio fallisce. Va allargata così:
+- `schema` 1 **o** 2; con schema 2 servono i 6 punteggi, ognuno un numero da 1 a 30, e nient'altro dentro `abilities`;
+- `species.id`, `background.id`, gli `id` delle classi: testi brevi (massimo 10 caratteri); `classes` con **al massimo 1 elemento** nella v1, `level` tra 1 e 20, `hp` lista di massimo 20 numeri;
+- **niente ritorno indietro**: un personaggio già in schema 2 non può essere risalvato in schema 1 (protegge dai telefoni con l'app vecchia).
+Chi può leggere e scrivere **non cambia**: solo il proprietario. Nessun costo in più (stesso documento, qualche campo in più). Pubblicazione **solo con il tuo ok**, dopo le prove sull'emulatore.
+
+**3. Personaggi che esistono già**
+- Si leggono come oggi; alla prima apertura l'app li porta in schema 2 da sola: Forza = il valore salvato, le altre 5 caratteristiche = 10, specie/background/classe vuoti. **Nessun dato perso**, inventario e borsa identici.
+- In cima alla scheda un avviso "Personaggio da completare" che apre la creazione guidata dai passi mancanti.
+- Un telefono con l'app **vecchia** che apre un personaggio in schema 2 lo vede in sola lettura (già oggi `isNewerSchema`) e la regola del "niente ritorno indietro" impedisce di rovinarlo.
+
+**4. Prove sull'emulatore** (`test/firestore_rules/rules.test.mjs`)
+Crea schema 2 valido · rifiuta un punteggio 0 o 31 · rifiuta 5 punteggi o un settimo campo · rifiuta un campo sconosciuto in `base` · rifiuta livello 0 o 21 · rifiuta 2 classi (v1) · accetta il passaggio 1 → 2 · rifiuta il passaggio 2 → 1 · un altro utente non legge né scrive · `createdAt` non cambia · un personaggio schema 1 di oggi si aggiorna ancora.
+
+**5. Passi piccoli** (ognuno con versione, test e pubblicazione come sempre)
+1. Modello e lettura/scrittura schema 2 con il passaggio automatico (nessuna schermata nuova); test.
+2. Regole Firestore + prove sull'emulatore → **ti chiedo l'ok** prima di pubblicarle.
+3. Scheda: le 6 caratteristiche con modificatore (REG002) al posto della sola Forza.
+4. Creazione guidata, passi 1–2: specie (con opzione e taglia) e background (aumenti, strumento).
+5. Passo 3: classe al 1° livello (abilità, scelte come Ordine divino, punti ferita REG065).
+6. Passo 4: punteggi di partenza e riepilogo; equipaggiamento A/B messo nell'inventario.
+7. Salire di livello (privilegi nuovi, punti ferita, scelte che arrivano: suppliche, metamagia).
+8. Multiclasse: dopo la v1 (5B).
+Roleplay: la creazione guidata fa **solo** scelte di regole. Nessun testo su storia, carattere o aspetto scritto dall'app; quei campi restano liberi e del giocatore.
+
+**6. Scelte per te (con il mio consiglio)**
+1. **Bonus del background**: (A) salvare i punteggi di partenza e gli aumenti separati, il totale si calcola; (B) salvare solo il totale. **Consiglio A**: si vede da dove viene ogni +1/+2, il DM corregge una parte senza rifare tutto.
+2. **Come si scelgono i punteggi**: le tre strade dell'SRD (serie standard 15/14/13/12/10/8, acquisto a punti, tiro di 4d6). **Consiglio**: serie standard e acquisto a punti calcolati dall'app; il tiro lo fa il tavolo coi dadi veri e si scrivono i risultati (i dadi diversi dal d20 restano fermi finché non dai l'ok).
+3. **Equipaggiamento iniziale**: (A) l'app mette nell'inventario gli oggetti dell'opzione scelta; (B) solo l'oro e il resto a mano. **Consiglio A**, con la scelta A/B fatta dal giocatore e tutto modificabile dopo.
+4. **Personaggi vecchi**: (A) passaggio automatico + avviso "da completare"; (B) restano come sono finché il giocatore non apre la creazione. **Consiglio A**: una sola forma dei dati da mantenere.
+5. **Voci da approvare nella creazione** (oggi classi e sottoclassi): (A) si scelgono solo voci approvate, le bozze solo in modalità sviluppatore; (B) tutte. **Consiglio A**: nessuno gioca con testi non controllati.
+
+- Pubblicate su Hosting il 24/12/2026: v0.94.0, v0.95.0, v0.96.0, v0.97.0. Ogni volta prova in Chrome senza rete 31/31 e sito vero da ospite 29 OK, 0 NO ("Classi, In arrivo"; pacchetto classi con tutte le voci da approvare). Foto della scheda del Druido in `risorse/verifica_q11/tabelle/` (druido_telefono.png: tabella che scorre con "Livello" fermo; druido_computer.png: tabella intera).
+
+## Prove da fare (v0.94.0–v0.97.0, modalità sviluppatore accesa)
+1. Biblioteca da ospite o con la modalità sviluppatore spenta: "Classi: In arrivo"; Incantesimi 339, Specie 9 come prima.
+2. Revisione, tipo "Classe": 12 voci con le icone; tipo "Sottoclasse": 12 voci con l'icona della loro classe.
+3. Revisione, filtro "Classe" → Chierico: restano solo Chierico e Dominio della Vita.
+4. Apri il Druido sul telefono: dati (Dado Vita d8, Equipaggiamento A con "Bastone ferrato (focus druidico)"), poi la tabella 1–20 che scorre di lato con "Livello" fermo, poi il testo con la tabella Forme bestiali.
+5. Apri il Warlock: riga "Suppliche occulte (1° livello)" con le 28 suppliche (es. "Lama divoratrice (12°+)"); in tabella "Slot incantesimo" e "Livello degli slot" (11° livello: 3 e 5).
+6. Apri il Monaco con le unità in metri: Movimento senza armatura "+3 m" dal 2° livello; in piedi "+10 ft".
+7. Apri lo Stregone: tabella "Creazione degli slot incantesimo" vera; riga Metamagia "2 dal 2° livello, 4 dal 10°, 6 dal 17°".
+8. Apri il Circolo della Terra: righe "Terra arida", "Terra polare"… con i nomi degli incantesimi; nel testo le 4 tabelle e "Interdizione della Natura".

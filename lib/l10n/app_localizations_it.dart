@@ -1442,6 +1442,8 @@ class AppLocalizationsIt extends AppLocalizations {
         'background': 'Background',
         'spell_action': 'Dati di tiro',
         'species': 'Specie',
+        'class': 'Classe',
+        'subclass': 'Sottoclasse',
         'other': '$type',
       },
     );
@@ -4138,4 +4140,312 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA61 => 'Le 9 specie dell\'SRD sono già nel compendio, ma sono da approvare: finché non lo sono, la Biblioteca mostra \"Specie: In arrivo\". Dopo l\'approvazione le vedrai in Biblioteca; il collegamento alla scheda del personaggio arriverà insieme alle classi.';
+
+  @override
+  String get faqQ62 => 'Una tabella non sta nello schermo del telefono: come la leggo?';
+
+  @override
+  String get faqA62 => 'Se le colonne non ci stanno, la tabella scorre di lato dentro di sé: trascinala con il dito, la prima colonna resta ferma. Se nemmeno così è leggibile (schermo stretto o testo molto grande), ogni riga diventa un riquadro con \"intestazione: valore\". Il lettore di schermo legge ogni cella con la sua intestazione.';
+
+  @override
+  String get compClassHitDie => 'Dado Vita';
+
+  @override
+  String get compClassHpFirst => 'Punti ferita al 1° livello';
+
+  @override
+  String compClassHpFirstValue(int max) {
+    return '$max + modificatore di Costituzione';
+  }
+
+  @override
+  String get compClassHpNext => 'Punti ferita ai livelli successivi';
+
+  @override
+  String compClassHpNextValue(int die, int fixed) {
+    return '1d$die (o $fixed) + modificatore di Costituzione';
+  }
+
+  @override
+  String get compClassPrimary => 'Caratteristiche primarie';
+
+  @override
+  String get compClassSaves => 'Competenze nei tiri salvezza';
+
+  @override
+  String get compClassAnd => ' e ';
+
+  @override
+  String get compClassOr => ' o ';
+
+  @override
+  String compClassSkillChoice(int count, String list) {
+    return '$count a scelta tra: $list';
+  }
+
+  @override
+  String compClassSkillAny(int count) {
+    return '$count abilità qualsiasi a scelta';
+  }
+
+  @override
+  String get compClassWeapons => 'Competenza nelle armi';
+
+  @override
+  String compClassWeapon(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'simple': 'armi semplici',
+        'martial': 'armi da guerra',
+        'martialFinesseOrLight': 'armi da guerra con la proprietà accurata o leggera',
+        'martialLight': 'armi da guerra con la proprietà leggera',
+        'other': '$kind',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compClassArmorLabel => 'Competenza nelle armature';
+
+  @override
+  String compClassArmor(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'light': 'armature leggere',
+        'medium': 'armature medie',
+        'heavy': 'armature pesanti',
+        'shields': 'scudi',
+        'other': '$kind',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compClassNone => 'Nessuno';
+
+  @override
+  String compClassToolKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'instrument': 'strumenti musicali',
+        'artisan': 'strumenti da artigiano',
+        'other': '$kind',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compClassToolChoice(int count, String kinds) {
+    return '$count a scelta tra: $kinds';
+  }
+
+  @override
+  String compClassFocus(String item, String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'druidic': 'focus druidico',
+        'arcane': 'focus arcano',
+        'other': '$kind',
+      },
+    );
+    return '$item ($_temp0)';
+  }
+
+  @override
+  String get compClassSubclass => 'Sottoclasse';
+
+  @override
+  String compClassSubclassAt(int level) {
+    return 'al $level° livello';
+  }
+
+  @override
+  String get compClassSpellAbility => 'Caratteristica da incantatore';
+
+  @override
+  String get compClassCaster => 'Incantatore';
+
+  @override
+  String compClassCasterKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'full': 'incantesimi fino al 9° livello',
+        'half': 'incantesimi fino al 5° livello',
+        'pact': 'Magia del patto',
+        'other': '$kind',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compClassTable => 'Tabella della classe';
+
+  @override
+  String get compClassLevel => 'Livello';
+
+  @override
+  String get compClassPb => 'Bonus di competenza';
+
+  @override
+  String get compClassFeatures => 'Privilegi di classe';
+
+  @override
+  String get compClassCantrips => 'Trucchetti';
+
+  @override
+  String get compClassPrepared => 'Incantesimi preparati';
+
+  @override
+  String compClassSlot(int level) {
+    return 'Slot di $level° livello';
+  }
+
+  @override
+  String get compClassPactSlots => 'Slot incantesimo';
+
+  @override
+  String get compClassSlotLevel => 'Livello degli slot';
+
+  @override
+  String get reviewClassFilter => 'Classe';
+
+  @override
+  String compClassChoice(String feature, int level) {
+    return '$feature ($level° livello)';
+  }
+
+  @override
+  String get faqQ63 => 'Dove trovo le classi e le sottoclassi?';
+
+  @override
+  String get faqA63 => 'In Biblioteca > Classi: le 12 classi e le 12 sottoclassi dell\'SRD 5.2.1, approvate, visibili a tutti, anche agli ospiti e senza rete. Ogni sottoclasse ha la sua icona; la scheda di una classe ha la tabella dei livelli dal 1° al 20°.';
+
+  @override
+  String compClassFeatChoice(String category) {
+    return 'un $category a scelta';
+  }
+
+  @override
+  String compClassOptionLevel(String name, int level) {
+    return '$name ($level°+)';
+  }
+
+  @override
+  String compClassChoiceColumn(String column, String list) {
+    return 'quante indica la colonna $column, a scelta tra: $list';
+  }
+
+  @override
+  String compClassCountAt(int count, String level) {
+    String _temp0 = intl.Intl.selectLogic(
+      level,
+      {
+        '8': '$count dall\'8° livello',
+        '11': '$count dall\'11° livello',
+        'other': '$count dal $level° livello',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compClassChoiceCounts(String counts, String list) {
+    return '$counts, a scelta tra: $list';
+  }
+
+  @override
+  String compSubclassFeaturesAt(int level) {
+    return 'Privilegi al $level° livello';
+  }
+
+  @override
+  String get compSubclassSpells => 'Incantesimi sempre preparati';
+
+  @override
+  String compSubclassSpellLevel(int level, String spells) {
+    return '$level° livello: $spells';
+  }
+
+  @override
+  String compChoiceChange(String change) {
+    String _temp0 = intl.Intl.selectLogic(
+      change,
+      {
+        'never': 'permanente',
+        'levelUp': 'si può cambiare quando sali di livello',
+        'longRest': 'si può cambiare dopo un riposo lungo',
+        'shortRest': 'si può cambiare dopo un riposo breve o lungo',
+        'other': '$change',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compChoiceWhen(String what, String when) {
+    return '$what; $when';
+  }
+
+  @override
+  String compChoicePerUse(String list, String counts) {
+    return 'Si sceglie a ogni uso tra: $list. Effetti insieme: $counts';
+  }
+
+  @override
+  String compChoicePerUsePool(String list, String feature) {
+    return 'Si sceglie a ogni uso tra: $list, insieme agli effetti di $feature';
+  }
+
+  @override
+  String compChoicePick(String pick) {
+    String _temp0 = intl.Intl.selectLogic(
+      pick,
+      {
+        'expertise': 'Maestria in abilità in cui hai competenza',
+        'skill': 'competenza in abilità',
+        'language': 'lingue',
+        'weaponMastery': 'proprietà di padronanza di tipi di armi',
+        'spell': 'incantesimi',
+        'beastForm': 'forme bestiali conosciute',
+        'damageType': 'tipo di danno',
+        'other': '$pick',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compChoicePickCount(String count, String what) {
+    return '$count: $what';
+  }
+
+  @override
+  String compChoiceAmong(String what, String list) {
+    return '$what tra: $list';
+  }
+
+  @override
+  String compChoiceSpellLevel(String what, int level) {
+    return '$what di $level° livello';
+  }
+
+  @override
+  String compChoiceColumnCount(String column) {
+    return 'quante indica la colonna $column';
+  }
+
+  @override
+  String get faqQ64 => 'Nelle classi, cosa vuol dire \"permanente\" o \"si sceglie a ogni uso\"?';
+
+  @override
+  String get faqA64 => 'Ogni scelta di una classe dice quando si può cambiare, come scritto nell\'SRD: \"permanente\" non si cambia più; altre si cambiano quando sali di livello o dopo un riposo. Quelle \"a ogni uso\" (es. Colpo brutale) non si fissano: le scegli al tavolo ogni volta, e la scheda dice quanti effetti puoi usare insieme. Il DM ha l\'ultima parola.';
 }

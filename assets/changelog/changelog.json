@@ -2,6 +2,95 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.98.0",
+      "date": "2026-12-26",
+      "it": [
+        "Classi e sottoclassi approvate: le 12 classi e le 12 sottoclassi dell'SRD 5.2.1 ora le vedono tutti, anche gli ospiti e senza rete. Approvate anche le regole REG065-067.",
+        "Ogni scelta di una classe dice quando si può cambiare: permanente, quando sali di livello, dopo un riposo lungo o dopo un riposo breve o lungo.",
+        "Colpo brutale, Colpo astuto, Signore delle tattiche e Tecnica della mano aperta si scelgono a ogni uso: la scheda dice quanti effetti si usano insieme (es. 2 dal 17° livello per il Barbaro, dall'11° per il Ladro).",
+        "Nuove scelte come dati: Maestria, Padronanza d'armi, lingue, Conoscenza primordiale, Studioso, forme bestiali, Arcanum mistico, il secondo Stile di combattimento del Campione e altre.",
+        "Ogni sottoclasse ha la sua icona, scura e chiara. Una voce senza icona mostra l'icona di riserva, mai uno spazio vuoto."
+      ],
+      "en": [
+        "Classes and subclasses approved: the 12 classes and 12 subclasses of SRD 5.2.1 are now visible to everyone, guests and offline included. Rules REG065-067 approved too.",
+        "Every class choice says when it can be changed: permanent, when you gain a level, after a Long Rest or after a Short or Long Rest.",
+        "Brutal Strike, Cunning Strike, Tactical Master and Open Hand Technique are chosen at each use: the card says how many effects you can use at once (e.g. 2 from level 17 for the Barbarian, from level 11 for the Rogue).",
+        "New choices as data: Expertise, Weapon Mastery, languages, Primal Knowledge, Scholar, Beast forms, Mystic Arcanum, the Champion's second Fighting Style and more.",
+        "Each subclass has its own icon, dark and light. An entry without an icon shows the fallback icon, never an empty space."
+      ]
+    },
+    {
+      "version": "0.97.0",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Compendio: le 12 sottoclassi dell'SRD 5.2.1 (una per classe), ancora da approvare: per ora si vedono solo in Revisione, anche con il filtro Classe.",
+        "Scheda di una sottoclasse: classe, privilegi per livello, incantesimi sempre preparati collegati agli incantesimi del compendio e tabelle vere (incantesimi, tipi di terra)."
+      ],
+      "en": [
+        "Compendium: the 12 SRD 5.2.1 subclasses (one per class), still to be approved: for now they only show in Review, also with the Class filter.",
+        "Subclass page: class, features by level, always-prepared spells linked to the compendium spells and real tables (spells, land types)."
+      ]
+    },
+    {
+      "version": "0.96.0",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Compendio: le ultime 4 classi dell'SRD 5.2.1 (Paladino, Ranger, Stregone, Warlock), ancora da approvare: per ora si vedono solo in Revisione.",
+        "Classi: 28 Suppliche occulte con i loro prerequisiti, 10 opzioni di Metamagia e gli Stili di combattimento come scelte della scheda; tabella vera \"Creare slot incantesimo\" dello Stregone."
+      ],
+      "en": [
+        "Compendium: the last 4 SRD 5.2.1 classes (Paladin, Ranger, Sorcerer, Warlock), still to be approved: for now they only show in Review.",
+        "Classes: 28 Eldritch Invocations with their prerequisites, 10 Metamagic options and Fighting Styles as page choices; real \"Creating Spell Slots\" table for the Sorcerer."
+      ]
+    },
+    {
+      "version": "0.95.0",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Compendio: altre 4 classi dell'SRD 5.2.1 (Guerriero, Ladro, Mago, Monaco), ancora da approvare: per ora si vedono solo in Revisione.",
+        "Scheda di una classe: la tabella dei livelli ora sta subito dopo i dati, prima del testo; le scelte dei privilegi (Stile di combattimento, Colpo astuto…) sono righe della scheda."
+      ],
+      "en": [
+        "Compendium: 4 more SRD 5.2.1 classes (Fighter, Rogue, Wizard, Monk), still to be approved: for now they only show in Review.",
+        "Class page: the level table now sits right after the data, before the text; feature choices (Fighting Style, Cunning Strike…) are rows of the page."
+      ]
+    },
+    {
+      "version": "0.94.0",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Compendio: arrivano le prime 4 classi dell'SRD 5.2.1 (Barbaro, Bardo, Chierico, Druido), ancora da approvare: per ora si vedono solo in Revisione.",
+        "Scheda di una classe: Dado Vita, punti ferita, competenze, equipaggiamento con le voci collegate, scelte dei privilegi e la tabella dei livelli 1–20 con lo stesso componente delle altre tabelle.",
+        "Revisione: nuovo filtro Classe (la classe e le sue sottoclassi). Nuove regole REG065–067 (punti ferita per livello, privilegi, incantesimi della classe)."
+      ],
+      "en": [
+        "Compendium: the first 4 SRD 5.2.1 classes arrive (Barbarian, Bard, Cleric, Druid), still to be approved: for now they only show in Review.",
+        "Class page: Hit Point Die, hit points, proficiencies, equipment with linked entries, feature choices and the level 1–20 table with the same component as the other tables.",
+        "Review: new Class filter (the class and its subclasses). New rules REG065–067 (hit points per level, features, class spells)."
+      ]
+    },
+    {
+      "version": "0.93.0",
+      "date": "2026-12-24",
+      "lucien": false,
+      "it": [
+        "Tabelle vere in tutte le schede: intestazione in evidenza, righe separate, testo a capo nelle celle. Niente più \"|\" o \"---\".",
+        "Sul telefono le tabelle larghe scorrono di lato con la prima colonna ferma; se non ci stanno, ogni riga diventa un riquadro \"intestazione: valore\".",
+        "Il lettore di schermo legge ogni cella con la sua intestazione.",
+        "Ricomposte le tabelle di Presagio, Creazione, Scrutare, Parola divina, Spruzzo prismatico, Teletrasporto, Controllare tempo atmosferico e Muro prismatico, come nell'SRD."
+      ],
+      "en": [
+        "Real tables in every card: highlighted header, separated rows, text that wraps inside cells. No more \"|\" or \"---\".",
+        "On phones, wide tables scroll sideways with the first column fixed; if they still don't fit, each row becomes a \"header: value\" box.",
+        "Screen readers read every cell with its header.",
+        "Fixed the tables of Augury, Creation, Scrying, Divine Word, Prismatic Spray, Teleport, Control Weather and Prismatic Wall to match the SRD."
+      ]
+    },
+    {
       "version": "0.92.1",
       "date": "2026-12-24",
       "lucien": false,

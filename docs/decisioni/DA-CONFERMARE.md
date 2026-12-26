@@ -763,7 +763,7 @@ Fatte come chiesto. Dove il testo lasciava un dubbio ho seguito l'SRD 5.2.1 alla
 I dati stanno già nei campi giusti (componenti, materiale, tempo di lancio, gittata, durata). Il controllo dei pacchetti ora segnala queste righe se tornano (`strayHeaders` in `pack_validator.dart`); le tabelle vere degli incantesimi, come quella di Presagio, restano.
 
 ### 47. Specie (24/12/2026, branch `tappa-specie`, v0.92.0) — CONFERMATA il 24/12/2026
-**Esito (24/12/2026, v0.92.1)**: confermate. I refusi del testo italiano ufficiale e le tabelle restano come sono; "tabelle vere nel compendio" è un passo futuro in PROGRESS. Le righe sul 2014 restano DA VERIFICARE. Specie SPC002–010 e regole REG056–064 approvate dal proprietario.
+**Esito (24/12/2026, v0.92.1)**: confermate. I refusi del testo italiano ufficiale restano come sono. Le tabelle: sostituito dall'aggiunta del 24/12/2026, tabelle vere in tutta l'app (v0.93.0, voce 48). Le righe sul 2014 restano DA VERIFICARE. Specie SPC002–010 e regole REG056–064 approvate dal proprietario.
 
 Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice da annullare.
 
@@ -794,3 +794,44 @@ Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice 
 - Nel 2014 l'SRD aveva anche **Mezzelfo e Mezzorco**; nel 2024 ci sono **Goliath e Orco** e non ci sono più i "mezzi".
 - Soffio e Robustezza nanica cambiano. Il Soffio ora sostituisce un attacco, si usa un numero di volte pari al bonus di competenza, e dà il volo al 5º livello. La Robustezza nanica ora vale per ogni Nano, non solo per quello delle colline.
 - L'Umano nel 2014 aveva +1 a tutte le caratteristiche; nel 2024 ha Ispirazione eroica, un'abilità e un talento Origini.
+
+### 48. Tabelle vere (24/12/2026, branch `tappa-specie`, v0.93.0) — CONFERMATA dal proprietario (26/12/2026)
+Fatte come chiesto. Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice da annullare.
+1. **Ordine**: ho prima chiuso il passo in corso (v0.92.1) e fatto l'unione in main che avevi autorizzato; poi le tabelle, su `tappa-specie`, **non** unite in main. Il branch `tappa-classi` parte da `tappa-specie`, perché le classi devono usare lo stesso componente.
+2. **Intestazioni ripetute** dal cambio pagina (Spruzzo prismatico EN, Muro prismatico IT: una seconda riga "1d8 | Ray" e "Ordine | Effetti" in mezzo alla tabella): tolte, perché in una tabella unica sono la stessa intestazione. Nessuna altra parola cambiata.
+3. **Scrutare**: le due tabelle non hanno un titolo nell'SRD: restano senza, con le loro intestazioni.
+4. **Scelta della vista**: scorrimento laterale solo con almeno 3 colonne e se la prima colonna occupa al massimo il 45% dello spazio; colonne che scorrono larghe al massimo 220 px (×grandezza del testo). Se vuoi altre soglie: `lib/core/widgets/tables/atlas_table_layout.dart`.
+5. **Spazi prima della punteggiatura** nei testi dell'SRD (es. "ristorare superiore ." e "Additional Effects :"): lasciati come sono, perché non sono struttura della tabella.
+
+### 49. Classi (24/12/2026, branch `tappa-classi`, dalla v0.94.0) — CONFERMATA dal proprietario (26/12/2026), tranne le righe sul 2014 (restano DA VERIFICARE). Il punto 17 è superato dalla 50 (v0.98.0).
+Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice da annullare.
+1. **Codici**: CLS001–012 in ordine alfabetico italiano (come le icone che esistono già); sottoclassi con il prefisso **SCL**.
+2. **Nomi di privilegi, colonne e opzioni** stanno nei dati della voce (testo delle tabelle SRD IT/EN), non nei file di traduzione: sono testo SRD come i nomi delle voci. Le etichette della scheda (Dado Vita, Competenza nelle armi…) sono nei file di traduzione, con le parole dell'SRD italiano.
+3. **Due celle della tabella italiana diverse dal titolo del privilegio**: Chierico 20° "Intervento divino" (titolo: "Intervento divino superiore"), Ladro 20° "Pietra della buona fortuna" (titolo: "Colpo di fortuna"). Nella tabella ho lasciato la cella com'è; il testo resta com'è.
+4. **Libro degli incantesimi** (equipaggiamento del Mago) non è una voce del compendio: è scritto per nome IT/EN nei dati, senza codice.
+5. **Bastone ferrato come focus** (Druido, Mago): è l'arma WPN002 con l'indicazione "focus druidico/arcano", nessuna voce nuova.
+6. **Lista degli incantesimi della classe**: non copiata; viene dai dati degli incantesimi (classi di ogni incantesimo).
+7. **Grassetti del testo italiano**: dove il PDF italiano non mette il titoletto in grassetto (es. "Niente incantesimi" e "Oggetti" nella Forma selvatica) l'ho lasciato normale.
+8. **Numeri nelle scelte**: la scheda scrive "2 a scelta tra: …" con la cifra; il PDF scrive "Due a scelta tra: …". Il testo della voce resta quello del PDF.
+9. **Gruppo 2, testi**: il riquadro del Mago "Ampliare e sostituire un libro degli incantesimi" sta dopo il 5° livello (Memorizzare incantesimi), dove lo mette il PDF italiano; in inglese l'ho spostato nello stesso punto perché spezzava a metà il testo del 3° livello. "Copiare un incantesimo nel libro." in grassetto anche in italiano, come in inglese.
+10. **Costo dei Colpi astuti e subdoli** (1d6, 2d6…): resta nel testo, non nei dati.
+11. **Movimento senza armatura**: nella tabella si legge "+3 m" / "+10 ft", come nell'SRD, con le unità scelte nelle impostazioni.
+12. **Gruppo 3, testi**: "Breaking Your Oath" (EN) spostato dopo la Punizione del paladino come nel PDF italiano (in inglese spezzava Incanalare divinità). Prerequisiti delle suppliche in grassetto su una riga a parte anche dove il PDF li attacca al testo.
+13. **Metamagia**: l'ordine delle opzioni nel testo è quello alfabetico di ogni lingua (diverso tra IT e EN, come nel PDF); nei dati sono abbinate per contenuto (es. Careful Spell = Incantesimo preciso, Seeking Spell = Incantesimo mirato, Subtle Spell = Incantesimo celato).
+14. **Costi in punti stregoneria** e **"Ripetibile"**: il costo resta nel testo; "ripetibile" è anche nei dati delle suppliche.
+15. **Sottoclassi nello stesso pacchetto delle classi** (cartelle `scl0xx_*`), non in un pacchetto a parte: è la strada più semplice; si può separare dopo senza cambiare gli ID.
+16. **Tabelle degli incantesimi di sottoclasse**: celle copiate dal PDF di ogni lingua (in italiano l'ordine e le "e" sono quelli del PDF, es. "Aiuto, benedizione, cura ferite e ristorare inferiore"); i dati collegano gli incantesimi per ID.
+17. **Tecnica della mano aperta** (Disorientamento, Spinta, Rovesciamento) e **Affinità elementale** (tipo di danno): restano testo, perché si scelgono a ogni uso e non una volta per tutte.
+
+### 50. Scelte delle classi: quando si cambiano, effetti a ogni uso, icone (26/12/2026, branch `tappa-classi`, v0.98.0) — DA CONFERMARE
+Fatte come chiesto; nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice da annullare. Le 27 voci approvate restano approvate (cambiano solo i dati, non i testi).
+1. **Campo `change` su ogni scelta** (obbligatorio): `never` permanente, `levelUp` si cambia salendo di livello nella classe, `longRest` dopo un riposo lungo, `shortRest` dopo un riposo breve o lungo, `perUse` si sceglie a ogni uso (non si salva sul personaggio: la creazione guidata non la chiederà). Valori presi dal testo SRD di ogni privilegio.
+2. **Effetti insieme** (a ogni uso): Colpo brutale 1, dal 17° 2 (Colpo brutale migliorato, "two different Brutal Strike effects"); Colpo astuto 1, dall'11° 2 (Colpo astuto migliorato). Colpo brutale migliorato (13°) e Colpi infidi (14°) aggiungono opzioni e **condividono** il limite (campo `pool`).
+3. **Stile di combattimento**: Guerriero `levelUp` (l'SRD lo dice); Paladino e Ranger `never` (il loro testo non lo dice). **Campione 7°** (Stile aggiuntivo): `never`, perché la regola del Guerriero parla di "the feat you chose" con il privilegio del 1° livello. Se al tavolo lo cambiate anche voi salendo di livello, basta cambiare `never` in `levelUp`.
+4. **Circolo della Terra**: il tipo di terra è ora una scelta (`longRest`) con le 4 terre; le liste di incantesimi restano dove erano.
+5. **Affinità elementale** (Stregone draconico, 6°) è **permanente** ("Choose one of those types"): il punto 17 della 49 diceva "a ogni uso", era sbagliato. **Resilienza immonda** (Warlock immondo, 10°): `shortRest`. **Tecnica della mano aperta** e **Signore delle tattiche**: a ogni uso, 1 effetto.
+6. **Scelte che erano solo testo, ora dati** (campo `pick`): Maestria (Bardo 2°/9°, Ladro 1°/6°, Ranger 2° e 9°, Studioso del Mago tra 6 abilità), Padronanza d'armi (Barbaro e Guerriero dalla colonna, Ladro/Paladino/Ranger 2; `longRest`), Conoscenza primordiale (1 abilità della lista del Barbaro), Gergo ladresco (1 lingua), Esploratore esperto (1 Maestria + 2 lingue), Competenze bonus del Collegio della Sapienza (3 abilità), Scoperte magiche (2 incantesimi da Chierico/Druido/Mago, `levelUp`), forme bestiali conosciute del Druido (4/6/8, `longRest`), Arcanum mistico (una scelta per 11°/13°/15°/17°, `levelUp`), Maestria negli incantesimi (`longRest`) e Incantesimi personali del Mago (`never`).
+7. **Non messi come dati** (sono incantesimi del personaggio, arriveranno con la scheda): trucchetti e incantesimi preparati, libro degli incantesimi, Invocatore sapiente, Segreti magici del Bardo, trucchetti di Guerriero benedetto/druidico e Taumaturgo, Intervento divino (si sceglie l'incantesimo al momento).
+8. **Codice**: le scelte sono passate da `class_data.dart` a un file loro, `class_choice.dart` (class_data.dart avrebbe superato le 200 righe); nessuna funzione cambiata. In italiano "dall'8°" e "dall'11°" invece di "dal 8°/11°".
+9. **FAQ 63** ("Perché le Classi sono In arrivo?") non era più vera: ora dice dove trovare classi e sottoclassi. FAQ 64 nuova sulle scelte.
+10. **Icone**: ogni sottoclasse usa la sua icona SCL; icona di riserva in `ThemedPictureIcon` (chiara → scura → riserva). Oggi nessuna voce dei pacchetti pubblici la usa.

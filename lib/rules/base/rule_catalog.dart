@@ -67,6 +67,9 @@ import '../specie/reg061_tratti_per_livello.dart';
 import '../specie/reg062_usi_tratti.dart';
 import '../specie/reg063_soffio.dart';
 import '../specie/reg064_robustezza_nanica.dart';
+import '../punti_ferita/reg065_punti_ferita_livello.dart';
+import '../classi/reg066_privilegi_livello.dart';
+import '../classi/reg067_incantesimi_classe.dart';
 
 const List<RuleInfo> allRules = [
   reg001Info,
@@ -133,4 +136,7 @@ const List<RuleInfo> allRules = [
   reg062Info,
   reg063Info,
   reg064Info,
+  reg065Info,
+  reg066Info,
+  reg067Info,
 ];
