@@ -44,7 +44,11 @@ void main() {
     expect(saved.base.strength, 12);
     expect(saved.base.size, CreatureSize.small);
     // Si apre la scheda del personaggio nuovo.
-    expect(find.text('Forza 12 · Piccola'), findsOneWidget);
+    // Scheda (26/12/2026, schema 2): taglia e le 6 caratteristiche con il modificatore.
+    expect(find.text('Taglia: Piccola'), findsOneWidget);
+    expect(find.byKey(const Key('character-abilities')), findsOneWidget);
+    expect(find.textContaining('Forza (FOR)', findRichText: true), findsWidgets);
+    expect(find.textContaining('+1', findRichText: true), findsWidgets); // Forza 12 → +1 (REG002)
     expect(find.text('Dati del personaggio'), findsOneWidget);
   });
 

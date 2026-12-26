@@ -5108,7 +5108,7 @@ abstract class AppLocalizations {
   /// No description provided for @characterSheetSoon.
   ///
   /// In en, this message translates to:
-  /// **'For now the sheet has name, Strength, size, purse and inventory. Classes, hit points and level will come in the next stages.'**
+  /// **'For now the sheet has name, the 6 abilities (Edit changes Strength; the others will come with guided creation), size, purse and inventory. Classes, hit points and level will come in the next steps.'**
   String get characterSheetSoon;
 
   /// No description provided for @characterMoreActions.
@@ -7090,6 +7090,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every class choice says when it can be changed, as written in the SRD: \"permanent\" never changes; others change when you gain a level or after a rest. Choices made \"at each use\" (e.g. Brutal Strike) are not fixed: you pick them at the table each time, and the card says how many effects you can use at once. The DM has the final say.'**
   String get faqA64;
+
+  /// No description provided for @characterAbilityCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability'**
+  String get characterAbilityCol;
+
+  /// No description provided for @characterScoreCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get characterScoreCol;
+
+  /// No description provided for @characterModCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Modifier'**
+  String get characterModCol;
+
+  /// No description provided for @characterAbilityRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({abbr})'**
+  String characterAbilityRow(String name, String abbr);
+
+  /// No description provided for @characterSizeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Size: {size}'**
+  String characterSizeLine(String size);
+
+  /// No description provided for @faqQ65.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are all my character\'s abilities except Strength 10?'**
+  String get faqQ65;
+
+  /// No description provided for @faqA65.
+  ///
+  /// In en, this message translates to:
+  /// **'Until now a character only saved Strength. The other 5 abilities start at 10 and will be chosen with guided creation (standard array, point buy or dice rolled at the table). Strength, size, purse and inventory stay as they were.'**
+  String get faqA65;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

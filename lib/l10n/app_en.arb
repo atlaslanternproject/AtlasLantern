@@ -947,7 +947,7 @@
   "characterNotFound": "This character is gone: maybe it was deleted on another device.",
   "characterNewerVersion": "This character was saved by a newer version of AtlasLantern: you can look at it, but update the app to change it.",
   "characterLoadError": "I can't read your characters. Check your connection and reopen the page.",
-  "characterSheetSoon": "For now the sheet has name, Strength, size, purse and inventory. Classes, hit points and level will come in the next stages.",
+  "characterSheetSoon": "For now the sheet has name, the 6 abilities (Edit changes Strength; the others will come with guided creation), size, purse and inventory. Classes, hit points and level will come in the next steps.",
   "characterMoreActions": "More actions",
   "characterUnsavedBanner": "{count, plural, =1{1 change not saved online: tap to decide} other{{count} changes not saved online: tap to decide}}",
   "@characterUnsavedBanner": {"placeholders":{"count":{"type":"int"}}},
@@ -1398,5 +1398,14 @@
   "compChoiceColumnCount": "as many as the {column} column shows",
   "@compChoiceColumnCount": {"placeholders":{"column":{"type":"String"}}},
   "faqQ64": "In classes, what do \"permanent\" and \"chosen at each use\" mean?",
-  "faqA64": "Every class choice says when it can be changed, as written in the SRD: \"permanent\" never changes; others change when you gain a level or after a rest. Choices made \"at each use\" (e.g. Brutal Strike) are not fixed: you pick them at the table each time, and the card says how many effects you can use at once. The DM has the final say."
+  "faqA64": "Every class choice says when it can be changed, as written in the SRD: \"permanent\" never changes; others change when you gain a level or after a rest. Choices made \"at each use\" (e.g. Brutal Strike) are not fixed: you pick them at the table each time, and the card says how many effects you can use at once. The DM has the final say.",
+  "characterAbilityCol": "Ability",
+  "characterScoreCol": "Score",
+  "characterModCol": "Modifier",
+  "characterAbilityRow": "{name} ({abbr})",
+  "@characterAbilityRow": {"placeholders":{"name":{"type":"String"},"abbr":{"type":"String"}}},
+  "characterSizeLine": "Size: {size}",
+  "@characterSizeLine": {"placeholders":{"size":{"type":"String"}}},
+  "faqQ65": "Why are all my character's abilities except Strength 10?",
+  "faqA65": "Until now a character only saved Strength. The other 5 abilities start at 10 and will be chosen with guided creation (standard array, point buy or dice rolled at the table). Strength, size, purse and inventory stay as they were."
 }

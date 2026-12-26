@@ -2939,7 +2939,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get characterLoadError => 'Non riesco a leggere i personaggi. Controlla la connessione e riapri la pagina.';
 
   @override
-  String get characterSheetSoon => 'Per ora la scheda ha nome, Forza, taglia, borsa e inventario. Classi, punti ferita e livello arriveranno con le prossime tappe.';
+  String get characterSheetSoon => 'Per ora la scheda ha nome, le 6 caratteristiche (con Modifica cambi la Forza; le altre arriveranno con la creazione guidata), taglia, borsa e inventario. Classi, punti ferita e livello arriveranno con le prossime tappe.';
 
   @override
   String get characterMoreActions => 'Altre azioni';
@@ -4448,4 +4448,29 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA64 => 'Ogni scelta di una classe dice quando si può cambiare, come scritto nell\'SRD: \"permanente\" non si cambia più; altre si cambiano quando sali di livello o dopo un riposo. Quelle \"a ogni uso\" (es. Colpo brutale) non si fissano: le scegli al tavolo ogni volta, e la scheda dice quanti effetti puoi usare insieme. Il DM ha l\'ultima parola.';
+
+  @override
+  String get characterAbilityCol => 'Caratteristica';
+
+  @override
+  String get characterScoreCol => 'Punteggio';
+
+  @override
+  String get characterModCol => 'Modificatore';
+
+  @override
+  String characterAbilityRow(String name, String abbr) {
+    return '$name ($abbr)';
+  }
+
+  @override
+  String characterSizeLine(String size) {
+    return 'Taglia: $size';
+  }
+
+  @override
+  String get faqQ65 => 'Perché le caratteristiche del mio personaggio, tranne la Forza, sono tutte 10?';
+
+  @override
+  String get faqA65 => 'Fino a ora il personaggio salvava solo la Forza. Le altre 5 caratteristiche partono da 10 e si sceglieranno con la creazione guidata (serie standard, acquisto a punti o i dadi tirati al tavolo). Forza, taglia, borsa e inventario restano quelli che avevi.';
 }

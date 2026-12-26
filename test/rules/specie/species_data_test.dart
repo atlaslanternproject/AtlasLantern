@@ -71,10 +71,12 @@ void main() {
     expect(speciesProblems({...ok(), 'choice': {'trait': 'trance', 'options': []}}), contains('choice.trait non è un tratto della specie'));
   });
 
-  test('le specie non sono collegate ai personaggi (passo successivo)', () {
+  // Dal 26/12/2026 (schema 2) la specie è nel personaggio come CODICE (character_build*.dart);
+  // nessuna schermata la usa ancora (arriva con la creazione guidata).
+  test('le specie sono nel personaggio solo come dati (schermate nel passo successivo)', () {
     final hits = Directory('lib/features').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.dart')).where(
           (f) => f.readAsStringSync().contains('species'),
         );
-    expect(hits.map((f) => f.path), isEmpty);
+    expect(hits.map((f) => f.uri.pathSegments.last).toSet(), {'character_build.dart', 'character_build_codec.dart', 'character_build_check.dart'});
   });
 }

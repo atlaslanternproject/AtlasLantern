@@ -2939,7 +2939,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get characterLoadError => 'I can\'t read your characters. Check your connection and reopen the page.';
 
   @override
-  String get characterSheetSoon => 'For now the sheet has name, Strength, size, purse and inventory. Classes, hit points and level will come in the next stages.';
+  String get characterSheetSoon => 'For now the sheet has name, the 6 abilities (Edit changes Strength; the others will come with guided creation), size, purse and inventory. Classes, hit points and level will come in the next steps.';
 
   @override
   String get characterMoreActions => 'More actions';
@@ -4440,4 +4440,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA64 => 'Every class choice says when it can be changed, as written in the SRD: \"permanent\" never changes; others change when you gain a level or after a rest. Choices made \"at each use\" (e.g. Brutal Strike) are not fixed: you pick them at the table each time, and the card says how many effects you can use at once. The DM has the final say.';
+
+  @override
+  String get characterAbilityCol => 'Ability';
+
+  @override
+  String get characterScoreCol => 'Score';
+
+  @override
+  String get characterModCol => 'Modifier';
+
+  @override
+  String characterAbilityRow(String name, String abbr) {
+    return '$name ($abbr)';
+  }
+
+  @override
+  String characterSizeLine(String size) {
+    return 'Size: $size';
+  }
+
+  @override
+  String get faqQ65 => 'Why are all my character\'s abilities except Strength 10?';
+
+  @override
+  String get faqA65 => 'Until now a character only saved Strength. The other 5 abilities start at 10 and will be chosen with guided creation (standard array, point buy or dice rolled at the table). Strength, size, purse and inventory stay as they were.';
 }

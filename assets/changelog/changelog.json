@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.99.0",
+      "date": "2026-12-26",
+      "it": [
+        "La scheda del personaggio mostra le 6 caratteristiche con punteggio e modificatore, non più solo la Forza.",
+        "Il personaggio è pronto per specie, background, classi, talenti, lingue e incantesimi (dati salvati per codice): arriveranno con la creazione guidata.",
+        "I personaggi che hai già si aprono come prima: Forza, taglia, borsa e inventario restano identici; le altre caratteristiche partono da 10."
+      ],
+      "en": [
+        "The character sheet shows the 6 abilities with score and modifier, not just Strength.",
+        "Characters are ready for species, background, classes, feats, languages and spells (saved by code): they will come with guided creation.",
+        "Your existing characters open as before: Strength, size, purse and inventory stay the same; the other abilities start at 10."
+      ]
+    },
+    {
       "version": "0.98.0",
       "date": "2026-12-26",
       "it": [

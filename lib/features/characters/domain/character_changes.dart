@@ -7,6 +7,9 @@
 // - Gli altri campi: vince l'ultimo che arriva al server (stesso campo cambiato su due
 //   dispositivi).
 // - Una riga tolta si cancella intera; una riga nuova si scrive intera.
+// - Schema 1 → 2 (26/12/2026, punto 9): se il personaggio è ancora salvato in schema 1
+//   ([Character.storedSchema]), la prima modifica scrive `schema: 2` e TUTTO `base` nella
+//   stessa scrittura (mai "a metà"); `play` resta solo con i campi cambiati.
 // In F5.2 il salvataggio traduce [FieldDelete] in FieldValue.delete() e [FieldIncrement]
 // in FieldValue.increment(). Solo Dart puro.
 import 'character.dart';
@@ -37,7 +40,16 @@ class FieldIncrement {
 /// Campi da scrivere per passare da [before] a [after]; vuoto se non è cambiato nulla.
 Map<String, Object?> changedFields(Character before, Character after) {
   final out = <String, Object?>{};
-  _diff('', encodeCharacter(before), encodeCharacter(after), out);
+  final b = encodeCharacter(before), a = encodeCharacter(after);
+  if (before.storedSchema < characterSchema) {
+    // Se il passaggio non va: è qui (schema e base insieme).
+    _diff('play', b['play']! as Map<String, Object?>, a['play']! as Map<String, Object?>, out);
+    if (out.isEmpty && sameValue(b['base'], a['base'])) return out;
+    out['schema'] = characterSchema;
+    out['base'] = a['base'];
+    return out;
+  }
+  _diff('', b, a, out);
   return out;
 }
 

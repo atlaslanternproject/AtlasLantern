@@ -6,6 +6,7 @@
 // regole e in test/firestore_rules/rules.test.mjs. Solo Dart puro.
 import '../../../rules/rules.dart';
 import 'character.dart';
+import 'character_build_check.dart';
 import 'character_limits.dart';
 import 'item_ids.dart';
 import 'personal_item.dart';
@@ -25,6 +26,9 @@ List<String> validateCharacter(Character c) {
   final problems = <String>{};
   if (c.base.name.length > maxCharacterNameLength) problems.add(problemName);
   if (!isValidAbilityScore(c.base.strength)) problems.add(problemStrength);
+  // Schema 2 (26/12/2026): i 6 punteggi e la costruzione (character_build_check.dart).
+  problems.addAll(abilityProblems(c.base.abilities));
+  problems.addAll(buildProblems(c.base.build));
   if (c.play.items.length > maxInventoryItems) problems.add(problemTooManyItems);
   for (final v in c.play.purse.values) {
     if (v < 0 || v > maxCoinsPerType) problems.add(problemCoins);

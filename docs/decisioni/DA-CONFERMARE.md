@@ -835,3 +835,15 @@ Fatte come chiesto; nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la s
 8. **Codice**: le scelte sono passate da `class_data.dart` a un file loro, `class_choice.dart` (class_data.dart avrebbe superato le 200 righe); nessuna funzione cambiata. In italiano "dall'8°" e "dall'11°" invece di "dal 8°/11°".
 9. **FAQ 63** ("Perché le Classi sono In arrivo?") non era più vera: ora dice dove trovare classi e sottoclassi. FAQ 64 nuova sulle scelte.
 10. **Icone**: ogni sottoclasse usa la sua icona SCL; icona di riserva in `ThemedPictureIcon` (chiara → scura → riserva). Oggi nessuna voce dei pacchetti pubblici la usa.
+
+### 51. Personaggio schema 2 (26/12/2026, branch `tappa-personaggio`, v0.99.0, NON pubblicato) — DA CONFERMARE
+Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice da annullare. Schema: `docs/decisioni/SCHEMA-PERSONAGGIO-2.md`.
+1. **Aumenti dei punteggi salendo di livello**: nel 2024 sono il talento "Aumento dei punteggi di caratteristica" (TLN009); si salvano come talento con le sue scelte (`{"abilities": ["AST006", "AST006"]}` = +2), non come campo a parte.
+2. **Maestrie, padronanze delle armi, lingue delle classi**: stanno nelle scelte della classe (chiave privilegio_livello…), non in campi separati; le lingue delle origini in `languages`.
+3. **Taglia**: resta in `base.size` (taglia effettiva, come oggi); la specie salva solo l'opzione scelta.
+4. **Due dispositivi durante il passaggio**: se un dispositivo senza rete ha ancora il personaggio in schema 1 e lo modifica, al ritorno della rete riscrive tutto `base` (Forza + le altre a 10) e può annullare punteggi cambiati nel frattempo sull'altro dispositivo. Caso raro (oggi gli altri punteggi non si cambiano ancora dall'app); nessun dato dell'inventario si perde.
+5. **Limite di Firestore (1000 espressioni per richiesta)**: per starci dentro, in una modifica le regole ricontrollano solo le parti cambiate; alla creazione controllano tutto. Il personaggio "al massimo di tutto" (20° livello, 30 talenti, 300 righe d'inventario) passa con un margine stimato di 100–300 espressioni. Ogni campo nuovo futuro va controllato allo stesso modo.
+6. **Cosa le regole non controllano** (lo fa l'app prima di salvare): i codici dentro le liste (talenti, lingue, incantesimi…), un codice vuoto, una lista scritta come testo breve. Le regole controllano chiavi, tipi principali, lunghezze massime, punteggi 1–30, livello 1–20, aumenti +1/+2.
+7. **Scheda**: le 6 caratteristiche sono i punteggi di partenza; i bonus di background e talenti si sommeranno quando arriva la creazione guidata. Dal pulsante "Modifica" si cambia ancora solo la Forza (modulo approvato, non toccato).
+8. **Test vecchio aggiornato**: "le specie non sono collegate ai personaggi" ora dice "sono nel personaggio solo come dati"; tre test della scheda ora scorrono fino al carico e ai riposi, che stanno più in basso.
+9. **FAQ 65** nuova (perché le altre caratteristiche sono 10).

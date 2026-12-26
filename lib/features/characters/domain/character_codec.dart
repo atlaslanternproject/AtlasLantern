@@ -1,7 +1,8 @@
 // PERSONAGGI — da personaggio a dati salvabili e ritorno (F5.1, 22/12/2026).
 // Forma del documento (players/{uid}/characters/{id}, da F5.2):
-//   { schema: 1,
-//     base: { name, strength, size },
+//   { schema: 2,
+//     base: { name, size, abilities: { AST001: 10, … AST006 }, …costruzione (character_build_codec.dart) },
+//     (schema 1, fino al 26/12/2026: base: { name, strength, size }: si legge ancora, vedi decodeCharacter)
 //     play: { countCoinWeight, purse: { MON004: 12, … },
 //             items: { <id>: { ref, refVersion, quantity, containerId?, chargesLeft?,
 //                              lightMinutesLeft?, attuned?, identified?, hiddenByDm?,
@@ -16,6 +17,7 @@
 import '../../../compendium/domain/entry_instance.dart';
 import '../../../rules/rules.dart';
 import 'character.dart';
+import 'character_build_codec.dart';
 import 'character_limits.dart';
 import 'inventory_item.dart';
 import 'item_ids.dart';
@@ -25,8 +27,16 @@ typedef Json = Map<String, Object?>;
 
 Json encodeCharacter(Character c) => {
       'schema': characterSchema,
-      'base': {'name': c.base.name, 'strength': c.base.strength, 'size': c.base.size.name},
+      'base': encodeBase(c.base),
       'play': encodePlay(c.play),
+    };
+
+/// Il personaggio base in schema 2: nome, taglia, i 6 punteggi e la costruzione.
+Json encodeBase(CharacterBase b) => {
+      'name': b.name,
+      'size': b.size.name,
+      'abilities': {for (final e in b.abilities.entries) e.key.code: e.value},
+      ...encodeBuild(b.build),
     };
 
 Json encodePlay(PlayState p) => {
@@ -57,16 +67,30 @@ Json encodeItem(InventoryItem i) => {
 /// Il documento è stato scritto da una versione dell'app più nuova di questa.
 bool isNewerSchema(Json data) => _int(data['schema'], 1) > characterSchema;
 
+/// Legge schema 1 e 2. Schema 1 (26/12/2026, punto 9): portato allo schema 2 SOLO in memoria
+/// (Forza = quella salvata, le altre 5 = 10; nome, taglia, borsa e inventario identici);
+/// [Character.storedSchema] resta 1 finché la prima modifica non scrive lo schema 2.
 Character decodeCharacter(String id, Json data) {
   final base = _map(data['base']);
   final play = _map(data['play']);
+  final stored = _int(data['schema'], 1) >= 2 ? 2 : 1;
   final strength = _int(base['strength'], defaultStrength);
+  final scores = _map(base['abilities']);
+  int score(Ast a) {
+    final v = _int(scores[a.code], defaultAbilityScore);
+    return isValidAbilityScore(v) ? v : defaultAbilityScore;
+  }
+
   return Character(
     id: id,
+    storedSchema: stored,
     base: CharacterBase(
       name: _str(base['name']) ?? '',
-      strength: isValidAbilityScore(strength) ? strength : defaultStrength,
       size: CreatureSize.values.where((s) => s.name == base['size']).firstOrNull ?? CreatureSize.medium,
+      abilities: stored == 1
+          ? {Ast.str: isValidAbilityScore(strength) ? strength : defaultStrength}
+          : {for (final a in Ast.values) a: score(a)},
+      build: stored == 1 ? const CharacterBuild() : decodeBuild(base),
     ),
     play: PlayState(
       countCoinWeight: play['countCoinWeight'] == true,

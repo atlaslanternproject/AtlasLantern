@@ -2148,3 +2148,43 @@ Roleplay: la creazione guidata fa **solo** scelte di regole. Nessun testo su sto
 6. Apri il Monaco con le unità in metri: Movimento senza armatura "+3 m" dal 2° livello; in piedi "+10 ft".
 7. Apri lo Stregone: tabella "Creazione degli slot incantesimo" vera; riga Metamagia "2 dal 2° livello, 4 dal 10°, 6 dal 17°".
 8. Apri il Circolo della Terra: righe "Terra arida", "Terra polare"… con i nomi degli incantesimi; nel testo le 4 tabelle e "Interdizione della Natura".
+
+## Classi approvate e scelte (v0.98.0+138) — branch `tappa-classi` — PUBBLICATA e UNITA in main (26/12/2026)
+Valutazione: esistevano già dati delle scelte (`choices`), testo della scheda e icone; **esteso** il modulo delle scelte (nuovo file `class_choice.dart`, estratto da `class_data.dart` per stare sotto le 200 righe), nessuna funzione cambiata. Test: `class_choice_test.dart`, `class_view_test.dart`, `themed_icons_test.dart`.
+- 27 voci approvate (CLS001–012, SCL001–012, REG065–067), nessuna cambiata dopo la v0.97.0.
+- Ogni scelta dice quando si cambia (`change`); Colpo brutale/astuto, Signore delle tattiche, Tecnica della mano aperta: a ogni uso, con gli effetti insieme (2 dal 17° / dall'11°). Campione 7°: secondo Stile di combattimento. Scelte nuove come dati: vedi DA-CONFERMARE 50.
+- Icone proprie delle 12 sottoclassi (scure e chiare); icona di riserva in `ThemedPictureIcon`; oggi nessuna voce pubblica la usa.
+- Chrome senza rete 33/33; sito vero da ospite 31 OK, 0 NO (v0.98.0+138, "Classi, 24 voci", icone SCL e di riserva). Unione in main: `cfbb756`, senza conflitti (main identico a tappa-classi).
+
+## Personaggio schema 2 (v0.99.0+139) — branch `tappa-personaggio` — NON pubblicato (né app né regole)
+Valutazione: esistevano già il modello (`character.dart`), la lettura tollerante (`character_codec.dart`), i campi cambiati (`character_changes.dart`), i controlli (`character_validation.dart`), le regole F5.2 e le prove sull'emulatore. **Esteso** tutto questo (nessun modulo rifatto); file nuovi piccoli per la costruzione (`character_build*.dart`) e per la tabella delle caratteristiche (`abilities_table.dart`, che usa AtlasTable). Test: `schema2_test.dart`, `abilities_table_test.dart`, emulatore 131/131.
+- Schema completo: `docs/decisioni/SCHEMA-PERSONAGGIO-2.md` (scelte 1A, 2 come consigliato, 3A, 4A, 5A).
+- Passo 1: un personaggio schema 1 si converte solo in memoria; alla prima modifica si scrivono `schema: 2` e tutto `base` insieme.
+- Passo 2: regole Firestore nuove in `firestore.rules`, provate **solo sull'emulatore**: 131/131 come atteso (le 94 di prima + 37 nuove "S2"), Storage 17/17.
+- Passo 3: scheda con le 6 caratteristiche e il modificatore. 902 test, prova Lucien compresa.
+
+### Ordine di pubblicazione (quando dai l'ok) — PRIMA le regole, POI l'app
+1. **Regole** (`firebase deploy --only firestore:rules`): accettano sia lo schema 1 (app di oggi) sia lo schema 2. L'app pubblicata oggi (v0.98) continua a funzionare uguale: i suoi personaggi restano schema 1.
+2. Controllo: con l'app di oggi aggiungi un oggetto a un personaggio (deve salvarsi).
+3. **App** (build web + `firebase deploy --only hosting`, poi Android): da qui la prima modifica di ogni personaggio lo porta allo schema 2.
+- Se si pubblica l'app PRIMA delle regole: ogni modifica dei personaggi viene rifiutata dal server (avviso "non salvato"), nessun dato perso, ma non si salva niente finché non arrivano le regole.
+
+### Come tornare indietro
+- **Solo l'app** (rimettere la v0.98): i personaggi già in schema 2 si vedono ma in **sola lettura** (la v0.98 riconosce lo schema più nuovo); quelli ancora in schema 1 funzionano come oggi. Nessun dato perso. Le regole nuove possono restare.
+- **Le regole** (rimettere quelle di oggi): da fare solo se nessun personaggio è già passato allo schema 2. Se qualcuno è già passato, con le regole vecchie ogni sua modifica (anche l'inventario) verrebbe rifiutata: dati salvi ma bloccati. Prima si rimette l'app, le regole restano.
+
+### Cosa succede ai personaggi che esistono
+- Si aprono subito, uguali: nome, Forza, taglia, borsa e inventario identici; le altre 5 caratteristiche si vedono a 10.
+- Sul server non cambia niente finché non li modifichi. Alla prima modifica diventano schema 2 (stessa Forza in `abilities.AST001`).
+- Un telefono con l'app vecchia: li vede in sola lettura; una sua modifica fatta senza rete e arrivata dopo il passaggio passa se tocca solo inventario o monete, viene rifiutata (con avviso) se tocca la Forza. Il personaggio resta intatto.
+- Caso raro (DA-CONFERMARE 51.4): due dispositivi, uno senza rete durante il passaggio.
+
+## Prove da fare (v0.98.0 sul sito; v0.99.0 solo dopo la pubblicazione delle regole)
+1. Biblioteca da ospite, anche senza rete: "Classi, 24 voci"; ogni sottoclasse con la sua icona (Cacciatore, Campione…), tema scuro e chiaro.
+2. Apri il Barbaro: "Colpo brutale (9° livello)": "Si sceglie a ogni uso… Effetti insieme: 1 dal 9° livello, 2 dal 17° livello".
+3. Apri il Ladro: "Colpo astuto" con "2 dall'11° livello"; "Colpi infidi" "insieme agli effetti di Colpo astuto"; "Maestria" "2 dal 1° livello, 4 dal 6° livello…; permanente".
+4. Apri il Ranger, il Campione e il Circolo della Terra: scelte con "si può cambiare…" o "permanente"; Campione 7° "un Talento Stile di combattimento a scelta; permanente".
+5. Revisione: tipo "Sottoclasse" con le 12 icone proprie, tutte Approvate.
+6. Impostazioni > Domande frequenti: la 63 dice dove trovare classi e sottoclassi; la 64 spiega "permanente" e "a ogni uso".
+7. (dopo le regole e la v0.99) Apri un personaggio che hai già: Forza, taglia, borsa e inventario uguali; tabella con le 6 caratteristiche (le altre a 10) e i modificatori.
+8. (dopo le regole e la v0.99) Aggiungi una moneta a quel personaggio: si salva senza avvisi; riaprendo la pagina resta tutto uguale.

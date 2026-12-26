@@ -277,6 +277,102 @@ await check('94. F5 dopo l\'eliminazione non resta nessun personaggio', true, as
   const left = await getDocs(collection(user('u10'), 'players', 'u10', 'characters'));
   if (left.size !== 0) throw new Error(`restano ${left.size} personaggi`);
 });
+// --- Schema 2 del personaggio (26/12/2026, docs/decisioni/SCHEMA-PERSONAGGIO-2.md) ---
+// Le scritture imitano l'app nuova (character_codec.dart / character_changes.dart): il
+// personaggio nuovo si crea in schema 2; uno schema 1 passa allo schema 2 alla prima
+// modifica scrivendo "schema" e tutto "base" insieme. L'app vecchia scrive solo i campi cambiati.
+const abil = (over = {}) => ({ AST001: 10, AST002: 14, AST003: 14, AST004: 14, AST005: 14, AST006: 18, ...over });
+const base2 = (over = {}) => ({ name: 'Lucien', size: 'medium', abilities: abil(), ...over });
+const pg2 = (over = {}) => ({
+  schema: 2, base: base2(over.base ?? {}),
+  play: { countCoinWeight: false, purse: {}, items: {}, ...(over.play ?? {}) },
+  createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
+});
+const lv20 = () => base2({
+  abilityMethod: 'standard',
+  species: { id: 'SPC009', option: 'abyssal', spellAbility: 'AST006' },
+  background: { id: 'BCK001', increase: { AST005: 2, AST006: 1 } },
+  languages: ['LNG001', 'LNG003', 'LNG010'],
+  classes: [{
+    id: 'CLS012', level: 20, subclass: 'SCL012', skills: ['ABL003', 'ABL007'],
+    hp: [8, ...Array(19).fill(5)],
+    choices: Object.fromEntries([['eldritchInvocations_1', Array.from({ length: 10 }, (_, i) => 'invocation' + i)],
+      ...Array.from({ length: 39 }, (_, i) => ['choice' + i, Array(30).fill('agonizingBlast')])]),
+  }],
+  feats: [{ id: 'TLN048', source: 'background', level: 1, choices: { spellList: ['wizard'], cantrips: ['CAN005', 'CAN020'] } },
+    ...[4, 8, 12, 16].map((l) => ({ id: 'TLN009', source: 'class', level: l, choices: { abilities: ['AST006', 'AST006'] } })),
+    ...Array.from({ length: 25 }, () => ({ id: 'TLN001', source: 'other', level: 1 }))],
+  spells: { cantrips: Array(12).fill('CAN010'), prepared: Array(40).fill('SPL001'), book: Array(100).fill('SPL002') },
+  equipment: { class: 'a', background: 'b' },
+  overrides: Array.from({ length: 40 }, (_, i) => ({ path: 'classes.0.hp.' + i, value: 7, base: 5 })),
+});
+const pg2r = (who, id) => pc(who, who, id);
+await check('95. S2 creo un personaggio in schema 2', true, () => setDoc(pg2r('u1', 's2a'), pg2()));
+await check('96. S2 punteggio 0 rifiutato', false, () => updateDoc(pg2r('u1', 's2a'), { 'base.abilities.AST002': 0, updatedAt: serverTimestamp() }));
+await check('97. S2 punteggio 31 rifiutato', false, () => updateDoc(pg2r('u1', 's2a'), { 'base.abilities.AST002': 31, updatedAt: serverTimestamp() }));
+await check('98. S2 solo 5 punteggi rifiutato', false, () => updateDoc(pg2r('u1', 's2a'), { 'base.abilities.AST006': deleteField(), updatedAt: serverTimestamp() }));
+await check('99. S2 settimo campo nei punteggi rifiutato', false, () => updateDoc(pg2r('u1', 's2a'), { 'base.abilities.AST007': 10, updatedAt: serverTimestamp() }));
+await check('100. S2 campo sconosciuto in "base" rifiutato', false, () => updateDoc(pg2r('u1', 's2a'), { 'base.level': 20, updatedAt: serverTimestamp() }));
+await check('101. S2 livello 0 rifiutato', false, () => updateDoc(pg2r('u1', 's2a'), { 'base.classes': [{ id: 'CLS001', level: 0, hp: [] }], updatedAt: serverTimestamp() }));
+await check('102. S2 livello 21 rifiutato', false, () => updateDoc(pg2r('u1', 's2a'), { 'base.classes': [{ id: 'CLS001', level: 21, hp: [12] }], updatedAt: serverTimestamp() }));
+await check('103. S2 due classi rifiutate (v1)', false, () => updateDoc(pg2r('u1', 's2a'), {
+  'base.classes': [{ id: 'CLS001', level: 1, hp: [12] }, { id: 'CLS002', level: 1, hp: [8] }], updatedAt: serverTimestamp() }));
+await check('104. S2 passaggio 1 -> 2 (schema e base insieme, piu\' le monete cambiate)', true, async () => {
+  await setDoc(pg2r('u1', 'old1'), newPg({ base: { strength: 17, size: 'small' }, play: { items: { abcdefghij: row }, purse: { MON004: 25 } } }));
+  return updateDoc(pg2r('u1', 'old1'), {
+    schema: 2, base: { name: 'Lucien', size: 'small', abilities: abil({ AST001: 17, AST002: 10, AST003: 10, AST004: 10, AST005: 10, AST006: 10 }) },
+    'play.purse.MON004': increment(5), updatedAt: serverTimestamp() });
+});
+await check('105. S2 ritorno 2 -> 1 rifiutato', false, () => updateDoc(pg2r('u1', 'old1'), {
+  schema: 1, base: { name: 'Lucien', strength: 17, size: 'small' }, updatedAt: serverTimestamp() }));
+await check('106a. S2 un altro utente non legge un mio personaggio schema 2', false, () => getDoc(pc('u2', 'u1', 's2a')));
+await check('106b. S2 un altro utente non scrive un mio personaggio schema 2', false,
+  () => updateDoc(pc('u2', 'u1', 's2a'), { 'base.name': 'Rubato', updatedAt: serverTimestamp() }));
+await check('107. S2 la data di creazione non cambia', false, () => updateDoc(pg2r('u1', 's2a'), { createdAt: serverTimestamp(), updatedAt: serverTimestamp() }));
+await check('108. S2 un personaggio schema 1 di oggi si aggiorna ancora (Forza e inventario)', true, async () => {
+  await setDoc(pg2r('u1', 'old2'), newPg());
+  await updateDoc(pg2r('u1', 'old2'), { 'base.strength': 15, updatedAt: serverTimestamp() });
+  return updateDoc(pg2r('u1', 'old2'), { 'play.items.abcdefghij': row, updatedAt: serverTimestamp() });
+});
+await check('109. S2 app vecchia: cambia solo l\'inventario di un personaggio gia\' in schema 2', true,
+  () => updateDoc(pg2r('u1', 'old1'), { 'play.items.abcdefghij.quantity': increment(-1), 'play.purse.MON003': increment(2), updatedAt: serverTimestamp() }));
+// Modifica dell'app vecchia fatta SENZA RETE quando il personaggio era ancora schema 1 e
+// arrivata DOPO il passaggio (stessa scrittura, solo in ritardo).
+await check('110a. S2 app vecchia, senza rete, arriva dopo il passaggio: inventario accettato', true, async () => {
+  await setDoc(pg2r('u1', 'late'), newPg({ base: { strength: 12 }, play: { items: { abcdefghij: row } } }));
+  await updateDoc(pg2r('u1', 'late'), { schema: 2, base: base2({ abilities: abil({ AST001: 12 }) }), updatedAt: serverTimestamp() });
+  return updateDoc(pg2r('u1', 'late'), { 'play.items.abcdefghij.quantity': increment(-3), updatedAt: serverTimestamp() });
+});
+await check('110b. S2 app vecchia, senza rete, arriva dopo il passaggio: Forza rifiutata (personaggio intatto)', false,
+  () => updateDoc(pg2r('u1', 'late'), { 'base.strength': 14, updatedAt: serverTimestamp() }));
+await check('110c. S2 dopo il rifiuto il personaggio e\' ancora schema 2 e leggibile', true, async () => {
+  const d = (await getDoc(pg2r('u1', 'late'))).data();
+  if (d.schema !== 2 || 'strength' in d.base || d.play.items.abcdefghij.quantity !== 17) throw new Error(JSON.stringify(d.base));
+});
+await check('111. S2 personaggio di 20° livello con tutte le scelte (ai massimi)', true, () => setDoc(pg2r('u1', 'lv20'), { ...pg2(), base: lv20() }));
+await check('111b. S2 20° livello: modifico una scelta (solo il campo cambiato)', true,
+  () => updateDoc(pg2r('u1', 'lv20'), { 'base.abilities.AST006': 20, updatedAt: serverTimestamp() }));
+const big = (patch) => ({ ...pg2(), base: { ...lv20(), ...patch } });
+await check('112a. S2 troppo grande: 31 talenti', false, () => setDoc(pg2r('u1', 'big1'), big({ feats: Array(31).fill({ id: 'TLN001', source: 'other', level: 1 }) })));
+await check('112b. S2 troppo grande: 101 incantesimi nel libro', false, () => setDoc(pg2r('u1', 'big2'), big({ spells: { book: Array(101).fill('SPL001') } })));
+await check('112c. S2 troppo grande: 41 scelte di classe', false, () => setDoc(pg2r('u1', 'big3'), big({
+  classes: [{ id: 'CLS012', level: 20, hp: [8], choices: Object.fromEntries(Array.from({ length: 41 }, (_, i) => ['c' + i, ['x']])) }] })));
+await check('112d. S2 troppo grande: 21 punti ferita per 20 livelli', false, () => setDoc(pg2r('u1', 'big4'), big({ classes: [{ id: 'CLS012', level: 20, hp: Array(21).fill(5) }] })));
+await check('112e. S2 troppo grande: opzione della specie di 31 caratteri', false, () => setDoc(pg2r('u1', 'big5'), big({ species: { id: 'SPC009', option: 'x'.repeat(31) } })));
+await check('112f. S2 troppo grande: 11 lingue', false, () => setDoc(pg2r('u1', 'big6'), big({ languages: Array(11).fill('LNG001') })));
+await check('112g. S2 background con +3', false, () => setDoc(pg2r('u1', 'big7'), big({ background: { id: 'BCK001', increase: { AST001: 3, AST002: 1 } } })));
+await check('112h. S2 schema 3 (app futura) rifiutato', false, () => setDoc(pg2r('u1', 'big8'), { ...pg2(), schema: 3 }));
+// Limite di Firestore (massimo 1000 espressioni per richiesta): il caso peggiore, tutto al
+// massimo (20° livello, 30 talenti con 10 scelte, 300 righe d'inventario, 5 monete).
+const maxPg = () => ({ ...pg2({ play: { countCoinWeight: true, purse: { MON001: 1, MON002: 2, MON003: 3, MON004: 4, MON005: 5 }, items: rows(300) } }),
+  base: { ...lv20(), name: 'x'.repeat(40), species: { id: 'SPC009', option: 'abyssal', spellAbility: 'AST006', skill: 'ABL013' },
+    background: { id: 'BCK001', increase: { AST004: 1, AST005: 1, AST006: 1 }, tool: 'TLS003' }, languages: Array(10).fill('LNG001'),
+    feats: Array(30).fill({ id: 'TLN001', source: 'other', level: 1, choices: Object.fromEntries(Array.from({ length: 10 }, (_, i) => ['k' + i, Array(10).fill('AST001')])) }) } });
+await check('113. S2 limite di Firestore: creo un personaggio al massimo di tutto', true, () => setDoc(pg2r('u1', 'max'), maxPg()));
+await check('113b. S2 limite di Firestore: modifico inventario e punteggi del personaggio al massimo', true,
+  () => updateDoc(pg2r('u1', 'max'), { 'base.abilities.AST001': 11, 'play.items.r000000001.quantity': increment(-1), updatedAt: serverTimestamp() }));
+await check('114. S2 modifica di una sola parte non valida (specie senza codice) rifiutata', false,
+  () => updateDoc(pg2r('u1', 'max'), { 'base.species': { option: 'abyssal' }, updatedAt: serverTimestamp() }));
 await env.cleanup();
 
 // --- Risultato ---
