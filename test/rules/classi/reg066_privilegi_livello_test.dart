@@ -56,7 +56,7 @@ void main() {
 
   test('scelte contate per livello: suppliche dalla colonna, metamagia 2/4/6, stile di combattimento', () {
     final warlock = klass('CLS012'), sorcerer = klass('CLS011'), paladin = klass('CLS009');
-    final inv = warlock.choices.single;
+    final inv = warlock.choices.firstWhere((c) => c.feature == 'eldritchInvocations');
     expect(inv.options, hasLength(28));
     expect([for (var l = 1; l <= 20; l++) choiceCountAt(warlock, inv, l)], [1, 3, 3, 3, 5, 5, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 10]);
     expect(inv.options.firstWhere((o) => o.code == 'devouringBlade').prerequisite, {'level': 12, 'invocation': 'thirstingBlade'});
@@ -64,7 +64,7 @@ void main() {
     final meta = sorcerer.choices.single;
     expect(meta.options, hasLength(10));
     expect([1, 2, 9, 10, 16, 17, 20].map((l) => choiceCountAt(sorcerer, meta, l)), [0, 2, 2, 4, 4, 6, 6]);
-    final style = paladin.choices.single;
+    final style = paladin.choices.firstWhere((c) => c.feature == 'fightingStyle');
     expect((style.level, style.featCategory, style.options.single.code), (2, 'fightingStyle', 'blessedWarrior'));
     expect(choiceCountAt(paladin, style, 1), 0);
     expect(choiceCountAt(paladin, style, 2), 1);

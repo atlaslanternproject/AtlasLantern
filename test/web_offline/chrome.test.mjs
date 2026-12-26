@@ -164,11 +164,12 @@ try {
   // 23/12/2026 (v0.87.0): approvate anche dotazioni (7) e lingue (19) → Oggetti 182, Regole 129.
   // 24/12/2026 (v0.89.0): approvati talenti (17), background (4) e REG051-055 → Regole 134.
   // 24/12/2026 (v0.92.1): approvati REG056-064 → Regole 143; specie e dati di tiro approvati.
-  ok('senza rete: Biblioteca SRD da ospite (339 incantesimi, 182 oggetti, 143 regole, 17 talenti, 4 background)', t.includes('339') && t.includes('182') && t.includes('143') && t.includes('17') && t.includes('Sei ospite'), t.slice(0, 300));
+  // 26/12/2026 (v0.98.0): approvati classi, sottoclassi e REG065-067 → Regole 146, Classi 24.
+  ok('senza rete: Biblioteca SRD da ospite (339 incantesimi, 182 oggetti, 146 regole, 17 talenti, 4 background)', t.includes('339') && t.includes('182') && t.includes('146') && t.includes('17') && t.includes('Sei ospite'), t.slice(0, 300));
   // Specie: approvate il 24/12/2026 (v0.92.1) → l'ospite le vede anche senza rete.
   ok('ospite: Specie con le voci (9 voci)', t.includes('Specie, 9 voci'), t.slice(0, 300));
-  // Classi (24/12/2026, v0.94.0): tutte da approvare → l'ospite vede "Classi, In arrivo".
-  ok('ospite: Classi in arrivo', t.includes('Classi, In arrivo'), t.slice(0, 300));
+  // Classi: approvate il 26/12/2026 (v0.98.0) → l'ospite le vede anche senza rete (12 classi + 12 sottoclassi).
+  ok('ospite: Classi con le voci (24 voci)', t.includes('Classi, 24 voci'), t.slice(0, 300));
   await shot(page, '1_biblioteca_senza_rete');
   t = await open(page, '/#/compendium/items');
   ok('senza rete: categoria Oggetti con le sue voci', t.includes('Ampolla') || t.includes('Barile'));
@@ -241,7 +242,19 @@ try {
   ok('ospite: Background con le voci (Accolito, 4 voci)', t.includes('Accolito') && t.includes('4 voci'), t.slice(0, 200));
   t = await open(page, '/#/compendium/rules');
   // L'elenco mostra solo le prime carte: il numero dice che lingue e REG051-055 ci sono (110 + 19 + 5).
-  ok('ospite: lingue e regole approvate fra le Regole (143 voci)', t.includes('143 voci'), t.slice(0, 200));
+  ok('ospite: lingue e regole approvate fra le Regole (146 voci)', t.includes('146 voci'), t.slice(0, 200));
+  // Classi e sottoclassi senza rete (26/12/2026): elenco, icone SCL scure e chiare e icona
+  // di riserva (scura e chiara) nella copia.
+  t = await open(page, '/#/compendium/classes');
+  ok('senza rete: Classi con le voci (Barbaro, 24 voci)', t.includes('Barbaro') && t.includes('24 voci'), t.slice(0, 200));
+  await shot(page, '3_classi_senza_rete');
+  const cls = await page.evaluate(async () => {
+    const j = await fetch('assets/assets/compendium/classes_srd.json').then((r) => r.json());
+    const files = ['items/SCL001', 'items_light/SCL001', 'items/SCL012', 'items_light/SCL012', 'items/fallback', 'items_light/fallback'];
+    const icons = await Promise.all(files.map((i) => fetch('assets/assets/models/' + i + '.png').then((r) => r.ok, () => false)));
+    return [j.entries.length, j.entries.every((e) => e.source === 'srd52' && e.status === 'approvata'), icons.every(Boolean)];
+  });
+  ok('senza rete: 24 classi e sottoclassi nella copia, approvate, icone SCL e di riserva scure e chiare', JSON.stringify(cls) === '[24,true,true]', JSON.stringify(cls));
   ok('senza rete: nessun file del sito mancante (icone, caratteri, motore)', failed.length === 0, failed.slice(0, 5).join(' '));
   // Dadi senza rete: il visore 3D ha i suoi file (altrimenti rotellina infinita), il modello
   // 3D del dado manca ma risponde subito (il tiro dà il risultato dopo l'animazione).

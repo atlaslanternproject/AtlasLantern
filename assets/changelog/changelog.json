@@ -2,6 +2,24 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.98.0",
+      "date": "2026-12-26",
+      "it": [
+        "Classi e sottoclassi approvate: le 12 classi e le 12 sottoclassi dell'SRD 5.2.1 ora le vedono tutti, anche gli ospiti e senza rete. Approvate anche le regole REG065-067.",
+        "Ogni scelta di una classe dice quando si può cambiare: permanente, quando sali di livello, dopo un riposo lungo o dopo un riposo breve o lungo.",
+        "Colpo brutale, Colpo astuto, Signore delle tattiche e Tecnica della mano aperta si scelgono a ogni uso: la scheda dice quanti effetti si usano insieme (es. 2 dal 17° livello per il Barbaro, dall'11° per il Ladro).",
+        "Nuove scelte come dati: Maestria, Padronanza d'armi, lingue, Conoscenza primordiale, Studioso, forme bestiali, Arcanum mistico, il secondo Stile di combattimento del Campione e altre.",
+        "Ogni sottoclasse ha la sua icona, scura e chiara. Una voce senza icona mostra l'icona di riserva, mai uno spazio vuoto."
+      ],
+      "en": [
+        "Classes and subclasses approved: the 12 classes and 12 subclasses of SRD 5.2.1 are now visible to everyone, guests and offline included. Rules REG065-067 approved too.",
+        "Every class choice says when it can be changed: permanent, when you gain a level, after a Long Rest or after a Short or Long Rest.",
+        "Brutal Strike, Cunning Strike, Tactical Master and Open Hand Technique are chosen at each use: the card says how many effects you can use at once (e.g. 2 from level 17 for the Barbarian, from level 11 for the Rogue).",
+        "New choices as data: Expertise, Weapon Mastery, languages, Primal Knowledge, Scholar, Beast forms, Mystic Arcanum, the Champion's second Fighting Style and more.",
+        "Each subclass has its own icon, dark and light. An entry without an icon shows the fallback icon, never an empty space."
+      ]
+    },
+    {
       "version": "0.97.0",
       "date": "2026-12-24",
       "lucien": false,

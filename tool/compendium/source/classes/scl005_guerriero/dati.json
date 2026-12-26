@@ -54,6 +54,16 @@
      "en": "Survivor"
     }
    }
+  ],
+  "choices": [
+   {
+    "feature": "additionalFightingStyle",
+    "level": 7,
+    "count": 1,
+    "change": "never",
+    "featCategory": "fightingStyle",
+    "options": []
+   }
   ]
  },
  "links": [

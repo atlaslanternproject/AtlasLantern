@@ -9,6 +9,8 @@ import 'package:atlaslantern_flutter/compendium/data/compendium_repository.dart'
 import 'package:atlaslantern_flutter/compendium/domain/compendium_pack.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/class_level_table.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/entry_facts.dart';
+import 'package:atlaslantern_flutter/compendium/presentation/entry_icon.dart';
+import 'package:atlaslantern_flutter/core/widgets/icons/item_icon.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/entry_view.dart';
 import 'package:atlaslantern_flutter/compendium/providers/compendium_providers.dart';
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
@@ -35,10 +37,10 @@ void main() {
   final classes = data.byId.values.where((e) => e.type == classType).toList()..sort((a, b) => a.id.compareTo(b.id));
   final subclasses = data.byId.values.where((e) => e.type == subclassType).toList()..sort((a, b) => a.id.compareTo(b.id));
 
-  test('classi e sottoclassi tutte da approvare: utenti e ospiti vedono "Classi: In arrivo"', () {
+  test('classi e sottoclassi tutte approvate (26/12/2026): utenti e ospiti le vedono', () {
     expect(classes, hasLength(12));
     expect(subclasses, hasLength(12));
-    expect([...classes, ...subclasses].where((e) => e.isApproved), isEmpty);
+    expect([...classes, ...subclasses].where((e) => !e.isApproved), isEmpty);
   });
 
   test('sottoclasse: classe, privilegi per livello e incantesimi con i nomi del compendio', () async {
@@ -52,7 +54,16 @@ void main() {
     expect(life['Incantesimi sempre preparati'], startsWith('3° livello: '));
     expect(life['Incantesimi sempre preparati'], isNot(contains('SPL')));
     expect(facts('SCL004')['Terra arida'], contains('9° livello: '));
-    expect(facts('SCL010')['Preda del cacciatore (3° livello)'], 'uno a scelta tra Sterminatore di colossi / Devastatore dell\'orda');
+    expect(facts('SCL010')['Preda del cacciatore (3° livello)'], 'uno a scelta tra Sterminatore di colossi / Devastatore dell\'orda; si può cambiare dopo un riposo breve o lungo');
+  });
+
+  testWidgets('ogni sottoclasse ha la SUA icona SCL (26/12/2026), scura e chiara, non quella della classe', (t) async {
+    for (final e in subclasses) {
+      expect(File('assets/models/items/${e.id}.png').existsSync(), isTrue, reason: e.id);
+      expect(File('assets/models/items_light/${e.id}.png').existsSync(), isTrue, reason: e.id);
+      await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: EntryIcon(entry: e)));
+      expect(t.widget<ItemIcon>(find.byType(ItemIcon)).itemId, e.id);
+    }
   });
 
   test('ogni classe ha la sua icona CLS, scura e chiara', () {
@@ -81,16 +92,19 @@ void main() {
     Map<String, String> facts(String id) => {
           for (final (k, v) in entryFacts(l10n, data.byId[id]!, AtlasFormats(const RegionalSettings(), 'it'))) k: v,
         };
-    expect(facts('CLS003')['Ordine divino (1° livello)'], 'uno a scelta tra Protettore / Taumaturgo');
-    expect(facts('CLS001')['Colpo brutale (9° livello)'], 'uno a scelta tra Colpo violento / Colpo spaccaossa');
+    expect(facts('CLS003')['Ordine divino (1° livello)'], 'uno a scelta tra Protettore / Taumaturgo; permanente');
+    expect(facts('CLS001')['Colpo brutale (9° livello)'],
+        'Si sceglie a ogni uso tra: Colpo violento, Colpo spaccaossa. Effetti insieme: 1 dal 9° livello, 2 dal 17° livello');
+    expect(facts('CLS001')['Colpo brutale migliorato (13° livello)'],
+        'Si sceglie a ogni uso tra: Colpo sbalorditivo, Colpo di scissione, insieme agli effetti di Colpo brutale');
     final druid = ClassData.fromData(data.byId['CLS004']!.data)!;
-    expect(druid.choices.map((c) => (c.feature, c.level)), [('primalOrder', 1), ('elementalFury', 7)]);
-    expect(facts('CLS005')['Stile di combattimento (1° livello)'], 'un Talento Stile di combattimento a scelta');
-    expect(facts('CLS006')['Colpo astuto (5° livello)'], 'uno a scelta tra Veleno / Inciampo / Ritirata');
+    expect(druid.choices.map((c) => (c.feature, c.level)), [('primalOrder', 1), ('wildShape', 2), ('elementalFury', 7)]);
+    expect(facts('CLS005')['Stile di combattimento (1° livello)'], 'un Talento Stile di combattimento a scelta; si può cambiare quando sali di livello');
+    expect(facts('CLS006')['Colpo astuto (5° livello)'], 'Si sceglie a ogni uso tra: Veleno, Inciampo, Ritirata. Effetti insieme: 1 dal 5° livello, 2 dall\'11° livello');
     expect(facts('CLS008')['Competenza nelle armi'], 'Armi semplici e armi da guerra con la proprietà leggera');
     expect(facts('CLS007')['Equipaggiamento A'], contains('Libro degli incantesimi'));
     expect(facts('CLS008')['Equipaggiamento A'], contains('lo stesso scelto sopra'));
-    expect(facts('CLS009')['Stile di combattimento (2° livello)'], 'un Talento Stile di combattimento a scelta o Guerriero benedetto');
+    expect(facts('CLS009')['Stile di combattimento (2° livello)'], 'un Talento Stile di combattimento a scelta o Guerriero benedetto; permanente');
     expect(facts('CLS011')['Metamagia (2° livello)'], startsWith('2 dal 2° livello, 4 dal 10° livello, 6 dal 17° livello, a scelta tra: '));
     expect(facts('CLS012')['Suppliche occulte (1° livello)'], allOf(startsWith('quante indica la colonna Suppliche occulte'), contains('Lama divoratrice (12°+)')));
   });

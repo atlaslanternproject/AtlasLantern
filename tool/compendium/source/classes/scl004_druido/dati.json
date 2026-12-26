@@ -140,6 +140,44 @@
      ]
     }
    }
+  ],
+  "choices": [
+   {
+    "feature": "circleOfTheLandSpells",
+    "level": 3,
+    "count": 1,
+    "change": "longRest",
+    "options": [
+     {
+      "code": "arid",
+      "name": {
+       "it": "Terra arida",
+       "en": "Arid Land"
+      }
+     },
+     {
+      "code": "polar",
+      "name": {
+       "it": "Terra polare",
+       "en": "Polar Land"
+      }
+     },
+     {
+      "code": "temperate",
+      "name": {
+       "it": "Terra temperata",
+       "en": "Temperate Land"
+      }
+     },
+     {
+      "code": "tropical",
+      "name": {
+       "it": "Terra tropicale",
+       "en": "Tropical Land"
+      }
+     }
+    ]
+   }
   ]
  },
  "links": [

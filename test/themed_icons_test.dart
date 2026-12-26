@@ -1,9 +1,12 @@
 // Icone a due versioni (08/12/2026 sera): le cartelle "_light" hanno gli STESSI file
 // delle originali (incantesimi e elementi) e l'icona sceglie la cartella dal tema.
 // Se fallisce: rilanciare tool/make_light_icons.dart (vedi l'intestazione).
+// Voce senza icona (26/12/2026): icona di riserva fallback.png, chiara nel tema chiaro
+// (ThemedPictureIcon), mai uno spazio vuoto.
 import 'dart:io';
 import 'package:atlaslantern_flutter/core/widgets/icons/item_icon.dart';
 import 'package:atlaslantern_flutter/core/widgets/icons/spell_icon.dart';
+import 'package:atlaslantern_flutter/core/widgets/icons/themed_picture_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -39,4 +42,19 @@ void main() {
     await t.pump(const Duration(seconds: 1)); // il cambio di tema è animato
     expect(_asset(t), 'assets/models/items_light/WPN001.png');
   });
+
+  for (final light in [false, true]) {
+    testWidgets('voce senza icona: icona di riserva, tema ${light ? 'chiaro' : 'scuro'}', (t) async {
+      expect(File(fallbackIconAsset).existsSync() && File(fallbackIconLightAsset).existsSync(), isTrue);
+      await t.pumpWidget(_app(const ItemIcon(itemId: 'zzz999'), light: light));
+      // Il file manca: il caricamento fallisce fuori dal tempo finto del test, poi si ridisegna.
+      for (var i = 0; i < 4; i++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await t.pump();
+      }
+      final shown = t.widgetList<Image>(find.byType(Image)).map((i) => (i.image as AssetImage).assetName).toList();
+      expect(shown.last, light ? fallbackIconLightAsset : fallbackIconAsset);
+      expect(find.byType(SizedBox).evaluate().where((e) => (e.widget as SizedBox).child == null && (e.widget as SizedBox).width == 48), isEmpty);
+    });
+  }
 }

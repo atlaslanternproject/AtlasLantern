@@ -536,6 +536,7 @@
     "feature": "primalOrder",
     "level": 1,
     "count": 1,
+    "change": "never",
     "options": [
      {
       "code": "magician",
@@ -554,9 +555,22 @@
     ]
    },
    {
+    "feature": "wildShape",
+    "level": 2,
+    "countByLevel": {
+     "2": 4,
+     "4": 6,
+     "8": 8
+    },
+    "change": "longRest",
+    "pick": "beastForm",
+    "options": []
+   },
+   {
     "feature": "elementalFury",
     "level": 7,
     "count": 1,
+    "change": "never",
     "options": [
      {
       "code": "potentSpellcasting",

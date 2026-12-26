@@ -66,7 +66,24 @@
     "SPL229",
     "SPL257"
    ]
-  }
+  },
+  "choices": [
+   {
+    "feature": "elementalAffinity",
+    "level": 6,
+    "count": 1,
+    "change": "never",
+    "pick": "damageType",
+    "from": [
+     "DMG001",
+     "DMG003",
+     "DMG004",
+     "DMG006",
+     "DMG009"
+    ],
+    "options": []
+   }
+  ]
  },
  "links": [
   "CLS011",
@@ -79,6 +96,11 @@
   "SPL203",
   "SPL183",
   "SPL229",
-  "SPL257"
+  "SPL257",
+  "DMG001",
+  "DMG003",
+  "DMG004",
+  "DMG006",
+  "DMG009"
  ]
 }

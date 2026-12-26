@@ -466,7 +466,61 @@
      1
     ]
    ]
-  }
+  },
+  "choices": [
+   {
+    "feature": "scholar",
+    "level": 2,
+    "count": 1,
+    "change": "never",
+    "pick": "expertise",
+    "from": [
+     "ABL003",
+     "ABL018",
+     "ABL006",
+     "ABL011",
+     "ABL012",
+     "ABL016"
+    ],
+    "options": []
+   },
+   {
+    "feature": "spellMastery",
+    "level": 18,
+    "count": 1,
+    "change": "longRest",
+    "pick": "spell",
+    "from": [
+     "CLS007"
+    ],
+    "spellLevel": 1,
+    "options": []
+   },
+   {
+    "feature": "spellMastery",
+    "level": 18,
+    "count": 1,
+    "change": "longRest",
+    "pick": "spell",
+    "from": [
+     "CLS007"
+    ],
+    "spellLevel": 2,
+    "options": []
+   },
+   {
+    "feature": "signatureSpells",
+    "level": 20,
+    "count": 2,
+    "change": "never",
+    "pick": "spell",
+    "from": [
+     "CLS007"
+    ],
+    "spellLevel": 3,
+    "options": []
+   }
+  ]
  },
  "links": [
   "AST004",
@@ -481,6 +535,7 @@
   "WPN008",
   "WPN002",
   "OBJ092",
-  "OBJ035"
+  "OBJ035",
+  "CLS007"
  ]
 }

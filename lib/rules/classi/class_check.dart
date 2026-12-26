@@ -3,10 +3,12 @@
 // problema dice quale campo non va. Controlla che ogni tabella abbia i 20 livelli.
 // Campi nuovi: aggiungerli qui e nello schema. Test: test/rules/classi/class_data_test.dart.
 // Solo Dart puro.
+import 'class_choice.dart';
 
 final RegExp _code = RegExp(r'^[a-z][A-Za-z]+$');
 final RegExp _ast = RegExp(r'^AST00[1-6]$');
 final RegExp _abl = RegExp(r'^ABL\d{3}$');
+final RegExp _fromId = RegExp(r'^(ABL|DMG|WPM|CLS)\d{3}$');
 
 const Set<String> _weapons = {'simple', 'martial', 'martialFinesseOrLight', 'martialLight'};
 const Set<String> _armor = {'light', 'medium', 'heavy', 'shields'};
@@ -41,7 +43,9 @@ List<String> _spellProblems(Object? sc) {
 /// Scelte dei privilegi (Ordine divino, Colpo brutale, Suppliche occulte…): ogni scelta sta
 /// su un privilegio che esiste, al suo livello o dopo; opzioni con codice unico e nomi IT/EN.
 /// Quante: count (numero fisso), countColumn (una colonna della tabella, es. Suppliche occulte)
-/// o countByLevel ({"2": 2, "10": 4}: quante in tutto da quel livello).
+/// o countByLevel ({"2": 2, "10": 4}: quante in tutto da quel livello). Ogni scelta dice quando
+/// si cambia (change); le scelte a ogni uso possono condividere il limite di un'altra (pool);
+/// pick/from/spellLevel per le scelte senza elenco (schema in class_choice.dart).
 List<String> _choiceProblems(Object? choices, Map<String, int> featureLevels, Set<String> columns) {
   bool countOk(Map c) {
     final byLevel = c['countByLevel'];
@@ -49,6 +53,7 @@ List<String> _choiceProblems(Object? choices, Map<String, int> featureLevels, Se
       return byLevel is Map && byLevel.isNotEmpty && byLevel.entries.every((e) => (int.tryParse('${e.key}') ?? 0) >= 1 && (int.tryParse('${e.key}') ?? 0) <= 20 && e.value is int);
     }
     if (c['countColumn'] != null) return columns.contains(c['countColumn']);
+    if (c['pool'] != null) return c['count'] == null;
     return c['count'] is int && (c['count'] as int) > 0;
   }
 
@@ -58,11 +63,12 @@ List<String> _choiceProblems(Object? choices, Map<String, int> featureLevels, Se
   for (final c in choices) {
     final feature = c is Map ? c['feature'] : null;
     if (c is! Map || feature is! String || !featureLevels.containsKey(feature) || c['level'] is! int || !countOk(c) || c['options'] is! List ||
-        ((c['options'] as List).isEmpty && c['featCategory'] is! String)) {
+        ((c['options'] as List).isEmpty && c['featCategory'] is! String && c['pick'] is! String)) {
       p.add('scelta non valida: ${c is Map ? feature : c}');
       continue;
     }
     if ((c['level'] as int) < featureLevels[feature]! || (c['level'] as int) > 20) p.add('scelta $feature: livello prima del privilegio');
+    p.addAll(_timingProblems(c, choices));
     final seen = <String>{};
     for (final o in c['options'] as List) {
       if (o is! Map || o['code'] is! String || !_code.hasMatch(o['code'] as String) || !_names(o['name']) || !seen.add(o['code'] as String)) {
@@ -124,5 +130,26 @@ List<String> classProblems(Map<String, Object?> d) {
   p.addAll(_spellProblems(d['spellcasting']));
   final columns = {for (final c in (d['columns'] as List?) ?? const []) if (c is Map) '${c['code']}'};
   p.addAll(_choiceProblems(d['choices'], firstLevel, columns));
+  return p;
+}
+
+/// Quando si cambia (obbligatorio), limite condiviso (pool) e scelte senza elenco (pick, from, spellLevel).
+List<String> _timingProblems(Map c, List choices) {
+  final feature = c['feature'];
+  final p = <String>[];
+  if (!ChoiceChange.values.any((v) => v.name == c['change'])) p.add('scelta $feature: change mancante o non valido (never, levelUp, longRest, shortRest, perUse)');
+  final pool = c['pool'];
+  if (pool != null &&
+      (c['change'] != 'perUse' || !choices.any((o) => o is Map && o['feature'] == pool && o['change'] == 'perUse' && o['pool'] == null))) {
+    p.add('scelta $feature: pool deve indicare una scelta a ogni uso');
+  }
+  final pick = c['pick'];
+  if (pick != null && !choicePicks.contains(pick)) p.add('scelta $feature: pick non valido');
+  final from = c['from'];
+  if (from != null && (from is! List || from.isEmpty || from.any((id) => id is! String || !_fromId.hasMatch(id)))) {
+    p.add('scelta $feature: from non valido');
+  }
+  final sl = c['spellLevel'];
+  if (sl != null && (sl is! int || sl < 1 || sl > 9 || pick != 'spell')) p.add('scelta $feature: spellLevel non valido');
   return p;
 }

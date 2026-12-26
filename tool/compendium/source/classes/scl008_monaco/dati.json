@@ -38,6 +38,37 @@
      "en": "Quivering Palm"
     }
    }
+  ],
+  "choices": [
+   {
+    "feature": "openHandTechnique",
+    "level": 3,
+    "count": 1,
+    "change": "perUse",
+    "options": [
+     {
+      "code": "addle",
+      "name": {
+       "it": "Disorientamento",
+       "en": "Addle"
+      }
+     },
+     {
+      "code": "push",
+      "name": {
+       "it": "Spinta",
+       "en": "Push"
+      }
+     },
+     {
+      "code": "topple",
+      "name": {
+       "it": "Rovesciamento",
+       "en": "Topple"
+      }
+     }
+    ]
+   }
   ]
  },
  "links": [

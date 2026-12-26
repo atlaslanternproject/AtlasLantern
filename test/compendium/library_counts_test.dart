@@ -3,7 +3,8 @@
 // tutte approvate il 10/12/2026; dal 23/12/2026 anche 88 voci di equipaggiamento in Oggetti →
 // 175, e 31 in Regole: REG038-050, proprietà e padronanze → 110; dal 23/12/2026 anche 7
 // dotazioni → 182 oggetti e 19 lingue → 129 regole; dal 24/12/2026 17 talenti, 4 background
-// e REG051-055 → 134 regole; dal 24/12/2026 (v0.92.1) 9 specie e REG056-064 → 143 regole), "In arrivo" solo
+// e REG051-055 → 134 regole; dal 24/12/2026 (v0.92.1) 9 specie e REG056-064 → 143 regole; dal 26/12/2026 (v0.98) 12 classi, 12 sottoclassi e REG065-067 →
+// 24 classi e 146 regole), "In arrivo" solo
 // dove la categoria è davvero vuota; le voci private approvate (membri del gruppo)
 // si sommano, le bozze no. Se fallisce dopo aver cambiato le sorgenti: aggiornare
 // i numeri qui sotto.
@@ -51,12 +52,13 @@ CompendiumPack _private(EntryStatus status) => CompendiumPack(
 );
 
 void main() {
-  test('numeri dai pacchetti veri: 339 incantesimi, 15 condizioni, 182 oggetti, 143 regole, 17 talenti, 4 background, 9 specie, il resto vuoto', () {
+  test('numeri dai pacchetti veri: 339 incantesimi, 15 condizioni, 182 oggetti, 146 regole, 17 talenti, 4 background, 9 specie, 24 classi, il resto vuoto', () {
     final counts = countByCategory(CompendiumData(_realPacks()).visible(includeDrafts: false));
     expect(counts[CompendiumCategory.spells], 339);
     expect(counts[CompendiumCategory.conditions], 15);
     expect(counts[CompendiumCategory.items], 182);
-    expect(counts[CompendiumCategory.rules], 143);
+    expect(counts[CompendiumCategory.rules], 146);
+    expect(counts[CompendiumCategory.classes], 24);
     expect(counts[CompendiumCategory.species], 9);
     expect(counts[CompendiumCategory.feats], 17);
     expect(counts[CompendiumCategory.backgrounds], 4);
@@ -68,6 +70,7 @@ void main() {
       CompendiumCategory.feats,
       CompendiumCategory.backgrounds,
       CompendiumCategory.species,
+      CompendiumCategory.classes,
     };
     for (final c in CompendiumCategory.values) {
       if (!full.contains(c)) expect(counts[c], 0, reason: c.name);
@@ -82,7 +85,7 @@ void main() {
     expect(spells(EntryStatus.bozza), 339);
   });
 
-  testWidgets('riquadri: 339, 15, 182, 143, 17, 4 e 9 scritti, "In arrivo" solo sulle 2 categorie vuote', (t) async {
+  testWidgets('riquadri: 339, 15, 182, 146, 17, 4, 9 e 24 scritti, "In arrivo" solo sulla categoria vuota', (t) async {
     SharedPreferences.setMockInitialValues({});
     t.view.physicalSize = const Size(412, 1400);
     t.view.devicePixelRatio = 1;
@@ -104,10 +107,11 @@ void main() {
     expect(find.text('339'), findsOneWidget);
     expect(find.text('15'), findsOneWidget);
     expect(find.text('182'), findsOneWidget);
-    expect(find.text('143'), findsOneWidget);
+    expect(find.text('146'), findsOneWidget);
     expect(find.text('17'), findsOneWidget);
     expect(find.text('4'), findsOneWidget);
     expect(find.text('9'), findsOneWidget);
-    expect(find.text('In arrivo'), findsNWidgets(CompendiumCategory.values.length - 7));
+    expect(find.text('24'), findsOneWidget);
+    expect(find.text('In arrivo'), findsNWidgets(CompendiumCategory.values.length - 8));
   });
 }

@@ -66,7 +66,31 @@
     "SPL232",
     "SPL251"
    ]
-  }
+  },
+  "choices": [
+   {
+    "feature": "fiendishResilience",
+    "level": 10,
+    "count": 1,
+    "change": "shortRest",
+    "pick": "damageType",
+    "from": [
+     "DMG001",
+     "DMG002",
+     "DMG003",
+     "DMG004",
+     "DMG006",
+     "DMG007",
+     "DMG008",
+     "DMG009",
+     "DMG010",
+     "DMG011",
+     "DMG012",
+     "DMG013"
+    ],
+    "options": []
+   }
+  ]
  },
  "links": [
   "CLS012",
@@ -79,6 +103,18 @@
   "SPL214",
   "SPL202",
   "SPL232",
-  "SPL251"
+  "SPL251",
+  "DMG001",
+  "DMG002",
+  "DMG003",
+  "DMG004",
+  "DMG006",
+  "DMG007",
+  "DMG008",
+  "DMG009",
+  "DMG010",
+  "DMG011",
+  "DMG012",
+  "DMG013"
  ]
 }

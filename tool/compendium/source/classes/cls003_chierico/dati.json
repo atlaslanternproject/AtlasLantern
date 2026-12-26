@@ -504,6 +504,7 @@
     "feature": "divineOrder",
     "level": 1,
     "count": 1,
+    "change": "never",
     "options": [
      {
       "code": "protector",
@@ -525,6 +526,7 @@
     "feature": "blessedStrikes",
     "level": 7,
     "count": 1,
+    "change": "never",
     "options": [
      {
       "code": "divineStrike",

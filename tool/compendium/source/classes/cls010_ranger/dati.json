@@ -468,9 +468,18 @@
   },
   "choices": [
    {
+    "feature": "weaponMastery",
+    "level": 1,
+    "count": 2,
+    "change": "longRest",
+    "pick": "weaponMastery",
+    "options": []
+   },
+   {
     "feature": "fightingStyle",
     "level": 2,
     "count": 1,
+    "change": "never",
     "featCategory": "fightingStyle",
     "options": [
      {
@@ -481,6 +490,30 @@
       }
      }
     ]
+   },
+   {
+    "feature": "deftExplorer",
+    "level": 2,
+    "count": 1,
+    "change": "never",
+    "pick": "expertise",
+    "options": []
+   },
+   {
+    "feature": "deftExplorer",
+    "level": 2,
+    "count": 2,
+    "change": "never",
+    "pick": "language",
+    "options": []
+   },
+   {
+    "feature": "expertise",
+    "level": 9,
+    "count": 2,
+    "change": "never",
+    "pick": "expertise",
+    "options": []
    }
   ]
  },

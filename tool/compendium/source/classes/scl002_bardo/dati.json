@@ -38,9 +38,35 @@
      "en": "Peerless Skill"
     }
    }
+  ],
+  "choices": [
+   {
+    "feature": "bonusProficiencies",
+    "level": 3,
+    "count": 3,
+    "change": "never",
+    "pick": "skill",
+    "options": []
+   },
+   {
+    "feature": "magicalDiscoveries",
+    "level": 6,
+    "count": 2,
+    "change": "levelUp",
+    "pick": "spell",
+    "from": [
+     "CLS003",
+     "CLS004",
+     "CLS007"
+    ],
+    "options": []
+   }
   ]
  },
  "links": [
-  "CLS002"
+  "CLS002",
+  "CLS003",
+  "CLS004",
+  "CLS007"
  ]
 }

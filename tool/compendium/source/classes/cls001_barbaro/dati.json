@@ -359,9 +359,37 @@
   ],
   "choices": [
    {
+    "feature": "weaponMastery",
+    "level": 1,
+    "countColumn": "weaponMastery",
+    "change": "longRest",
+    "pick": "weaponMastery",
+    "options": []
+   },
+   {
+    "feature": "primalKnowledge",
+    "level": 3,
+    "count": 1,
+    "change": "never",
+    "pick": "skill",
+    "from": [
+     "ABL002",
+     "ABL004",
+     "ABL008",
+     "ABL012",
+     "ABL013",
+     "ABL017"
+    ],
+    "options": []
+   },
+   {
     "feature": "brutalStrike",
     "level": 9,
-    "count": 1,
+    "countByLevel": {
+     "9": 1,
+     "17": 2
+    },
+    "change": "perUse",
     "options": [
      {
       "code": "forcefulBlow",
@@ -382,7 +410,8 @@
    {
     "feature": "improvedBrutalStrike",
     "level": 13,
-    "count": 1,
+    "change": "perUse",
+    "pool": "brutalStrike",
     "options": [
      {
       "code": "staggeringBlow",

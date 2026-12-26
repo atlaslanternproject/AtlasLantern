@@ -328,9 +328,40 @@
   ],
   "choices": [
    {
+    "feature": "expertise",
+    "level": 1,
+    "countByLevel": {
+     "1": 2,
+     "6": 4
+    },
+    "change": "never",
+    "pick": "expertise",
+    "options": []
+   },
+   {
+    "feature": "thievesCant",
+    "level": 1,
+    "count": 1,
+    "change": "never",
+    "pick": "language",
+    "options": []
+   },
+   {
+    "feature": "weaponMastery",
+    "level": 1,
+    "count": 2,
+    "change": "longRest",
+    "pick": "weaponMastery",
+    "options": []
+   },
+   {
     "feature": "cunningStrike",
     "level": 5,
-    "count": 1,
+    "countByLevel": {
+     "5": 1,
+     "11": 2
+    },
+    "change": "perUse",
     "options": [
      {
       "code": "poison",
@@ -358,7 +389,8 @@
    {
     "feature": "deviousStrikes",
     "level": 14,
-    "count": 1,
+    "change": "perUse",
+    "pool": "cunningStrike",
     "options": [
      {
       "code": "daze",

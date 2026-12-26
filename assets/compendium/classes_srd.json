@@ -1,7 +1,7 @@
 {
  "pack": "classes",
  "source": "srd52",
- "version": 5,
+ "version": 7,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -9,8 +9,8 @@
    "slug": "class.barbarian",
    "type": "class",
    "source": "srd52",
-   "status": "bozza",
-   "version": 2,
+   "status": "approvata",
+   "version": 3,
    "name": {
     "it": "Barbaro",
     "en": "Barbarian"
@@ -375,9 +375,37 @@
     ],
     "choices": [
      {
+      "feature": "weaponMastery",
+      "level": 1,
+      "countColumn": "weaponMastery",
+      "change": "longRest",
+      "pick": "weaponMastery",
+      "options": []
+     },
+     {
+      "feature": "primalKnowledge",
+      "level": 3,
+      "count": 1,
+      "change": "never",
+      "pick": "skill",
+      "from": [
+       "ABL002",
+       "ABL004",
+       "ABL008",
+       "ABL012",
+       "ABL013",
+       "ABL017"
+      ],
+      "options": []
+     },
+     {
       "feature": "brutalStrike",
       "level": 9,
-      "count": 1,
+      "countByLevel": {
+       "9": 1,
+       "17": 2
+      },
+      "change": "perUse",
       "options": [
        {
         "code": "forcefulBlow",
@@ -398,7 +426,8 @@
      {
       "feature": "improvedBrutalStrike",
       "level": 13,
-      "count": 1,
+      "change": "perUse",
+      "pool": "brutalStrike",
       "options": [
        {
         "code": "staggeringBlow",
@@ -441,8 +470,8 @@
    "slug": "class.bard",
    "type": "class",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Bardo",
     "en": "Bard"
@@ -950,7 +979,20 @@
        1
       ]
      ]
-    }
+    },
+    "choices": [
+     {
+      "feature": "expertise",
+      "level": 2,
+      "countByLevel": {
+       "2": 2,
+       "9": 4
+      },
+      "change": "never",
+      "pick": "expertise",
+      "options": []
+     }
+    ]
    },
    "text": {
     "it": "Diventare un bardo...\n\n**Come personaggio di 1º livello**\n\n• Ottiene tutte le caratteristiche della tabella Tratti del bardo.\n\n• Ottiene i privilegi di 1º livello da bardo, elencati nella tabella Privilegi del bardo.\n\n**Come personaggio multiclasse**\n\n• Ottiene i seguenti tratti della tabella Tratti del bardo: Dado Vita, competenza in un'abilità a scelta, competenza in uno strumento musicale a scelta e competenza nelle armature leggere.\n\n• Ottiene i privilegi di 1º livello da bardo, elencati nella tabella Privilegi del bardo. Per determinare il numero di slot incantesimo disponibili, vedi le regole multiclasse nel capitolo \"Creazione del personaggio\".\n\nIl bardo ottiene i seguenti privilegi di classe quando raggiunge i livelli specificati. Tali privilegi sono elencati nella tabella Privilegi del bardo.\n\n**Livello 1: Ispirazione bardica**\n\nUn bardo può ispirare gli altri in maniera soprannaturale tramite le parole, la musica o la danza. Questa ispirazione è rappresentata dal dado di Ispirazione bardica, un d6.\n\n**Utilizzare l'Ispirazione bardica.** Come azione bonus, il bardo può ispirare un'altra creatura entro 18 metri da sé che può vederlo o sentirlo. Quella creatura ottiene uno dei suoi dadi di Ispirazione bardica. Una creatura può possedere un solo dado di Ispirazione bardica alla volta.\n\nUna volta entro l'ora successiva, quando fallisce una prova con d20, la creatura può tirare il dado di Ispirazione bardica e aggiungere il risultato al d20, trasformando potenzialmente il fallimento in un successo. Un dado di Ispirazione bardica viene speso quando viene tirato.\n\n**Numero di utilizzi.** Il bardo può conferire un dado di Ispirazione bardica un numero di volte pari al valore del suo modificatore di Carisma (minimo di una volta) e recuperare tutti gli utilizzi spesi quando completa un riposo lungo.\n\n**Ai livelli superiori.** Il dado di Ispirazione bardica cambia quando si raggiungono determinati livelli da bardo, come indicato nella colonna Dado bardico della tabella Privilegi del bardo. Il dado diventa un d8 al 5º livello, un d10 al 10º livello e un d12 al 15º livello.\n\n**Livello 1: Incantesimi**\n\nIl bardo impara a lanciare incantesimi attraverso le arti bardiche. Consulta il capitolo \"Incantesimi\" per le regole relative al lancio degli incantesimi. Le informazioni sottostanti spiegano come applicare tali regole agli incantesimi da bardo, elencati nella relativa lista degli incantesimi più avanti nella descrizione della classe.\n\n**Trucchetti.** Un bardo conosce due trucchetti a scelta tratti dalla lista degli incantesimi da bardo. Sono consigliati beffa crudele e luci danzanti.\n\nOgni volta che il personaggio ottiene un livello da bardo, può sostituire uno dei suoi trucchetti con un altro trucchetto a scelta dalla lista degli incantesimi da bardo.\n\nQuando il personaggio raggiunge il 4º e il 10º livello da bardo, impara un altro trucchetto a scelta dalla lista degli incantesimi da bardo, come indicato nella colonna Trucchetti della tabella ­Privilegi del bardo.\n\n**Slot incantesimo.** La tabella Privilegi del bardo mostra gli slot incantesimo disponibili per i propri incantesimi di 1º livello o superiore. Tutti gli slot incantesimo consumati vengono ripristinati una volta completato un riposo lungo.\n\nIncantesimi preparati di 1º livello o superiore. Con questo privilegio, il personaggio prepara una lista di incantesimi di 1º livello o superiore che può lanciare. Per iniziare, sceglie quattro incantesimi di 1º livello dalla lista degli incantesimi da bardo. Sono consigliati charme su persone, spruzzo colorato, sussurri dissonanti e parola guaritrice.\n\nIl numero di incantesimi nella lista aumenta man mano che si ottengono livelli da bardo, come mostrato nella colonna Incantesimi preparati della tabella Privilegi del bardo. Ogni volta che il numero cresce, il bardo deve scegliere altri incantesimi dalla lista degli incantesimi da bardo finché il numero di incantesimi sulla sua lista non combacia con quello mostrato nella tabella. Gli incantesimi scelti devono essere di un livello di cui possiede degli slot incantesimo. Per esempio, nel caso di un bardo di 3º livello, la sua lista di incantesimi preparati può includere sei incantesimi di 1º e 2º livello in qualsiasi combinazione.\n\nSe un altro privilegio del bardo gli fornisce incantesimi che sono sempre preparati, questi non contano ai fini del numero di incantesimi preparabili con questo privilegio. Tuttavia, valgono comunque come incantesimi da bardo.\n\n**Cambiare gli incantesimi preparati.** Quando ottiene un livello da bardo, il personaggio può sostituire un incantesimo sulla propria lista con un altro incantesimo da bardo di cui possiede degli slot.\n\n**Caratteristica da incantatore.** Carisma è la caratteristica da incantatore per gli incantesimi da bardo.\n\n**Focus da incantatore.** Un bardo può usare uno strumento musicale come focus da incantatore per i suoi incantesimi da bardo.\n\n**Livello 2: Maestria**\n\nIl bardo ottiene Maestria (vedi \"Glossario delle regole\") in due abilità a scelta in cui ha competenza. Sono consigliate Intrattenere e Persuasione se il personaggio ha competenza in queste due.\n\nAl livello 9, il bardo ottiene Maestria in altre due abilità a scelta in cui ha competenza.\n\n**Livello 2: Factotum**\n\nIl bardo può aggiungere metà del suo bonus di competenza (arrotondato per difetto) a qualsiasi prova di caratteristica effettuata che utilizzi competenza in un'abilità che non ha ancora appreso e che non utilizzi il suo bonus di competenza.\n\nPer esempio, se effettua una prova di Forza (Atletica) ed è privo di competenza in Atletica, può aggiungere metà del suo bonus di competenza alla prova.\n\n**Livello 3: Sottoclasse del bardo**\n\nIl personaggio ottiene una sottoclasse del bardo a scelta. La descrizione della sottoclasse Collegio della Sapienza segue quella di questa classe. Una sottoclasse è una specializzazione che conferisce dei privilegi a determinati livelli da bardo. Per il resto della sua carriera, il personaggio ottiene tutti i privilegi della sottoclasse pari al suo livello da bardo attuale o a quelli inferiori.\n\n**Livello 4: Aumento dei punteggi di caratteristica**\n\nIl personaggio ottiene l'aumento dei punteggi di caratteristica (vedi capitolo \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. Questo privilegio si ottiene nuovamente all'8º, al 12º e al 16º livello da bardo.\n\n**Livello 5: Fonte di ispirazione**\n\nIl bardo recupera tutti i suoi utilizzi spesi di Ispirazione bardica quando completa un riposo breve o lungo.\n\nInoltre, può spendere uno slot incantesimo (nessuna azione richiesta) per recuperare un utilizzo speso di Ispirazione bardica.\n\n**Livello 7: Controfascino**\n\nIl bardo ottiene la capacità di usare note musicali o parole del potere per interferire negli effetti di influenza mentale. Se il bardo o una creatura entro 9 metri da lui fallisce un tiro salvezza contro un effetto che applica la condizione affascinato o spaventato, il bardo può usare una reazione per far sì che il tiro salvezza venga ripetuto e che il nuovo tiro disponga di vantaggio.\n\n**Livello 10: Segreti magici**\n\nIl bardo ha attinto ai segreti provenienti da una vasta gamma di tradizioni magiche. Ogni volta che il personaggio raggiunge un livello da bardo (incluso il livello attuale) e il numero di incantesimi preparati nella tabella Privilegi del bardo aumenta, il personaggio può scegliere un nuovo incantesimo preparato qualsiasi dalle liste degli incantesimi da bardo, chierico, druido e mago. Per il personaggio, gli incantesimi scelti contano come incantesimi da bardo (vedi la sezione di ciascuna classe per i rispettivi incantesimi). Inoltre, ogni volta che sostituisce un incantesimo preparato per la propria classe, può farlo con un incantesimo di queste liste.\n\n**Livello 18: Ispirazione superiore**\n\nQuando il bardo tira per l'iniziativa, se ha meno di due utilizzi di Ispirazione bardica, li recupera finché non ne ha due.\n\n**Livello 19: Dono epico**\n\nIl personaggio ottiene un Dono epico (vedi \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. È consigliato il Dono del richiamo degli incantesimi.\n\n**Livello 20: Parole della creazione**\n\nIl bardo padroneggia due Parole della creazione: le parole della vita e della morte. Pertanto, gli incantesimi parola del potere guarire e parola del potere uccidere sono sempre considerati preparati. Quando lancia uno dei due incantesimi, il bardo può bersagliare una seconda creatura se questa si trova entro 3 metri dal primo bersaglio.",
@@ -969,8 +1011,8 @@
    "slug": "class.cleric",
    "type": "class",
    "source": "srd52",
-   "status": "bozza",
-   "version": 2,
+   "status": "approvata",
+   "version": 3,
    "name": {
     "it": "Chierico",
     "en": "Cleric"
@@ -1480,6 +1522,7 @@
       "feature": "divineOrder",
       "level": 1,
       "count": 1,
+      "change": "never",
       "options": [
        {
         "code": "protector",
@@ -1501,6 +1544,7 @@
       "feature": "blessedStrikes",
       "level": 7,
       "count": 1,
+      "change": "never",
       "options": [
        {
         "code": "divineStrike",
@@ -1546,8 +1590,8 @@
    "slug": "class.druid",
    "type": "class",
    "source": "srd52",
-   "status": "bozza",
-   "version": 2,
+   "status": "approvata",
+   "version": 3,
    "name": {
     "it": "Druido",
     "en": "Druid"
@@ -2089,6 +2133,7 @@
       "feature": "primalOrder",
       "level": 1,
       "count": 1,
+      "change": "never",
       "options": [
        {
         "code": "magician",
@@ -2107,9 +2152,22 @@
       ]
      },
      {
+      "feature": "wildShape",
+      "level": 2,
+      "countByLevel": {
+       "2": 4,
+       "4": 6,
+       "8": 8
+      },
+      "change": "longRest",
+      "pick": "beastForm",
+      "options": []
+     },
+     {
       "feature": "elementalFury",
       "level": 7,
       "count": 1,
+      "change": "never",
       "options": [
        {
         "code": "potentSpellcasting",
@@ -2157,8 +2215,8 @@
    "slug": "class.fighter",
    "type": "class",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Guerriero",
     "en": "Fighter"
@@ -2551,7 +2609,29 @@
       "feature": "fightingStyle",
       "level": 1,
       "count": 1,
+      "change": "levelUp",
       "featCategory": "fightingStyle",
+      "options": []
+     },
+     {
+      "feature": "weaponMastery",
+      "level": 1,
+      "countColumn": "weaponMastery",
+      "change": "longRest",
+      "pick": "weaponMastery",
+      "options": []
+     },
+     {
+      "feature": "tacticalMaster",
+      "level": 9,
+      "count": 1,
+      "change": "perUse",
+      "pick": "weaponMastery",
+      "from": [
+       "WPM004",
+       "WPM005",
+       "WPM006"
+      ],
       "options": []
      }
     ]
@@ -2583,7 +2663,10 @@
     "WPN027",
     "WPN033",
     "OBJ058",
-    "OBJ036"
+    "OBJ036",
+    "WPM004",
+    "WPM005",
+    "WPM006"
    ]
   },
   {
@@ -2591,8 +2674,8 @@
    "slug": "class.rogue",
    "type": "class",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Ladro",
     "en": "Rogue"
@@ -2926,9 +3009,40 @@
     ],
     "choices": [
      {
+      "feature": "expertise",
+      "level": 1,
+      "countByLevel": {
+       "1": 2,
+       "6": 4
+      },
+      "change": "never",
+      "pick": "expertise",
+      "options": []
+     },
+     {
+      "feature": "thievesCant",
+      "level": 1,
+      "count": 1,
+      "change": "never",
+      "pick": "language",
+      "options": []
+     },
+     {
+      "feature": "weaponMastery",
+      "level": 1,
+      "count": 2,
+      "change": "longRest",
+      "pick": "weaponMastery",
+      "options": []
+     },
+     {
       "feature": "cunningStrike",
       "level": 5,
-      "count": 1,
+      "countByLevel": {
+       "5": 1,
+       "11": 2
+      },
+      "change": "perUse",
       "options": [
        {
         "code": "poison",
@@ -2956,7 +3070,8 @@
      {
       "feature": "deviousStrikes",
       "level": 14,
-      "count": 1,
+      "change": "perUse",
+      "pool": "cunningStrike",
       "options": [
        {
         "code": "daze",
@@ -3015,8 +3130,8 @@
    "slug": "class.wizard",
    "type": "class",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Mago",
     "en": "Wizard"
@@ -3488,7 +3603,61 @@
        1
       ]
      ]
-    }
+    },
+    "choices": [
+     {
+      "feature": "scholar",
+      "level": 2,
+      "count": 1,
+      "change": "never",
+      "pick": "expertise",
+      "from": [
+       "ABL003",
+       "ABL018",
+       "ABL006",
+       "ABL011",
+       "ABL012",
+       "ABL016"
+      ],
+      "options": []
+     },
+     {
+      "feature": "spellMastery",
+      "level": 18,
+      "count": 1,
+      "change": "longRest",
+      "pick": "spell",
+      "from": [
+       "CLS007"
+      ],
+      "spellLevel": 1,
+      "options": []
+     },
+     {
+      "feature": "spellMastery",
+      "level": 18,
+      "count": 1,
+      "change": "longRest",
+      "pick": "spell",
+      "from": [
+       "CLS007"
+      ],
+      "spellLevel": 2,
+      "options": []
+     },
+     {
+      "feature": "signatureSpells",
+      "level": 20,
+      "count": 2,
+      "change": "never",
+      "pick": "spell",
+      "from": [
+       "CLS007"
+      ],
+      "spellLevel": 3,
+      "options": []
+     }
+    ]
    },
    "text": {
     "it": "Diventare un mago...\n\n**Come personaggio di 1º livello**\n\n• Ottiene tutte le caratteristiche nella tabella Tratti del mago.\n\n• Ottiene i privilegi di 1º livello da mago, elencati nella tabella Privilegi del mago.\n\n**Come personaggio multiclasse**\n\n• Ottiene il Dado Vita dalla tabella Tratti del mago.\n• Ottiene i privilegi di 1º livello da mago, elencati nella tabella Privilegi del mago. Per determinare il numero di slot incantesimo disponibili, vedi le regole multiclasse nel capitolo \"Creazione del personaggio\".\n\nIl mago ottiene i seguenti privilegi di classe quando raggiunge i livelli specificati. Tali privilegi sono elencati nella tabella Privilegi del mago.\n\n**Livello 1: Incantesimi**\n\nIn quanto studioso della magia arcana, il mago ha imparato a lanciare incantesimi. Consulta il capitolo \"Incantesimi\" per le regole relative al lancio degli incantesimi. Le informazioni sottostanti spiegano come applicare tali regole agli incantesimi del mago, elencati nella relativa lista degli incantesimi più avanti nella descrizione della classe.\n\n**Trucchetti.** Il mago conosce tre trucchetti a scelta. Sono consigliati luce, mano magica e raggio di gelo. Ogni volta che il personaggio completa un riposo lungo, puoi sostituire uno dei suoi trucchetti di questo privilegio con un altro trucchetto a scelta.\n\nDopo aver raggiunto il 4º e il 10º livello da mago, il personaggio apprende un altro trucchetto a scelta, come mostrato nella colonna Trucchetti della tabella Privilegi del mago.\n\n**Libro degli incantesimi.** Lo studio delle arti arcane da parte del mago ha raggiunto il suo apice con la creazione di un particolare tomo: il suo libro degli incantesimi. Si tratta di un oggetto minuscolo che pesa 1,5 chilogrammi, conta 100 pagine e può essere letto solo dal personaggio o da qualcuno che lanci identificare. L'aspetto e i materiali che compongono il libro sono a tua discrezione: potrebbe essere un tomo dal dorso dorato o una raccolta di pergamene tenute insieme con della corda.\n\nIl libro contiene gli incantesimi di 1º livello o superiore noti al personaggio. Inizia con sei incantesimi da mago di 1º livello a scelta. Sono consigliati individuazione del magico, caduta morbida, armatura magica, dardo incantato, sonno e onda tonante.\n\nOgni volta che il personaggio acquisisce un livello da mago dopo il 1º, puoi aggiungere due incantesimi da mago a scelta al libro degli incantesimi. Ognuno di essi deve essere di un livello di cui il mago possiede degli slot incantesimo, come indicato nella tabella Privilegi del mago. Gli incantesimi rappresentano il culmine delle ricerche arcane svolte regolarmente dal personaggio.\n\n**Slot incantesimo.** La tabella Privilegi del mago mostra gli slot incantesimo disponibili per i propri incantesimi di 1º livello o superiore. Tutti gli slot incantesimo consumati vengono ripristinati una volta completato un riposo lungo.\n\nIncantesimi preparati di 1º livello o superiore. Con questo privilegio, il personaggio prepara una lista di incantesimi di 1º livello o superiore che può lanciare. Per farlo, devi scegliere quattro incantesimi dal suo libro degli incantesimi. Gli incantesimi scelti devono essere di un livello di cui possiede degli slot incantesimo.\n\nIl numero di incantesimi nella lista aumenta man mano che il personaggio ottiene livelli da mago, come mostrato nella colonna Incantesimi preparati della tabella Privilegi del mago. Ogni volta che il numero cresce, il mago deve scegliere altri incantesimi finché il numero sulla lista non combacia con quello mostrato nella tabella Privilegi del mago. Gli incantesimi scelti devono essere di un livello di cui possiede degli slot incantesimo. Per esempio, nel caso di un mago di 3º livello, la sua lista di incantesimi preparati può includere sei incantesimi di 1º e 2º livello in qualsiasi combinazione presi dal suo libro degli incantesimi.\n\nSe un altro privilegio del mago gli fornisce incantesimi che sono sempre preparati, questi non contano ai fini del numero di incantesimi preparabili con questo privilegio. Tuttavia, valgono comunque come incantesimi da mago.\n\n**Cambiare gli incantesimi preparati.** Quando il mago completa un riposo lungo, può modificare la sua lista di incantesimi preparati, sostituendo quelli che preferisce con altri incantesimi inclusi nel suo libro.\n\n**Caratteristica da incantatore.** Intelligenza è la caratteristica da incantatore per gli incantesimi da mago.\n\n**Focus da incantatore.** Il mago può usare un focus arcano o il suo libro degli incantesimi come focus da incantatore per i propri incantesimi da mago.\n\n**Livello 1: Adepto dei rituali**\n\nIl mago può lanciare qualsiasi incantesimo come rituale se quell'incantesimo possiede il descrittore rituale ed è presente nel suo libro degli incantesimi. Non è necessario che sia preparato, ma per poterlo lanciare in questo modo è necessario leggere il libro.\n\n**Livello 1: Recupero arcano**\n\nIl mago può recuperare parte della sua energia magica studiando il libro degli incantesimi. Quando completa un riposo breve, sceglie quali slot incantesimo spesi desidera recuperare. Gli slot incantesimo possono avere un livello totale pari o inferiore alla metà del livello da mago (arrotondato per eccesso) e nessuno slot può essere di livello pari o superiore al 6º. Per esempio, se il mago è di 4º livello, può recuperare un massimo di due livelli di slot incantesimo, ripristinando o uno slot incantesimo di 2º livello o due di 1º livello.\n\nDopo aver usato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo.\n\n**Livello 2: Studioso**\n\nDurante il suo studio della magia, il mago si è specializzato anche in un'altra disciplina. Scegli una delle seguenti abilità in cui il personaggio ha competenza: Arcano, Indagare, Medicina, Natura, Religione o Storia. Il mago possiederà maestria nell'abilità selezionata.\n\n**Livello 3: Sottoclasse del mago**\n\nIl personaggio ottiene una sottoclasse del mago a scelta. La descrizione della sottoclasse Invocatore segue quella di questa classe. Una sottoclasse è una specializzazione che conferisce dei privilegi a determinati livelli da mago. Per il resto della sua carriera, il personaggio ottiene tutti i privilegi della sottoclasse pari al suo livello da mago attuale o a quelli inferiori.\n\n**Livello 4: Aumento dei punteggi di caratteristica**\n\nIl personaggio ottiene l'aumento dei punteggi di caratteristica (vedi capitolo \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. Questo privilegio si ottiene nuovamente all'8º, al 12º e al 16º livello da mago.\n\n**Livello 5: Memorizzare incantesimi**\n\nQuando il mago completa un riposo breve, può studiare il proprio libro degli incantesimi e sostituire uno degli incantesimi da mago preparati di 1º livello o superiore con un altro di 1º livello o superiore dal libro.\n\n**Ampliare e sostituire un libro degli incantesimi**\n\nGli incantesimi che il mago aggiunge al proprio libro sono un riflesso degli studi magici che conduce. Tuttavia, durante le sue avventure potrebbe trovarne degli altri da aggiungere al suo repertorio. Per esempio, il personaggio potrebbe scoprirne uno su una pergamena magica e copiarlo nel proprio libro.\n\n**Copiare un incantesimo nel libro.** Quando il personaggio trova un incantesimo da mago di 1º livello o superiore, può aggiungerlo al proprio libro degli incantesimi se è di un livello che ne consente la preparazione e se c'è abbastanza tempo per copiarlo. Per ogni livello dell'incantesimo, la trascrizione richiede 2 ore e costa 50 mo. Dopodiché, il mago può preparare l'incantesimo come tutti gli altri già presenti nel proprio libro.\n\n**Copiare il libro.** Il mago può copiare un incantesimo dal proprio libro in un altro. Questo procedimento è simile alla copia di un nuovo incantesimo nel suo libro, ma è più rapido, dal momento che sa già come lanciarlo. Infatti, dovrà impiegare solo 1 ora e spendere 10 mo per ogni livello dell'incantesimo copiato.\n\nSe il mago perde il suo libro degli incantesimi, può usare la stessa procedura per trascrivere gli incantesimi che ha preparato in un nuovo libro degli incantesimi. Tuttavia, per completarlo dovrà trovarne di nuovi. Ecco perché molti maghi conservano sempre una copia di sicurezza del proprio libro degli incantesimi.\n\n**Livello 18: Maestria negli incantesimi**\n\nIl mago raggiunge una tale padronanza nell'uso di certi incantesimi da poterli lanciare a volontà. Dal suo libro degli incantesimi, sceglie un incantesimo di 1º livello e uno di 2º livello con il tempo di lancio di un'azione. Tali incantesimi sono sempre considerati come preparati. Inoltre, il mago può lanciarli al loro livello più basso senza spendere slot incantesimo. Per lanciarli a un livello superiore, deve invece spendere uno slot incantesimo.\n\nOgni volta che il mago completa un riposo lungo, può studiare il proprio libro e sostituire uno di quegli incantesimi con un altro pertinente dello stesso livello (preso dal libro).\n\n**Livello 19: Dono epico**\n\nIl personaggio ottiene un Dono epico (vedi \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. È consigliato il Dono del richiamo degli incantesimi.\n\n**Livello 20: Incantesimi personali**\n\nIl mago sceglie due incantesimi di 3º livello contenuti nel suo libro degli incantesimi come suoi incantesimi personali. Tali incantesimi sono sempre considerati come preparati. Inoltre, il mago può lanciarli una volta ciascuno al 3º livello senza spendere slot incantesimo. Quando lo fa, non può lanciarli di nuovo in questo modo finché non completa un riposo breve o lungo. Per lanciarli a un livello superiore, deve invece spendere uno slot incantesimo.",
@@ -3507,7 +3676,8 @@
     "WPN008",
     "WPN002",
     "OBJ092",
-    "OBJ035"
+    "OBJ035",
+    "CLS007"
    ]
   },
   {
@@ -3515,7 +3685,7 @@
    "slug": "class.monk",
    "type": "class",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Monaco",
@@ -3933,8 +4103,8 @@
    "slug": "class.paladin",
    "type": "class",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Paladino",
     "en": "Paladin"
@@ -4403,9 +4573,18 @@
     },
     "choices": [
      {
+      "feature": "weaponMastery",
+      "level": 1,
+      "count": 2,
+      "change": "longRest",
+      "pick": "weaponMastery",
+      "options": []
+     },
+     {
       "feature": "fightingStyle",
       "level": 2,
       "count": 1,
+      "change": "never",
       "featCategory": "fightingStyle",
       "options": [
        {
@@ -4448,8 +4627,8 @@
    "slug": "class.ranger",
    "type": "class",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Ranger",
     "en": "Ranger"
@@ -4923,9 +5102,18 @@
     },
     "choices": [
      {
+      "feature": "weaponMastery",
+      "level": 1,
+      "count": 2,
+      "change": "longRest",
+      "pick": "weaponMastery",
+      "options": []
+     },
+     {
       "feature": "fightingStyle",
       "level": 2,
       "count": 1,
+      "change": "never",
       "featCategory": "fightingStyle",
       "options": [
        {
@@ -4936,6 +5124,30 @@
         }
        }
       ]
+     },
+     {
+      "feature": "deftExplorer",
+      "level": 2,
+      "count": 1,
+      "change": "never",
+      "pick": "expertise",
+      "options": []
+     },
+     {
+      "feature": "deftExplorer",
+      "level": 2,
+      "count": 2,
+      "change": "never",
+      "pick": "language",
+      "options": []
+     },
+     {
+      "feature": "expertise",
+      "level": 9,
+      "count": 2,
+      "change": "never",
+      "pick": "expertise",
+      "options": []
      }
     ]
    },
@@ -4970,8 +5182,8 @@
    "slug": "class.sorcerer",
    "type": "class",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Stregone",
     "en": "Sorcerer"
@@ -5490,6 +5702,7 @@
        "10": 4,
        "17": 6
       },
+      "change": "levelUp",
       "options": [
        {
         "code": "carefulSpell",
@@ -5589,8 +5802,8 @@
    "slug": "class.warlock",
    "type": "class",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Warlock",
     "en": "Warlock"
@@ -5938,6 +6151,7 @@
       "feature": "eldritchInvocations",
       "level": 1,
       "countColumn": "invocations",
+      "change": "levelUp",
       "options": [
        {
         "code": "agonizingBlast",
@@ -6218,6 +6432,54 @@
         }
        }
       ]
+     },
+     {
+      "feature": "mysticArcanum",
+      "level": 11,
+      "count": 1,
+      "change": "levelUp",
+      "pick": "spell",
+      "from": [
+       "CLS012"
+      ],
+      "spellLevel": 6,
+      "options": []
+     },
+     {
+      "feature": "mysticArcanum",
+      "level": 13,
+      "count": 1,
+      "change": "levelUp",
+      "pick": "spell",
+      "from": [
+       "CLS012"
+      ],
+      "spellLevel": 7,
+      "options": []
+     },
+     {
+      "feature": "mysticArcanum",
+      "level": 15,
+      "count": 1,
+      "change": "levelUp",
+      "pick": "spell",
+      "from": [
+       "CLS012"
+      ],
+      "spellLevel": 8,
+      "options": []
+     },
+     {
+      "feature": "mysticArcanum",
+      "level": 17,
+      "count": 1,
+      "change": "levelUp",
+      "pick": "spell",
+      "from": [
+       "CLS012"
+      ],
+      "spellLevel": 9,
+      "options": []
      }
     ]
    },
@@ -6240,7 +6502,8 @@
     "WPN008",
     "OBJ042",
     "OBJ055",
-    "OBJ035"
+    "OBJ035",
+    "CLS012"
    ]
   },
   {
@@ -6248,7 +6511,7 @@
    "slug": "subclass.path_of_the_berserker",
    "type": "subclass",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Cammino del berserker",
@@ -6308,8 +6571,8 @@
    "slug": "subclass.college_of_lore",
    "type": "subclass",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Collegio della Sapienza",
     "en": "College of Lore"
@@ -6353,6 +6616,29 @@
        "en": "Peerless Skill"
       }
      }
+    ],
+    "choices": [
+     {
+      "feature": "bonusProficiencies",
+      "level": 3,
+      "count": 3,
+      "change": "never",
+      "pick": "skill",
+      "options": []
+     },
+     {
+      "feature": "magicalDiscoveries",
+      "level": 6,
+      "count": 2,
+      "change": "levelUp",
+      "pick": "spell",
+      "from": [
+       "CLS003",
+       "CLS004",
+       "CLS007"
+      ],
+      "options": []
+     }
     ]
    },
    "text": {
@@ -6360,7 +6646,10 @@
     "en": "**Plumb the Depths of Magical Knowledge**\n\nBards of the College of Lore collect spells and secrets from diverse sources, such as scholarly tomes, mystical rites, and peasant tales. The college’s members gather in libraries and universities to share their lore with one another. They also meet at festivals or affairs of state, where they can expose corruption, unravel lies, and poke fun at self-important figures of authority.\n\n**Level 3: Bonus Proficiencies**\n\nYou gain proficiency with three skills of your choice.\n\n**Level 3: Cutting Words**\n\nYou learn to use your wit to supernaturally distract, confuse, and otherwise sap the confidence and competence of others. When a creature that you can see within 60 feet of yourself makes a damage roll or succeeds on an ability check or attack roll, you can take a Reaction to expend one use of your Bardic Inspiration; roll your Bardic Inspiration die, and subtract the number rolled from the creature’s roll, reducing the damage or potentially turning the success into a failure.\n\n**Level 6: Magical Discoveries**\n\nYou learn two spells of your choice. These spells can come from the Cleric, Druid, or Wizard spell list or any combination thereof (see a class’s section for its spell list). A spell you choose must be a cantrip or a spell for which you have spell slots, as shown in the Bard Features table.\n\nYou always have the chosen spells prepared, and whenever you gain a Bard level, you can replace one of the spells with another spell that meets these requirements.\n\n**Level 14: Peerless Skill**\n\nWhen you make an ability check or attack roll and fail, you can expend one use of Bardic Inspiration; roll the Bardic Inspiration die, and add the number rolled to the d20, potentially turning a failure into a success. On a failure, the Bardic Inspiration isn’t expended."
    },
    "links": [
-    "CLS002"
+    "CLS002",
+    "CLS003",
+    "CLS004",
+    "CLS007"
    ]
   },
   {
@@ -6368,7 +6657,7 @@
    "slug": "subclass.life_domain",
    "type": "subclass",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Dominio della Vita",
@@ -6466,8 +6755,8 @@
    "slug": "subclass.circle_of_the_land",
    "type": "subclass",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Circolo della Terra",
     "en": "Circle of the Land"
@@ -6613,6 +6902,44 @@
        ]
       }
      }
+    ],
+    "choices": [
+     {
+      "feature": "circleOfTheLandSpells",
+      "level": 3,
+      "count": 1,
+      "change": "longRest",
+      "options": [
+       {
+        "code": "arid",
+        "name": {
+         "it": "Terra arida",
+         "en": "Arid Land"
+        }
+       },
+       {
+        "code": "polar",
+        "name": {
+         "it": "Terra polare",
+         "en": "Polar Land"
+        }
+       },
+       {
+        "code": "temperate",
+        "name": {
+         "it": "Terra temperata",
+         "en": "Temperate Land"
+        }
+       },
+       {
+        "code": "tropical",
+        "name": {
+         "it": "Terra tropicale",
+         "en": "Tropical Land"
+        }
+       }
+      ]
+     }
     ]
    },
    "text": {
@@ -6652,8 +6979,8 @@
    "slug": "subclass.champion",
    "type": "subclass",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Campione",
     "en": "Champion"
@@ -6713,6 +7040,16 @@
        "en": "Survivor"
       }
      }
+    ],
+    "choices": [
+     {
+      "feature": "additionalFightingStyle",
+      "level": 7,
+      "count": 1,
+      "change": "never",
+      "featCategory": "fightingStyle",
+      "options": []
+     }
     ]
    },
    "text": {
@@ -6728,7 +7065,7 @@
    "slug": "subclass.thief",
    "type": "subclass",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Furfante",
@@ -6796,7 +7133,7 @@
    "slug": "subclass.evoker",
    "type": "subclass",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Invocatore",
@@ -6864,8 +7201,8 @@
    "slug": "subclass.warrior_of_the_open_hand",
    "type": "subclass",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Guerriero della Mano Aperta",
     "en": "Warrior of the Open Hand"
@@ -6909,6 +7246,37 @@
        "en": "Quivering Palm"
       }
      }
+    ],
+    "choices": [
+     {
+      "feature": "openHandTechnique",
+      "level": 3,
+      "count": 1,
+      "change": "perUse",
+      "options": [
+       {
+        "code": "addle",
+        "name": {
+         "it": "Disorientamento",
+         "en": "Addle"
+        }
+       },
+       {
+        "code": "push",
+        "name": {
+         "it": "Spinta",
+         "en": "Push"
+        }
+       },
+       {
+        "code": "topple",
+        "name": {
+         "it": "Rovesciamento",
+         "en": "Topple"
+        }
+       }
+      ]
+     }
     ]
    },
    "text": {
@@ -6924,7 +7292,7 @@
    "slug": "subclass.oath_of_devotion",
    "type": "subclass",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Giuramento di devozione",
@@ -7024,8 +7392,8 @@
    "slug": "subclass.hunter",
    "type": "subclass",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Cacciatore",
     "en": "Hunter"
@@ -7083,6 +7451,7 @@
       "feature": "huntersPrey",
       "level": 3,
       "count": 1,
+      "change": "shortRest",
       "options": [
        {
         "code": "colossusSlayer",
@@ -7104,6 +7473,7 @@
       "feature": "defensiveTactics",
       "level": 7,
       "count": 1,
+      "change": "shortRest",
       "options": [
        {
         "code": "escapeTheHorde",
@@ -7136,8 +7506,8 @@
    "slug": "subclass.draconic_sorcery",
    "type": "subclass",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Stregoneria draconica",
     "en": "Draconic Sorcery"
@@ -7209,7 +7579,24 @@
       "SPL229",
       "SPL257"
      ]
-    }
+    },
+    "choices": [
+     {
+      "feature": "elementalAffinity",
+      "level": 6,
+      "count": 1,
+      "change": "never",
+      "pick": "damageType",
+      "from": [
+       "DMG001",
+       "DMG003",
+       "DMG004",
+       "DMG006",
+       "DMG009"
+      ],
+      "options": []
+     }
+    ]
    },
    "text": {
     "it": "**Lasciati inebriare dalla magia dei draghi**\n\nLa magia innata dello stregone proviene dal dono di un drago. Potrebbe averla ereditata da un drago antico che, prossimo alla morte, ha conferito il proprio potere magico a lui o a un suo antenato, o magari l'ha assorbito da un luogo pregno di energia draconica o da uno dei tesori di queste creature. Oppure uno dei suoi antenati era un drago.\n\n**Livello 3: Resilienza draconica**\n\nLa magia nel corpo dello stregone fa sì che il suo corpo mostri i tratti fisici del proprio dono draconico. I punti ferita massimi del personaggio salgono di 3 e aumentano di nuovo di 1 ogni volta che acquisisce un livello da stregone.\n\nInoltre, alcune parti del suo corpo sono ricoperte da scaglie di drago. Se non indossa armatura, la Classe Armatura base corrisponde a 10 più i modificatori di Destrezza e Carisma.\n\n**Livello 3: Incantesimi draconici**\n\nQuando lo stregone raggiunge un livello specificato nella tabella Incantesimi draconici, gli incantesimi lì elencati sono considerati come preparati.\n\n**Incantesimi draconici**\n\n| **Livello da stregone** | **Incantesimi** |\n| --- | --- |\n| 3 | Alterare se stesso, globo cromatico, comando, soffio del drago |\n| 5 | Paura, volare |\n| 7 | Occhio arcano, charme sui mostri |\n| 9 | Conoscenza delle leggende, richiama drago |\n\n**Livello 6: Affinità elementale**\n\nGrazie alla sua magia draconica, lo stregone ha affinità con un tipo di danno associato ai draghi e può sceglierne uno fra quelli seguenti: acido, freddo, fulmine, fuoco o veleno.\n\nLo stregone è dotato di resistenza al tipo di danno selezionato e, quando lancia un incantesimo di quell'elemento, può aggiungere il proprio modificatore di Carisma a un tiro per i danni per quell'incantesimo.\n\n**Livello 14: Ali di drago**\n\nCome azione bonus, lo stregone può far apparire delle ali draconiche sulla sua schiena per 1 ora o finché non le fa scomparire (nessuna azione richiesta). Per tutta la durata dell'abilità, il personaggio ha velocità di volo di 18 metri.\n\nDopo aver usato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo; può ignorare questo limite spendendo 3 punti stregoneria (nessuna azione richiesta).\n\n**Livello 18: Seguace draconico**\n\nLo stregone può lanciare richiama drago senza usare una componente materiale. Inoltre, può anche lanciarlo una volta senza consumare uno slot incantesimo e recupera l'abilità di lanciarlo in questo modo dopo aver completato un riposo lungo.\n\nOgni volta che lo stregone lancia l'incantesimo, può modificarlo in modo che non richieda concentrazione. Così facendo, per quel lancio la durata dell'incantesimo diventa di 1 minuto.",
@@ -7226,7 +7613,12 @@
     "SPL203",
     "SPL183",
     "SPL229",
-    "SPL257"
+    "SPL257",
+    "DMG001",
+    "DMG003",
+    "DMG004",
+    "DMG006",
+    "DMG009"
    ]
   },
   {
@@ -7234,8 +7626,8 @@
    "slug": "subclass.fiend_patron",
    "type": "subclass",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Patrono immondo",
     "en": "Fiend Patron"
@@ -7307,7 +7699,31 @@
       "SPL232",
       "SPL251"
      ]
-    }
+    },
+    "choices": [
+     {
+      "feature": "fiendishResilience",
+      "level": 10,
+      "count": 1,
+      "change": "shortRest",
+      "pick": "damageType",
+      "from": [
+       "DMG001",
+       "DMG002",
+       "DMG003",
+       "DMG004",
+       "DMG006",
+       "DMG007",
+       "DMG008",
+       "DMG009",
+       "DMG010",
+       "DMG011",
+       "DMG012",
+       "DMG013"
+      ],
+      "options": []
+     }
+    ]
    },
    "text": {
     "it": "**Stringi un patto con i Piani Inferiori**\n\nGrazie al patto stretto, il warlock attinge i suoi poteri dai Piani Inferiori, ovvero i regni della perdizione. Potrebbe aver stipulato un accordo con un signore dei demoni, un arcidiavolo o un altro immondo particolarmente potente. Il patrono ha obiettivi malvagi, come la corruzione o la distruzione di tutto (incluso il warlock stesso) e il percorso del personaggio sarà plasmato dalla misura in cui si batterà per sabotarli.\n\n**Livello 3: Benedizione dell'oscuro**\n\nQuando il personaggio fa scendere un nemico a 0 punti ferita, ottiene una quantità di punti ferita temporanei pari al modificatore di Carisma più il proprio livello da warlock (minimo 1 punto ferita temporaneo). Questo beneficio viene ottenuto anche nel caso in cui un nemico entro 3 metri dal warlock sia ridotto a 0 punti ferita da qualcun altro.\n\n**Livello 3: Incantesimi immondi**\n\nLa magia del patrono consente al warlock di avere sempre pronti determinati incantesimi. Una volta raggiunto un livello specificato nella tabella Incantesimi immondi, gli incantesimi lì elencati saranno sempre considerati come preparati.\n\n**Incantesimi immondi**\n\n| **Livello da warlock** | **Incantesimi** |\n| --- | --- |\n| 3 | Comando, mani brucianti, raggio rovente, suggestione |\n| 5 | Nube maleodorante, palla di fuoco |\n| 7 | Muro di fuoco, scudo di fuoco |\n| 9 | Costrizione, piaga degli insetti |\n\n**Livello 6: Fortuna dell'Oscuro**\n\nIl warlock può appellarsi al proprio patrono immondo per alterare il fato in suo favore. Quando effettua una prova di caratteristica o un tiro salvezza, può utilizzare questo privilegio per aggiungere 1d10 al suo tiro. Può farlo dopo avere visto il tiro, ma prima che qualsiasi effetto del tiro sia applicato.\n\nQuesto privilegio è utilizzabile un numero di volte pari al modificatore di Carisma del personaggio (minimo una volta), ma non più di una volta per ogni tiro. Tutti gli utilizzi spesi vengono recuperati quando il personaggio completa un riposo lungo.\n\n**Livello 10: Resilienza immonda**\n\nOgni volta che il personaggio completa un riposo breve o lungo, è possibile scegliere un tipo di danno (tranne forza). Così facendo, ottiene resistenza a quel tipo di danno finché non ne sceglie uno diverso tramite questo privilegio.\n\n**Livello 14: Scagliare all'Inferno**\n\nUna volta per turno, quando il warlock colpisce una creatura con un tiro per colpire, può tentare di trasferire istantaneamente il bersaglio nei Piani Inferiori. Quest'ultimo deve superare un tiro salvezza su Carisma contro la CD del tiro salvezza sull'incantesimo del personaggio, altrimenti scomparirà e piomberà in un luogo raccapricciante. Se il bersaglio non è un immondo, subisce 8d10 danni psichici ed è incapacitato fino alla fine del turno successivo del personaggio, quando tornerà nello spazio precedentemente occupato o in quello libero più vicino.\n\nDopo aver usato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo; può ignorare questo limite spendendo uno slot incantesimo della Magia del patto (nessuna azione richiesta).",
@@ -7324,7 +7740,19 @@
     "SPL214",
     "SPL202",
     "SPL232",
-    "SPL251"
+    "SPL251",
+    "DMG001",
+    "DMG002",
+    "DMG003",
+    "DMG004",
+    "DMG006",
+    "DMG007",
+    "DMG008",
+    "DMG009",
+    "DMG010",
+    "DMG011",
+    "DMG012",
+    "DMG013"
    ]
   }
  ]

@@ -4324,10 +4324,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get faqQ63 => 'Why are Classes \"Coming soon\" in the Library?';
+  String get faqQ63 => 'Where do I find classes and subclasses?';
 
   @override
-  String get faqA63 => 'The classes are in the compendium but still have to be checked and approved one by one. Until then only reviewers see them, in Review. After that everyone sees them, guests and offline included.';
+  String get faqA63 => 'In Library > Classes: the 12 classes and 12 subclasses of SRD 5.2.1, approved and visible to everyone, guests and offline included. Each subclass has its own icon; a class card has the level table from 1 to 20.';
 
   @override
   String compClassFeatChoice(String category) {
@@ -4345,7 +4345,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String compClassCountAt(int count, int level) {
+  String compClassCountAt(int count, String level) {
     return '$count from level $level';
   }
 
@@ -4366,4 +4366,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String compSubclassSpellLevel(int level, String spells) {
     return 'level $level: $spells';
   }
+
+  @override
+  String compChoiceChange(String change) {
+    String _temp0 = intl.Intl.selectLogic(
+      change,
+      {
+        'never': 'permanent',
+        'levelUp': 'can be changed when you gain a level',
+        'longRest': 'can be changed after a Long Rest',
+        'shortRest': 'can be changed after a Short or Long Rest',
+        'other': '$change',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compChoiceWhen(String what, String when) {
+    return '$what; $when';
+  }
+
+  @override
+  String compChoicePerUse(String list, String counts) {
+    return 'Chosen at each use from: $list. Effects at once: $counts';
+  }
+
+  @override
+  String compChoicePerUsePool(String list, String feature) {
+    return 'Chosen at each use from: $list, together with the $feature effects';
+  }
+
+  @override
+  String compChoicePick(String pick) {
+    String _temp0 = intl.Intl.selectLogic(
+      pick,
+      {
+        'expertise': 'Expertise in skills you are proficient in',
+        'skill': 'skill proficiencies',
+        'language': 'languages',
+        'weaponMastery': 'weapon mastery properties of kinds of weapons',
+        'spell': 'spells',
+        'beastForm': 'known Beast forms',
+        'damageType': 'damage type',
+        'other': '$pick',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compChoicePickCount(String count, String what) {
+    return '$count: $what';
+  }
+
+  @override
+  String compChoiceAmong(String what, String list) {
+    return '$what from: $list';
+  }
+
+  @override
+  String compChoiceSpellLevel(String what, int level) {
+    return 'level $level $what';
+  }
+
+  @override
+  String compChoiceColumnCount(String column) {
+    return 'as many as the $column column shows';
+  }
+
+  @override
+  String get faqQ64 => 'In classes, what do \"permanent\" and \"chosen at each use\" mean?';
+
+  @override
+  String get faqA64 => 'Every class choice says when it can be changed, as written in the SRD: \"permanent\" never changes; others change when you gain a level or after a rest. Choices made \"at each use\" (e.g. Brutal Strike) are not fixed: you pick them at the table each time, and the card says how many effects you can use at once. The DM has the final say.';
 }

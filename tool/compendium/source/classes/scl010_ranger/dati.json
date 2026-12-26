@@ -52,6 +52,7 @@
     "feature": "huntersPrey",
     "level": 3,
     "count": 1,
+    "change": "shortRest",
     "options": [
      {
       "code": "colossusSlayer",
@@ -73,6 +74,7 @@
     "feature": "defensiveTactics",
     "level": 7,
     "count": 1,
+    "change": "shortRest",
     "options": [
      {
       "code": "escapeTheHorde",

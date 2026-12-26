@@ -6968,13 +6968,13 @@ abstract class AppLocalizations {
   /// No description provided for @faqQ63.
   ///
   /// In en, this message translates to:
-  /// **'Why are Classes \"Coming soon\" in the Library?'**
+  /// **'Where do I find classes and subclasses?'**
   String get faqQ63;
 
   /// No description provided for @faqA63.
   ///
   /// In en, this message translates to:
-  /// **'The classes are in the compendium but still have to be checked and approved one by one. Until then only reviewers see them, in Review. After that everyone sees them, guests and offline included.'**
+  /// **'In Library > Classes: the 12 classes and 12 subclasses of SRD 5.2.1, approved and visible to everyone, guests and offline included. Each subclass has its own icon; a class card has the level table from 1 to 20.'**
   String get faqA63;
 
   /// No description provided for @compClassFeatChoice.
@@ -6999,7 +6999,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{count} from level {level}'**
-  String compClassCountAt(int count, int level);
+  String compClassCountAt(int count, String level);
 
   /// No description provided for @compClassChoiceCounts.
   ///
@@ -7024,6 +7024,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'level {level}: {spells}'**
   String compSubclassSpellLevel(int level, String spells);
+
+  /// No description provided for @compChoiceChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{change, select, never{permanent} levelUp{can be changed when you gain a level} longRest{can be changed after a Long Rest} shortRest{can be changed after a Short or Long Rest} other{{change}}}'**
+  String compChoiceChange(String change);
+
+  /// No description provided for @compChoiceWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'{what}; {when}'**
+  String compChoiceWhen(String what, String when);
+
+  /// No description provided for @compChoicePerUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen at each use from: {list}. Effects at once: {counts}'**
+  String compChoicePerUse(String list, String counts);
+
+  /// No description provided for @compChoicePerUsePool.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen at each use from: {list}, together with the {feature} effects'**
+  String compChoicePerUsePool(String list, String feature);
+
+  /// No description provided for @compChoicePick.
+  ///
+  /// In en, this message translates to:
+  /// **'{pick, select, expertise{Expertise in skills you are proficient in} skill{skill proficiencies} language{languages} weaponMastery{weapon mastery properties of kinds of weapons} spell{spells} beastForm{known Beast forms} damageType{damage type} other{{pick}}}'**
+  String compChoicePick(String pick);
+
+  /// No description provided for @compChoicePickCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}: {what}'**
+  String compChoicePickCount(String count, String what);
+
+  /// No description provided for @compChoiceAmong.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} from: {list}'**
+  String compChoiceAmong(String what, String list);
+
+  /// No description provided for @compChoiceSpellLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'level {level} {what}'**
+  String compChoiceSpellLevel(String what, int level);
+
+  /// No description provided for @compChoiceColumnCount.
+  ///
+  /// In en, this message translates to:
+  /// **'as many as the {column} column shows'**
+  String compChoiceColumnCount(String column);
+
+  /// No description provided for @faqQ64.
+  ///
+  /// In en, this message translates to:
+  /// **'In classes, what do \"permanent\" and \"chosen at each use\" mean?'**
+  String get faqQ64;
+
+  /// No description provided for @faqA64.
+  ///
+  /// In en, this message translates to:
+  /// **'Every class choice says when it can be changed, as written in the SRD: \"permanent\" never changes; others change when you gain a level or after a rest. Choices made \"at each use\" (e.g. Brutal Strike) are not fixed: you pick them at the table each time, and the card says how many effects you can use at once. The DM has the final say.'**
+  String get faqA64;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

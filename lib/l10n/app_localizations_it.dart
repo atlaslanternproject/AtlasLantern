@@ -4324,10 +4324,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get faqQ63 => 'Perché in Biblioteca le Classi sono \"In arrivo\"?';
+  String get faqQ63 => 'Dove trovo le classi e le sottoclassi?';
 
   @override
-  String get faqA63 => 'Le classi sono nel compendio ma vanno ancora controllate e approvate una per una. Finché non sono approvate le vedono solo i revisori, in Revisione. Poi compaiono a tutti, anche agli ospiti e senza rete.';
+  String get faqA63 => 'In Biblioteca > Classi: le 12 classi e le 12 sottoclassi dell\'SRD 5.2.1, approvate, visibili a tutti, anche agli ospiti e senza rete. Ogni sottoclasse ha la sua icona; la scheda di una classe ha la tabella dei livelli dal 1° al 20°.';
 
   @override
   String compClassFeatChoice(String category) {
@@ -4345,8 +4345,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String compClassCountAt(int count, int level) {
-    return '$count dal $level° livello';
+  String compClassCountAt(int count, String level) {
+    String _temp0 = intl.Intl.selectLogic(
+      level,
+      {
+        '8': '$count dall\'8° livello',
+        '11': '$count dall\'11° livello',
+        'other': '$count dal $level° livello',
+      },
+    );
+    return '$_temp0';
   }
 
   @override
@@ -4366,4 +4374,78 @@ class AppLocalizationsIt extends AppLocalizations {
   String compSubclassSpellLevel(int level, String spells) {
     return '$level° livello: $spells';
   }
+
+  @override
+  String compChoiceChange(String change) {
+    String _temp0 = intl.Intl.selectLogic(
+      change,
+      {
+        'never': 'permanente',
+        'levelUp': 'si può cambiare quando sali di livello',
+        'longRest': 'si può cambiare dopo un riposo lungo',
+        'shortRest': 'si può cambiare dopo un riposo breve o lungo',
+        'other': '$change',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compChoiceWhen(String what, String when) {
+    return '$what; $when';
+  }
+
+  @override
+  String compChoicePerUse(String list, String counts) {
+    return 'Si sceglie a ogni uso tra: $list. Effetti insieme: $counts';
+  }
+
+  @override
+  String compChoicePerUsePool(String list, String feature) {
+    return 'Si sceglie a ogni uso tra: $list, insieme agli effetti di $feature';
+  }
+
+  @override
+  String compChoicePick(String pick) {
+    String _temp0 = intl.Intl.selectLogic(
+      pick,
+      {
+        'expertise': 'Maestria in abilità in cui hai competenza',
+        'skill': 'competenza in abilità',
+        'language': 'lingue',
+        'weaponMastery': 'proprietà di padronanza di tipi di armi',
+        'spell': 'incantesimi',
+        'beastForm': 'forme bestiali conosciute',
+        'damageType': 'tipo di danno',
+        'other': '$pick',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compChoicePickCount(String count, String what) {
+    return '$count: $what';
+  }
+
+  @override
+  String compChoiceAmong(String what, String list) {
+    return '$what tra: $list';
+  }
+
+  @override
+  String compChoiceSpellLevel(String what, int level) {
+    return '$what di $level° livello';
+  }
+
+  @override
+  String compChoiceColumnCount(String column) {
+    return 'quante indica la colonna $column';
+  }
+
+  @override
+  String get faqQ64 => 'Nelle classi, cosa vuol dire \"permanente\" o \"si sceglie a ogni uso\"?';
+
+  @override
+  String get faqA64 => 'Ogni scelta di una classe dice quando si può cambiare, come scritto nell\'SRD: \"permanente\" non si cambia più; altre si cambiano quando sali di livello o dopo un riposo. Quelle \"a ogni uso\" (es. Colpo brutale) non si fissano: le scegli al tavolo ogni volta, e la scheda dice quanti effetti puoi usare insieme. Il DM ha l\'ultima parola.';
 }

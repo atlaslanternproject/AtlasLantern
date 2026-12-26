@@ -342,6 +342,7 @@
     "feature": "eldritchInvocations",
     "level": 1,
     "countColumn": "invocations",
+    "change": "levelUp",
     "options": [
      {
       "code": "agonizingBlast",
@@ -622,6 +623,54 @@
       }
      }
     ]
+   },
+   {
+    "feature": "mysticArcanum",
+    "level": 11,
+    "count": 1,
+    "change": "levelUp",
+    "pick": "spell",
+    "from": [
+     "CLS012"
+    ],
+    "spellLevel": 6,
+    "options": []
+   },
+   {
+    "feature": "mysticArcanum",
+    "level": 13,
+    "count": 1,
+    "change": "levelUp",
+    "pick": "spell",
+    "from": [
+     "CLS012"
+    ],
+    "spellLevel": 7,
+    "options": []
+   },
+   {
+    "feature": "mysticArcanum",
+    "level": 15,
+    "count": 1,
+    "change": "levelUp",
+    "pick": "spell",
+    "from": [
+     "CLS012"
+    ],
+    "spellLevel": 8,
+    "options": []
+   },
+   {
+    "feature": "mysticArcanum",
+    "level": 17,
+    "count": 1,
+    "change": "levelUp",
+    "pick": "spell",
+    "from": [
+     "CLS012"
+    ],
+    "spellLevel": 9,
+    "options": []
    }
   ]
  },
@@ -640,6 +689,7 @@
   "WPN008",
   "OBJ042",
   "OBJ055",
-  "OBJ035"
+  "OBJ035",
+  "CLS012"
  ]
 }

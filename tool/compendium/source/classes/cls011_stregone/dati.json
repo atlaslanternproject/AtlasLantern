@@ -513,6 +513,7 @@
      "10": 4,
      "17": 6
     },
+    "change": "levelUp",
     "options": [
      {
       "code": "carefulSpell",

@@ -16,8 +16,8 @@ List<(String, String)> subclassFacts(AppLocalizations l10n, CompendiumEntry e, S
   String local(Map<String, String> n, String code) => n[lang] ?? n['en'] ?? code;
   final levels = (s.features.map((f) => f.level).toSet().toList()..sort());
   String optionName(ClassOption o) => local(o.name, o.code);
-  String featureName(String code) {
-    final f = s.features.where((f) => f.code == code).firstOrNull;
+  String featureName(String code, [int? level]) {
+    final f = s.features.where((f) => f.code == code && f.level == level).firstOrNull ?? s.features.where((f) => f.code == code).firstOrNull;
     return f == null ? code : local(f.name, code);
   }
 
@@ -29,6 +29,6 @@ List<(String, String)> subclassFacts(AppLocalizations l10n, CompendiumEntry e, S
       (l10n.compSubclassFeaturesAt(level), s.features.where((f) => f.level == level).map((f) => local(f.name, f.code)).join(', ')),
     if (s.spells.isNotEmpty) (l10n.compSubclassSpells, byLevel(s.spells)),
     for (final o in s.spellOptions) (local(o.name, o.code), byLevel(o.spells)),
-    for (final ch in s.choices) (l10n.compClassChoice(featureName(ch.feature), ch.level), classChoiceText(l10n, ch, optionName, lang)),
+    for (final ch in s.choices) (l10n.compClassChoice(featureName(ch.feature, ch.level), ch.level), classChoiceText(l10n, ch, optionName, lang, nameOf: nameOf, featureName: featureName)),
   ];
 }

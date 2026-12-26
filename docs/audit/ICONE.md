@@ -190,6 +190,7 @@ Le 9 specie dell'SRD 5.2.1 usano le icone SPC che esistono già, scure e chiare 
 - **SPC001 (Aasimar)** non è nell'SRD: l'icona resta, ma nessuna voce pubblica la usa.
 - Le scelte interne (discendenze draconiche, lignaggi, retaggi, discendenze giganti) non sono voci a sé, quindi non servono icone. Nessuna icona creata.
 
-## L. Classi e sottoclassi (24/12/2026, branch `tappa-classi`)
+## L. Classi e sottoclassi (24/12/2026, branch `tappa-classi`) — FATTO il 26/12/2026 (tue 12 icone SCL, versioni chiare create)
 Le 12 classi dell'SRD 5.2.1 usano le icone CLS che esistono già, scure e chiare (`items/` e `items_light/`), nell'ordine alfabetico italiano: CLS001 Barbaro, CLS002 Bardo, CLS003 Chierico, CLS004 Druido, CLS005 Guerriero, CLS006 Ladro, CLS007 Mago, CLS008 Monaco, CLS009 Paladino, CLS010 Ranger, CLS011 Stregone, CLS012 Warlock. Controllo nei test (`test/compendium/class_view_test.dart`).
-- **MANCANO le icone dedicate delle 12 sottoclassi (SCL001–SCL012)**: per ora ognuna usa l'icona della sua classe (`entry_icon.dart`). Se vuoi icone proprie: un PNG scuro e uno chiaro per codice SCL, con lo stesso stile delle CLS.
+- Sottoclassi: dal 26/12/2026 ognuna ha la **sua** icona SCL001–SCL012 (tue, approvate; 256×256), scura in `items/` e chiara in `items_light/` creata con `tool/make_light_icons.dart` (le altre icone chiare non sono cambiate). `entry_icon.dart` usa l'ID della sottoclasse, non più quello della classe. Test: `class_view_test.dart`.
+- **Icona di riserva** (26/12/2026, approvata): una voce senza icona propria mostra `fallback.png` (`items_light/fallback.png` nel tema chiaro), mai uno spazio vuoto né l'icona di un'altra voce. Unico posto: `ThemedPictureIcon` (ordine: chiara → scura → riserva), vale anche offline. Oggi nessuna voce dei pacchetti pubblici la usa. Test: `test/themed_icons_test.dart`.

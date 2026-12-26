@@ -463,9 +463,18 @@
   },
   "choices": [
    {
+    "feature": "weaponMastery",
+    "level": 1,
+    "count": 2,
+    "change": "longRest",
+    "pick": "weaponMastery",
+    "options": []
+   },
+   {
     "feature": "fightingStyle",
     "level": 2,
     "count": 1,
+    "change": "never",
     "featCategory": "fightingStyle",
     "options": [
      {

@@ -502,7 +502,20 @@
      1
     ]
    ]
-  }
+  },
+  "choices": [
+   {
+    "feature": "expertise",
+    "level": 2,
+    "countByLevel": {
+     "2": 2,
+     "9": 4
+    },
+    "change": "never",
+    "pick": "expertise",
+    "options": []
+   }
+  ]
  },
  "links": [
   "AST006",

@@ -1,11 +1,17 @@
 // Icona-immagine con due versioni (08/12/2026 sera): quella disegnata per il tema scuro
 // (bianco + colori pastello) e quella per il tema chiaro (blu notte + colori scuriti,
 // creata da tool/make_light_icons.dart, stesso nome di file). Sceglie da sola in base
-// al tema. Se manca il file chiaro usa quello scuro; se manca anche quello, uno spazio
-// vuoto della stessa misura (la pagina non si rompe).
+// al tema. Ordine (26/12/2026, approvato): icona chiara (solo tema chiaro) → icona scura →
+// icona di riserva (fallback.png, chiara nel tema chiaro). UNICO posto della riserva: mai
+// uno spazio vuoto, mai l'icona di un'altra voce. Le immagini sono negli asset dell'app,
+// quindi vale anche offline. Solo se mancasse persino la riserva: spazio vuoto della stessa misura.
 // Usata da SpellIcon e ItemIcon. Le immagini hanno già i loro colori: NON si colorano
 // dal tema (a differenza di AtlasIcon).
 import 'package:flutter/material.dart';
+
+/// Icona di riserva delle voci senza icona propria (scura e chiara).
+const String fallbackIconAsset = 'assets/models/items/fallback.png';
+const String fallbackIconLightAsset = 'assets/models/items_light/fallback.png';
 
 class ThemedPictureIcon extends StatelessWidget {
   const ThemedPictureIcon({
@@ -27,6 +33,9 @@ class ThemedPictureIcon extends StatelessWidget {
     Image image(String asset, ImageErrorWidgetBuilder onError) => Image.asset(asset,
         width: size, height: size, semanticLabel: semanticLabel, errorBuilder: onError);
     final light = Theme.of(context).brightness == Brightness.light;
-    return light ? image(lightAsset, (c, e, s) => image(darkAsset, empty)) : image(darkAsset, empty);
+    // Se l'ordine non va, è qui: chiara → scura → riserva (chiara → scura) → vuoto.
+    Widget fallback(BuildContext c, Object e, StackTrace? s) =>
+        light ? image(fallbackIconLightAsset, (c, e, s) => image(fallbackIconAsset, empty)) : image(fallbackIconAsset, empty);
+    return light ? image(lightAsset, (c, e, s) => image(darkAsset, fallback)) : image(darkAsset, fallback);
   }
 }

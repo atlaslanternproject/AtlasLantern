@@ -27,8 +27,8 @@ List<(String, String)> classFacts(AppLocalizations l10n, CompendiumEntry e, Stri
   final armor = (d['armor'] as List).map((a) => l10n.compClassArmor('$a')).join(', ');
   final equip = d['equipment'] as Map;
   final sc = c.spellcasting;
-  String featureName(String code) {
-    final f = c.features.where((f) => f.code == code).firstOrNull;
+  String featureName(String code, [int? level]) {
+    final f = c.features.where((f) => f.code == code && f.level == level).firstOrNull ?? c.features.where((f) => f.code == code).firstOrNull;
     return f == null ? code : f.name[lang] ?? f.name['en'] ?? code;
   }
 
@@ -61,28 +61,47 @@ List<(String, String)> classFacts(AppLocalizations l10n, CompendiumEntry e, Stri
     if (sc != null) (l10n.compClassCaster, l10n.compClassCasterKind(sc.kind.name)),
     for (final ch in c.choices)
       (
-        l10n.compClassChoice(featureName(ch.feature), ch.level),
-        classChoiceText(l10n, ch, optionName, lang, c: c),
+        l10n.compClassChoice(featureName(ch.feature, ch.level), ch.level),
+        classChoiceText(l10n, ch, optionName, lang, c: c, nameOf: nameOf, featureName: featureName),
       ),
   ];
 }
 
-/// Valore di una scelta: un talento di una categoria (più le opzioni in alternativa), quante
-/// dalla colonna (Suppliche occulte), quante per livello (Metamagia) o un numero fisso.
-/// Usata anche dalle sottoclassi (subclass_facts.dart), che non hanno colonne ([c] null).
-String classChoiceText(AppLocalizations l10n, ClassChoice ch, String Function(ClassOption) optionName, String lang, {ClassData? c}) {
-  final list = ch.options.map(optionName).join(', ');
+/// Valore di una scelta: cosa si sceglie (elenco, talento di una categoria, Maestria, lingue…),
+/// quante (numero, colonna della tabella, per livello) e quando si cambia (change, class_choice.dart).
+/// Le scelte a ogni uso dicono quanti effetti insieme. Usata anche dalle sottoclassi
+/// (subclass_facts.dart), che non hanno colonne ([c] null). [nameOf] dà i nomi dei codici in from.
+String classChoiceText(AppLocalizations l10n, ClassChoice ch, String Function(ClassOption) optionName, String lang,
+    {ClassData? c, EntryName? nameOf, String Function(String code)? featureName}) {
+  final fromNames = ch.from.map((id) => nameOf?.call(id) ?? id).join(', ');
+  final list = ch.options.isNotEmpty ? ch.options.map(optionName).join(', ') : fromNames;
+  final col = ch.countColumn == null ? null : c?.column(ch.countColumn!);
+  final colName = col?.name[lang] ?? col?.name['en'] ?? ch.countColumn ?? '';
+  final counts = ch.countByLevel.isNotEmpty
+      ? [for (final k in (ch.countByLevel.keys.toList()..sort())) l10n.compClassCountAt(ch.countByLevel[k]!, '$k')].join(', ')
+      : ch.countColumn != null
+          ? l10n.compChoiceColumnCount(colName)
+          : '${ch.count}';
+  if (ch.change == ChoiceChange.perUse) {
+    return ch.pool != null
+        ? l10n.compChoicePerUsePool(list, featureName?.call(ch.pool!) ?? ch.pool!)
+        : l10n.compChoicePerUse(list, counts);
+  }
+  return l10n.compChoiceWhen(_what(l10n, ch, optionName, list, fromNames, counts, colName), l10n.compChoiceChange(ch.change.name));
+}
+
+String _what(AppLocalizations l10n, ClassChoice ch, String Function(ClassOption) optionName, String list, String fromNames, String counts, String colName) {
+  if (ch.pick != null) {
+    var what = l10n.compChoicePick(ch.pick!);
+    if (ch.spellLevel != null) what = l10n.compChoiceSpellLevel(what, ch.spellLevel!);
+    if (ch.from.isNotEmpty) what = l10n.compChoiceAmong(what, fromNames);
+    return l10n.compChoicePickCount(counts, what);
+  }
   if (ch.featCategory != null) {
     final feat = l10n.compClassFeatChoice(l10n.compFeatCategory(ch.featCategory!));
     return ch.options.isEmpty ? feat : '$feat${l10n.compClassOr}${ch.options.map(optionName).join(l10n.compClassOr)}';
   }
-  if (ch.countColumn != null) {
-    final col = c?.column(ch.countColumn!);
-    return l10n.compClassChoiceColumn(col?.name[lang] ?? col?.name['en'] ?? ch.countColumn!, list);
-  }
-  if (ch.countByLevel.isNotEmpty) {
-    final counts = [for (final k in (ch.countByLevel.keys.toList()..sort())) l10n.compClassCountAt(ch.countByLevel[k]!, k)].join(', ');
-    return l10n.compClassChoiceCounts(counts, list);
-  }
+  if (ch.countColumn != null) return l10n.compClassChoiceColumn(colName, list);
+  if (ch.countByLevel.isNotEmpty) return l10n.compClassChoiceCounts(counts, list);
   return ch.count == 1 ? l10n.compBgChoice(ch.options.map(optionName).join(' / ')) : l10n.compClassToolChoice(ch.count, list);
 }

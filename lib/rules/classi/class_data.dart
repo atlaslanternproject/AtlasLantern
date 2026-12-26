@@ -13,18 +13,17 @@
 //   subclassLevel 3 (REG024)
 //   features      [{code, level, name: {it, en}}]  un elemento per privilegio e livello
 //   columns       [{code, name: {it, en}, unit?: "feet", values: [20 valori]}]  (null = "—")
-//   choices       [{feature, level, count | countColumn | countByLevel, featCategory?,
-//                   options: [{code, name: {it, en}, prerequisite?: {level?, invocation?, cantrip?}, repeatable?}]}]
-//                 featCategory = un talento di quella categoria (es. "fightingStyle"), opzioni vuote
-//                 scelte dei privilegi (Ordine divino, Colpo brutale…), nomi delle opzioni dall'SRD
+//   choices       scelte dei privilegi (Ordine divino, Colpo brutale, Maestria…): schema in class_choice.dart
 //   spellcasting  {ability: AST…, kind: "full" | "half" | "pact", cantrips?: [20], prepared: [20],
 //                  slots?: [[slot per livello di incantesimo] × 20], pactSlots?: [20], slotLevel?: [20]}
 // La lista degli incantesimi NON è copiata: viene da data.classes degli incantesimi.
-// Ogni codice di un'altra voce (AST, ABL, TLS, WPN, ARM, OBJ) va anche in `links`.
+// Ogni codice di un'altra voce (AST, ABL, TLS, WPN, WPM, ARM, OBJ, DMG, CLS) va anche in `links`.
 // Test: test/rules/classi/class_data_test.dart. Solo Dart puro.
 import 'class_check.dart';
+import 'class_choice.dart';
 
 export 'class_check.dart';
+export 'class_choice.dart';
 
 /// Tipi delle voci nel compendio.
 const String classType = 'class';
@@ -55,38 +54,6 @@ class ClassColumn {
 
   /// "feet" = distanza in piedi (si mostra con le unità scelte).
   final String? unit;
-}
-
-/// Un'opzione di una scelta (es. Protettore dell'Ordine divino).
-class ClassOption {
-  const ClassOption(this.code, this.name, {this.prerequisite, this.repeatable = false});
-  final String code;
-  final Map<String, String> name;
-
-  /// Prerequisito come nei dati (livello, privilegio, altra opzione…), null se non c'è.
-  final Map<String, Object?>? prerequisite;
-
-  /// Si può scegliere più volte (es. Deflagrazione agonizzante, ogni volta con un trucchetto diverso).
-  final bool repeatable;
-}
-
-/// Una scelta di un privilegio: [count] opzioni a scelta tra [options] dal livello [level].
-class ClassChoice {
-  const ClassChoice(this.feature, this.level, this.count, this.options,
-      {this.featCategory, this.countColumn, this.countByLevel = const {}});
-  final String feature;
-  final int level;
-  final int count;
-  final List<ClassOption> options;
-
-  /// Categoria di talenti tra cui scegliere (es. "fightingStyle"), null se le opzioni sono elencate.
-  final String? featCategory;
-
-  /// Colonna della tabella che dice quante opzioni si hanno (es. "invocations"), o null.
-  final String? countColumn;
-
-  /// Quante opzioni in tutto da un livello in poi (es. Metamagia {2: 2, 10: 4, 17: 6}); vuoto = [count].
-  final Map<int, int> countByLevel;
 }
 
 enum CasterKind { full, half, pact }
@@ -162,24 +129,4 @@ Map<String, String> _names(Object? n) => {for (final MapEntry(:key, :value) in (
 /// Privilegi dai dati (classi e sottoclassi, già controllati).
 List<ClassFeature> classFeaturesFrom(Object? features) => [
       for (final f in (features! as List).cast<Map>()) ClassFeature('${f['code']}', (f['level']! as num).toInt(), _names(f['name'])),
-    ];
-
-/// Scelte dai dati (classi e sottoclassi, già controllate).
-List<ClassChoice> classChoicesFrom(Object? choices) => [
-      for (final ch in ((choices as List?) ?? const []).cast<Map>())
-        ClassChoice(
-          '${ch['feature']}',
-          (ch['level']! as num).toInt(),
-          (ch['count'] as num? ?? 0).toInt(),
-          [
-            for (final o in (ch['options']! as List).cast<Map>())
-              ClassOption('${o['code']}', _names(o['name']),
-                  prerequisite: (o['prerequisite'] as Map?)?.cast<String, Object?>(), repeatable: o['repeatable'] == true),
-          ],
-          featCategory: ch['featCategory'] as String?,
-          countColumn: ch['countColumn'] as String?,
-          countByLevel: {
-            for (final MapEntry(:key, :value) in ((ch['countByLevel'] as Map?) ?? const {}).entries) int.parse('$key'): (value as num).toInt(),
-          },
-        ),
     ];

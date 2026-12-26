@@ -387,7 +387,29 @@
     "feature": "fightingStyle",
     "level": 1,
     "count": 1,
+    "change": "levelUp",
     "featCategory": "fightingStyle",
+    "options": []
+   },
+   {
+    "feature": "weaponMastery",
+    "level": 1,
+    "countColumn": "weaponMastery",
+    "change": "longRest",
+    "pick": "weaponMastery",
+    "options": []
+   },
+   {
+    "feature": "tacticalMaster",
+    "level": 9,
+    "count": 1,
+    "change": "perUse",
+    "pick": "weaponMastery",
+    "from": [
+     "WPM004",
+     "WPM005",
+     "WPM006"
+    ],
     "options": []
    }
   ]
@@ -415,6 +437,9 @@
   "WPN027",
   "WPN033",
   "OBJ058",
-  "OBJ036"
+  "OBJ036",
+  "WPM004",
+  "WPM005",
+  "WPM006"
  ]
 }
