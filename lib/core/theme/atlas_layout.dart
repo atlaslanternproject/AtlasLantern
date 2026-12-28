@@ -113,4 +113,13 @@ class AtlasLayout {
     final columns = math.max(1, ((inner + gap) / (libraryTile + gap)).floor());
     return (columns: columns, tile: libraryTile, width: columns * libraryTile + (columns - 1) * gap);
   }
+
+  // --- Ricerca ovunque (mockup del 28/12/2026) ---
+
+  /// Larghezza del riquadro "Cerca solo in" a destra dei risultati (solo computer).
+  static const double searchFiltersWidth = 360;
+
+  /// Larghezza del contenuto della ricerca: come la Biblioteca (al massimo [libraryMaxWidth]).
+  static double searchContentWidth(double available, {required double screenWidth}) =>
+      math.max(0, math.min(available - 2 * pageMargin(screenWidth), libraryMaxWidth));
 }

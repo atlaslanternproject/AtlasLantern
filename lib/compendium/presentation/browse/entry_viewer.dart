@@ -21,8 +21,9 @@ import 'entry_viewer_page.dart';
 /// Durata del giro della carta (mockup: 340 ms).
 const Duration entryFlip = Duration(milliseconds: 340);
 
-/// Apre la carta [index] di [entries] a schermo intero.
-Future<void> openEntryViewer(BuildContext context, List<CompendiumEntry> entries, int index) {
+/// Apre la carta [index] di [entries] a schermo intero. [focus] (ricerca ovunque, 28/12/2026):
+/// parte del testo di una classe da aprire subito (class_text.dart), solo per quella carta.
+Future<void> openEntryViewer(BuildContext context, List<CompendiumEntry> entries, int index, {String? focus}) {
   final still = MediaQuery.disableAnimationsOf(context);
   return Navigator.of(context).push(
     PageRouteBuilder<void>(
@@ -31,7 +32,7 @@ Future<void> openEntryViewer(BuildContext context, List<CompendiumEntry> entries
       barrierDismissible: true,
       transitionDuration: still ? Duration.zero : entryFlip,
       reverseTransitionDuration: still ? Duration.zero : const Duration(milliseconds: 200),
-      pageBuilder: (_, _, _) => EntryViewer(entries: entries, initial: index),
+      pageBuilder: (_, _, _) => EntryViewer(entries: entries, initial: index, focus: focus),
       transitionsBuilder: (_, a, _, child) {
         final t = Curves.easeOutCubic.transform(a.value);
         return Opacity(
@@ -51,10 +52,11 @@ Future<void> openEntryViewer(BuildContext context, List<CompendiumEntry> entries
 }
 
 class EntryViewer extends ConsumerStatefulWidget {
-  const EntryViewer({super.key, required this.entries, required this.initial});
+  const EntryViewer({super.key, required this.entries, required this.initial, this.focus});
 
   final List<CompendiumEntry> entries;
   final int initial;
+  final String? focus;
 
   @override
   ConsumerState<EntryViewer> createState() => _EntryViewerState();
@@ -99,6 +101,7 @@ class _EntryViewerState extends ConsumerState<EntryViewer> {
     pages: _pages,
     entries: widget.entries,
     index: _index,
+    focus: (i) => i == widget.initial ? widget.focus : null,
     onPage: (i) {
       setState(() => _index = i);
       _opened(i);

@@ -33,13 +33,16 @@ import 'spell/spell_roll_section.dart';
 const double _iconSize = 64;
 
 class EntryView extends ConsumerWidget {
-  const EntryView({super.key, required this.entry, this.nameOf});
+  const EntryView({super.key, required this.entry, this.nameOf, this.focus});
 
   final CompendiumEntry entry;
 
   /// Nomi delle voci collegate (proprietà, munizioni…): li dà la pagina, solo tra le voci
   /// che chi guarda può vedere (le bozze restano nascoste agli ospiti).
   final EntryName? nameOf;
+
+  /// Parte del testo da aprire subito (ricerca ovunque, 28/12/2026: chiave di class_text.dart).
+  final String? focus;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

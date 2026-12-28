@@ -2188,3 +2188,16 @@ Valutazione: esistevano già il modello (`character.dart`), la lettura tollerant
 6. Impostazioni > Domande frequenti: la 63 dice dove trovare classi e sottoclassi; la 64 spiega "permanente" e "a ogni uso".
 7. (dopo le regole e la v0.99) Apri un personaggio che hai già: Forza, taglia, borsa e inventario uguali; tabella con le 6 caratteristiche (le altre a 10) e i modificatori.
 8. (dopo le regole e la v0.99) Aggiungi una moneta a quel personaggio: si salva senza avvisi; riaprendo la pagina resta tutto uguale.
+
+## Tappa mockup 1 (28/12/2026) — branch `tappa-mockup-1` (da `tappa-personaggio`) — NON pubblicata
+Riferimento: mockup del 28/12/2026 (fuori dal repository, `risorse/mockup_2026-12-28/`), regole in `docs/decisioni/MOCKUP-2026-12-28.md`.
+
+**Passo 0: stato trovato (29/12/2026)**
+- Branch `tappa-personaggio`, nessuna modifica non salvata, v0.99.0+139.
+- Sito: v0.98.0+138 (letto da `version.json` del sito), quindi la v0.99.0 **non è pubblicata**. Regole Firestore dello schema 2: **DA VERIFICARE** dalla console (nel lavoro del 26/12 non erano state pubblicate e non risultano altre pubblicazioni).
+- Scheda Warlock (`risorse/prompt_scheda_warlock_2026-12-26.md`): **mai partita** (nessun branch `tappa-scheda-warlock`). **Da rivedere**: la scheda ha un disegno nuovo nei mockup; la parte "Classi e sottoclassi" è sostituita dal passo 2 qui sotto.
+
+**Passo 1: ricerca ovunque dalla Mappa (v0.100.0+140)**
+Valutazione: esisteva la ricerca sui nomi (`search_index.dart`, IT/EN/alias/ID/errori) usata da Biblioteca e Revisione; **riusata identica** (i suoi risultati vengono prima e non cambiano). Moduli nuovi piccoli: `text_search.dart` (dentro i testi), `class_text.dart` (parti del testo di una classe), `class_keys.dart` (a quale classe appartiene una voce), `global_search.dart` (gruppi e filtri); pagina in `features/search/`. Test: `test/search/global_search_test.dart`, `global_search_page_test.dart`.
+- Lente accanto alla campanella (nessun numero sulla campanella). Scelta "Solo nei nomi" / "Anche nel testo" (almeno 3 lettere), filtri classe e tipo, gruppi solo se hanno risultati, ricerche recenti solo sul dispositivo con "Cancella".
+- L'indice dei testi si prepara solo la prima volta che si sceglie "Anche nel testo"; tutto in memoria, anche senza rete. L'ospite non ha la Mappa; comunque le voci sono quelle di `visibleCompendiumProvider` (ospite = solo SRD approvate): test apposta.

@@ -2,6 +2,22 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.100.0",
+      "date": "2026-12-29",
+      "it": [
+        "Nuova lente nella Mappa, accanto alla campanella: la Ricerca ovunque trova incantesimi, oggetti, classi, regole e tutto il resto del compendio, in italiano e inglese, anche con errori di battitura.",
+        "Con \"Anche nel testo\" cerca anche dentro le descrizioni e mostra la frase con la parola evidenziata; nelle classi dice in quale privilegio o supplica compare.",
+        "Filtri \"Cerca solo in\": una classe (per esempio solo Warlock) o un tipo di voce. Funziona anche senza rete.",
+        "Le ricerche recenti restano solo su questo dispositivo e si cancellano con un tocco."
+      ],
+      "en": [
+        "New magnifying glass on the Map, next to the bell: Search everywhere finds spells, items, classes, rules and the rest of the compendium, in English and Italian, even with typos.",
+        "With \"Also in the text\" it also searches inside descriptions and shows the sentence with the word highlighted; for classes it says which feature or invocation it is in.",
+        "\"Search only in\" filters: one class (for example only Warlock) or one type of entry. It works offline too.",
+        "Recent searches stay only on this device and can be cleared with one tap."
+      ]
+    },
+    {
       "version": "0.99.0",
       "date": "2026-12-26",
       "it": [

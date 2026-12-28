@@ -11,6 +11,8 @@ class AppRoutes {
   static const String verifyEmail = '/verify-email';
   static const String createUsername = '/create-username';
   static const String home = '/home';
+  // Ricerca ovunque (mockup 28/12/2026): si apre dalla lente della Mappa.
+  static const String search = '/search';
   // Compendio (Q11-3): l'ingresso è una scheda della Home; le categorie sono pagine.
   static const String compendium = '/compendium';
   static String compendiumCategory(String category) => '$compendium/$category';

@@ -4473,4 +4473,100 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA65 => 'Fino a ora il personaggio salvava solo la Forza. Le altre 5 caratteristiche partono da 10 e si sceglieranno con la creazione guidata (serie standard, acquisto a punti o i dadi tirati al tavolo). Forza, taglia, borsa e inventario restano quelli che avevi.';
+
+  @override
+  String get homeSearch => 'Cerca ovunque';
+
+  @override
+  String get searchTitle => 'Ricerca ovunque';
+
+  @override
+  String get searchSubtitle => 'In italiano e inglese, anche con errori';
+
+  @override
+  String searchCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count risultati',
+      one: '1 risultato',
+      zero: 'Nessun risultato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchHint => 'Cerca una voce, una regola, una parola';
+
+  @override
+  String get searchModeNames => 'Solo nei nomi';
+
+  @override
+  String get searchModeText => 'Anche nel testo';
+
+  @override
+  String get searchAll => 'Tutto';
+
+  @override
+  String searchOnly(String name) {
+    return 'Solo $name';
+  }
+
+  @override
+  String get searchMoreFilters => 'Altri filtri';
+
+  @override
+  String get searchScopeTitle => 'Cerca solo in';
+
+  @override
+  String get searchScopeClass => 'Classe';
+
+  @override
+  String get searchScopeType => 'Tipo';
+
+  @override
+  String get searchAllClasses => 'Tutte';
+
+  @override
+  String searchGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'library': 'Biblioteca',
+        'rules': 'Regole',
+        'inName': 'Nel nome',
+        'inText': 'Nel testo',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchAlsoInText => 'Anche nel testo:';
+
+  @override
+  String searchSectionLevel(String name, int level) {
+    return '$name ($level° livello)';
+  }
+
+  @override
+  String get searchRecent => 'Ricerche recenti';
+
+  @override
+  String get searchRecentClear => 'Cancella';
+
+  @override
+  String get searchRecentNote => 'Salvate solo su questo dispositivo.';
+
+  @override
+  String searchTextMin(int count) {
+    return 'Per cercare dentro i testi scrivi almeno $count lettere.';
+  }
+
+  @override
+  String get faqQ66 => 'Come cerco una parola dentro le descrizioni?';
+
+  @override
+  String get faqA66 => 'Tocca la lente in alto nella Mappa e scegli \"Anche nel testo\". Prima arrivano le voci con quel nome, poi le frasi trovate nei testi, con la parola evidenziata. Con \"Altri filtri\" cerchi solo in una classe o in un tipo di voce. Servono almeno 3 lettere; funziona anche senza rete.';
 }

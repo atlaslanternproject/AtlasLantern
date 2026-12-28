@@ -7,6 +7,8 @@
 //   sul dispositivo si cancella e non si legge (ricerca, categorie, recenti, preferiti
 //   partono tutti da qui);
 // - compendiumSearchProvider: indice di ricerca IT + EN + alias + ID.
+// - compendiumTextSearchProvider (28/12/2026, ricerca ovunque): ricerca dentro i testi, nella
+//   lingua scelta; si prepara solo la prima volta che serve (i provider sono pigri), mai all'avvio.
 // 24/12/2026: i dati di comportamento degli incantesimi (tipo spell_action) NON sono voci
 // della Biblioteca: restano fuori da qui e si leggono con spellActionsProvider.
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -22,6 +24,7 @@ import '../data/pack_updater.dart';
 import '../data/private_pack.dart';
 import '../domain/compendium_entry.dart';
 import '../domain/search_index.dart';
+import '../domain/text_search.dart';
 import '../../rules/incantesimi/spell_action.dart' show spellActionType;
 
 final packStoreProvider = Provider<PackStore>((ref) => PrefsPackStore());
@@ -63,4 +66,11 @@ final visibleCompendiumProvider = Provider<AsyncValue<List<CompendiumEntry>>>((r
 final compendiumSearchProvider = Provider<SearchIndex?>((ref) {
   final entries = ref.watch(visibleCompendiumProvider).value;
   return entries == null ? null : SearchIndex(entries);
+});
+
+final compendiumTextSearchProvider = Provider.family<TextSearchIndex?, String>((ref, lang) {
+  final entries = ref.watch(visibleCompendiumProvider).value;
+  if (entries == null) return null;
+  final byId = {for (final e in entries) e.id: e};
+  return TextSearchIndex(entries, lang, nameOf: (id) => byId[id]?.displayName(lang));
 });

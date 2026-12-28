@@ -7132,6 +7132,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Until now a character only saved Strength. The other 5 abilities start at 10 and will be chosen with guided creation (standard array, point buy or dice rolled at the table). Strength, size, purse and inventory stay as they were.'**
   String get faqA65;
+
+  /// No description provided for @homeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search everywhere'**
+  String get homeSearch;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search everywhere'**
+  String get searchTitle;
+
+  /// No description provided for @searchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In English and Italian, even with typos'**
+  String get searchSubtitle;
+
+  /// No description provided for @searchCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No results} =1{1 result} other{{count} results}}'**
+  String searchCount(int count);
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search an entry, a rule, a word'**
+  String get searchHint;
+
+  /// No description provided for @searchModeNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Names only'**
+  String get searchModeNames;
+
+  /// No description provided for @searchModeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Also in the text'**
+  String get searchModeText;
+
+  /// No description provided for @searchAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get searchAll;
+
+  /// No description provided for @searchOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {name}'**
+  String searchOnly(String name);
+
+  /// No description provided for @searchMoreFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'More filters'**
+  String get searchMoreFilters;
+
+  /// No description provided for @searchScopeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search only in'**
+  String get searchScopeTitle;
+
+  /// No description provided for @searchScopeClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get searchScopeClass;
+
+  /// No description provided for @searchScopeType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get searchScopeType;
+
+  /// No description provided for @searchAllClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get searchAllClasses;
+
+  /// No description provided for @searchGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'{group, select, library{Library} rules{Rules} inName{In the name} inText{In the text} other{{group}}}'**
+  String searchGroup(String group);
+
+  /// No description provided for @searchAlsoInText.
+  ///
+  /// In en, this message translates to:
+  /// **'Also in the text:'**
+  String get searchAlsoInText;
+
+  /// No description provided for @searchSectionLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (level {level})'**
+  String searchSectionLevel(String name, int level);
+
+  /// No description provided for @searchRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent searches'**
+  String get searchRecent;
+
+  /// No description provided for @searchRecentClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get searchRecentClear;
+
+  /// No description provided for @searchRecentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved only on this device.'**
+  String get searchRecentNote;
+
+  /// No description provided for @searchTextMin.
+  ///
+  /// In en, this message translates to:
+  /// **'To search inside the texts, type at least {count} letters.'**
+  String searchTextMin(int count);
+
+  /// No description provided for @faqQ66.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I search for a word inside the descriptions?'**
+  String get faqQ66;
+
+  /// No description provided for @faqA66.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the magnifying glass at the top of the Map and choose \"Also in the text\". Entries with that name come first, then the sentences found in the texts, with the word highlighted. With \"More filters\" you search only one class or one type of entry. You need at least 3 letters; it works offline too.'**
+  String get faqA66;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

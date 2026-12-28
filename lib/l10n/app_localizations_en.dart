@@ -4465,4 +4465,100 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA65 => 'Until now a character only saved Strength. The other 5 abilities start at 10 and will be chosen with guided creation (standard array, point buy or dice rolled at the table). Strength, size, purse and inventory stay as they were.';
+
+  @override
+  String get homeSearch => 'Search everywhere';
+
+  @override
+  String get searchTitle => 'Search everywhere';
+
+  @override
+  String get searchSubtitle => 'In English and Italian, even with typos';
+
+  @override
+  String searchCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results',
+      one: '1 result',
+      zero: 'No results',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchHint => 'Search an entry, a rule, a word';
+
+  @override
+  String get searchModeNames => 'Names only';
+
+  @override
+  String get searchModeText => 'Also in the text';
+
+  @override
+  String get searchAll => 'Everything';
+
+  @override
+  String searchOnly(String name) {
+    return 'Only $name';
+  }
+
+  @override
+  String get searchMoreFilters => 'More filters';
+
+  @override
+  String get searchScopeTitle => 'Search only in';
+
+  @override
+  String get searchScopeClass => 'Class';
+
+  @override
+  String get searchScopeType => 'Type';
+
+  @override
+  String get searchAllClasses => 'All';
+
+  @override
+  String searchGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'library': 'Library',
+        'rules': 'Rules',
+        'inName': 'In the name',
+        'inText': 'In the text',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchAlsoInText => 'Also in the text:';
+
+  @override
+  String searchSectionLevel(String name, int level) {
+    return '$name (level $level)';
+  }
+
+  @override
+  String get searchRecent => 'Recent searches';
+
+  @override
+  String get searchRecentClear => 'Clear';
+
+  @override
+  String get searchRecentNote => 'Saved only on this device.';
+
+  @override
+  String searchTextMin(int count) {
+    return 'To search inside the texts, type at least $count letters.';
+  }
+
+  @override
+  String get faqQ66 => 'How do I search for a word inside the descriptions?';
+
+  @override
+  String get faqA66 => 'Tap the magnifying glass at the top of the Map and choose \"Also in the text\". Entries with that name come first, then the sentences found in the texts, with the word highlighted. With \"More filters\" you search only one class or one type of entry. You need at least 3 letters; it works offline too.';
 }
