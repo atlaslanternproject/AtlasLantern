@@ -2738,7 +2738,7 @@ abstract class AppLocalizations {
   /// No description provided for @compTypeName.
   ///
   /// In en, this message translates to:
-  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} feat{Feat} background{Background} spell_action{Roll data} species{Species} class{Class} subclass{Subclass} other{{type}}}'**
+  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} feat{Feat} background{Background} spell_action{Roll data} species{Species} class{Class} subclass{Subclass} glossary{Glossary term} monster{Monster} plane{Plane} other{{type}}}'**
   String compTypeName(String type);
 
   /// No description provided for @ruleAbilityName.
@@ -3104,7 +3104,7 @@ abstract class AppLocalizations {
   /// No description provided for @compCategoryName.
   ///
   /// In en, this message translates to:
-  /// **'{category, select, spells{Spells} items{Items} conditions{Conditions} classes{Classes} species{Species} backgrounds{Backgrounds} feats{Feats} monsters{Monsters} rules{Rules} other{{category}}}'**
+  /// **'{category, select, spells{Spells} items{Items} conditions{Conditions} classes{Classes} species{Species} backgrounds{Backgrounds} feats{Feats} monsters{Monsters} rules{Rules} glossary{Glossary} other{{category}}}'**
   String compCategoryName(String category);
 
   /// No description provided for @compEntries.
@@ -7792,6 +7792,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some rules only explain what happens at the table (for example Alignment or Teleportation): there\'s no number to compute, so the app shows the text and the reason. Rules with a number (DCs, damage, distances) have a tested calculation the app will use on the sheet and in rolls. The GM always has the final word.'**
   String get faqA69;
+
+  /// No description provided for @glossaryHelpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What is: {name}?'**
+  String glossaryHelpLabel(String name);
+
+  /// No description provided for @glossaryOpenEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the entry: {name}'**
+  String glossaryOpenEntry(String name);
+
+  /// No description provided for @faqQ70.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the \"?\" next to some words for?'**
+  String get faqQ70;
+
+  /// No description provided for @faqA70.
+  ///
+  /// In en, this message translates to:
+  /// **'It explains the rules term with the glossary definition (for example Saving Throw or Concentration). If the term has a full entry in the Library, you can open it from there. It works offline too. All terms are also in Library > Glossary.'**
+  String get faqA70;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

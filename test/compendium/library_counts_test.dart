@@ -5,7 +5,7 @@
 // dotazioni → 182 oggetti e 19 lingue → 129 regole; dal 24/12/2026 17 talenti, 4 background
 // e REG051-055 → 134 regole; dal 24/12/2026 (v0.92.1) 9 specie e REG056-064 → 143 regole; dal 26/12/2026 (v0.98) 12 classi, 12 sottoclassi e REG065-067 →
 // 24 classi e 146 regole; dal 28/12/2026, mockup: Classi = solo le 12 classi, le sottoclassi
-// dentro la loro classe; dal 29/12/2026, v0.111, 63 regole REG071-140 → 209), "In arrivo" solo
+// dentro la loro classe; dal 29/12/2026, v0.111, 63 regole REG071-140 → 209; glossario 152), "In arrivo" solo
 // dove la categoria è davvero vuota; le voci private approvate (membri del gruppo)
 // si sommano, le bozze no. Se fallisce dopo aver cambiato le sorgenti: aggiornare
 // i numeri qui sotto.
@@ -63,7 +63,9 @@ void main() {
     expect(counts[CompendiumCategory.species], 9);
     expect(counts[CompendiumCategory.feats], 17);
     expect(counts[CompendiumCategory.backgrounds], 4);
+    expect(counts[CompendiumCategory.glossary], 152);
     const full = {
+      CompendiumCategory.glossary,
       CompendiumCategory.spells,
       CompendiumCategory.conditions,
       CompendiumCategory.items,
@@ -113,6 +115,7 @@ void main() {
     expect(find.text('4'), findsOneWidget);
     expect(find.text('9'), findsOneWidget);
     expect(find.text('12'), findsOneWidget);
-    expect(find.text('In arrivo'), findsNWidgets(CompendiumCategory.values.length - 8));
+    expect(find.text('152'), findsOneWidget);
+    expect(find.text('In arrivo'), findsNWidgets(CompendiumCategory.values.length - 9));
   });
 }

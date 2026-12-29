@@ -16,6 +16,7 @@
 // - 28/12/2026 (mockup): una CLASSE si mostra a linguette (class_view.dart: Tabella, Privilegi,
 //   Suppliche/Metamagia, Sottoclassi, Incantesimi), con gli stessi testi; il riquadro dei dati è
 //   in entry_facts_card.dart (estratto da qui senza cambiarlo).
+// - 29/12/2026: un termine del GLOSSARIO mostra la sua definizione (glossary/glossary_view.dart).
 // Colori, spazi e caratteri dai token del tema.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,6 +26,8 @@ import '../../core/theme/atlas_spacing.dart';
 import '../../core/theme/atlas_typography.dart';
 import '../../core/widgets/cards/atlas_card.dart';
 import 'class_view.dart';
+import 'glossary/glossary_view.dart';
+import '../domain/glossary.dart';
 import 'entry_facts_card.dart';
 import 'entry_icon.dart';
 import '../domain/compendium_entry.dart';
@@ -82,6 +85,9 @@ class EntryView extends ConsumerWidget {
       // Classi (28/12/2026): linguette al posto di dati, tabella e testo unico.
       if (e.type == 'class') ...[
         ClassView(entry: e, nameOf: nameOf, focus: focus),
+      ] else if (e.type == glossaryType) ...[
+        // Glossario (29/12/2026): la definizione, letta dalla voce richiamata se c'è.
+        GlossaryView(entry: e),
       ] else ...[
       EntryFactsCard(entry: e, nameOf: nameOf),
       if (!noText) const SizedBox(height: AtlasSpacing.md),

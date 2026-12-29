@@ -15,6 +15,7 @@ import '../../domain/creation_draft.dart';
 import '../../domain/creation_options.dart';
 import '../creation_detail_card.dart';
 import '../creation_layout.dart';
+import '../../../../compendium/domain/glossary.dart';
 import '../creation_widgets.dart';
 
 class ClassStep extends StatelessWidget {
@@ -57,7 +58,7 @@ class ClassStep extends StatelessWidget {
             ]),
           ],
           if (skills.count > 0) ...[
-            CreationSectionTitle(l10n.creationClassSkills, count: draft.classSkills.length, of: skills.count),
+            CreationSectionTitle(l10n.creationClassSkills, count: draft.classSkills.length, of: skills.count, help: GlossaryTerm.skill),
             CreationChips(
               keyPrefix: 'creation-skill',
               options: [for (final s in skills.from) (s, name(s))],

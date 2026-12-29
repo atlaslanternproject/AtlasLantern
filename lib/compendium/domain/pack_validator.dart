@@ -58,6 +58,8 @@ const Map<String, List<String>> idPrefixes = {
   // rules/classi/class_data.dart.
   'class': ['CLS'],
   'subclass': ['SCL'],
+  // Glossario (29/12/2026): pacchetto "glossary", termini SRD con ref a una voce o testo breve.
+  'glossary': ['GLO'],
 };
 
 /// Campi obbligatori in `data` per tipo.
@@ -83,6 +85,7 @@ const Map<String, List<String>> requiredData = {
   'species': ['creatureType', 'sizes', 'speed', 'traits'],
   'class': ['hitDie', 'primary', 'saves', 'skills', 'weapons', 'armor', 'equipment', 'subclassLevel', 'features'],
   'subclass': ['class', 'features'],
+  'glossary': ['icon'],
 };
 
 /// Nomi propri fuori dall'SRD (product identity): vietati nei pacchetti pubblici.
@@ -133,6 +136,13 @@ List<String> validatePack(CompendiumPack p, {required bool public, Set<String> k
     }
     for (final f in requiredData[e.type]!) {
       if (!e.data.containsKey(f)) problems.add(bad('manca data.$f'));
+    }
+    // Glossario: o richiama una voce (ref, anche in links) o ha il suo testo in IT ed EN.
+    if (e.type == 'glossary' && e.data['ref'] == null && ((e.text['it'] ?? '') == '' || (e.text['en'] ?? '') == '')) {
+      problems.add(bad('termine del glossario senza ref né testo IT/EN'));
+    }
+    if (e.type == 'glossary' && e.data['ref'] != null && !e.links.contains(e.data['ref'])) {
+      problems.add(bad('ref del glossario non in links'));
     }
     if (e.type == 'rule') {
       if (e.data['calc'] == false) {

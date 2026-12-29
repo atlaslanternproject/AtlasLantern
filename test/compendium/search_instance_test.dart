@@ -68,8 +68,9 @@ void main() {
     // 24/12/2026 (v0.92.1): approvati anche 80 dati di tiro, 9 specie e REG056-064 → 789;
     // 26/12/2026 (v0.98): 12 classi, 12 sottoclassi e REG065-067 → 816.
     // 29/12/2026 (v0.111): REG071-140 tranne 7 da confermare (63 regole) → 879.
+    // 29/12/2026 (v0.112): glossario, 152 termini su 154 → 1031.
     // Le voci nuove resteranno bozze finché non le approva nella revisione.
-    expect(data.visible(includeDrafts: false).length, 879);
+    expect(data.visible(includeDrafts: false).length, 1031);
     expect(data.visible(includeDrafts: true).length, _allEntries());
     expect(_allEntries(), greaterThan(433));
   });

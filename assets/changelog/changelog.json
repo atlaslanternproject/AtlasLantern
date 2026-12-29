@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.112.0",
+      "date": "2026-12-29",
+      "it": [
+        "Biblioteca > Glossario: tutti i termini delle regole dell'SRD 5.2.1 in ordine alfabetico, con la ricerca. Se un termine ha già una sua voce, il glossario la richiama.",
+        "Il \"?\" accanto ai dati delle carte, nella scheda e nella creazione guidata spiega il termine in un riquadro, anche senza rete."
+      ],
+      "en": [
+        "Library > Glossary: every rules term from SRD 5.2.1 in alphabetical order, with search. If a term already has its own entry, the glossary points to it.",
+        "The \"?\" next to card data, on the sheet and in guided creation explains the term in a pop-up, even offline."
+      ]
+    },
+    {
       "version": "0.111.0",
       "date": "2026-12-29",
       "it": [

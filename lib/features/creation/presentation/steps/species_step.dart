@@ -13,6 +13,7 @@ import '../../domain/creation_draft.dart';
 import '../../domain/creation_options.dart';
 import '../creation_detail_card.dart';
 import '../creation_layout.dart';
+import '../../../../compendium/domain/glossary.dart';
 import '../creation_widgets.dart';
 
 class SpeciesStep extends ConsumerWidget {
@@ -42,7 +43,7 @@ class SpeciesStep extends ConsumerWidget {
         ],
         children: [
           if (c.sizes.isNotEmpty) ...[
-            CreationSectionTitle(l10n.characterFormSize),
+            CreationSectionTitle(l10n.characterFormSize, help: GlossaryTerm.size),
             CreationChips(
               keyPrefix: 'creation-size',
               options: [for (final z in c.sizes) (z, l10n.characterSize(z))],

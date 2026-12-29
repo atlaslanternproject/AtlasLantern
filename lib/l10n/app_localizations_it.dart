@@ -1444,6 +1444,9 @@ class AppLocalizationsIt extends AppLocalizations {
         'species': 'Specie',
         'class': 'Classe',
         'subclass': 'Sottoclasse',
+        'glossary': 'Termine del glossario',
+        'monster': 'Mostro',
+        'plane': 'Piano',
         'other': '$type',
       },
     );
@@ -1789,6 +1792,7 @@ class AppLocalizationsIt extends AppLocalizations {
         'feats': 'Talenti',
         'monsters': 'Mostri',
         'rules': 'Regole',
+        'glossary': 'Glossario',
         'other': '$category',
       },
     );
@@ -4931,4 +4935,20 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA69 => 'Alcune regole spiegano solo cosa succede al tavolo (per esempio Allineamento o Teletrasporto): non c\'è un numero da calcolare, quindi l\'app mostra il testo e il motivo. Le regole con un numero (CD, danni, distanze) hanno invece un calcolo provato che l\'app userà nella scheda e nei tiri. Il DM ha sempre l\'ultima parola.';
+
+  @override
+  String glossaryHelpLabel(String name) {
+    return 'Che cos\'è: $name?';
+  }
+
+  @override
+  String glossaryOpenEntry(String name) {
+    return 'Apri la voce: $name';
+  }
+
+  @override
+  String get faqQ70 => 'A cosa serve il \"?\" accanto ad alcune parole?';
+
+  @override
+  String get faqA70 => 'Spiega il termine di regola con la definizione del glossario (per esempio Tiro salvezza o Concentrazione). Se il termine ha una voce completa in Biblioteca, puoi aprirla da lì. Funziona anche senza rete. Tutti i termini sono anche in Biblioteca > Glossario.';
 }

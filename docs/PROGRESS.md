@@ -2327,3 +2327,5 @@ Istruzioni: `..\risorse\prompt_compendio_100_2026-12-29.md` (parti 0–9, modali
 Valutazione: le regole esistono come voci `rule` + file in `lib/rules/` → stesso schema (un file per regola, catalogo, test); nuovo solo il caso "regola senza calcolo" (`calc: false` + `reason`, controllato da `pack_validator.dart`); icone per argomento (RGT001–011) in `data.icon`.
 - Parte 0: fatta (file presenti, branch creato).
 - Parte 1 (regole): fatte Azioni REG071–082, Combattimento REG083–096, Movimento REG097–106. Restano: Vista e sensi 107–112, Pericoli 113–117, Incantesimi 118–124, Personaggio 125–132, Mondo 133–136, extra 137–140. Icone copiate da `..\risorse\icone_compendio\` (+ chiare).
+- Parte 1 **fatta** (v0.111.0, commit `0286e04`): REG071–140, 63 approvate, 7 "da approvare" (DA-CONFERMARE 52).
+- Parte 2 **fatta** (v0.112.0): glossario (pacchetto `glossary`, GLO001–154, `tool/compendium/source/glossary.json`), categoria Glossario in Biblioteca, "?" unico (`compendium/presentation/glossary/glossary_help.dart`) nelle carte, nella scheda e nella creazione; test `test/compendium/glossary_test.dart` (DA-CONFERMARE 53).

@@ -1444,6 +1444,9 @@ class AppLocalizationsEn extends AppLocalizations {
         'species': 'Species',
         'class': 'Class',
         'subclass': 'Subclass',
+        'glossary': 'Glossary term',
+        'monster': 'Monster',
+        'plane': 'Plane',
         'other': '$type',
       },
     );
@@ -1789,6 +1792,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'feats': 'Feats',
         'monsters': 'Monsters',
         'rules': 'Rules',
+        'glossary': 'Glossary',
         'other': '$category',
       },
     );
@@ -4923,4 +4927,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA69 => 'Some rules only explain what happens at the table (for example Alignment or Teleportation): there\'s no number to compute, so the app shows the text and the reason. Rules with a number (DCs, damage, distances) have a tested calculation the app will use on the sheet and in rolls. The GM always has the final word.';
+
+  @override
+  String glossaryHelpLabel(String name) {
+    return 'What is: $name?';
+  }
+
+  @override
+  String glossaryOpenEntry(String name) {
+    return 'Open the entry: $name';
+  }
+
+  @override
+  String get faqQ70 => 'What is the \"?\" next to some words for?';
+
+  @override
+  String get faqA70 => 'It explains the rules term with the glossary definition (for example Saving Throw or Concentration). If the term has a full entry in the Library, you can open it from there. It works offline too. All terms are also in Library > Glossary.';
 }

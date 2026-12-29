@@ -30,6 +30,12 @@
    "sha256": "33882a0964301944878217d7db89fa9cb50c6493629b90fdd6094bb0aa2dfca8",
    "entries": 17
   },
+  "glossary": {
+   "file": "glossary_srd.json",
+   "version": 2,
+   "sha256": "cd7ea8642618596f3382ec43680a99764cc882a4bd3efecdf979745a027d4179",
+   "entries": 154
+  },
   "languages": {
    "file": "languages_srd.json",
    "version": 2,

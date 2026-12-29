@@ -857,3 +857,10 @@ Testi scritti dall'SRD 5.2.1 (inglese) con l'italiano del glossario SRD; misure 
 5. **REG126**: il testo riporta anche gli oggetti magici della tabella "Starting Equipment at Higher Levels" (guida del DM); gli oggetti magici non sono nel compendio.
 6. **REG136 temperature**: 0 °F e 100 °F scritti come −18 °C e 38 °C (arrotondati); 10.000 piedi = 3.000 m; ghiaccio sottile "3d10 × 4,5 kg circa".
 7. **Differenze dal 2014** notate (solo dove sicuro): un solo slot per turno (prima: regola dell'azione bonus), Influenza con CD minima 15 o Intelligenza, Nascondersi CD 15 fissa, Sanguinante come termine di regola, Colpo senz'armi con afferrare/spingere.
+
+### 53. Compendio al 100%, Parte 2: glossario e "?" (29/12/2026, v0.112.0) — DA CONFERMARE
+1. **154 termini** (i 155 del glossario SRD 5.2.1; "Save" è un altro nome di "Saving Throw"): 116 richiamano una voce che c'è già (regola o condizione) e mostrano il suo testo (per le regole solo la parte "Regola."); 38 hanno un testo breve preso dal glossario SRD italiano/inglese, con DM al posto di GM.
+2. **Restano "da approvare"**: GLO042 "Test d20" (l'SRD italiano dice "Prova con D20"; ho usato il nome di REG007 già approvato, "Prova con d20" è un altro nome cercabile) e GLO135 "Blocco delle statistiche" (l'SRD italiano dice "Scheda delle statistiche", che si confonde con la scheda del personaggio; quello SRD è un altro nome cercabile).
+3. **Velocità**: non richiama REG106 (ancora da approvare), ha il suo testo, preso dal glossario SRD. **Al giorno**: stessa cosa con REG139.
+4. **Differenza dal disegno**: il pop-up non ha la riga "Per Lucien: 1d20 + 2 su Destrezza" (in Biblioteca non c'è un personaggio scelto); al suo posto, se il termine ha una voce, "Apri la voce".
+5. **Dove c'è il "?"**: dati delle carte (Concentrazione, Rituale, Classe Armatura, Sintonia, Dado Vita, Tiri salvezza, Armature, Tipo di creatura, Velocità, Abilità, CD), scheda (Taglia, Caratteristiche), creazione guidata (Abilità della classe, Taglia, Caratteristiche).

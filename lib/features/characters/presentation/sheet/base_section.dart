@@ -1,6 +1,7 @@
 // PERSONAGGI — sezione "Dati del personaggio" della scheda (F5.3, 22/12/2026): taglia e
 // (dal 26/12/2026, schema 2) le 6 caratteristiche con il modificatore (abilities_table.dart), pulsante "Modifica" (pop-up comune con nome, Forza, taglia) e la nota che il
 // resto della scheda (classi, PF, livello) arriverà con le prossime tappe.
+// 29/12/2026: "?" del glossario accanto a taglia e caratteristiche (glossary_help.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
@@ -8,6 +9,8 @@ import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
 import '../../../../core/widgets/icons/atlas_icon.dart';
+import '../../../../compendium/domain/glossary.dart';
+import '../../../../compendium/presentation/glossary/glossary_help.dart';
 import '../../domain/character.dart';
 import '../character_form_popup.dart';
 import '../character_labels.dart';
@@ -42,9 +45,16 @@ class BaseSection extends ConsumerWidget {
             )
           : null,
       children: [
-        Text(l10n.characterSizeLine(sizeLabel(l10n, character.base.size)), style: AtlasText.body.copyWith(color: p.textPrimary)),
+        // Glossario (29/12/2026): "?" su taglia e caratteristiche.
+        Row(children: [
+          Expanded(child: Text(l10n.characterSizeLine(sizeLabel(l10n, character.base.size)), style: AtlasText.body.copyWith(color: p.textPrimary))),
+          const GlossaryHelpButton(termId: GlossaryTerm.size),
+        ]),
         const SizedBox(height: AtlasSpacing.sm),
-        AbilitiesTable(scores: character.base.abilities),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: AbilitiesTable(scores: character.base.abilities)),
+          const GlossaryHelpButton(termId: GlossaryTerm.abilityScore),
+        ]),
         const SizedBox(height: AtlasSpacing.sm),
         Text(l10n.characterSheetSoon, style: AtlasText.subtitle.copyWith(color: p.textMuted)),
       ],

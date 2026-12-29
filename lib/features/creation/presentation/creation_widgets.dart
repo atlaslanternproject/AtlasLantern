@@ -8,6 +8,7 @@
 import 'package:flutter/material.dart';
 import '../../../compendium/domain/compendium_entry.dart';
 import '../../../compendium/presentation/entry_icon.dart';
+import '../../../compendium/presentation/glossary/glossary_help.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_palette.dart';
@@ -144,13 +145,15 @@ class CreationChips extends StatelessWidget {
   }
 }
 
-/// Titolo di un gruppo di scelte, con "1 di 2" a destra (verde quando è completo).
+/// Titolo di un gruppo di scelte, con "1 di 2" a destra (verde quando è completo) e, se c'è
+/// [help] (codice di GlossaryTerm, 29/12/2026), il "?" del glossario.
 class CreationSectionTitle extends StatelessWidget {
-  const CreationSectionTitle(this.title, {super.key, this.count, this.of});
+  const CreationSectionTitle(this.title, {super.key, this.count, this.of, this.help});
 
   final String title;
   final int? count;
   final int? of;
+  final String? help;
 
   @override
   Widget build(BuildContext context) {
@@ -160,6 +163,7 @@ class CreationSectionTitle extends StatelessWidget {
       padding: const EdgeInsets.only(top: AtlasSpacing.sm, bottom: AtlasSpacing.xs),
       child: Row(children: [
         Expanded(child: Text(title, style: AtlasText.optionTitle.copyWith(color: p.textPrimary))),
+        if (help case final term?) GlossaryHelpButton(termId: term),
         if (count != null && of != null)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.sm, vertical: AtlasSpacing.xs),

@@ -449,7 +449,7 @@
   "compRitual": "Rituale",
   "compHigherLevels": "Ai livelli superiori",
   "compEffects": "Effetti per le regole",
-  "compTypeName": "{type, select, spell{Incantesimo} condition{Condizione} ability{Caratteristica} skill{Abilità} damage_type{Tipo di danno} coin{Moneta} rule{Regola} item{Oggetto} tool{Strumento} weapon{Arma} weapon_property{Proprietà delle armi} weapon_mastery{Padronanza delle armi} armor{Armatura} language{Lingua} feat{Talento} background{Background} spell_action{Dati di tiro} species{Specie} class{Classe} subclass{Sottoclasse} other{{type}}}",
+  "compTypeName": "{type, select, spell{Incantesimo} condition{Condizione} ability{Caratteristica} skill{Abilità} damage_type{Tipo di danno} coin{Moneta} rule{Regola} item{Oggetto} tool{Strumento} weapon{Arma} weapon_property{Proprietà delle armi} weapon_mastery{Padronanza delle armi} armor{Armatura} language{Lingua} feat{Talento} background{Background} spell_action{Dati di tiro} species{Specie} class{Classe} subclass{Sottoclasse} glossary{Termine del glossario} monster{Mostro} plane{Piano} other{{type}}}",
   "ruleAbilityName": "{code, select, AST001{Forza} AST002{Destrezza} AST003{Costituzione} AST004{Intelligenza} AST005{Saggezza} AST006{Carisma} other{{code}}}",
   "ruleAbilityAbbr": "{code, select, AST001{FOR} AST002{DES} AST003{COS} AST004{INT} AST005{SAG} AST006{CAR} other{{code}}}",
   "ruleCoinAbbr": "{code, select, MON001{mr} MON002{ma} MON003{me} MON004{mo} MON005{mp} other{{code}}}",
@@ -510,7 +510,7 @@
   "compSearchEmpty": "Nessuna voce trovata. Prova con il nome inglese o con meno lettere.",
   "compLoadError": "Il compendio non si è caricato: un pacchetto è rovinato o manca. Chiudi e riapri l'app; se resta così, segnalalo da Informazioni.",
   "compRecent": "Aperti di recente",
-  "compCategoryName": "{category, select, spells{Incantesimi} items{Oggetti} conditions{Condizioni} classes{Classi} species{Specie} backgrounds{Background} feats{Talenti} monsters{Mostri} rules{Regole} other{{category}}}",
+  "compCategoryName": "{category, select, spells{Incantesimi} items{Oggetti} conditions{Condizioni} classes{Classi} species{Specie} backgrounds{Background} feats{Talenti} monsters{Mostri} rules{Regole} glossary{Glossario} other{{category}}}",
   "compEntries": "{count, plural, =1{1 voce} other{{count} voci}}",
   "compCategoryCount": "{count, plural, =1{1 voce} other{{count} voci}} · ordinate per {sort}",
   "compLevelShort": "Liv. {level}",
@@ -1295,5 +1295,9 @@
   "faqA68": "È la creazione guidata, ancora in prova: si accende con la modalità sviluppatore. Ti accompagna passo per passo (classe, background, specie, lingue, caratteristiche, equipaggiamento, incantesimi) usando solo le voci che vedi in Biblioteca. La bozza resta solo su questo dispositivo: se cancelli i dati del browser si perde. Il salvataggio del personaggio arriverà con il Riepilogo.",
   "compRuleTextOnly": "Senza calcolo",
   "faqQ69": "Cosa vuol dire \"Senza calcolo\" in una regola?",
-  "faqA69": "Alcune regole spiegano solo cosa succede al tavolo (per esempio Allineamento o Teletrasporto): non c'è un numero da calcolare, quindi l'app mostra il testo e il motivo. Le regole con un numero (CD, danni, distanze) hanno invece un calcolo provato che l'app userà nella scheda e nei tiri. Il DM ha sempre l'ultima parola."
+  "faqA69": "Alcune regole spiegano solo cosa succede al tavolo (per esempio Allineamento o Teletrasporto): non c'è un numero da calcolare, quindi l'app mostra il testo e il motivo. Le regole con un numero (CD, danni, distanze) hanno invece un calcolo provato che l'app userà nella scheda e nei tiri. Il DM ha sempre l'ultima parola.",
+  "glossaryHelpLabel": "Che cos'è: {name}?",
+  "glossaryOpenEntry": "Apri la voce: {name}",
+  "faqQ70": "A cosa serve il \"?\" accanto ad alcune parole?",
+  "faqA70": "Spiega il termine di regola con la definizione del glossario (per esempio Tiro salvezza o Concentrazione). Se il termine ha una voce completa in Biblioteca, puoi aprirla da lì. Funziona anche senza rete. Tutti i termini sono anche in Biblioteca > Glossario."
 }

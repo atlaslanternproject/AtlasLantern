@@ -12,6 +12,7 @@ import '../../core/widgets/icons/damage_symbol.dart';
 import '../../core/widgets/icons/item_icon.dart';
 import '../../core/widgets/icons/spell_icon.dart';
 import '../domain/compendium_entry.dart';
+import '../domain/glossary.dart' show glossaryIcon;
 
 /// Icona unica di tutte le lingue (assets/models/items/LNG000.png e la versione chiara).
 const String languageIconId = 'LNG000';
@@ -35,6 +36,8 @@ class EntryIcon extends StatelessWidget {
         'rule' => ItemIcon(itemId: '${entry.data['icon'] ?? ruleFallbackIcon}', size: size, semanticLabel: semanticLabel),
         'damage_type' => DamageSymbol(code: '${entry.data['code']}', size: size, semanticLabel: semanticLabel),
         'language' => ItemIcon(itemId: languageIconId, size: size, semanticLabel: semanticLabel),
+        // Glossario (29/12/2026): l'icona della voce richiamata (data.icon), altrimenti CAT004.
+        'glossary' => ItemIcon(itemId: '${entry.data['icon'] ?? glossaryIcon}', size: size, semanticLabel: semanticLabel),
         _ => ItemIcon(itemId: entry.id, size: size, semanticLabel: semanticLabel),
       };
 }

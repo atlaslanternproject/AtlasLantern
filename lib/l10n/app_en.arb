@@ -485,7 +485,7 @@
   "compRitual": "Ritual",
   "compHigherLevels": "At higher levels",
   "compEffects": "Rule effects",
-  "compTypeName": "{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} feat{Feat} background{Background} spell_action{Roll data} species{Species} class{Class} subclass{Subclass} other{{type}}}",
+  "compTypeName": "{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} feat{Feat} background{Background} spell_action{Roll data} species{Species} class{Class} subclass{Subclass} glossary{Glossary term} monster{Monster} plane{Plane} other{{type}}}",
   "@compTypeName": {"placeholders":{"type":{"type":"String"}}},
   "ruleAbilityName": "{code, select, AST001{Strength} AST002{Dexterity} AST003{Constitution} AST004{Intelligence} AST005{Wisdom} AST006{Charisma} other{{code}}}",
   "@ruleAbilityName": {"placeholders":{"code":{"type":"String"}}},
@@ -566,7 +566,7 @@
   "compSearchEmpty": "No entry found. Try the English name or fewer letters.",
   "compLoadError": "The compendium didn't load: a pack is damaged or missing. Close and reopen the app; if it stays like this, report it from Information.",
   "compRecent": "Recently opened",
-  "compCategoryName": "{category, select, spells{Spells} items{Items} conditions{Conditions} classes{Classes} species{Species} backgrounds{Backgrounds} feats{Feats} monsters{Monsters} rules{Rules} other{{category}}}",
+  "compCategoryName": "{category, select, spells{Spells} items{Items} conditions{Conditions} classes{Classes} species{Species} backgrounds{Backgrounds} feats{Feats} monsters{Monsters} rules{Rules} glossary{Glossary} other{{category}}}",
   "@compCategoryName": {"placeholders":{"category":{"type":"String"}}},
   "compEntries": "{count, plural, =1{1 entry} other{{count} entries}}",
   "@compEntries": {"placeholders":{"count":{"type":"int"}}},
@@ -1551,5 +1551,11 @@
   "faqA68": "It's the guided creation, still in preview: turn it on with developer mode. It takes you step by step (class, background, species, languages, ability scores, equipment, spells) using only the entries you see in the Library. The draft stays only on this device: clearing the browser data loses it. Saving the character will come with the Summary.",
   "compRuleTextOnly": "No calculation",
   "faqQ69": "What does \"No calculation\" mean on a rule?",
-  "faqA69": "Some rules only explain what happens at the table (for example Alignment or Teleportation): there's no number to compute, so the app shows the text and the reason. Rules with a number (DCs, damage, distances) have a tested calculation the app will use on the sheet and in rolls. The GM always has the final word."
+  "faqA69": "Some rules only explain what happens at the table (for example Alignment or Teleportation): there's no number to compute, so the app shows the text and the reason. Rules with a number (DCs, damage, distances) have a tested calculation the app will use on the sheet and in rolls. The GM always has the final word.",
+  "glossaryHelpLabel": "What is: {name}?",
+  "@glossaryHelpLabel": {"placeholders":{"name":{"type":"String"}}},
+  "glossaryOpenEntry": "Open the entry: {name}",
+  "@glossaryOpenEntry": {"placeholders":{"name":{"type":"String"}}},
+  "faqQ70": "What is the \"?\" next to some words for?",
+  "faqA70": "It explains the rules term with the glossary definition (for example Saving Throw or Concentration). If the term has a full entry in the Library, you can open it from there. It works offline too. All terms are also in Library > Glossary."
 }

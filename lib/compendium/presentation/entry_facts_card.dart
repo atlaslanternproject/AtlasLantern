@@ -3,6 +3,7 @@
 // cambiarlo, per usarlo anche nella linguetta "Tabella" della scheda della classe (class_view.dart).
 // [facts] (29/12/2026): righe già pronte (dati della classe nella riga chiusa); [card] false =
 // senza riquadro, dentro un altro contenitore. Colori, spazi e caratteri dai token del tema.
+// 29/12/2026: "?" del glossario accanto alle righe con un termine (glossary/fact_glossary.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/l10n/l10n_extension.dart';
@@ -13,6 +14,8 @@ import '../../core/widgets/cards/atlas_card.dart';
 import '../../features/settings/provider/regional_provider.dart';
 import '../domain/compendium_entry.dart';
 import 'entry_facts.dart';
+import 'glossary/fact_glossary.dart';
+import 'glossary/glossary_help.dart';
 
 class EntryFactsCard extends ConsumerWidget {
   const EntryFactsCard({super.key, required this.entry, this.nameOf, this.facts, this.card = true});
@@ -33,21 +36,28 @@ class EntryFactsCard extends ConsumerWidget {
       final String t => t,
       _ => null,
     };
+    final help = factGlossary(l10n);
     final column = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final (label, value) in facts ?? entryFacts(l10n, entry, ref.watch(atlasFormatsProvider), nameOf: nameOf))
           Padding(
             padding: const EdgeInsets.only(bottom: AtlasSpacing.xs),
-            child: Text.rich(
-              TextSpan(
-                style: body,
-                children: [
-                  TextSpan(text: l10n.compFactLabel(label), style: bold),
-                  TextSpan(text: value),
-                ],
+            child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    style: body,
+                    children: [
+                      TextSpan(text: l10n.compFactLabel(label), style: bold),
+                      TextSpan(text: value),
+                    ],
+                  ),
+                ),
               ),
-            ),
+              // Glossario (29/12/2026): il "?" accanto alle righe che hanno un termine.
+              if (help[label] case final term?) GlossaryHelpButton(termId: term),
+            ]),
           ),
         if (changed != null && changed.isNotEmpty)
           Text.rich(

@@ -18,7 +18,9 @@ enum CompendiumCategory {
   monsters(['monster'], null),
   // Proprietà e padronanze delle armi (23/12/2026): voci di regola, collegate alle armi.
   // Lingue (24/12/2026): anche loro qui, finché non sono collegate al personaggio.
-  rules(['ability', 'skill', 'damage_type', 'coin', 'rule', 'weapon_property', 'weapon_mastery', 'language'], 'AST002');
+  rules(['ability', 'skill', 'damage_type', 'coin', 'rule', 'weapon_property', 'weapon_mastery', 'language'], 'AST002'),
+  // Glossario delle regole (29/12/2026): termini SRD in ordine alfabetico, icona CAT004.
+  glossary(['glossary'], 'CAT004');
 
   const CompendiumCategory(this.types, this.iconId);
 

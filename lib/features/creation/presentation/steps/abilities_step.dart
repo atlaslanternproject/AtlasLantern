@@ -16,6 +16,8 @@ import '../../../../core/theme/atlas_typography.dart';
 import '../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../rules/rules.dart';
 import '../../domain/creation_draft.dart';
+import '../../../../compendium/domain/glossary.dart';
+import '../../../../compendium/presentation/glossary/glossary_help.dart';
 import '../../domain/creation_options.dart';
 
 class AbilitiesStep extends StatelessWidget {
@@ -58,7 +60,11 @@ class AbilitiesStep extends StatelessWidget {
     final primary = cls == null ? const <String>[] : classPrimary(cls);
     final finals = scoresWithBackground(draft.scores, bg, draft.bgIncrease);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(l10n.creationStandardHint(standardArray.join(', ')), style: AtlasText.body.copyWith(color: p.textSecondary)),
+      // Glossario (29/12/2026): "?" su punteggio e modificatore.
+      Row(children: [
+        Expanded(child: Text(l10n.creationStandardHint(standardArray.join(', ')), style: AtlasText.body.copyWith(color: p.textSecondary))),
+        const GlossaryHelpButton(termId: GlossaryTerm.abilityScore),
+      ]),
       const SizedBox(height: AtlasSpacing.sm),
       LayoutBuilder(builder: (context, c) {
         final columns = (c.maxWidth / (220 * MediaQuery.textScalerOf(context).scale(1).clamp(1, 1.5))).floor().clamp(1, 3);
