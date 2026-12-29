@@ -2207,3 +2207,9 @@ Valutazione: esistevano scheda unica (`entry_view.dart`), dati (`class_facts.dar
 - Categoria "Classi" = solo `class` (12). Sottoclassi: stesse schede, ID e approvazioni; in elenchi e ricerca "Sottoclasse · Warlock".
 - Linguette: Tabella (dati + livelli), Privilegi ("Primo livello e multiclasse" + una riga per privilegio), Suppliche occulte / Metamagia (solo Warlock e Stregone), Sottoclassi, Incantesimi (solo incantatori, gruppi chiusi per livello). Testi identici: il test rimette insieme le parti e ottiene il testo originale.
 - FAQ 63 aggiornata (dove sono le sottoclassi). Anche la Revisione mostra la classe a linguette (scheda unica).
+
+**Passo 3: il dado si spezza a metà (v0.102.0+142)**
+Valutazione: l'effetto del fallimento era in `dice_roll_effects.dart` (scossa), usato dall'unico riquadro del risultato (`dice_roll_result_view.dart`) in tutta l'app, prototipo 3D compreso. **Modificato lì** (un solo punto), con un modulo nuovo `dice_break.dart`; il critico non cambia. Test: `test/core/dice_break_test.dart`.
+- Il contorno del dado (d4…d20) è disegnato a linee e diviso lungo una crepa: il modello 3D non si può tagliare a metà, quindi il dado spezzato è un disegno 2D leggero (2 disegni + 6 schegge).
+- Un tocco salta l'animazione; "Riduci animazioni" = dado già spezzato e fermo.
+- Correzione: la scritta "Fallimento critico"/"Critico!" va a capo con il testo grande (prima usciva dal riquadro a 320 px).

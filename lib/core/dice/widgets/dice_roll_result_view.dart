@@ -4,7 +4,7 @@
 //    tiro è di un dado fisico: il dado è già stato tirato al tavolo);
 // 2. totale grande + dettaglio sempre visibile ("14 + 5 = 19");
 // 3. critico / fallimento critico con icona e scritta (non solo colore) ed effetto
-//    (dice_roll_effects.dart);
+//    (dice_roll_effects.dart; dal 28/12/2026 nel fallimento il dado si spezza a metà);
 // 4. vantaggio/svantaggio ed esito contro la CD (dice_roll_outcome_line.dart).
 // Ogni tiro nuovo va passato con una chiave nuova (es. ValueKey dell'ora del tiro).
 import 'dart:async';
@@ -102,6 +102,7 @@ class _DiceRollResultViewState extends State<DiceRollResultView> {
     };
     return DiceRollEffects(
       effect: effect,
+      diceType: r.diceType,
       child: _Frame(
         border: color,
         child: Semantics(
@@ -122,7 +123,8 @@ class _DiceRollResultViewState extends State<DiceRollResultView> {
                 Row(mainAxisSize: MainAxisSize.min, children: [
                   Icon(icon, color: color),
                   const SizedBox(width: AtlasSpacing.sm),
-                  Text(label!, style: AtlasText.optionTitle.copyWith(color: color)),
+                  // Flexible (28/12/2026): con il testo grande la scritta va a capo invece di uscire.
+                  Flexible(child: Text(label!, style: AtlasText.optionTitle.copyWith(color: color))),
                 ]),
               ],
             ],
