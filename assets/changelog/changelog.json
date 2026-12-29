@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.108.0",
+      "date": "2026-12-29",
+      "it": [
+        "Creazione guidata (in prova), passo 5 Caratteristiche: solo la serie standard 15, 14, 13, 12, 10, 8 (in campagna il metodo lo sceglie il DM); tocca una caratteristica per darle un numero, un numero già usato si scambia; il punteggio mostra l'aumento del background e il modificatore; la stella segna le caratteristiche della classe."
+      ],
+      "en": [
+        "Guided creation (preview), step 5 Ability Scores: only the standard array 15, 14, 13, 12, 10, 8 (in a campaign the DM chooses the method); tap an ability to give it a number, a number already used is swapped; the score shows the background increase and the modifier; the star marks the class abilities."
+      ]
+    },
+    {
       "version": "0.107.0",
       "date": "2026-12-29",
       "it": [

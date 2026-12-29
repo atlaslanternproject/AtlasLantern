@@ -4837,4 +4837,25 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get creationLanguagesDm => 'Se giochi in una campagna, chiedi al DM quali lingue possono servire. Le lingue rare arrivano solo da privilegi o dal DM.';
+
+  @override
+  String creationStandardHint(String values) {
+    return 'Tocca una caratteristica per darle un numero della serie standard: $values. In campagna il metodo per i punteggi lo sceglie il DM.';
+  }
+
+  @override
+  String get creationStarHint => 'La stella indica le caratteristiche più importanti per la tua classe.';
+
+  @override
+  String creationModifier(String value) {
+    return 'mod. $value';
+  }
+
+  @override
+  String get creationTapToAssign => 'Tocca per assegnare';
+
+  @override
+  String creationScoreFrom(int base, int bonus) {
+    return '$base + $bonus dal background';
+  }
 }

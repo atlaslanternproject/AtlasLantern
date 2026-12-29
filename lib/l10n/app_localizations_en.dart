@@ -4829,4 +4829,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creationLanguagesDm => 'If you play in a campaign, ask the DM which languages may be useful. Rare languages only come from features or from the DM.';
+
+  @override
+  String creationStandardHint(String values) {
+    return 'Tap an ability to give it a standard array number: $values. In a campaign the DM chooses the method for the scores.';
+  }
+
+  @override
+  String get creationStarHint => 'The star marks the most important abilities for your class.';
+
+  @override
+  String creationModifier(String value) {
+    return 'mod. $value';
+  }
+
+  @override
+  String get creationTapToAssign => 'Tap to assign';
+
+  @override
+  String creationScoreFrom(int base, int bonus) {
+    return '$base + $bonus from background';
+  }
 }

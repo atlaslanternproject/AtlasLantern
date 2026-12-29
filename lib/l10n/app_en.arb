@@ -1517,5 +1517,13 @@
   "creationLanguagesStandard": "Standard languages",
   "creationLanguageAlways": "{name} (always)",
   "@creationLanguageAlways": {"placeholders":{"name":{"type":"String"}}},
-  "creationLanguagesDm": "If you play in a campaign, ask the DM which languages may be useful. Rare languages only come from features or from the DM."
+  "creationLanguagesDm": "If you play in a campaign, ask the DM which languages may be useful. Rare languages only come from features or from the DM.",
+  "creationStandardHint": "Tap an ability to give it a standard array number: {values}. In a campaign the DM chooses the method for the scores.",
+  "@creationStandardHint": {"placeholders":{"values":{"type":"String"}}},
+  "creationStarHint": "The star marks the most important abilities for your class.",
+  "creationModifier": "mod. {value}",
+  "@creationModifier": {"placeholders":{"value":{"type":"String"}}},
+  "creationTapToAssign": "Tap to assign",
+  "creationScoreFrom": "{base} + {bonus} from background",
+  "@creationScoreFrom": {"placeholders":{"base":{"type":"int"},"bonus":{"type":"int"}}}
 }

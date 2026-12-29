@@ -74,6 +74,8 @@ void main() {
       await t.drag(find.byKey(const Key('creation-list')), const Offset(0, 5000));
       await t.pumpAndSettle();
       await tapKey(t, 'creation-step-10');
+      await t.ensureVisible(find.text('Ho capito'));
+      await t.pumpAndSettle();
       await t.tap(find.text('Ho capito'));
       await t.pumpAndSettle();
       expect(t.takeException(), isNull);

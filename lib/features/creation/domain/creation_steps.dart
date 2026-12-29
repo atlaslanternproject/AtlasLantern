@@ -48,6 +48,8 @@ bool stepDone(CreationStep s, CreationDraft d, Map<String, CompendiumEntry> byId
           (c.skills == null || c.skills!.contains(d.speciesSkill));
     case CreationStep.lingue:
       return areValidStartingLanguages(d.languages, {for (final e in byId.values) if (e.type == 'language') e.id: e.data});
+    case CreationStep.caratteristiche:
+      return standardScoresDone(d.scores);
     default:
       return false;
   }

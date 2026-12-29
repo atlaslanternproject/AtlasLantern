@@ -108,3 +108,11 @@ Future<void> tapKey(WidgetTester t, String key) async {
   await t.tap(f);
   await t.pumpAndSettle();
 }
+
+/// "Avanti" (in fondo alla lista: prima lo porta in vista). null = spento.
+Future<VoidCallback?> nextAction(WidgetTester t) async {
+  final f = find.byKey(const Key('creation-next'));
+  if (f.evaluate().isEmpty) await t.dragUntilVisible(f, find.byKey(const Key('creation-list')), const Offset(0, -200));
+  await t.pumpAndSettle();
+  return t.widget<FilledButton>(f).onPressed;
+}

@@ -7636,6 +7636,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'If you play in a campaign, ask the DM which languages may be useful. Rare languages only come from features or from the DM.'**
   String get creationLanguagesDm;
+
+  /// No description provided for @creationStandardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an ability to give it a standard array number: {values}. In a campaign the DM chooses the method for the scores.'**
+  String creationStandardHint(String values);
+
+  /// No description provided for @creationStarHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The star marks the most important abilities for your class.'**
+  String get creationStarHint;
+
+  /// No description provided for @creationModifier.
+  ///
+  /// In en, this message translates to:
+  /// **'mod. {value}'**
+  String creationModifier(String value);
+
+  /// No description provided for @creationTapToAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to assign'**
+  String get creationTapToAssign;
+
+  /// No description provided for @creationScoreFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{base} + {bonus} from background'**
+  String creationScoreFrom(int base, int bonus);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

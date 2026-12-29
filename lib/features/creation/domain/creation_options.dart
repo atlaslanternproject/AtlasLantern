@@ -90,3 +90,37 @@ bool backgroundIncreaseValid(CompendiumEntry bg, Map<String, int> choice) {
     skills: skillTrait == null ? null : (listed.isNotEmpty ? listed : [for (final e in visible) if (e.type == 'skill') e.id]),
   );
 }
+
+// --- Caratteristiche (passo 5): solo la serie standard fuori dalle campagne (scelta di Yato) ---
+
+/// Assegna [value] della serie standard (REG026) a [ability]: se lo aveva un'altra
+/// caratteristica, le due si scambiano (così ogni valore resta usato una volta sola).
+Map<String, int> assignStandardValue(Map<String, int> scores, String ability, int value) {
+  final out = Map.of(scores);
+  final old = out[ability];
+  final holder = out.entries.where((e) => e.value == value && e.key != ability).firstOrNull?.key;
+  out[ability] = value;
+  if (holder != null) {
+    if (old != null) {
+      out[holder] = old;
+    } else {
+      out.remove(holder);
+    }
+  }
+  return out;
+}
+
+/// Serie standard completa e valida (REG026).
+bool standardScoresDone(Map<String, int> scores) =>
+    isStandardArrayAssignment({for (final MapEntry(:key, :value) in scores.entries) ?Ast.byCode(key): value});
+
+/// Punteggio finale: serie standard più l'aumento del background, fermato a 20 (REG054/REG053).
+/// Con un aumento non ancora valido restano i punteggi della serie.
+Map<String, int> scoresWithBackground(Map<String, int> scores, CompendiumEntry? bg, Map<String, int> increase) {
+  if (bg == null || !backgroundIncreaseValid(bg, increase) || !standardScoresDone(scores)) return scores;
+  final base = {for (final MapEntry(:key, :value) in scores.entries) Ast.byCode(key)!: value};
+  final r = applyBackgroundIncrease(base, backgroundAbilities(bg.data['abilities']), {
+    for (final MapEntry(:key, :value) in increase.entries) Ast.byCode(key)!: value,
+  });
+  return r == null ? scores : {for (final MapEntry(:key, :value) in r.scores.entries) key.code: value};
+}

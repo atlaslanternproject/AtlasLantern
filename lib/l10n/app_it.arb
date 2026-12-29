@@ -1269,5 +1269,10 @@
   "creationSpeciesSkill": "Abilità della specie",
   "creationLanguagesStandard": "Lingue standard",
   "creationLanguageAlways": "{name} (sempre)",
-  "creationLanguagesDm": "Se giochi in una campagna, chiedi al DM quali lingue possono servire. Le lingue rare arrivano solo da privilegi o dal DM."
+  "creationLanguagesDm": "Se giochi in una campagna, chiedi al DM quali lingue possono servire. Le lingue rare arrivano solo da privilegi o dal DM.",
+  "creationStandardHint": "Tocca una caratteristica per darle un numero della serie standard: {values}. In campagna il metodo per i punteggi lo sceglie il DM.",
+  "creationStarHint": "La stella indica le caratteristiche più importanti per la tua classe.",
+  "creationModifier": "mod. {value}",
+  "creationTapToAssign": "Tocca per assegnare",
+  "creationScoreFrom": "{base} + {bonus} dal background"
 }
