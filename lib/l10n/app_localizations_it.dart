@@ -1794,7 +1794,7 @@ class AppLocalizationsIt extends AppLocalizations {
         'species': 'Specie',
         'backgrounds': 'Background',
         'feats': 'Talenti',
-        'monsters': 'Mostri',
+        'monsters': 'Mostri e creature',
         'rules': 'Regole',
         'glossary': 'Glossario',
         'other': '$category',
@@ -5000,4 +5000,194 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA71 => 'Apri Biblioteca > Oggetti e cerca la tabella che ti serve: Spese dello stile di vita, Vitto e alloggio, Gregari, Incantesimi a pagamento, Creare oggetti non magici, Pozioni di guarigione o Pergamene magiche. I prezzi sono quelli dell\'SRD 5.2.1; il DM ha sempre l\'ultima parola su cosa si trova e a che prezzo.';
+
+  @override
+  String get monsterAc => 'Classe Armatura';
+
+  @override
+  String get monsterHp => 'Punti ferita';
+
+  @override
+  String get monsterSpeed => 'Velocità';
+
+  @override
+  String get monsterInitiative => 'Iniziativa';
+
+  @override
+  String get monsterAbilities => 'Caratteristiche';
+
+  @override
+  String get monsterScore => 'Valore';
+
+  @override
+  String get monsterSave => 'Tiro salvezza';
+
+  @override
+  String get monsterSkills => 'Abilità';
+
+  @override
+  String get monsterResistances => 'Resistenze';
+
+  @override
+  String get monsterImmunities => 'Immunità';
+
+  @override
+  String get monsterVulnerabilities => 'Vulnerabilità';
+
+  @override
+  String get monsterGear => 'Attrezzatura';
+
+  @override
+  String get monsterSenses => 'Sensi';
+
+  @override
+  String get monsterLanguages => 'Lingue';
+
+  @override
+  String get monsterCr => 'Grado di sfida';
+
+  @override
+  String monsterCrValue(String cr, String xp, String pb) {
+    return '$cr (PE $xp; BC $pb)';
+  }
+
+  @override
+  String get monsterTraits => 'Tratti';
+
+  @override
+  String get monsterActions => 'Azioni';
+
+  @override
+  String get monsterBonusActions => 'Azioni bonus';
+
+  @override
+  String get monsterReactions => 'Reazioni';
+
+  @override
+  String get monsterUses => 'Usi nel gioco';
+
+  @override
+  String monsterWildShape(int level) {
+    return 'Forma selvatica dal $levelº livello da druido';
+  }
+
+  @override
+  String get monsterFamiliar => 'Forma di Trova famiglio';
+
+  @override
+  String get monsterPolymorph => 'Forma di Metamorfosi';
+
+  @override
+  String get monsterChain => 'Famiglio del Patto della catena';
+
+  @override
+  String get monsterAnimate => 'Si crea con Animare morti';
+
+  @override
+  String get monsterRoll => 'Tira';
+
+  @override
+  String monsterRollLabel(String name) {
+    return 'Tira: $name';
+  }
+
+  @override
+  String monsterRollHit(String formula, int total) {
+    return 'Per colpire: $formula = $total';
+  }
+
+  @override
+  String get monsterRollCritical => 'Colpo critico: i dadi di danno si tirano due volte.';
+
+  @override
+  String get monsterRollAlternative => 'Il testo ha anche un altro danno: guarda quando vale e decidi con il DM.';
+
+  @override
+  String get monsterRollFixed => 'Danni fissi: leggili nel testo dell\'azione.';
+
+  @override
+  String monsterSizeName(String size) {
+    String _temp0 = intl.Intl.selectLogic(
+      size,
+      {
+        'tiny': 'Minuscola',
+        'small': 'Piccola',
+        'medium': 'Media',
+        'large': 'Grande',
+        'huge': 'Enorme',
+        'gargantuan': 'Mastodontica',
+        'other': '$size',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monsterKindName(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'aberration': 'Aberrazione',
+        'beast': 'Bestia',
+        'celestial': 'Celestiale',
+        'construct': 'Costrutto',
+        'dragon': 'Drago',
+        'elemental': 'Elementale',
+        'fey': 'Folletto',
+        'fiend': 'Immondo',
+        'giant': 'Gigante',
+        'humanoid': 'Umanoide',
+        'monstrosity': 'Mostruosità',
+        'ooze': 'Melma',
+        'plant': 'Vegetale',
+        'undead': 'Non morto',
+        'other': '$kind',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monsterMoveName(String move) {
+    String _temp0 = intl.Intl.selectLogic(
+      move,
+      {
+        'fly': 'Volo',
+        'swim': 'Nuoto',
+        'climb': 'Scalata',
+        'burrow': 'Scavo',
+        'other': '$move',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monsterFilterSize => 'Taglia';
+
+  @override
+  String get monsterFilterKind => 'Tipo';
+
+  @override
+  String get monsterFilterMove => 'Movimento';
+
+  @override
+  String get monsterFilterWildShape => 'Forma selvatica';
+
+  @override
+  String monsterWildShapeAt(int level) {
+    return 'Druido di $levelº livello';
+  }
+
+  @override
+  String get monsterFilterFamiliar => 'Famiglio';
+
+  @override
+  String get monsterCrShort => 'GS';
+
+  @override
+  String get faqQ72 => 'Come trovo le forme della Forma selvatica o di Trova famiglio?';
+
+  @override
+  String get faqA72 => 'Apri Biblioteca > Mostri e creature e usa il filtro \"Forma selvatica\" (scegli il livello del tuo druido) oppure \"Famiglio\". Ogni scheda dice anche, in fondo, a cosa serve nel gioco, con il collegamento alla classe o all\'incantesimo. Il DM ha sempre l\'ultima parola.';
 }

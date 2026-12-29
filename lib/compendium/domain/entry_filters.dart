@@ -6,10 +6,13 @@
 // - solo Revisione: testo italiano mancante;
 // - oggetti (F4, 09/12/2026): categoria, rarità, fascia di prezzo e di peso
 //   (item_price.dart), richiede sintonia, consumabile.
+// - mostri (29/12/2026): un solo campo [monster] (monster_filters.dart).
 // null = nessun filtro su quel dato. Si salvano con toMap/fromMap (scelte dell'account).
 // Solo Dart puro.
 import 'compendium_entry.dart';
 import 'item_price.dart';
+import 'monster_filters.dart';
+export 'monster_filters.dart';
 
 class EntryFilters {
   const EntryFilters({
@@ -28,6 +31,7 @@ class EntryFilters {
     this.weightBand,
     this.attunement,
     this.consumable,
+    this.monster = const MonsterFilters(),
   });
 
   final EntrySource? source;
@@ -54,6 +58,9 @@ class EntryFilters {
   final bool? attunement;
   final bool? consumable;
 
+  /// Mostri: grado di sfida, taglia, tipo, movimento, Forma selvatica, famiglio.
+  final MonsterFilters monster;
+
   /// Quanti filtri sono attivi (numero sul pulsante).
   int get active =>
       [
@@ -72,7 +79,8 @@ class EntryFilters {
         attunement,
         consumable,
       ].where((v) => v != null).length +
-      (missingItalian ? 1 : 0);
+      (missingItalian ? 1 : 0) +
+      monster.active;
 
   /// Quanti dei filtri di "Altri filtri" sono attivi.
   int get activeMore => [concentration, ritual, castingTime, component].where((v) => v != null).length;
@@ -93,7 +101,9 @@ class EntryFilters {
     String? Function()? weightBand,
     bool? Function()? attunement,
     bool? Function()? consumable,
+    MonsterFilters? monster,
   }) => EntryFilters(
+    monster: monster ?? this.monster,
     source: source == null ? this.source : source(),
     level: level == null ? this.level : level(),
     school: school == null ? this.school : school(),
@@ -127,7 +137,8 @@ class EntryFilters {
         (priceBand == null || priceBandOf(e) == priceBand) &&
         (weightBand == null || weightBandOf(e) == weightBand) &&
         (attunement == null || (d['attunement'] == true) == attunement) &&
-        (consumable == null || (d['consumable'] == true) == consumable);
+        (consumable == null || (d['consumable'] == true) == consumable) &&
+        monster.matches(e);
   }
 
   Map<String, Object> toMap() => {
@@ -145,6 +156,7 @@ class EntryFilters {
     'weightBand': ?weightBand,
     'attunement': ?attunement,
     'consumable': ?consumable,
+    if (monster.active > 0) 'monster': monster.toMap(),
   };
 
   /// Valori rotti o sconosciuti = nessun filtro.
@@ -166,6 +178,7 @@ class EntryFilters {
       weightBand: weightBands.contains(m['weightBand']) ? m['weightBand'] as String : null,
       attunement: as<bool>(m['attunement']),
       consumable: as<bool>(m['consumable']),
+      monster: MonsterFilters.fromMap(m['monster']),
     );
   }
 
@@ -186,12 +199,13 @@ class EntryFilters {
       other.priceBand == priceBand &&
       other.weightBand == weightBand &&
       other.attunement == attunement &&
-      other.consumable == consumable;
+      other.consumable == consumable &&
+      other.monster == monster;
 
   @override
   int get hashCode =>
       Object.hash(source, level, school, cls, concentration, ritual, castingTime, component, missingItalian,
-          itemCategory, rarity, priceBand, weightBand, attunement, consumable);
+          itemCategory, rarity, priceBand, weightBand, attunement, consumable, monster);
 }
 
 /// Valori presenti nei dati (per riempire i menu dei filtri), in ordine.

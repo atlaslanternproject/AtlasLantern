@@ -10,7 +10,10 @@
   "carryLb": 225,
   "consumable": false,
   "attunement": false,
-  "icon": "EQG001"
+  "icon": "EQG001",
+  "creature": "CRE063"
  },
- "links": []
+ "links": [
+  "CRE063"
+ ]
 }

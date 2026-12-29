@@ -17,6 +17,7 @@
 //   Suppliche/Metamagia, Sottoclassi, Incantesimi), con gli stessi testi; il riquadro dei dati è
 //   in entry_facts_card.dart (estratto da qui senza cambiarlo).
 // - 29/12/2026: un termine del GLOSSARIO mostra la sua definizione (glossary/glossary_view.dart).
+// - 29/12/2026: un MOSTRO mostra la sua scheda (monster/monster_view.dart).
 // - 29/12/2026: una tabella da tirare (Monili) ha il pulsante Tira (equipment/roll_table_section.dart).
 // Colori, spazi e caratteri dai token del tema.
 import 'package:flutter/material.dart';
@@ -28,6 +29,8 @@ import '../../core/theme/atlas_typography.dart';
 import '../../core/widgets/cards/atlas_card.dart';
 import 'class_view.dart';
 import 'glossary/glossary_view.dart';
+import 'monster/monster_view.dart';
+import '../domain/monster.dart' show monsterType;
 import '../domain/glossary.dart';
 import 'entry_facts_card.dart';
 import 'entry_icon.dart';
@@ -87,6 +90,9 @@ class EntryView extends ConsumerWidget {
       // Classi (28/12/2026): linguette al posto di dati, tabella e testo unico.
       if (e.type == 'class') ...[
         ClassView(entry: e, nameOf: nameOf, focus: focus),
+      ] else if (e.type == monsterType) ...[
+        // Mostri e creature (29/12/2026): la loro scheda (monster/monster_view.dart).
+        MonsterView(entry: e),
       ] else if (e.type == glossaryType) ...[
         // Glossario (29/12/2026): la definizione, letta dalla voce richiamata se c'è.
         GlossaryView(entry: e),

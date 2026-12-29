@@ -1,7 +1,7 @@
 {
  "pack": "objects",
  "source": "srd52",
- "version": 12,
+ "version": 13,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -3693,7 +3693,7 @@
    "type": "item",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Cammello",
     "en": "Camel"
@@ -3709,13 +3709,16 @@
     "carryLb": 450,
     "consumable": false,
     "attunement": false,
-    "icon": "EQG001"
+    "icon": "EQG001",
+    "creature": "CRE012"
    },
    "text": {
     "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. Vedi \"Mostri\" per la scheda delle statistiche.\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
     "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. See \"Monsters\" for the animal's stat block.\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
    },
-   "links": []
+   "links": [
+    "CRE012"
+   ]
   },
   {
    "id": "OBJ096",
@@ -3723,7 +3726,7 @@
    "type": "item",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Cavallo da galoppo",
     "en": "Riding Horse"
@@ -3741,13 +3744,16 @@
     "carryLb": 480,
     "consumable": false,
     "attunement": false,
-    "icon": "EQG001"
+    "icon": "EQG001",
+    "creature": "CRE015"
    },
    "text": {
     "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. Vedi \"Mostri\" per la scheda delle statistiche.\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
     "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. See \"Monsters\" for the animal's stat block.\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
    },
-   "links": []
+   "links": [
+    "CRE015"
+   ]
   },
   {
    "id": "OBJ097",
@@ -3755,7 +3761,7 @@
    "type": "item",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Cavallo da guerra",
     "en": "Warhorse"
@@ -3771,13 +3777,16 @@
     "carryLb": 540,
     "consumable": false,
     "attunement": false,
-    "icon": "EQG001"
+    "icon": "EQG001",
+    "creature": "CRE016"
    },
    "text": {
     "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. Vedi \"Mostri\" per la scheda delle statistiche.\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
     "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. See \"Monsters\" for the animal's stat block.\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
    },
-   "links": []
+   "links": [
+    "CRE016"
+   ]
   },
   {
    "id": "OBJ098",
@@ -3785,7 +3794,7 @@
    "type": "item",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Cavallo da tiro",
     "en": "Draft Horse"
@@ -3803,13 +3812,16 @@
     "carryLb": 540,
     "consumable": false,
     "attunement": false,
-    "icon": "EQG001"
+    "icon": "EQG001",
+    "creature": "CRE017"
    },
    "text": {
     "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. Vedi \"Mostri\" per la scheda delle statistiche.\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
     "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. See \"Monsters\" for the animal's stat block.\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
    },
-   "links": []
+   "links": [
+    "CRE017"
+   ]
   },
   {
    "id": "OBJ099",
@@ -3817,7 +3829,7 @@
    "type": "item",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Elefante",
     "en": "Elephant"
@@ -3833,13 +3845,16 @@
     "carryLb": 1320,
     "consumable": false,
     "attunement": false,
-    "icon": "EQG001"
+    "icon": "EQG001",
+    "creature": "CRE028"
    },
    "text": {
     "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. Vedi \"Mostri\" per la scheda delle statistiche.\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
     "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. See \"Monsters\" for the animal's stat block.\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
    },
-   "links": []
+   "links": [
+    "CRE028"
+   ]
   },
   {
    "id": "OBJ100",
@@ -3847,7 +3862,7 @@
    "type": "item",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Mastino",
     "en": "Mastiff"
@@ -3863,13 +3878,16 @@
     "carryLb": 195,
     "consumable": false,
     "attunement": false,
-    "icon": "EQG001"
+    "icon": "EQG001",
+    "creature": "CRE049"
    },
    "text": {
     "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. Vedi \"Mostri\" per la scheda delle statistiche.\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
     "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. See \"Monsters\" for the animal's stat block.\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
    },
-   "links": []
+   "links": [
+    "CRE049"
+   ]
   },
   {
    "id": "OBJ101",
@@ -3877,7 +3895,7 @@
    "type": "item",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Mulo",
     "en": "Mule"
@@ -3893,13 +3911,16 @@
     "carryLb": 420,
     "consumable": false,
     "attunement": false,
-    "icon": "EQG001"
+    "icon": "EQG001",
+    "creature": "CRE051"
    },
    "text": {
     "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. Vedi \"Mostri\" per la scheda delle statistiche.\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
     "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. See \"Monsters\" for the animal's stat block.\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
    },
-   "links": []
+   "links": [
+    "CRE051"
+   ]
   },
   {
    "id": "OBJ102",
@@ -3907,7 +3928,7 @@
    "type": "item",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Pony",
     "en": "Pony"
@@ -3923,13 +3944,16 @@
     "carryLb": 225,
     "consumable": false,
     "attunement": false,
-    "icon": "EQG001"
+    "icon": "EQG001",
+    "creature": "CRE063"
    },
    "text": {
     "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. Vedi \"Mostri\" per la scheda delle statistiche.\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
     "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. See \"Monsters\" for the animal's stat block.\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
    },
-   "links": []
+   "links": [
+    "CRE063"
+   ]
   },
   {
    "id": "OBJ103",

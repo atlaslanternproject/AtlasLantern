@@ -872,3 +872,11 @@ Testi scritti dall'SRD 5.2.1 (inglese) con l'italiano del glossario SRD; misure 
 4. **Nutrimento (al giorno)**: l'SRD non ha un testo per questa voce; ho scritto una frase breve ("Cibo per una cavalcatura o un animale da soma per un giorno").
 5. **Cavalcature → Mostri**: il collegamento alla scheda della creatura arriva con la Parte 4 (CRE).
 6. **Navi**: la velocità si mostra in km/h (1 miglio = 1,5 km, come nell'SRD italiano) o in mph secondo Torre > Lingua.
+
+### 55. Compendio al 100%, Parte 4: mostri e creature (29/12/2026, v0.114.0) — DA CONFERMARE
+1. **102 creature SRD** (CRE001–102) dal file `risorse/animali_srd/animali_srd.json` (italiano, già confrontato da Yato con il manuale); i testi inglesi presi dall'SRD 5.2.1 inglese (pp. 254–365). Confronto fatto da uno script: per tutte le 102 coincidono CA, PF, le sei caratteristiche, il GS e il numero di tratti e azioni; i bonus per colpire coincidono in italiano e in inglese (test). Approvate tutte.
+2. **Sciami** (Banco di piranha, Colonie, Sciami, Stormo di corvi): nessuna Forma selvatica né Metamorfosi segnata, come nel file di Yato. Regola da confermare.
+3. **Correzioni del file di Yato** già nei dati (CRE024 dadi scambiati, CRE039 impaginazione, CRE067 Percezione passiva 13, CRE095 spazio): il campo `correzioni` non va nel pacchetto.
+4. **Differenza dal disegno**: niente "Aggiungi a un incontro" (gli incontri sono esclusi da questa tappa) e niente riga "Solo il DM vede questa scheda durante la partita" (in Biblioteca la scheda la vedono tutti).
+5. **Tira**: tira per colpire (d20 + bonus) e poi i dadi del colpo; con il 20 naturale i dadi si raddoppiano (REG017). Se il colpo ha un'alternativa ("…, o 6 (1d4 + 4) se…") si tira solo la prima e il pop-up lo dice. Danni fissi (es. "1 danno perforante"): niente dadi.
+6. **Cavalcature** (OBJ095–102) ora collegate alla loro scheda (CRE).

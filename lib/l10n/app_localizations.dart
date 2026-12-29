@@ -3104,7 +3104,7 @@ abstract class AppLocalizations {
   /// No description provided for @compCategoryName.
   ///
   /// In en, this message translates to:
-  /// **'{category, select, spells{Spells} items{Items} conditions{Conditions} classes{Classes} species{Species} backgrounds{Backgrounds} feats{Feats} monsters{Monsters} rules{Rules} glossary{Glossary} other{{category}}}'**
+  /// **'{category, select, spells{Spells} items{Items} conditions{Conditions} classes{Classes} species{Species} backgrounds{Backgrounds} feats{Feats} monsters{Monsters and creatures} rules{Rules} glossary{Glossary} other{{category}}}'**
   String compCategoryName(String category);
 
   /// No description provided for @compEntries.
@@ -7894,6 +7894,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open Library > Items and look for the table you need: Lifestyle Expenses, Food, Drink, and Lodging, Hirelings, Spellcasting Services, Crafting Nonmagical Items, Brewing Potions of Healing or Scribing Spell Scrolls. Prices come from SRD 5.2.1; the DM always has the last word on what is available and at what price.'**
   String get faqA71;
+
+  /// No description provided for @monsterAc.
+  ///
+  /// In en, this message translates to:
+  /// **'Armor Class'**
+  String get monsterAc;
+
+  /// No description provided for @monsterHp.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit Points'**
+  String get monsterHp;
+
+  /// No description provided for @monsterSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get monsterSpeed;
+
+  /// No description provided for @monsterInitiative.
+  ///
+  /// In en, this message translates to:
+  /// **'Initiative'**
+  String get monsterInitiative;
+
+  /// No description provided for @monsterAbilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Abilities'**
+  String get monsterAbilities;
+
+  /// No description provided for @monsterScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get monsterScore;
+
+  /// No description provided for @monsterSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving throw'**
+  String get monsterSave;
+
+  /// No description provided for @monsterSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get monsterSkills;
+
+  /// No description provided for @monsterResistances.
+  ///
+  /// In en, this message translates to:
+  /// **'Resistances'**
+  String get monsterResistances;
+
+  /// No description provided for @monsterImmunities.
+  ///
+  /// In en, this message translates to:
+  /// **'Immunities'**
+  String get monsterImmunities;
+
+  /// No description provided for @monsterVulnerabilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Vulnerabilities'**
+  String get monsterVulnerabilities;
+
+  /// No description provided for @monsterGear.
+  ///
+  /// In en, this message translates to:
+  /// **'Gear'**
+  String get monsterGear;
+
+  /// No description provided for @monsterSenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Senses'**
+  String get monsterSenses;
+
+  /// No description provided for @monsterLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages'**
+  String get monsterLanguages;
+
+  /// No description provided for @monsterCr.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge rating'**
+  String get monsterCr;
+
+  /// No description provided for @monsterCrValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{cr} (XP {xp}; PB {pb})'**
+  String monsterCrValue(String cr, String xp, String pb);
+
+  /// No description provided for @monsterTraits.
+  ///
+  /// In en, this message translates to:
+  /// **'Traits'**
+  String get monsterTraits;
+
+  /// No description provided for @monsterActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get monsterActions;
+
+  /// No description provided for @monsterBonusActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus actions'**
+  String get monsterBonusActions;
+
+  /// No description provided for @monsterReactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactions'**
+  String get monsterReactions;
+
+  /// No description provided for @monsterUses.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses in play'**
+  String get monsterUses;
+
+  /// No description provided for @monsterWildShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Wild Shape from druid level {level}'**
+  String monsterWildShape(int level);
+
+  /// No description provided for @monsterFamiliar.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Familiar form'**
+  String get monsterFamiliar;
+
+  /// No description provided for @monsterPolymorph.
+  ///
+  /// In en, this message translates to:
+  /// **'Polymorph form'**
+  String get monsterPolymorph;
+
+  /// No description provided for @monsterChain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pact of the Chain familiar'**
+  String get monsterChain;
+
+  /// No description provided for @monsterAnimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Created with Animate Dead'**
+  String get monsterAnimate;
+
+  /// No description provided for @monsterRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll'**
+  String get monsterRoll;
+
+  /// No description provided for @monsterRollLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll: {name}'**
+  String monsterRollLabel(String name);
+
+  /// No description provided for @monsterRollHit.
+  ///
+  /// In en, this message translates to:
+  /// **'To hit: {formula} = {total}'**
+  String monsterRollHit(String formula, int total);
+
+  /// No description provided for @monsterRollCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical hit: damage dice are rolled twice.'**
+  String get monsterRollCritical;
+
+  /// No description provided for @monsterRollAlternative.
+  ///
+  /// In en, this message translates to:
+  /// **'The text also has another damage: check when it applies and decide with the DM.'**
+  String get monsterRollAlternative;
+
+  /// No description provided for @monsterRollFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed damage: read it in the action text.'**
+  String get monsterRollFixed;
+
+  /// No description provided for @monsterSizeName.
+  ///
+  /// In en, this message translates to:
+  /// **'{size, select, tiny{Tiny} small{Small} medium{Medium} large{Large} huge{Huge} gargantuan{Gargantuan} other{{size}}}'**
+  String monsterSizeName(String size);
+
+  /// No description provided for @monsterKindName.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, aberration{Aberration} beast{Beast} celestial{Celestial} construct{Construct} dragon{Dragon} elemental{Elemental} fey{Fey} fiend{Fiend} giant{Giant} humanoid{Humanoid} monstrosity{Monstrosity} ooze{Ooze} plant{Plant} undead{Undead} other{{kind}}}'**
+  String monsterKindName(String kind);
+
+  /// No description provided for @monsterMoveName.
+  ///
+  /// In en, this message translates to:
+  /// **'{move, select, fly{Fly} swim{Swim} climb{Climb} burrow{Burrow} other{{move}}}'**
+  String monsterMoveName(String move);
+
+  /// No description provided for @monsterFilterSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get monsterFilterSize;
+
+  /// No description provided for @monsterFilterKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get monsterFilterKind;
+
+  /// No description provided for @monsterFilterMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement'**
+  String get monsterFilterMove;
+
+  /// No description provided for @monsterFilterWildShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Wild Shape'**
+  String get monsterFilterWildShape;
+
+  /// No description provided for @monsterWildShapeAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} druid'**
+  String monsterWildShapeAt(int level);
+
+  /// No description provided for @monsterFilterFamiliar.
+  ///
+  /// In en, this message translates to:
+  /// **'Familiar'**
+  String get monsterFilterFamiliar;
+
+  /// No description provided for @monsterCrShort.
+  ///
+  /// In en, this message translates to:
+  /// **'CR'**
+  String get monsterCrShort;
+
+  /// No description provided for @faqQ72.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I find Wild Shape or Find Familiar forms?'**
+  String get faqQ72;
+
+  /// No description provided for @faqA72.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Library > Monsters and creatures and use the \"Wild Shape\" filter (pick your druid\'s level) or \"Familiar\". Each stat block also says at the bottom how it is used in play, with a link to the class or spell. The DM always has the last word.'**
+  String get faqA72;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

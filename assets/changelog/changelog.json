@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.114.0",
+      "date": "2026-12-29",
+      "it": [
+        "Biblioteca > Mostri e creature: le 102 schede dell'SRD 5.2.1 (animali, famigli e le creature di Trova famiglio, Metamorfosi e Forma selvatica), con CA, PF, velocità, caratteristiche, sensi, lingue e grado di sfida.",
+        "Filtri per grado di sfida, taglia, tipo, movimento (volo, nuoto…), \"Forma selvatica al livello\" e \"Famiglio\".",
+        "Il pulsante Tira accanto agli attacchi tira per colpire e poi i danni, seguendo Torre > Gameplay. Le cavalcature in Oggetti aprono la loro scheda."
+      ],
+      "en": [
+        "Library > Monsters and creatures: the 102 SRD 5.2.1 stat blocks (animals, familiars and the creatures for Find Familiar, Polymorph and Wild Shape), with AC, HP, speed, abilities, senses, languages and challenge rating.",
+        "Filters for challenge rating, size, type, movement (fly, swim…), \"Wild Shape at level\" and \"Familiar\".",
+        "The Roll button next to attacks rolls to hit and then damage, following Tower > Gameplay. Mounts in Items open their stat block."
+      ]
+    },
+    {
       "version": "0.113.0",
       "date": "2026-12-29",
       "it": [

@@ -1794,7 +1794,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'species': 'Species',
         'backgrounds': 'Backgrounds',
         'feats': 'Feats',
-        'monsters': 'Monsters',
+        'monsters': 'Monsters and creatures',
         'rules': 'Rules',
         'glossary': 'Glossary',
         'other': '$category',
@@ -4992,4 +4992,194 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA71 => 'Open Library > Items and look for the table you need: Lifestyle Expenses, Food, Drink, and Lodging, Hirelings, Spellcasting Services, Crafting Nonmagical Items, Brewing Potions of Healing or Scribing Spell Scrolls. Prices come from SRD 5.2.1; the DM always has the last word on what is available and at what price.';
+
+  @override
+  String get monsterAc => 'Armor Class';
+
+  @override
+  String get monsterHp => 'Hit Points';
+
+  @override
+  String get monsterSpeed => 'Speed';
+
+  @override
+  String get monsterInitiative => 'Initiative';
+
+  @override
+  String get monsterAbilities => 'Abilities';
+
+  @override
+  String get monsterScore => 'Score';
+
+  @override
+  String get monsterSave => 'Saving throw';
+
+  @override
+  String get monsterSkills => 'Skills';
+
+  @override
+  String get monsterResistances => 'Resistances';
+
+  @override
+  String get monsterImmunities => 'Immunities';
+
+  @override
+  String get monsterVulnerabilities => 'Vulnerabilities';
+
+  @override
+  String get monsterGear => 'Gear';
+
+  @override
+  String get monsterSenses => 'Senses';
+
+  @override
+  String get monsterLanguages => 'Languages';
+
+  @override
+  String get monsterCr => 'Challenge rating';
+
+  @override
+  String monsterCrValue(String cr, String xp, String pb) {
+    return '$cr (XP $xp; PB $pb)';
+  }
+
+  @override
+  String get monsterTraits => 'Traits';
+
+  @override
+  String get monsterActions => 'Actions';
+
+  @override
+  String get monsterBonusActions => 'Bonus actions';
+
+  @override
+  String get monsterReactions => 'Reactions';
+
+  @override
+  String get monsterUses => 'Uses in play';
+
+  @override
+  String monsterWildShape(int level) {
+    return 'Wild Shape from druid level $level';
+  }
+
+  @override
+  String get monsterFamiliar => 'Find Familiar form';
+
+  @override
+  String get monsterPolymorph => 'Polymorph form';
+
+  @override
+  String get monsterChain => 'Pact of the Chain familiar';
+
+  @override
+  String get monsterAnimate => 'Created with Animate Dead';
+
+  @override
+  String get monsterRoll => 'Roll';
+
+  @override
+  String monsterRollLabel(String name) {
+    return 'Roll: $name';
+  }
+
+  @override
+  String monsterRollHit(String formula, int total) {
+    return 'To hit: $formula = $total';
+  }
+
+  @override
+  String get monsterRollCritical => 'Critical hit: damage dice are rolled twice.';
+
+  @override
+  String get monsterRollAlternative => 'The text also has another damage: check when it applies and decide with the DM.';
+
+  @override
+  String get monsterRollFixed => 'Fixed damage: read it in the action text.';
+
+  @override
+  String monsterSizeName(String size) {
+    String _temp0 = intl.Intl.selectLogic(
+      size,
+      {
+        'tiny': 'Tiny',
+        'small': 'Small',
+        'medium': 'Medium',
+        'large': 'Large',
+        'huge': 'Huge',
+        'gargantuan': 'Gargantuan',
+        'other': '$size',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monsterKindName(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'aberration': 'Aberration',
+        'beast': 'Beast',
+        'celestial': 'Celestial',
+        'construct': 'Construct',
+        'dragon': 'Dragon',
+        'elemental': 'Elemental',
+        'fey': 'Fey',
+        'fiend': 'Fiend',
+        'giant': 'Giant',
+        'humanoid': 'Humanoid',
+        'monstrosity': 'Monstrosity',
+        'ooze': 'Ooze',
+        'plant': 'Plant',
+        'undead': 'Undead',
+        'other': '$kind',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monsterMoveName(String move) {
+    String _temp0 = intl.Intl.selectLogic(
+      move,
+      {
+        'fly': 'Fly',
+        'swim': 'Swim',
+        'climb': 'Climb',
+        'burrow': 'Burrow',
+        'other': '$move',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monsterFilterSize => 'Size';
+
+  @override
+  String get monsterFilterKind => 'Type';
+
+  @override
+  String get monsterFilterMove => 'Movement';
+
+  @override
+  String get monsterFilterWildShape => 'Wild Shape';
+
+  @override
+  String monsterWildShapeAt(int level) {
+    return 'Level $level druid';
+  }
+
+  @override
+  String get monsterFilterFamiliar => 'Familiar';
+
+  @override
+  String get monsterCrShort => 'CR';
+
+  @override
+  String get faqQ72 => 'How do I find Wild Shape or Find Familiar forms?';
+
+  @override
+  String get faqA72 => 'Open Library > Monsters and creatures and use the \"Wild Shape\" filter (pick your druid\'s level) or \"Familiar\". Each stat block also says at the bottom how it is used in play, with a link to the class or spell. The DM always has the last word.';
 }

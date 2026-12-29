@@ -8,6 +8,7 @@
 // Strumenti, armi e armature (23/12/2026) come gli oggetti (isInventoryItem).
 // Talenti (24/12/2026): la categoria del talento ("Talento Origini") al posto del livello.
 // Sottoclassi (28/12/2026): "Sottoclasse · Warlock", la classe al posto della scuola.
+// Mostri (29/12/2026): il tipo ("Bestia") al posto del livello, "GS 1/4" al posto della scuola.
 import 'package:flutter/widgets.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../l10n/app_localizations.dart';
@@ -15,6 +16,7 @@ import '../../domain/class_keys.dart';
 import '../../domain/compendium_category.dart';
 import '../../domain/compendium_entry.dart';
 import '../../domain/item_price.dart';
+import '../../domain/monster.dart';
 import '../item_facts.dart';
 
 class EntryLabels {
@@ -30,6 +32,8 @@ class EntryLabels {
     final typed = CompendiumCategory.rules.types.contains(e.type) || e.type == 'subclass';
     final kind = typed
         ? l10n.compTypeName(e.type)
+        : e.type == monsterType
+            ? (monsterKind(e) == null ? l10n.compCategoryName('monsters') : l10n.monsterKindName(monsterKind(e)!))
         : e.type == 'feat'
             ? l10n.compFeatCategory('${d['category']}')
         : isInventoryItem(e)
@@ -42,6 +46,8 @@ class EntryLabels {
       'skill' => l10n.ruleAbilityAbbr('${d['ability']}'),
       'coin' => l10n.ruleCoinAbbr(e.id),
       'rule' => e.id,
+      // Mostri (29/12/2026): il grado di sfida ("GS 1/4").
+      monsterType => '${l10n.monsterCrShort} ${d['gs'] ?? '—'}',
       'subclass' => classKeysOf(e).map(l10n.compClassName).join(', '),
       'item' || 'tool' || 'weapon' || 'armor' => d['priceCp'] is num ? itemPriceText(l10n, (d['priceCp'] as num).toInt(), lang) : '',
       _ => d['school'] is String ? l10n.compSchoolName(d['school'] as String) : '',

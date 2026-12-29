@@ -15,7 +15,8 @@ enum CompendiumCategory {
   species(['species'], 'SPC001'),
   backgrounds(['background'], 'BCK001'),
   feats(['feat'], 'TLN001'),
-  monsters(['monster'], null),
+  // Mostri e creature (29/12/2026): le 102 schede SRD (CRE001–102) e, per chi le vede, le private.
+  monsters(['monster'], 'CAT001'),
   // Proprietà e padronanze delle armi (23/12/2026): voci di regola, collegate alle armi.
   // Lingue (24/12/2026): anche loro qui, finché non sono collegate al personaggio.
   rules(['ability', 'skill', 'damage_type', 'coin', 'rule', 'weapon_property', 'weapon_mastery', 'language'], 'AST002'),

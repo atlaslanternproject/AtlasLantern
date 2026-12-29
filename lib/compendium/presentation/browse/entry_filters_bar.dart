@@ -19,6 +19,7 @@ import '../../domain/compendium_entry.dart';
 import '../../domain/entry_filters.dart';
 import 'entry_filter_popup.dart';
 import 'item_filter_buttons.dart';
+import 'monster_filter_buttons.dart';
 
 class EntryFiltersBar extends ConsumerWidget {
   const EntryFiltersBar({
@@ -109,6 +110,8 @@ class EntryFiltersBar extends ConsumerWidget {
           ),
         ),
       ...itemFilterButtons(context, l10n, ref.watch(atlasFormatsProvider), all, f, onChanged, button),
+      // Mostri (29/12/2026): grado di sfida, taglia, tipo, movimento, Forma selvatica, famiglio.
+      ...monsterFilterButtons(context, l10n, all, f, onChanged, button),
       button(
         const Key('filter-source'),
         Icons.menu_book_outlined,

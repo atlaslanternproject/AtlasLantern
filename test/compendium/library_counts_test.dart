@@ -54,7 +54,7 @@ CompendiumPack _private(EntryStatus status) => CompendiumPack(
 );
 
 void main() {
-  test('numeri dai pacchetti veri: 339 incantesimi, 15 condizioni, 216 oggetti, 212 regole, 17 talenti, 4 background, 9 specie, 12 classi, il resto vuoto', () {
+  test('numeri dai pacchetti veri: 339 incantesimi, 15 condizioni, 216 oggetti, 212 regole, 17 talenti, 4 background, 9 specie, 12 classi, 102 mostri, il resto vuoto', () {
     final counts = countByCategory(CompendiumData(_realPacks()).visible(includeDrafts: false));
     expect(counts[CompendiumCategory.spells], 339);
     expect(counts[CompendiumCategory.conditions], 15);
@@ -65,7 +65,9 @@ void main() {
     expect(counts[CompendiumCategory.feats], 17);
     expect(counts[CompendiumCategory.backgrounds], 4);
     expect(counts[CompendiumCategory.glossary], 152);
+    expect(counts[CompendiumCategory.monsters], 102); // CRE001-102 (v0.114, 29/12/2026)
     const full = {
+      CompendiumCategory.monsters,
       CompendiumCategory.glossary,
       CompendiumCategory.spells,
       CompendiumCategory.conditions,
@@ -117,6 +119,7 @@ void main() {
     expect(find.text('9'), findsOneWidget);
     expect(find.text('12'), findsOneWidget);
     expect(find.text('152'), findsOneWidget);
-    expect(find.text('In arrivo'), findsNWidgets(CompendiumCategory.values.length - 9));
+    expect(find.text('102'), findsOneWidget);
+    expect(find.text('In arrivo'), findsNWidgets(CompendiumCategory.values.length - 10));
   });
 }

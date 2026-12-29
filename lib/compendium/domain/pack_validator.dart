@@ -63,6 +63,10 @@ const Map<String, List<String>> idPrefixes = {
   'glossary': ['GLO'],
   // Tabelle dell'equipaggiamento (29/12/2026): pacchetto "objects", stile di vita, monili…
   'equipment_table': ['EQT'],
+  // Mostri e creature (29/12/2026): pacchetto "monsters", CRE001–102 SRD, CRE501+ privati.
+  'monster': ['CRE'],
+  // Piani del Multiverso (29/12/2026): solo nel pacchetto privato.
+  'plane': ['PNI'],
 };
 
 /// Campi obbligatori in `data` per tipo.
@@ -90,6 +94,8 @@ const Map<String, List<String>> requiredData = {
   'subclass': ['class', 'features'],
   'glossary': ['icon'],
   'equipment_table': ['icon'],
+  'monster': ['ca'],
+  'plane': ['group'],
 };
 
 /// Nomi propri fuori dall'SRD (product identity): vietati nei pacchetti pubblici.

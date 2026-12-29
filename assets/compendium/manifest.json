@@ -42,10 +42,16 @@
    "sha256": "aa23774d5d727dc2db4a5ebbe3ed60d6a5bdcc7d352e729b65b81a6710e208df",
    "entries": 19
   },
+  "monsters": {
+   "file": "monsters_srd.json",
+   "version": 2,
+   "sha256": "b1cc1b408035505c8654beff709c172926fa8a28d712ff34b0f9c44e3e7d7007",
+   "entries": 102
+  },
   "objects": {
    "file": "objects_srd.json",
-   "version": 12,
-   "sha256": "21ac44274f5812a1aea5fb447380c05ad05c84323ae83ce334432fe55162759d",
+   "version": 13,
+   "sha256": "8104558090059b61ec09f29eacb34064ccb5ef29924002920a6591fbb1c6fd01",
    "entries": 128
   },
   "rules": {
