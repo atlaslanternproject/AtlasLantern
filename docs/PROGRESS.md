@@ -2272,3 +2272,16 @@ Mockup: `04_taverna\crea-metodo` (approvato), `crea-classe` … `crea-riepilogo`
 - PDF: dopo la scheda nuova; incantesimi in tabella con V/S/M, slot dei 9 livelli da aggiornare a matita (regola 11).
 - Sprite a pezzi (figura intera e busto = ritratto): dopo il PDF; mai testi che facciano pensare a immagini generate con l'AI (regola 12).
 - Campagne: dopo che i personaggi sono completi; regole Firestore nuove (membri, DM), il DM ha l'ultima parola, niente chat (regola 13).
+
+**Fine tappa mockup 1 (29/12/2026)**: v0.100.0 → v0.103.0, 938 test superati, analyze pulito. Niente pubblicato, niente unione in `main`.
+Foto: `..\risorse\verifica_mockup_1\` (tel/pc, scuro/chiaro: mappa con lente, ricerca, ricerca nel testo con Solo Warlock, Biblioteca con Classi 12, Warlock Tabella/Privilegi/Suppliche/Sottoclassi, dado spezzato).
+
+*Prove da fare (dopo la pubblicazione, sul telefono)*
+1. Mappa: tocca la lente accanto alla campanella → si apre "Ricerca ovunque".
+2. Cerca "oscurità" con "Anche nel testo" e il filtro Warlock → la frase trovata è evidenziata e apre la riga giusta della classe.
+3. Senza internet: la ricerca funziona lo stesso. Le ricerche recenti si cancellano con "Cancella".
+4. Biblioteca → Classi: 12 voci. Dal Warlock → Sottoclassi → apri il Patrono Immondo.
+5. Scheda del Warlock: le linguette Tabella, Privilegi, Suppliche occulte, Sottoclassi, Incantesimi. Le righe si aprono con un tocco.
+6. Tira un d20 fino a un 1 naturale: il dado si spezza; un tocco salta l'effetto; con "Riduci animazioni" il dado è già spezzato.
+7. Torre > Gameplay su Manuale: "Tira" di una carta incantesimo (es. Palla di fuoco) chiede il totale dei dadi veri e aggiunge i modificatori.
+8. Leggi la proposta del Passo 5 e rispondi alle 8 scelte.
