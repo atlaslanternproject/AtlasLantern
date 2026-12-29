@@ -7366,6 +7366,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Roll your real dice at the table. Atlas asks for the total of each group of dice (e.g. \"Enter the total of 8d6\", from 8 to 48) and adds fixed numbers and the modifier by itself. It works for every \"Roll\" button in the app; to let Atlas roll, choose Automatic in Tower > Gameplay.'**
   String get faqA67;
+
+  /// No description provided for @classDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class data'**
+  String get classDataTitle;
+
+  /// No description provided for @classDataPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit Die d{die}, proficiencies, equipment'**
+  String classDataPreview(int die);
+
+  /// No description provided for @classChoiceSeeTab.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}; see {tab}'**
+  String classChoiceSeeTab(String count, String tab);
+
+  /// No description provided for @searchOptionKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{cls, select, warlock{Invocation} sorcerer{Metamagic} other{Option}}'**
+  String searchOptionKind(String cls);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

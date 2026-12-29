@@ -10,6 +10,7 @@ import 'package:atlaslantern_flutter/compendium/data/compendium_repository.dart'
 import 'package:atlaslantern_flutter/compendium/domain/class_text.dart';
 import 'package:atlaslantern_flutter/compendium/domain/compendium_entry.dart';
 import 'package:atlaslantern_flutter/compendium/domain/compendium_pack.dart';
+import 'package:atlaslantern_flutter/compendium/presentation/class_level_table.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/class_view.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/entry_text.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/entry_view.dart';
@@ -58,6 +59,15 @@ Future<void> _pump(WidgetTester t, CompendiumEntry e,
   await t.pumpAndSettle();
 }
 
+/// Tocca una linguetta (la riga scorre di lato: prima la porta in vista).
+Future<void> _tab(WidgetTester t, String name) async {
+  final chip = find.byKey(Key('class-tab-$name'));
+  await t.ensureVisible(chip);
+  await t.pumpAndSettle();
+  await t.tap(chip);
+  await t.pumpAndSettle();
+}
+
 void main() {
   final warlock = _data0.byId['CLS012']!;
   final classes = _data0.byId.values.where((e) => e.type == 'class').toList()..sort((a, b) => a.id.compareTo(b.id));
@@ -74,9 +84,35 @@ void main() {
     expect(find.widgetWithText(ChoiceChip, 'Metamagia'), findsOneWidget);
   });
 
+  testWidgets('Tabella: prima i livelli 1–20, poi "Dati della classe" chiusa; le suppliche solo contate', (t) async {
+    await _pump(t, warlock);
+    final data = find.byKey(const Key('class-row-data'));
+    expect(t.getTopLeft(find.byType(ClassLevelTable)).dy, lessThan(t.getTopLeft(data).dy));
+    expect(find.textContaining('Dado Vita:'), findsNothing, reason: 'chiusa');
+    await t.tap(data);
+    await t.pumpAndSettle();
+    expect(find.textContaining('vedi Suppliche occulte', findRichText: true), findsOneWidget);
+    expect(find.textContaining('Deflagrazione agonizzante', findRichText: true), findsNothing, reason: 'elenco nella sua linguetta');
+    expect(find.textContaining('ABL0', findRichText: true), findsNothing, reason: 'nomi, non codici');
+    expect(find.textContaining('AST0', findRichText: true), findsNothing);
+    expect(find.textContaining('Carisma', findRichText: true), findsWidgets);
+  });
+
+  testWidgets('linguette in una riga sola che scorre di lato, alte 48 px, a 320 px e testo al 200%', (t) async {
+    await _pump(t, warlock, width: 320, scale: 2);
+    final rows = {for (final tab in ClassTab.values) t.getTopLeft(find.byKey(Key('class-tab-${tab.name}'))).dy};
+    expect(rows, hasLength(1));
+    for (final tab in ClassTab.values) {
+      expect(t.getSize(find.byKey(Key('class-tab-${tab.name}'))).height, greaterThanOrEqualTo(48));
+    }
+    await _tab(t, 'spells');
+    expect(t.widget<ChoiceChip>(find.byKey(const Key('class-tab-spells'))).selected, isTrue);
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('Privilegi: righe chiuse, il tocco apre il testo identico', (t) async {
     await _pump(t, warlock);
-    await t.tap(find.byKey(const Key('class-tab-features')));
+    await _tab(t, 'features');
     await t.pumpAndSettle();
     final parts = splitClassText(warlock.text['it']!);
     final cunning = parts.features.firstWhere((f) => f.title == 'Scaltrezza magica');
@@ -98,7 +134,7 @@ void main() {
 
   testWidgets('Sottoclassi: Patrono immondo, si apre nella sua scheda', (t) async {
     await _pump(t, warlock);
-    await t.tap(find.byKey(const Key('class-tab-subclasses')));
+    await _tab(t, 'subclasses');
     await t.pumpAndSettle();
     expect(find.text('Si sceglie al 3° livello.'), findsOneWidget);
     expect(find.byKey(const Key('class-link-SCL012')), findsOneWidget);
@@ -113,7 +149,7 @@ void main() {
     final mine = cantrips.firstWhere((e) => (e.data['classes'] as List).contains('warlock'));
     final other = cantrips.firstWhere((e) => !(e.data['classes'] as List).contains('warlock'));
     await _pump(t, warlock);
-    await t.tap(find.byKey(const Key('class-tab-spells')));
+    await _tab(t, 'spells');
     await t.pumpAndSettle();
     expect(find.text('Trucchetti'), findsOneWidget);
     expect(find.byKey(Key('class-link-${mine.id}')), findsNothing, reason: 'gruppo chiuso');
@@ -132,11 +168,15 @@ void main() {
             for (final tab in ClassTab.values) {
               final chip = find.byKey(Key('class-tab-${tab.name}'));
               if (chip.evaluate().isEmpty) continue;
+              await t.ensureVisible(chip);
+              await t.pumpAndSettle();
               await t.tap(chip);
               await t.pumpAndSettle();
-              // Apre la prima riga chiusa, se c'è.
-              final row = find.byKey(const Key('class-row-intro'));
-              if (row.evaluate().isNotEmpty) {
+              // Apre la prima riga chiusa, se c'è (privilegi o dati della classe).
+              for (final key in ['class-row-intro', 'class-row-data']) {
+                final row = find.byKey(Key(key));
+                if (row.evaluate().isEmpty) continue;
+                await t.ensureVisible(row);
                 await t.tap(row);
                 await t.pumpAndSettle();
               }

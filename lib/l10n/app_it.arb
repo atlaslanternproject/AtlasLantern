@@ -1224,5 +1224,9 @@
   "diceTestOutOfRangeTotal": "Il totale di {dice} va da {min} a {max}",
   "spellRollRealDice": "{total} ({dice}, dadi veri)",
   "faqQ67": "Ho scelto Manuale: come tiro i danni di un incantesimo?",
-  "faqA67": "Tira i tuoi dadi veri al tavolo. Atlas ti chiede il totale di ogni gruppo di dadi (es. \"Scrivi il totale di 8d6\", da 8 a 48) e aggiunge da solo numeri fissi e modificatore. Vale per ogni pulsante \"Tira\" dell'app; per farli tirare ad Atlas scegli Automatico in Torre > Gameplay."
+  "faqA67": "Tira i tuoi dadi veri al tavolo. Atlas ti chiede il totale di ogni gruppo di dadi (es. \"Scrivi il totale di 8d6\", da 8 a 48) e aggiunge da solo numeri fissi e modificatore. Vale per ogni pulsante \"Tira\" dell'app; per farli tirare ad Atlas scegli Automatico in Torre > Gameplay.",
+  "classDataTitle": "Dati della classe",
+  "classDataPreview": "Dado Vita d{die}, competenze, equipaggiamento",
+  "classChoiceSeeTab": "{count}; vedi {tab}",
+  "searchOptionKind": "{cls, select, warlock{Supplica} sorcerer{Metamagia} other{Opzione}}"
 }

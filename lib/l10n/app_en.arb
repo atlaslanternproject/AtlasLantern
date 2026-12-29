@@ -1458,5 +1458,12 @@
   "spellRollRealDice": "{total} ({dice}, real dice)",
   "@spellRollRealDice": {"placeholders":{"total":{"type":"int"},"dice":{"type":"String"}}},
   "faqQ67": "I chose Manual: how do I roll a spell's damage?",
-  "faqA67": "Roll your real dice at the table. Atlas asks for the total of each group of dice (e.g. \"Enter the total of 8d6\", from 8 to 48) and adds fixed numbers and the modifier by itself. It works for every \"Roll\" button in the app; to let Atlas roll, choose Automatic in Tower > Gameplay."
+  "faqA67": "Roll your real dice at the table. Atlas asks for the total of each group of dice (e.g. \"Enter the total of 8d6\", from 8 to 48) and adds fixed numbers and the modifier by itself. It works for every \"Roll\" button in the app; to let Atlas roll, choose Automatic in Tower > Gameplay.",
+  "classDataTitle": "Class data",
+  "classDataPreview": "Hit Die d{die}, proficiencies, equipment",
+  "@classDataPreview": {"placeholders":{"die":{"type":"int"}}},
+  "classChoiceSeeTab": "{count}; see {tab}",
+  "@classChoiceSeeTab": {"placeholders":{"count":{"type":"String"},"tab":{"type":"String"}}},
+  "searchOptionKind": "{cls, select, warlock{Invocation} sorcerer{Metamagic} other{Option}}",
+  "@searchOptionKind": {"placeholders":{"cls":{"type":"String"}}}
 }

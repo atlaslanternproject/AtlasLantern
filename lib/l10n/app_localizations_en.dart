@@ -4629,4 +4629,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA67 => 'Roll your real dice at the table. Atlas asks for the total of each group of dice (e.g. \"Enter the total of 8d6\", from 8 to 48) and adds fixed numbers and the modifier by itself. It works for every \"Roll\" button in the app; to let Atlas roll, choose Automatic in Tower > Gameplay.';
+
+  @override
+  String get classDataTitle => 'Class data';
+
+  @override
+  String classDataPreview(int die) {
+    return 'Hit Die d$die, proficiencies, equipment';
+  }
+
+  @override
+  String classChoiceSeeTab(String count, String tab) {
+    return '$count; see $tab';
+  }
+
+  @override
+  String searchOptionKind(String cls) {
+    String _temp0 = intl.Intl.selectLogic(
+      cls,
+      {
+        'warlock': 'Invocation',
+        'sorcerer': 'Metamagic',
+        'other': 'Option',
+      },
+    );
+    return '$_temp0';
+  }
 }

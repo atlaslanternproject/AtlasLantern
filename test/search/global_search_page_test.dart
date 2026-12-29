@@ -69,7 +69,9 @@ void main() {
     await t.tap(find.byKey(const Key('search-class-warlock')));
     await t.pumpAndSettle();
     expect(find.text('Solo Warlock'), findsOneWidget);
+    expect(find.text('Cerca solo in'), findsNothing, reason: 'sul telefono il pannello si chiude da solo');
     expect(find.text('Vista del diavolo', skipOffstage: false), findsOneWidget);
+    expect(find.text('Supplica · Warlock', skipOffstage: false), findsWidgets);
     expect(t.takeException(), isNull);
   });
 

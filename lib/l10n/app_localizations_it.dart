@@ -4637,4 +4637,30 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA67 => 'Tira i tuoi dadi veri al tavolo. Atlas ti chiede il totale di ogni gruppo di dadi (es. \"Scrivi il totale di 8d6\", da 8 a 48) e aggiunge da solo numeri fissi e modificatore. Vale per ogni pulsante \"Tira\" dell\'app; per farli tirare ad Atlas scegli Automatico in Torre > Gameplay.';
+
+  @override
+  String get classDataTitle => 'Dati della classe';
+
+  @override
+  String classDataPreview(int die) {
+    return 'Dado Vita d$die, competenze, equipaggiamento';
+  }
+
+  @override
+  String classChoiceSeeTab(String count, String tab) {
+    return '$count; vedi $tab';
+  }
+
+  @override
+  String searchOptionKind(String cls) {
+    String _temp0 = intl.Intl.selectLogic(
+      cls,
+      {
+        'warlock': 'Supplica',
+        'sorcerer': 'Metamagia',
+        'other': 'Opzione',
+      },
+    );
+    return '$_temp0';
+  }
 }

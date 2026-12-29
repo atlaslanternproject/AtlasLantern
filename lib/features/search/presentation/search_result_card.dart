@@ -1,9 +1,10 @@
 // RICERCA OVUNQUE — un gruppo di risultati (mockup 28/12/2026: Biblioteca, Regole, Nel nome,
 // Nel testo): riquadro con icona e titolo, sotto una riga per risultato con icona della voce,
 // nome, "Sottoclasse · Warlock" (entry_labels.dart), la parte della classe in cui compare
-// (privilegio o supplica) e la frase trovata con la parola evidenziata.
+// (privilegio o supplica: "Supplica · Warlock", 29/12/2026) e la frase trovata con la parola evidenziata.
 // Righe alte almeno 48 px (aree toccabili). Colori e caratteri dai token del tema.
 import 'package:flutter/material.dart';
+import '../../../compendium/domain/class_keys.dart';
 import '../../../compendium/domain/global_search.dart';
 import '../../../compendium/presentation/browse/entry_labels.dart';
 import '../../../compendium/presentation/entry_icon.dart';
@@ -93,7 +94,14 @@ class _ResultRow extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(where ?? labels.name, style: AtlasText.body.copyWith(color: p.textPrimary, fontWeight: FontWeight.bold)),
-                Text(where == null ? labels.subtitle : '${labels.name} · ${l10n.compTypeName(result.entry.type)}', style: sub),
+                Text(
+                  where == null
+                      ? labels.subtitle
+                      : section!.key.startsWith('option')
+                          ? '${l10n.searchOptionKind(classKeyById[result.entry.id] ?? '')} · ${labels.name}'
+                          : '${labels.name} · ${l10n.compTypeName(result.entry.type)}',
+                  style: sub,
+                ),
                 if (hit != null)
                   Text.rich(
                     TextSpan(style: sub, children: [

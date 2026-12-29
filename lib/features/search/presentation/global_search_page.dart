@@ -6,6 +6,8 @@
 // Computer: i filtri restano sempre a destra dei risultati. Tutto in memoria, anche senza rete;
 // l'indice dei testi si prepara solo la prima volta che si sceglie "Anche nel testo".
 // Telefono stretto con testo grande (AtlasLayout.isCramped): scorre tutta la pagina.
+// Telefono (29/12/2026): scelto un filtro, il pannello si chiude da solo e il filtro resta in alto
+// ("Solo Warlock"), così i risultati tornano subito sotto. Computer: non cambia niente.
 // L'ospite non arriva qui (niente Mappa); in ogni caso le voci sono quelle visibili a chi guarda.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -74,7 +76,14 @@ class _GlobalSearchPageState extends ConsumerState<GlobalSearchPage> {
     final wide = AtlasLayout.formFactor(width) == AtlasFormFactor.computer;
     // Telefono stretto con testo grande (come la Biblioteca): scorre anche l'intestazione.
     final reflow = AtlasLayout.isCramped(width, MediaQuery.textScalerOf(context).scale(1));
-    final panel = SearchScopePanel(scope: _scope, categories: categories, onChanged: (s) => setState(() => _scope = s));
+    final panel = SearchScopePanel(
+      scope: _scope,
+      categories: categories,
+      onChanged: (s) => setState(() {
+        _scope = s;
+        if (!wide) _filtersOpen = false;
+      }),
+    );
     void open(SearchResult r) {
       ref.read(recentSearchesProvider.notifier).add(query);
       openSearchResult(context, [for (final g in groups.values) ...g], r);

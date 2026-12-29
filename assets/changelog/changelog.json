@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.103.1",
+      "date": "2026-12-29",
+      "it": [
+        "Scheda della classe, linguetta Tabella: prima la tabella dei livelli 1–20, poi i dati (Dado Vita, competenze, equipaggiamento) in una riga chiusa \"Dati della classe\"; le suppliche e la metamagia lì sono solo contate, l'elenco è nella loro linguetta.",
+        "Le linguette della classe stanno in una riga sola, che sul telefono scorre di lato.",
+        "Ricerca sul telefono: scelto un filtro, il pannello si chiude da solo e il filtro resta in alto (es. \"Solo Warlock\"). Le suppliche trovate dicono \"Supplica · Warlock\"."
+      ],
+      "en": [
+        "Class sheet, Table tab: first the level 1–20 table, then the data (Hit Die, proficiencies, equipment) in a closed \"Class data\" row; invocations and metamagic are only counted there, the list is in their own tab.",
+        "The class tabs sit on a single row, which scrolls sideways on the phone.",
+        "Search on the phone: after picking a filter the panel closes by itself and the filter stays at the top (e.g. \"Only Warlock\"). Invocations found say \"Invocation · Warlock\"."
+      ]
+    },
+    {
       "version": "0.103.0",
       "date": "2026-12-29",
       "it": [
