@@ -19,6 +19,10 @@ class AppRoutes {
   // Personaggi (F5.3): l'elenco è una scheda della Home (Taverna); la scheda è una pagina.
   static const String characters = '/characters';
   static String character(String id) => '$characters/$id';
+
+  /// Creazione del personaggio (29/12/2026): i quattro modi e "Ti guido io".
+  static const String creation = '/create';
+  static const String creationGuided = '/create/guided';
   // Sottopagine delle impostazioni (menu a card come AmaterasuTrip).
   static const String accountSettings = '/settings/account';
   static const String profileSettings = '/settings/profile';

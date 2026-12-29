@@ -122,4 +122,13 @@ class AtlasLayout {
   /// Larghezza del contenuto della ricerca: come la Biblioteca (al massimo [libraryMaxWidth]).
   static double searchContentWidth(double available, {required double screenWidth}) =>
       math.max(0, math.min(available - 2 * pageMargin(screenWidth), libraryMaxWidth));
+
+  // --- Creazione guidata del personaggio (mockup 04_taverna, 29/12/2026) ---
+
+  /// Larghezza del riquadro della voce scelta a destra delle scelte (solo computer).
+  static const double creationSideWidth = 380;
+
+  /// Larghezza del contenuto della creazione: come la Biblioteca.
+  static double creationContentWidth(double available, {required double screenWidth}) =>
+      searchContentWidth(available, screenWidth: screenWidth);
 }

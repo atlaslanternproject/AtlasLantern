@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.104.0",
+      "date": "2026-12-29",
+      "it": [
+        "Creazione guidata del personaggio, in prova (solo in modalità sviluppatore, non salva ancora): \"Crea personaggio\" con i quattro modi e \"Ti guido io\" con la barra dei dieci passi.",
+        "Passo 1, Classe: le classi della Biblioteca (anche quelle del pacchetto del gruppo), il Dado Vita, le sottoclassi con il livello a cui si scelgono e le abilità della classe; \"Scopri di più\" apre la carta della Biblioteca.",
+        "La bozza si salva da sola solo su questo dispositivo."
+      ],
+      "en": [
+        "Guided character creation, preview (developer mode only, it doesn't save yet): \"Create character\" with the four ways and \"Guide me\" with the ten-step bar.",
+        "Step 1, Class: the classes in the Library (group pack ones too), Hit Die, the subclasses with the level they're chosen at and the class skills; \"Learn more\" opens the Library card.",
+        "The draft saves by itself, only on this device."
+      ]
+    },
+    {
       "version": "0.103.2",
       "date": "2026-12-29",
       "it": [

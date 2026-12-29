@@ -7390,6 +7390,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{cls, select, warlock{Invocation} sorcerer{Metamagic} other{Option}}'**
   String searchOptionKind(String cls);
+
+  /// No description provided for @creationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create character'**
+  String get creationTitle;
+
+  /// No description provided for @creationTryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided creation (preview)'**
+  String get creationTryTitle;
+
+  /// No description provided for @creationTryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer mode only: it doesn\'t save the character yet'**
+  String get creationTryHint;
+
+  /// No description provided for @creationMethodLucien.
+  ///
+  /// In en, this message translates to:
+  /// **'First time? Choose \"Guide me\": ten steps, and I\'ll explain every odd word.'**
+  String get creationMethodLucien;
+
+  /// No description provided for @creationMethodGuided.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide me'**
+  String get creationMethodGuided;
+
+  /// No description provided for @creationMethodGuidedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten steps with explanations and choices from the compendium'**
+  String get creationMethodGuidedHint;
+
+  /// No description provided for @creationMethodQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick sheet'**
+  String get creationMethodQuick;
+
+  /// No description provided for @creationMethodQuickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything on one page, for those who know the rules'**
+  String get creationMethodQuickHint;
+
+  /// No description provided for @creationMethodRandom.
+  ///
+  /// In en, this message translates to:
+  /// **'Random character'**
+  String get creationMethodRandom;
+
+  /// No description provided for @creationMethodRandomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows the rules, but fate decides'**
+  String get creationMethodRandomHint;
+
+  /// No description provided for @creationMethodReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready-made characters'**
+  String get creationMethodReady;
+
+  /// No description provided for @creationMethodReadyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a ready-made hero and play right away'**
+  String get creationMethodReadyHint;
+
+  /// No description provided for @creationStepName.
+  ///
+  /// In en, this message translates to:
+  /// **'{step, select, classe{Class} background{Background} specie{Species} lingue{Languages} caratteristiche{Ability Scores} equipaggiamento{Equipment} incantesimi{Spells} aspetto{Appearance} dettagli{Details} riepilogo{Summary} other{Step}}'**
+  String creationStepName(String step);
+
+  /// No description provided for @creationStepHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{step, select, classe{Choose your character\'s class.} background{Choose what they did before adventuring.} specie{Choose your species.} lingue{You know Common and two more languages of your choice.} caratteristiche{Assign the standard array numbers to the six abilities.} equipaggiamento{Choose your starting equipment.} incantesimi{Choose your cantrips and spells.} other{}}'**
+  String creationStepHint(String step);
+
+  /// No description provided for @creationStepLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n}: {name}'**
+  String creationStepLabel(int n, String name);
+
+  /// No description provided for @creationStepComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance, Details and Summary (which saves the character) come later.'**
+  String get creationStepComing;
+
+  /// No description provided for @creationDraftNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved only on this device: it\'s lost if you clear the browser or app data.'**
+  String get creationDraftNote;
+
+  /// No description provided for @creationBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get creationBack;
+
+  /// No description provided for @creationNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get creationNext;
+
+  /// No description provided for @creationMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn more'**
+  String get creationMore;
+
+  /// No description provided for @creationTextComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Text coming soon'**
+  String get creationTextComing;
+
+  /// No description provided for @creationMissingData.
+  ///
+  /// In en, this message translates to:
+  /// **'Some data needed for the calculations is missing: it can be chosen once the entry is complete.'**
+  String get creationMissingData;
+
+  /// No description provided for @creationCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {of}'**
+  String creationCount(int n, int of);
+
+  /// No description provided for @creationPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}'**
+  String creationPrimary(String name);
+
+  /// No description provided for @creationHitDie.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit Die d{die}'**
+  String creationHitDie(int die);
+
+  /// No description provided for @creationSubclasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Subclasses (chosen at level {level})'**
+  String creationSubclasses(int level);
+
+  /// No description provided for @creationClassSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Class skills'**
+  String get creationClassSkills;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

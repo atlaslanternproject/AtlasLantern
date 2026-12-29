@@ -4663,4 +4663,128 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get creationTitle => 'Crea personaggio';
+
+  @override
+  String get creationTryTitle => 'Creazione guidata (in prova)';
+
+  @override
+  String get creationTryHint => 'Solo in modalità sviluppatore: non salva ancora il personaggio';
+
+  @override
+  String get creationMethodLucien => 'Prima volta? Scegli \"Ti guido io\": dieci passi, e ti spiego ogni parola strana.';
+
+  @override
+  String get creationMethodGuided => 'Ti guido io';
+
+  @override
+  String get creationMethodGuidedHint => 'Dieci passi con spiegazioni e scelte dal compendio';
+
+  @override
+  String get creationMethodQuick => 'Scheda veloce';
+
+  @override
+  String get creationMethodQuickHint => 'Tutto in una pagina, per chi conosce le regole';
+
+  @override
+  String get creationMethodRandom => 'Personaggio casuale';
+
+  @override
+  String get creationMethodRandomHint => 'Segue le regole, ma decide la sorte';
+
+  @override
+  String get creationMethodReady => 'Personaggi pronti';
+
+  @override
+  String get creationMethodReadyHint => 'Scegli un eroe già fatto e gioca subito';
+
+  @override
+  String creationStepName(String step) {
+    String _temp0 = intl.Intl.selectLogic(
+      step,
+      {
+        'classe': 'Classe',
+        'background': 'Background',
+        'specie': 'Specie',
+        'lingue': 'Lingue',
+        'caratteristiche': 'Caratteristiche',
+        'equipaggiamento': 'Equipaggiamento',
+        'incantesimi': 'Incantesimi',
+        'aspetto': 'Aspetto',
+        'dettagli': 'Dettagli',
+        'riepilogo': 'Riepilogo',
+        'other': 'Passo',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationStepHint(String step) {
+    String _temp0 = intl.Intl.selectLogic(
+      step,
+      {
+        'classe': 'Scegli la classe del tuo personaggio.',
+        'background': 'Scegli cosa faceva prima dell\'avventura.',
+        'specie': 'Scegli la tua specie.',
+        'lingue': 'Conosci il Comune e altre due lingue a scelta.',
+        'caratteristiche': 'Assegna i numeri della serie standard alle sei caratteristiche.',
+        'equipaggiamento': 'Scegli il tuo equipaggiamento iniziale.',
+        'incantesimi': 'Scegli i trucchetti e gli incantesimi.',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationStepLabel(int n, String name) {
+    return 'Passo $n: $name';
+  }
+
+  @override
+  String get creationStepComing => 'Aspetto, Dettagli e Riepilogo (con il salvataggio del personaggio) arrivano dopo.';
+
+  @override
+  String get creationDraftNote => 'Bozza salvata solo su questo dispositivo: si perde cancellando i dati del browser o dell\'app.';
+
+  @override
+  String get creationBack => 'Indietro';
+
+  @override
+  String get creationNext => 'Avanti';
+
+  @override
+  String get creationMore => 'Scopri di più';
+
+  @override
+  String get creationTextComing => 'Testo in arrivo';
+
+  @override
+  String get creationMissingData => 'Mancano dei dati per i calcoli: si potrà scegliere quando la voce sarà completa.';
+
+  @override
+  String creationCount(int n, int of) {
+    return '$n di $of';
+  }
+
+  @override
+  String creationPrimary(String name) {
+    return '$name';
+  }
+
+  @override
+  String creationHitDie(int die) {
+    return 'Dado Vita d$die';
+  }
+
+  @override
+  String creationSubclasses(int level) {
+    return 'Sottoclassi (si sceglie al $level° livello)';
+  }
+
+  @override
+  String get creationClassSkills => 'Abilità della classe';
 }

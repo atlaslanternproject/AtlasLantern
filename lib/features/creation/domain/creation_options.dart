@@ -1,0 +1,46 @@
+// CREAZIONE GUIDATA — cosa si può scegliere in ogni passo, letto SOLO dalle voci del compendio
+// che chi guarda vede in Biblioteca (visibleCompendiumProvider: SRD per tutti, più il pacchetto
+// privato per chi è nel gruppo). Nessun elenco, numero o ID scritto a mano: una voce aggiunta
+// domani, anche privata, compare da sola nel passo giusto (29/12/2026, regola di Yato).
+// - [creationUnusable]: una voce a cui mancano dati necessari ai calcoli si vede ma non si
+//   sceglie (il perché è nel testo "creationMissingData"); il testo mancante non blocca.
+// Solo Dart puro: nessun widget qui.
+import '../../../compendium/domain/compendium_entry.dart';
+import '../../../compendium/domain/pack_validator.dart' show requiredData;
+import '../../../rules/rules.dart';
+
+/// Voci di un tipo, in ordine di nome nella lingua [lang].
+List<CompendiumEntry> creationEntries(Iterable<CompendiumEntry> visible, String type, String lang) =>
+    visible.where((e) => e.type == type).toList()..sort((a, b) => a.displayName(lang).compareTo(b.displayName(lang)));
+
+/// Campi dei dati che mancano per i calcoli della creazione (vuoto = si può scegliere).
+List<String> creationUnusable(CompendiumEntry e) {
+  final missing = [for (final f in requiredData[e.type] ?? const <String>[]) if (!e.data.containsKey(f)) f];
+  if (missing.isNotEmpty) return missing;
+  final ok = switch (e.type) {
+    'class' => ClassData.fromData(e.data) != null,
+    'species' => SpeciesData.fromData(e.data) != null,
+    _ => true,
+  };
+  return ok ? const [] : const ['data'];
+}
+
+/// Sottoclassi della classe [classEntry] (data.class = ID della classe, es. CLS007).
+List<CompendiumEntry> subclassesOf(Iterable<CompendiumEntry> visible, CompendiumEntry classEntry, String lang) =>
+    creationEntries(visible, 'subclass', lang).where((s) => s.data['class'] == classEntry.id).toList();
+
+/// Abilità della classe: quante e tra quali ([from] vuoto nei dati = tutte le abilità visibili).
+({int count, List<String> from}) classSkillChoice(CompendiumEntry classEntry, Iterable<CompendiumEntry> visible) {
+  final skills = (classEntry.data['skills'] as Map?) ?? const {};
+  final from = [for (final s in (skills['from'] as List?) ?? const []) '$s'];
+  return (
+    count: (skills['count'] as num? ?? 0).toInt(),
+    from: from.isNotEmpty ? from : [for (final e in visible) if (e.type == 'skill') e.id],
+  );
+}
+
+/// Caratteristiche primarie della classe (AST…): tutte ([all]) o una a scelta.
+List<String> classPrimary(CompendiumEntry classEntry) {
+  final p = (classEntry.data['primary'] as Map?) ?? const {};
+  return [for (final a in (p['all'] ?? p['any'] ?? const []) as List) '$a'];
+}

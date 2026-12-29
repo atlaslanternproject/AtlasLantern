@@ -5,6 +5,8 @@
 // Funziona anche senza rete (copia di Firestore sul dispositivo). Guida di Lucien la prima
 // volta e con il "?" (guide_steps.dart). Componenti comuni: AtlasFixedHeaderPage,
 // AtlasPageList, AtlasSettingsCard, AtlasPrimaryButton.
+// Modalità sviluppatore (29/12/2026): "Creazione guidata (in prova)" apre i quattro modi di
+// creare (creation_method_page.dart); non salva ancora un personaggio (Riepilogo in arrivo).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -25,6 +27,7 @@ import '../../../core/widgets/mascot/atlas_speech_bubble.dart';
 import '../../../core/widgets/mascot/lucien_mood.dart';
 import '../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../mascot/presentation/guide/guide_steps.dart';
+import '../../settings/provider/dev_mode_provider.dart';
 import '../../mascot/presentation/guide/guide_target.dart';
 import '../../mascot/presentation/guide/page_guide_gate.dart';
 import '../domain/character_limits.dart';
@@ -75,6 +78,14 @@ class CharactersPage extends ConsumerWidget {
             onPressed: () => _create(context, ref, listing),
           ),
         ),
+        if (ref.watch(devModeProvider).enabled)
+          AtlasSettingsCard(
+            key: const Key('character-guided'),
+            icon: Icons.auto_stories_outlined,
+            title: l10n.creationTryTitle,
+            subtitle: l10n.creationTryHint,
+            onTap: () => context.push(AppRoutes.creation),
+          ),
         Text(
           l10n.characterCount(listing.characters.length, maxCharacters),
           textAlign: TextAlign.center,
