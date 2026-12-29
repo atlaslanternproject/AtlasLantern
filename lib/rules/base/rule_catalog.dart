@@ -70,6 +70,8 @@ import '../specie/reg064_robustezza_nanica.dart';
 import '../punti_ferita/reg065_punti_ferita_livello.dart';
 import '../classi/reg066_privilegi_livello.dart';
 import '../classi/reg067_incantesimi_classe.dart';
+import '../classi/reg069_libro_incantesimi.dart';
+import '../origini/reg068_lingue_iniziali.dart';
 
 const List<RuleInfo> allRules = [
   reg001Info,
@@ -139,4 +141,6 @@ const List<RuleInfo> allRules = [
   reg065Info,
   reg066Info,
   reg067Info,
+  reg068Info,
+  reg069Info,
 ];

@@ -4,6 +4,7 @@
 // Un passo incompleto non blocca gli altri: si può tornare indietro e saltare avanti dalla barra.
 // Solo Dart puro. Se un controllo è sbagliato: [stepDone].
 import '../../../compendium/domain/compendium_entry.dart';
+import '../../../rules/rules.dart';
 import 'creation_draft.dart';
 import 'creation_options.dart';
 
@@ -45,6 +46,8 @@ bool stepDone(CreationStep s, CreationDraft d, Map<String, CompendiumEntry> byId
       bool ok(List<String> options, String? pick) => options.isEmpty || options.contains(pick);
       return ok(c.sizes, d.speciesSize) && ok(c.options, d.speciesOption) && ok(c.spellAbility, d.speciesSpellAbility) &&
           (c.skills == null || c.skills!.contains(d.speciesSkill));
+    case CreationStep.lingue:
+      return areValidStartingLanguages(d.languages, {for (final e in byId.values) if (e.type == 'language') e.id: e.data});
     default:
       return false;
   }

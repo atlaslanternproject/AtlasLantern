@@ -2551,6 +2551,54 @@
    "text": {
     "it": "La tabella della classe dice, per ogni livello, quanti trucchetti si conoscono, quanti incantesimi si preparano e quanti slot ci sono per livello di incantesimo. Gli incantatori completi arrivano al 9° livello di incantesimo, quelli a metà (Paladino, Ranger) al 5°; la Magia del patto del Warlock ha pochi slot, tutti dello stesso livello."
    }
+  },
+  {
+   "id": "REG068",
+   "slug": "rule.lingue_iniziali",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Lingue iniziali",
+    "en": "Starting Languages"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "origini",
+    "file": "reg068_lingue_iniziali",
+    "page": 20,
+    "test": "test/rules/origini/reg068_lingue_iniziali_test.dart"
+   },
+   "text": {
+    "it": "Ogni personaggio conosce almeno tre lingue: il Comune più due lingue a scelta (o tirate) dalla tabella delle Lingue standard. La classe e altri privilegi possono darne altre.",
+    "en": "Every character knows at least three languages: Common plus two languages rolled or chosen from the Standard Languages table. A class and other features might give more."
+   }
+  },
+  {
+   "id": "REG069",
+   "slug": "rule.libro_incantesimi",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Libro degli incantesimi",
+    "en": "Spellbook"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "classi",
+    "file": "reg069_libro_incantesimi",
+    "page": 78,
+    "test": "test/rules/classi/reg069_libro_incantesimi_test.dart"
+   },
+   "text": {
+    "it": "Il libro degli incantesimi del Mago parte con sei incantesimi da Mago di 1° livello a scelta; a ogni livello da Mago dopo il 1° se ne aggiungono due, di un livello per cui ha slot. Gli incantesimi preparati si scelgono dal libro.",
+    "en": "The Wizard's spellbook starts with six level 1 Wizard spells of your choice; whenever you gain a Wizard level after 1, add two Wizard spells of a level for which you have spell slots. Prepared spells are chosen from the spellbook."
+   }
   }
  ]
 }

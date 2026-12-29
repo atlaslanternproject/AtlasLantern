@@ -4818,4 +4818,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creationSpeciesSkill => 'Species skill';
+
+  @override
+  String get creationLanguagesStandard => 'Standard languages';
+
+  @override
+  String creationLanguageAlways(String name) {
+    return '$name (always)';
+  }
+
+  @override
+  String get creationLanguagesDm => 'If you play in a campaign, ask the DM which languages may be useful. Rare languages only come from features or from the DM.';
 }

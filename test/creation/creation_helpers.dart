@@ -95,9 +95,14 @@ Future<void> pumpCreation(WidgetTester t, CompendiumData data,
   await t.pumpAndSettle();
 }
 
-/// Tocca un elemento dopo averlo portato in vista.
+/// Tocca un elemento dopo averlo portato in vista (la lista costruisce solo quello che si vede:
+/// se non c'è ancora, scorre in giù finché compare).
 Future<void> tapKey(WidgetTester t, String key) async {
   final f = find.byKey(Key(key));
+  final list = find.byKey(const Key('creation-list'));
+  if (f.evaluate().isEmpty && list.evaluate().isNotEmpty) {
+    await t.dragUntilVisible(f, list, const Offset(0, -200));
+  }
   await t.ensureVisible(f);
   await t.pumpAndSettle();
   await t.tap(f);

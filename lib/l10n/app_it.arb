@@ -1266,5 +1266,8 @@
   "creationIncreasePlusOne": "+1 a:",
   "creationSpeed": "Velocità {value}",
   "creationSpeciesOption": "Discendenza, lignaggio o retaggio",
-  "creationSpeciesSkill": "Abilità della specie"
+  "creationSpeciesSkill": "Abilità della specie",
+  "creationLanguagesStandard": "Lingue standard",
+  "creationLanguageAlways": "{name} (sempre)",
+  "creationLanguagesDm": "Se giochi in una campagna, chiedi al DM quali lingue possono servire. Le lingue rare arrivano solo da privilegi o dal DM."
 }

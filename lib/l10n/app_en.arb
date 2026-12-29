@@ -1513,5 +1513,9 @@
   "creationSpeed": "Speed {value}",
   "@creationSpeed": {"placeholders":{"value":{"type":"String"}}},
   "creationSpeciesOption": "Ancestry, lineage or legacy",
-  "creationSpeciesSkill": "Species skill"
+  "creationSpeciesSkill": "Species skill",
+  "creationLanguagesStandard": "Standard languages",
+  "creationLanguageAlways": "{name} (always)",
+  "@creationLanguageAlways": {"placeholders":{"name":{"type":"String"}}},
+  "creationLanguagesDm": "If you play in a campaign, ask the DM which languages may be useful. Rare languages only come from features or from the DM."
 }

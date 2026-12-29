@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.107.0",
+      "date": "2026-12-29",
+      "it": [
+        "Creazione guidata (in prova), passo 4 Lingue: il Comune sempre, più due lingue standard a scelta dalla Biblioteca; in campagna il DM dice quali servono.",
+        "Regole nuove, da approvare in Revisione: REG068 Lingue iniziali (SRD p. 20) e REG069 Libro degli incantesimi del Mago (SRD p. 78)."
+      ],
+      "en": [
+        "Guided creation (preview), step 4 Languages: Common always, plus two standard languages of your choice from the Library; in a campaign the DM says which ones are useful.",
+        "New rules, to approve in Review: REG068 Starting Languages (SRD p. 20) and REG069 Wizard's Spellbook (SRD p. 78)."
+      ]
+    },
+    {
       "version": "0.106.0",
       "date": "2026-12-29",
       "it": [

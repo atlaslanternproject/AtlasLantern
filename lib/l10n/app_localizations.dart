@@ -7618,6 +7618,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Species skill'**
   String get creationSpeciesSkill;
+
+  /// No description provided for @creationLanguagesStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard languages'**
+  String get creationLanguagesStandard;
+
+  /// No description provided for @creationLanguageAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (always)'**
+  String creationLanguageAlways(String name);
+
+  /// No description provided for @creationLanguagesDm.
+  ///
+  /// In en, this message translates to:
+  /// **'If you play in a campaign, ask the DM which languages may be useful. Rare languages only come from features or from the DM.'**
+  String get creationLanguagesDm;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
