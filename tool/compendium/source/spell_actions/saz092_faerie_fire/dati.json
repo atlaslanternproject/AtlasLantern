@@ -1,0 +1,16 @@
+{
+ "id": "SAZ092",
+ "slug": "spell_action.faerie_fire",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL034",
+  "batch": 4,
+  "save": "AST002",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL034"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "SAZ151",
+ "slug": "spell_action.harm",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL284",
+  "batch": 4,
+  "save": "AST003",
+  "onSave": "half",
+  "rolls": [
+   {
+    "dice": "14d6",
+    "kind": "damage",
+    "damage": "DMG007"
+   }
+  ]
+ },
+ "links": [
+  "SPL284"
+ ]
+}

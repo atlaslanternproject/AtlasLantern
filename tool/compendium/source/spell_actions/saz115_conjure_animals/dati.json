@@ -1,0 +1,32 @@
+{
+ "id": "SAZ115",
+ "slug": "spell_action.conjure_animals",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL141",
+  "batch": 4,
+  "save": "AST002",
+  "onSave": "none",
+  "upcast": {
+   "from": 3,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d10"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "3d10",
+    "kind": "damage",
+    "damage": "DMG012",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL141"
+ ]
+}

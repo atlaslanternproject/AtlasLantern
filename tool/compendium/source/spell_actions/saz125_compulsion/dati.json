@@ -1,0 +1,16 @@
+{
+ "id": "SAZ125",
+ "slug": "spell_action.compulsion",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL184",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL184"
+ ]
+}

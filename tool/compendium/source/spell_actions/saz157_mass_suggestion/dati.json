@@ -1,0 +1,16 @@
+{
+ "id": "SAZ157",
+ "slug": "spell_action.mass_suggestion",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL299",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL299"
+ ]
+}

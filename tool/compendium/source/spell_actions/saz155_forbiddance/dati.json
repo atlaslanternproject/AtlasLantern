@@ -1,0 +1,24 @@
+{
+ "id": "SAZ155",
+ "slug": "spell_action.forbiddance",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL294",
+  "batch": 4,
+  "rolls": [
+   {
+    "dice": "5d10",
+    "kind": "damage",
+    "damageOptions": [
+     "DMG011",
+     "DMG007"
+    ],
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL294"
+ ]
+}

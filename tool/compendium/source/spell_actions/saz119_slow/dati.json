@@ -1,0 +1,16 @@
+{
+ "id": "SAZ119",
+ "slug": "spell_action.slow",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL155",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL155"
+ ]
+}

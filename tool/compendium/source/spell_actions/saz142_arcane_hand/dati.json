@@ -1,0 +1,30 @@
+{
+ "id": "SAZ142",
+ "slug": "spell_action.arcane_hand",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL244",
+  "batch": 4,
+  "attack": "melee",
+  "upcast": {
+   "from": 5,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "2d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "5d8",
+    "kind": "damage",
+    "damage": "DMG005"
+   }
+  ]
+ },
+ "links": [
+  "SPL244"
+ ]
+}

@@ -1654,5 +1654,14 @@
   "compSubclassCastingKind": "{kind, select, third{one-third caster, using {ability}} other{using {ability}}}",
   "@compSubclassCastingKind": {"placeholders":{"kind":{"type":"String"},"ability":{"type":"String"}}},
   "faqQ73": "Why can't I see the Multiverse category?",
-  "faqA73": "This category uses only content from the group's private pack, so it appears only to people who are signed in and on the group list, once the pack has been downloaded (you need a connection the first time). Guests and other accounts don't see the category."
+  "faqA73": "This category uses only content from the group's private pack, so it appears only to people who are signed in and on the group list, once the pack has been downloaded (you need a connection the first time). Guests and other accounts don't see the category.",
+  "spellKindDamageChoice": "of the chosen type ({types})",
+  "@spellKindDamageChoice": {"placeholders":{"types":{"type":"String"}}},
+  "spellKindDamageChoiceShort": "Damage of the chosen type",
+  "spellKindBonus": "to add to the roll",
+  "spellKindPenalty": "to subtract from the roll",
+  "spellRollBonus": "Roll the die",
+  "spellRollNoDice": "No dice to roll: the target makes its roll, the GM decides.",
+  "faqQ74": "Why does a spell say \"No dice to roll\"?",
+  "faqA74": "That spell only calls for a saving throw or an attack roll, with no damage or healing: the card says which roll is needed, the target makes it and the GM decides the effect by reading the description. Buttons appear only when there is really something to roll."
 }

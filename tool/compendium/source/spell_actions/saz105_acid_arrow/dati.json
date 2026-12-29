@@ -1,0 +1,39 @@
+{
+ "id": "SAZ105",
+ "slug": "spell_action.acid_arrow",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL086",
+  "batch": 4,
+  "attack": "ranged",
+  "upcast": {
+   "from": 2,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d4"
+    },
+    {
+     "roll": 1,
+     "dice": "1d4"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "4d4",
+    "kind": "damage",
+    "damage": "DMG001"
+   },
+   {
+    "dice": "2d4",
+    "kind": "damage",
+    "damage": "DMG001"
+   }
+  ]
+ },
+ "links": [
+  "SPL086"
+ ]
+}

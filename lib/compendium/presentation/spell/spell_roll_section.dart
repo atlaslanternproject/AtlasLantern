@@ -85,6 +85,8 @@ class _SpellRollSectionState extends ConsumerState<SpellRollSection> {
     final level = options.contains(_level) ? _level! : options.first;
     final instances = planSpellRoll(a, level).instances;
     final muted = AtlasText.body.copyWith(color: context.atlas.textMuted);
+    final body = AtlasText.body.copyWith(color: context.atlas.textPrimary);
+    final lang = Localizations.localeOf(context).languageCode;
     const tall = Size(0, AtlasLayout.minTouchTarget);
     return Padding(
       padding: const EdgeInsets.only(top: AtlasSpacing.md),
@@ -92,6 +94,13 @@ class _SpellRollSectionState extends ConsumerState<SpellRollSection> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(l10n.spellRollTitle, style: AtlasText.sectionTitle.copyWith(color: context.atlas.textPrimary)),
           if (!view.entry.isApproved) Text(l10n.spellRollDraft, style: muted.copyWith(color: context.atlas.warning)),
+          // 29/12/2026: solo tiro per colpire o tiro salvezza, niente dadi (es. Blocca persone).
+          if (a.rolls.isEmpty) ...[
+            const SizedBox(height: AtlasSpacing.sm),
+            if (a.attack != null) Text(l10n.spellFactAttack(a.attack!.name), key: const Key('spell-roll-attack-only'), style: body),
+            if (a.save != null) Text(l10n.spellFactSave(codeName(ref, a.save!.code, lang)), key: const Key('spell-roll-save-only'), style: body),
+            Text(l10n.spellRollNoDice, style: muted),
+          ] else ...[
           const SizedBox(height: AtlasSpacing.sm),
           Text(cantrip ? l10n.spellRollCharLevel : l10n.spellRollSlot, style: muted),
           DropdownButton<int>(
@@ -159,7 +168,16 @@ class _SpellRollSectionState extends ConsumerState<SpellRollSection> {
                 onPressed: () => _roll(a, level, {SpellRollKind.tempHp}, instances),
                 child: Text(l10n.spellRollTempHp),
               ),
+            // 29/12/2026: dado da sommare o sottrarre (Benedizione, Anatema, Guida).
+            if (a.has(SpellRollKind.bonus) || a.has(SpellRollKind.penalty))
+              FilledButton(
+                key: const Key('spell-roll-bonus'),
+                style: FilledButton.styleFrom(minimumSize: tall),
+                onPressed: () => _roll(a, level, {SpellRollKind.bonus, SpellRollKind.penalty}, instances),
+                child: Text(l10n.spellRollBonus),
+              ),
           ]),
+          ],
         ]),
       ),
     );

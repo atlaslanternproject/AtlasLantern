@@ -1,0 +1,37 @@
+{
+ "id": "SAZ116",
+ "slug": "spell_action.glyph_of_warding",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL149",
+  "batch": 4,
+  "save": "AST002",
+  "onSave": "half",
+  "upcast": {
+   "from": 3,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "5d8",
+    "kind": "damage",
+    "damageOptions": [
+     "DMG001",
+     "DMG003",
+     "DMG004",
+     "DMG006",
+     "DMG013"
+    ]
+   }
+  ]
+ },
+ "links": [
+  "SPL149"
+ ]
+}

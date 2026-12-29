@@ -1,0 +1,16 @@
+{
+ "id": "SAZ124",
+ "slug": "spell_action.charm_monster",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL183",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL183"
+ ]
+}

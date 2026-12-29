@@ -1,0 +1,16 @@
+{
+ "id": "SAZ166",
+ "slug": "spell_action.earthquake",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL339",
+  "batch": 4,
+  "save": "AST002",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL339"
+ ]
+}

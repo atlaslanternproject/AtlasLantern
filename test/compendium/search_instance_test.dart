@@ -29,7 +29,8 @@ void main() {
 
   group('ricerca', () {
     late SearchIndex idx;
-    setUpAll(() => idx = SearchIndex(data.visible(includeDrafts: true)));
+    // Come l'app (compendium_providers.dart): i dati di tiro (spell_action) non sono voci da cercare.
+    setUpAll(() => idx = SearchIndex(data.visible(includeDrafts: true).where((e) => e.type != 'spell_action')));
 
     test('italiano, inglese, ID, accenti', () {
       expect(idx.search('palla di fuoco').first.name['en'], 'Fireball');
@@ -72,7 +73,8 @@ void main() {
     // Le voci nuove resteranno bozze finché non le approva nella revisione.
     // 29/12/2026 (v0.113): 24 oggetti, 10 tabelle, REG142-144 → 1068.
     // 29/12/2026 (v0.114): 102 creature CRE → 1170.
-    expect(data.visible(includeDrafts: false).length, 1170);
+    // 29/12/2026 (v0.116): 74 dati di tiro nuovi approvati (SAZ081-171 tranne 17 da confermare) → 1244.
+    expect(data.visible(includeDrafts: false).length, 1244);
     expect(data.visible(includeDrafts: true).length, _allEntries());
     expect(_allEntries(), greaterThan(433));
   });

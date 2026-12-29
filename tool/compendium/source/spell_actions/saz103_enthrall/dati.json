@@ -1,0 +1,16 @@
+{
+ "id": "SAZ103",
+ "slug": "spell_action.enthrall",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL082",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL082"
+ ]
+}

@@ -87,7 +87,8 @@ class SpellRollResult {
   Map<String, int> get totals {
     final out = <String, int>{};
     for (final p in parts) {
-      final key = p.spec.kind == SpellRollKind.damage ? p.spec.damage!.code : p.spec.kind.name;
+      // Danni di un tipo a scelta (29/12/2026): chiave "choice".
+      final key = p.spec.kind == SpellRollKind.damage ? (p.spec.damage?.code ?? 'choice') : p.spec.kind.name;
       out[key] = (out[key] ?? 0) + p.total;
     }
     return out;

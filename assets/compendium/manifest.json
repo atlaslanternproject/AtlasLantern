@@ -68,14 +68,14 @@
   },
   "spell_actions": {
    "file": "spell_actions_srd.json",
-   "version": 6,
-   "sha256": "256f8f5b3f246153e0bfbffbb21aa3256126e9a5a0f7421e1dfb4d1d43095928",
-   "entries": 80
+   "version": 7,
+   "sha256": "b96bf45be05e651ccb1162622b7642ca4c59f06388f78fab7435cbe1b545da02",
+   "entries": 171
   },
   "spells": {
    "file": "spells_srd.json",
-   "version": 5,
-   "sha256": "59fa81d925cb8dee381dcd53077eef2c66340cc2e426598ae76c3b6bf0438a55",
+   "version": 6,
+   "sha256": "07b7846b461b8a72ae4ff1716559023735bf7acd11cee219be7bb1d3d51b6c8a",
    "entries": 339
   },
   "tools": {

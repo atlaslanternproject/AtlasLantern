@@ -118,6 +118,34 @@ void main() {
     expect(find.text(l.spellRollNotApplied), findsOneWidget);
   });
 
+  // 29/12/2026 (Parte 6): solo tiro salvezza (niente pulsanti), dado da sommare, tipo a scelta.
+  testWidgets('Blocca persone: solo il tiro salvezza, nessun pulsante', (t) async {
+    await _pump(t, 'SPL074');
+    expect(find.byKey(const Key('spell-roll-save-only')), findsOneWidget);
+    expect(find.text(l.spellRollNoDice), findsOneWidget);
+    expect(_damage, findsNothing);
+    expect(find.byKey(const Key('spell-roll-level')), findsNothing);
+  });
+
+  testWidgets('Benedizione: Tira il dado dà un 1d4 da sommare', (t) async {
+    await _pump(t, 'SPL007');
+    final b = find.byKey(const Key('spell-roll-bonus'));
+    expect(t.getSize(b).height, greaterThanOrEqualTo(48));
+    await t.ensureVisible(b);
+    await t.tap(b);
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('spell-roll-result')), findsOneWidget);
+    expect(find.textContaining(l.spellKindBonus), findsWidgets);
+  });
+
+  testWidgets('Globo cromatico: danni del tipo scelto', (t) async {
+    await _pump(t, 'SPL025');
+    await t.ensureVisible(_damage);
+    await t.tap(_damage);
+    await t.pumpAndSettle();
+    expect(find.textContaining('del tipo scelto'), findsWidgets);
+  });
+
   testWidgets('Cura ferite: senza modificatore avvisa e non tira', (t) async {
     await _pump(t, 'SPL017', dev: true);
     await t.ensureVisible(find.byKey(const Key('spell-roll-heal')));

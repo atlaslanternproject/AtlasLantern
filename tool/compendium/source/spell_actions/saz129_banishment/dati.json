@@ -1,0 +1,16 @@
+{
+ "id": "SAZ129",
+ "slug": "spell_action.banishment",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL189",
+  "batch": 4,
+  "save": "AST006",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL189"
+ ]
+}

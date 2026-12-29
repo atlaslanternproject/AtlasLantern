@@ -19,7 +19,8 @@ List<String> spellActionProblems(Map<String, Object?> d) {
   if (d['cantrip'] != null && !['dice', 'count'].contains(d['cantrip'])) p.add('cantrip sconosciuto');
   if (d['trigger'] != null && !spellTriggers.contains(d['trigger'])) p.add('trigger sconosciuto');
   final rolls = d['rolls'];
-  if (rolls is! List || rolls.isEmpty) return p..add('rolls mancante');
+  // 29/12/2026: senza dadi va bene solo se c'è il tiro per colpire o il tiro salvezza.
+  if (rolls is! List || (rolls.isEmpty && d['attack'] == null && d['save'] == null)) return p..add('rolls mancante');
   for (final r in rolls) {
     if (r is! Map) {
       p.add('roll non valido');
@@ -28,8 +29,13 @@ List<String> spellActionProblems(Map<String, Object?> d) {
     if (SpellDice.parse(r['dice']) == null) p.add('dadi "${r['dice']}" non validi');
     final kind = SpellRollKind.values.where((k) => k.name == r['kind']).firstOrNull;
     if (kind == null) p.add('kind sconosciuto');
-    if (kind == SpellRollKind.damage && Dmg.byCode(r['damage'] as String?) == null) p.add('tipo di danno mancante');
-    if (kind != SpellRollKind.damage && r['damage'] != null) p.add('tipo di danno solo per i danni');
+    final options = r['damageOptions'];
+    if (options != null && (options is! List || options.length < 2 || options.any((c) => Dmg.byCode('$c') == null))) {
+      p.add('damageOptions non valido');
+    }
+    if (options != null && r['damage'] != null) p.add('damage o damageOptions, non tutti e due');
+    if (kind == SpellRollKind.damage && options == null && Dmg.byCode(r['damage'] as String?) == null) p.add('tipo di danno mancante');
+    if (kind != SpellRollKind.damage && (r['damage'] != null || options != null)) p.add('tipo di danno solo per i danni');
     if (r['onHit'] == true && kind != SpellRollKind.damage) p.add('onHit solo per i danni');
     if (r['onHit'] == true && d['attack'] != null) p.add('onHit non serve: l\'incantesimo ha già il tiro per colpire');
   }

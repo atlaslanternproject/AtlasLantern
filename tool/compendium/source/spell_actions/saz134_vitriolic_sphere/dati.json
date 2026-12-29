@@ -1,0 +1,36 @@
+{
+ "id": "SAZ134",
+ "slug": "spell_action.vitriolic_sphere",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL216",
+  "batch": 4,
+  "save": "AST002",
+  "onSave": "half",
+  "upcast": {
+   "from": 4,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "2d4"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "10d4",
+    "kind": "damage",
+    "damage": "DMG001"
+   },
+   {
+    "dice": "5d4",
+    "kind": "damage",
+    "damage": "DMG001"
+   }
+  ]
+ },
+ "links": [
+  "SPL216"
+ ]
+}

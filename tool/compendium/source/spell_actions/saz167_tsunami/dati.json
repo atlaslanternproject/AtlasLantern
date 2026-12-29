@@ -1,0 +1,22 @@
+{
+ "id": "SAZ167",
+ "slug": "spell_action.tsunami",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL340",
+  "batch": 4,
+  "save": "AST001",
+  "onSave": "half",
+  "rolls": [
+   {
+    "dice": "6d10",
+    "kind": "damage",
+    "damage": "DMG002"
+   }
+  ]
+ },
+ "links": [
+  "SPL340"
+ ]
+}

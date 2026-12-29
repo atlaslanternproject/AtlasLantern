@@ -1,0 +1,16 @@
+{
+ "id": "SAZ122",
+ "slug": "spell_action.sleet_storm",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL175",
+  "batch": 4,
+  "save": "AST002",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL175"
+ ]
+}

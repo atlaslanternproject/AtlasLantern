@@ -1,0 +1,21 @@
+{
+ "id": "SAZ085",
+ "slug": "spell_action.bane",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL003",
+  "batch": 4,
+  "save": "AST006",
+  "onSave": "none",
+  "rolls": [
+   {
+    "dice": "1d4",
+    "kind": "penalty"
+   }
+  ]
+ },
+ "links": [
+  "SPL003"
+ ]
+}

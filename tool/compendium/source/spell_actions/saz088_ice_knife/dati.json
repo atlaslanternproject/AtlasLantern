@@ -1,0 +1,35 @@
+{
+ "id": "SAZ088",
+ "slug": "spell_action.ice_knife",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL013",
+  "batch": 4,
+  "attack": "ranged",
+  "upcast": {
+   "from": 1,
+   "add": [
+    {
+     "roll": 1,
+     "dice": "1d6"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "1d10",
+    "kind": "damage",
+    "damage": "DMG008"
+   },
+   {
+    "dice": "2d6",
+    "kind": "damage",
+    "damage": "DMG003"
+   }
+  ]
+ },
+ "links": [
+  "SPL013"
+ ]
+}

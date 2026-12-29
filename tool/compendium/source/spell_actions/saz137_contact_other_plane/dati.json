@@ -1,0 +1,22 @@
+{
+ "id": "SAZ137",
+ "slug": "spell_action.contact_other_plane",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL231",
+  "batch": 4,
+  "save": "AST004",
+  "onSave": "none",
+  "rolls": [
+   {
+    "dice": "6d6",
+    "kind": "damage",
+    "damage": "DMG010"
+   }
+  ]
+ },
+ "links": [
+  "SPL231"
+ ]
+}

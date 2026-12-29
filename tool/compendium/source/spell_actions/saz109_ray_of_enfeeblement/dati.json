@@ -1,0 +1,21 @@
+{
+ "id": "SAZ109",
+ "slug": "spell_action.ray_of_enfeeblement",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL106",
+  "batch": 4,
+  "save": "AST003",
+  "onSave": "none",
+  "rolls": [
+   {
+    "dice": "1d8",
+    "kind": "penalty"
+   }
+  ]
+ },
+ "links": [
+  "SPL106"
+ ]
+}

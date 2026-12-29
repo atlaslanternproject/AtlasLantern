@@ -8290,6 +8290,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This category uses only content from the group\'s private pack, so it appears only to people who are signed in and on the group list, once the pack has been downloaded (you need a connection the first time). Guests and other accounts don\'t see the category.'**
   String get faqA73;
+
+  /// No description provided for @spellKindDamageChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'of the chosen type ({types})'**
+  String spellKindDamageChoice(String types);
+
+  /// No description provided for @spellKindDamageChoiceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage of the chosen type'**
+  String get spellKindDamageChoiceShort;
+
+  /// No description provided for @spellKindBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'to add to the roll'**
+  String get spellKindBonus;
+
+  /// No description provided for @spellKindPenalty.
+  ///
+  /// In en, this message translates to:
+  /// **'to subtract from the roll'**
+  String get spellKindPenalty;
+
+  /// No description provided for @spellRollBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll the die'**
+  String get spellRollBonus;
+
+  /// No description provided for @spellRollNoDice.
+  ///
+  /// In en, this message translates to:
+  /// **'No dice to roll: the target makes its roll, the GM decides.'**
+  String get spellRollNoDice;
+
+  /// No description provided for @faqQ74.
+  ///
+  /// In en, this message translates to:
+  /// **'Why does a spell say \"No dice to roll\"?'**
+  String get faqQ74;
+
+  /// No description provided for @faqA74.
+  ///
+  /// In en, this message translates to:
+  /// **'That spell only calls for a saving throw or an attack roll, with no damage or healing: the card says which roll is needed, the target makes it and the GM decides the effect by reading the description. Buttons appear only when there is really something to roll.'**
+  String get faqA74;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

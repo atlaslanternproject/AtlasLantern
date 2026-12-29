@@ -21,9 +21,24 @@ String codeName(WidgetRef ref, String code, String lang) =>
 
 /// Che cosa tira un pezzo: tipo di danno, cura o PF temporanei.
 String rollKindName(AppLocalizations l10n, WidgetRef ref, SpellRollSpec spec, String lang) => switch (spec.kind) {
-      SpellRollKind.damage => codeName(ref, spec.damage!.code, lang),
+      // 29/12/2026: tipo a scelta → "del tipo scelto (Acido / Freddo …)".
+      SpellRollKind.damage => spec.damage == null
+          ? l10n.spellKindDamageChoice(spec.damageOptions.map((d) => codeName(ref, d.code, lang)).join(' / '))
+          : codeName(ref, spec.damage!.code, lang),
       SpellRollKind.heal => l10n.spellKindHeal,
       SpellRollKind.tempHp => l10n.spellKindTempHp,
+      SpellRollKind.bonus => l10n.spellKindBonus,
+      SpellRollKind.penalty => l10n.spellKindPenalty,
+    };
+
+/// Nome di una riga dei totali (chiave di SpellRollResult.totals).
+String _totalName(AppLocalizations l10n, WidgetRef ref, String key, String lang) => switch (key) {
+      final k when k.startsWith('DMG') => codeName(ref, k, lang),
+      'choice' => l10n.spellKindDamageChoiceShort,
+      'heal' => l10n.spellKindHeal,
+      'bonus' => l10n.spellKindBonus,
+      'penalty' => l10n.spellKindPenalty,
+      _ => l10n.spellKindTempHp,
     };
 
 /// "3 + 5 + 1 + 2 mod." (il meno tipografico per i modificatori negativi). Dadi veri
@@ -57,7 +72,7 @@ Future<void> showSpellRollResult(BuildContext context, WidgetRef ref, SpellActio
   if (totals.length > 1 || instances > 1) {
     lines.add(const SizedBox(height: AtlasSpacing.sm));
     for (final MapEntry(:key, :value) in totals.entries) {
-      final name = key.startsWith('DMG') ? codeName(ref, key, lang) : (key == 'heal' ? l10n.spellKindHeal : l10n.spellKindTempHp);
+      final name = _totalName(l10n, ref, key, lang);
       lines.add(Text('$name: $value', style: body));
     }
   }

@@ -1,0 +1,30 @@
+{
+ "id": "SAZ083",
+ "slug": "spell_action.sorcerous_burst",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "CAN031",
+  "batch": 4,
+  "attack": "ranged",
+  "cantrip": "dice",
+  "rolls": [
+   {
+    "dice": "1d8",
+    "kind": "damage",
+    "damageOptions": [
+     "DMG001",
+     "DMG003",
+     "DMG004",
+     "DMG006",
+     "DMG009",
+     "DMG010",
+     "DMG013"
+    ]
+   }
+  ]
+ },
+ "links": [
+  "CAN031"
+ ]
+}

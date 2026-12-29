@@ -1,0 +1,36 @@
+{
+ "id": "SAZ140",
+ "slug": "spell_action.conjure_elemental",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL237",
+  "batch": 4,
+  "save": "AST002",
+  "onSave": "none",
+  "upcast": {
+   "from": 5,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "8d8",
+    "kind": "damage",
+    "damageOptions": [
+     "DMG006",
+     "DMG013",
+     "DMG004",
+     "DMG003"
+    ]
+   }
+  ]
+ },
+ "links": [
+  "SPL237"
+ ]
+}

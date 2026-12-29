@@ -1,0 +1,16 @@
+{
+ "id": "SAZ106",
+ "slug": "spell_action.detect_thoughts",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL088",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL088"
+ ]
+}

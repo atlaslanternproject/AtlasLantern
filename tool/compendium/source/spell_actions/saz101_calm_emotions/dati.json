@@ -1,0 +1,16 @@
+{
+ "id": "SAZ101",
+ "slug": "spell_action.calm_emotions",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL076",
+  "batch": 4,
+  "save": "AST006",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL076"
+ ]
+}

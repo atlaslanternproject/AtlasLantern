@@ -1,0 +1,16 @@
+{
+ "id": "SAZ158",
+ "slug": "spell_action.forcecage",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL307",
+  "batch": 4,
+  "save": "AST006",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL307"
+ ]
+}

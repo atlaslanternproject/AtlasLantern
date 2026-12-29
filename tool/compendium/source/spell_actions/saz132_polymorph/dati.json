@@ -1,0 +1,16 @@
+{
+ "id": "SAZ132",
+ "slug": "spell_action.polymorph",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL201",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL201"
+ ]
+}

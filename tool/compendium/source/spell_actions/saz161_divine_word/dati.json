@@ -1,0 +1,16 @@
+{
+ "id": "SAZ161",
+ "slug": "spell_action.divine_word",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL313",
+  "batch": 4,
+  "save": "AST006",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL313"
+ ]
+}

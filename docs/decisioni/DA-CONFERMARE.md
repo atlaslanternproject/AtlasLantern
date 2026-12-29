@@ -891,3 +891,29 @@ Nel repository solo funzioni generiche e voci finte nei test; voci, nomi, mappe 
 6. **Talenti, specie, sottoclassi private**: aggiunte le righe "addestramento nelle armature", "solo una caratteristica senza competenza nei tiri salvezza", resistenze in elenco, "una forma a scelta tra N", "un terzo di incantatore". La tabella dentro gli effetti di un talento si legge dal testo: nessuna riga in più.
 7. **Dati di tiro (SAZ501+) dei 52 incantesimi privati**: rimandati alla Parte 6, insieme agli altri incantesimi; arrivano con il pacchetto della pubblicazione D.
 8. **Note già presenti** (prima di questa tappa): il nome della specie SPC001 compare in `docs/audit/ICONE.md`, in questo file e in un commento di `pack_validator.dart`. Non toccati: da decidere se toglierlo.
+
+### 57. Compendio al 100%, Parte 6: incantesimi che si tirano (29/12/2026, v0.116.0) — DA CONFERMARE
+Conto: **339 su 339** (171 incantesimi con dati di tiro SAZ001–171, 168 con il motivo in `assets/compendium/checks/spell_roll_reasons.json`: noRoll 150, table 5, weapon 3, creature 3, flat 3, special 3, choice 1). Privati: **52 su 52** (SAZ501–533 e 19 motivi, solo nel pacchetto privato; tutti **da approvare**, i dubbi sono in `risorse/compendio_privato/spell_roll_reasons_privati.json`).
+1. **Schema esteso** senza cambiare gli 80 già approvati: tiri "bonus"/"penalty" (dado da sommare o sottrarre: Benedizione, Anatema, Guida, Resistenza, Raggio di indebolimento); `damageOptions` (tipo di danno a scelta); `rolls` vuoto se c'è il tiro per colpire o il tiro salvezza (es. Blocca persone: la carta dice il tiro salvezza e "niente dadi da tirare").
+2. **74 dati nuovi approvati** dopo il confronto con il testo SRD (lotto 4). **17 da approvare**, perché il pulsante non copre tutto il testo:
+   - SAZ082 (CAN024): Resistenza: 1d4 da togliere ai danni subiti, segnato come "da sottrarre al tiro".
+   - SAZ088 (SPL013): Coltello di ghiaccio: con un critico l'app raddoppia anche i 2d6 da freddo (che invece vengono dal tiro salvezza di Destrezza).
+   - SAZ105 (SPL086): Freccia acida: i 2d4 arrivano alla fine del turno dopo; con un critico l'app raddoppia anche quelli.
+   - SAZ107 (SPL089): Ingrandire/Ridurre: il +1d4 / −1d4 ai danni delle armi non ha un pulsante (si aggiunge al tiro dell'arma).
+   - SAZ118 (SPL154): Invocare il fulmine: con la tempesta già in corso i danni aumentano di 1d10 (nel testo, non nel pulsante).
+   - SAZ126 (SPL185): Confusione: la tabella 1d10 del comportamento resta nel testo.
+   - SAZ131 (SPL194): Guardiano della fede: 20 danni radiosi fissi (niente dadi): il pulsante non c'è.
+   - SAZ134 (SPL216): Sfera vetriolica: i 5d4 della fine del turno dopo valgono solo con il tiro salvezza fallito; l'app li tira insieme.
+   - SAZ137 (SPL231): Contattare un altro piano: il tiro salvezza è di chi lancia, con CD 15 fissa.
+   - SAZ140 (SPL237): Evoca elementale: 8d8 al primo tiro fallito, 4d8 nei turni dopo (nel testo); con il testo italiano corretto "superiore al 5º".
+   - SAZ142 (SPL244): Mano arcana: solo il Pugno serrato ha il pulsante; la Mano stritolatrice (4d6 + modificatore) resta nel testo.
+   - SAZ148 (SPL271): Banchetto degli eroi: 2d10 aumentano anche i punti ferita massimi; l'app lo chiama "cura".
+   - SAZ153 (SPL290): Muro di ghiaccio: i 5d6 dell'aria gelida (Costituzione) restano nel testo.
+   - SAZ154 (SPL291): Muro di spine: i 7d8 taglienti di chi entra nel muro restano nel testo.
+   - SAZ160 (SPL311): Palla di fuoco ritardata: +1d6 per ogni turno di attesa (nel testo).
+   - SAZ166 (SPL339): Terremoto: i 12d6 contundenti dei crolli restano nel testo.
+   - SAZ171 (SPL356): Tempesta di vendetta: solo il primo round ha il pulsante; gli altri round restano nel testo.
+3. **SPL237 Evoca elementale**: corretto "superiore al 4º" → "superiore al 5º" negli slot superiori (correzione approvata da Yato; la voce resta approvata).
+4. **Errata italiana** (Comprensione dei linguaggi, Confusione, Crescita di spine, Evoca elementale, Evoca elementali minori, Evoca folletto, Carne in pietra, Parola del potere stordire): confronto automatico con l'SRD 5.2.1 inglese: **dadi uguali in tutti e 8**, numeri uguali a parte la conversione piedi → metri. Il confronto parola per parola con l'errata richiede il testo dell'errata, che non è nel repository: **DA VERIFICARE** da Yato. Nessun testo cambiato.
+5. **Critico**: con un tiro per colpire l'app raddoppia i dadi di tutti i tiri di danno dell'incantesimo (anche quelli che non vengono dal colpo: Coltello di ghiaccio, Freccia acida). Da decidere se separarli.
+6. **FAQ 60** dice che un incantesimo con "un tipo di danno a scelta" resta solo testo: da oggi non è più così. Non l'ho cambiata (testo approvato); proposta: togliere l'esempio.

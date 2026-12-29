@@ -1,0 +1,16 @@
+{
+ "id": "SAZ147",
+ "slug": "spell_action.telekinesis",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL265",
+  "batch": 4,
+  "save": "AST001",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL265"
+ ]
+}

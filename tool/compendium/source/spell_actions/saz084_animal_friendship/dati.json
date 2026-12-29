@@ -1,0 +1,16 @@
+{
+ "id": "SAZ084",
+ "slug": "spell_action.animal_friendship",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL002",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL002"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "id": "SAZ150",
+ "slug": "spell_action.irresistible_dance",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL280",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL280"
+ ]
+}

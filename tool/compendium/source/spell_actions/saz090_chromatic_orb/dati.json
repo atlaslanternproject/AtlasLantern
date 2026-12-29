@@ -1,0 +1,37 @@
+{
+ "id": "SAZ090",
+ "slug": "spell_action.chromatic_orb",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL025",
+  "batch": 4,
+  "attack": "ranged",
+  "upcast": {
+   "from": 1,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "3d8",
+    "kind": "damage",
+    "damageOptions": [
+     "DMG001",
+     "DMG003",
+     "DMG004",
+     "DMG006",
+     "DMG009",
+     "DMG013"
+    ]
+   }
+  ]
+ },
+ "links": [
+  "SPL025"
+ ]
+}

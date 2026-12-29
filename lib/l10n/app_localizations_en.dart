@@ -5292,4 +5292,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA73 => 'This category uses only content from the group\'s private pack, so it appears only to people who are signed in and on the group list, once the pack has been downloaded (you need a connection the first time). Guests and other accounts don\'t see the category.';
+
+  @override
+  String spellKindDamageChoice(String types) {
+    return 'of the chosen type ($types)';
+  }
+
+  @override
+  String get spellKindDamageChoiceShort => 'Damage of the chosen type';
+
+  @override
+  String get spellKindBonus => 'to add to the roll';
+
+  @override
+  String get spellKindPenalty => 'to subtract from the roll';
+
+  @override
+  String get spellRollBonus => 'Roll the die';
+
+  @override
+  String get spellRollNoDice => 'No dice to roll: the target makes its roll, the GM decides.';
+
+  @override
+  String get faqQ74 => 'Why does a spell say \"No dice to roll\"?';
+
+  @override
+  String get faqA74 => 'That spell only calls for a saving throw or an attack roll, with no damage or healing: the card says which roll is needed, the target makes it and the GM decides the effect by reading the description. Buttons appear only when there is really something to roll.';
 }

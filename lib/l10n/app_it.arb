@@ -1378,5 +1378,13 @@
   "compSubclassCasting": "Incantesimi",
   "compSubclassCastingKind": "{kind, select, third{un terzo di incantatore, con {ability}} other{con {ability}}}",
   "faqQ73": "Perché non vedo la categoria Multiverso?",
-  "faqA73": "Questa categoria usa solo contenuti del pacchetto privato del gruppo, quindi compare solo a chi ha fatto l'accesso ed è nella lista del gruppo, dopo che il pacchetto è stato scaricato (serve la connessione la prima volta). Per gli ospiti e per gli altri account la categoria non c'è."
+  "faqA73": "Questa categoria usa solo contenuti del pacchetto privato del gruppo, quindi compare solo a chi ha fatto l'accesso ed è nella lista del gruppo, dopo che il pacchetto è stato scaricato (serve la connessione la prima volta). Per gli ospiti e per gli altri account la categoria non c'è.",
+  "spellKindDamageChoice": "del tipo scelto ({types})",
+  "spellKindDamageChoiceShort": "Danni del tipo scelto",
+  "spellKindBonus": "da sommare al tiro",
+  "spellKindPenalty": "da sottrarre al tiro",
+  "spellRollBonus": "Tira il dado",
+  "spellRollNoDice": "Niente dadi da tirare: il bersaglio fa il suo tiro, il DM decide.",
+  "faqQ74": "Perché un incantesimo dice \"Niente dadi da tirare\"?",
+  "faqA74": "Quell'incantesimo chiede solo un tiro salvezza o un tiro per colpire, senza danni né cure: la carta dice quale tiro serve, il bersaglio lo fa e il DM decide l'effetto leggendo la descrizione. I pulsanti compaiono solo quando c'è davvero qualcosa da tirare."
 }

@@ -1,0 +1,16 @@
+{
+ "id": "SAZ145",
+ "slug": "spell_action.scrying",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL262",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL262"
+ ]
+}

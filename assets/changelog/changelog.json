@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.116.0",
+      "date": "2026-12-29",
+      "it": [
+        "Incantesimi: altri 91 hanno i dati di tiro (in tutto 171). Ora la carta mostra anche il tiro salvezza o il tiro per colpire quando non ci sono dadi, il pulsante \"Tira il dado\" per i dadi da sommare o sottrarre (Benedizione, Anatema, Guida) e i danni di un tipo a scelta (Globo cromatico, Soffio del drago).",
+        "Ogni incantesimo senza dati di tiro ha il suo motivo (niente da tirare, tabella, arma, creatura…): il conto torna a 339 su 339.",
+        "Evoca elementale: corretto lo slot superiore (\"superiore al 5º\")."
+      ],
+      "en": [
+        "Spells: 91 more have roll data (171 in all). The card now also shows the saving throw or attack roll when there are no dice, a \"Roll the die\" button for dice to add or subtract (Bless, Bane, Guidance) and damage of a chosen type (Chromatic Orb, Dragon's Breath).",
+        "Every spell without roll data has its reason (nothing to roll, table, weapon, creature…): the count is 339 out of 339.",
+        "Conjure Elemental: fixed the higher-level slot (Italian text)."
+      ]
+    },
+    {
       "version": "0.115.1",
       "date": "2026-12-29",
       "it": [

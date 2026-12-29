@@ -1,0 +1,16 @@
+{
+ "id": "SAZ087",
+ "slug": "spell_action.charm_person",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL011",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL011"
+ ]
+}

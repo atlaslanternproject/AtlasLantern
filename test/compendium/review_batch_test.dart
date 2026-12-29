@@ -31,12 +31,15 @@ void main() {
   final all = data.byId.values.toList();
 
   test('lotti: campione 1, poi 2 e 3 da circa 30; il filtro tiene solo il lotto scelto', () {
-    expect(spellActionBatches(all), [1, 2, 3]);
+    // 29/12/2026 (Parte 6): lotto 4 = 91 dati nuovi (SAZ081-171).
+    expect(spellActionBatches(all), [1, 2, 3, 4]);
     int n(int b) => all.where((e) => matchesBatch(e, {b})).length;
-    expect([n(1), n(2), n(3)], [10, 35, 35]);
+    expect([n(1), n(2), n(3), n(4)], [10, 35, 35, 91]);
     expect(all.where((e) => matchesBatch(e, const {})).length, all.length, reason: 'nessun lotto scelto = tutto');
     expect(all.where((e) => e.type == 'spell' && matchesBatch(e, {1})), isEmpty);
-    expect(all.where((e) => e.type == 'spell_action').every((e) => e.isApproved), isTrue, reason: 'approvati il 24/12/2026');
+    expect(all.where((e) => e.type == 'spell_action' && matchesBatch(e, {1, 2, 3})).every((e) => e.isApproved), isTrue, reason: 'approvati il 24/12/2026');
+    // Lotto 4: 17 restano da approvare (dubbi in DA-CONFERMARE 57).
+    expect(all.where((e) => e.type == 'spell_action' && matchesBatch(e, {4}) && !e.isApproved).length, 17);
   });
 
   testWidgets('scheda di revisione SAZ: dati in parole + testo dell\'incantesimo', (t) async {

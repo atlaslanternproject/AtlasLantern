@@ -1,0 +1,16 @@
+{
+ "id": "SAZ104",
+ "slug": "spell_action.gust_of_wind",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL084",
+  "batch": 4,
+  "save": "AST001",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL084"
+ ]
+}

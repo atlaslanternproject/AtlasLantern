@@ -1,0 +1,16 @@
+{
+ "id": "SAZ131",
+ "slug": "spell_action.guardian_of_faith",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL194",
+  "batch": 4,
+  "save": "AST002",
+  "onSave": "half",
+  "rolls": []
+ },
+ "links": [
+  "SPL194"
+ ]
+}

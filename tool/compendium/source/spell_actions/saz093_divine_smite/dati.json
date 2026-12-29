@@ -1,0 +1,30 @@
+{
+ "id": "SAZ093",
+ "slug": "spell_action.divine_smite",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL044",
+  "batch": 4,
+  "upcast": {
+   "from": 1,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "2d8",
+    "kind": "damage",
+    "damage": "DMG011",
+    "onHit": true
+   }
+  ]
+ },
+ "links": [
+  "SPL044"
+ ]
+}

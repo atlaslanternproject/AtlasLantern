@@ -1,0 +1,16 @@
+{
+ "id": "SAZ162",
+ "slug": "spell_action.antipathy_sympathy",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL324",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL324"
+ ]
+}

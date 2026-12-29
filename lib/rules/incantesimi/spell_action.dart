@@ -8,7 +8,8 @@
 //   attack  "melee" | "ranged"            tiro per colpire (critico ammesso)
 //   save    "AST002"   caratteristica del tiro salvezza del bersaglio
 //   onSave  "half" | "none"               cosa succede se il tiro salvezza riesce
-//   rolls   [{dice: "2d4+4", kind: "damage"|"heal"|"tempHp", damage: "DMG004",
+//   rolls   [{dice: "2d4+4", kind: "damage"|"heal"|"tempHp"|"bonus"|"penalty", damage: "DMG004",
+//             damageOptions: ["DMG001", …] (29/12/2026: tipo di danno a scelta, al posto di damage),
 //             addMod: true (somma il modificatore da incantatore), perTurn: true (lo stesso
 //             tiro si rifà nei turni successivi: danno o cura, non solo il tiro salvezza),
 //             onHit: true (danni aggiunti al colpo di un attacco con tiro per colpire:
@@ -19,7 +20,11 @@
 //   trigger "hp_over_100" | "teleport_blocked" | "stone_broken" | "against_command" |
 //           "wakes_after_failed_save"   i danni si tirano solo
 //           in quel caso: una frase accanto al pulsante lo dice (vedi [spellTriggers])
-// Se un incantesimo non rientra nello schema resta solo testo (nessuna voce SAZ).
+//   29/12/2026 (Parte 6): "bonus"/"penalty" = dado che il bersaglio somma o sottrae a un tiro
+//   (Benedizione, Anatema, Guida); rolls può essere VUOTO se c'è attack o save (solo il tiro
+//   per colpire o il tiro salvezza, niente dadi da tirare: es. Blocca persone).
+// Se un incantesimo non rientra nello schema resta solo testo: il motivo è in
+// assets/compendium/checks/spell_roll_reasons.json (spell_roll_reasons.dart).
 // Test: test/rules/incantesimi/spell_action_test.dart. Solo Dart puro.
 import '../caratteristiche/ast.dart';
 import '../danni/dmg.dart';
@@ -32,7 +37,7 @@ const String spellActionType = 'spell_action';
 
 enum SpellAttack { melee, ranged }
 
-enum SpellRollKind { damage, heal, tempHp }
+enum SpellRollKind { damage, heal, tempHp, bonus, penalty }
 
 /// Casi in cui i danni si tirano solo a una condizione (testo IT/EN: spellTrigger…).
 const List<String> spellTriggers = ['hp_over_100', 'teleport_blocked', 'stone_broken', 'against_command', 'wakes_after_failed_save'];
@@ -58,11 +63,14 @@ class SpellDice {
 }
 
 class SpellRollSpec {
-  const SpellRollSpec({required this.dice, required this.kind, this.damage, this.addMod = false, this.perTurn = false, this.onHit = false});
+  const SpellRollSpec({required this.dice, required this.kind, this.damage, this.damageOptions = const [], this.addMod = false, this.perTurn = false, this.onHit = false});
 
   final SpellDice dice;
   final SpellRollKind kind;
   final Dmg? damage;
+
+  /// Tipi di danno tra cui scegliere (29/12/2026); vuoto se il tipo è uno solo ([damage]).
+  final List<Dmg> damageOptions;
   final bool addMod;
   final bool perTurn;
   final bool onHit;
@@ -139,6 +147,7 @@ class SpellAction {
             dice: SpellDice.parse((r as Map)['dice'])!,
             kind: SpellRollKind.values.byName(r['kind'] as String),
             damage: Dmg.byCode(r['damage'] as String?),
+            damageOptions: [for (final c in (r['damageOptions'] as List?) ?? const []) Dmg.byCode('$c')!],
             addMod: r['addMod'] == true,
             perTurn: r['perTurn'] == true,
             onHit: r['onHit'] == true,

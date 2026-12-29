@@ -1,0 +1,16 @@
+{
+ "id": "SAZ138",
+ "slug": "spell_action.dispel_evil_and_good",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL235",
+  "batch": 4,
+  "save": "AST006",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL235"
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "SAZ117",
+ "slug": "spell_action.spirit_guardians",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL150",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "half",
+  "upcast": {
+   "from": 3,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "3d8",
+    "kind": "damage",
+    "damageOptions": [
+     "DMG011",
+     "DMG007"
+    ],
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL150"
+ ]
+}

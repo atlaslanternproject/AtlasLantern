@@ -5300,4 +5300,30 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA73 => 'Questa categoria usa solo contenuti del pacchetto privato del gruppo, quindi compare solo a chi ha fatto l\'accesso ed è nella lista del gruppo, dopo che il pacchetto è stato scaricato (serve la connessione la prima volta). Per gli ospiti e per gli altri account la categoria non c\'è.';
+
+  @override
+  String spellKindDamageChoice(String types) {
+    return 'del tipo scelto ($types)';
+  }
+
+  @override
+  String get spellKindDamageChoiceShort => 'Danni del tipo scelto';
+
+  @override
+  String get spellKindBonus => 'da sommare al tiro';
+
+  @override
+  String get spellKindPenalty => 'da sottrarre al tiro';
+
+  @override
+  String get spellRollBonus => 'Tira il dado';
+
+  @override
+  String get spellRollNoDice => 'Niente dadi da tirare: il bersaglio fa il suo tiro, il DM decide.';
+
+  @override
+  String get faqQ74 => 'Perché un incantesimo dice \"Niente dadi da tirare\"?';
+
+  @override
+  String get faqA74 => 'Quell\'incantesimo chiede solo un tiro salvezza o un tiro per colpire, senza danni né cure: la carta dice quale tiro serve, il bersaglio lo fa e il DM decide l\'effetto leggendo la descrizione. I pulsanti compaiono solo quando c\'è davvero qualcosa da tirare.';
 }

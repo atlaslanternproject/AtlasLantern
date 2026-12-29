@@ -1,0 +1,16 @@
+{
+ "id": "SAZ159",
+ "slug": "spell_action.reverse_gravity",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL309",
+  "batch": 4,
+  "save": "AST002",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL309"
+ ]
+}

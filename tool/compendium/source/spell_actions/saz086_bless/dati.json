@@ -1,0 +1,19 @@
+{
+ "id": "SAZ086",
+ "slug": "spell_action.bless",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL007",
+  "batch": 4,
+  "rolls": [
+   {
+    "dice": "1d4",
+    "kind": "bonus"
+   }
+  ]
+ },
+ "links": [
+  "SPL007"
+ ]
+}
