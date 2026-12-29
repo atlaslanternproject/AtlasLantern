@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Realizzare pozioni di guarigione",
+  "en": "Brewing Potions of Healing"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Se un personaggio ha competenza nella borsa da erborista, può creare una pozione di guarigione. A tal fine, è necessario utilizzare la borsa e 25 mo di materie prime nel corso di 1 giorno (8 ore di lavoro).",
+  "en": "A character who has proficiency with the Herbalism Kit can create a Potion of Healing. Doing so requires using that kit and 25 GP of raw material over the course of 1 day (8 hours of work)."
+ }
+}

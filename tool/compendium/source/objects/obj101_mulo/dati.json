@@ -1,0 +1,16 @@
+{
+ "id": "OBJ101",
+ "slug": "item.mule",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "mount",
+  "priceCp": 800,
+  "weightLb": 0,
+  "carryLb": 420,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG001"
+ },
+ "links": []
+}

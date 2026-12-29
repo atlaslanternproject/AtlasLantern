@@ -1,0 +1,24 @@
+{
+ "id": "OBJ117",
+ "slug": "item.warship",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "ship",
+  "priceCp": 2500000,
+  "weightLb": 0,
+  "speedMph": 2.5,
+  "crew": 60,
+  "ac": 15,
+  "hp": 500,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG002",
+  "passengers": 60,
+  "cargoTons": 200,
+  "damageThreshold": 20
+ },
+ "links": [
+  "GLO045"
+ ]
+}

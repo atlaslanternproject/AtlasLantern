@@ -1,0 +1,15 @@
+{
+ "id": "OBJ109",
+ "slug": "item.exotic_saddle",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "vehicle",
+  "priceCp": 6000,
+  "weightLb": 40,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG002"
+ },
+ "links": []
+}

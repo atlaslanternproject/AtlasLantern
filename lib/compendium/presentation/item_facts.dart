@@ -4,12 +4,13 @@
 // luce intensa e fioca), usi, consumabile, sintonia, classi che lo usano come focus.
 // Usato da entry_facts.dart; il prezzo breve anche dalle carte (entry_labels.dart).
 // Prezzo, cambio e peso (priceWeightFacts) sono UNICI anche per strumenti, armi e
-// armature (equipment_facts.dart, 23/12/2026).
+// armature (equipment_facts.dart, 23/12/2026). Cavalcature e navi (29/12/2026): vehicle_facts.dart.
 import '../../features/settings/provider/regional_provider.dart';
 import '../../core/format/atlas_formats.dart';
 import '../../l10n/app_localizations.dart';
 import '../domain/compendium_entry.dart';
 import '../domain/item_price.dart';
+import 'vehicle_facts.dart';
 
 /// Prezzo come nel manuale, es. "25 mo", "5 ma", "1.000 mo".
 String itemPriceText(AppLocalizations l10n, int cp, String locale) {
@@ -52,6 +53,7 @@ List<(String, String)> itemFacts(AppLocalizations l10n, CompendiumEntry e, Atlas
     ...priceWeightFacts(l10n, e, f),
     if (d['quantity'] is num) (l10n.compItemQuantity, '${d['quantity']}'),
     if (d['capacityLb'] is num) (l10n.compItemCapacity, f.weight((d['capacityLb'] as num).toDouble())),
+    ...vehicleFacts(l10n, d, f),
     if (light != null) ...[
       (l10n.compDuration, _time(l10n, (light['minutes'] as num).toInt())),
       (

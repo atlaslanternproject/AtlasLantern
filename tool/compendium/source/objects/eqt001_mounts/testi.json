@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Cavalcature e altri animali",
+  "en": "Mounts and Other Animals"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. La tabella \"Cavalcature e altri animali\" indica la capacità di trasporto base di ogni animale. Vedi \"Mostri\" per le relative schede delle statistiche.\n\n**Cavalcature e altri animali**\n| **Oggetto** | **Capacità di trasporto** | **Costo** |\n| --- | --- | --- |\n| Cammello | 225 kg | 50 mo |\n| Cavallo da galoppo | 240 kg | 75 mo |\n| Cavallo da guerra | 270 kg | 400 mo |\n| Cavallo da tiro | 270 kg | 50 mo |\n| Elefante | 660 kg | 200 mo |\n| Mastino | 97,5 kg | 25 mo |\n| Mulo | 210 kg | 8 mo |\n| Pony | 112,5 kg | 30 mo |\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.\n\n**Bardatura.** La bardatura è una corazza progettata per le cavalcature. Ogni tipo di armatura nella tabella Armature in \"Equipaggiamento\" può essere acquistato come bardatura. Tuttavia, avrà quattro volte il suo costo normale e peserà il doppio.",
+  "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. The Mounts and Other Animals table shows each animal's carrying capacity. See \"Monsters\" for the animals' stat blocks.\n\n**Mounts and Other Animals**\n| **Item** | **Carrying Capacity** | **Cost** |\n| --- | --- | --- |\n| Camel | 450 lb. | 50 GP |\n| Elephant | 1,320 lb. | 200 GP |\n| Horse, Draft | 540 lb. | 50 GP |\n| Horse, Riding | 480 lb. | 75 GP |\n| Mastiff | 195 lb. | 25 GP |\n| Mule | 420 lb. | 8 GP |\n| Pony | 225 lb. | 30 GP |\n| Warhorse | 540 lb. | 400 GP |\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together.\n\n**Barding.** Barding is armor designed for a mount. Any type of armor on the Armor table in \"Equipment\" can be purchased as barding. The cost is four times the normal cost, and it weighs twice as much."
+ }
+}

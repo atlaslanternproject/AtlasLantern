@@ -17,6 +17,7 @@
 //   Suppliche/Metamagia, Sottoclassi, Incantesimi), con gli stessi testi; il riquadro dei dati è
 //   in entry_facts_card.dart (estratto da qui senza cambiarlo).
 // - 29/12/2026: un termine del GLOSSARIO mostra la sua definizione (glossary/glossary_view.dart).
+// - 29/12/2026: una tabella da tirare (Monili) ha il pulsante Tira (equipment/roll_table_section.dart).
 // Colori, spazi e caratteri dai token del tema.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -33,6 +34,7 @@ import 'entry_icon.dart';
 import '../domain/compendium_entry.dart';
 import 'entry_facts.dart' show EntryName;
 import 'entry_text.dart';
+import 'equipment/roll_table_section.dart';
 import 'spell/spell_roll_section.dart';
 
 /// Dimensione dell'icona nella scheda (se troppo grande: cambiare qui).
@@ -115,6 +117,7 @@ class EntryView extends ConsumerWidget {
         ]),
       ),
       if (e.type == 'spell') SpellRollSection(spell: e),
+      RollTableSection(entry: e),
       ],
     ]);
   }

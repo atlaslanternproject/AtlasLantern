@@ -1,0 +1,23 @@
+{
+ "id": "OBJ115",
+ "slug": "item.galley",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "ship",
+  "priceCp": 3000000,
+  "weightLb": 0,
+  "speedMph": 4,
+  "crew": 80,
+  "ac": 15,
+  "hp": 500,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG002",
+  "cargoTons": 150,
+  "damageThreshold": 20
+ },
+ "links": [
+  "GLO045"
+ ]
+}

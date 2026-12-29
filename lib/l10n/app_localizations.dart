@@ -2738,7 +2738,7 @@ abstract class AppLocalizations {
   /// No description provided for @compTypeName.
   ///
   /// In en, this message translates to:
-  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} feat{Feat} background{Background} spell_action{Roll data} species{Species} class{Class} subclass{Subclass} glossary{Glossary term} monster{Monster} plane{Plane} other{{type}}}'**
+  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} feat{Feat} background{Background} spell_action{Roll data} species{Species} class{Class} subclass{Subclass} glossary{Glossary term} equipment_table{Equipment table} monster{Monster} plane{Plane} other{{type}}}'**
   String compTypeName(String type);
 
   /// No description provided for @ruleAbilityName.
@@ -2774,7 +2774,7 @@ abstract class AppLocalizations {
   /// No description provided for @compItemCategory.
   ///
   /// In en, this message translates to:
-  /// **'{category, select, container{Container} light{Light and fire} consumable{Consumable} focus{Spellcasting focus} utility{Gear} camp{Clothes and camp} pack{Equipment pack} tool{Tool} weapon{Weapon} armor{Armor} other{Item}}'**
+  /// **'{category, select, container{Container} light{Light and fire} consumable{Consumable} focus{Spellcasting focus} utility{Gear} camp{Clothes and camp} pack{Equipment pack} mount{Mount} vehicle{Tack and vehicles} ship{Ship} tool{Tool} weapon{Weapon} armor{Armor} other{Item}}'**
   String compItemCategory(String category);
 
   /// No description provided for @compItemRarity.
@@ -7816,6 +7816,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It explains the rules term with the glossary definition (for example Saving Throw or Concentration). If the term has a full entry in the Library, you can open it from there. It works offline too. All terms are also in Library > Glossary.'**
   String get faqA70;
+
+  /// No description provided for @compItemCarry.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrying capacity'**
+  String get compItemCarry;
+
+  /// No description provided for @compShipSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get compShipSpeed;
+
+  /// No description provided for @compShipCrew.
+  ///
+  /// In en, this message translates to:
+  /// **'Crew'**
+  String get compShipCrew;
+
+  /// No description provided for @compShipPassengers.
+  ///
+  /// In en, this message translates to:
+  /// **'Passengers'**
+  String get compShipPassengers;
+
+  /// No description provided for @compShipCargo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cargo (tons)'**
+  String get compShipCargo;
+
+  /// No description provided for @compShipAc.
+  ///
+  /// In en, this message translates to:
+  /// **'Armor Class'**
+  String get compShipAc;
+
+  /// No description provided for @compShipHp.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit Points'**
+  String get compShipHp;
+
+  /// No description provided for @compShipThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage threshold'**
+  String get compShipThreshold;
+
+  /// No description provided for @compRollTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll on the table ({dice})'**
+  String compRollTable(String dice);
+
+  /// No description provided for @compRollTableResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Result: {n}'**
+  String compRollTableResult(int n);
+
+  /// No description provided for @compRollTableMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The table has no row {n}: please report it, it\'s a data error.'**
+  String compRollTableMissing(int n);
+
+  /// No description provided for @faqQ71.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I find out what living in town or crafting an item costs?'**
+  String get faqQ71;
+
+  /// No description provided for @faqA71.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Library > Items and look for the table you need: Lifestyle Expenses, Food, Drink, and Lodging, Hirelings, Spellcasting Services, Crafting Nonmagical Items, Brewing Potions of Healing or Scribing Spell Scrolls. Prices come from SRD 5.2.1; the DM always has the last word on what is available and at what price.'**
+  String get faqA71;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1,0 +1,24 @@
+{
+ "id": "OBJ118",
+ "slug": "item.longship",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "ship",
+  "priceCp": 1000000,
+  "weightLb": 0,
+  "speedMph": 3,
+  "crew": 40,
+  "ac": 15,
+  "hp": 300,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG002",
+  "passengers": 150,
+  "cargoTons": 10,
+  "damageThreshold": 15
+ },
+ "links": [
+  "GLO045"
+ ]
+}

@@ -4521,6 +4521,106 @@
     "it": "**Regola.** Puoi provare a riconoscere un incantesimo non istantaneo ancora attivo dai suoi effetti visibili: usi l'azione Studio e superi una prova di Intelligenza (Arcano) CD 15.\n\n**Esempio.** Un muro di fuoco blocca il corridoio: Studio, prova 16 → è Muro di fuoco.",
     "en": "**Rule.** You can try to identify a non-instantaneous spell that's still active by its observable effects: take the Study action and succeed on a DC 15 Intelligence (Arcana) check.\n\n**Example.** A wall of flame blocks the corridor: Study, roll 16 → it's Wall of Fire."
    }
+  },
+  {
+   "id": "REG141",
+   "slug": "rule.creare_oggetti",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Creare oggetti non magici",
+    "en": "Crafting Nonmagical Items"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "equipaggiamento",
+    "icon": "RGT010",
+    "page": 103,
+    "file": "reg141_creare_oggetti",
+    "test": "test/rules/equipaggiamento/reg141_creare_oggetti_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Per creare un oggetto non magico servono lo strumento richiesto (con la competenza), materie prime pari alla metà del costo d'acquisto (arrotondato per difetto) e un numero di giorni di 8 ore pari al costo in mo diviso 10 (arrotondando per eccesso). Chi lavora insieme divide il tempo per il numero di personaggi: di solito un solo aiutante, il DM può concederne di più. Una pozione di guarigione richiede la competenza nella borsa da erborista, 25 mo e 1 giorno.\n\n**Esempio.** Un'armatura a piastre costa 1.500 mo: servono 750 mo di materie prime e 150 giorni; con un aiutante, 75 giorni.",
+    "en": "**Rule.** To craft a nonmagical item you need the required tool (with proficiency), raw materials worth half the purchase cost (round down), and a number of 8-hour days equal to the cost in GP divided by 10 (round up). Characters working together divide the time by their number: normally only one assistant, though the GM might allow more. A Potion of Healing requires proficiency with the Herbalism Kit, 25 GP, and 1 day.\n\n**Example.** Plate Armor costs 1,500 GP: it needs 750 GP of raw materials and 150 days; with one assistant, 75 days."
+   }
+  },
+  {
+   "id": "REG142",
+   "slug": "rule.pergamene",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Trascrivere pergamene magiche",
+    "en": "Scribing Spell Scrolls"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "equipaggiamento",
+    "icon": "RGT010",
+    "page": 103,
+    "file": "reg142_pergamene",
+    "test": "test/rules/equipaggiamento/reg142_pergamene_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Trascrivere una pergamena richiede tempo e denaro secondo il livello dell'incantesimo: da 1 giorno e 15 mo per un trucchetto a 120 giorni e 50.000 mo per il 9° livello, con 8 ore di lavoro al giorno. Serve la competenza in Arcano o nelle scorte da calligrafo e l'incantesimo preparato ogni giorno di trascrizione.\n\n**Esempio.** Una pergamena di un incantesimo di 3° livello richiede 5 giorni e 150 mo.",
+    "en": "**Rule.** Scribing a scroll takes time and money based on the spell's level: from 1 day and 15 GP for a cantrip to 120 days and 50,000 GP for level 9, working 8 hours a day. You need proficiency in Arcana or with Calligrapher's Supplies and the spell prepared on each day of inscription.\n\n**Example.** A scroll of a level 3 spell takes 5 days and 150 GP."
+   }
+  },
+  {
+   "id": "REG143",
+   "slug": "rule.spese",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Spese: stile di vita, gregari e incantesimi a pagamento",
+    "en": "Expenses: Lifestyle, Hirelings, and Spellcasting"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "equipaggiamento",
+    "icon": "RGT010",
+    "page": 101,
+    "file": "reg143_spese",
+    "test": "test/rules/equipaggiamento/reg143_spese_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Lo stile di vita si paga a giorni: miserabile gratis, squallido 1 ma, povero 2 ma, modesto 1 mo, agiato 2 mo, ricco 4 mo, aristocratico 10 mo. Un gregario abile costa almeno 2 mo al giorno, uno inesperto 2 ma, un messaggero 2 mr ogni 1,5 km. Un incantesimo a pagamento costa secondo il livello (dai 30 mo di un trucchetto ai 100.000 mo del 9° livello), più le componenti costose; dal 3° livello non si trova in un villaggio e dal 6° solo in città.\n\n**Esempio.** Una settimana di stile modesto costa 7 mo; un incantesimo di 2° livello in un villaggio costa 200 mo.",
+    "en": "**Rule.** A lifestyle is paid per day: Wretched free, Squalid 1 SP, Poor 2 SP, Modest 1 GP, Comfortable 2 GP, Wealthy 4 GP, Aristocratic 10 GP. A skilled hireling costs at least 2 GP per day, an untrained one 2 SP, a messenger 2 CP per mile. A paid spell costs by level (from 30 GP for a cantrip to 100,000 GP for level 9), plus expensive components; from level 3 it can't be found in a village, and from level 6 only in a city.\n\n**Example.** A week of Modest lifestyle costs 7 GP; a level 2 spell in a village costs 200 GP."
+   }
+  },
+  {
+   "id": "REG144",
+   "slug": "rule.cavalcature_veicoli",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Cavalcature, bardature e navi",
+    "en": "Mounts, Barding, and Ships"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "equipaggiamento",
+    "icon": "RGT010",
+    "page": 100,
+    "file": "reg144_cavalcature_veicoli",
+    "test": "test/rules/equipaggiamento/reg144_cavalcature_veicoli_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Un animale che tira un veicolo sposta fino a cinque volte la sua capacità di trasporto, veicolo compreso; più animali sommano le capacità. La bardatura costa quattro volte l'armatura e pesa il doppio. Riparare 1 punto ferita di una nave ormeggiata richiede 1 giorno e 20 mo; in un cantiere navale tempo e costo si dimezzano. Con gli alloggi privati una nave porta un quinto dei passeggeri.\n\n**Esempio.** Due cavalli da tiro (270 kg ciascuno) tirano fino a 2.700 kg, carro compreso.",
+    "en": "**Rule.** An animal pulling a vehicle moves up to five times its carrying capacity, including the vehicle; multiple animals add their capacities together. Barding costs four times the armor and weighs twice as much. Repairing 1 Hit Point of a berthed ship takes 1 day and 20 GP; in a city shipyard the time and cost are halved. With private accommodations a ship carries one-fifth as many passengers.\n\n**Example.** Two Draft Horses (540 lb. each) pull up to 5,400 lb., wagon included."
+   }
   }
  ]
 }

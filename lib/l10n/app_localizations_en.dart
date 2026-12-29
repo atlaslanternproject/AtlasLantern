@@ -1445,6 +1445,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'class': 'Class',
         'subclass': 'Subclass',
         'glossary': 'Glossary term',
+        'equipment_table': 'Equipment table',
         'monster': 'Monster',
         'plane': 'Plane',
         'other': '$type',
@@ -1521,6 +1522,9 @@ class AppLocalizationsEn extends AppLocalizations {
         'utility': 'Gear',
         'camp': 'Clothes and camp',
         'pack': 'Equipment pack',
+        'mount': 'Mount',
+        'vehicle': 'Tack and vehicles',
+        'ship': 'Ship',
         'tool': 'Tool',
         'weapon': 'Weapon',
         'armor': 'Armor',
@@ -4943,4 +4947,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA70 => 'It explains the rules term with the glossary definition (for example Saving Throw or Concentration). If the term has a full entry in the Library, you can open it from there. It works offline too. All terms are also in Library > Glossary.';
+
+  @override
+  String get compItemCarry => 'Carrying capacity';
+
+  @override
+  String get compShipSpeed => 'Speed';
+
+  @override
+  String get compShipCrew => 'Crew';
+
+  @override
+  String get compShipPassengers => 'Passengers';
+
+  @override
+  String get compShipCargo => 'Cargo (tons)';
+
+  @override
+  String get compShipAc => 'Armor Class';
+
+  @override
+  String get compShipHp => 'Hit Points';
+
+  @override
+  String get compShipThreshold => 'Damage threshold';
+
+  @override
+  String compRollTable(String dice) {
+    return 'Roll on the table ($dice)';
+  }
+
+  @override
+  String compRollTableResult(int n) {
+    return 'Result: $n';
+  }
+
+  @override
+  String compRollTableMissing(int n) {
+    return 'The table has no row $n: please report it, it\'s a data error.';
+  }
+
+  @override
+  String get faqQ71 => 'How do I find out what living in town or crafting an item costs?';
+
+  @override
+  String get faqA71 => 'Open Library > Items and look for the table you need: Lifestyle Expenses, Food, Drink, and Lodging, Hirelings, Spellcasting Services, Crafting Nonmagical Items, Brewing Potions of Healing or Scribing Spell Scrolls. Prices come from SRD 5.2.1; the DM always has the last word on what is available and at what price.';
 }

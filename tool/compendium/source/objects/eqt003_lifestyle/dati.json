@@ -1,0 +1,22 @@
+{
+ "id": "EQT003",
+ "slug": "equipment_table.lifestyle",
+ "type": "equipment_table",
+ "source": "srd52",
+ "data": {
+  "icon": "EQG003",
+  "prices": {
+   "wretched": 0,
+   "squalid": 10,
+   "poor": 20,
+   "modest": 100,
+   "comfortable": 200,
+   "wealthy": 400,
+   "aristocratic": 1000
+  },
+  "per": "day"
+ },
+ "links": [
+  "REG143"
+ ]
+}

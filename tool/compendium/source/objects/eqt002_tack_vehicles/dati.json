@@ -1,0 +1,52 @@
+{
+ "id": "EQT002",
+ "slug": "equipment_table.tack_vehicles",
+ "type": "equipment_table",
+ "source": "srd52",
+ "data": {
+  "icon": "EQG002",
+  "prices": {
+   "chariot": 25000,
+   "cart": 1500,
+   "wagon": 3500,
+   "carriage": 10000,
+   "feed": 5,
+   "riding_saddle": 1000,
+   "exotic_saddle": 6000,
+   "military_saddle": 2000,
+   "sled": 2000,
+   "stabling": 50,
+   "airship": 4000000,
+   "galley": 3000000,
+   "keelboat": 300000,
+   "longship": 1000000,
+   "rowboat": 5000,
+   "sailing_ship": 1000000,
+   "warship": 2500000,
+   "hammock": 50,
+   "cabin": 200,
+   "shipRepairPerHp": 2000
+  }
+ },
+ "links": [
+  "OBJ103",
+  "OBJ104",
+  "OBJ105",
+  "OBJ106",
+  "OBJ107",
+  "OBJ108",
+  "OBJ109",
+  "OBJ110",
+  "OBJ111",
+  "OBJ112",
+  "OBJ113",
+  "OBJ114",
+  "OBJ115",
+  "OBJ116",
+  "OBJ117",
+  "OBJ118",
+  "GLO045",
+  "REG004",
+  "REG144"
+ ]
+}

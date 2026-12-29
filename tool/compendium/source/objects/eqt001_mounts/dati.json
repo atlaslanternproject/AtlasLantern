@@ -1,0 +1,30 @@
+{
+ "id": "EQT001",
+ "slug": "equipment_table.mounts",
+ "type": "equipment_table",
+ "source": "srd52",
+ "data": {
+  "icon": "EQG001",
+  "prices": {
+   "camel": 5000,
+   "riding_horse": 7500,
+   "warhorse": 40000,
+   "draft_horse": 5000,
+   "elephant": 20000,
+   "mastiff": 2500,
+   "mule": 800,
+   "pony": 3000
+  }
+ },
+ "links": [
+  "OBJ095",
+  "OBJ096",
+  "OBJ097",
+  "OBJ098",
+  "OBJ099",
+  "OBJ100",
+  "OBJ101",
+  "OBJ102",
+  "REG144"
+ ]
+}

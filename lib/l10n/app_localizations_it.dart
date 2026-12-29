@@ -1445,6 +1445,7 @@ class AppLocalizationsIt extends AppLocalizations {
         'class': 'Classe',
         'subclass': 'Sottoclasse',
         'glossary': 'Termine del glossario',
+        'equipment_table': 'Tabella dell\'equipaggiamento',
         'monster': 'Mostro',
         'plane': 'Piano',
         'other': '$type',
@@ -1521,6 +1522,9 @@ class AppLocalizationsIt extends AppLocalizations {
         'utility': 'Attrezzatura',
         'camp': 'Vestiti e campo',
         'pack': 'Dotazione',
+        'mount': 'Cavalcatura',
+        'vehicle': 'Finimenti e veicoli',
+        'ship': 'Nave',
         'tool': 'Strumento',
         'weapon': 'Arma',
         'armor': 'Armatura',
@@ -4951,4 +4955,49 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA70 => 'Spiega il termine di regola con la definizione del glossario (per esempio Tiro salvezza o Concentrazione). Se il termine ha una voce completa in Biblioteca, puoi aprirla da lì. Funziona anche senza rete. Tutti i termini sono anche in Biblioteca > Glossario.';
+
+  @override
+  String get compItemCarry => 'Capacità di trasporto';
+
+  @override
+  String get compShipSpeed => 'Velocità';
+
+  @override
+  String get compShipCrew => 'Equipaggio';
+
+  @override
+  String get compShipPassengers => 'Passeggeri';
+
+  @override
+  String get compShipCargo => 'Carico (tonnellate)';
+
+  @override
+  String get compShipAc => 'Classe Armatura';
+
+  @override
+  String get compShipHp => 'Punti ferita';
+
+  @override
+  String get compShipThreshold => 'Soglia di danno';
+
+  @override
+  String compRollTable(String dice) {
+    return 'Tira sulla tabella ($dice)';
+  }
+
+  @override
+  String compRollTableResult(int n) {
+    return 'Risultato: $n';
+  }
+
+  @override
+  String compRollTableMissing(int n) {
+    return 'Nella tabella non c\'è la riga $n: segnalalo, è un errore dei dati.';
+  }
+
+  @override
+  String get faqQ71 => 'Come scopro quanto costa vivere in città o creare un oggetto?';
+
+  @override
+  String get faqA71 => 'Apri Biblioteca > Oggetti e cerca la tabella che ti serve: Spese dello stile di vita, Vitto e alloggio, Gregari, Incantesimi a pagamento, Creare oggetti non magici, Pozioni di guarigione o Pergamene magiche. I prezzi sono quelli dell\'SRD 5.2.1; il DM ha sempre l\'ultima parola su cosa si trova e a che prezzo.';
 }

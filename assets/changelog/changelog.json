@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.113.0",
+      "date": "2026-12-29",
+      "it": [
+        "Biblioteca > Oggetti: cavalcature, finimenti, veicoli da tiro e navi dell'SRD 5.2.1, con prezzo, capacità di trasporto, velocità, equipaggio, CA e PF. Si aggiungono alla borsa come gli altri oggetti.",
+        "Dieci tabelle nuove: stile di vita, vitto e alloggio, gregari, incantesimi a pagamento, monili, creare oggetti, pozioni di guarigione e pergamene magiche. Sui Monili il pulsante \"Tira sulla tabella\" segue Torre > Gameplay.",
+        "Regole nuove con i calcoli: giorni e materie prime per creare un oggetto, costo delle pergamene, spese e peso tirato dalle cavalcature."
+      ],
+      "en": [
+        "Library > Items: mounts, tack, drawn vehicles and ships from SRD 5.2.1, with cost, carrying capacity, speed, crew, AC and HP. You add them to the bag like any other item.",
+        "Ten new tables: lifestyle, food and lodging, hirelings, spellcasting services, trinkets, crafting, potions of healing and spell scrolls. On Trinkets the \"Roll on the table\" button follows Tower > Gameplay.",
+        "New rules with calculations: days and raw materials to craft an item, scroll costs, expenses and the weight mounts can pull."
+      ]
+    },
+    {
       "version": "0.112.0",
       "date": "2026-12-29",
       "it": [

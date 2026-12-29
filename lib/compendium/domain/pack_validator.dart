@@ -15,6 +15,7 @@
 // Solo Dart puro.
 import 'compendium_entry.dart';
 import 'compendium_pack.dart';
+import 'roll_table.dart';
 import 'text_blocks.dart';
 import '../../rules/incantesimi/spell_action.dart';
 import '../../rules/classi/class_data.dart';
@@ -60,6 +61,8 @@ const Map<String, List<String>> idPrefixes = {
   'subclass': ['SCL'],
   // Glossario (29/12/2026): pacchetto "glossary", termini SRD con ref a una voce o testo breve.
   'glossary': ['GLO'],
+  // Tabelle dell'equipaggiamento (29/12/2026): pacchetto "objects", stile di vita, monili…
+  'equipment_table': ['EQT'],
 };
 
 /// Campi obbligatori in `data` per tipo.
@@ -86,6 +89,7 @@ const Map<String, List<String>> requiredData = {
   'class': ['hitDie', 'primary', 'saves', 'skills', 'weapons', 'armor', 'equipment', 'subclassLevel', 'features'],
   'subclass': ['class', 'features'],
   'glossary': ['icon'],
+  'equipment_table': ['icon'],
 };
 
 /// Nomi propri fuori dall'SRD (product identity): vietati nei pacchetti pubblici.
@@ -164,6 +168,14 @@ List<String> validatePack(CompendiumPack p, {required bool public, Set<String> k
       if (strayHeaders.hasMatch(t)) problems.add(bad('riga d\'intestazione nel testo ("${strayHeaders.firstMatch(t)![0]}"): toglierla, il dato sta nei campi'));
       for (final why in tableProblems(t)) {
         problems.add(bad('$why: ricomporre la tabella (formato in text_blocks.dart)'));
+      }
+    }
+    // Tabelle da tirare (Monili): ogni risultato del dado ha la sua riga, in ogni lingua.
+    if (rollTableFaces(e) case final faces?) {
+      for (final t in e.text.values) {
+        for (final why in rollTableProblems(t, faces)) {
+          problems.add(bad(why));
+        }
       }
     }
     if (e.type == classType || e.type == subclassType) {

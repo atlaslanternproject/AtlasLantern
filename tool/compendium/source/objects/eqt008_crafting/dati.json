@@ -1,0 +1,18 @@
+{
+ "id": "EQT008",
+ "slug": "equipment_table.crafting",
+ "type": "equipment_table",
+ "source": "srd52",
+ "data": {
+  "icon": "EQG008",
+  "hoursPerDay": 8,
+  "gpPerDay": 10,
+  "materialsFraction": 0.5,
+  "defaultHelpers": 1
+ },
+ "links": [
+  "REG141",
+  "ARM012",
+  "WPN035"
+ ]
+}

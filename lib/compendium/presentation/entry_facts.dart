@@ -68,6 +68,9 @@ List<(String, String)> entryFacts(AppLocalizations l10n, CompendiumEntry e, Atla
       return weaponFacts(l10n, e, formats, names);
     case 'armor':
       return armorFacts(l10n, e, formats);
+    // Tabelle dell'equipaggiamento (29/12/2026): i prezzi stanno nei campi, la tabella nel testo.
+    case 'equipment_table':
+      return [(l10n.compItemCategoryLabel, l10n.compTypeName(e.type))];
     case 'coin':
       return [(l10n.compCoinValue, '${d['valueCp']} ${l10n.ruleCoinAbbr('MON001')}')];
   }

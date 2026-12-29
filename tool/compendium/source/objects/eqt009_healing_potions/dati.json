@@ -1,0 +1,18 @@
+{
+ "id": "EQT009",
+ "slug": "equipment_table.healing_potions",
+ "type": "equipment_table",
+ "source": "srd52",
+ "data": {
+  "icon": "EQG009",
+  "costCp": 2500,
+  "days": 1,
+  "tool": "TLS020",
+  "item": "OBJ072"
+ },
+ "links": [
+  "TLS020",
+  "OBJ072",
+  "REG141"
+ ]
+}

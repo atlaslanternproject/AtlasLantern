@@ -7,6 +7,7 @@
 // non una voce), sottoclassi SCL → la LORO icona (SCL001… dal 26/12/2026), tutto il resto (condizioni CND, oggetti, armi...) → ItemIcon (assets/models/items).
 // Scura o chiara secondo il tema; senza icona propria → icona di riserva (tutto in
 // ThemedPictureIcon). Nessun elenco scritto a mano.
+// 29/12/2026: una voce con data.icon (gruppo dell'equipaggiamento) usa quella icona.
 import 'package:flutter/material.dart';
 import '../../core/widgets/icons/damage_symbol.dart';
 import '../../core/widgets/icons/item_icon.dart';
@@ -38,6 +39,8 @@ class EntryIcon extends StatelessWidget {
         'language' => ItemIcon(itemId: languageIconId, size: size, semanticLabel: semanticLabel),
         // Glossario (29/12/2026): l'icona della voce richiamata (data.icon), altrimenti CAT004.
         'glossary' => ItemIcon(itemId: '${entry.data['icon'] ?? glossaryIcon}', size: size, semanticLabel: semanticLabel),
-        _ => ItemIcon(itemId: entry.id, size: size, semanticLabel: semanticLabel),
+        // Tutto il resto: la propria icona; data.icon = icona del gruppo (29/12/2026: cavalcature,
+        // veicoli e navi EQG001–002, tabelle dell'equipaggiamento EQT → EQG001–010).
+        _ => ItemIcon(itemId: '${entry.data['icon'] ?? entry.id}', size: size, semanticLabel: semanticLabel),
       };
 }

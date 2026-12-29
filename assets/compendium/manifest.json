@@ -44,15 +44,15 @@
   },
   "objects": {
    "file": "objects_srd.json",
-   "version": 10,
-   "sha256": "0fde5a53eb54a9180463a5b144dc74c7f2c30f4b67347a783351a219aa3bafa5",
-   "entries": 94
+   "version": 12,
+   "sha256": "21ac44274f5812a1aea5fb447380c05ad05c84323ae83ce334432fe55162759d",
+   "entries": 128
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 23,
-   "sha256": "841bfdb7d1f508edea69adbe3964b35b80ddd5b79361bf492a6267f38998c925",
-   "entries": 182
+   "version": 25,
+   "sha256": "9702a2eeea643ab63f3c020a58a8339d11a44d9e6b713bffa9fcb3b1f73b381f",
+   "entries": 186
   },
   "species": {
    "file": "species_srd.json",

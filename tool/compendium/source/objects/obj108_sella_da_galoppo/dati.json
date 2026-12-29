@@ -1,0 +1,15 @@
+{
+ "id": "OBJ108",
+ "slug": "item.riding_saddle",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "vehicle",
+  "priceCp": 1000,
+  "weightLb": 25,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG002"
+ },
+ "links": []
+}

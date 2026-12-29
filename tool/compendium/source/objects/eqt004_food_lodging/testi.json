@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Vitto e alloggio",
+  "en": "Food, Drink, and Lodging"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "La tabella Vitto e alloggio indica i prezzi delle pietanze e del pernottamento per una singola notte. I prezzi di soggiorno quotidiani e dei pasti sono inclusi nelle spese dello stile di vita del personaggio.\n\n**Vitto e alloggio**\n| **Oggetto** | **Costo** |\n| --- | --- |\n| Birra (boccale) | 4 mr |\n| Fetta di formaggio | 1 ma |\n| Pagnotta | 2 mr |\n| Locanda (al giorno), squallido | 7 mr |\n| Locanda (al giorno), povero | 1 ma |\n| Locanda (al giorno), modesto | 5 ma |\n| Locanda (al giorno), agiato | 8 ma |\n| Locanda (al giorno), ricco | 2 mo |\n| Locanda (al giorno), aristocratico | 4 mo |\n| Pasto, squallido | 1 mr |\n| Pasto, povero | 2 mr |\n| Pasto, modesto | 1 ma |\n| Pasto, agiato | 2 ma |\n| Pasto, ricco | 3 ma |\n| Pasto, aristocratico | 6 ma |\n| Vino (bottiglia), comune | 2 ma |\n| Vino (bottiglia), pregiato | 10 mo |",
+  "en": "The Food, Drink, and Lodging table gives prices for food and a single night's lodging. Prices for daily lodging and meals are included in your lifestyle's expenses.\n\n**Food, Drink, and Lodging**\n| **Item** | **Cost** |\n| --- | --- |\n| Ale (mug) | 4 CP |\n| Bread (loaf) | 2 CP |\n| Cheese (wedge) | 1 SP |\n| Inn stay per day, Squalid | 7 CP |\n| Inn stay per day, Poor | 1 SP |\n| Inn stay per day, Modest | 5 SP |\n| Inn stay per day, Comfortable | 8 SP |\n| Inn stay per day, Wealthy | 2 GP |\n| Inn stay per day, Aristocratic | 4 GP |\n| Meal, Squalid | 1 CP |\n| Meal, Poor | 2 CP |\n| Meal, Modest | 1 SP |\n| Meal, Comfortable | 2 SP |\n| Meal, Wealthy | 3 SP |\n| Meal, Aristocratic | 6 SP |\n| Wine (bottle), Common | 2 SP |\n| Wine (bottle), Fine | 10 GP |"
+ }
+}

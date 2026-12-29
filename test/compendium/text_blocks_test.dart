@@ -61,6 +61,8 @@ void main() {
       'SPL262', 'SPL313', 'SPL321', 'SPL322', 'SPL328', 'SPL348', //
       'CLS004', 'CLS011', // Druido: Forme bestiali; Stregone: Creare slot incantesimo
       'SCL003', 'SCL004', 'SCL009', 'SCL011', 'SCL012', // incantesimi di sottoclasse, Interdizione della Natura
+      // Tabelle dell'equipaggiamento (29/12/2026, Parte 3).
+      'EQT001', 'EQT002', 'EQT003', 'EQT004', 'EQT005', 'EQT006', 'EQT007', 'EQT010',
     });
   });
 

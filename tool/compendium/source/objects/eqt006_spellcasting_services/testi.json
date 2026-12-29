@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Incantesimi a pagamento",
+  "en": "Spellcasting Services"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Nella maggior parte degli insediamenti si trovano individui disposti a lanciare incantesimi in cambio di denaro. Se un incantesimo prevede l'utilizzo di componenti costose, è necessario aggiungerne il costo al prezzo indicato nella tabella Servizi magici. Più è alto il livello dell'incantesimo desiderato, più sarà difficile trovare qualcuno in grado di lanciarlo.\n\n**Servizi magici**\n| **Livello dell'incantesimo** | **Disponibilità** | **Costo** |\n| --- | --- | --- |\n| Trucchetto | Villaggio, cittadina o città | 30 mo |\n| 1 | Villaggio, cittadina o città | 50 mo |\n| 2 | Villaggio, cittadina o città | 200 mo |\n| 3 | Solo cittadina o città | 300 mo |\n| 4-5 | Solo cittadina o città | 2000 mo |\n| 6-8 | Solo città | 20.000 mo |\n| 9 | Solo città | 100.000 mo |",
+  "en": "Most settlements contain individuals who are willing to cast spells in exchange for payment. If a spell has expensive components, add the cost of those components to the cost listed in the Spellcasting Services table. The higher the level of a desired spell, the harder it is to find someone to cast it.\n\n**Spellcasting Services**\n| **Spell Level** | **Availability** | **Cost** |\n| --- | --- | --- |\n| Cantrip | Village, town, or city | 30 GP |\n| 1 | Village, town, or city | 50 GP |\n| 2 | Village, town, or city | 200 GP |\n| 3 | Town or city only | 300 GP |\n| 4-5 | Town or city only | 2,000 GP |\n| 6-8 | City only | 20,000 GP |\n| 9 | City only | 100,000 GP |"
+ }
+}

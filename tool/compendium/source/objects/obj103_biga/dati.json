@@ -1,0 +1,15 @@
+{
+ "id": "OBJ103",
+ "slug": "item.chariot",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "vehicle",
+  "priceCp": 25000,
+  "weightLb": 100,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG002"
+ },
+ "links": []
+}

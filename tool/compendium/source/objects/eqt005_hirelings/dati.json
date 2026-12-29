@@ -1,0 +1,19 @@
+{
+ "id": "EQT005",
+ "slug": "equipment_table.hirelings",
+ "type": "equipment_table",
+ "source": "srd52",
+ "data": {
+  "icon": "EQG005",
+  "prices": {
+   "skilled": 200,
+   "untrained": 20,
+   "messengerPerMile": 2
+  },
+  "per": "day"
+ },
+ "links": [
+  "REG143",
+  "GLO113"
+ ]
+}

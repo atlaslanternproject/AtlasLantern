@@ -1,9 +1,453 @@
 {
  "pack": "objects",
  "source": "srd52",
- "version": 10,
+ "version": 12,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
+  {
+   "id": "EQT001",
+   "slug": "equipment_table.mounts",
+   "type": "equipment_table",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Cavalcature e altri animali",
+    "en": "Mounts and Other Animals"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "EQG001",
+    "prices": {
+     "camel": 5000,
+     "riding_horse": 7500,
+     "warhorse": 40000,
+     "draft_horse": 5000,
+     "elephant": 20000,
+     "mastiff": 2500,
+     "mule": 800,
+     "pony": 3000
+    }
+   },
+   "text": {
+    "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. La tabella \"Cavalcature e altri animali\" indica la capacità di trasporto base di ogni animale. Vedi \"Mostri\" per le relative schede delle statistiche.\n\n**Cavalcature e altri animali**\n| **Oggetto** | **Capacità di trasporto** | **Costo** |\n| --- | --- | --- |\n| Cammello | 225 kg | 50 mo |\n| Cavallo da galoppo | 240 kg | 75 mo |\n| Cavallo da guerra | 270 kg | 400 mo |\n| Cavallo da tiro | 270 kg | 50 mo |\n| Elefante | 660 kg | 200 mo |\n| Mastino | 97,5 kg | 25 mo |\n| Mulo | 210 kg | 8 mo |\n| Pony | 112,5 kg | 30 mo |\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.\n\n**Bardatura.** La bardatura è una corazza progettata per le cavalcature. Ogni tipo di armatura nella tabella Armature in \"Equipaggiamento\" può essere acquistato come bardatura. Tuttavia, avrà quattro volte il suo costo normale e peserà il doppio.",
+    "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. The Mounts and Other Animals table shows each animal's carrying capacity. See \"Monsters\" for the animals' stat blocks.\n\n**Mounts and Other Animals**\n| **Item** | **Carrying Capacity** | **Cost** |\n| --- | --- | --- |\n| Camel | 450 lb. | 50 GP |\n| Elephant | 1,320 lb. | 200 GP |\n| Horse, Draft | 540 lb. | 50 GP |\n| Horse, Riding | 480 lb. | 75 GP |\n| Mastiff | 195 lb. | 25 GP |\n| Mule | 420 lb. | 8 GP |\n| Pony | 225 lb. | 30 GP |\n| Warhorse | 540 lb. | 400 GP |\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together.\n\n**Barding.** Barding is armor designed for a mount. Any type of armor on the Armor table in \"Equipment\" can be purchased as barding. The cost is four times the normal cost, and it weighs twice as much."
+   },
+   "links": [
+    "OBJ095",
+    "OBJ096",
+    "OBJ097",
+    "OBJ098",
+    "OBJ099",
+    "OBJ100",
+    "OBJ101",
+    "OBJ102",
+    "REG144"
+   ]
+  },
+  {
+   "id": "EQT002",
+   "slug": "equipment_table.tack_vehicles",
+   "type": "equipment_table",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Finimenti e veicoli",
+    "en": "Tack, Harness, and Vehicles"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "EQG002",
+    "prices": {
+     "chariot": 25000,
+     "cart": 1500,
+     "wagon": 3500,
+     "carriage": 10000,
+     "feed": 5,
+     "riding_saddle": 1000,
+     "exotic_saddle": 6000,
+     "military_saddle": 2000,
+     "sled": 2000,
+     "stabling": 50,
+     "airship": 4000000,
+     "galley": 3000000,
+     "keelboat": 300000,
+     "longship": 1000000,
+     "rowboat": 5000,
+     "sailing_ship": 1000000,
+     "warship": 2500000,
+     "hammock": 50,
+     "cabin": 200,
+     "shipRepairPerHp": 2000
+    }
+   },
+   "text": {
+    "it": "Una sella include un morso, una briglia, delle redini e qualunque altra attrezzatura necessaria per il suo utilizzo. Una sella militare conferisce vantaggio a qualsiasi prova di caratteristica effettuata per non farsi disarcionare. È necessaria una sella esotica per cavalcare una creatura acquatica o volante.\n\n**Finimenti e veicoli da tiro**\n| **Oggetto** | **Peso** | **Costo** |\n| --- | --- | --- |\n| Biga | 50 kg | 250 mo |\n| Carretto | 100 kg | 15 mo |\n| Carro | 200 kg | 35 mo |\n| Carrozza | 300 kg | 100 mo |\n| Nutrimento (al giorno) | 5 kg | 5 mr |\n| Sella da galoppo | 12,5 kg | 10 mo |\n| Sella esotica | 20 kg | 60 mo |\n| Sella militare | 15 kg | 20 mo |\n| Slitta | 150 kg | 20 mo |\n| Stallaggio (al giorno) | — | 5 ma |\n\n**Veicoli grandi.** Nella tabella Veicoli aerei e imbarcazioni sono elencate le statistiche per vari tipi di veicoli grandi. Il numero dell'equipaggio è il minimo di gregari abili necessari per governare la nave; i passeggeri sono quelli di taglia Piccola e Media che la nave può accogliere in delle apposite amache (con alloggi privati, un quinto). Le amache costano di solito 5 ma al giorno per passeggero, un piccolo alloggio privato 2 mo al giorno. Per ripristinare un punto ferita di una nave ormeggiata servono 1 giorno e 20 mo; in un cantiere navale tempo e costo si dimezzano.\n\n**Veicoli aerei e imbarcazioni**\n| **Nave** | **Velocità** | **Equipaggio** | **Passeggeri** | **Carico (tonnellate)** | **CA** | **PF** | **Soglia di danno** | **Costo** |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Barca a remi | 2,25 km/h | 1 | 3 | — | 11 | 50 | — | 50 mo |\n| Barcone | 1,5 km/h | 1 | 6 | 1/2 | 15 | 100 | 10 | 3.000 mo |\n| Dirigibile | 12 km/h | 10 | 20 | 1 | 13 | 300 | — | 40.000 mo |\n| Galea | 6 km/h | 80 | — | 150 | 15 | 500 | 20 | 30.000 mo |\n| Nave a vela | 3 km/h | 20 | 20 | 100 | 15 | 300 | 15 | 10.000 mo |\n| Nave da guerra | 3,75 km/h | 60 | 60 | 200 | 15 | 500 | 20 | 25.000 mo |\n| Nave lunga | 4,5 km/h | 40 | 150 | 10 | 15 | 300 | 15 | 10.000 mo |",
+    "en": "A saddle comes with a bit, a bridle, reins, and any other equipment needed to use the saddle. A Military Saddle gives Advantage on any ability check you make to remain mounted. An Exotic Saddle is required for riding an aquatic or a flying mount.\n\n**Tack, Harness, and Drawn Vehicles**\n| **Item** | **Weight** | **Cost** |\n| --- | --- | --- |\n| Carriage | 600 lb. | 100 GP |\n| Cart | 200 lb. | 15 GP |\n| Chariot | 100 lb. | 250 GP |\n| Feed per day | 10 lb. | 5 CP |\n| Saddle, Exotic | 40 lb. | 60 GP |\n| Saddle, Military | 30 lb. | 20 GP |\n| Saddle, Riding | 25 lb. | 10 GP |\n| Sled | 300 lb. | 20 GP |\n| Stabling per day | — | 5 SP |\n| Wagon | 400 lb. | 35 GP |\n\n**Large Vehicles.** The Airborne and Waterborne Vehicles table provides statistics for various types of large vehicles. The crew is the minimum number of skilled hirelings needed to crew the ship; passengers are the Small and Medium passengers the ship can accommodate using hammocks (one-fifth as many with private accommodations). A passenger usually pays 5 SP per day for a hammock; a small private cabin usually costs 2 GP per day. Repairing 1 Hit Point of a berthed ship requires 1 day and costs 20 GP; in a city shipyard the time and cost are halved.\n\n**Airborne and Waterborne Vehicles**\n| **Ship** | **Speed** | **Crew** | **Passengers** | **Cargo (Tons)** | **AC** | **HP** | **Damage Threshold** | **Cost** |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Airship | 8 mph | 10 | 20 | 1 | 13 | 300 | — | 40,000 GP |\n| Galley | 4 mph | 80 | — | 150 | 15 | 500 | 20 | 30,000 GP |\n| Keelboat | 1 mph | 1 | 6 | 1/2 | 15 | 100 | 10 | 3,000 GP |\n| Longship | 3 mph | 40 | 150 | 10 | 15 | 300 | 15 | 10,000 GP |\n| Rowboat | 1½ mph | 1 | 3 | — | 11 | 50 | — | 50 GP |\n| Sailing Ship | 2 mph | 20 | 20 | 100 | 15 | 300 | 15 | 10,000 GP |\n| Warship | 2½ mph | 60 | 60 | 200 | 15 | 500 | 20 | 25,000 GP |"
+   },
+   "links": [
+    "OBJ103",
+    "OBJ104",
+    "OBJ105",
+    "OBJ106",
+    "OBJ107",
+    "OBJ108",
+    "OBJ109",
+    "OBJ110",
+    "OBJ111",
+    "OBJ112",
+    "OBJ113",
+    "OBJ114",
+    "OBJ115",
+    "OBJ116",
+    "OBJ117",
+    "OBJ118",
+    "GLO045",
+    "REG004",
+    "REG144"
+   ]
+  },
+  {
+   "id": "EQT003",
+   "slug": "equipment_table.lifestyle",
+   "type": "equipment_table",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Spese dello stile di vita",
+    "en": "Lifestyle Expenses"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "EQG003",
+    "prices": {
+     "wretched": 0,
+     "squalid": 10,
+     "poor": 20,
+     "modest": 100,
+     "comfortable": 200,
+     "wealthy": 400,
+     "aristocratic": 1000
+    },
+    "per": "day"
+   },
+   "text": {
+    "it": "Le spese dello stile di vita riguardano il costo di vita medio in un mondo fantastico. Includono vitto, alloggio, manutenzione dell'attrezzatura e altri bisogni.\n\nAll'inizio di ogni settimana o mese (a discrezione del DM), puoi scegliere uno stile di vita tra quelli sottostanti (miserabile, squallido, povero, modesto, agiato, ricco o aristocratico) e pagare la relativa quota per sostenerlo.\n\nGli stili di vita non hanno vere e proprie conseguenze, ma il DM potrebbe prenderli in considerazione per determinare eventuali rischi e il modo in cui gli altri percepiscono il tuo personaggio.\n\n**Stile di vita**\n| **Stile di vita** | **Costo al giorno** |\n| --- | --- |\n| Miserabile | gratis |\n| Squallido | 1 ma |\n| Povero | 2 ma |\n| Modesto | 1 mo |\n| Agiato | 2 mo |\n| Ricco | 4 mo |\n| Aristocratico | 10 mo |\n\n**Miserabile (gratis).** Il personaggio sopravvive affidandosi al caso e alla carità del prossimo. Poiché dorme fuori, spesso è esposto ai pericoli naturali.\n\n**Squallido (1 ma al giorno).** Il personaggio spende il minimo indispensabile per le sue necessità. Per questo, potrebbe cadere vittima di malattie o criminali opportunistici.\n\n**Povero (2 ma al giorno).** Il personaggio spende una cifra parsimoniosa per le proprie necessità.\n\n**Modesto (1 mo al giorno).** Il personaggio spende una quantità media di denaro per sostentarsi.\n\n**Agiato (2 mo al giorno).** Il personaggio spende una modesta quantità di denaro per le proprie necessità, concedendosi qualche lusso.\n\n**Ricco (4 mo al giorno).** Il personaggio è abituato a vivere nel lusso e potrebbe persino avere dei servitori.\n\n**Aristocratico (10 mo al giorno).** Il personaggio vuole solo il meglio del meglio e potrebbe persino avere delle persone alle sue dipendenze che lo aiutano a condurre questo stile di vita. Questa ricchezza non passa inosservata, e altri potrebbero incitarlo a condividerla in vari modi, sia legali che non.",
+    "en": "Lifestyle expenses summarize the cost of living in a fantasy world. They cover lodging, food, equipment maintenance, and other necessities.\n\nAt the start of each week or month (GM's choice), choose a lifestyle below (Wretched, Squalid, Poor, Modest, Comfortable, Wealthy, or Aristocratic) and pay the price to sustain that lifestyle.\n\nLifestyles have no inherent consequences, but the GM might take them into account when determining risks or how others perceive your character.\n\n**Lifestyle**\n| **Lifestyle** | **Cost per Day** |\n| --- | --- |\n| Wretched | Free |\n| Squalid | 1 SP |\n| Poor | 2 SP |\n| Modest | 1 GP |\n| Comfortable | 2 GP |\n| Wealthy | 4 GP |\n| Aristocratic | 10 GP |\n\n**Wretched (Free).** You survive via chance and charity. You're often exposed to natural dangers as a result of sleeping outside.\n\n**Squalid (1 SP per Day).** You spend the bare minimum for your necessities. You might be exposed to unhealthy conditions and opportunistic criminals.\n\n**Poor (2 SP per Day).** You spend frugally for your necessities.\n\n**Modest (1 GP per Day).** You support yourself at an average level.\n\n**Comfortable (2 GP per Day).** You spend modestly for your necessities and enjoy a few luxuries.\n\n**Wealthy (4 GP per Day).** You're accustomed to the finer things in life and might have servants.\n\n**Aristocratic (10 GP per Day).** You pay for the best and might have a staff that supports your lifestyle. Others notice your wealth and might encourage you to share it, either legally or otherwise."
+   },
+   "links": [
+    "REG143"
+   ]
+  },
+  {
+   "id": "EQT004",
+   "slug": "equipment_table.food_lodging",
+   "type": "equipment_table",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Vitto e alloggio",
+    "en": "Food, Drink, and Lodging"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "EQG004",
+    "prices": {
+     "ale": 4,
+     "bread": 2,
+     "cheese": 10,
+     "wineCommon": 20,
+     "wineFine": 1000
+    },
+    "innPerDay": {
+     "squalid": 7,
+     "poor": 10,
+     "modest": 50,
+     "comfortable": 80,
+     "wealthy": 200,
+     "aristocratic": 400
+    },
+    "meal": {
+     "squalid": 1,
+     "poor": 2,
+     "modest": 10,
+     "comfortable": 20,
+     "wealthy": 30,
+     "aristocratic": 60
+    }
+   },
+   "text": {
+    "it": "La tabella Vitto e alloggio indica i prezzi delle pietanze e del pernottamento per una singola notte. I prezzi di soggiorno quotidiani e dei pasti sono inclusi nelle spese dello stile di vita del personaggio.\n\n**Vitto e alloggio**\n| **Oggetto** | **Costo** |\n| --- | --- |\n| Birra (boccale) | 4 mr |\n| Fetta di formaggio | 1 ma |\n| Pagnotta | 2 mr |\n| Locanda (al giorno), squallido | 7 mr |\n| Locanda (al giorno), povero | 1 ma |\n| Locanda (al giorno), modesto | 5 ma |\n| Locanda (al giorno), agiato | 8 ma |\n| Locanda (al giorno), ricco | 2 mo |\n| Locanda (al giorno), aristocratico | 4 mo |\n| Pasto, squallido | 1 mr |\n| Pasto, povero | 2 mr |\n| Pasto, modesto | 1 ma |\n| Pasto, agiato | 2 ma |\n| Pasto, ricco | 3 ma |\n| Pasto, aristocratico | 6 ma |\n| Vino (bottiglia), comune | 2 ma |\n| Vino (bottiglia), pregiato | 10 mo |",
+    "en": "The Food, Drink, and Lodging table gives prices for food and a single night's lodging. Prices for daily lodging and meals are included in your lifestyle's expenses.\n\n**Food, Drink, and Lodging**\n| **Item** | **Cost** |\n| --- | --- |\n| Ale (mug) | 4 CP |\n| Bread (loaf) | 2 CP |\n| Cheese (wedge) | 1 SP |\n| Inn stay per day, Squalid | 7 CP |\n| Inn stay per day, Poor | 1 SP |\n| Inn stay per day, Modest | 5 SP |\n| Inn stay per day, Comfortable | 8 SP |\n| Inn stay per day, Wealthy | 2 GP |\n| Inn stay per day, Aristocratic | 4 GP |\n| Meal, Squalid | 1 CP |\n| Meal, Poor | 2 CP |\n| Meal, Modest | 1 SP |\n| Meal, Comfortable | 2 SP |\n| Meal, Wealthy | 3 SP |\n| Meal, Aristocratic | 6 SP |\n| Wine (bottle), Common | 2 SP |\n| Wine (bottle), Fine | 10 GP |"
+   },
+   "links": [
+    "EQT003",
+    "REG143"
+   ]
+  },
+  {
+   "id": "EQT005",
+   "slug": "equipment_table.hirelings",
+   "type": "equipment_table",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Gregari",
+    "en": "Hirelings"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "EQG005",
+    "prices": {
+     "skilled": 200,
+     "untrained": 20,
+     "messengerPerMile": 2
+    },
+    "per": "day"
+   },
+   "text": {
+    "it": "I gregari abili includono chiunque venga ingaggiato per sbrigare un servizio che richieda una competenza (in un'arma, in uno strumento o in un'abilità): un mercenario, un artigiano, uno scriba e così via. La paga indicata nella tabella Gregari è quella minima, ma i più esperti potrebbero esigere una tariffa superiore. I gregari inesperti vengono assunti per lavori che non richiedono particolare maestria, come ad esempio il manovale e il facchino.\n\n**Gregari**\n| **Servizio** | **Costo** |\n| --- | --- |\n| Gregario abile | 2 mo al giorno |\n| Gregario inesperto | 2 ma al giorno |\n| Messaggero | 2 mr per 1,5 km |",
+    "en": "Skilled hirelings include anyone hired to perform a service that involves a proficiency (including weapon, tool, or skill): a mercenary, an artisan, a scribe, or the like. The pay shown on the Hirelings table is a minimum; some expert hirelings require more pay. Untrained hirelings are hired for work that requires no particular proficiencies; they include laborers and porters.\n\n**Hirelings**\n| **Service** | **Cost** |\n| --- | --- |\n| Skilled hireling | 2 GP per day |\n| Untrained hireling | 2 SP per day |\n| Messenger | 2 CP per mile |"
+   },
+   "links": [
+    "REG143",
+    "GLO113"
+   ]
+  },
+  {
+   "id": "EQT006",
+   "slug": "equipment_table.spellcasting_services",
+   "type": "equipment_table",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Incantesimi a pagamento",
+    "en": "Spellcasting Services"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "EQG006",
+    "byLevel": [
+     3000,
+     5000,
+     20000,
+     30000,
+     200000,
+     200000,
+     2000000,
+     2000000,
+     2000000,
+     10000000
+    ],
+    "availability": [
+     "village",
+     "village",
+     "village",
+     "town",
+     "town",
+     "town",
+     "city",
+     "city",
+     "city",
+     "city"
+    ]
+   },
+   "text": {
+    "it": "Nella maggior parte degli insediamenti si trovano individui disposti a lanciare incantesimi in cambio di denaro. Se un incantesimo prevede l'utilizzo di componenti costose, è necessario aggiungerne il costo al prezzo indicato nella tabella Servizi magici. Più è alto il livello dell'incantesimo desiderato, più sarà difficile trovare qualcuno in grado di lanciarlo.\n\n**Servizi magici**\n| **Livello dell'incantesimo** | **Disponibilità** | **Costo** |\n| --- | --- | --- |\n| Trucchetto | Villaggio, cittadina o città | 30 mo |\n| 1 | Villaggio, cittadina o città | 50 mo |\n| 2 | Villaggio, cittadina o città | 200 mo |\n| 3 | Solo cittadina o città | 300 mo |\n| 4-5 | Solo cittadina o città | 2000 mo |\n| 6-8 | Solo città | 20.000 mo |\n| 9 | Solo città | 100.000 mo |",
+    "en": "Most settlements contain individuals who are willing to cast spells in exchange for payment. If a spell has expensive components, add the cost of those components to the cost listed in the Spellcasting Services table. The higher the level of a desired spell, the harder it is to find someone to cast it.\n\n**Spellcasting Services**\n| **Spell Level** | **Availability** | **Cost** |\n| --- | --- | --- |\n| Cantrip | Village, town, or city | 30 GP |\n| 1 | Village, town, or city | 50 GP |\n| 2 | Village, town, or city | 200 GP |\n| 3 | Town or city only | 300 GP |\n| 4-5 | Town or city only | 2,000 GP |\n| 6-8 | City only | 20,000 GP |\n| 9 | City only | 100,000 GP |"
+   },
+   "links": [
+    "REG143"
+   ]
+  },
+  {
+   "id": "EQT007",
+   "slug": "equipment_table.trinkets",
+   "type": "equipment_table",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Monili",
+    "en": "Trinkets"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "EQG007",
+    "roll": "d100"
+   },
+   "text": {
+    "it": "Quando crei il personaggio, puoi tirare una volta sulla tabella Monili per ottenere un monile minuscolo, un oggetto semplice e avvolto da un sottile velo di mistero. Anche il GM potrebbe utilizzare questa tabella per rifornire la stanza di un dungeon o per riempire le tasche di una creatura.\n\n**Monili**\n| **1d100** | **Monile** |\n| --- | --- |\n| 1 | Una mano di goblin mummificata |\n| 2 | Un frammento di cristallo che risplende debolmente alla luce della luna |\n| 3 | Una moneta d'oro forgiata in una terra ignota |\n| 4 | Un diario scritto in una lingua ignota |\n| 5 | Un anello di ottone che non si consuma mai |\n| 6 | Un vecchio pezzo degli scacchi fatto in vetro |\n| 7 | Un paio di dadi fatto in ossa di falange; ognuno mostra il simbolo di un teschio sul lato che normalmente mostrerebbe sei punti |\n| 8 | Un piccolo idolo che raffigura una creatura da incubo e fa fare brutti sogni a chi dorme nelle sue vicinanze |\n| 9 | Una ciocca di capelli |\n| 10 | L'atto di proprietà di un appezzamento di terra in un reame sconosciuto |\n| 11 | Un cubetto fatto di un materiale sconosciuto del peso di 30 grammi |\n| 12 | Una piccola bambola di pezza trafitta da aghi |\n| 13 | Una zanna di una bestia sconosciuta |\n| 14 | Una scaglia enorme, forse appartenente a un drago |\n| 15 | Una sgargiante piuma verde |\n| 16 | Una vecchia carta da chiromante su cui compare il ritratto del personaggio |\n| 17 | Un globo di vetro pieno di sbuffi di fumo |\n| 18 | Un uovo da mezzo chilo dal guscio color rosso chiaro |\n| 19 | Un tubo per soffiare bolle di sapone |\n| 20 | Un vaso di vetro che contiene uno strano pezzo di carne immerso in un liquido conservante |\n| 21 | Un carillon di fattura gnomesca il cui motivo richiama vagamente una melodia che il personaggio ricorda dall'infanzia |\n| 22 | Una statuetta di legno con le fattezze di un halfling strafottente |\n| 23 | Un globo di ottone ricoperto di strane incisioni runiche |\n| 24 | Un disco di pietra multicolore |\n| 25 | Un'icona d'argento a forma di corvo |\n| 26 | Un sacchetto contenente quarantasette denti, tra cui uno marcio |\n| 27 | Un frammento di ossidiana che risulta sempre caldo al tatto |\n| 28 | Un artiglio di drago che pende da una collana in cuoio |\n| 29 | Un paio di vecchi calzini |\n| 30 | Un libro vuoto le cui pagine non si lasciano sporcare da inchiostro, gesso, grafite o qualsiasi altra sostanza o segno |\n| 31 | Un distintivo d'argento a forma di una stella a cinque punte |\n| 32 | Un coltello appartenuto a un parente |\n| 33 | Una fiala di vetro piena di unghie tagliate |\n| 34 | Un congegno di metallo rettangolare con due minuscole coppe di metallo a un'estremità che emettono scintille quando bagnate |\n| 35 | Un guanto bianco ricoperto di lustrini della taglia di un umano |\n| 36 | Una veste con cento minuscole tasche |\n| 37 | Una pietra priva di peso |\n| 38 | Un ritratto appena abbozzato di un goblin |\n| 39 | Una fiala di vetro vuota che emana un buon profumo |\n| 40 | Una gemma che sembra un pezzo di carbone quando viene esaminata da chiunque al di fuori del personaggio |\n| 41 | Un pezzo di stoffa strappato di una vecchia bandiera |\n| 42 | Una mostrina dei gradi di un legionario scomparso |\n| 43 | Un campanello d'argento senza batacchio |\n| 44 | Una lampada con all'interno un canarino meccanico |\n| 45 | Uno scrigno in miniatura scolpito per apparire dotato di numerose zampe alla base |\n| 46 | Uno spiritello morto all'interno di una bottiglia di vetro trasparente |\n| 47 | Un cilindro di metallo privo di qualsiasi apertura ma che sembra pieno di un liquido, di sabbia, di ragni o di vetri rotti (a scelta del giocatore) |\n| 48 | Un globo di vetro pieno d'acqua al cui interno nuota un pesce rosso meccanico |\n| 49 | Un cucchiaio d'argento con una M incisa sul manico |\n| 50 | Un fischietto in legno dorato |\n| 51 | Uno scarabeo morto, grande quanto la mano di un uomo |\n| 52 | Due soldatini giocattolo, di cui uno privo della testa |\n| 53 | Uno scrigno pieno di bottoni di tutte le taglie |\n| 54 | Una candela impossibile da accendere |\n| 55 | Una minuscola gabbia priva di porticina |\n| 56 | Una vecchia chiave |\n| 57 | Una mappa del tesoro indecifrabile |\n| 58 | L'elsa di una spada infranta |\n| 59 | Una zampa di coniglio |\n| 60 | Un occhio di vetro |\n| 61 | Un medaglione contenente il ritratto di una persona orribile |\n| 62 | Un teschio d'argento grande come una moneta |\n| 63 | Una maschera di alabastro |\n| 64 | Un cono di incenso nero appiccicoso e dal pessimo odore |\n| 65 | Un berretto da notte che, quando indossato, fa fare al portatore sogni piacevoli |\n| 66 | Un singolo tribolo fatto d'osso |\n| 67 | La montatura di un monocolo dorato privo di lente |\n| 68 | Un cubo con spigolo di 2,5 cm, con ogni faccia dipinta di un colore diverso |\n| 69 | Una maniglia di cristallo di una porta |\n| 70 | Un pacchetto pieno di polvere rosa |\n| 71 | Una strofa di una magnifica canzone, scritta come una serie di note musicali su due frammenti di pergamena |\n| 72 | Un orecchino d'argento a forma di goccia contenente una vera lacrima |\n| 73 | Il guscio di un uovo su cui sono raffigurate scene di varie disgrazie dipinte con inquietante precisione |\n| 74 | Un ventaglio che, una volta aperto, mostra un gatto addormentato |\n| 75 | Una serie di flauti in osso |\n| 76 | Un quadrifoglio custodito tra le pagine di un manuale di galateo |\n| 77 | Una pergamena su cui è stato disegnato un marchingegno meccanico |\n| 78 | Un elegante fodero che non si adatta a nessuna lama che il personaggio abbia mai visto |\n| 79 | Un invito a una festa a cui è stato commesso un delitto |\n| 80 | Un pentacolo di bronzo con l'immagine di una testa di ratto incisa al centro |\n| 81 | Un fazzoletto viola su cui è stato ricamato il nome di un potente arcimago |\n| 82 | Metà della planimetria di un tempio, un castello o una struttura di altro tipo |\n| 83 | Un pezzo di stoffa ripiegato che, una volta spiegato, si trasforma in un elegante mantello |\n| 84 | La ricevuta di un deposito presso una banca di una città molto lontana |\n| 85 | Un diario con sette pagine mancanti |\n| 86 | Una tabacchiera d'argento vuota con la scritta \"sogni\" incisa sul coperchio |\n| 87 | Un simbolo sacro in ferro dedicato a un dio sconosciuto |\n| 88 | Un libro che racconta la storia dell'ascesa e della caduta di un eroe leggendario, privo dell'ultimo capitolo |\n| 89 | Una fiala di sangue di drago |\n| 90 | Un'antica freccia di fattura elfica |\n| 91 | Un ago impossibile da piegare |\n| 92 | Un'elegante spilla di fattura nanica |\n| 93 | Una bottiglia di vino vuota con un'elegante etichetta che recita \"Enoteca del Mago dei Vini, Torchietto del drago, 331422-W\" |\n| 94 | La tessera di un mosaico dalla superficie lucida e multicolore |\n| 95 | Un topo pietrificato |\n| 96 | Una bandiera nera da pirata decorata con le tibie incrociate e il teschio di un drago |\n| 97 | Un minuscolo granchio o ragno meccanico che si anima e si sposta quando nessuno lo osserva |\n| 98 | Un vaso di vetro pieno di lardo con un'etichetta che recita: \"Grasso di Grifone\" |\n| 99 | Uno scrigno di legno con il fondo di ceramica che contiene un verme vivo con una testa a ogni estremità del suo corpo |\n| 100 | Un'urna di metallo contenente le ceneri di un eroe |",
+    "en": "When you make your character, you can roll once on the Trinkets table to gain a Tiny trinket, a simple item lightly touched by mystery. The GM might also use this table. It can help stock a room in a dungeon or fill a creature's pockets.\n\n**Trinkets**\n| **1d100** | **Trinket** |\n| --- | --- |\n| 1 | A mummified goblin hand |\n| 2 | A crystal that faintly glows in moonlight |\n| 3 | A gold coin minted in an unknown land |\n| 4 | A diary written in a language you don't know |\n| 5 | A brass ring that never tarnishes |\n| 6 | An old chess piece made from glass |\n| 7 | A pair of knucklebone dice, each with a skull symbol on the side that would normally show six pips |\n| 8 | A small idol depicting a nightmarish creature that gives you unsettling dreams when you sleep near it |\n| 9 | A lock of someone's hair |\n| 10 | The deed for a parcel of land in a realm unknown to you |\n| 11 | A 1-ounce block made from an unknown material |\n| 12 | A small cloth doll skewered with needles |\n| 13 | A tooth from an unknown beast |\n| 14 | An enormous scale, perhaps from a dragon |\n| 15 | A bright-green feather |\n| 16 | An old divination card bearing your likeness |\n| 17 | A glass orb filled with moving smoke |\n| 18 | A 1-pound egg with a bright-red shell |\n| 19 | A pipe that blows bubbles |\n| 20 | A glass jar containing a bit of flesh floating in pickling fluid |\n| 21 | A gnome-crafted music box that plays a song you dimly remember from your childhood |\n| 22 | A wooden statuette of a smug halfling |\n| 23 | A brass orb etched with strange runes |\n| 24 | A multicolored stone disk |\n| 25 | A silver icon of a raven |\n| 26 | A bag containing forty-seven teeth, one of which is rotten |\n| 27 | A shard of obsidian that always feels warm to the touch |\n| 28 | A dragon's talon strung on a leather necklace |\n| 29 | A pair of old socks |\n| 30 | A blank book whose pages refuse to hold ink, chalk, graphite, or any other marking |\n| 31 | A silver badge that is a five-pointed star |\n| 32 | A knife that belonged to a relative |\n| 33 | A glass vial filled with nail clippings |\n| 34 | A rectangular metal device with two tiny metal cups on one end that throws sparks when wet |\n| 35 | A white, sequined glove sized for a human |\n| 36 | A vest with one hundred tiny pockets |\n| 37 | A weightless stone |\n| 38 | A sketch of a goblin |\n| 39 | An empty glass vial that smells of perfume |\n| 40 | A gemstone that looks like a lump of coal when examined by anyone but you |\n| 41 | A scrap of cloth from an old banner |\n| 42 | A rank insignia from a lost legionnaire |\n| 43 | A silver bell without a clapper |\n| 44 | A mechanical canary inside a lamp |\n| 45 | A miniature chest carved to look like it has numerous feet on the bottom |\n| 46 | A dead sprite inside a clear glass bottle |\n| 47 | A metal can that has no opening but sounds as if it is filled with liquid, sand, spiders, or broken glass (your choice) |\n| 48 | A glass orb filled with water, in which swims a clockwork goldfish |\n| 49 | A silver spoon with an M engraved on the handle |\n| 50 | A whistle made from gold-colored wood |\n| 51 | A dead scarab beetle the size of your hand |\n| 52 | Two toy soldiers, one missing a head |\n| 53 | A small box filled with different-sized buttons |\n| 54 | A candle that can't be lit |\n| 55 | A miniature cage with no door |\n| 56 | An old key |\n| 57 | An indecipherable treasure map |\n| 58 | A hilt from a broken sword |\n| 59 | A rabbit's foot |\n| 60 | A glass eye |\n| 61 | A cameo of a hideous person |\n| 62 | A silver skull the size of a coin |\n| 63 | An alabaster mask |\n| 64 | A cone of sticky black incense that stinks |\n| 65 | A nightcap that gives you pleasant dreams when you wear it |\n| 66 | A single caltrop made from bone |\n| 67 | A gold monocle frame without the lens |\n| 68 | A 1-inch cube, each side a different color |\n| 69 | A crystal doorknob |\n| 70 | A packet filled with pink dust |\n| 71 | A fragment of a beautiful song, written as musical notes on two pieces of parchment |\n| 72 | A silver teardrop earring containing a real teardrop |\n| 73 | An eggshell painted with scenes of misery in disturbing detail |\n| 74 | A fan that, when unfolded, shows a sleepy cat |\n| 75 | A set of bone pipes |\n| 76 | A four-leaf clover pressed inside a book discussing manners and etiquette |\n| 77 | A sheet of parchment upon which is drawn a mechanical contraption |\n| 78 | An ornate scabbard that fits no blade you have found |\n| 79 | An invitation to a party where a murder happened |\n| 80 | A bronze pentacle with an etching of a rat's head in its center |\n| 81 | A purple handkerchief embroidered with the name of an archmage |\n| 82 | Half a floor plan for a temple, a castle, or another structure |\n| 83 | A bit of folded cloth that, when unfolded, turns into a stylish cap |\n| 84 | A receipt of deposit at a bank in a far-off city |\n| 85 | A diary with seven missing pages |\n| 86 | An empty silver snuffbox bearing the inscription \"dreams\" on its lid |\n| 87 | An iron holy symbol devoted to an unknown god |\n| 88 | A book about a legendary hero's rise and fall, with the last chapter missing |\n| 89 | A vial of dragon blood |\n| 90 | An ancient arrow of elven design |\n| 91 | A needle that never bends |\n| 92 | An ornate brooch of dwarven design |\n| 93 | An empty wine bottle bearing a pretty label that says, \"The Wizard of Wines Winery, Red Dragon Crush, 331422-W\" |\n| 94 | A mosaic tile with a multicolored, glazed surface |\n| 95 | A petrified mouse |\n| 96 | A black pirate flag adorned with a dragon's skull and crossbones |\n| 97 | A tiny mechanical crab or spider that moves about when it's not being observed |\n| 98 | A glass jar containing lard with a label that reads, \"Griffon Grease\" |\n| 99 | A wooden box with a ceramic bottom that holds a living worm with a head on each end of its body |\n| 100 | A metal urn containing the ashes of a hero |"
+   },
+   "links": []
+  },
+  {
+   "id": "EQT008",
+   "slug": "equipment_table.crafting",
+   "type": "equipment_table",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Creare oggetti non magici",
+    "en": "Crafting Nonmagical Items"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "EQG008",
+    "hoursPerDay": 8,
+    "gpPerDay": 10,
+    "materialsFraction": 0.5,
+    "defaultHelpers": 1
+   },
+   "text": {
+    "it": "Per creare un oggetto non magico sono necessari strumenti, materie prime e tempo, di cui troverai maggiori dettagli di seguito. Se il personaggio soddisfa i prerequisiti, può creare l'oggetto, utilizzarlo o venderlo al normale prezzo indicato.\n\n**Strumenti.** Nella sezione \"Strumenti\" di \"Equipaggiamento\" sono indicati quelli con cui realizzare determinati oggetti. Se non sono presenti nell'elenco, sarà il DM a determinare gli strumenti necessari alla loro creazione. Per creare un oggetto, il personaggio deve avere competenza nello strumento richiesto, oltre ad averlo con sé. Chiunque lo aiuti deve avere competenza a sua volta.\n\n**Materie prime.** Per creare un oggetto servono materie prime del valore pari alla metà del suo costo d'acquisto (arrotondato per difetto). Per esempio, servono 750 mo di materie prime per realizzare un'armatura a piastre, il cui costo è di 1.500 mo. Sarà il DM a determinare se le materie prime appropriate sono disponibili o meno.\n\n**Tempo.** Per determinare quanti giorni sono richiesti per creare un oggetto (lavorando 8 ore al giorno), è necessario dividere il costo d'acquisto in mo per 10 (arrotondando le frazioni fino a un giorno). Per esempio, la balestra pesante vale 50 mo, quindi sono necessari 5 giorni per crearla. Se per realizzare un oggetto sono necessari più giorni, questi non devono per forza essere consecutivi.\n\nSe i personaggi uniscono le forze, il tempo di realizzazione si riduce. A tal fine, dividi il tempo necessario per creare un oggetto per il numero di personaggi che ci stanno lavorando. In genere, è possibile ricevere l'aiuto di un solo personaggio per volta, ma il DM potrebbe consentire l'intervento di più assistenti.",
+    "en": "To craft a nonmagical item, you need tools, raw materials, and time, each of which is detailed below. If you meet the requirements, you make the item, and you can use it or sell it at its normal price.\n\n**Tools.** The \"Tools\" section of \"Equipment\" lists which tools are required to make certain items. The GM assigns required tools for items not listed there. You must use the required tool to make an item and have proficiency with that tool. Anyone who helps you must also have proficiency with it.\n\n**Raw Materials.** To make an item, you need raw materials worth half its purchase cost (round down). For example, you need 750 GP of raw materials to make Plate Armor, which sells for 1,500 GP. The GM determines whether appropriate raw materials are available.\n\n**Time.** To determine how many days (working 8 hours a day) it takes to make an item, divide its purchase cost in GP by 10 (round a fraction up to a day). For example, you need 5 days to make a Heavy Crossbow, which sells for 50 GP. If an item requires multiple days, the days needn't be consecutive.\n\nCharacters can combine their efforts to shorten the crafting time. Divide the time needed to create an item by the number of characters working on it. Normally, only one other character can assist you, but the GM might allow more assistants."
+   },
+   "links": [
+    "REG141",
+    "ARM012",
+    "WPN035"
+   ]
+  },
+  {
+   "id": "EQT009",
+   "slug": "equipment_table.healing_potions",
+   "type": "equipment_table",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Realizzare pozioni di guarigione",
+    "en": "Brewing Potions of Healing"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "EQG009",
+    "costCp": 2500,
+    "days": 1,
+    "tool": "TLS020",
+    "item": "OBJ072"
+   },
+   "text": {
+    "it": "Se un personaggio ha competenza nella borsa da erborista, può creare una pozione di guarigione. A tal fine, è necessario utilizzare la borsa e 25 mo di materie prime nel corso di 1 giorno (8 ore di lavoro).",
+    "en": "A character who has proficiency with the Herbalism Kit can create a Potion of Healing. Doing so requires using that kit and 25 GP of raw material over the course of 1 day (8 hours of work)."
+   },
+   "links": [
+    "TLS020",
+    "OBJ072",
+    "REG141"
+   ]
+  },
+  {
+   "id": "EQT010",
+   "slug": "equipment_table.spell_scrolls",
+   "type": "equipment_table",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Trascrivere pergamene magiche",
+    "en": "Scribing Spell Scrolls"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "EQG010",
+    "byLevel": [
+     {
+      "days": 1,
+      "costCp": 1500
+     },
+     {
+      "days": 1,
+      "costCp": 2500
+     },
+     {
+      "days": 3,
+      "costCp": 10000
+     },
+     {
+      "days": 5,
+      "costCp": 15000
+     },
+     {
+      "days": 10,
+      "costCp": 100000
+     },
+     {
+      "days": 25,
+      "costCp": 150000
+     },
+     {
+      "days": 40,
+      "costCp": 1000000
+     },
+     {
+      "days": 50,
+      "costCp": 1250000
+     },
+     {
+      "days": 60,
+      "costCp": 1500000
+     },
+     {
+      "days": 120,
+      "costCp": 5000000
+     }
+    ],
+    "tools": [
+     "ABL003",
+     "TLS003"
+    ]
+   },
+   "text": {
+    "it": "Un incantatore può trascrivere un incantesimo su una pergamena per creare una pergamena magica secondo le regole seguenti.\n\n**Tempo e costo.** Il tempo e il denaro necessari per trascrivere una pergamena variano in base al livello dell'incantesimo, come mostrato nella tabella Costi delle pergamene magiche. Per ogni giorno di trascrizione è necessario lavorare per 8 ore. Se per una pergamena sono necessari più giorni, questi non devono per forza essere consecutivi.\n\n**Prerequisiti della trascrizione.** Per trascrivere una pergamena, il personaggio deve avere competenza nell'abilità Arcano o nelle scorte da calligrafo, oltre ad avere l'incantesimo preparato durante ogni giorno di trascrizione. Inoltre, deve disporre delle componenti materiali richieste. Se l'incantesimo consuma componenti materiali, lo farà solo una volta completata la pergamena. L'incantesimo trascritto sfrutta la CD del tiro salvezza sull'incantesimo e il bonus di attacco dell'incantesimo del personaggio.\n\n**Trucchetti.** Se l'incantesimo sulla pergamena è un trucchetto, chiunque lo lanci può farlo al livello dell'incantatore che lo ha trascritto.\n\n**Costi delle pergamene magiche**\n| **Livello dell'incantesimo** | **Tempo** | **Costo** |\n| --- | --- | --- |\n| Trucchetto | 1 giorno | 15 mo |\n| 1 | 1 giorno | 25 mo |\n| 2 | 3 giorni | 100 mo |\n| 3 | 5 giorni | 150 mo |\n| 4 | 10 giorni | 1000 mo |\n| 5 | 25 giorni | 1500 mo |\n| 6 | 40 giorni | 10.000 mo |\n| 7 | 50 giorni | 12.500 mo |\n| 8 | 60 giorni | 15.000 mo |\n| 9 | 120 giorni | 50.000 mo |",
+    "en": "A spellcaster can transfer a spell to a scroll and create a Spell Scroll, using the rules below.\n\n**Time and Cost.** Scribing a scroll takes an amount of time and money based on the level of the spell, as shown in the Spell Scroll Costs table. For each day of inscription, you must work for 8 hours. If a scroll requires multiple days, those days needn't be consecutive.\n\n**Prerequisites for the Scribe.** To scribe a scroll, you must have proficiency in the Arcana skill or with Calligrapher's Supplies and have the spell prepared on each day of the inscription. You must also have at hand any Material components required by the spell; if the spell consumes its Material components, they are consumed only when you complete the scroll. The scroll's spell uses your spell save DC and spell attack bonus.\n\n**Cantrips.** If the scribed spell is a cantrip, the version on the scroll works as if the caster were your level.\n\n**Spell Scroll Costs**\n| **Spell Level** | **Time** | **Cost** |\n| --- | --- | --- |\n| Cantrip | 1 day | 15 GP |\n| 1 | 1 day | 25 GP |\n| 2 | 3 days | 100 GP |\n| 3 | 5 days | 150 GP |\n| 4 | 10 days | 1,000 GP |\n| 5 | 25 days | 1,500 GP |\n| 6 | 40 days | 10,000 GP |\n| 7 | 50 days | 12,500 GP |\n| 8 | 60 days | 15,000 GP |\n| 9 | 120 days | 50,000 GP |"
+   },
+   "links": [
+    "ABL003",
+    "TLS003",
+    "OBJ068",
+    "OBJ069",
+    "REG142"
+   ]
+  },
   {
    "id": "OBJ001",
    "slug": "item.travelers_clothes",
@@ -3242,6 +3686,779 @@
     "en": "A Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag."
    },
    "links": []
+  },
+  {
+   "id": "OBJ095",
+   "slug": "item.camel",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Cammello",
+    "en": "Camel"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "mount",
+    "priceCp": 5000,
+    "weightLb": 0,
+    "carryLb": 450,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG001"
+   },
+   "text": {
+    "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. Vedi \"Mostri\" per la scheda delle statistiche.\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
+    "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. See \"Monsters\" for the animal's stat block.\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ096",
+   "slug": "item.riding_horse",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Cavallo da galoppo",
+    "en": "Riding Horse"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Horse, Riding"
+    ]
+   },
+   "data": {
+    "category": "mount",
+    "priceCp": 7500,
+    "weightLb": 0,
+    "carryLb": 480,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG001"
+   },
+   "text": {
+    "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. Vedi \"Mostri\" per la scheda delle statistiche.\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
+    "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. See \"Monsters\" for the animal's stat block.\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ097",
+   "slug": "item.warhorse",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Cavallo da guerra",
+    "en": "Warhorse"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "mount",
+    "priceCp": 40000,
+    "weightLb": 0,
+    "carryLb": 540,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG001"
+   },
+   "text": {
+    "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. Vedi \"Mostri\" per la scheda delle statistiche.\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
+    "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. See \"Monsters\" for the animal's stat block.\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ098",
+   "slug": "item.draft_horse",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Cavallo da tiro",
+    "en": "Draft Horse"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Horse, Draft"
+    ]
+   },
+   "data": {
+    "category": "mount",
+    "priceCp": 5000,
+    "weightLb": 0,
+    "carryLb": 540,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG001"
+   },
+   "text": {
+    "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. Vedi \"Mostri\" per la scheda delle statistiche.\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
+    "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. See \"Monsters\" for the animal's stat block.\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ099",
+   "slug": "item.elephant",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Elefante",
+    "en": "Elephant"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "mount",
+    "priceCp": 20000,
+    "weightLb": 0,
+    "carryLb": 1320,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG001"
+   },
+   "text": {
+    "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. Vedi \"Mostri\" per la scheda delle statistiche.\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
+    "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. See \"Monsters\" for the animal's stat block.\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ100",
+   "slug": "item.mastiff",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Mastino",
+    "en": "Mastiff"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "mount",
+    "priceCp": 2500,
+    "weightLb": 0,
+    "carryLb": 195,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG001"
+   },
+   "text": {
+    "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. Vedi \"Mostri\" per la scheda delle statistiche.\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
+    "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. See \"Monsters\" for the animal's stat block.\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ101",
+   "slug": "item.mule",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Mulo",
+    "en": "Mule"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "mount",
+    "priceCp": 800,
+    "weightLb": 0,
+    "carryLb": 420,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG001"
+   },
+   "text": {
+    "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. Vedi \"Mostri\" per la scheda delle statistiche.\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
+    "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. See \"Monsters\" for the animal's stat block.\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ102",
+   "slug": "item.pony",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Pony",
+    "en": "Pony"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "mount",
+    "priceCp": 3000,
+    "weightLb": 0,
+    "carryLb": 225,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG001"
+   },
+   "text": {
+    "it": "Una cavalcatura può consentire a un personaggio di attraversare rapidamente un territorio selvaggio, ma il suo scopo primario è trasportare l'equipaggiamento che altrimenti rallenterebbe il suo padrone. Vedi \"Mostri\" per la scheda delle statistiche.\n\n**Cavalcature e carico.** Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
+    "en": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. See \"Monsters\" for the animal's stat block.\n\n**Mounts and Cargo.** An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ103",
+   "slug": "item.chariot",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Biga",
+    "en": "Chariot"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "vehicle",
+    "priceCp": 25000,
+    "weightLb": 100,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG002"
+   },
+   "text": {
+    "it": "Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
+    "en": "An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ104",
+   "slug": "item.cart",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Carretto",
+    "en": "Cart"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "vehicle",
+    "priceCp": 1500,
+    "weightLb": 200,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG002"
+   },
+   "text": {
+    "it": "Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
+    "en": "An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ105",
+   "slug": "item.wagon",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Carro",
+    "en": "Wagon"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "vehicle",
+    "priceCp": 3500,
+    "weightLb": 400,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG002"
+   },
+   "text": {
+    "it": "Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
+    "en": "An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ106",
+   "slug": "item.carriage",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Carrozza",
+    "en": "Carriage"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "vehicle",
+    "priceCp": 10000,
+    "weightLb": 600,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG002"
+   },
+   "text": {
+    "it": "Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
+    "en": "An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ107",
+   "slug": "item.feed",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Nutrimento (al giorno)",
+    "en": "Feed (per day)"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Feed per day"
+    ]
+   },
+   "data": {
+    "category": "vehicle",
+    "priceCp": 5,
+    "weightLb": 10,
+    "consumable": true,
+    "attunement": false,
+    "icon": "EQG002"
+   },
+   "text": {
+    "it": "Cibo per una cavalcatura o un animale da soma per un giorno.",
+    "en": "Food for a mount or a pack animal for one day."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ108",
+   "slug": "item.riding_saddle",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Sella da galoppo",
+    "en": "Riding Saddle"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Saddle, Riding"
+    ]
+   },
+   "data": {
+    "category": "vehicle",
+    "priceCp": 1000,
+    "weightLb": 25,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG002"
+   },
+   "text": {
+    "it": "Una sella include un morso, una briglia, delle redini e qualunque altra attrezzatura necessaria per il suo utilizzo.",
+    "en": "A saddle comes with a bit, a bridle, reins, and any other equipment needed to use the saddle."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ109",
+   "slug": "item.exotic_saddle",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Sella esotica",
+    "en": "Exotic Saddle"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Saddle, Exotic"
+    ]
+   },
+   "data": {
+    "category": "vehicle",
+    "priceCp": 6000,
+    "weightLb": 40,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG002"
+   },
+   "text": {
+    "it": "Una sella include un morso, una briglia, delle redini e qualunque altra attrezzatura necessaria per il suo utilizzo. È necessaria una sella esotica per cavalcare una creatura acquatica o volante.",
+    "en": "A saddle comes with a bit, a bridle, reins, and any other equipment needed to use the saddle. An Exotic Saddle is required for riding an aquatic or a flying mount."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ110",
+   "slug": "item.military_saddle",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Sella militare",
+    "en": "Military Saddle"
+   },
+   "aliases": {
+    "it": [],
+    "en": [
+     "Saddle, Military"
+    ]
+   },
+   "data": {
+    "category": "vehicle",
+    "priceCp": 2000,
+    "weightLb": 30,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG002"
+   },
+   "text": {
+    "it": "Una sella include un morso, una briglia, delle redini e qualunque altra attrezzatura necessaria per il suo utilizzo. Una sella militare conferisce vantaggio a qualsiasi prova di caratteristica effettuata per non farsi disarcionare.",
+    "en": "A saddle comes with a bit, a bridle, reins, and any other equipment needed to use the saddle. A Military Saddle gives Advantage on any ability check you make to remain mounted."
+   },
+   "links": [
+    "REG004"
+   ]
+  },
+  {
+   "id": "OBJ111",
+   "slug": "item.sled",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Slitta",
+    "en": "Sled"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "vehicle",
+    "priceCp": 2000,
+    "weightLb": 300,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG002"
+   },
+   "text": {
+    "it": "Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
+    "en": "An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ112",
+   "slug": "item.rowboat",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Barca a remi",
+    "en": "Rowboat"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "ship",
+    "priceCp": 5000,
+    "weightLb": 100,
+    "speedMph": 1.5,
+    "crew": 1,
+    "ac": 11,
+    "hp": 50,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG002",
+    "passengers": 3
+   },
+   "text": {
+    "it": "**Velocità.** Una nave che naviga contro forti raffiche di vento si muove alla metà della velocità. In caso di bonaccia (assenza di vento), per muovere le imbarcazioni è necessario remare, dato che non possono sfruttare le vele.\n\n**Equipaggio.** Una nave più grande di un barcone o una barca a remi necessita di un equipaggio di gregari abili per poter essere governata; il numero minimo è quello indicato nei dati.\n\n**Passeggeri.** È il numero di passeggeri di taglia Piccola e Media che la nave può accogliere in delle apposite amache. Una nave dotata di alloggi privati può trasportare un quinto di questa quota. Solitamente, le amache costano 5 ma per ogni passeggero, ma i prezzi variano in base alla singola imbarcazione. Un piccolo alloggio privato costa in genere 2 mo al giorno.\n\n**Riparare una nave.** È possibile effettuare delle riparazioni a una nave mentre questa è ormeggiata. Per ripristinare un punto ferita di danno sono necessari 1 giorno e 20 mo di materiali e manodopera. Se le riparazioni sono eseguite in un luogo dove materiali e manodopera qualificata sono abbondanti, come un cantiere navale, il tempo di riparazione e i costi vengono dimezzati.\n\n**Fiumi e laghi.** I barconi e le barche a remi sono solitamente usati sui laghi e sui fiumi. Se un'imbarcazione segue la corrente, si aggiunge la velocità della corrente (solitamente 4,5 km all'ora) alla sua velocità. Non è possibile remare controcorrente se la corrente ha un'intensità rilevante, ma è possibile risalire un corso d'acqua portando queste imbarcazioni a riva e facendole trainare da uno o più animali da tiro.\n\nUna barca a remi può essere trasportata e pesa 50 chilogrammi.",
+    "en": "**Speed.** A ship sailing against a strong wind moves at half speed. In a dead calm (no wind), waterborne ships can't move under sail and must be rowed.\n\n**Crew.** A ship larger than a Keelboat or Rowboat needs a crew of skilled hirelings to function; the minimum number is shown in its data.\n\n**Passengers.** This is the number of Small and Medium passengers the ship can accommodate using hammocks. A ship outfitted with private accommodations can carry one-fifth as many passengers. A passenger usually pays 5 SP per day for a hammock, but prices can vary from ship to ship. A small private cabin usually costs 2 GP per day.\n\n**Ship Repair.** Repairs to a damaged ship can be made while the vessel is berthed. Repairing 1 Hit Point of damage requires 1 day and costs 20 GP for materials and labor. If the repairs are made in a location where supplies and skilled labor are abundant, such as a city shipyard, the repair time and cost are halved.\n\n**Rivers and Lakes.** Keelboats and Rowboats are used on lakes and rivers. If going downstream, add the speed of the current (typically 3 miles per hour) to the speed of the vehicle. These vehicles can't be rowed against any significant current, but they can be pulled upstream by draft animals on the shores.\n\nA Rowboat can be carried and weighs 100 pounds."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ113",
+   "slug": "item.keelboat",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Barcone",
+    "en": "Keelboat"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "ship",
+    "priceCp": 300000,
+    "weightLb": 0,
+    "speedMph": 1,
+    "crew": 1,
+    "ac": 15,
+    "hp": 100,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG002",
+    "passengers": 6,
+    "cargoTons": 0.5,
+    "damageThreshold": 10
+   },
+   "text": {
+    "it": "**Velocità.** Una nave che naviga contro forti raffiche di vento si muove alla metà della velocità. In caso di bonaccia (assenza di vento), per muovere le imbarcazioni è necessario remare, dato che non possono sfruttare le vele.\n\n**Equipaggio.** Una nave più grande di un barcone o una barca a remi necessita di un equipaggio di gregari abili per poter essere governata; il numero minimo è quello indicato nei dati.\n\n**Passeggeri.** È il numero di passeggeri di taglia Piccola e Media che la nave può accogliere in delle apposite amache. Una nave dotata di alloggi privati può trasportare un quinto di questa quota. Solitamente, le amache costano 5 ma per ogni passeggero, ma i prezzi variano in base alla singola imbarcazione. Un piccolo alloggio privato costa in genere 2 mo al giorno.\n\n**Riparare una nave.** È possibile effettuare delle riparazioni a una nave mentre questa è ormeggiata. Per ripristinare un punto ferita di danno sono necessari 1 giorno e 20 mo di materiali e manodopera. Se le riparazioni sono eseguite in un luogo dove materiali e manodopera qualificata sono abbondanti, come un cantiere navale, il tempo di riparazione e i costi vengono dimezzati.\n\n**Fiumi e laghi.** I barconi e le barche a remi sono solitamente usati sui laghi e sui fiumi. Se un'imbarcazione segue la corrente, si aggiunge la velocità della corrente (solitamente 4,5 km all'ora) alla sua velocità. Non è possibile remare controcorrente se la corrente ha un'intensità rilevante, ma è possibile risalire un corso d'acqua portando queste imbarcazioni a riva e facendole trainare da uno o più animali da tiro.\n\n**Soglia di danno.** La nave ha una soglia di danno (vedi il Glossario).",
+    "en": "**Speed.** A ship sailing against a strong wind moves at half speed. In a dead calm (no wind), waterborne ships can't move under sail and must be rowed.\n\n**Crew.** A ship larger than a Keelboat or Rowboat needs a crew of skilled hirelings to function; the minimum number is shown in its data.\n\n**Passengers.** This is the number of Small and Medium passengers the ship can accommodate using hammocks. A ship outfitted with private accommodations can carry one-fifth as many passengers. A passenger usually pays 5 SP per day for a hammock, but prices can vary from ship to ship. A small private cabin usually costs 2 GP per day.\n\n**Ship Repair.** Repairs to a damaged ship can be made while the vessel is berthed. Repairing 1 Hit Point of damage requires 1 day and costs 20 GP for materials and labor. If the repairs are made in a location where supplies and skilled labor are abundant, such as a city shipyard, the repair time and cost are halved.\n\n**Rivers and Lakes.** Keelboats and Rowboats are used on lakes and rivers. If going downstream, add the speed of the current (typically 3 miles per hour) to the speed of the vehicle. These vehicles can't be rowed against any significant current, but they can be pulled upstream by draft animals on the shores.\n\n**Damage Threshold.** The ship has a damage threshold (see the Rules Glossary)."
+   },
+   "links": [
+    "GLO045"
+   ]
+  },
+  {
+   "id": "OBJ114",
+   "slug": "item.airship",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Dirigibile",
+    "en": "Airship"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "ship",
+    "priceCp": 4000000,
+    "weightLb": 0,
+    "speedMph": 8,
+    "crew": 10,
+    "ac": 13,
+    "hp": 300,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG002",
+    "passengers": 20,
+    "cargoTons": 1
+   },
+   "text": {
+    "it": "**Equipaggio.** Una nave più grande di un barcone o una barca a remi necessita di un equipaggio di gregari abili per poter essere governata; il numero minimo è quello indicato nei dati.\n\n**Passeggeri.** È il numero di passeggeri di taglia Piccola e Media che la nave può accogliere in delle apposite amache. Una nave dotata di alloggi privati può trasportare un quinto di questa quota. Solitamente, le amache costano 5 ma per ogni passeggero, ma i prezzi variano in base alla singola imbarcazione. Un piccolo alloggio privato costa in genere 2 mo al giorno.\n\n**Riparare una nave.** È possibile effettuare delle riparazioni a una nave mentre questa è ormeggiata. Per ripristinare un punto ferita di danno sono necessari 1 giorno e 20 mo di materiali e manodopera. Se le riparazioni sono eseguite in un luogo dove materiali e manodopera qualificata sono abbondanti, come un cantiere navale, il tempo di riparazione e i costi vengono dimezzati.",
+    "en": "**Crew.** A ship larger than a Keelboat or Rowboat needs a crew of skilled hirelings to function; the minimum number is shown in its data.\n\n**Passengers.** This is the number of Small and Medium passengers the ship can accommodate using hammocks. A ship outfitted with private accommodations can carry one-fifth as many passengers. A passenger usually pays 5 SP per day for a hammock, but prices can vary from ship to ship. A small private cabin usually costs 2 GP per day.\n\n**Ship Repair.** Repairs to a damaged ship can be made while the vessel is berthed. Repairing 1 Hit Point of damage requires 1 day and costs 20 GP for materials and labor. If the repairs are made in a location where supplies and skilled labor are abundant, such as a city shipyard, the repair time and cost are halved."
+   },
+   "links": []
+  },
+  {
+   "id": "OBJ115",
+   "slug": "item.galley",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Galea",
+    "en": "Galley"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "ship",
+    "priceCp": 3000000,
+    "weightLb": 0,
+    "speedMph": 4,
+    "crew": 80,
+    "ac": 15,
+    "hp": 500,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG002",
+    "cargoTons": 150,
+    "damageThreshold": 20
+   },
+   "text": {
+    "it": "**Velocità.** Una nave che naviga contro forti raffiche di vento si muove alla metà della velocità. In caso di bonaccia (assenza di vento), per muovere le imbarcazioni è necessario remare, dato che non possono sfruttare le vele.\n\n**Equipaggio.** Una nave più grande di un barcone o una barca a remi necessita di un equipaggio di gregari abili per poter essere governata; il numero minimo è quello indicato nei dati.\n\n**Passeggeri.** È il numero di passeggeri di taglia Piccola e Media che la nave può accogliere in delle apposite amache. Una nave dotata di alloggi privati può trasportare un quinto di questa quota. Solitamente, le amache costano 5 ma per ogni passeggero, ma i prezzi variano in base alla singola imbarcazione. Un piccolo alloggio privato costa in genere 2 mo al giorno.\n\n**Riparare una nave.** È possibile effettuare delle riparazioni a una nave mentre questa è ormeggiata. Per ripristinare un punto ferita di danno sono necessari 1 giorno e 20 mo di materiali e manodopera. Se le riparazioni sono eseguite in un luogo dove materiali e manodopera qualificata sono abbondanti, come un cantiere navale, il tempo di riparazione e i costi vengono dimezzati.\n\n**Soglia di danno.** La nave ha una soglia di danno (vedi il Glossario).",
+    "en": "**Speed.** A ship sailing against a strong wind moves at half speed. In a dead calm (no wind), waterborne ships can't move under sail and must be rowed.\n\n**Crew.** A ship larger than a Keelboat or Rowboat needs a crew of skilled hirelings to function; the minimum number is shown in its data.\n\n**Passengers.** This is the number of Small and Medium passengers the ship can accommodate using hammocks. A ship outfitted with private accommodations can carry one-fifth as many passengers. A passenger usually pays 5 SP per day for a hammock, but prices can vary from ship to ship. A small private cabin usually costs 2 GP per day.\n\n**Ship Repair.** Repairs to a damaged ship can be made while the vessel is berthed. Repairing 1 Hit Point of damage requires 1 day and costs 20 GP for materials and labor. If the repairs are made in a location where supplies and skilled labor are abundant, such as a city shipyard, the repair time and cost are halved.\n\n**Damage Threshold.** The ship has a damage threshold (see the Rules Glossary)."
+   },
+   "links": [
+    "GLO045"
+   ]
+  },
+  {
+   "id": "OBJ116",
+   "slug": "item.sailing_ship",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Nave a vela",
+    "en": "Sailing Ship"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "ship",
+    "priceCp": 1000000,
+    "weightLb": 0,
+    "speedMph": 2,
+    "crew": 20,
+    "ac": 15,
+    "hp": 300,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG002",
+    "passengers": 20,
+    "cargoTons": 100,
+    "damageThreshold": 15
+   },
+   "text": {
+    "it": "**Velocità.** Una nave che naviga contro forti raffiche di vento si muove alla metà della velocità. In caso di bonaccia (assenza di vento), per muovere le imbarcazioni è necessario remare, dato che non possono sfruttare le vele.\n\n**Equipaggio.** Una nave più grande di un barcone o una barca a remi necessita di un equipaggio di gregari abili per poter essere governata; il numero minimo è quello indicato nei dati.\n\n**Passeggeri.** È il numero di passeggeri di taglia Piccola e Media che la nave può accogliere in delle apposite amache. Una nave dotata di alloggi privati può trasportare un quinto di questa quota. Solitamente, le amache costano 5 ma per ogni passeggero, ma i prezzi variano in base alla singola imbarcazione. Un piccolo alloggio privato costa in genere 2 mo al giorno.\n\n**Riparare una nave.** È possibile effettuare delle riparazioni a una nave mentre questa è ormeggiata. Per ripristinare un punto ferita di danno sono necessari 1 giorno e 20 mo di materiali e manodopera. Se le riparazioni sono eseguite in un luogo dove materiali e manodopera qualificata sono abbondanti, come un cantiere navale, il tempo di riparazione e i costi vengono dimezzati.\n\n**Soglia di danno.** La nave ha una soglia di danno (vedi il Glossario).",
+    "en": "**Speed.** A ship sailing against a strong wind moves at half speed. In a dead calm (no wind), waterborne ships can't move under sail and must be rowed.\n\n**Crew.** A ship larger than a Keelboat or Rowboat needs a crew of skilled hirelings to function; the minimum number is shown in its data.\n\n**Passengers.** This is the number of Small and Medium passengers the ship can accommodate using hammocks. A ship outfitted with private accommodations can carry one-fifth as many passengers. A passenger usually pays 5 SP per day for a hammock, but prices can vary from ship to ship. A small private cabin usually costs 2 GP per day.\n\n**Ship Repair.** Repairs to a damaged ship can be made while the vessel is berthed. Repairing 1 Hit Point of damage requires 1 day and costs 20 GP for materials and labor. If the repairs are made in a location where supplies and skilled labor are abundant, such as a city shipyard, the repair time and cost are halved.\n\n**Damage Threshold.** The ship has a damage threshold (see the Rules Glossary)."
+   },
+   "links": [
+    "GLO045"
+   ]
+  },
+  {
+   "id": "OBJ117",
+   "slug": "item.warship",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Nave da guerra",
+    "en": "Warship"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "ship",
+    "priceCp": 2500000,
+    "weightLb": 0,
+    "speedMph": 2.5,
+    "crew": 60,
+    "ac": 15,
+    "hp": 500,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG002",
+    "passengers": 60,
+    "cargoTons": 200,
+    "damageThreshold": 20
+   },
+   "text": {
+    "it": "**Velocità.** Una nave che naviga contro forti raffiche di vento si muove alla metà della velocità. In caso di bonaccia (assenza di vento), per muovere le imbarcazioni è necessario remare, dato che non possono sfruttare le vele.\n\n**Equipaggio.** Una nave più grande di un barcone o una barca a remi necessita di un equipaggio di gregari abili per poter essere governata; il numero minimo è quello indicato nei dati.\n\n**Passeggeri.** È il numero di passeggeri di taglia Piccola e Media che la nave può accogliere in delle apposite amache. Una nave dotata di alloggi privati può trasportare un quinto di questa quota. Solitamente, le amache costano 5 ma per ogni passeggero, ma i prezzi variano in base alla singola imbarcazione. Un piccolo alloggio privato costa in genere 2 mo al giorno.\n\n**Riparare una nave.** È possibile effettuare delle riparazioni a una nave mentre questa è ormeggiata. Per ripristinare un punto ferita di danno sono necessari 1 giorno e 20 mo di materiali e manodopera. Se le riparazioni sono eseguite in un luogo dove materiali e manodopera qualificata sono abbondanti, come un cantiere navale, il tempo di riparazione e i costi vengono dimezzati.\n\n**Soglia di danno.** La nave ha una soglia di danno (vedi il Glossario).",
+    "en": "**Speed.** A ship sailing against a strong wind moves at half speed. In a dead calm (no wind), waterborne ships can't move under sail and must be rowed.\n\n**Crew.** A ship larger than a Keelboat or Rowboat needs a crew of skilled hirelings to function; the minimum number is shown in its data.\n\n**Passengers.** This is the number of Small and Medium passengers the ship can accommodate using hammocks. A ship outfitted with private accommodations can carry one-fifth as many passengers. A passenger usually pays 5 SP per day for a hammock, but prices can vary from ship to ship. A small private cabin usually costs 2 GP per day.\n\n**Ship Repair.** Repairs to a damaged ship can be made while the vessel is berthed. Repairing 1 Hit Point of damage requires 1 day and costs 20 GP for materials and labor. If the repairs are made in a location where supplies and skilled labor are abundant, such as a city shipyard, the repair time and cost are halved.\n\n**Damage Threshold.** The ship has a damage threshold (see the Rules Glossary)."
+   },
+   "links": [
+    "GLO045"
+   ]
+  },
+  {
+   "id": "OBJ118",
+   "slug": "item.longship",
+   "type": "item",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Nave lunga",
+    "en": "Longship"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "category": "ship",
+    "priceCp": 1000000,
+    "weightLb": 0,
+    "speedMph": 3,
+    "crew": 40,
+    "ac": 15,
+    "hp": 300,
+    "consumable": false,
+    "attunement": false,
+    "icon": "EQG002",
+    "passengers": 150,
+    "cargoTons": 10,
+    "damageThreshold": 15
+   },
+   "text": {
+    "it": "**Velocità.** Una nave che naviga contro forti raffiche di vento si muove alla metà della velocità. In caso di bonaccia (assenza di vento), per muovere le imbarcazioni è necessario remare, dato che non possono sfruttare le vele.\n\n**Equipaggio.** Una nave più grande di un barcone o una barca a remi necessita di un equipaggio di gregari abili per poter essere governata; il numero minimo è quello indicato nei dati.\n\n**Passeggeri.** È il numero di passeggeri di taglia Piccola e Media che la nave può accogliere in delle apposite amache. Una nave dotata di alloggi privati può trasportare un quinto di questa quota. Solitamente, le amache costano 5 ma per ogni passeggero, ma i prezzi variano in base alla singola imbarcazione. Un piccolo alloggio privato costa in genere 2 mo al giorno.\n\n**Riparare una nave.** È possibile effettuare delle riparazioni a una nave mentre questa è ormeggiata. Per ripristinare un punto ferita di danno sono necessari 1 giorno e 20 mo di materiali e manodopera. Se le riparazioni sono eseguite in un luogo dove materiali e manodopera qualificata sono abbondanti, come un cantiere navale, il tempo di riparazione e i costi vengono dimezzati.\n\n**Soglia di danno.** La nave ha una soglia di danno (vedi il Glossario).",
+    "en": "**Speed.** A ship sailing against a strong wind moves at half speed. In a dead calm (no wind), waterborne ships can't move under sail and must be rowed.\n\n**Crew.** A ship larger than a Keelboat or Rowboat needs a crew of skilled hirelings to function; the minimum number is shown in its data.\n\n**Passengers.** This is the number of Small and Medium passengers the ship can accommodate using hammocks. A ship outfitted with private accommodations can carry one-fifth as many passengers. A passenger usually pays 5 SP per day for a hammock, but prices can vary from ship to ship. A small private cabin usually costs 2 GP per day.\n\n**Ship Repair.** Repairs to a damaged ship can be made while the vessel is berthed. Repairing 1 Hit Point of damage requires 1 day and costs 20 GP for materials and labor. If the repairs are made in a location where supplies and skilled labor are abundant, such as a city shipyard, the repair time and cost are halved.\n\n**Damage Threshold.** The ship has a damage threshold (see the Rules Glossary)."
+   },
+   "links": [
+    "GLO045"
+   ]
   }
  ]
 }

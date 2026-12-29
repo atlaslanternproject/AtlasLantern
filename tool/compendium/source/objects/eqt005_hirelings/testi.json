@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Gregari",
+  "en": "Hirelings"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "I gregari abili includono chiunque venga ingaggiato per sbrigare un servizio che richieda una competenza (in un'arma, in uno strumento o in un'abilità): un mercenario, un artigiano, uno scriba e così via. La paga indicata nella tabella Gregari è quella minima, ma i più esperti potrebbero esigere una tariffa superiore. I gregari inesperti vengono assunti per lavori che non richiedono particolare maestria, come ad esempio il manovale e il facchino.\n\n**Gregari**\n| **Servizio** | **Costo** |\n| --- | --- |\n| Gregario abile | 2 mo al giorno |\n| Gregario inesperto | 2 ma al giorno |\n| Messaggero | 2 mr per 1,5 km |",
+  "en": "Skilled hirelings include anyone hired to perform a service that involves a proficiency (including weapon, tool, or skill): a mercenary, an artisan, a scribe, or the like. The pay shown on the Hirelings table is a minimum; some expert hirelings require more pay. Untrained hirelings are hired for work that requires no particular proficiencies; they include laborers and porters.\n\n**Hirelings**\n| **Service** | **Cost** |\n| --- | --- |\n| Skilled hireling | 2 GP per day |\n| Untrained hireling | 2 SP per day |\n| Messenger | 2 CP per mile |"
+ }
+}

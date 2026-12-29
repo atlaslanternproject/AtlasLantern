@@ -117,6 +117,10 @@ import '../mondo/reg136_effetti_ambientali.dart';
 import '../combattimento/reg137_interagire_oggetti.dart';
 import '../combattimento/reg138_non_visti.dart';
 import '../incantesimi/reg140_identificare_incantesimo.dart';
+import '../equipaggiamento/reg141_creare_oggetti.dart';
+import '../equipaggiamento/reg142_pergamene.dart';
+import '../equipaggiamento/reg143_spese.dart';
+import '../equipaggiamento/reg144_cavalcature_veicoli.dart';
 
 const List<RuleInfo> allRules = [
   reg001Info,
@@ -233,4 +237,8 @@ const List<RuleInfo> allRules = [
   reg137Info,
   reg138Info,
   reg140Info,
+  reg141Info,
+  reg142Info,
+  reg143Info,
+  reg144Info,
 ];

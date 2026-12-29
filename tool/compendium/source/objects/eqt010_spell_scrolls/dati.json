@@ -1,0 +1,62 @@
+{
+ "id": "EQT010",
+ "slug": "equipment_table.spell_scrolls",
+ "type": "equipment_table",
+ "source": "srd52",
+ "data": {
+  "icon": "EQG010",
+  "byLevel": [
+   {
+    "days": 1,
+    "costCp": 1500
+   },
+   {
+    "days": 1,
+    "costCp": 2500
+   },
+   {
+    "days": 3,
+    "costCp": 10000
+   },
+   {
+    "days": 5,
+    "costCp": 15000
+   },
+   {
+    "days": 10,
+    "costCp": 100000
+   },
+   {
+    "days": 25,
+    "costCp": 150000
+   },
+   {
+    "days": 40,
+    "costCp": 1000000
+   },
+   {
+    "days": 50,
+    "costCp": 1250000
+   },
+   {
+    "days": 60,
+    "costCp": 1500000
+   },
+   {
+    "days": 120,
+    "costCp": 5000000
+   }
+  ],
+  "tools": [
+   "ABL003",
+   "TLS003"
+  ]
+ },
+ "links": [
+  "ABL003",
+  "TLS003",
+  "OBJ068",
+  "OBJ069",
+  "REG142"
+ ]
+}

@@ -132,3 +132,7 @@ export 'mondo/reg136_effetti_ambientali.dart';
 export 'combattimento/reg137_interagire_oggetti.dart';
 export 'combattimento/reg138_non_visti.dart';
 export 'incantesimi/reg140_identificare_incantesimo.dart';
+export 'equipaggiamento/reg141_creare_oggetti.dart';
+export 'equipaggiamento/reg142_pergamene.dart';
+export 'equipaggiamento/reg143_spese.dart';
+export 'equipaggiamento/reg144_cavalcature_veicoli.dart';

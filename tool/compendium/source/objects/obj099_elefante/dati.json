@@ -1,0 +1,16 @@
+{
+ "id": "OBJ099",
+ "slug": "item.elephant",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "mount",
+  "priceCp": 20000,
+  "weightLb": 0,
+  "carryLb": 1320,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG001"
+ },
+ "links": []
+}

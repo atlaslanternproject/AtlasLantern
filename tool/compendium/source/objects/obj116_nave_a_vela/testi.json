@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Nave a vela",
+  "en": "Sailing Ship"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "**Velocità.** Una nave che naviga contro forti raffiche di vento si muove alla metà della velocità. In caso di bonaccia (assenza di vento), per muovere le imbarcazioni è necessario remare, dato che non possono sfruttare le vele.\n\n**Equipaggio.** Una nave più grande di un barcone o una barca a remi necessita di un equipaggio di gregari abili per poter essere governata; il numero minimo è quello indicato nei dati.\n\n**Passeggeri.** È il numero di passeggeri di taglia Piccola e Media che la nave può accogliere in delle apposite amache. Una nave dotata di alloggi privati può trasportare un quinto di questa quota. Solitamente, le amache costano 5 ma per ogni passeggero, ma i prezzi variano in base alla singola imbarcazione. Un piccolo alloggio privato costa in genere 2 mo al giorno.\n\n**Riparare una nave.** È possibile effettuare delle riparazioni a una nave mentre questa è ormeggiata. Per ripristinare un punto ferita di danno sono necessari 1 giorno e 20 mo di materiali e manodopera. Se le riparazioni sono eseguite in un luogo dove materiali e manodopera qualificata sono abbondanti, come un cantiere navale, il tempo di riparazione e i costi vengono dimezzati.\n\n**Soglia di danno.** La nave ha una soglia di danno (vedi il Glossario).",
+  "en": "**Speed.** A ship sailing against a strong wind moves at half speed. In a dead calm (no wind), waterborne ships can't move under sail and must be rowed.\n\n**Crew.** A ship larger than a Keelboat or Rowboat needs a crew of skilled hirelings to function; the minimum number is shown in its data.\n\n**Passengers.** This is the number of Small and Medium passengers the ship can accommodate using hammocks. A ship outfitted with private accommodations can carry one-fifth as many passengers. A passenger usually pays 5 SP per day for a hammock, but prices can vary from ship to ship. A small private cabin usually costs 2 GP per day.\n\n**Ship Repair.** Repairs to a damaged ship can be made while the vessel is berthed. Repairing 1 Hit Point of damage requires 1 day and costs 20 GP for materials and labor. If the repairs are made in a location where supplies and skilled labor are abundant, such as a city shipyard, the repair time and cost are halved.\n\n**Damage Threshold.** The ship has a damage threshold (see the Rules Glossary)."
+ }
+}

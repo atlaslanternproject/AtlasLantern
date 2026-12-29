@@ -1,0 +1,15 @@
+{
+ "id": "OBJ107",
+ "slug": "item.feed",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "vehicle",
+  "priceCp": 5,
+  "weightLb": 10,
+  "consumable": true,
+  "attunement": false,
+  "icon": "EQG002"
+ },
+ "links": []
+}

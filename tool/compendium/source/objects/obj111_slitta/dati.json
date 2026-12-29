@@ -1,0 +1,15 @@
+{
+ "id": "OBJ111",
+ "slug": "item.sled",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "vehicle",
+  "priceCp": 2000,
+  "weightLb": 300,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG002"
+ },
+ "links": []
+}

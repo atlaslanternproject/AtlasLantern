@@ -70,7 +70,8 @@ void main() {
     // 29/12/2026 (v0.111): REG071-140 tranne 7 da confermare (63 regole) → 879.
     // 29/12/2026 (v0.112): glossario, 152 termini su 154 → 1031.
     // Le voci nuove resteranno bozze finché non le approva nella revisione.
-    expect(data.visible(includeDrafts: false).length, 1031);
+    // 29/12/2026 (v0.113): 24 oggetti, 10 tabelle, REG142-144 → 1068.
+    expect(data.visible(includeDrafts: false).length, 1068);
     expect(data.visible(includeDrafts: true).length, _allEntries());
     expect(_allEntries(), greaterThan(433));
   });

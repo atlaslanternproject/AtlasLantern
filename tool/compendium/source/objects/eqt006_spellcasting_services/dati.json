@@ -1,0 +1,36 @@
+{
+ "id": "EQT006",
+ "slug": "equipment_table.spellcasting_services",
+ "type": "equipment_table",
+ "source": "srd52",
+ "data": {
+  "icon": "EQG006",
+  "byLevel": [
+   3000,
+   5000,
+   20000,
+   30000,
+   200000,
+   200000,
+   2000000,
+   2000000,
+   2000000,
+   10000000
+  ],
+  "availability": [
+   "village",
+   "village",
+   "village",
+   "town",
+   "town",
+   "town",
+   "city",
+   "city",
+   "city",
+   "city"
+  ]
+ },
+ "links": [
+  "REG143"
+ ]
+}

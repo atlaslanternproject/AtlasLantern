@@ -1,0 +1,11 @@
+{
+ "id": "EQT007",
+ "slug": "equipment_table.trinkets",
+ "type": "equipment_table",
+ "source": "srd52",
+ "data": {
+  "icon": "EQG007",
+  "roll": "d100"
+ },
+ "links": []
+}

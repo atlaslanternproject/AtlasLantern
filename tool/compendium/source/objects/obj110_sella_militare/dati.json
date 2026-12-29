@@ -1,0 +1,17 @@
+{
+ "id": "OBJ110",
+ "slug": "item.military_saddle",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "vehicle",
+  "priceCp": 2000,
+  "weightLb": 30,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG002"
+ },
+ "links": [
+  "REG004"
+ ]
+}

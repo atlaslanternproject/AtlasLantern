@@ -864,3 +864,11 @@ Testi scritti dall'SRD 5.2.1 (inglese) con l'italiano del glossario SRD; misure 
 3. **Velocità**: non richiama REG106 (ancora da approvare), ha il suo testo, preso dal glossario SRD. **Al giorno**: stessa cosa con REG139.
 4. **Differenza dal disegno**: il pop-up non ha la riga "Per Lucien: 1d20 + 2 su Destrezza" (in Biblioteca non c'è un personaggio scelto); al suo posto, se il termine ha una voce, "Apri la voce".
 5. **Dove c'è il "?"**: dati delle carte (Concentrazione, Rituale, Classe Armatura, Sintonia, Dado Vita, Tiri salvezza, Armature, Tipo di creatura, Velocità, Abilità, CD), scheda (Taglia, Caratteristiche), creazione guidata (Abilità della classe, Taglia, Caratteristiche).
+
+### 54. Compendio al 100%, Parte 3: equipaggiamento (29/12/2026, v0.113.0) — DA CONFERMARE
+1. **34 voci nuove dall'SRD 5.2.1** (pp. 100–103; italiano pp. 113–117): 24 oggetti (8 cavalcature, 9 finimenti e veicoli da tiro, 7 navi, OBJ095–118) e 10 tabelle (EQT001–010) con l'icona del loro gruppo (EQG001–010). Lo **stallaggio** è solo una riga della tabella (non si possiede); pane, formaggio, birra e vino sono solo righe di Vitto e alloggio (l'SRD non dà il peso).
+2. **REG141 resta "da approvare"**: "materie prime pari alla metà del costo, arrotondato per difetto". Ho arrotondato nella moneta del prezzo (25 mo → 12 mo; 5 ma → 2 ma). Se preferisci al rame (25 mo → 12 mo e 5 ma), si cambia una riga in `reg141_creare_oggetti.dart`.
+3. **Monili, riga 83**: l'SRD inglese dice "cap" (berretto), quello italiano "mantello". Ho tenuto i due testi SRD come sono.
+4. **Nutrimento (al giorno)**: l'SRD non ha un testo per questa voce; ho scritto una frase breve ("Cibo per una cavalcatura o un animale da soma per un giorno").
+5. **Cavalcature → Mostri**: il collegamento alla scheda della creatura arriva con la Parte 4 (CRE).
+6. **Navi**: la velocità si mostra in km/h (1 miglio = 1,5 km, come nell'SRD italiano) o in mph secondo Torre > Lingua.

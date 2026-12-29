@@ -25,6 +25,7 @@ const Map<String, String> datePatterns = {
 /// Convenzione dei manuali italiani di D&D.
 const double metersPerFoot = 0.3;
 const double kilogramsPerPound = 0.5;
+const double kilometersPerMile = 1.5;
 
 /// Data nel formato scelto ([format] = uno dei codici qui sopra).
 String formatDate(DateTime date, {String format = dateFormatDmy}) =>
@@ -46,6 +47,11 @@ String formatLength(double feet, {String unit = lengthMeters, String locale = 'i
     unit == lengthFeet
         ? '${_number(feet, locale)} ft'
         : '${_number(feet * metersPerFoot, locale)} m';
+
+/// Velocità di viaggio dalle miglia orarie del manuale, es. 8 mph → "12 km/h" oppure "8 mph"
+/// (convenzione dei manuali italiani: 1 miglio = 1,5 km; 29/12/2026, navi).
+String formatTravelSpeed(double mph, {String unit = lengthMeters, String locale = 'it'}) =>
+    unit == lengthFeet ? '${_number(mph, locale)} mph' : '${_number(mph * kilometersPerMile, locale)} km/h';
 
 /// Peso dalle libbre del manuale, es. 3 lb → "1,5 kg" oppure "3 lb".
 String formatWeight(double pounds, {String unit = weightKilograms, String locale = 'it'}) =>
