@@ -4807,4 +4807,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creationIncreasePlusOne => '+1 to:';
+
+  @override
+  String creationSpeed(String value) {
+    return 'Speed $value';
+  }
+
+  @override
+  String get creationSpeciesOption => 'Ancestry, lineage or legacy';
+
+  @override
+  String get creationSpeciesSkill => 'Species skill';
 }

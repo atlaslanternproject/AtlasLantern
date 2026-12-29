@@ -23,6 +23,7 @@ import '../domain/creation_steps.dart';
 import 'creation_step_bar.dart';
 import 'steps/background_step.dart';
 import 'steps/class_step.dart';
+import 'steps/species_step.dart';
 
 class CreationPage extends ConsumerWidget {
   const CreationPage({super.key});
@@ -42,6 +43,7 @@ class CreationPage extends ConsumerWidget {
     final body = switch (step) {
       CreationStep.classe => ClassStep(draft: draft, visible: visible, onChange: change),
       CreationStep.background => BackgroundStep(draft: draft, visible: visible, onChange: change),
+      CreationStep.specie => SpeciesStep(draft: draft, visible: visible, onChange: change),
       _ => const SizedBox(),
     };
     final last = step == lastReadyStep;

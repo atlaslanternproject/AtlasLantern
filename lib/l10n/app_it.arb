@@ -1263,5 +1263,8 @@
   "creationIncreaseTwo": "+2 e +1",
   "creationIncreaseThree": "+1, +1, +1",
   "creationIncreasePlusTwo": "+2 a:",
-  "creationIncreasePlusOne": "+1 a:"
+  "creationIncreasePlusOne": "+1 a:",
+  "creationSpeed": "Velocità {value}",
+  "creationSpeciesOption": "Discendenza, lignaggio o retaggio",
+  "creationSpeciesSkill": "Abilità della specie"
 }

@@ -38,6 +38,13 @@ bool stepDone(CreationStep s, CreationDraft d, Map<String, CompendiumEntry> byId
       if (bg == null || creationUnusable(bg).isNotEmpty) return false;
       final tools = backgroundToolChoice(bg);
       return backgroundIncreaseValid(bg, d.bgIncrease) && (tools.length <= 1 || tools.contains(d.bgTool));
+    case CreationStep.specie:
+      final sp = byId[d.speciesId];
+      if (sp == null || creationUnusable(sp).isNotEmpty) return false;
+      final c = speciesChoices(sp, byId.values);
+      bool ok(List<String> options, String? pick) => options.isEmpty || options.contains(pick);
+      return ok(c.sizes, d.speciesSize) && ok(c.options, d.speciesOption) && ok(c.spellAbility, d.speciesSpellAbility) &&
+          (c.skills == null || c.skills!.contains(d.speciesSkill));
     default:
       return false;
   }

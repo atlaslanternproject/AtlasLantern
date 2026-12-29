@@ -4815,4 +4815,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get creationIncreasePlusOne => '+1 a:';
+
+  @override
+  String creationSpeed(String value) {
+    return 'Velocità $value';
+  }
+
+  @override
+  String get creationSpeciesOption => 'Discendenza, lignaggio o retaggio';
+
+  @override
+  String get creationSpeciesSkill => 'Abilità della specie';
 }

@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.106.0",
+      "date": "2026-12-29",
+      "it": [
+        "Creazione guidata (in prova), passo 3 Specie: le specie della Biblioteca e solo le scelte che i loro dati chiedono: taglia, discendenza o lignaggio, caratteristica per i loro incantesimi e l'abilità di un tratto."
+      ],
+      "en": [
+        "Guided creation (preview), step 3 Species: the Library species and only the choices their data asks for: size, ancestry or lineage, ability for their spells and a trait's skill."
+      ]
+    },
+    {
       "version": "0.105.0",
       "date": "2026-12-29",
       "it": [

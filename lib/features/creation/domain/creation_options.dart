@@ -71,3 +71,22 @@ bool backgroundIncreaseValid(CompendiumEntry bg, Map<String, int> choice) {
   final picked = <Ast, int>{for (final MapEntry(:key, :value) in choice.entries) ?Ast.byCode(key): value};
   return picked.length == choice.length && isValidIncrease(backgroundIncrease(backgroundAbilities(bg.data['abilities'])), picked);
 }
+
+// --- Specie (passo 3) ---
+
+/// Scelte della specie dai dati (REG060 per la taglia): taglie, opzioni (discendenza,
+/// lignaggio, retaggio), caratteristica per gli incantesimi, abilità di un tratto.
+/// Liste vuote = niente da scegliere.
+({List<String> sizes, List<String> options, List<String> spellAbility, List<String>? skills}) speciesChoices(
+    CompendiumEntry sp, Iterable<CompendiumEntry> visible) {
+  final s = SpeciesData.fromData(sp.data);
+  if (s == null) return (sizes: const [], options: const [], spellAbility: const [], skills: null);
+  final skillTrait = s.traits.where((t) => t.raw['skills'] is List).firstOrNull;
+  final listed = [for (final x in (skillTrait?.raw['skills'] as List?) ?? const []) '$x'];
+  return (
+    sizes: speciesSizeIsChoice(s) ? [for (final z in s.sizes) z.name] : const [],
+    options: [for (final o in s.options) o.code],
+    spellAbility: s.spellAbility,
+    skills: skillTrait == null ? null : (listed.isNotEmpty ? listed : [for (final e in visible) if (e.type == 'skill') e.id]),
+  );
+}

@@ -7600,6 +7600,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'+1 to:'**
   String get creationIncreasePlusOne;
+
+  /// No description provided for @creationSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed {value}'**
+  String creationSpeed(String value);
+
+  /// No description provided for @creationSpeciesOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Ancestry, lineage or legacy'**
+  String get creationSpeciesOption;
+
+  /// No description provided for @creationSpeciesSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Species skill'**
+  String get creationSpeciesSkill;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
