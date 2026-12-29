@@ -2222,3 +2222,53 @@ Pulsanti controllati:
 - Modalità sviluppatore, prototipo dei dadi 3D ("Lancia d6/d20"): **CORRETTO** (ora passa da rollDice; su Manuale si scrive il numero, poi l'animazione).
 - Modalità sviluppatore, "Prova critico/fallimento": non tirano (mostrano un risultato fisso per provare gli effetti). Scelta dei dadi: sceglie e basta.
 - Non esistono ancora altri pulsanti di tiro (scheda personaggio, campagne).
+
+**Passo 5: PROPOSTA per la creazione guidata del personaggio (solo testo, nessun codice)**
+Mockup: `04_taverna\crea-metodo` (approvato), `crea-classe` … `crea-riepilogo`, `crea-4d6`, `crea-4d6-manuale`, `casuale-regole`, `casuale`, `pronti`, `pronto`.
+
+*Cosa esiste già e si riusa (identico)*
+- Dati: schema 2 del personaggio (`character_build.dart`: specie con opzione e taglia, background con aumenti, classe con abilità/PF/scelte, talenti, lingue, incantesimi, equipaggiamento A/B), lettura/scrittura e controlli (`character_build_codec.dart`, `character_build_check.dart`, `character_validation.dart`), regole Firestore schema 2 già provate sull'emulatore (non ancora pubblicate).
+- Regole: REG026 serie standard, REG027 4d6, REG028 acquisto a punti, REG053/054 aumenti, REG055 equipaggiamento del background, REG060 taglia e velocità, REG051 prerequisiti dei talenti, REG065 punti ferita, REG066 scelte per livello (`class_choice.dart`, con "quando si cambia"), REG067 trucchetti e preparati, REG046 Classe Armatura.
+- Interfaccia: righe chiuse (`atlas_fold_row.dart`), tabelle (`AtlasTable`), tabella delle caratteristiche (`abilities_table.dart`), carta aperta per "Scopri di più" (`entry_viewer.dart`, scheda della classe a linguette), tiro unico `rollDice` per il 4d6 (Automatico o Manuale, regola 4), inventario (aggiunta di oggetti, monete), pop-up e Lucien con testi fissi.
+- Compendio SRD: 12 classi, 12 sottoclassi, 9 specie, 4 background, 17 talenti, 19 lingue, 339 incantesimi, armi, armature, strumenti, oggetti e dotazioni.
+
+*Passi piccoli, in ordine (uno per versione, ognuno con test e prove a 320 px)*
+1. "Crea personaggio" con le 4 strade del mockup approvato (Ti guido io, Scheda veloce, Casuale, Pronti: le ultime 3 "in arrivo"), barra dei 10 passi e **bozza salvata solo sul dispositivo** (niente Firestore finché non si conferma).
+2. Passo 1 Classe: griglia delle 12 classi, riquadro con dati veri (caratteristica primaria, Dado Vita, armature) e "Scopri di più" = scheda della classe. Abilità della classe (scelta).
+3. Passo 2 Background: i 4 SRD; aumenti +2/+1 o +1/+1/+1 (REG054), talento d'origine, strumento, equipaggiamento A/B.
+4. Passo 3 Specie: le 9 SRD, con opzione (es. retaggio del Tiefling, lignaggio dell'Elfo) e taglia (REG060).
+5. Passo 4 Lingue: Comune + le lingue da scegliere (regola nuova da scrivere, vedi sotto).
+6. Passo 5 Caratteristiche: serie standard, acquisto a punti, 4d6 (Automatico o dado vero, mai chiesto ogni volta); poi gli aumenti del background, con "Perché questo numero?".
+7. Passo 6 Equipaggiamento: A/B della classe e del background messi nell'inventario (REG055), oro nella borsa.
+8. Passo 7 Incantesimi: trucchetti e preparati dal REG067 (libro del Mago compreso); solo per gli incantatori.
+9. Passi 8–9 Aspetto e Dettagli: **campi liberi scritti dal giocatore** (mai testi proposti dall'app: regola del roleplay), allineamento da elenco.
+10. Passo 10 Riepilogo con i controlli (es. "Manca un incantesimo nel libro" con "Vai"), PF (REG065), CA (REG046), Iniziativa e Velocità; "Conferma" = il personaggio si crea su Firestore.
+11. Dopo: Personaggio casuale (solo regole, "non decide la storia"), Personaggi pronti, Scheda veloce.
+
+*Cosa cambia nelle regole Firestore e perché*
+- **Aspetto e dettagli**: oggi `base` accetta solo i campi dello schema 2 (ogni campo sconosciuto viene rifiutato). Serve un campo nuovo (es. `base.story`: aspetto, personalità, ideali, legami, difetti, storia, allineamento) con limiti di lunghezza, aggiunto a `validCharacter` e `validCharacterChange`; poi prove sull'emulatore, compreso il personaggio "al massimo di tutto" (il margine sul limite di 1000 controlli è di circa 100–300: i campi di testo costano poco, ma va misurato).
+- Bozza solo sul dispositivo: **nessuna regola nuova**. Creare direttamente in schema 2 è già permesso dalle regole provate.
+- Ordine: prima vanno pubblicate le regole dello schema 2 (in attesa del tuo ok), poi quelle con `story`.
+
+*Cosa manca nei dati*
+- Background: nell'SRD solo **4** (Accolito, Criminale, Sapiente, Soldato). Gli altri solo nel pacchetto privato, mai nel repository.
+- Regole da scrivere (prima verificate sul testo SRD 5.2): lingue di partenza (Comune + 2 a scelta), Iniziativa (modificatore di Destrezza), competenze dalla classe e dal background messe insieme, equipaggiamento della classe nell'inventario (simile a REG055). DA VERIFICARE sul testo prima del codice.
+- Frasi brevi delle classi del mockup ("Studia la magia sui libri…", "Impegno alto"): non sono testo SRD; servono testi scritti a mano o si mostrano solo i dati.
+- Personaggi pronti: 12 schede da preparare a mano (solo scelte di regole SRD).
+- Allineamento: elenco dei 9 allineamenti nei testi IT/EN.
+
+*Scelte per te (con il mio consiglio)*
+1. **Bozza**: (A) solo sul dispositivo finché non confermi; (B) su Firestore come bozza. **Consiglio A**: niente regole nuove e niente personaggi a metà sul server.
+2. **Livello di partenza**: (A) solo il 1° finché non c'è "Sali di livello"; (B) dal 1° al 20° subito. **Consiglio A**.
+3. **Frasi delle classi e "Impegno"** del passo 1: (A) le scrivi tu a mano; (B) solo dati SRD (caratteristica, Dado Vita, armature). **Consiglio B** per ora, A quando vuoi.
+4. **Aspetto e dettagli**: campo nuovo `story` nelle regole Firestore. **Consiglio sì**, con limiti di lunghezza e solo testo del giocatore.
+5. **Tiro 4d6**: (A) una sola serie di 6 tiri, niente ritiri; (B) ritiri permessi. **Consiglio A**: il DM decide le eccezioni (REG026, "metodi permessi dal DM").
+6. **Personaggio casuale**: (A) solo "Equilibrato" e "Una parte la scelgo io" all'inizio; (B) anche "Tutto a caso". **Consiglio A**: le combinazioni strane si aggiungono dopo. Mai storia o nome scelti dall'app.
+7. **Personaggi pronti**: (A) solo scelte di regole, nome e storia li scrive il giocatore; (B) con nome e storia già scritti. **Consiglio A** (regola del roleplay: l'app non scrive storie al posto dei giocatori).
+8. **Scheda veloce**: (A) dopo la guidata, con gli stessi controlli; (B) prima. **Consiglio A**.
+
+*Tappe che consiglio dopo (una riga ciascuna)*
+- Scheda personaggio nuova (Esplorazione, Battaglia, Abilità, "Perché questo numero?", Magia con provenienza, Privilegi): dopo la creazione guidata, riusa le linguette e le righe chiuse di questa tappa.
+- PDF: dopo la scheda nuova; incantesimi in tabella con V/S/M, slot dei 9 livelli da aggiornare a matita (regola 11).
+- Sprite a pezzi (figura intera e busto = ritratto): dopo il PDF; mai testi che facciano pensare a immagini generate con l'AI (regola 12).
+- Campagne: dopo che i personaggi sono completi; regole Firestore nuove (membri, DM), il DM ha l'ultima parola, niente chat (regola 13).
