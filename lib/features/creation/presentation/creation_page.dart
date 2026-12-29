@@ -27,6 +27,7 @@ import 'steps/class_step.dart';
 import 'steps/equipment_step.dart';
 import 'steps/languages_step.dart';
 import 'steps/species_step.dart';
+import 'steps/spells_step.dart';
 
 class CreationPage extends ConsumerWidget {
   const CreationPage({super.key});
@@ -50,6 +51,7 @@ class CreationPage extends ConsumerWidget {
       CreationStep.lingue => LanguagesStep(draft: draft, visible: visible, onChange: change),
       CreationStep.caratteristiche => AbilitiesStep(draft: draft, visible: visible, onChange: change),
       CreationStep.equipaggiamento => EquipmentStep(draft: draft, visible: visible, onChange: change),
+      CreationStep.incantesimi => SpellsStep(draft: draft, visible: visible, onChange: change),
       _ => const SizedBox(),
     };
     final last = step == lastReadyStep;

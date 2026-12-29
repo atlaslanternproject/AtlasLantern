@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.110.0",
+      "date": "2026-12-29",
+      "it": [
+        "Creazione guidata (in prova), passo 7 Incantesimi: trucchetti e incantesimi preparati del 1° livello dalla tabella della classe, scelti fra gli incantesimi della Biblioteca con la lista della classe; per il Mago prima il libro di sei incantesimi, poi i preparati fra quelli del libro."
+      ],
+      "en": [
+        "Guided creation (preview), step 7 Spells: level 1 cantrips and prepared spells from the class table, chosen among the Library spells of the class list; for the Wizard first the six-spell spellbook, then the prepared spells from the book."
+      ]
+    },
+    {
       "version": "0.109.0",
       "date": "2026-12-29",
       "it": [

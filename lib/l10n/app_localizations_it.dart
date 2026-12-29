@@ -4893,4 +4893,33 @@ class AppLocalizationsIt extends AppLocalizations {
   String creationNeedsStep(String step) {
     return 'Prima scegli: $step.';
   }
+
+  @override
+  String get creationCantrips => 'Trucchetti';
+
+  @override
+  String get creationPreparedSpells => 'Incantesimi preparati';
+
+  @override
+  String get creationSpellbook => 'Libro degli incantesimi';
+
+  @override
+  String get creationPreparedFromBook => 'Gli incantesimi preparati si scelgono fra quelli del libro.';
+
+  @override
+  String get creationNoSpells => 'La tua classe non lancia incantesimi al 1° livello: puoi andare avanti.';
+
+  @override
+  String creationSpellsShort(int count, int needed) {
+    return 'Nella Biblioteca ci sono $count voci per questa scelta, ne servono $needed: chiedi al DM come completarla.';
+  }
+
+  @override
+  String get creationSpellHint => 'Tocca un incantesimo per sceglierlo o toglierlo: la sua scheda breve compare nel riquadro.';
+
+  @override
+  String get faqQ68 => 'Cos\'è \"Ti guido io\" e dove trovo il personaggio che sto creando?';
+
+  @override
+  String get faqA68 => 'È la creazione guidata, ancora in prova: si accende con la modalità sviluppatore. Ti accompagna passo per passo (classe, background, specie, lingue, caratteristiche, equipaggiamento, incantesimi) usando solo le voci che vedi in Biblioteca. La bozza resta solo su questo dispositivo: se cancelli i dati del browser si perde. Il salvataggio del personaggio arriverà con il Riepilogo.';
 }

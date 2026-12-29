@@ -8,6 +8,7 @@ import '../../../rules/rules.dart';
 import 'creation_draft.dart';
 import 'creation_equipment.dart';
 import 'creation_options.dart';
+import 'creation_spells.dart';
 
 enum CreationStep {
   classe,
@@ -56,6 +57,8 @@ bool stepDone(CreationStep s, CreationDraft d, Map<String, CompendiumEntry> byId
       if (cls == null || bg == null) return false;
       return classEquipmentDone(cls, d.classEquipment, d.classPicks, equipmentTools(byId.values)) &&
           backgroundEquipmentDone(bg, d.bgEquipment, d.bgPicks, d.bgTool);
+    case CreationStep.incantesimi:
+      return cls != null && spellsDone(d, cls, byId.values);
     default:
       return false;
   }

@@ -7720,6 +7720,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'First choose: {step}.'**
   String creationNeedsStep(String step);
+
+  /// No description provided for @creationCantrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrips'**
+  String get creationCantrips;
+
+  /// No description provided for @creationPreparedSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared spells'**
+  String get creationPreparedSpells;
+
+  /// No description provided for @creationSpellbook.
+  ///
+  /// In en, this message translates to:
+  /// **'Spellbook'**
+  String get creationSpellbook;
+
+  /// No description provided for @creationPreparedFromBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared spells are chosen from those in the spellbook.'**
+  String get creationPreparedFromBook;
+
+  /// No description provided for @creationNoSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Your class doesn\'t cast spells at level 1: you can go on.'**
+  String get creationNoSpells;
+
+  /// No description provided for @creationSpellsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'The Library has {count} entries for this choice, {needed} are needed: ask the DM how to complete it.'**
+  String creationSpellsShort(int count, int needed);
+
+  /// No description provided for @creationSpellHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a spell to choose or remove it: its short card appears in the panel.'**
+  String get creationSpellHint;
+
+  /// No description provided for @faqQ68.
+  ///
+  /// In en, this message translates to:
+  /// **'What is \"Guide me\" and where is the character I\'m creating?'**
+  String get faqQ68;
+
+  /// No description provided for @faqA68.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s the guided creation, still in preview: turn it on with developer mode. It takes you step by step (class, background, species, languages, ability scores, equipment, spells) using only the entries you see in the Library. The draft stays only on this device: clearing the browser data loses it. Saving the character will come with the Summary.'**
+  String get faqA68;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1538,5 +1538,15 @@
   "@creationEquipmentChoose": {"placeholders":{"what":{"type":"String"}}},
   "creationEquipmentNote": "Coins can be spent right away on other equipment, together with the DM. Items go into the inventory when you save the character in the Summary.",
   "creationNeedsStep": "First choose: {step}.",
-  "@creationNeedsStep": {"placeholders":{"step":{"type":"String"}}}
+  "@creationNeedsStep": {"placeholders":{"step":{"type":"String"}}},
+  "creationCantrips": "Cantrips",
+  "creationPreparedSpells": "Prepared spells",
+  "creationSpellbook": "Spellbook",
+  "creationPreparedFromBook": "Prepared spells are chosen from those in the spellbook.",
+  "creationNoSpells": "Your class doesn't cast spells at level 1: you can go on.",
+  "creationSpellsShort": "The Library has {count} entries for this choice, {needed} are needed: ask the DM how to complete it.",
+  "@creationSpellsShort": {"placeholders":{"count":{"type":"int"},"needed":{"type":"int"}}},
+  "creationSpellHint": "Tap a spell to choose or remove it: its short card appears in the panel.",
+  "faqQ68": "What is \"Guide me\" and where is the character I'm creating?",
+  "faqA68": "It's the guided creation, still in preview: turn it on with developer mode. It takes you step by step (class, background, species, languages, ability scores, equipment, spells) using only the entries you see in the Library. The draft stays only on this device: clearing the browser data loses it. Saving the character will come with the Summary."
 }

@@ -4885,4 +4885,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String creationNeedsStep(String step) {
     return 'First choose: $step.';
   }
+
+  @override
+  String get creationCantrips => 'Cantrips';
+
+  @override
+  String get creationPreparedSpells => 'Prepared spells';
+
+  @override
+  String get creationSpellbook => 'Spellbook';
+
+  @override
+  String get creationPreparedFromBook => 'Prepared spells are chosen from those in the spellbook.';
+
+  @override
+  String get creationNoSpells => 'Your class doesn\'t cast spells at level 1: you can go on.';
+
+  @override
+  String creationSpellsShort(int count, int needed) {
+    return 'The Library has $count entries for this choice, $needed are needed: ask the DM how to complete it.';
+  }
+
+  @override
+  String get creationSpellHint => 'Tap a spell to choose or remove it: its short card appears in the panel.';
+
+  @override
+  String get faqQ68 => 'What is \"Guide me\" and where is the character I\'m creating?';
+
+  @override
+  String get faqA68 => 'It\'s the guided creation, still in preview: turn it on with developer mode. It takes you step by step (class, background, species, languages, ability scores, equipment, spells) using only the entries you see in the Library. The draft stays only on this device: clearing the browser data loses it. Saving the character will come with the Summary.';
 }
