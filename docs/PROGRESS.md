@@ -2285,3 +2285,14 @@ Foto: `..\risorse\verifica_mockup_1\` (tel/pc, scuro/chiaro: mappa con lente, ri
 6. Tira un d20 fino a un 1 naturale: il dado si spezza; un tocco salta l'effetto; con "Riduci animazioni" il dado è già spezzato.
 7. Torre > Gameplay su Manuale: "Tira" di una carta incantesimo (es. Palla di fuoco) chiede il totale dei dadi veri e aggiunge i modificatori.
 8. Leggi la proposta del Passo 5 e rispondi alle 8 scelte.
+
+## Pubblicazione v0.103 (29/12/2026) — branch `tappa-mockup-1`
+- Parte 1, ritocchi, **v0.103.1+144** (commit `e303645`): nella linguetta Tabella prima la tabella dei livelli, poi la riga chiusa "Dati della classe" (suppliche e metamagia solo contate, "vedi Suppliche occulte"); linguette in una riga che scorre; ricerca sul telefono: il pannello si chiude dopo un filtro; "Supplica · Warlock". 940 test, analyze pulito.
+- Foto dall'app vera (build web locale, da ospite, in italiano) in `..\risorse\verifica_mockup_2\`: nessun codice (AST/ABL…) e nomi in italiano. I codici delle foto di prima venivano dallo strumento delle foto, che non passava i nomi delle voci: l'app invece li passa (`entry_viewer_page.dart`).
+- Parte 2:
+  1. Copia delle regole online in `..\risorse\regole_backup_2026-12-29\`: uguali a `main`, come atteso.
+  2. Emulatore: 131/131 e Storage 17/17.
+  3. **Regole Firestore dello schema 2 pubblicate** alle 09:49 UTC (ricontrollate: online = `firestore.rules`).
+  4. **FERMO**: per provare con un personaggio di prova sul sito v0.98 serve un account; Claude non ne ha uno → lo chiede a Yato.
+  5–6. Il sito NON è pubblicato: è ancora alla v0.98. La build della v0.103.1 è pronta in `build/web`.
+- La Parte 3 (creazione guidata) non è iniziata: parte solo dopo che la Parte 2 è finita bene.
