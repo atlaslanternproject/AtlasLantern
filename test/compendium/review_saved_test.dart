@@ -18,6 +18,7 @@ import 'package:atlaslantern_flutter/compendium/providers/compendium_providers.d
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
 import 'package:atlaslantern_flutter/features/settings/provider/dev_mode_provider.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
+import 'package:atlaslantern_flutter/features/settings/data/account_preferences_sync.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -84,6 +85,8 @@ void main() {
     final c = ProviderContainer(overrides: [
       compendiumProvider.overrideWith((ref) async => data),
       shippedReviewsProvider.overrideWith((ref) async => const {}),
+      // Accesso finto: i filtri degli incantesimi (Parte 8) leggono i dati di tiro, che lo chiedono.
+      preferencesUidProvider.overrideWithValue('prova'),
     ]);
     addTearDown(c.dispose);
     c.read(devModeProvider.notifier).enable();

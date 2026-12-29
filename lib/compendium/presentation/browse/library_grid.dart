@@ -7,6 +7,7 @@
 // lunghi si accorciano. Se i riquadri sono troppo bassi: cambiare _height.
 // Eccezione (DA-CONFERMARE n. 40, 23/12/2026): se nome e numero non ci stanno (telefono
 // stretto, testo grande) meno colonne e riquadri più alti (library_tile_layout.dart).
+// 29/12/2026 (Parte 8): pulsante "Preferiti" sotto i riquadri (favorites_page.dart), non per gli ospiti.
 // [embedded]: dentro una pagina che scorre già tutta (compendium_home_page.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,6 +20,7 @@ import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
 import '../../../core/widgets/cards/atlas_card.dart';
 import '../../../core/widgets/layout/atlas_page_inset.dart';
+import '../../../features/auth/providers/guest_provider.dart';
 import '../../domain/compendium_browse.dart';
 import '../../domain/compendium_category.dart';
 import '../../domain/compendium_entry.dart';
@@ -109,6 +111,23 @@ class LibraryGrid extends ConsumerWidget {
                 ],
               ),
             ),
+            if (!ref.watch(isGuestProvider)) ...[
+              const SizedBox(height: AtlasSpacing.md),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton.icon(
+                  key: const Key('library-favorites'),
+                  onPressed: () => context.push(AppRoutes.compendiumFavorites),
+                  icon: Icon(Icons.star, color: p.gold),
+                  label: Text(l10n.compFavoritesOpen),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(AtlasLayout.minTouchTarget, AtlasLayout.minTouchTarget),
+                    foregroundColor: p.textPrimary,
+                    side: BorderSide(color: p.gold),
+                  ),
+                ),
+              ),
+            ],
             if (recent.isNotEmpty) ...[
               const SizedBox(height: AtlasSpacing.md),
               AtlasCard(

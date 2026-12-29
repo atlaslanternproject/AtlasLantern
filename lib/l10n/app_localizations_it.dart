@@ -5376,4 +5376,42 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA75 => 'Sono nomi di altre voci del compendio (incantesimi, condizioni, regole, oggetti, talenti, creature): toccali per aprire la loro carta. Le parole comuni, come \"luce\" o \"scudo\" usate nel senso di tutti i giorni, non si collegano.';
+
+  @override
+  String get compFilterDamage => 'Tipo di danno';
+
+  @override
+  String get compFilterSave => 'Tiro salvezza';
+
+  @override
+  String get compFavoritesTitle => 'Preferiti';
+
+  @override
+  String get compFavoritesSubtitle => 'Le voci con la stella, di ogni categoria';
+
+  @override
+  String get compFavoritesOpen => 'Preferiti';
+
+  @override
+  String get compCompare => 'Confronta';
+
+  @override
+  String get compCompareIcon => 'Icona';
+
+  @override
+  String compCompareWith(String name) {
+    return 'Confronta $name con…';
+  }
+
+  @override
+  String get compCompareSearch => 'Cerca una voce dello stesso tipo';
+
+  @override
+  String get compCompareMissing => 'Una delle due voci non c\'è (o non è dello stesso tipo). Torna indietro e scegline un\'altra.';
+
+  @override
+  String get faqQ76 => 'Come confronto due incantesimi, armi o altre voci?';
+
+  @override
+  String get faqA76 => 'Apri una voce e tocca \"Confronta\" sotto la carta: scegli un\'altra voce dello stesso tipo dall\'elenco (puoi cercarla per nome). Si apre una tabella con i dati delle due voci uno accanto all\'altro; dove una voce non ha un dato c\'è \"—\". L\'app non dice quale sia meglio: decidete voi al tavolo.';
 }

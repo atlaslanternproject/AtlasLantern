@@ -12,7 +12,9 @@
 import 'compendium_entry.dart';
 import 'item_price.dart';
 import 'monster_filters.dart';
+import 'spell_roll_filters.dart';
 export 'monster_filters.dart';
+export 'spell_roll_filters.dart';
 
 class EntryFilters {
   const EntryFilters({
@@ -32,6 +34,7 @@ class EntryFilters {
     this.attunement,
     this.consumable,
     this.monster = const MonsterFilters(),
+    this.spellRoll = const SpellRollFilters(),
   });
 
   final EntrySource? source;
@@ -61,6 +64,9 @@ class EntryFilters {
   /// Mostri: grado di sfida, taglia, tipo, movimento, Forma selvatica, famiglio.
   final MonsterFilters monster;
 
+  /// Incantesimi: tipo di danno e tiro salvezza dai dati di tiro (29/12/2026, spell_roll_filters.dart).
+  final SpellRollFilters spellRoll;
+
   /// Quanti filtri sono attivi (numero sul pulsante).
   int get active =>
       [
@@ -80,7 +86,8 @@ class EntryFilters {
         consumable,
       ].where((v) => v != null).length +
       (missingItalian ? 1 : 0) +
-      monster.active;
+      monster.active +
+      spellRoll.active;
 
   /// Quanti dei filtri di "Altri filtri" sono attivi.
   int get activeMore => [concentration, ritual, castingTime, component].where((v) => v != null).length;
@@ -102,8 +109,10 @@ class EntryFilters {
     bool? Function()? attunement,
     bool? Function()? consumable,
     MonsterFilters? monster,
+    SpellRollFilters? spellRoll,
   }) => EntryFilters(
     monster: monster ?? this.monster,
+    spellRoll: spellRoll ?? this.spellRoll,
     source: source == null ? this.source : source(),
     level: level == null ? this.level : level(),
     school: school == null ? this.school : school(),
@@ -138,7 +147,8 @@ class EntryFilters {
         (weightBand == null || weightBandOf(e) == weightBand) &&
         (attunement == null || (d['attunement'] == true) == attunement) &&
         (consumable == null || (d['consumable'] == true) == consumable) &&
-        monster.matches(e);
+        monster.matches(e) &&
+        spellRoll.matches(e);
   }
 
   Map<String, Object> toMap() => {

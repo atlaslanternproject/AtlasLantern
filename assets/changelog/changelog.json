@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.118.0",
+      "date": "2026-12-29",
+      "it": [
+        "Biblioteca: nuova pagina Preferiti, con le voci con la stella di tutte le categorie e gli aperti di recente (pulsante sotto i riquadri).",
+        "Confronta: sotto la carta aperta scegli un'altra voce dello stesso tipo e vedi i loro dati fianco a fianco.",
+        "Incantesimi: due filtri nuovi, Tipo di danno e Tiro salvezza, presi dai dati di tiro."
+      ],
+      "en": [
+        "Library: new Favourites page, with the starred entries of every category and the recently opened ones (button below the tiles).",
+        "Compare: below an open card, pick another entry of the same type and see their data side by side.",
+        "Spells: two new filters, Damage type and Saving throw, taken from the roll data."
+      ]
+    },
+    {
       "version": "0.117.0",
       "date": "2026-12-29",
       "it": [

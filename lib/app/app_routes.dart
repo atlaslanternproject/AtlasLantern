@@ -16,6 +16,8 @@ class AppRoutes {
   // Compendio (Q11-3): l'ingresso è una scheda della Home; le categorie sono pagine.
   static const String compendium = '/compendium';
   static String compendiumCategory(String category) => '$compendium/$category';
+  static const String compendiumFavorites = '$compendium/favorites';
+  static String compendiumCompare(String a, String b) => '$compendium/compare?a=$a&b=$b';
   // Personaggi (F5.3): l'elenco è una scheda della Home (Taverna); la scheda è una pagina.
   static const String characters = '/characters';
   static String character(String id) => '$characters/$id';

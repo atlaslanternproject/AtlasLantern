@@ -8422,6 +8422,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'They are names of other compendium entries (spells, conditions, rules, items, feats, creatures): tap them to open their card. Common words, like \"light\" or \"shield\" in their everyday sense, are not linked.'**
   String get faqA75;
+
+  /// No description provided for @compFilterDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage type'**
+  String get compFilterDamage;
+
+  /// No description provided for @compFilterSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving throw'**
+  String get compFilterSave;
+
+  /// No description provided for @compFavoritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get compFavoritesTitle;
+
+  /// No description provided for @compFavoritesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Starred entries from every category'**
+  String get compFavoritesSubtitle;
+
+  /// No description provided for @compFavoritesOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get compFavoritesOpen;
+
+  /// No description provided for @compCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get compCompare;
+
+  /// No description provided for @compCompareIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get compCompareIcon;
+
+  /// No description provided for @compCompareWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare {name} with…'**
+  String compCompareWith(String name);
+
+  /// No description provided for @compCompareSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search an entry of the same type'**
+  String get compCompareSearch;
+
+  /// No description provided for @compCompareMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two entries is missing (or not the same type). Go back and pick another one.'**
+  String get compCompareMissing;
+
+  /// No description provided for @faqQ76.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I compare two spells, weapons or other entries?'**
+  String get faqQ76;
+
+  /// No description provided for @faqA76.
+  ///
+  /// In en, this message translates to:
+  /// **'Open an entry and tap \"Compare\" below the card: pick another entry of the same type from the list (you can search it by name). A table opens with the data of both entries side by side; where an entry has no value you see \"—\". The app doesn\'t say which is better: you decide at the table.'**
+  String get faqA76;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

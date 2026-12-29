@@ -5368,4 +5368,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA75 => 'They are names of other compendium entries (spells, conditions, rules, items, feats, creatures): tap them to open their card. Common words, like \"light\" or \"shield\" in their everyday sense, are not linked.';
+
+  @override
+  String get compFilterDamage => 'Damage type';
+
+  @override
+  String get compFilterSave => 'Saving throw';
+
+  @override
+  String get compFavoritesTitle => 'Favourites';
+
+  @override
+  String get compFavoritesSubtitle => 'Starred entries from every category';
+
+  @override
+  String get compFavoritesOpen => 'Favourites';
+
+  @override
+  String get compCompare => 'Compare';
+
+  @override
+  String get compCompareIcon => 'Icon';
+
+  @override
+  String compCompareWith(String name) {
+    return 'Compare $name with…';
+  }
+
+  @override
+  String get compCompareSearch => 'Search an entry of the same type';
+
+  @override
+  String get compCompareMissing => 'One of the two entries is missing (or not the same type). Go back and pick another one.';
+
+  @override
+  String get faqQ76 => 'How do I compare two spells, weapons or other entries?';
+
+  @override
+  String get faqA76 => 'Open an entry and tap \"Compare\" below the card: pick another entry of the same type from the list (you can search it by name). A table opens with the data of both entries side by side; where an entry has no value you see \"—\". The app doesn\'t say which is better: you decide at the table.';
 }

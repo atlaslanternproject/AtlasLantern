@@ -5,6 +5,8 @@
 // - Altre voci: "Aggiungi al personaggio" (in arrivo) e Preferito.
 // - Ospite (22/12/2026): "Aggiungi…" e Preferito chiedono l'accesso (sign_in_prompt.dart);
 //   sotto, la fonte della voce (SRD 5.2.1, CC-BY-4.0). "Usa" delle luci resta: non salva.
+// - Tutte (29/12/2026, Parte 8): "Confronta" con un'altra voce dello stesso tipo
+//   (compare/compare_picker.dart), anche per gli ospiti: non salva niente.
 // Aree da 48 px; colori dal tema.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,6 +23,7 @@ import '../../../features/characters/presentation/inventory/add_to_inventory_pop
 import '../../../features/auth/presentation/widgets/sign_in_prompt.dart';
 import '../../../features/auth/providers/guest_provider.dart';
 import '../../../features/characters/providers/character_providers.dart';
+import '../compare/compare_picker.dart';
 import 'light_timer_popup.dart';
 
 class EntryViewerActions extends ConsumerWidget {
@@ -105,6 +108,17 @@ class EntryViewerActions extends ConsumerWidget {
               ),
             ),
           ],
+        ),
+        const SizedBox(height: AtlasSpacing.sm),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton.icon(
+            key: const Key('viewer-compare'),
+            onPressed: () => showComparePicker(context, entry),
+            icon: const Icon(Icons.compare_arrows),
+            label: Text(l10n.compCompare),
+            style: outlined,
+          ),
         ),
         if (guest) ...[
           const SizedBox(height: AtlasSpacing.sm),

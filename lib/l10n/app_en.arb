@@ -1681,5 +1681,18 @@
   "compLinkHint": "Open {name}",
   "@compLinkHint": {"placeholders":{"name":{"type":"String"}}},
   "faqQ75": "Why are some words in the texts underlined?",
-  "faqA75": "They are names of other compendium entries (spells, conditions, rules, items, feats, creatures): tap them to open their card. Common words, like \"light\" or \"shield\" in their everyday sense, are not linked."
+  "faqA75": "They are names of other compendium entries (spells, conditions, rules, items, feats, creatures): tap them to open their card. Common words, like \"light\" or \"shield\" in their everyday sense, are not linked.",
+  "compFilterDamage": "Damage type",
+  "compFilterSave": "Saving throw",
+  "compFavoritesTitle": "Favourites",
+  "compFavoritesSubtitle": "Starred entries from every category",
+  "compFavoritesOpen": "Favourites",
+  "compCompare": "Compare",
+  "compCompareIcon": "Icon",
+  "compCompareWith": "Compare {name} with…",
+  "@compCompareWith": {"placeholders":{"name":{"type":"String"}}},
+  "compCompareSearch": "Search an entry of the same type",
+  "compCompareMissing": "One of the two entries is missing (or not the same type). Go back and pick another one.",
+  "faqQ76": "How do I compare two spells, weapons or other entries?",
+  "faqA76": "Open an entry and tap \"Compare\" below the card: pick another entry of the same type from the list (you can search it by name). A table opens with the data of both entries side by side; where an entry has no value you see \"—\". The app doesn't say which is better: you decide at the table."
 }
