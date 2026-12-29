@@ -71,6 +71,7 @@ import '../punti_ferita/reg065_punti_ferita_livello.dart';
 import '../classi/reg066_privilegi_livello.dart';
 import '../classi/reg067_incantesimi_classe.dart';
 import '../classi/reg069_libro_incantesimi.dart';
+import '../classi/reg070_equipaggiamento_classe.dart';
 import '../origini/reg068_lingue_iniziali.dart';
 
 const List<RuleInfo> allRules = [
@@ -143,4 +144,5 @@ const List<RuleInfo> allRules = [
   reg067Info,
   reg068Info,
   reg069Info,
+  reg070Info,
 ];

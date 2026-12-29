@@ -4850,4 +4850,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String creationScoreFrom(int base, int bonus) {
     return '$base + $bonus from background';
   }
+
+  @override
+  String get creationEquipmentClass => 'Class equipment';
+
+  @override
+  String get creationEquipmentBackground => 'Background equipment';
+
+  @override
+  String creationEquipmentOption(String letter) {
+    return 'Option $letter';
+  }
+
+  @override
+  String creationEquipmentGp(int gp) {
+    return '$gp GP';
+  }
+
+  @override
+  String get creationEquipmentPickOne => 'one of your choice';
+
+  @override
+  String get creationEquipmentSameTool => 'the tool chosen before';
+
+  @override
+  String creationEquipmentChoose(String what) {
+    return 'To choose in option $what';
+  }
+
+  @override
+  String get creationEquipmentNote => 'Coins can be spent right away on other equipment, together with the DM. Items go into the inventory when you save the character in the Summary.';
+
+  @override
+  String creationNeedsStep(String step) {
+    return 'First choose: $step.';
+  }
 }

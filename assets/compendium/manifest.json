@@ -44,9 +44,9 @@
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 17,
-   "sha256": "06efd9cabe0804f50cc19da783c95bc33459aa1b7985a6bdc829892022872058",
-   "entries": 111
+   "version": 18,
+   "sha256": "13a1573cb8a7c1f03a8aab5ee59101d6c450f2e5e3611590af8b5460f47615b6",
+   "entries": 112
   },
   "species": {
    "file": "species_srd.json",

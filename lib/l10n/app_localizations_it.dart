@@ -4858,4 +4858,39 @@ class AppLocalizationsIt extends AppLocalizations {
   String creationScoreFrom(int base, int bonus) {
     return '$base + $bonus dal background';
   }
+
+  @override
+  String get creationEquipmentClass => 'Equipaggiamento della classe';
+
+  @override
+  String get creationEquipmentBackground => 'Equipaggiamento del background';
+
+  @override
+  String creationEquipmentOption(String letter) {
+    return 'Opzione $letter';
+  }
+
+  @override
+  String creationEquipmentGp(int gp) {
+    return '$gp mo';
+  }
+
+  @override
+  String get creationEquipmentPickOne => 'uno a scelta';
+
+  @override
+  String get creationEquipmentSameTool => 'lo strumento scelto prima';
+
+  @override
+  String creationEquipmentChoose(String what) {
+    return 'Da scegliere nell\'opzione $what';
+  }
+
+  @override
+  String get creationEquipmentNote => 'Le monete si possono spendere subito in altro equipaggiamento, d\'accordo con il DM. Gli oggetti entrano nell\'inventario quando salvi il personaggio nel Riepilogo.';
+
+  @override
+  String creationNeedsStep(String step) {
+    return 'Prima scegli: $step.';
+  }
 }

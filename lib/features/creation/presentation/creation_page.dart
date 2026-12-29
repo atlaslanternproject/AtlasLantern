@@ -24,6 +24,7 @@ import 'creation_step_bar.dart';
 import 'steps/abilities_step.dart';
 import 'steps/background_step.dart';
 import 'steps/class_step.dart';
+import 'steps/equipment_step.dart';
 import 'steps/languages_step.dart';
 import 'steps/species_step.dart';
 
@@ -48,6 +49,7 @@ class CreationPage extends ConsumerWidget {
       CreationStep.specie => SpeciesStep(draft: draft, visible: visible, onChange: change),
       CreationStep.lingue => LanguagesStep(draft: draft, visible: visible, onChange: change),
       CreationStep.caratteristiche => AbilitiesStep(draft: draft, visible: visible, onChange: change),
+      CreationStep.equipaggiamento => EquipmentStep(draft: draft, visible: visible, onChange: change),
       _ => const SizedBox(),
     };
     final last = step == lastReadyStep;

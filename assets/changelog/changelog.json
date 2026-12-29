@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.109.0",
+      "date": "2026-12-29",
+      "it": [
+        "Creazione guidata (in prova), passo 6 Equipaggiamento: i pacchetti della classe (A, B, a volte C) e del background (A o 50 mo) letti dalle voci della Biblioteca, con le voci a scelta (simbolo sacro, strumento musicale…). Regola nuova REG070 Equipaggiamento iniziale della classe (SRD p. 20)."
+      ],
+      "en": [
+        "Guided creation (preview), step 6 Equipment: the class packages (A, B, sometimes C) and the background packages (A or 50 GP) read from the Library entries, with the items to choose (holy symbol, musical instrument…). New rule REG070 Class Starting Equipment (SRD p. 20)."
+      ]
+    },
+    {
       "version": "0.108.0",
       "date": "2026-12-29",
       "it": [

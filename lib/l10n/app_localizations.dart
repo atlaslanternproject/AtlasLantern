@@ -7666,6 +7666,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{base} + {bonus} from background'**
   String creationScoreFrom(int base, int bonus);
+
+  /// No description provided for @creationEquipmentClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class equipment'**
+  String get creationEquipmentClass;
+
+  /// No description provided for @creationEquipmentBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background equipment'**
+  String get creationEquipmentBackground;
+
+  /// No description provided for @creationEquipmentOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Option {letter}'**
+  String creationEquipmentOption(String letter);
+
+  /// No description provided for @creationEquipmentGp.
+  ///
+  /// In en, this message translates to:
+  /// **'{gp} GP'**
+  String creationEquipmentGp(int gp);
+
+  /// No description provided for @creationEquipmentPickOne.
+  ///
+  /// In en, this message translates to:
+  /// **'one of your choice'**
+  String get creationEquipmentPickOne;
+
+  /// No description provided for @creationEquipmentSameTool.
+  ///
+  /// In en, this message translates to:
+  /// **'the tool chosen before'**
+  String get creationEquipmentSameTool;
+
+  /// No description provided for @creationEquipmentChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'To choose in option {what}'**
+  String creationEquipmentChoose(String what);
+
+  /// No description provided for @creationEquipmentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins can be spent right away on other equipment, together with the DM. Items go into the inventory when you save the character in the Summary.'**
+  String get creationEquipmentNote;
+
+  /// No description provided for @creationNeedsStep.
+  ///
+  /// In en, this message translates to:
+  /// **'First choose: {step}.'**
+  String creationNeedsStep(String step);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

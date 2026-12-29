@@ -1525,5 +1525,18 @@
   "@creationModifier": {"placeholders":{"value":{"type":"String"}}},
   "creationTapToAssign": "Tap to assign",
   "creationScoreFrom": "{base} + {bonus} from background",
-  "@creationScoreFrom": {"placeholders":{"base":{"type":"int"},"bonus":{"type":"int"}}}
+  "@creationScoreFrom": {"placeholders":{"base":{"type":"int"},"bonus":{"type":"int"}}},
+  "creationEquipmentClass": "Class equipment",
+  "creationEquipmentBackground": "Background equipment",
+  "creationEquipmentOption": "Option {letter}",
+  "@creationEquipmentOption": {"placeholders":{"letter":{"type":"String"}}},
+  "creationEquipmentGp": "{gp} GP",
+  "@creationEquipmentGp": {"placeholders":{"gp":{"type":"int"}}},
+  "creationEquipmentPickOne": "one of your choice",
+  "creationEquipmentSameTool": "the tool chosen before",
+  "creationEquipmentChoose": "To choose in option {what}",
+  "@creationEquipmentChoose": {"placeholders":{"what":{"type":"String"}}},
+  "creationEquipmentNote": "Coins can be spent right away on other equipment, together with the DM. Items go into the inventory when you save the character in the Summary.",
+  "creationNeedsStep": "First choose: {step}.",
+  "@creationNeedsStep": {"placeholders":{"step":{"type":"String"}}}
 }

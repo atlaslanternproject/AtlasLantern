@@ -1274,5 +1274,14 @@
   "creationStarHint": "La stella indica le caratteristiche più importanti per la tua classe.",
   "creationModifier": "mod. {value}",
   "creationTapToAssign": "Tocca per assegnare",
-  "creationScoreFrom": "{base} + {bonus} dal background"
+  "creationScoreFrom": "{base} + {bonus} dal background",
+  "creationEquipmentClass": "Equipaggiamento della classe",
+  "creationEquipmentBackground": "Equipaggiamento del background",
+  "creationEquipmentOption": "Opzione {letter}",
+  "creationEquipmentGp": "{gp} mo",
+  "creationEquipmentPickOne": "uno a scelta",
+  "creationEquipmentSameTool": "lo strumento scelto prima",
+  "creationEquipmentChoose": "Da scegliere nell'opzione {what}",
+  "creationEquipmentNote": "Le monete si possono spendere subito in altro equipaggiamento, d'accordo con il DM. Gli oggetti entrano nell'inventario quando salvi il personaggio nel Riepilogo.",
+  "creationNeedsStep": "Prima scegli: {step}."
 }

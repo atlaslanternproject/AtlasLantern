@@ -1,7 +1,7 @@
 {
  "pack": "rules",
  "source": "srd52",
- "version": 17,
+ "version": 18,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -2914,6 +2914,33 @@
    "text": {
     "it": "Il libro degli incantesimi del Mago parte con sei incantesimi da Mago di 1° livello a scelta; a ogni livello da Mago dopo il 1° se ne aggiungono due, di un livello per cui ha slot. Gli incantesimi preparati si scelgono dal libro.",
     "en": "The Wizard's spellbook starts with six level 1 Wizard spells of your choice; whenever you gain a Wizard level after 1, add two Wizard spells of a level for which you have spell slots. Prepared spells are chosen from the spellbook."
+   },
+   "links": []
+  },
+  {
+   "id": "REG070",
+   "slug": "rule.equipaggiamento_classe",
+   "type": "rule",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Equipaggiamento iniziale della classe",
+    "en": "Class Starting Equipment"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "classi",
+    "file": "reg070_equipaggiamento_classe",
+    "page": 20,
+    "test": "test/rules/classi/reg070_equipaggiamento_classe_test.dart"
+   },
+   "text": {
+    "it": "Ogni classe offre una scelta fra due o tre pacchetti di equipaggiamento iniziale (A, B, a volte C): oggetti e monete d'oro, oppure solo monete. Alcune voci sono a scelta, come il simbolo sacro o uno strumento musicale. Le monete si possono spendere subito in equipaggiamento.",
+    "en": "Each class offers a choice between two or three starting equipment packages (A, B, sometimes C): items and gold pieces, or gold only. Some items are a choice, such as a holy symbol or a musical instrument. Coins can be spent on equipment right away."
    },
    "links": []
   }

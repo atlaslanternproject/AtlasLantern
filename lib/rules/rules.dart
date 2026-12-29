@@ -23,6 +23,7 @@ export 'classi/subclass_data.dart';
 export 'classi/reg066_privilegi_livello.dart';
 export 'classi/reg067_incantesimi_classe.dart';
 export 'classi/reg069_libro_incantesimi.dart';
+export 'classi/reg070_equipaggiamento_classe.dart';
 export 'condizioni/cnd.dart';
 export 'condizioni/reg013_effetti_condizioni.dart';
 export 'condizioni/reg014_condizioni_tiri_d20.dart';
