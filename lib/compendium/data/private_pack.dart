@@ -9,6 +9,7 @@
 //   (uscita interrotta, sessione scaduta) prima di caricare il compendio.
 // - Collegamenti (29/12/2026): una voce privata può citare voci SRD ([knownIds]) e voci di
 //   altri pacchetti privati (scaricati ora o già salvati): prima si scarica tutto, poi si controlla.
+// - File (29/12/2026): icone e mappe elencate in manifest['files'] (private_files.dart).
 // Spento finché FeatureFlags.groupListPublished è false (regole non pubblicate).
 import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -20,6 +21,7 @@ import '../domain/pack_validator.dart';
 import 'compendium_repository.dart';
 import 'pack_store.dart';
 import 'pack_updater.dart';
+import 'private_files.dart';
 
 /// Cartella su Storage (uguale a storage.rules).
 const String privateStorageFolder = 'compendium/privato/';
@@ -97,7 +99,7 @@ class PrivatePackSync {
       // Tutte le voci che si possono citare: SRD + private nuove + private già salvate.
       final known = {...knownIds, for (final (_, p) in fresh.values) ...p.entries.map((e) => e.id)};
       for (final n in await store.names()) {
-        if (!n.startsWith(privatePackPrefix) || fresh.containsKey(n)) continue;
+        if (!n.startsWith(privatePackPrefix) || isPrivateFileKey(n) || fresh.containsKey(n)) continue;
         try {
           final saved = CompendiumPack.fromJson(jsonDecode((await store.read(n)) ?? '') as Map<String, Object?>);
           known.addAll(saved.entries.map((e) => e.id));
@@ -108,6 +110,10 @@ class PrivatePackSync {
         if (validatePack(pack, public: false, knownIds: known).isNotEmpty) continue;
         await store.write(name, text);
         updated = true;
+      }
+      // File privati (29/12/2026): icone e mappe, con la loro impronta (private_files.dart).
+      if (manifest['files'] case final Map files) {
+        if (await syncPrivateFiles(store, files, source.download)) updated = true;
       }
       return updated ? UpdateResult.updated : UpdateResult.upToDate;
     } catch (_) {

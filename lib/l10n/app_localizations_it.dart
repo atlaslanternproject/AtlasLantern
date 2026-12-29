@@ -1797,6 +1797,7 @@ class AppLocalizationsIt extends AppLocalizations {
         'monsters': 'Mostri e creature',
         'rules': 'Regole',
         'glossary': 'Glossario',
+        'multiverse': 'Multiverso',
         'other': '$category',
       },
     );
@@ -5190,4 +5191,113 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA72 => 'Apri Biblioteca > Mostri e creature e usa il filtro \"Forma selvatica\" (scegli il livello del tuo druido) oppure \"Famiglio\". Ogni scheda dice anche, in fondo, a cosa serve nel gioco, con il collegamento alla classe o all\'incantesimo. Il DM ha sempre l\'ultima parola.';
+
+  @override
+  String get monsterLinked => 'Creature collegate';
+
+  @override
+  String get monsterCalledBy => 'Si usa con';
+
+  @override
+  String get planeViewInner => 'Piani interni';
+
+  @override
+  String get planeViewOuter => 'Piani esterni';
+
+  @override
+  String get planeViewGates => 'Città portale';
+
+  @override
+  String get planeMapLabel => 'Mappa del Multiverso: tocca un simbolo per sapere cos\'è';
+
+  @override
+  String planeAlignment(String value) {
+    return 'Allineamento: $value';
+  }
+
+  @override
+  String planeGateTown(String name) {
+    return 'Città portale: $name';
+  }
+
+  @override
+  String planeLeadsTo(String name) {
+    return 'Conduce a: $name';
+  }
+
+  @override
+  String get planeOpenEntry => 'Apri la voce';
+
+  @override
+  String get planeGroupLabel => 'Gruppo';
+
+  @override
+  String planeGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'overview': 'Panoramica',
+        'material': 'Piano Materiale e riflessi',
+        'transitive': 'Piani di transizione',
+        'inner': 'Piani interni',
+        'paraElemental': 'Piani paraelementali',
+        'outer': 'Piani esterni',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planeAlignmentsLabel => 'Allineamento';
+
+  @override
+  String get planeGateTownLabel => 'Città portale';
+
+  @override
+  String get planeBetweenLabel => 'Tra';
+
+  @override
+  String compFeatArmorTraining(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'light': 'addestramento nelle armature leggere',
+        'medium': 'addestramento nelle armature medie',
+        'heavy': 'addestramento nelle armature pesanti',
+        'shields': 'addestramento negli scudi',
+        'other': 'addestramento: $kind',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compFeatIncreaseNoSave => '(solo una caratteristica senza competenza nei tiri salvezza)';
+
+  @override
+  String compSpeciesForms(int count) {
+    return 'una forma a scelta tra $count';
+  }
+
+  @override
+  String get compSubclassCasting => 'Incantesimi';
+
+  @override
+  String compSubclassCastingKind(String kind, String ability) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'third': 'un terzo di incantatore, con $ability',
+        'other': 'con $ability',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get faqQ73 => 'Perché non vedo la categoria Multiverso?';
+
+  @override
+  String get faqA73 => 'Il Multiverso usa solo contenuti del pacchetto privato del gruppo, quindi compare solo a chi ha fatto l\'accesso ed è nella lista del gruppo, dopo che il pacchetto è stato scaricato (serve la connessione la prima volta). Per gli ospiti e per gli altri account la categoria non c\'è.';
 }

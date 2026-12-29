@@ -19,6 +19,8 @@
 // - 29/12/2026: un termine del GLOSSARIO mostra la sua definizione (glossary/glossary_view.dart).
 // - 29/12/2026: un MOSTRO mostra la sua scheda (monster/monster_view.dart).
 // - 29/12/2026: una tabella da tirare (Monili) ha il pulsante Tira (equipment/roll_table_section.dart).
+// - 29/12/2026: la voce generale dei piani (solo pacchetto privato) ha la mappa del Multiverso
+//   sopra i dati e il testo (plane/multiverse_map_section.dart; senza i file privati non si vede).
 // Colori, spazi e caratteri dai token del tema.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,6 +31,7 @@ import '../../core/theme/atlas_typography.dart';
 import '../../core/widgets/cards/atlas_card.dart';
 import 'class_view.dart';
 import 'glossary/glossary_view.dart';
+import 'monster/linked_creatures.dart';
 import 'monster/monster_view.dart';
 import '../domain/monster.dart' show monsterType;
 import '../domain/glossary.dart';
@@ -38,6 +41,7 @@ import '../domain/compendium_entry.dart';
 import 'entry_facts.dart' show EntryName;
 import 'entry_text.dart';
 import 'equipment/roll_table_section.dart';
+import 'plane/multiverse_map_section.dart';
 import 'spell/spell_roll_section.dart';
 
 /// Dimensione dell'icona nella scheda (se troppo grande: cambiare qui).
@@ -97,6 +101,7 @@ class EntryView extends ConsumerWidget {
         // Glossario (29/12/2026): la definizione, letta dalla voce richiamata se c'è.
         GlossaryView(entry: e),
       ] else ...[
+      if (e.type == 'plane' && e.data['group'] == 'overview') const MultiverseMapSection(),
       EntryFactsCard(entry: e, nameOf: nameOf),
       if (!noText) const SizedBox(height: AtlasSpacing.md),
       if (!noText)
@@ -124,6 +129,8 @@ class EntryView extends ConsumerWidget {
       ),
       if (e.type == 'spell') SpellRollSection(spell: e),
       RollTableSection(entry: e),
+      // Creature che la citano (richiamataDa), solo tra quelle visibili (29/12/2026).
+      LinkedCreatures(targetId: e.id),
       ],
     ]);
   }

@@ -21,6 +21,7 @@ import '../../features/settings/provider/dev_mode_provider.dart';
 import '../data/compendium_repository.dart';
 import '../data/pack_store.dart';
 import '../data/pack_updater.dart';
+import '../data/private_files.dart';
 import '../data/private_pack.dart';
 import '../domain/compendium_entry.dart';
 import '../domain/search_index.dart';
@@ -38,6 +39,8 @@ final compendiumProvider = FutureProvider<CompendiumData>((ref) async {
     store: store,
     includePrivate: uid != null,
   ).load();
+  // Immagini private (29/12/2026): in memoria solo per chi ha fatto l'accesso (private_files.dart).
+  await loadPrivateFiles(store, include: uid != null);
   if (!kIsWeb) {
     // Non blocca: i pacchetti nuovi si usano dal prossimo avvio.
     PackUpdater(store: store, fetch: _fetch).check(data.versions);
@@ -47,7 +50,10 @@ final compendiumProvider = FutureProvider<CompendiumData>((ref) async {
       store: store,
       source: FirebasePrivateSource(),
       knownIds: {for (final p in data.packs) if (p.source != EntrySource.privato) ...p.entries.map((e) => e.id)},
-    ).check(uid);
+    ).check(uid).then((r) {
+      // File privati nuovi (icone, mappe): subito in memoria, senza aspettare il prossimo avvio.
+      if (r == UpdateResult.updated) loadPrivateFiles(store, include: true);
+    });
   }
   return data;
 });

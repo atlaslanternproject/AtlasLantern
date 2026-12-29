@@ -37,6 +37,11 @@ const double libraryGap = AtlasSpacing.sm2;
 double libraryContentWidth(BuildContext context, double available) =>
     AtlasLayout.libraryGrid(available, screenWidth: MediaQuery.sizeOf(context).width, gap: libraryGap).width;
 
+/// Riquadri da mostrare: tutti, tranne quelli nascosti quando sono vuoti (Multiverso, 29/12/2026:
+/// solo contenuti privati, quindi c'è solo per chi li vede).
+List<CompendiumCategory> libraryCategories(Map<CompendiumCategory, int> counts) =>
+    [for (final c in CompendiumCategory.values) if (!c.hiddenWhenEmpty || (counts[c] ?? 0) > 0) c];
+
 class LibraryGrid extends ConsumerWidget {
   const LibraryGrid({super.key, required this.visible, this.embedded = false});
 
@@ -58,6 +63,8 @@ class LibraryGrid extends ConsumerWidget {
     final screen = MediaQuery.sizeOf(context).width;
     final phone = AtlasLayout.formFactor(screen) == AtlasFormFactor.phone;
     final counts = countByCategory(visible);
+    // Multiverso (29/12/2026): solo contenuti privati, quindi il riquadro c'è solo per chi li vede.
+    final shown = libraryCategories(counts);
     final byId = {for (final e in visible) e.id: e};
     final recent = [for (final id in history.recent) ?byId[id]];
     return LayoutBuilder(
@@ -69,7 +76,7 @@ class LibraryGrid extends ConsumerWidget {
           normalHeight: _height(context, grid.tile, phone),
           gap: libraryGap,
           labels: [
-            for (final c in CompendiumCategory.values)
+            for (final c in shown)
               (l10n.compCategoryName(c.name), counts[c]! > 0 ? '${counts[c]}' : l10n.commonComingSoonShort),
           ],
         );
@@ -91,7 +98,7 @@ class LibraryGrid extends ConsumerWidget {
                   mainAxisExtent: tiles.height,
                 ),
                 children: [
-                  for (final c in CompendiumCategory.values)
+                  for (final c in shown)
                     CategoryTile(
                       category: c,
                       count: counts[c]!,

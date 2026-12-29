@@ -70,6 +70,9 @@ class MonsterSections extends ConsumerWidget {
       if (uses['metamorfosi'] == true) (l10n.monsterPolymorph, 'SPL201'),
       if (uses['pattoDellaCatena'] == true) (l10n.monsterChain, 'CLS012'),
       if (uses['animareMorti'] == true) (l10n.monsterAnimate, 'SPL128'),
+      // Creature richiamate da una voce (29/12/2026): la voce che la usa, se chi guarda la vede.
+      for (final id in switch (entry.data['richiamataDa']) { final String s => [s], final List l => [...l.map((x) => '$x')], _ => <String>[] })
+        (l10n.monsterCalledBy, id),
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       section('tratti', l10n.monsterTraits),

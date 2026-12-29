@@ -120,6 +120,6 @@ void main() {
     expect(find.text('12'), findsOneWidget);
     expect(find.text('152'), findsOneWidget);
     expect(find.text('102'), findsOneWidget);
-    expect(find.text('In arrivo'), findsNWidgets(CompendiumCategory.values.length - 10));
+    expect(find.text('In arrivo'), findsNWidgets(CompendiumCategory.values.where((c) => !c.hiddenWhenEmpty).length - 10));
   });
 }

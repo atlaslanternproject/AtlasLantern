@@ -20,6 +20,7 @@ import 'equipment_facts.dart';
 import 'feat_background_facts.dart';
 import 'item_facts.dart';
 import 'pack_language_facts.dart';
+import 'plane_facts.dart';
 import 'species_facts.dart';
 import 'subclass_facts.dart';
 
@@ -71,6 +72,9 @@ List<(String, String)> entryFacts(AppLocalizations l10n, CompendiumEntry e, Atla
     // Tabelle dell'equipaggiamento (29/12/2026): i prezzi stanno nei campi, la tabella nel testo.
     case 'equipment_table':
       return [(l10n.compItemCategoryLabel, l10n.compTypeName(e.type))];
+    // Piani del Multiverso (29/12/2026, solo pacchetto privato): plane_facts.dart.
+    case 'plane':
+      return planeFacts(l10n, e, names);
     case 'coin':
       return [(l10n.compCoinValue, '${d['valueCp']} ${l10n.ruleCoinAbbr('MON001')}')];
   }
@@ -89,17 +93,21 @@ List<(String, String)> entryFacts(AppLocalizations l10n, CompendiumEntry e, Atla
     'reaction' => l10n.compActionReaction,
     final other => '$other',
   };
-  final trigger = d['castingTrigger'];
+  // 29/12/2026 (pacchetto privato): intestazione e materiali già in italiano (headerIt, materialIt,
+  // castingTriggerIt) quando la voce li ha; altrimenti i campi di sempre.
+  final it = l10n.localeName == 'it';
+  final header = it ? (d['headerIt'] as Map?) : null;
+  final trigger = (it ? d['castingTriggerIt'] : null) ?? d['castingTrigger'];
   final comps = ((d['components'] as List?) ?? const []).map((c) => '$c'.toUpperCase()).join(', ');
-  final material = d['material'];
+  final material = (it ? d['materialIt'] : null) ?? d['material'];
   return [
     (l10n.compLevel, level == 0 ? l10n.compCantrip : '$level'),
     (l10n.compSchool, l10n.compSchoolName('${d['school']}')),
     (l10n.compClasses, ((d['classes'] as List?) ?? const []).map((c) => l10n.compClassName('$c')).join(', ')),
-    (l10n.compCastingTime, trigger == null ? cast : '$cast, $trigger'),
-    (l10n.compRange, rangeText),
+    (l10n.compCastingTime, '${header?['castingTime'] ?? (trigger == null ? cast : '$cast, $trigger')}'),
+    (l10n.compRange, '${header?['range'] ?? rangeText}'),
     (l10n.compComponents, material == null ? comps : '$comps ($material)'),
-    (l10n.compDuration, '${d['duration']}'),
+    (l10n.compDuration, '${header?['duration'] ?? d['duration']}'),
     (l10n.compConcentration, d['concentration'] == true ? l10n.compYes : l10n.compNo),
     (l10n.compRitual, d['ritual'] == true ? l10n.compYes : l10n.compNo),
   ];

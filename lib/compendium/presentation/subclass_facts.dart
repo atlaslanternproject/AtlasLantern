@@ -25,6 +25,9 @@ List<(String, String)> subclassFacts(AppLocalizations l10n, CompendiumEntry e, S
       [for (final k in (m.keys.toList()..sort())) l10n.compSubclassSpellLevel(k, names(m[k]!))].join('; ');
   return [
     (l10n.compTypeName('class'), nameOf(s.classId) ?? s.classId),
+    // 29/12/2026: sottoclasse che lancia incantesimi da sola (kind "third": un terzo di incantatore).
+    if (e.data['spellcasting'] case final Map sc)
+      (l10n.compSubclassCasting, l10n.compSubclassCastingKind('${sc['kind']}', l10n.ruleAbilityName('${sc['ability']}'))),
     for (final level in levels)
       (l10n.compSubclassFeaturesAt(level), s.features.where((f) => f.level == level).map((f) => local(f.name, f.code)).join(', ')),
     if (s.spells.isNotEmpty) (l10n.compSubclassSpells, byLevel(s.spells)),

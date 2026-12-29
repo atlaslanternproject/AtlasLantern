@@ -84,7 +84,8 @@ class CompendiumRepository {
       if (best != null) packs.add(best);
     }
     for (final name in includePrivate ? await store.names() : const <String>[]) {
-      if (!name.startsWith(privatePackPrefix)) continue;
+      // I file privati (immagini, dati della mappa, 29/12/2026) non sono pacchetti.
+      if (!name.startsWith(privatePackPrefix) || name.startsWith('${privatePackPrefix}file.')) continue;
       final priv = await _parse(() async => (await store.read(name)) ?? '');
       if (priv != null && priv.source == EntrySource.privato) packs.add(priv);
     }

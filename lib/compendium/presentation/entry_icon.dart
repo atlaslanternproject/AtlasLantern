@@ -39,6 +39,11 @@ class EntryIcon extends StatelessWidget {
         'language' => ItemIcon(itemId: languageIconId, size: size, semanticLabel: semanticLabel),
         // Glossario (29/12/2026): l'icona della voce richiamata (data.icon), altrimenti CAT004.
         'glossary' => ItemIcon(itemId: '${entry.data['icon'] ?? glossaryIcon}', size: size, semanticLabel: semanticLabel),
+        // Piani (29/12/2026, solo pacchetto privato): la loro icona; la voce generale usa CAT005.
+        'plane' => ItemIcon(
+            itemId: '${entry.data['icon'] ?? (entry.data['group'] == 'overview' ? 'CAT005' : entry.id)}',
+            size: size,
+            semanticLabel: semanticLabel),
         // Tutto il resto: la propria icona; data.icon = icona del gruppo (29/12/2026: cavalcature,
         // veicoli e navi EQG001–002, tabelle dell'equipaggiamento EQT → EQG001–010).
         _ => ItemIcon(itemId: '${entry.data['icon'] ?? entry.id}', size: size, semanticLabel: semanticLabel),

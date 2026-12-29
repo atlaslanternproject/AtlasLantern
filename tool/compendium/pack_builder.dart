@@ -99,11 +99,13 @@ BuiltPack buildPack(Map<String, Object?> source, CompendiumPack? previous, Map<S
 }
 
 /// Manifest per gli aggiornamenti: versione e sha256 di ogni pacchetto.
-String manifestJson(List<BuiltPack> packs) => '${const JsonEncoder.withIndent(' ').convert({
+/// [files] (solo privato, 29/12/2026): nome → {sha256, bytes} di icone e mappe.
+String manifestJson(List<BuiltPack> packs, {Map<String, Map<String, Object>> files = const {}}) => '${const JsonEncoder.withIndent(' ').convert({
       'packs': {
         for (final p in packs)
           p.pack.pack: {'file': p.file, 'version': p.pack.version, 'sha256': p.sha256Hex, 'entries': p.pack.entries.length},
       },
+      if (files.isNotEmpty) 'files': files,
     })}\n';
 
 /// Sorgente a cartelle (F4, 09/12/2026): [dir]/pack.json ({pack, source}) e una

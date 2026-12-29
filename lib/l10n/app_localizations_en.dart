@@ -1797,6 +1797,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'monsters': 'Monsters and creatures',
         'rules': 'Rules',
         'glossary': 'Glossary',
+        'multiverse': 'Multiverse',
         'other': '$category',
       },
     );
@@ -5182,4 +5183,113 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA72 => 'Open Library > Monsters and creatures and use the \"Wild Shape\" filter (pick your druid\'s level) or \"Familiar\". Each stat block also says at the bottom how it is used in play, with a link to the class or spell. The DM always has the last word.';
+
+  @override
+  String get monsterLinked => 'Linked creatures';
+
+  @override
+  String get monsterCalledBy => 'Used with';
+
+  @override
+  String get planeViewInner => 'Inner Planes';
+
+  @override
+  String get planeViewOuter => 'Outer Planes';
+
+  @override
+  String get planeViewGates => 'Gate towns';
+
+  @override
+  String get planeMapLabel => 'Map of the Multiverse: tap a symbol to see what it is';
+
+  @override
+  String planeAlignment(String value) {
+    return 'Alignment: $value';
+  }
+
+  @override
+  String planeGateTown(String name) {
+    return 'Gate town: $name';
+  }
+
+  @override
+  String planeLeadsTo(String name) {
+    return 'Leads to: $name';
+  }
+
+  @override
+  String get planeOpenEntry => 'Open the entry';
+
+  @override
+  String get planeGroupLabel => 'Group';
+
+  @override
+  String planeGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'overview': 'Overview',
+        'material': 'Material Plane and echoes',
+        'transitive': 'Transitive Planes',
+        'inner': 'Inner Planes',
+        'paraElemental': 'Para-elemental Planes',
+        'outer': 'Outer Planes',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planeAlignmentsLabel => 'Alignment';
+
+  @override
+  String get planeGateTownLabel => 'Gate town';
+
+  @override
+  String get planeBetweenLabel => 'Between';
+
+  @override
+  String compFeatArmorTraining(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'light': 'Light Armor training',
+        'medium': 'Medium Armor training',
+        'heavy': 'Heavy Armor training',
+        'shields': 'Shield training',
+        'other': 'training: $kind',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compFeatIncreaseNoSave => '(only an ability without saving throw proficiency)';
+
+  @override
+  String compSpeciesForms(int count) {
+    return 'one form of your choice among $count';
+  }
+
+  @override
+  String get compSubclassCasting => 'Spellcasting';
+
+  @override
+  String compSubclassCastingKind(String kind, String ability) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'third': 'one-third caster, using $ability',
+        'other': 'using $ability',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get faqQ73 => 'Why can\'t I see the Multiverse category?';
+
+  @override
+  String get faqA73 => 'The Multiverse uses only content from the group\'s private pack, so it appears only to people who are signed in and on the group list, once the pack has been downloaded (you need a connection the first time). Guests and other accounts don\'t see the category.';
 }

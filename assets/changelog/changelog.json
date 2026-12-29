@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.115.0",
+      "date": "2026-12-29",
+      "it": [
+        "Per chi è nella lista del gruppo: il pacchetto privato porta anche le sue immagini (icone e mappe). Ogni file si controlla con la sua impronta prima di usarlo, resta sul dispositivo per giocare offline e si cancella quando si esce dalla lista.",
+        "Nuova categoria Multiverso in Biblioteca: si vede solo con il pacchetto privato. La sua voce generale ha una mappa con i luoghi da toccare (una mappa sul computer, tre viste sul telefono) e una scheda con allineamento, città portale e \"Apri la voce\".",
+        "Le creature che si evocano con un incantesimo o un privilegio compaiono sotto quella voce, in \"Creature collegate\"."
+      ],
+      "en": [
+        "For people on the group list: the private pack now also brings its pictures (icons and maps). Each file is checked against its fingerprint before use, stays on the device for offline play and is deleted when you leave the list.",
+        "New Multiverse category in the Library: it shows only with the private pack. Its overview entry has a map with places to tap (one map on a computer, three views on a phone) and a card with alignment, gate town and \"Open the entry\".",
+        "Creatures summoned by a spell or a feature appear under that entry, in \"Linked creatures\"."
+      ]
+    },
+    {
       "version": "0.114.0",
       "date": "2026-12-29",
       "it": [

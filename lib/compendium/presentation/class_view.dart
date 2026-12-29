@@ -20,6 +20,7 @@ import '../domain/compendium_entry.dart';
 import 'class_facts.dart';
 import 'class_level_table.dart';
 import 'class_links.dart';
+import 'monster/linked_creatures.dart';
 import 'entry_facts.dart' show EntryName;
 import 'entry_facts_card.dart';
 import 'entry_text.dart';
@@ -113,6 +114,8 @@ class _ClassViewState extends State<ClassView> {
             if (parts.optionsIntro.isNotEmpty)
               Padding(padding: const EdgeInsets.only(bottom: AtlasSpacing.sm), child: EntryText(parts.optionsIntro)),
             ..._rows([for (final s in parts.options) (s.title, null, s.bodyOf(text), s.key)]),
+            // Creature collegate (29/12/2026): es. una forma di famiglio del pacchetto privato.
+            LinkedCreatures(targetId: e.id),
           ],
         ClassTab.subclasses => [ClassSubclassList(classEntry: e, subclassLevel: c?.subclassLevel)],
         ClassTab.spells => [ClassSpellList(classEntry: e)],

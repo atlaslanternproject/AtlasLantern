@@ -880,3 +880,14 @@ Testi scritti dall'SRD 5.2.1 (inglese) con l'italiano del glossario SRD; misure 
 4. **Differenza dal disegno**: niente "Aggiungi a un incontro" (gli incontri sono esclusi da questa tappa) e niente riga "Solo il DM vede questa scheda durante la partita" (in Biblioteca la scheda la vedono tutti).
 5. **Tira**: tira per colpire (d20 + bonus) e poi i dadi del colpo; con il 20 naturale i dadi si raddoppiano (REG017). Se il colpo ha un'alternativa ("…, o 6 (1d4 + 4) se…") si tira solo la prima e il pop-up lo dice. Danni fissi (es. "1 danno perforante"): niente dadi.
 6. **Cavalcature** (OBJ095–102) ora collegate alla loro scheda (CRE).
+
+### 56. Compendio al 100%, Parte 5: pacchetto privato con immagini e Multiverso (29/12/2026, v0.115.0) — DA CONFERMARE
+Nel repository solo funzioni generiche e voci finte nei test; voci, nomi, mappe e icone vere solo in `risorse/compendio_privato/` e nel pacchetto privato.
+1. **Spazio sul web**: i file privati (icone e mappe, ~2,2 MB, ~2,9 MB salvati) stanno insieme ai pacchetti nella memoria del browser (localStorage, ~5 MB in tutto). Oggi ci stanno; se le mappe crescono, proposta: passare a IndexedDB. Limite di un file: 2 MB (`private_files.dart`).
+2. **Colori delle scritte della mappa**: presi dai dati della mappa approvata (scuro/chiaro), non dai token del tema, perché fanno parte del disegno. Eccezione anche nel test dei caratteri (`lib/core/widgets/maps/`: misure del disegno).
+3. **Nomi ed allineamenti inglesi dei piani**: restano "da approvare" (LEGGIMI della mappa); nella scheda in inglese si usano quelli dei dati.
+4. **Etichette dei gruppi di piani** (Panoramica, Piani interni, esterni, di transizione, paraelementali, Piano Materiale e riflessi): scritte nel file di traduzione come etichette generiche dell'interfaccia. Da confermare le parole.
+5. **Incantesimi privati**: in italiano la scheda usa l'intestazione già tradotta (`headerIt`) e i materiali (`materialIt`); in inglese i campi di sempre.
+6. **Talenti, specie, sottoclassi private**: aggiunte le righe "addestramento nelle armature", "solo una caratteristica senza competenza nei tiri salvezza", resistenze in elenco, "una forma a scelta tra N", "un terzo di incantatore". La tabella dentro gli effetti di un talento si legge dal testo: nessuna riga in più.
+7. **Dati di tiro (SAZ501+) dei 52 incantesimi privati**: rimandati alla Parte 6, insieme agli altri incantesimi; arrivano con il pacchetto della pubblicazione D.
+8. **Note già presenti** (prima di questa tappa): il nome della specie SPC001 compare in `docs/audit/ICONE.md`, in questo file e in un commento di `pack_validator.dart`. Non toccati: da decidere se toglierlo.

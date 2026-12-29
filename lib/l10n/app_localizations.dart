@@ -3104,7 +3104,7 @@ abstract class AppLocalizations {
   /// No description provided for @compCategoryName.
   ///
   /// In en, this message translates to:
-  /// **'{category, select, spells{Spells} items{Items} conditions{Conditions} classes{Classes} species{Species} backgrounds{Backgrounds} feats{Feats} monsters{Monsters and creatures} rules{Rules} glossary{Glossary} other{{category}}}'**
+  /// **'{category, select, spells{Spells} items{Items} conditions{Conditions} classes{Classes} species{Species} backgrounds{Backgrounds} feats{Feats} monsters{Monsters and creatures} rules{Rules} glossary{Glossary} multiverse{Multiverse} other{{category}}}'**
   String compCategoryName(String category);
 
   /// No description provided for @compEntries.
@@ -8158,6 +8158,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open Library > Monsters and creatures and use the \"Wild Shape\" filter (pick your druid\'s level) or \"Familiar\". Each stat block also says at the bottom how it is used in play, with a link to the class or spell. The DM always has the last word.'**
   String get faqA72;
+
+  /// No description provided for @monsterLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked creatures'**
+  String get monsterLinked;
+
+  /// No description provided for @monsterCalledBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Used with'**
+  String get monsterCalledBy;
+
+  /// No description provided for @planeViewInner.
+  ///
+  /// In en, this message translates to:
+  /// **'Inner Planes'**
+  String get planeViewInner;
+
+  /// No description provided for @planeViewOuter.
+  ///
+  /// In en, this message translates to:
+  /// **'Outer Planes'**
+  String get planeViewOuter;
+
+  /// No description provided for @planeViewGates.
+  ///
+  /// In en, this message translates to:
+  /// **'Gate towns'**
+  String get planeViewGates;
+
+  /// No description provided for @planeMapLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of the Multiverse: tap a symbol to see what it is'**
+  String get planeMapLabel;
+
+  /// No description provided for @planeAlignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Alignment: {value}'**
+  String planeAlignment(String value);
+
+  /// No description provided for @planeGateTown.
+  ///
+  /// In en, this message translates to:
+  /// **'Gate town: {name}'**
+  String planeGateTown(String name);
+
+  /// No description provided for @planeLeadsTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Leads to: {name}'**
+  String planeLeadsTo(String name);
+
+  /// No description provided for @planeOpenEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the entry'**
+  String get planeOpenEntry;
+
+  /// No description provided for @planeGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get planeGroupLabel;
+
+  /// No description provided for @planeGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'{group, select, overview{Overview} material{Material Plane and echoes} transitive{Transitive Planes} inner{Inner Planes} paraElemental{Para-elemental Planes} outer{Outer Planes} other{{group}}}'**
+  String planeGroup(String group);
+
+  /// No description provided for @planeAlignmentsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Alignment'**
+  String get planeAlignmentsLabel;
+
+  /// No description provided for @planeGateTownLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gate town'**
+  String get planeGateTownLabel;
+
+  /// No description provided for @planeBetweenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Between'**
+  String get planeBetweenLabel;
+
+  /// No description provided for @compFeatArmorTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, light{Light Armor training} medium{Medium Armor training} heavy{Heavy Armor training} shields{Shield training} other{training: {kind}}}'**
+  String compFeatArmorTraining(String kind);
+
+  /// No description provided for @compFeatIncreaseNoSave.
+  ///
+  /// In en, this message translates to:
+  /// **'(only an ability without saving throw proficiency)'**
+  String get compFeatIncreaseNoSave;
+
+  /// No description provided for @compSpeciesForms.
+  ///
+  /// In en, this message translates to:
+  /// **'one form of your choice among {count}'**
+  String compSpeciesForms(int count);
+
+  /// No description provided for @compSubclassCasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Spellcasting'**
+  String get compSubclassCasting;
+
+  /// No description provided for @compSubclassCastingKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, third{one-third caster, using {ability}} other{using {ability}}}'**
+  String compSubclassCastingKind(String kind, String ability);
+
+  /// No description provided for @faqQ73.
+  ///
+  /// In en, this message translates to:
+  /// **'Why can\'t I see the Multiverse category?'**
+  String get faqQ73;
+
+  /// No description provided for @faqA73.
+  ///
+  /// In en, this message translates to:
+  /// **'The Multiverse uses only content from the group\'s private pack, so it appears only to people who are signed in and on the group list, once the pack has been downloaded (you need a connection the first time). Guests and other accounts don\'t see the category.'**
+  String get faqA73;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

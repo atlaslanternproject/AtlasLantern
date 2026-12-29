@@ -7,6 +7,10 @@
 //        → unisce le revisioni copiate dalla Revisione compendio, poi rigenera
 //   dart run tool/build_compendium.dart --private <cartella sorgenti> --out <cartella>
 //        → pacchetto PRIVATO, solo FUORI dal repository (lo script rifiuta il contrario)
+//   … --private <sorgenti> --out <cartella> --reviews-file <file>
+//        → approvazioni lette da un file FUORI dal repository (es. approvazioni.json del
+//          privato, 29/12/2026): solo lettura, niente viene scritto in tool/compendium/reviews.json
+//   … --files <cartella>  → icone e mappe private copiate nel pacchetto e elencate nel manifest
 //
 // Cosa fa:
 // 1. legge tool/compendium/source/*.json (solo SRD 5.2), le cartelle con pack.json (una
@@ -20,6 +24,7 @@
 // 6. copia le revisioni in assets/compendium/reviews.json (la Revisione parte da lì).
 import 'dart:convert';
 import 'dart:io';
+import 'package:crypto/crypto.dart';
 import 'package:atlaslantern_flutter/compendium/domain/compendium_pack.dart';
 import 'package:atlaslantern_flutter/compendium/domain/pack_validator.dart';
 import 'compendium/pack_builder.dart';
@@ -43,7 +48,13 @@ Future<void> main(List<String> args) async {
     final n = mergeReviews(File(args[inIdx + 1]), File(_reviews));
     stdout.writeln('Revisioni unite: $n.');
   }
-  final reviews = readReviews(File(_reviews));
+  // Approvazioni del privato (29/12/2026): da un file esterno, letto e mai copiato nel repository.
+  final revIdx = args.indexOf('--reviews-file');
+  if (revIdx >= 0 && (!isPrivate || _insideRepo(File(args[revIdx + 1]).parent.path))) {
+    stderr.writeln('STOP: --reviews-file solo con --private e con un file fuori dal repository.');
+    exit(2);
+  }
+  final reviews = readReviews(File(revIdx >= 0 ? args[revIdx + 1] : _reviews));
   final sources = Directory(src).listSync().where((f) =>
       (f is File && f.path.endsWith('.json')) || (f is Directory && File('${f.path}/pack.json').existsSync())).toList()
     ..sort((a, b) => a.path.compareTo(b.path));
@@ -82,7 +93,27 @@ Future<void> main(List<String> args) async {
     }
     if (!check && !same) target.writeAsStringSync(p.json);
   }
-  final manifest = manifestJson(packs);
+  // File privati (29/12/2026): --files <cartella> (fuori dal repository), un livello, nomi in codice.
+  final filesIdx = args.indexOf('--files');
+  final files = <String, Map<String, Object>>{};
+  if (filesIdx >= 0) {
+    if (!isPrivate || _insideRepo(args[filesIdx + 1])) {
+      stderr.writeln('STOP: --files solo con --private e con una cartella fuori dal repository.');
+      exit(2);
+    }
+    final list = Directory(args[filesIdx + 1]).listSync().whereType<File>().toList()..sort((a, b) => a.path.compareTo(b.path));
+    for (final f in list) {
+      final name = f.uri.pathSegments.last;
+      final bytes = f.readAsBytesSync();
+      files[name] = {'sha256': sha256.convert(bytes).toString(), 'bytes': bytes.length};
+      final target = File('$out/$name');
+      if (!check && (!target.existsSync() || sha256.convert(target.readAsBytesSync()) != sha256.convert(bytes))) {
+        target.writeAsBytesSync(bytes);
+      }
+    }
+    stdout.writeln('File privati: ${files.length}.');
+  }
+  final manifest = manifestJson(packs, files: files);
   final mFile = File('$out/manifest.json');
   if (!check && (!mFile.existsSync() || mFile.readAsStringSync() != manifest)) mFile.writeAsStringSync(manifest);
   if (!isPrivate) {
