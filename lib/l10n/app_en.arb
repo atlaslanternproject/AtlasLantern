@@ -1654,5 +1654,5 @@
   "compSubclassCastingKind": "{kind, select, third{one-third caster, using {ability}} other{using {ability}}}",
   "@compSubclassCastingKind": {"placeholders":{"kind":{"type":"String"},"ability":{"type":"String"}}},
   "faqQ73": "Why can't I see the Multiverse category?",
-  "faqA73": "The Multiverse uses only content from the group's private pack, so it appears only to people who are signed in and on the group list, once the pack has been downloaded (you need a connection the first time). Guests and other accounts don't see the category."
+  "faqA73": "This category uses only content from the group's private pack, so it appears only to people who are signed in and on the group list, once the pack has been downloaded (you need a connection the first time). Guests and other accounts don't see the category."
 }

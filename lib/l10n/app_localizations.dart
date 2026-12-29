@@ -8288,7 +8288,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA73.
   ///
   /// In en, this message translates to:
-  /// **'The Multiverse uses only content from the group\'s private pack, so it appears only to people who are signed in and on the group list, once the pack has been downloaded (you need a connection the first time). Guests and other accounts don\'t see the category.'**
+  /// **'This category uses only content from the group\'s private pack, so it appears only to people who are signed in and on the group list, once the pack has been downloaded (you need a connection the first time). Guests and other accounts don\'t see the category.'**
   String get faqA73;
 }
 

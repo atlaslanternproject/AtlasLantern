@@ -5299,5 +5299,5 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ73 => 'Perché non vedo la categoria Multiverso?';
 
   @override
-  String get faqA73 => 'Il Multiverso usa solo contenuti del pacchetto privato del gruppo, quindi compare solo a chi ha fatto l\'accesso ed è nella lista del gruppo, dopo che il pacchetto è stato scaricato (serve la connessione la prima volta). Per gli ospiti e per gli altri account la categoria non c\'è.';
+  String get faqA73 => 'Questa categoria usa solo contenuti del pacchetto privato del gruppo, quindi compare solo a chi ha fatto l\'accesso ed è nella lista del gruppo, dopo che il pacchetto è stato scaricato (serve la connessione la prima volta). Per gli ospiti e per gli altri account la categoria non c\'è.';
 }
