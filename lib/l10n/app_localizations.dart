@@ -7552,6 +7552,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Class skills'**
   String get creationClassSkills;
+
+  /// No description provided for @creationFeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Feat: {name}'**
+  String creationFeat(String name);
+
+  /// No description provided for @creationTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool of your choice'**
+  String get creationTool;
+
+  /// No description provided for @creationIncreases.
+  ///
+  /// In en, this message translates to:
+  /// **'Increases {list}'**
+  String creationIncreases(String list);
+
+  /// No description provided for @creationIncreaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How you increase your scores'**
+  String get creationIncreaseTitle;
+
+  /// No description provided for @creationIncreaseTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'+2 and +1'**
+  String get creationIncreaseTwo;
+
+  /// No description provided for @creationIncreaseThree.
+  ///
+  /// In en, this message translates to:
+  /// **'+1, +1, +1'**
+  String get creationIncreaseThree;
+
+  /// No description provided for @creationIncreasePlusTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'+2 to:'**
+  String get creationIncreasePlusTwo;
+
+  /// No description provided for @creationIncreasePlusOne.
+  ///
+  /// In en, this message translates to:
+  /// **'+1 to:'**
+  String get creationIncreasePlusOne;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

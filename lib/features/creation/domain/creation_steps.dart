@@ -33,6 +33,11 @@ bool stepDone(CreationStep s, CreationDraft d, Map<String, CompendiumEntry> byId
     case CreationStep.classe:
       if (cls == null) return false;
       return d.classSkills.length == classSkillChoice(cls, byId.values).count;
+    case CreationStep.background:
+      final bg = byId[d.backgroundId];
+      if (bg == null || creationUnusable(bg).isNotEmpty) return false;
+      final tools = backgroundToolChoice(bg);
+      return backgroundIncreaseValid(bg, d.bgIncrease) && (tools.length <= 1 || tools.contains(d.bgTool));
     default:
       return false;
   }

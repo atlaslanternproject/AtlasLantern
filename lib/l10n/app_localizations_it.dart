@@ -4787,4 +4787,32 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get creationClassSkills => 'Abilità della classe';
+
+  @override
+  String creationFeat(String name) {
+    return 'Talento: $name';
+  }
+
+  @override
+  String get creationTool => 'Strumento a scelta';
+
+  @override
+  String creationIncreases(String list) {
+    return 'Aumenta $list';
+  }
+
+  @override
+  String get creationIncreaseTitle => 'Come aumenti i punteggi';
+
+  @override
+  String get creationIncreaseTwo => '+2 e +1';
+
+  @override
+  String get creationIncreaseThree => '+1, +1, +1';
+
+  @override
+  String get creationIncreasePlusTwo => '+2 a:';
+
+  @override
+  String get creationIncreasePlusOne => '+1 a:';
 }

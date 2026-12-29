@@ -1255,5 +1255,13 @@
   "creationPrimary": "{name}",
   "creationHitDie": "Dado Vita d{die}",
   "creationSubclasses": "Sottoclassi (si sceglie al {level}° livello)",
-  "creationClassSkills": "Abilità della classe"
+  "creationClassSkills": "Abilità della classe",
+  "creationFeat": "Talento: {name}",
+  "creationTool": "Strumento a scelta",
+  "creationIncreases": "Aumenta {list}",
+  "creationIncreaseTitle": "Come aumenti i punteggi",
+  "creationIncreaseTwo": "+2 e +1",
+  "creationIncreaseThree": "+1, +1, +1",
+  "creationIncreasePlusTwo": "+2 a:",
+  "creationIncreasePlusOne": "+1 a:"
 }

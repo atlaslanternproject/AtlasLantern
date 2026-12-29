@@ -44,3 +44,30 @@ List<String> classPrimary(CompendiumEntry classEntry) {
   final p = (classEntry.data['primary'] as Map?) ?? const {};
   return [for (final a in (p['all'] ?? p['any'] ?? const []) as List) '$a'];
 }
+
+// --- Background (passo 2) ---
+
+/// Le tre caratteristiche del background (AST…, data.abilities).
+List<String> backgroundAbilityCodes(CompendiumEntry bg) => [for (final a in backgroundAbilities(bg.data['abilities'])) a.code];
+
+/// Abilità del background (ABL…).
+List<String> backgroundSkills(CompendiumEntry bg) => [for (final s in (bg.data['skills'] as List?) ?? const []) '$s'];
+
+/// Talento del background (TLN…), se c'è.
+String? backgroundFeat(CompendiumEntry bg) => switch (bg.data['feat']) {
+      final Map f when f['id'] is String => f['id'] as String,
+      _ => null,
+    };
+
+/// Strumento: uno fisso (lista di un elemento) o quelli fra cui scegliere.
+List<String> backgroundToolChoice(CompendiumEntry bg) => switch (bg.data['tool']) {
+      final Map t when t['id'] is String => [t['id'] as String],
+      final Map t when t['choose'] is List => [for (final x in t['choose'] as List) '$x'],
+      _ => const [],
+    };
+
+/// Aumenti scelti ammessi da REG054 (+2/+1 o +1/+1/+1 sulle tre del background).
+bool backgroundIncreaseValid(CompendiumEntry bg, Map<String, int> choice) {
+  final picked = <Ast, int>{for (final MapEntry(:key, :value) in choice.entries) ?Ast.byCode(key): value};
+  return picked.length == choice.length && isValidIncrease(backgroundIncrease(backgroundAbilities(bg.data['abilities'])), picked);
+}

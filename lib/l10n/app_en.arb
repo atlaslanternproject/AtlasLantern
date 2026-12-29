@@ -1499,5 +1499,15 @@
   "@creationHitDie": {"placeholders":{"die":{"type":"int"}}},
   "creationSubclasses": "Subclasses (chosen at level {level})",
   "@creationSubclasses": {"placeholders":{"level":{"type":"int"}}},
-  "creationClassSkills": "Class skills"
+  "creationClassSkills": "Class skills",
+  "creationFeat": "Feat: {name}",
+  "@creationFeat": {"placeholders":{"name":{"type":"String"}}},
+  "creationTool": "Tool of your choice",
+  "creationIncreases": "Increases {list}",
+  "@creationIncreases": {"placeholders":{"list":{"type":"String"}}},
+  "creationIncreaseTitle": "How you increase your scores",
+  "creationIncreaseTwo": "+2 and +1",
+  "creationIncreaseThree": "+1, +1, +1",
+  "creationIncreasePlusTwo": "+2 to:",
+  "creationIncreasePlusOne": "+1 to:"
 }
