@@ -7,5 +7,27 @@
   "icon": "EQG007",
   "roll": "d100"
  },
- "links": []
+ "links": [
+  "CND010",
+  "CRE026",
+  "CRE033",
+  "CRE036",
+  "CRE065",
+  "CRE092",
+  "CRE101",
+  "OBJ015",
+  "OBJ017",
+  "OBJ018",
+  "OBJ021",
+  "OBJ037",
+  "OBJ050",
+  "OBJ051",
+  "OBJ057",
+  "OBJ062",
+  "OBJ070",
+  "OBJ073",
+  "OBJ080",
+  "SPL063",
+  "SPL187"
+ ]
 }

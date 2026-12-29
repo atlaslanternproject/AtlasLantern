@@ -1,7 +1,7 @@
 {
  "pack": "glossary",
  "source": "srd52",
- "version": 2,
+ "version": 3,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -644,7 +644,7 @@
    "type": "glossary",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Scheda del personaggio",
     "en": "Character Sheet"
@@ -660,7 +660,9 @@
     "it": "La scheda del personaggio è una nota digitale o cartacea che usi per tenere traccia delle informazioni sul tuo personaggio.",
     "en": "A character sheet is a paper or digital record that you use to track your character's information."
    },
-   "links": []
+   "links": [
+    "OBJ021"
+   ]
   },
   {
    "id": "GLO028",
@@ -1198,7 +1200,7 @@
    "type": "glossary",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Morte",
     "en": "Dead"
@@ -1214,7 +1216,11 @@
     "it": "Una creatura morta non ha punti ferita e non può recuperarne, a meno che non venga prima riportata in vita dalla magia, come tramite gli incantesimi rianimare morti e rinascita. Quando un incantesimo di questo tipo viene lanciato, lo spirito riconosce l'incantatore che lo sta lanciando e può rifiutarlo. Lo spirito di una creatura morta ha lasciato il suo corpo e si è recato nei Piani Esterni: per riportare in vita la creatura è necessario richiamarne lo spirito. Se la creatura torna in vita, l'effetto di rinascita ne determina i punti ferita attuali. Salvo diversamente indicato, la creatura ritorna in vita con tutte le condizioni, i contagi magici o le maledizioni che la affliggevano al momento della morte, se la durata di tali effetti è ancora in corso. Se la creatura è morta mentre aveva uno o più livelli di indebolimento, ritorna in vita con 1 livello in meno. Se la creatura aveva sintonia con uno o più oggetti magici, perde la sintonia con ognuno di essi.",
     "en": "A dead creature has no Hit Points and can't regain them unless it is first revived by magic such as the Raise Dead or Revivify spell. When such a spell is cast, the spirit knows who is casting it and can refuse. The spirit of a dead creature has left the body and departed for the Outer Planes, and reviving the creature requires calling the spirit back. If the creature returns to life, the revival effect determines the creature's current Hit Points. Unless otherwise stated, the creature returns to life with any conditions, magical contagions, or curses that were affecting it at death if the durations of those effects are still ongoing. If the creature died with any Exhaustion levels, it returns with 1 fewer level. If the creature had Attunement to one or more magic items, it is no longer attuned to them."
    },
-   "links": []
+   "links": [
+    "CND007",
+    "SPL173",
+    "SPL255"
+   ]
   },
   {
    "id": "GLO051",
@@ -2612,7 +2618,7 @@
    "type": "glossary",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Al giorno",
     "en": "Per Day"
@@ -2628,7 +2634,9 @@
     "it": "Se una regola dice che puoi usare qualcosa un certo numero di volte al giorno, quando hai esaurito gli usi devi completare un Riposo lungo per usarla di nuovo.",
     "en": "If a rule says you can use something a certain number of times per day, that means you must finish a Long Rest to use it again after you run out of uses."
    },
-   "links": []
+   "links": [
+    "REG022"
+   ]
   },
   {
    "id": "GLO109",
@@ -3100,7 +3108,7 @@
    "type": "glossary",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Abilità",
     "en": "Skill"
@@ -3116,7 +3124,9 @@
     "it": "Un'abilità è un'area di specializzazione associata a una prova di caratteristica. Se il tuo personaggio ha competenza in un'abilità, può aggiungere il suo bonus di competenza al risultato di una prova di caratteristica associata a quella abilità.",
     "en": "A skill is an area of specialization associated with an ability check. If you have proficiency in a skill, you can add your Proficiency Bonus when you make an ability check associated with that skill."
    },
-   "links": []
+   "links": [
+    "REG003"
+   ]
   },
   {
    "id": "GLO129",
@@ -3124,7 +3134,7 @@
    "type": "glossary",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Velocità",
     "en": "Speed"
@@ -3140,7 +3150,9 @@
     "it": "Ogni creatura ha una velocità: la distanza in metri che può percorrere quando si muove nel suo turno. Alcune creature hanno anche velocità speciali (di nuoto, di scalata, di scavo, di volo). Con più velocità scegli quale usare e puoi cambiarla durante il movimento: sottrai la distanza già percorsa dalla nuova velocità; il risultato è quanto puoi ancora muoverti, e se è 0 o meno non puoi usarla. Se un effetto aumenta o riduce la tua velocità, le velocità speciali cambiano allo stesso modo.",
     "en": "A creature has a Speed, which is the distance in feet the creature can cover when it moves on its turn. Some creatures also have special speeds (Burrow, Climb, Fly, Swim). With more than one speed, choose which one to use and switch during your move: subtract the distance already moved from the new speed; the result is how much farther you can move, and if it's 0 or less you can't use it. If an effect increases or decreases your Speed, your special speeds change by the same amount."
    },
-   "links": []
+   "links": [
+    "REG086"
+   ]
   },
   {
    "id": "GLO130",
@@ -3268,7 +3280,7 @@
    "type": "glossary",
    "source": "srd52",
    "status": "bozza",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Blocco delle statistiche",
     "en": "Stat Block"
@@ -3286,7 +3298,9 @@
     "it": "Un blocco delle statistiche (scheda delle statistiche) contiene i dati di gioco di un mostro: taglia, tipo di creatura, allineamento, Classe Armatura, iniziativa, punti ferita, velocità, punteggi di caratteristica, abilità, sensi, lingue, grado di sfida, tratti e azioni.",
     "en": "A stat block contains the game statistics of a monster: size, creature type, alignment, Armor Class, Initiative, Hit Points, Speed, ability scores, skills, senses, languages, Challenge Rating, traits and actions."
    },
-   "links": []
+   "links": [
+    "REG128"
+   ]
   },
   {
    "id": "GLO136",

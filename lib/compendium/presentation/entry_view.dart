@@ -40,6 +40,7 @@ import 'entry_icon.dart';
 import '../domain/compendium_entry.dart';
 import 'entry_facts.dart' show EntryName;
 import 'entry_text.dart';
+import 'entry_text_scope.dart';
 import 'equipment/roll_table_section.dart';
 import 'plane/multiverse_map_section.dart';
 import 'spell/spell_roll_section.dart';
@@ -75,7 +76,8 @@ class EntryView extends ConsumerWidget {
     // Armi e armature non hanno un testo nell'SRD (solo la tabella): niente "Testo in arrivo".
     final noText = text == null && english == null && (e.type == 'weapon' || e.type == 'armor');
     Widget rich(String t) => EntryText(t);
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+    // 29/12/2026 (Parte 7): ogni testo qui sotto sa di quale voce è (nomi toccabili, misure).
+    return EntryTextScope(entry: e, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       AtlasCard(
         child: Row(children: [
           EntryIcon(entry: e, size: _iconSize),
@@ -132,7 +134,7 @@ class EntryView extends ConsumerWidget {
       // Creature che la citano (richiamataDa), solo tra quelle visibili (29/12/2026).
       LinkedCreatures(targetId: e.id),
       ],
-    ]);
+    ]));
   }
 }
 

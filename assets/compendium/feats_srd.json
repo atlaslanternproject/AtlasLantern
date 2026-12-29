@@ -1,7 +1,7 @@
 {
  "pack": "feats",
  "source": "srd52",
- "version": 2,
+ "version": 3,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -80,7 +80,7 @@
    "type": "feat",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Allerta",
     "en": "Alert"
@@ -107,7 +107,10 @@
     "it": "Il personaggio ottiene i seguenti benefici.\n\n**Competenza in iniziativa.** Quando tiri per l'iniziativa, puoi aggiungere il bonus di competenza del personaggio al risultato del tiro.\n\n**Scambio di iniziativa.** Subito dopo aver tirato per l'iniziativa, puoi scambiare il risultato ottenuto con quello di un alleato consenziente durante il medesimo combattimento. Se il tuo personaggio o il suo alleato è incapacitato, non è possibile eseguire lo scambio.",
     "en": "You gain the following benefits.\n\n**Initiative Proficiency.** When you roll Initiative, you can add your Proficiency Bonus to the roll.\n\n**Initiative Swap.** Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can’t make this swap if you or the ally has the Incapacitated condition."
    },
-   "links": []
+   "links": [
+    "CND006",
+    "REG003"
+   ]
   },
   {
    "id": "TLN009",
@@ -221,7 +224,7 @@
    "type": "feat",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Combattere con due armi",
     "en": "Two-Weapon Fighting"
@@ -247,7 +250,9 @@
     "it": "Quando il personaggio effettua un attacco extra come risultato dell'uso di un'arma leggera, puoi aggiungere il suo modificatore di caratteristica al danno di quell'attacco a patto che non sia già stato aggiunto in altro modo.",
     "en": "When you make an extra attack as a result of using a weapon that has the Light property, you can add your ability modifier to the damage of that attack if you aren’t already adding it to the damage."
    },
-   "links": []
+   "links": [
+    "REG002"
+   ]
   },
   {
    "id": "TLN028",
@@ -295,7 +300,7 @@
    "type": "feat",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Dono del fato",
     "en": "Boon of Fate"
@@ -348,7 +353,8 @@
     "AST003",
     "AST004",
     "AST005",
-    "AST006"
+    "AST006",
+    "REG022"
    ]
   },
   {
@@ -538,7 +544,7 @@
    "type": "feat",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Dono della vista pura",
     "en": "Boon of Truesight"
@@ -589,7 +595,8 @@
     "AST003",
     "AST004",
     "AST005",
-    "AST006"
+    "AST006",
+    "REG110"
    ]
   },
   {
@@ -728,7 +735,7 @@
    "type": "feat",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Iniziato alla magia",
     "en": "Magic Initiate"
@@ -775,7 +782,8 @@
    "links": [
     "AST004",
     "AST005",
-    "AST006"
+    "AST006",
+    "REG022"
    ]
   },
   {
@@ -784,7 +792,7 @@
    "type": "feat",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Lottatore",
     "en": "Grappler"
@@ -840,7 +848,8 @@
    },
    "links": [
     "AST001",
-    "AST002"
+    "AST002",
+    "CND003"
    ]
   },
   {

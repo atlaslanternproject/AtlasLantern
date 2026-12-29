@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.117.0",
+      "date": "2026-12-29",
+      "it": [
+        "Nei testi del compendio i nomi di incantesimi, condizioni, regole, oggetti, talenti e creature si toccano e aprono la loro carta (sottolineati). Solo le voci che puoi vedere, mai nei titoli.",
+        "Se in Torre > Lingua scegli piedi o libbre, anche le misure dentro i testi si mostrano in piedi, miglia, pollici e libbre (i testi salvati restano in metri)."
+      ],
+      "en": [
+        "In compendium texts, names of spells, conditions, rules, items, feats and creatures can be tapped to open their card (underlined). Only entries you can see, never in headings.",
+        "If you choose feet or pounds in Tower > Language, measurements inside the texts are shown in feet, miles, inches and pounds too (saved texts stay in metres)."
+      ]
+    },
+    {
       "version": "0.116.0",
       "date": "2026-12-29",
       "it": [

@@ -133,21 +133,25 @@ void main() {
 
     test('aggiornamento: solo se sha256 giusto e al massimo una volta al giorno', () async {
       final pack = jsonDecode(File('assets/compendium/conditions_srd.json').readAsStringSync()) as Map<String, Object?>;
-      final newer = CompendiumPack.fromJson({...pack, 'version': 2});
+      // Una versione più nuova di quella nell'app (29/12/2026: non più "2" fisso).
+      final next = (pack['version']! as int) + 1;
+      final newer = CompendiumPack.fromJson({...pack, 'version': next});
       final bytes = utf8.encode(jsonEncode(newer.toJson()));
       String sha = sha256.convert(bytes).toString();
       var calls = 0;
       Future<List<int>> fetch(Uri u) async {
         calls++;
         if (u.path.endsWith('manifest.json')) {
-          return utf8.encode(jsonEncode({'packs': {'conditions': {'file': 'c.json', 'version': 2, 'sha256': sha}}}));
+          return utf8.encode(jsonEncode({'packs': {'conditions': {'file': 'c.json', 'version': next, 'sha256': sha}}}));
         }
         return bytes;
       }
       final store = MemoryPackStore();
       final now = DateTime(2026, 12, 8, 10);
       sha = 'sbagliato';
-      final u = PackUpdater(store: store, fetch: fetch);
+      // Voci pubbliche già nell'app: i collegamenti verso altri pacchetti sono validi (29/12/2026).
+      final bundled = await CompendiumRepository(loadAsset: _asset, store: MemoryPackStore()).load();
+      final u = PackUpdater(store: store, fetch: fetch, knownIds: bundled.byId.keys.toSet());
       expect(await u.check({'conditions': 1}, now: now), UpdateResult.upToDate);
       expect(store.packs, isEmpty); // impronta sbagliata: scartato
       expect(await u.check({'conditions': 1}, now: now.add(const Duration(hours: 2))), UpdateResult.skippedRecently);
@@ -155,7 +159,7 @@ void main() {
       expect(await u.check({'conditions': 1}, now: now.add(const Duration(days: 1))), UpdateResult.updated);
       expect(calls, 4);
       final d = await CompendiumRepository(loadAsset: _asset, store: store).load();
-      expect(d.versions['conditions'], 2);
+      expect(d.versions['conditions'], next);
     });
 
     test('rete assente: resta il pacchetto di prima', () async {

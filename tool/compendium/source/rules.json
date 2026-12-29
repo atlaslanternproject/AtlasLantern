@@ -552,7 +552,8 @@
     "it": "**Esempio d'uso.** Richiama la conoscenza su divinità, rituali religiosi e simboli sacri."
    },
    "links": [
-    "AST004"
+    "AST004",
+    "REG119"
    ]
   },
   {
@@ -648,7 +649,10 @@
    "text": {
     "it": "**Esempi.** Oggetti contundenti, stritolamento, caduta.",
     "en": "**Examples.** Blunt objects, constriction, falling."
-   }
+   },
+   "links": [
+    "REG113"
+   ]
   },
   {
    "id": "DMG003",
@@ -1177,7 +1181,10 @@
    },
    "text": {
     "it": "**Regola.** Totale = d20 tenuto + modificatore + competenza (se competente) + bonus − 2 × Indebolimento.\n\n**Esempio.** D20 14, mod. +3, competenza +2 → 19."
-   }
+   },
+   "links": [
+    "CND007"
+   ]
   },
   {
    "id": "REG008",
@@ -1321,7 +1328,12 @@
    },
    "text": {
     "it": "**Regola.** Ogni condizione è un elenco di effetti (codici nel compendio); gli effetti attivi sono l'unione, comprese le condizioni incluse (es. Privo di sensi → Incapacitato + Prono). Codici sconosciuti: si ignorano senza bloccare.\n\n**Esempio.** Privo di sensi → effetti di Privo di sensi + Incapacitato + Prono."
-   }
+   },
+   "links": [
+    "CND006",
+    "CND011",
+    "CND012"
+   ]
   },
   {
    "id": "REG014",
@@ -1345,7 +1357,11 @@
    },
    "text": {
     "it": "**Regola.** Gli effetti attivi danno vantaggio, svantaggio o fallimento automatico ai tiri di chi le ha, e vantaggio o svantaggio a chi lo attacca. Gli effetti \"a giudizio\" (fonte della paura visibile, entro 1,5 m) li indica chi usa l'app.\n\n**Esempio.** Avvelenato → svantaggio agli attacchi e alle prove; Paralizzato → fallisce i TS di Forza e Destrezza."
-   }
+   },
+   "links": [
+    "CND005",
+    "CND009"
+   ]
   },
   {
    "id": "REG015",
@@ -1369,7 +1385,10 @@
    },
    "text": {
     "it": "**Regola.** Alcune condizioni portano la Velocità a 0; l'Indebolimento toglie 1,5 m (5 piedi) per livello; mai sotto 0.\n\n**Esempio.** 9 m (30 piedi) con Indebolimento 2 → 6 m (20 piedi)."
-   }
+   },
+   "links": [
+    "CND007"
+   ]
   },
   {
    "id": "REG016",
@@ -1393,7 +1412,10 @@
    },
    "text": {
     "it": "**Regola.** −2 per livello a ogni tiro d20; al livello 6 si muore; un riposo lungo toglie un livello.\n\n**Esempio.** Livello 3 → −6 ai d20."
-   }
+   },
+   "links": [
+    "REG022"
+   ]
   },
   {
    "id": "REG017",
@@ -1537,7 +1559,10 @@
    },
    "text": {
     "it": "**Regola.** Almeno 8 ore: tutti i PF e tutti i Dadi Vita, Indebolimento −1, i PF temporanei finiscono; poi almeno 16 ore prima del prossimo.\n\n**Esempio.** Finito alle 8:00 → il prossimo si può iniziare dalle 24:00."
-   }
+   },
+   "links": [
+    "CND007"
+   ]
   },
   {
    "id": "REG023",
@@ -1633,7 +1658,10 @@
    },
    "text": {
     "it": "**Regola.** Si assegnano i sei valori 15, 14, 13, 12, 10, 8, uno per caratteristica. I metodi sono tre (serie standard, acquisto a punti, casuale): il DM sceglie quali permettere.\n\n**Esempio.** FOR 15, DES 14, COS 13, INT 12, SAG 10, CAR 8 → valida; due 15 → non valida."
-   }
+   },
+   "links": [
+    "REG028"
+   ]
   },
   {
    "id": "REG027",
@@ -1777,7 +1805,10 @@
    },
    "text": {
     "it": "**Regola.** Gli oggetti stanno dentro i contenitori; ognuno ha la sua capacità (dati SRD, es. Zaino 30 libbre). Se il contenuto la supera: avviso.\n\n**Esempio.** Zaino da 30 libbre con 32 libbre dentro → avviso."
-   }
+   },
+   "links": [
+    "OBJ094"
+   ]
   },
   {
    "id": "REG033",
@@ -1801,7 +1832,10 @@
    },
    "text": {
     "it": "**Regola.** Un uso scala una carica (con conferma nell'interfaccia); le cariche tornano al momento indicato dall'oggetto: riposo breve (anche con il lungo), riposo lungo, alba.\n\n**Esempio.** 3 cariche su 3, un uso → 2; all'alba tornano 3 se l'oggetto si ricarica all'alba."
-   }
+   },
+   "links": [
+    "REG022"
+   ]
   },
   {
    "id": "REG034",
@@ -1825,7 +1859,11 @@
    },
    "text": {
     "it": "**Regola.** Pozioni, frecce, razioni…: la quantità scende quando li usi (con conferma), e si può annullare l'ultimo uso.\n\n**Esempio.** 20 frecce, un colpo → 19; Annulla → 20."
-   }
+   },
+   "links": [
+    "OBJ058",
+    "OBJ075"
+   ]
   },
   {
    "id": "REG035",
@@ -1897,7 +1935,13 @@
    },
    "text": {
     "it": "**Regola.** Ogni luce ha la sua durata (dati SRD, es. Torcia 1 ora, Lampada 6 ore con un'ampolla d'olio); si scala a mano (niente orologio reale) e c'è un promemoria quando si sta per esaurire.\n\n**Esempio.** Torcia accesa (60 minuti), passano 55 minuti → promemoria; altri 10 → spenta."
-   }
+   },
+   "links": [
+    "OBJ006",
+    "OBJ051",
+    "OBJ063",
+    "OBJ090"
+   ]
   },
   {
    "id": "REG038",
@@ -1921,7 +1965,11 @@
    },
    "text": {
     "it": "**Regola.** Si usa la caratteristica dello strumento. Con la competenza nello strumento si aggiunge il bonus di competenza; se si è competenti anche nell'abilità usata nella stessa prova, si ha vantaggio. La CD è negli usi dello strumento (Utilizzo).\n\n**Esempio.** Destrezza +3, competente in Arnesi da scasso, livello 1 → +5; competente anche in Rapidità di mano → +5 con vantaggio."
-   }
+   },
+   "links": [
+    "REG003",
+    "TLS019"
+   ]
   },
   {
    "id": "REG039",
@@ -1945,7 +1993,10 @@
    },
    "text": {
     "it": "**Regola.** Arma da mischia → Forza; arma a distanza → Destrezza; arma accurata → Forza o Destrezza a scelta, la stessa per tiro per colpire e danni; un'arma da mischia lanciata usa la caratteristica della mischia.\n\n**Esempio.** Pugnale con FOR +1 e DES +3 → Destrezza +3 (consigliata la più alta, chi gioca può scegliere l'altra)."
-   }
+   },
+   "links": [
+    "WPN008"
+   ]
   },
   {
    "id": "REG040",
@@ -1969,7 +2020,11 @@
    },
    "text": {
     "it": "**Regola.** Dado dell'arma + modificatore usato per colpire. Arma versatile a due mani in mischia → dado tra parentesi. Attacco extra di un'arma leggera o di Doppio fendente → il modificatore non si somma, a meno che sia negativo.\n\n**Esempio.** Spada lunga a due mani, FOR +3 → 1d10 + 3; Pugnale come attacco extra, DES +3 → 1d4; con FOR −1 → 1d4 − 1."
-   }
+   },
+   "links": [
+    "WPN008",
+    "WPN028"
+   ]
   },
   {
    "id": "REG041",
@@ -1993,7 +2048,10 @@
    },
    "text": {
     "it": "**Regola.** Svantaggio ai tiri per colpire con un'arma pesante da mischia se la Forza è inferiore a 13, o a distanza se la Destrezza è inferiore a 13 (punteggi).\n\n**Esempio.** Spadone con Forza 12 → svantaggio; con Forza 13 → tiro normale."
-   }
+   },
+   "links": [
+    "WPN029"
+   ]
   },
   {
    "id": "REG042",
@@ -2017,7 +2075,10 @@
    },
    "text": {
     "it": "**Regola.** Entro la gittata normale → tiro normale; tra normale e lunga → svantaggio; oltre la lunga → non si può attaccare.\n\n**Esempio.** Arco corto 24/96 m: bersaglio a 18 m → normale; a 30 m → svantaggio; a 120 m → no."
-   }
+   },
+   "links": [
+    "WPN011"
+   ]
   },
   {
    "id": "REG043",
@@ -2041,7 +2102,10 @@
    },
    "text": {
     "it": "**Regola.** Ogni attacco consuma una munizione; senza munizioni non si tira. Dopo un combattimento, spendendo 1 minuto si recupera metà delle munizioni usate (per difetto); le altre sono perse.\n\n**Esempio.** 20 frecce, 7 tiri → 13; dopo 1 minuto se ne recuperano 3 → 16."
-   }
+   },
+   "links": [
+    "OBJ058"
+   ]
   },
   {
    "id": "REG044",
@@ -2065,7 +2129,10 @@
    },
    "text": {
     "it": "**Regola.** Con un'arma con la proprietà ricarica si scaglia una sola munizione per azione, azione bonus o reazione, qualunque sia il numero di attacchi.\n\n**Esempio.** Due attacchi con l'azione di Attacco e una Balestra leggera → un solo tiro."
-   }
+   },
+   "links": [
+    "WPN012"
+   ]
   },
   {
    "id": "REG045",
@@ -2089,7 +2156,11 @@
    },
    "text": {
     "it": "**Regola.** Solo con un privilegio come Padronanza d'armi. Colpo di striscio: se si manca, danni pari al modificatore usato (0 se non è positivo). Rovesciamento: TS Costituzione con CD 8 + modificatore + competenza, se fallito prono. Spinta: fino a 3 m, creature Grandi o più piccole. Lentezza: velocità −3 m, non si somma. Doppio fendente e Graffio: un solo attacco in più per turno.\n\n**Esempio.** Rovesciamento con FOR +3 e competenza +2 → CD 13."
-   }
+   },
+   "links": [
+    "CND012",
+    "SPL155"
+   ]
   },
   {
    "id": "REG046",
@@ -2113,7 +2184,10 @@
    },
    "text": {
     "it": "**Regola.** Senza armatura CA 10 + modificatore di Destrezza. Con un'armatura: CA di base della tabella (+ Destrezza se prevista, massimo +2 per le medie). Lo scudo dà +2 solo con l'addestramento. Una sola armatura e un solo scudo per volta.\n\n**Esempio.** Giaco di maglia con DES +3 e scudo addestrato → 13 + 2 + 2 = 17."
-   }
+   },
+   "links": [
+    "ARM005"
+   ]
   },
   {
    "id": "REG047",
@@ -2137,7 +2211,10 @@
    },
    "text": {
     "it": "**Regola.** Se l'armatura indica un punteggio di Forza, chi ha una Forza inferiore ha la velocità ridotta di 3 m (10 piedi).\n\n**Esempio.** Armatura a piastre (For 15) con Forza 14 → velocità −3 m; con 15 → nessuna riduzione."
-   }
+   },
+   "links": [
+    "ARM012"
+   ]
   },
   {
    "id": "REG048",
@@ -2161,7 +2238,11 @@
    },
    "text": {
     "it": "**Regola.** Con un'armatura che indica \"Svantaggio\" nella colonna Furtività si ha svantaggio alle prove di Destrezza (Furtività), anche con l'addestramento.\n\n**Esempio.** Corazza a scaglie → svantaggio; Giaco di maglia → tiro normale."
-   }
+   },
+   "links": [
+    "ARM005",
+    "ARM006"
+   ]
   },
   {
    "id": "REG049",
@@ -2185,7 +2266,10 @@
    },
    "text": {
     "it": "**Regola.** Con un'armatura leggera, media o pesante senza addestramento: svantaggio a ogni test del d20 con Forza o Destrezza e niente incantesimi. Scudo senza addestramento: nessun bonus alla CA.\n\n**Esempio.** Mago con una Cotta di maglia senza addestramento → svantaggio ad Atletica e ai TS su Destrezza, niente incantesimi."
-   }
+   },
+   "links": [
+    "ARM010"
+   ]
   },
   {
    "id": "REG050",
@@ -2209,7 +2293,10 @@
    },
    "text": {
     "it": "**Regola.** Leggera: 1 minuto per indossarla o toglierla. Media: 5 minuti per indossarla, 1 per toglierla. Pesante: 10 e 5 minuti. Scudo: azione di Utilizzo.\n\n**Esempio.** Armatura a piastre → 10 minuti per indossarla, 5 per toglierla."
-   }
+   },
+   "links": [
+    "ARM012"
+   ]
   },
   {
    "id": "REG051",
@@ -2257,7 +2344,10 @@
    },
    "text": {
     "it": "**Regola.** Un talento si prende una volta sola, salvo che la sua descrizione dica \"Ripetibile\". Iniziato alla magia si ripete solo scegliendo ogni volta una lista di incantesimi diversa.\n\n**Esempio.** Allerta già preso → no; Abile già preso → sì; Iniziato alla magia già preso per il chierico → sì per il mago, no per il chierico."
-   }
+   },
+   "links": [
+    "TLN048"
+   ]
   },
   {
    "id": "REG053",
@@ -2281,7 +2371,10 @@
    },
    "text": {
     "it": "**Regola.** L'aumento vale solo per le caratteristiche indicate e in uno dei modi previsti (es. +2 a una o +1 a due). Il punteggio non supera il massimo (20, o 30 per i doni epici): il punto in più si perde.\n\n**Esempio.** Aumento dei punteggi di caratteristica con Forza 19 e +2 a Forza → 20, un punto perso."
-   }
+   },
+   "links": [
+    "TLN009"
+   ]
   },
   {
    "id": "REG054",
@@ -2329,7 +2422,14 @@
    },
    "text": {
     "it": "**Regola.** Ogni background offre una scelta tra il suo equipaggiamento (A) e 50 mo (B). In A alcune voci sono a scelta (es. il simbolo sacro) o \"lo stesso scelto sopra\" (il gioco del Soldato).\n\n**Esempio.** Soldato, A con i dadi come strumento → lancia, arco corto, 20 frecce, dadi, borsa del guaritore, faretra, abiti da viaggiatore e 14 mo; B → 50 mo."
-   }
+   },
+   "links": [
+    "OBJ001",
+    "OBJ012",
+    "OBJ036",
+    "OBJ058",
+    "WPN011"
+   ]
   },
   {
    "id": "REG056",
@@ -2353,7 +2453,10 @@
    },
    "text": {
     "it": "**Regola.** Quando un incantesimo richiede un tiro per colpire, al d20 si somma il modificatore della caratteristica da incantatore più il bonus di competenza.\n\n**Esempio.** Carisma +4 e competenza +3 → +7 al tiro per colpire."
-   }
+   },
+   "links": [
+    "REG003"
+   ]
   },
   {
    "id": "REG057",
@@ -2377,7 +2480,10 @@
    },
    "text": {
     "it": "**Regola.** La CD dei tiri salvezza contro i propri incantesimi è 8 più il modificatore della caratteristica da incantatore più il bonus di competenza.\n\n**Esempio.** Carisma +4 e competenza +3 → CD 15."
-   }
+   },
+   "links": [
+    "REG003"
+   ]
   },
   {
    "id": "REG058",
@@ -2425,7 +2531,11 @@
    },
    "text": {
     "it": "**Regola.** Un trucchetto che aumenta di potenza lo fa ai livelli 5, 11 e 17 del personaggio (livello totale, anche in multiclasse), salvo che l'incantesimo dica altro. Di quanto aumenta lo dice l'incantesimo.\n\n**Esempio.** Dardo di fuoco al 5º livello: 2d10 invece di 1d10."
-   }
+   },
+   "links": [
+    "CAN005",
+    "REG127"
+   ]
   },
   {
    "id": "REG060",
@@ -2449,7 +2559,10 @@
    },
    "text": {
     "it": "La specie stabilisce taglia e velocità; con due taglie (Umano, Tiefling) si sceglie Piccola o Media. Una scelta interna può cambiare i numeri: Elfo dei boschi 35 piedi, Drow scurovisione 120 piedi. Forma Grande: +10 piedi finché dura."
-   }
+   },
+   "links": [
+    "SPL115"
+   ]
   },
   {
    "id": "REG061",
@@ -2497,7 +2610,11 @@
    },
    "text": {
     "it": "Usi pari al bonus di competenza o una volta; tornano con il riposo lungo, o anche con il breve se il tratto lo dice. Incantesimi di lignaggio dal 3º livello: uno ciascuno senza slot per riposo lungo; trucchetti senza limite."
-   }
+   },
+   "links": [
+    "REG003",
+    "REG022"
+   ]
   },
   {
    "id": "REG063",
@@ -2521,7 +2638,10 @@
    },
    "text": {
     "it": "Tiro salvezza su Destrezza, CD 8 + modificatore di Costituzione + bonus di competenza; 1d10 danni del tipo della discendenza (metà se riesce), 2d10 al 5º, 3d10 all'11º, 4d10 al 17º livello. Resistenza allo stesso tipo."
-   }
+   },
+   "links": [
+    "REG003"
+   ]
   },
   {
    "id": "REG064",
@@ -2773,7 +2893,10 @@
    "text": {
     "it": "**Regola.** Se usi l'azione Disimpegno, il tuo movimento non provoca attacchi di opportunità per il resto del turno.\n\n**Esempio.** Circondato da due goblin, ti disimpegni e ti allontani senza essere attaccato.",
     "en": "**Rule.** If you take the Disengage action, your movement doesn't provoke Opportunity Attacks for the rest of the current turn.\n\n**Example.** Surrounded by two goblins, you Disengage and walk away without being attacked."
-   }
+   },
+   "links": [
+    "REG085"
+   ]
   },
   {
    "id": "REG074",
@@ -2801,7 +2924,10 @@
    "text": {
     "it": "**Regola.** Fino all'inizio del tuo prossimo turno, i tiri per colpire contro di te hanno svantaggio se vedi chi attacca, e fai i tiri salvezza su Destrezza con vantaggio. Perdi questi benefici se hai la condizione Incapacitato o se la tua Velocità è 0.\n\n**Esempio.** Schivi: l'orco che ti attacca tira con svantaggio.",
     "en": "**Rule.** Until the start of your next turn, attack rolls against you have Disadvantage if you can see the attacker, and you make Dexterity saving throws with Advantage. You lose these benefits if you have the Incapacitated condition or your Speed is 0.\n\n**Example.** You Dodge: the orc attacking you rolls with Disadvantage."
-   }
+   },
+   "links": [
+    "CND006"
+   ]
   },
   {
    "id": "REG075",
@@ -2829,7 +2955,10 @@
    "text": {
     "it": "**Regola.** Con l'azione Aiuto scegli una di queste cose. Aiutare una prova: scegli una tua competenza in un'abilità o in uno strumento e un alleato abbastanza vicino da aiutarlo a voce o di persona; quell'alleato ha vantaggio sulla sua prossima prova con quell'abilità o strumento, se la fa prima dell'inizio del tuo prossimo turno. Il DM decide se l'aiuto è possibile. Aiutare un attacco: distrai per un momento un nemico entro 1,5 m da te; il prossimo tiro per colpire di un tuo alleato contro quel nemico ha vantaggio, fino all'inizio del tuo prossimo turno. Con l'azione Aiuto puoi anche stabilizzare una creatura a 0 PF (REG096).\n\n**Esempio.** Distrai il lupo: il ladro lo attacca con vantaggio.",
     "en": "**Rule.** With the Help action you do one of these. Assist an ability check: choose one of your skill or tool proficiencies and an ally near enough to assist verbally or physically; that ally has Advantage on their next ability check with that skill or tool, if made before the start of your next turn. The GM decides whether your help is possible. Assist an attack roll: you distract an enemy within 5 feet of you; the next attack roll by one of your allies against that enemy has Advantage, until the start of your next turn. You can also use the Help action to stabilize a creature at 0 HP (REG096).\n\n**Example.** You distract the wolf: the rogue attacks it with Advantage."
-   }
+   },
+   "links": [
+    "CRE046"
+   ]
   },
   {
    "id": "REG076",
@@ -2854,7 +2983,11 @@
    "text": {
     "it": "**Regola.** Fai una prova di Destrezza (Furtività) con CD 15, mentre sei in un'area pesantemente oscurata o dietro copertura di tre quarti o totale, e fuori dalla linea di vista dei nemici. Se riesci hai la condizione Invisibile finché resti nascosto, e il totale della prova è la CD per trovarti con una prova di Saggezza (Percezione). Smetti di essere nascosto se fai un rumore più forte di un sussurro, se un nemico ti trova, se fai un tiro per colpire o se lanci un incantesimo con componente verbale.\n\n**Esempio.** Furtività 17 → sei nascosto e serve Percezione 17 per trovarti; 14 → non sei nascosto.",
     "en": "**Rule.** Make a DC 15 Dexterity (Stealth) check while you're Heavily Obscured or behind Three-Quarters or Total Cover, and out of any enemy's line of sight. On a success you have the Invisible condition while hidden, and your check's total is the DC for a creature to find you with a Wisdom (Perception) check. You stop being hidden if you make a sound louder than a whisper, an enemy finds you, you make an attack roll, or you cast a spell with a Verbal component.\n\n**Example.** Stealth 17 → you're hidden and Perception 17 is needed to find you; 14 → you aren't hidden."
-   }
+   },
+   "links": [
+    "CND008",
+    "REG086"
+   ]
   },
   {
    "id": "REG077",
@@ -2907,7 +3040,10 @@
    "text": {
     "it": "**Regola.** Con l'azione Magia lanci un incantesimo con tempo di lancio di un'azione, oppure usi un privilegio o un oggetto magico che richiede l'azione Magia. Se l'incantesimo ha un tempo di lancio di 1 minuto o più, usi l'azione Magia in ogni turno del lancio e devi mantenere la concentrazione: se la perdi l'incantesimo fallisce, ma non spendi lo slot.\n\n**Esempio.** Lanci Dardo incantato: usi l'azione Magia.",
     "en": "**Rule.** With the Magic action you cast a spell that has a casting time of an action, or use a feature or magic item that requires a Magic action. If the spell's casting time is 1 minute or longer, you take the Magic action on each turn of the casting and must maintain Concentration: if it is broken the spell fails, but you don't expend the slot.\n\n**Example.** You cast Magic Missile: you take the Magic action."
-   }
+   },
+   "links": [
+    "SPL018"
+   ]
   },
   {
    "id": "REG079",
@@ -2935,7 +3071,10 @@
    "text": {
     "it": "**Regola.** Con l'azione Prepararsi aspetti una circostanza prima di agire: scegli un segnale che si può percepire e l'azione da fare (o un movimento fino alla tua Velocità) quando avviene. Quando il segnale si verifica, puoi usare la tua reazione subito dopo oppure ignorarlo. Per preparare un incantesimo lo lanci normalmente (spendendo le risorse) ma ne trattieni l'energia, che liberi con la reazione: deve avere tempo di lancio di un'azione e trattenerlo richiede concentrazione, fino all'inizio del tuo prossimo turno. Se perdi la concentrazione l'incantesimo svanisce.\n\n**Esempio.** \"Se lo zombi mi arriva accanto, mi allontano.\"",
     "en": "**Rule.** With the Ready action you wait for a circumstance before acting: choose a perceivable trigger and the action you'll take (or a move up to your Speed) when it happens. When the trigger occurs, you can take your Reaction right after it or ignore it. To ready a spell you cast it as normal (expending its resources) but hold its energy, releasing it with your Reaction: it must have a casting time of an action, and holding it requires Concentration until the start of your next turn. If your Concentration is broken, the spell dissipates.\n\n**Example.** \"If the zombie steps next to me, I move away.\""
-   }
+   },
+   "links": [
+    "CRE102"
+   ]
   },
   {
    "id": "REG080",
@@ -3044,7 +3183,11 @@
    "text": {
     "it": "**Regola.** Quando inizia il combattimento tutti tirano l'Iniziativa: una prova di Destrezza. Il DM tira per i mostri (una volta sola per un gruppo di creature uguali). Si agisce dal totale più alto al più basso, sempre nello stesso ordine. Chi è sorpreso dall'inizio del combattimento tira con svantaggio; chi è Invisibile con vantaggio, chi è Incapacitato con svantaggio. Pareggi: fra mostri decide il DM, fra personaggi i giocatori, fra mostro e personaggio il DM. Se il DM usa i punteggi fissi: 10 + modificatore di Destrezza, +5 con vantaggio, −5 con svantaggio.\n\n**Esempio.** Destrezza +3 → punteggio 13; sorpreso → 8.",
     "en": "**Rule.** When combat starts, everyone rolls Initiative: a Dexterity check. The GM rolls for monsters (once for a group of identical creatures). Combatants act from highest to lowest total, in the same order every round. A combatant surprised by the start of combat rolls with Disadvantage; an Invisible one with Advantage, an Incapacitated one with Disadvantage. Ties: the GM decides among monsters, the players among characters, the GM between a monster and a character. If the GM uses Initiative scores: 10 + Dexterity modifier, +5 with Advantage, −5 with Disadvantage.\n\n**Example.** Dexterity +3 → score 13; surprised → 8."
-   }
+   },
+   "links": [
+    "CND006",
+    "CND008"
+   ]
   },
   {
    "id": "REG084",
@@ -3097,7 +3240,10 @@
    "text": {
     "it": "**Regola.** Quando una creatura che vedi esce dalla tua portata usando il suo movimento, la sua azione, azione bonus o reazione, puoi usare la tua reazione per fare un attacco in mischia (con un'arma o un colpo senz'armi) subito prima che esca. Non provoca l'attacco chi ha usato Disimpegno, chi si teletrasporta o chi viene spostato senza usare movimento, azione, azione bonus o reazione (per esempio scagliato da un'esplosione o mentre cade).\n\n**Esempio.** Il bandito si allontana camminando: puoi attaccarlo; se viene spinto via da un incantesimo: no.",
     "en": "**Rule.** When a creature you can see leaves your reach using its movement, action, Bonus Action or Reaction, you can take a Reaction to make one melee attack (with a weapon or an Unarmed Strike) right before it leaves. You don't provoke it if you took the Disengage action, if you teleport, or if you're moved without using your movement, action, Bonus Action or Reaction (for example hurled by an explosion or while falling).\n\n**Example.** The bandit walks away: you can attack it; if a spell pushes it away: no."
-   }
+   },
+   "links": [
+    "REG113"
+   ]
   },
   {
    "id": "REG086",
@@ -3147,7 +3293,12 @@
    "text": {
     "it": "**Regola.** Pugno, calcio o testata contro un bersaglio entro 1,5 m. Scegli l'effetto. Danni: tiro per colpire con Forza + bonus di competenza; se colpisci, 1 + Forza danni contundenti. Presa: il bersaglio fa un tiro salvezza su Forza o Destrezza (sceglie lui) con CD 8 + Forza + bonus di competenza, o è Afferrato; serve una mano libera e il bersaglio può essere al massimo di una taglia più grande di te. Spinta: stesso tiro salvezza, o lo spingi indietro di 1,5 m o lo rendi Prono; stessa regola di taglia.\n\n**Esempio.** Forza +3, competenza +2 → attacco +5, danni 4, CD 13.",
     "en": "**Rule.** A punch, kick or headbutt against a target within 5 feet. Choose the effect. Damage: an attack roll with Strength + Proficiency Bonus; on a hit, 1 + Strength Bludgeoning damage. Grapple: the target makes a Strength or Dexterity saving throw (its choice) against DC 8 + Strength + Proficiency Bonus, or has the Grappled condition; you need a free hand and the target can be no more than one size larger than you. Shove: the same save, or you push it 5 feet away or knock it Prone; same size limit.\n\n**Example.** Strength +3, proficiency +2 → attack +5, damage 4, DC 13."
-   }
+   },
+   "links": [
+    "CND003",
+    "CND012",
+    "REG003"
+   ]
   },
   {
    "id": "REG088",
@@ -3172,7 +3323,11 @@
    "text": {
     "it": "**Regola.** Riuscire a afferrare una creatura le dà la condizione Afferrato. Serve una mano libera (o la parte del corpo indicata dalla sua scheda), con cui si tiene una sola creatura alla volta. Per sfuggire, chi è afferrato usa la sua azione per una prova di Forza (Atletica) o Destrezza (Acrobazia) contro la CD di fuga. La presa finisce anche se chi afferra è Incapacitato o se la distanza supera la portata della presa; chi afferra può lasciare quando vuole, senza azione. Trascinare chi è afferrato costa 1 m in più per ogni metro, a meno che sia Minuscolo o di due o più taglie più piccolo.\n\n**Esempio.** CD di fuga 13: prova di Atletica 14 → sei libero.",
     "en": "**Rule.** Successfully grappling a creature gives it the Grappled condition. You need a free hand (or the body part named in a stat block), and each holds only one creature at a time. To escape, the grappled creature uses its action for a Strength (Athletics) or Dexterity (Acrobatics) check against the escape DC. The grapple also ends if the grappler is Incapacitated or the distance exceeds the grapple's range; the grappler can release the target at any time, no action required. Dragging a grappled creature costs 1 extra foot per foot, unless it's Tiny or two or more sizes smaller.\n\n**Example.** Escape DC 13: Athletics check 14 → you're free."
-   }
+   },
+   "links": [
+    "CND003",
+    "CND006"
+   ]
   },
   {
    "id": "REG089",
@@ -3200,7 +3355,10 @@
    "text": {
     "it": "**Regola.** Quando porteresti una creatura a 0 PF con un attacco in mischia, puoi invece lasciarla a 1 PF: ha la condizione Privo di sensi e inizia un riposo breve, alla fine del quale la condizione finisce. Finisce prima se riprende punti ferita o se qualcuno usa un'azione per prestarle i primi soccorsi con una prova di Saggezza (Medicina) CD 10.\n\n**Esempio.** Vuoi interrogare il bandito: lo tramortisci invece di ucciderlo.",
     "en": "**Rule.** When you would reduce a creature to 0 HP with a melee attack, you can instead reduce it to 1 HP: it has the Unconscious condition and starts a Short Rest, at the end of which the condition ends. It ends early if the creature regains any Hit Points or someone takes an action to administer first aid with a DC 10 Wisdom (Medicine) check.\n\n**Example.** You want to question the bandit: you knock it out instead of killing it."
-   }
+   },
+   "links": [
+    "CND011"
+   ]
   },
   {
    "id": "REG090",
@@ -3225,7 +3383,10 @@
    "text": {
     "it": "**Regola.** Un tiro per colpire a distanza (con un'arma, un incantesimo o altro) ha svantaggio se sei entro 1,5 m da un nemico che ti vede e non è Incapacitato. Per la gittata normale e lunga vedi REG042; un attacco con una sola gittata non può superarla. Attaccare un bersaglio che non vedi dà svantaggio (REG138).\n\n**Esempio.** Un goblin accanto a te ti vede: tiri con l'arco con svantaggio.",
     "en": "**Rule.** A ranged attack roll (with a weapon, a spell or other means) has Disadvantage if you're within 5 feet of an enemy who can see you and doesn't have the Incapacitated condition. For normal and long range see REG042; an attack with a single range can't go beyond it. Attacking a target you can't see gives Disadvantage (REG138).\n\n**Example.** A goblin next to you can see you: you shoot your bow with Disadvantage."
-   }
+   },
+   "links": [
+    "CND006"
+   ]
   },
   {
    "id": "REG091",
@@ -3250,7 +3411,11 @@
    "text": {
     "it": "**Regola.** Un oggetto usato come arma (vetro rotto, gamba di tavolo, padella) è un'arma improvvisata; lo è anche un'arma usata in modo improprio, come un'arma a distanza in mischia o un'arma da mischia senza la proprietà Lancio lanciata. Non aggiungi il bonus di competenza al tiro per colpire; se colpisci fa 1d4 danni di un tipo scelto dal DM; se la lanci ha gittata normale 6 m e lunga 18 m. Se somiglia a un'arma semplice o da guerra, il DM può farla funzionare come quell'arma.\n\n**Esempio.** Gamba di tavolo: 1d4 contundenti, oppure come una Clava se il DM lo decide.",
     "en": "**Rule.** An object wielded as a weapon (broken glass, a table leg, a frying pan) is an improvised weapon; so is a weapon used contrary to its design, such as a Ranged weapon used in melee or a Melee weapon without the Thrown property thrown. You don't add your Proficiency Bonus to the attack roll; on a hit it deals 1d4 damage of a type the GM chooses; thrown, it has a normal range of 20 feet and a long range of 60 feet. If it resembles a Simple or Martial weapon, the GM may have it work as that weapon.\n\n**Example.** Table leg: 1d4 Bludgeoning, or as a Club if the GM says so."
-   }
+   },
+   "links": [
+    "REG003",
+    "WPN010"
+   ]
   },
   {
    "id": "REG092",
@@ -3275,7 +3440,10 @@
    "text": {
     "it": "**Regola.** Una creatura consenziente, di almeno una taglia più grande del cavaliere e con un corpo adatto, può fare da cavalcatura. Salire o scendere (da una creatura entro 1,5 m) costa metà della tua Velocità, per difetto. Una cavalcatura addestrata che controlli prende la tua Iniziativa, si muove come le dici e può fare solo Scatto, Disimpegno e Schivata; una cavalcatura indipendente tiene la sua Iniziativa e fa quello che vuole. Se un effetto sta per spostare la cavalcatura contro la sua volontà, o se tu o lei cadete Proni, fai un tiro salvezza su Destrezza CD 10 o cadi Prono in uno spazio libero entro 1,5 m.\n\n**Esempio.** Velocità 9 m → salire a cavallo costa 4,5 m.",
     "en": "**Rule.** A willing creature at least one size larger than the rider, with an appropriate anatomy, can serve as a mount. Mounting or dismounting (a creature within 5 feet) costs half your Speed, rounded down. A trained mount you control takes your Initiative, moves as you direct and can take only the Dash, Disengage and Dodge actions; an independent mount keeps its own Initiative and acts as it likes. If an effect is about to move your mount against its will, or you or it is knocked Prone, make a DC 10 Dexterity saving throw or fall off Prone into an unoccupied space within 5 feet.\n\n**Example.** Speed 30 ft → mounting a horse costs 15 ft."
-   }
+   },
+   "links": [
+    "CND012"
+   ]
   },
   {
    "id": "REG093",
@@ -3300,7 +3468,11 @@
    "text": {
     "it": "**Regola.** Attacco in mischia con un'arma sott'acqua: svantaggio se non hai una Velocità di nuotare, a meno che l'arma faccia danni perforanti. Attacco a distanza con un'arma: oltre la gittata normale manca sempre; entro la gittata normale ha svantaggio. Tutto ciò che è sott'acqua ha resistenza ai danni da fuoco.\n\n**Esempio.** Spada lunga senza Velocità di nuotare → svantaggio; lancia → tiro normale.",
     "en": "**Rule.** A melee attack roll with a weapon underwater has Disadvantage if you lack a Swim Speed, unless the weapon deals Piercing damage. A ranged attack roll with a weapon automatically misses beyond normal range and has Disadvantage within it. Anything underwater has Resistance to Fire damage.\n\n**Example.** Longsword without a Swim Speed → Disadvantage; spear → normal roll."
-   }
+   },
+   "links": [
+    "WPN005",
+    "WPN028"
+   ]
   },
   {
    "id": "REG094",
@@ -3325,7 +3497,11 @@
    "text": {
     "it": "**Regola.** Un oggetto fragile e non magico si rompe con un'azione. Per gli altri, valori suggeriti (decide il DM). CA: stoffa, carta, corda 11; cristallo, vetro, ghiaccio 13; legno 15; pietra 17; ferro, acciaio 19; mithral 21; adamantio 23. PF (fragile / resistente): Minuscolo 2 (1d4) / 5 (2d4); Piccolo 3 (1d6) / 10 (3d6); Medio 4 (1d8) / 18 (4d8); Grande 5 (1d10) / 27 (5d10). Un oggetto Enorme o Mastodontico si divide in sezioni. Gli oggetti sono immuni ai danni da veleno e psichici, non hanno punteggi di caratteristica e falliscono i tiri salvezza. Soglia di danno: un singolo danno inferiore alla soglia non ha effetto, uno pari o superiore si subisce tutto.\n\n**Esempio.** Porta di legno → CA 15. Soglia 10: 9 danni → nessun effetto; 11 danni → 11.",
     "en": "**Rule.** A fragile nonmagical object can be broken with an action. For others, suggested values (the GM decides). AC: cloth, paper, rope 11; crystal, glass, ice 13; wood 15; stone 17; iron, steel 19; mithral 21; adamantine 23. HP (fragile / resilient): Tiny 2 (1d4) / 5 (2d4); Small 3 (1d6) / 10 (3d6); Medium 4 (1d8) / 18 (4d8); Large 5 (1d10) / 27 (5d10). A Huge or Gargantuan object is divided into sections. Objects have Immunity to Poison and Psychic damage, have no ability scores and fail all saving throws. Damage threshold: a single instance of damage below it has no effect; one equal to or above it is taken in full.\n\n**Example.** Wooden door → AC 15. Threshold 10: 9 damage → no effect; 11 damage → 11."
-   }
+   },
+   "links": [
+    "OBJ021",
+    "OBJ025"
+   ]
   },
   {
    "id": "REG095",
@@ -3375,7 +3551,11 @@
    "text": {
     "it": "**Regola.** Un mostro muore appena arriva a 0 PF (il DM può trattarlo come un personaggio). Una creatura muore se i suoi PF massimi arrivano a 0. Danno massiccio: se un danno porta un personaggio a 0 PF e il danno che resta è pari o superiore ai suoi PF massimi, muore. A 0 PF, un danno pari o superiore ai PF massimi uccide. Stabilizzare: azione Aiuto con una prova di Saggezza (Medicina) CD 10. Una creatura stabile non fa tiri contro la morte ma resta Priva di sensi; se subisce danni torna a farli; se nessuno la cura riprende 1 PF dopo 1d4 ore. Per i tiri contro la morte vedi REG020.\n\n**Esempio.** PF massimi 12, attuali 6, subisce 18: va a 0 e restano 12 → muore.",
     "en": "**Rule.** A monster dies the instant it drops to 0 HP (the GM can treat it like a character). A creature dies if its HP maximum reaches 0. Massive damage: if damage reduces a character to 0 HP and the remaining damage equals or exceeds their HP maximum, they die. At 0 HP, damage equal to or greater than the HP maximum kills. Stabilizing: the Help action with a DC 10 Wisdom (Medicine) check. A Stable creature doesn't make Death Saving Throws but remains Unconscious; if it takes damage it starts making them again; if not healed it regains 1 HP after 1d4 hours. For Death Saving Throws see REG020.\n\n**Example.** HP maximum 12, current 6, takes 18: drops to 0 and 12 remains → dies."
-   }
+   },
+   "links": [
+    "CND011",
+    "REG020"
+   ]
   },
   {
    "id": "REG097",
@@ -3400,7 +3580,11 @@
    "text": {
     "it": "**Regola.** In Terreno difficile ogni metro di movimento costa 1 metro in più; non si somma con sé stesso: uno spazio o è Terreno difficile o non lo è. È difficile uno spazio con: una creatura non Minuscola che non è tua alleata; mobili della tua taglia o più grandi; neve alta, ghiaccio, macerie o sottobosco; un liquido fra lo stinco e la vita; un passaggio stretto per una creatura di una taglia più piccola; una pendenza di 20 gradi o più. Strisciare, scalare e nuotare aggiungono un altro metro per metro (REG098, REG099).\n\n**Esempio.** Muoversi di 1,5 m tra le macerie costa 3 m.",
     "en": "**Rule.** In Difficult Terrain every foot of movement costs 1 extra foot; it isn't cumulative: a space either is Difficult Terrain or isn't. A space is difficult if it contains: a creature that isn't Tiny or your ally; furniture sized for your size or larger; heavy snow, ice, rubble or undergrowth; liquid between shin- and waist-deep; a narrow opening sized for a creature one size smaller; a slope of 20 degrees or more. Crawling, climbing and swimming add another extra foot per foot (REG098, REG099).\n\n**Example.** Moving 5 feet through rubble costs 10 feet."
-   }
+   },
+   "links": [
+    "REG098",
+    "REG099"
+   ]
   },
   {
    "id": "REG098",
@@ -3425,7 +3609,11 @@
    "text": {
     "it": "**Regola.** Strisciando ogni metro costa 1 metro in più (2 in più in Terreno difficile). Da Prono puoi solo strisciare oppure rialzarti spendendo metà della tua Velocità (per difetto); con Velocità 0 non puoi rialzarti. Nel tuo turno puoi metterti Prono senza azione né movimento, ma non con Velocità 0.\n\n**Esempio.** Strisciare per 3 m costa 6 m; rialzarsi con Velocità 9 m costa 4,5 m.",
     "en": "**Rule.** While crawling, each foot of movement costs 1 extra foot (2 extra in Difficult Terrain). While Prone your only movement options are to crawl or to spend half your Speed (round down) to stand up; with Speed 0 you can't stand up. On your turn you can drop Prone without an action or movement, but not with Speed 0.\n\n**Example.** Crawling 10 feet costs 20 feet; standing up with Speed 30 feet costs 15 feet."
-   }
+   },
+   "links": [
+    "CND012",
+    "REG097"
+   ]
   },
   {
    "id": "REG099",
@@ -3450,7 +3638,10 @@
    "text": {
     "it": "**Regola.** Scalando o nuotando ogni metro costa 1 metro in più (2 in più in Terreno difficile), a meno che tu abbia una Velocità di scalare o di nuotare e la usi. Per una superficie scivolosa o con pochi appigli, o in acque agitate, il DM può chiedere una prova di Forza (Atletica) CD 15.\n\n**Esempio.** Scalare 3 m senza Velocità di scalare costa 6 m; con Velocità di scalare 3 m.",
     "en": "**Rule.** While climbing or swimming, each foot of movement costs 1 extra foot (2 extra in Difficult Terrain), unless you have a Climb or Swim Speed and use it. On a slippery surface or one with few handholds, or in rough water, the GM may require a DC 15 Strength (Athletics) check.\n\n**Example.** Climbing 10 feet without a Climb Speed costs 20 feet; with one, 10 feet."
-   }
+   },
+   "links": [
+    "REG097"
+   ]
   },
   {
    "id": "REG100",
@@ -3475,7 +3666,11 @@
    "text": {
     "it": "**Regola.** Salto in lungo: fino a tanti piedi quanto il tuo punteggio di Forza (Forza × 30 cm) se prima corri per almeno 3 m; da fermo, metà. Salto in alto: 3 + modificatore di Forza piedi (minimo 0; ogni piede è 30 cm) con almeno 3 m di rincorsa; da fermo, metà. Ogni metro saltato costa un metro di movimento. Se atterri in Terreno difficile: prova di Destrezza (Acrobazia) CD 10 o sei Prono. Per superare un ostacolo basso (fino a un quarto della lunghezza del salto) il DM può chiedere Forza (Atletica) CD 10. Nel salto in alto arrivi con le mani all'altezza del salto più una volta e mezza la tua altezza.\n\n**Esempio.** Forza 15: in lungo 4,5 m (da fermo 2,1 m); in alto, con Forza +2, 1,5 m.",
     "en": "**Rule.** Long Jump: up to a number of feet equal to your Strength score if you move at least 10 feet first; from a standstill, half that. High Jump: 3 + your Strength modifier feet (minimum 0) with at least 10 feet of run-up; from a standstill, half that. Each foot you jump costs a foot of movement. Landing in Difficult Terrain: DC 10 Dexterity (Acrobatics) check or you're Prone. To clear a low obstacle (no taller than a quarter of the jump's length) the GM may require a DC 10 Strength (Athletics) check. During a High Jump you can reach the jump's height plus 1½ times your height.\n\n**Example.** Strength 15: long 15 feet (standing 7); high, with Strength +2, 5 feet."
-   }
+   },
+   "links": [
+    "CND012",
+    "REG097"
+   ]
   },
   {
    "id": "REG101",
@@ -3500,7 +3695,13 @@
    "text": {
     "it": "**Regola.** Con una Velocità di volare resti in aria finché atterri, cadi o muori. Mentre voli cadi se hai la condizione Incapacitato o Prono o se la tua Velocità di volare arriva a 0, a meno che tu possa fluttuare: fluttuare (indicato nella scheda o dato da un effetto) ti tiene in aria in questi casi. Per la caduta vedi REG113.\n\n**Esempio.** Un'arpia stordita in volo cade; uno spirito che fluttua resta in aria.",
     "en": "**Rule.** With a Fly Speed you stay aloft until you land, fall or die. While flying you fall if you have the Incapacitated or Prone condition or your Fly Speed drops to 0, unless you can hover: hovering (noted in a stat block or granted by an effect) keeps you aloft in those cases. For falling see REG113.\n\n**Example.** A stunned harpy in flight falls; a hovering spirit stays aloft."
-   }
+   },
+   "links": [
+    "CND006",
+    "CND012",
+    "CND014",
+    "REG113"
+   ]
   },
   {
    "id": "REG102",
@@ -3553,7 +3754,12 @@
    "text": {
     "it": "**Regola.** Spazio per taglia: Minuscola 75 cm di lato (4 per quadretto); Piccola e Media 1,5 m (1 quadretto); Grande 3 m (2×2); Enorme 4,5 m (3×3); Mastodontica 6 m (4×4). La portata è 1,5 m salvo regole diverse. Puoi attraversare lo spazio di un alleato, di una creatura Incapacitata, di una Minuscola o di una di almeno due taglie più grande o più piccola di te; lo spazio di un'altra creatura è Terreno difficile, salvo sia Minuscola o alleata. Non puoi fermarti nello spazio di un'altra creatura; se ti capita sei Prono, a meno che tu sia Minuscolo o più grande dell'altra. Uno spazio è occupato se c'è una creatura o è tutto pieno di oggetti; altrimenti è libero.\n\n**Esempio.** Un ogre (Grande) occupa 3×3 m, cioè 4 quadretti.",
     "en": "**Rule.** Space by size: Tiny 2½ feet per side (4 per square); Small and Medium 5 feet (1 square); Large 10 feet (2×2); Huge 15 feet (3×3); Gargantuan 20 feet (4×4). Reach is 5 feet unless a rule says otherwise. You can pass through the space of an ally, an Incapacitated creature, a Tiny creature, or one at least two sizes larger or smaller than you; another creature's space is Difficult Terrain unless it's Tiny or your ally. You can't willingly end your move in another creature's space; if you do, you're Prone unless you're Tiny or larger than the other creature. A space is occupied if a creature is in it or it's completely filled by objects; otherwise it's unoccupied.\n\n**Example.** An ogre (Large) occupies 10 by 10 feet, 4 squares."
-   }
+   },
+   "links": [
+    "CND006",
+    "CND012",
+    "REG097"
+   ]
   },
   {
    "id": "REG104",
@@ -3581,7 +3787,11 @@
    "text": {
     "it": "**Regola.** Teletrasportandoti sparisci e ricompari altrove all'istante, senza attraversare lo spazio in mezzo. Non spendi movimento (salvo regole diverse) e non provochi mai attacchi di opportunità. Porti con te tutto ciò che indossi e trasporti; una creatura che tocchi non viene con te, salvo l'effetto lo dica. Se la destinazione è occupata o bloccata, ricompari nello spazio libero più vicino a tua scelta. L'effetto dice se devi vedere la destinazione.\n\n**Esempio.** Passo velato ti porta via dal nemico senza attacchi di opportunità.",
     "en": "**Rule.** When you teleport you disappear and reappear elsewhere instantly, without moving through the space in between. It doesn't expend movement (unless a rule says so) and never provokes Opportunity Attacks. All equipment you wear and carry comes with you; a creature you touch doesn't, unless the effect says so. If the destination is occupied or blocked, you appear in the nearest unoccupied space of your choice. The effect says whether you must see the destination.\n\n**Example.** Misty Step takes you away from an enemy without Opportunity Attacks."
-   }
+   },
+   "links": [
+    "REG085",
+    "SPL099"
+   ]
   },
   {
    "id": "REG105",
@@ -3606,7 +3816,11 @@
    "text": {
     "it": "**Regola.** Veloce: 120 m al minuto, 6 km all'ora, 48 km al giorno; svantaggio a Saggezza (Percezione o Sopravvivenza) e Destrezza (Furtività). Normale: 90 m, 4,5 km, 36 km; svantaggio a Destrezza (Furtività). Lento: 60 m, 3 km, 27 km; vantaggio a Saggezza (Percezione o Sopravvivenza). A cavallo si percorre il doppio per 1 ora, poi le cavalcature hanno bisogno di un riposo. Il terreno fissa il passo massimo; una buona strada lo alza di un gradino; se qualcuno ha la Velocità ridotta alla metà o meno si va Lenti. Oltre 8 ore al giorno: alla fine di ogni ora in più, tiro salvezza su Costituzione con CD 10 + 1 per ogni ora oltre le 8, o 1 livello di Indebolimento. Con un movimento speciale a lungo (per esempio in volo): chilometri all'ora = Velocità in metri ÷ 2 circa (miglia all'ora = Velocità in piedi ÷ 10). Il gruppo decide e annota l'ordine di marcia: serve a sapere chi incontra per primo trappole e nemici.\n\n**Esempio.** Nona ora di viaggio → tiro salvezza CD 11.",
     "en": "**Rule.** Fast: 400 feet per minute, 4 miles per hour, 30 miles per day; Disadvantage on Wisdom (Perception or Survival) and Dexterity (Stealth). Normal: 300 feet, 3 miles, 24 miles; Disadvantage on Dexterity (Stealth). Slow: 200 feet, 2 miles, 18 miles; Advantage on Wisdom (Perception or Survival). On mounts the group moves twice as far for 1 hour, then the mounts need a rest. Terrain sets the maximum pace; a good road raises it one step; if anyone's Speed is halved or worse, the group goes Slow. Beyond 8 hours a day: at the end of each extra hour, a Constitution saving throw with DC 10 + 1 per hour past 8, or 1 Exhaustion level. Long special movement (such as flying): miles per hour = Speed ÷ 10. The group sets and records its marching order: it shows who meets traps and enemies first.\n\n**Example.** Ninth hour of travel → DC 11 saving throw."
-   }
+   },
+   "links": [
+    "CND007",
+    "REG016"
+   ]
   },
   {
    "id": "REG106",
@@ -3656,7 +3870,10 @@
    "text": {
     "it": "**Regola.** Luce intensa: si vede normalmente (giorno, torce, lanterne, fuochi entro il loro raggio). Luce fioca (penombra, alba, tramonto, luna piena): l'area è leggermente oscurata, e hai svantaggio alle prove di Saggezza (Percezione) basate sulla vista. Oscurità (notte, sotterranei bui, oscurità magica): l'area è pesantemente oscurata, e sei Accecato quando provi a vedere qualcosa lì dentro. Nebbia e fogliame possono rendere un'area leggermente (rada) o pesantemente (fitta) oscurata.\n\n**Esempio.** Cerchi un ladro tra le ombre di un vicolo: Percezione con svantaggio.",
     "en": "**Rule.** Bright Light: you see normally (daylight, torches, lanterns, fires within their radius). Dim Light (shadows, twilight, dawn, a full moon): the area is Lightly Obscured, and you have Disadvantage on Wisdom (Perception) checks that rely on sight. Darkness (night, unlit dungeons, magical Darkness): the area is Heavily Obscured, and you have the Blinded condition when trying to see something there. Fog and foliage can make an area Lightly (patchy, moderate) or Heavily (heavy, dense) Obscured.\n\n**Example.** Looking for a thief in an alley's shadows: Perception with Disadvantage."
-   }
+   },
+   "links": [
+    "CND001"
+   ]
   },
   {
    "id": "REG108",
@@ -3681,7 +3898,11 @@
    "text": {
     "it": "**Regola.** Entro la gittata indicata, con la scurovisione vedi la Luce fioca come se fosse Luce intensa e l'Oscurità come se fosse Luce fioca. Nell'Oscurità distingui i colori solo come sfumature di grigio. Oltre la gittata vedi normalmente.\n\n**Esempio.** Scurovisione 18 m: un orco al buio a 9 m è per te in Luce fioca (Percezione con svantaggio, ma non sei Accecato).",
     "en": "**Rule.** Within the specified range, Darkvision lets you see in Dim Light as if it were Bright Light and in Darkness as if it were Dim Light. In that Darkness you discern colors only as shades of gray. Beyond the range you see normally.\n\n**Example.** Darkvision 60 feet: an orc in Darkness 30 feet away is in Dim Light for you (Perception with Disadvantage, but you aren't Blinded)."
-   }
+   },
+   "links": [
+    "CND001",
+    "SPL115"
+   ]
   },
   {
    "id": "REG109",
@@ -3709,7 +3930,13 @@
    "text": {
     "it": "**Regola.** Con la vista cieca vedi entro una gittata specifica senza usare gli occhi: entro quella gittata vedi tutto ciò che non è dietro Copertura totale, anche se sei Accecato o al buio, e vedi anche le creature Invisibili.\n\n**Esempio.** Un pipistrello gigante con vista cieca 18 m trova un nemico invisibile a 6 m.",
     "en": "**Rule.** With Blindsight you can see within a specific range without relying on physical sight: within that range you see anything that isn't behind Total Cover, even if you have the Blinded condition or are in Darkness, and you can see something that has the Invisible condition.\n\n**Example.** A giant bat with Blindsight 60 feet finds an invisible enemy 20 feet away."
-   }
+   },
+   "links": [
+    "CND001",
+    "CND008",
+    "CRE060",
+    "REG086"
+   ]
   },
   {
    "id": "REG110",
@@ -3737,7 +3964,12 @@
    "text": {
     "it": "**Regola.** Entro la gittata indicata la vista pura ti fa vedere: nell'Oscurità normale e magica; le creature e gli oggetti Invisibili; attraverso le illusioni visive, che ti sembrano trasparenti, e superi automaticamente i tiri salvezza contro di esse; la vera forma di ciò che è stato trasformato dalla magia; dentro il Piano Etereo.\n\n**Esempio.** Un drago con vista pura 36 m riconosce un mago trasformato in gatto.",
     "en": "**Rule.** Within the specified range Truesight lets you see: in normal and magical Darkness; creatures and objects that have the Invisible condition; through visual illusions, which appear transparent to you, and you automatically succeed on saving throws against them; the true form of anything transformed by magic; into the Ethereal Plane.\n\n**Example.** A dragon with Truesight 120 feet recognizes a wizard turned into a cat."
-   }
+   },
+   "links": [
+    "CND008",
+    "CRE033",
+    "REG122"
+   ]
   },
   {
    "id": "REG111",
@@ -3765,7 +3997,11 @@
    "text": {
     "it": "**Regola.** Con la percezione tellurica individui la posizione di creature e oggetti in movimento entro una gittata specifica, se tu e loro toccate la stessa superficie (terreno, parete, soffitto) o lo stesso liquido. Non individua ciò che è in aria e non conta come una forma di vista.\n\n**Esempio.** Un verme che scava sente i passi del gruppo sul pavimento, ma non il pipistrello che vola.",
     "en": "**Rule.** With Tremorsense you pinpoint the location of creatures and moving objects within a specific range, provided you and they are in contact with the same surface (ground, wall, ceiling) or the same liquid. It can't detect things in the air and doesn't count as a form of sight.\n\n**Example.** A burrowing worm feels the party's steps on the floor, but not the bat in flight."
-   }
+   },
+   "links": [
+    "CRE059",
+    "REG102"
+   ]
   },
   {
    "id": "REG112",
@@ -3793,7 +4029,10 @@
    "text": {
     "it": "**Regola.** La telepatia è una capacità magica per comunicare mentalmente con una creatura entro una gittata. La creatura contattata non deve conoscere la tua lingua, ma deve capirne almeno una o essere telepatica. Non serve vederla; inizi e chiudi il contatto quando vuoi, senza azione. Il contatto non parte e si rompe se uno dei due è Incapacitato, se l'altra creatura esce dalla gittata o se contatti un'altra creatura. Chi non è telepatico riceve i messaggi e, una volta contattato, può rispondere finché dura il contatto, ma non può iniziarlo.\n\n**Esempio.** Un mind flayer parla nella mente di un guerriero a 30 m che non conosce la sua lingua.",
     "en": "**Rule.** Telepathy is a magical ability to communicate mentally with a creature within a specified range. The contacted creature needn't share a language with you, but it must understand at least one language or be telepathic. You needn't see it; you start or end contact at any time, no action required. Contact can't start, and breaks, if either of you is Incapacitated, if the other creature leaves the range, or if you contact a different creature. A non-telepath receives messages and, once contacted, can answer while the contact lasts, but can't start it.\n\n**Example.** A telepathic creature speaks into the mind of a fighter 100 feet away who doesn't know its language."
-   }
+   },
+   "links": [
+    "CND006"
+   ]
   },
   {
    "id": "REG113",
@@ -3818,7 +4057,10 @@
    "text": {
     "it": "**Regola.** Chi cade subisce 1d6 danni contundenti ogni 3 m di caduta, fino a un massimo di 20d6. Atterrando è Prono, a meno che non abbia evitato tutti i danni. Cadendo in acqua o in un altro liquido puoi usare la Reazione per una prova di Forza (Atletica) o Destrezza (Acrobazia) CD 15: se riesce entri di testa o di piedi e i danni sono dimezzati.\n\n**Esempio.** Caduta di 15 m → 5d6 danni contundenti.",
     "en": "**Rule.** A creature that falls takes 1d6 Bludgeoning damage for every 10 feet it fell, to a maximum of 20d6. When it lands it has the Prone condition unless it avoided all the damage. Falling into water or another liquid, you can use your Reaction for a DC 15 Strength (Athletics) or Dexterity (Acrobatics) check: on a success you hit the surface head or feet first and the damage is halved.\n\n**Example.** A 50-foot fall → 5d6 Bludgeoning damage."
-   }
+   },
+   "links": [
+    "CND012"
+   ]
   },
   {
    "id": "REG114",
@@ -3843,7 +4085,12 @@
    "text": {
     "it": "**Regola.** Una creatura o un oggetto in fiamme subisce 1d4 danni da fuoco all'inizio di ogni suo turno. Con un'azione puoi spegnerti mettendoti Prono e rotolando a terra. Il fuoco si spegne anche se viene annaffiato, se ti immergi o se viene soffocato.\n\n**Esempio.** Colpito da un'ampolla d'olio accesa, all'inizio del tuo turno subisci 1d4 danni da fuoco; usi l'azione per rotolare.",
     "en": "**Rule.** A burning creature or object takes 1d4 Fire damage at the start of each of its turns. As an action, you can extinguish fire on yourself by giving yourself the Prone condition and rolling on the ground. The fire also goes out if it is doused, submerged or suffocated.\n\n**Example.** Set alight, you take 1d4 Fire damage at the start of your turn; you use your action to roll on the ground."
-   }
+   },
+   "links": [
+    "CND012",
+    "OBJ006",
+    "OBJ063"
+   ]
   },
   {
    "id": "REG115",
@@ -3868,7 +4115,11 @@
    "text": {
     "it": "**Regola.** Puoi trattenere il fiato per 1 + il tuo modificatore di Costituzione minuti (minimo 30 secondi). Quando finisci l'aria o soffochi, prendi 1 livello di Indebolimento alla fine di ogni tuo turno. Quando puoi di nuovo respirare, togli tutti i livelli di Indebolimento presi soffocando.\n\n**Esempio.** Costituzione +2 → 3 minuti di fiato; Costituzione −1 → 30 secondi.",
     "en": "**Rule.** You can hold your breath for 1 + your Constitution modifier minutes (minimum 30 seconds). When you run out of breath or are choking, you gain 1 Exhaustion level at the end of each of your turns. When you can breathe again, you remove all Exhaustion levels gained from suffocating.\n\n**Example.** Constitution +2 → 3 minutes; Constitution −1 → 30 seconds."
-   }
+   },
+   "links": [
+    "CND007",
+    "REG016"
+   ]
   },
   {
    "id": "REG116",
@@ -3893,7 +4144,10 @@
    "text": {
     "it": "**Regola.** Acqua necessaria al giorno per taglia: Minuscola circa 1 litro; Piccola e Media circa 4 litri; Grande 16 litri; Enorme 64 litri; Mastodontica 256 litri (1/4, 1, 4, 16, 64 galloni). Chi beve meno della metà prende 1 livello di Indebolimento alla fine della giornata; non lo toglie finché non beve la quantità piena di un giorno.\n\n**Esempio.** Un umano beve solo 1 litro: meno della metà → 1 livello di Indebolimento.",
     "en": "**Rule.** Water needed per day by size: Tiny 1/4 gallon; Small and Medium 1 gallon; Large 4 gallons; Huge 16 gallons; Gargantuan 64 gallons. A creature that drinks less than half gains 1 Exhaustion level at the day's end; it can't remove it until it drinks a full day's amount.\n\n**Example.** A human drinks only 1/4 gallon: less than half → 1 Exhaustion level."
-   }
+   },
+   "links": [
+    "CND007"
+   ]
   },
   {
    "id": "REG117",
@@ -3918,7 +4172,11 @@
    "text": {
     "it": "**Regola.** Cibo necessario al giorno per taglia: Minuscola circa 125 g; Piccola e Media circa mezzo kg; Grande 2 kg; Enorme 8 kg; Mastodontica 32 kg (1/4, 1, 4, 16, 64 libbre). Chi mangia ma meno della metà fa un tiro salvezza su Costituzione CD 10 o prende 1 livello di Indebolimento a fine giornata. Chi non mangia nulla per 5 giorni prende 1 livello alla fine del 5° giorno e 1 in più alla fine di ogni giorno seguente senza cibo. L'Indebolimento non si toglie finché non mangia la quantità piena di un giorno.\n\n**Esempio.** 7 giorni senza cibo → 3 livelli di Indebolimento.",
     "en": "**Rule.** Food needed per day by size: Tiny 1/4 pound; Small and Medium 1 pound; Large 4 pounds; Huge 16 pounds; Gargantuan 64 pounds. A creature that eats but less than half must succeed on a DC 10 Constitution saving throw or gain 1 Exhaustion level at the day's end. A creature that eats nothing for 5 days gains 1 level at the end of the fifth day and another at the end of each later day without food. The Exhaustion can't be removed until it eats a full day's amount.\n\n**Example.** 7 days without food → 3 Exhaustion levels."
-   }
+   },
+   "links": [
+    "CND007",
+    "REG016"
+   ]
   },
   {
    "id": "REG118",
@@ -3943,7 +4201,14 @@
    "text": {
     "it": "**Regola.** Un incantesimo di livello 1 o più consuma uno slot del suo livello o superiore; un trucchetto non consuma slot. In un turno puoi consumare un solo slot per lanciare incantesimi. Gli slot tornano con un Riposo lungo. Componenti: Verbale (V) si pronuncia con voce normale, quindi non se sei imbavagliato o in un'area di silenzio magico; Somatica (S) richiede almeno una mano; Materiale (M) richiede una mano libera (anche la stessa della S). Se il materiale non ha un costo e non si consuma, puoi usare una borsa delle componenti, o un focus da incantatore se un privilegio lo permette (il focus va tenuto in mano). Un lancio di 1 minuto o più richiede l'azione Magia a ogni turno e la Concentrazione: se si rompe, l'incantesimo fallisce ma lo slot non si consuma. Con un'armatura per cui non hai l'addestramento non puoi lanciare incantesimi.\n\n**Esempio.** Lanci Palla di fuoco con l'azione: nello stesso turno non puoi lanciare Passo velato con un altro slot.",
     "en": "**Rule.** A level 1+ spell expends a slot of its level or higher; a cantrip expends no slot. On a turn you can expend only one spell slot to cast a spell. Slots return on a Long Rest. Components: Verbal (V) must be spoken in a normal voice, so not while gagged or in magical silence; Somatic (S) needs at least one hand; Material (M) needs a free hand (it can be the same used for S). If the material has no cost and isn't consumed, you can use a Component Pouch, or a Spellcasting Focus if a feature allows it (you must hold the focus). A casting time of 1 minute or more requires the Magic action each turn and Concentration: if it breaks, the spell fails but the slot isn't expended. You can't cast spells while wearing armor you lack training with.\n\n**Example.** You cast Fireball with your action: on the same turn you can't cast Misty Step with another slot."
-   }
+   },
+   "links": [
+    "OBJ013",
+    "OBJ014",
+    "REG022",
+    "SPL099",
+    "SPL162"
+   ]
   },
   {
    "id": "REG119",
@@ -3968,7 +4233,10 @@
    "text": {
     "it": "**Regola.** Se hai preparato un incantesimo con l'etichetta Rituale, puoi lanciarlo come rituale: ci vogliono 10 minuti in più del normale e non consumi uno slot. Per questo un rituale non si può lanciare a un livello superiore.\n\n**Esempio.** Individuazione del magico (un'azione) come rituale richiede 10 minuti e nessuno slot.",
     "en": "**Rule.** If you have a spell prepared that has the Ritual tag, you can cast it as a Ritual: it takes 10 minutes longer than normal and doesn't expend a spell slot. Because of that, a Ritual can't be cast at a higher level.\n\n**Example.** Detect Magic (an action) cast as a Ritual takes 10 minutes and no slot."
-   }
+   },
+   "links": [
+    "SPL030"
+   ]
   },
   {
    "id": "REG120",
@@ -3993,7 +4261,11 @@
    "text": {
     "it": "**Regola.** Se lanci un incantesimo con uno slot di livello più alto del suo, per quel lancio l'incantesimo è del livello dello slot. Alcuni incantesimi diventano più forti: lo dice la parte «Usare uno slot di livello superiore» della loro descrizione.\n\n**Esempio.** Dardo incantato (1°) lanciato con uno slot di 2° è un incantesimo di 2° livello e crea un dardo in più.",
     "en": "**Rule.** When you cast a spell using a slot higher than the spell's level, the spell takes on the slot's level for that casting. Some spells grow stronger: the \"Using a Higher-Level Spell Slot\" part of their description says how.\n\n**Example.** Magic Missile (level 1) cast with a level 2 slot is a level 2 spell and creates one more dart."
-   }
+   },
+   "links": [
+    "SPL018",
+    "WPN013"
+   ]
   },
   {
    "id": "REG121",
@@ -4018,7 +4290,10 @@
    "text": {
     "it": "**Regola.** Un'area di effetto parte da un punto d'origine; un punto dell'area è escluso se tutte le linee dall'origine sono bloccate da Copertura totale. Se l'origine è in un punto che non vedi e c'è un ostacolo in mezzo, compare dalla tua parte dell'ostacolo. Forme: Cono, si allarga dall'origine, e in ogni punto è largo quanto la distanza dall'origine; Cubo, origine su una faccia, misura = lato; Cilindro, origine al centro della base superiore o inferiore, raggio e altezza; Emanazione, parte da una creatura o un oggetto in tutte le direzioni e si sposta con lei, salvo effetti istantanei o fissi; Linea, lunghezza e larghezza; Sfera, il raggio parte dall'origine. L'origine fa parte dell'area solo per Cilindro e Sfera; per le altre forme solo se chi crea l'area lo decide.\n\n**Esempio.** Un cono di 4,5 m è largo 3 m a 3 m dall'origine.",
     "en": "**Rule.** An area of effect starts from a point of origin; a location is excluded if every straight line from the origin is blocked by Total Cover. If the origin is at an unseen point with an obstruction in between, it appears on your side of the obstruction. Shapes: Cone, widening from the origin, as wide at any point as its distance from the origin; Cube, origin on a face, size = side length; Cylinder, origin at the center of the top or bottom circle, radius and height; Emanation, extends in all directions from a creature or object and moves with it unless instantaneous or stationary; Line, length and width; Sphere, the radius extends from the origin. The origin is part of the area only for Cylinder and Sphere; for other shapes only if the creator decides so.\n\n**Example.** A 15-foot Cone is 10 feet wide 10 feet from its origin."
-   }
+   },
+   "links": [
+    "REG086"
+   ]
   },
   {
    "id": "REG122",
@@ -4099,7 +4374,10 @@
    "text": {
     "it": "**Regola.** Gli effetti di incantesimi diversi si sommano mentre le loro durate si sovrappongono. Lo stesso incantesimo lanciato più volte invece non si somma: vale l'effetto più forte (per esempio il bonus più alto) finché le durate si sovrappongono; se sono uguali, vale il più recente.\n\n**Esempio.** Due chierici lanciano Benedizione sullo stesso bersaglio: riceve il dado in più una volta sola, ma l'effetto dura fino alla fine della seconda Benedizione.",
     "en": "**Rule.** The effects of different spells add together while their durations overlap. The same spell cast multiple times doesn't combine: the most potent effect (such as the highest bonus) applies while the durations overlap; if equally potent, the most recent applies.\n\n**Example.** Two Clerics cast Bless on the same target: it gains the bonus die only once, but the effect lasts until the second Bless ends."
-   }
+   },
+   "links": [
+    "SPL007"
+   ]
   },
   {
    "id": "REG125",
@@ -4124,7 +4402,11 @@
    "text": {
     "it": "**Regola.** Raggiungi un livello quando i tuoi punti esperienza (PE) arrivano al valore della tabella: 1° 0 · 2° 300 · 3° 900 · 4° 2.700 · 5° 6.500 · 6° 14.000 · 7° 23.000 · 8° 34.000 · 9° 48.000 · 10° 64.000 · 11° 85.000 · 12° 100.000 · 13° 120.000 · 14° 140.000 · 15° 165.000 · 16° 195.000 · 17° 225.000 · 18° 265.000 · 19° 305.000 · 20° 355.000. Salendo di livello: scegli la classe (anche un'altra, con la multiclasse), aggiungi un Dado Vita e i punti ferita, segna i privilegi nuovi, aggiorna il bonus di competenza e i modificatori cambiati (se il modificatore di Costituzione sale di 1, i punti ferita massimi salgono di 1 per ogni livello). Oltre il 20° il DM può dare un talento ogni 30.000 PE sopra 355.000.\n\n**Esempio.** Con 7.000 PE sei al 5° livello; per il 6° ne servono altri 7.000.",
     "en": "**Rule.** You reach a level when your Experience Points (XP) reach the table value: 1st 0 · 2nd 300 · 3rd 900 · 4th 2,700 · 5th 6,500 · 6th 14,000 · 7th 23,000 · 8th 34,000 · 9th 48,000 · 10th 64,000 · 11th 85,000 · 12th 100,000 · 13th 120,000 · 14th 140,000 · 15th 165,000 · 16th 195,000 · 17th 225,000 · 18th 265,000 · 19th 305,000 · 20th 355,000. When you gain a level: choose a class (another one too, with multiclassing), add a Hit Die and Hit Points, record new features, update your Proficiency Bonus and any changed modifiers (if your Constitution modifier rises by 1, your Hit Point maximum rises by 1 per level). Beyond level 20 the GM can grant one feat per 30,000 XP above 355,000.\n\n**Example.** With 7,000 XP you're level 5; level 6 needs 7,000 more."
-   }
+   },
+   "links": [
+    "REG003",
+    "REG127"
+   ]
   },
   {
    "id": "REG126",
@@ -4174,7 +4456,10 @@
    "text": {
     "it": "**Regola.** Salendo di livello puoi prendere un livello in un'altra classe se hai almeno 13 nella caratteristica primaria della nuova classe e di tutte quelle che hai. PE, bonus di competenza e trucchetti che crescono seguono il livello totale. I punti ferita del 1° livello di una classe si prendono solo al livello totale 1; i Dadi Vita uguali si sommano, quelli diversi si tengono separati. Della nuova classe ricevi solo alcune competenze (lo dice la classe). Classe Armatura: un solo modo di calcolo alla volta; Attacco extra da più classi non si somma. Incantesimi: si preparano per ogni classe come se fosse l'unica, con la sua caratteristica. Slot: tutti i livelli di Bardo, Chierico, Druido, Mago e Stregone più metà (per eccesso) di quelli di Paladino e Ranger, poi la tabella dell'incantatore multiclasse; gli slot alti servono solo per lanciare a livello superiore incantesimi più bassi. Gli slot della Magia del patto del Warlock sono a parte ma si possono usare per gli altri incantesimi preparati, e viceversa.\n\n**Esempio.** Ranger 4 / Stregone 3: livello incantatore 3 + 2 = 5 → slot 4 di 1°, 3 di 2°, 2 di 3°.",
     "en": "**Rule.** When you gain a level you can take it in another class if you have at least 13 in the primary ability of the new class and of all your current classes. XP, Proficiency Bonus and cantrip scaling follow your total level. A class's level 1 Hit Points apply only at total level 1; matching Hit Dice are pooled, different ones tracked separately. You gain only some of the new class's proficiencies (the class says which). Armor Class: one calculation at a time; Extra Attack from several classes doesn't stack. Spells: prepared for each class as if it were your only one, with its ability. Slots: all your Bard, Cleric, Druid, Sorcerer and Wizard levels plus half (round up) your Paladin and Ranger levels, then the Multiclass Spellcaster table; higher slots only cast your lower-level spells at higher levels. Warlock Pact Magic slots are separate but can cast your other prepared spells, and vice versa.\n\n**Example.** Ranger 4 / Sorcerer 3: caster level 3 + 2 = 5 → four level 1, three level 2, two level 3 slots."
-   }
+   },
+   "links": [
+    "REG003"
+   ]
   },
   {
    "id": "REG128",
@@ -4230,7 +4515,10 @@
    "text": {
     "it": "**Regola.** Ogni creatura, personaggi compresi, ha un tipo: Aberrazione, Bestia, Celestiale, Costrutto, Drago, Elementale, Folletto, Immondo, Gigante, Umanoide, Mostruosità, Melma, Vegetale, Non morto. La maggior parte dei personaggi è Umanoide. I tipi non hanno regole proprie, ma alcune regole agiscono in modo diverso su certi tipi.\n\n**Esempio.** Protezione dal bene e dal male agisce su Aberrazioni, Celestiali, Elementali, Folletti, Immondi e Non morti.",
     "en": "**Rule.** Every creature, player characters included, has a type: Aberration, Beast, Celestial, Construct, Dragon, Elemental, Fey, Fiend, Giant, Humanoid, Monstrosity, Ooze, Plant, Undead. Most player characters are Humanoids. Types have no rules of their own, but some rules affect certain types differently.\n\n**Example.** Protection from Evil and Good affects Aberrations, Celestials, Elementals, Fey, Fiends and Undead."
-   }
+   },
+   "links": [
+    "SPL042"
+   ]
   },
   {
    "id": "REG130",
@@ -4255,7 +4543,10 @@
    "text": {
     "it": "**Regola.** In una prova con un'abilità in cui hai Maestria, il bonus di competenza raddoppia, salvo sia già raddoppiato da un altro privilegio. La Maestria si ottiene in un'abilità in cui sei già competente, e non puoi averla due volte nella stessa abilità.\n\n**Esempio.** Destrezza +3 e competenza +2 con Maestria in Furtività: +3 + 4 = +7.",
     "en": "**Rule.** On an ability check with a skill in which you have Expertise, your Proficiency Bonus is doubled, unless another feature already doubles it. You gain Expertise in a skill you're already proficient in, and you can't have it twice in the same skill.\n\n**Example.** Dexterity +3 and Proficiency +2 with Expertise in Stealth: +3 + 4 = +7."
-   }
+   },
+   "links": [
+    "REG003"
+   ]
   },
   {
    "id": "REG131",
@@ -4283,7 +4574,12 @@
    "text": {
     "it": "**Regola.** Se un effetto come Forma selvatica o l'incantesimo Metamorfosi ti fa mutare forma, la sua descrizione dice cosa ti succede. Salvo indicazioni diverse, gli effetti in corso su di te (condizioni, incantesimi, maledizioni e simili) passano da una forma all'altra. Se muori torni alla tua forma vera.\n\n**Esempio.** Un druido Avvelenato che usa Forma selvatica resta Avvelenato nella forma di lupo.",
     "en": "**Rule.** If an effect such as Wild Shape or the Polymorph spell lets you shape-shift, its description says what happens to you. Unless it says otherwise, ongoing effects on you (conditions, spells, curses and the like) carry over from one form to the other. You revert to your true form if you die.\n\n**Example.** A Poisoned druid who uses Wild Shape stays Poisoned in wolf form."
-   }
+   },
+   "links": [
+    "CND005",
+    "CRE046",
+    "SPL201"
+   ]
   },
   {
    "id": "REG132",
@@ -4311,7 +4607,11 @@
    "text": {
     "it": "**Regola.** Alcuni effetti fanno sì che una creatura sia posseduta da un'altra creatura o entità; l'effetto dice come funziona. L'incantesimo Protezione dal bene e dal male impedisce la possessione e Dissolvi il bene e il male la fa finire.\n\n**Esempio.** Un fantasma possiede un mercante; un chierico lancia Dissolvi il bene e il male e lo libera.",
     "en": "**Rule.** Some effects cause a creature to be possessed by another creature or entity; the effect says how it works. The Protection from Evil and Good spell prevents possession and Dispel Evil and Good ends it.\n\n**Example.** A ghost possesses a merchant; a cleric casts Dispel Evil and Good and frees them."
-   }
+   },
+   "links": [
+    "SPL042",
+    "SPL235"
+   ]
   },
   {
    "id": "REG133",
@@ -4364,7 +4664,10 @@
    "text": {
     "it": "**Regola.** Quattro tipi. Contatto: spalmato su un oggetto resta attivo finché viene toccato o lavato; agisce sulla pelle scoperta. Ingerito: serve una dose intera, in cibo o bevanda (il DM può ridurre l'effetto di una dose parziale). Inalato: polvere o gas in un cubo di 1,5 m, che svanisce subito; trattenere il fiato non serve. Ferimento: si applica con un'azione bonus a un'arma o munizione e agisce con danni perforanti o taglienti. Raccogliere il veleno da una creatura velenosa morta o Incapacitata richiede 1d6 minuti e una prova di Intelligenza (Natura) CD 20 con un kit da avvelenatore: successo 1 dose (poi più nulla da quella creatura), fallimento nulla, fallimento di 5 o più: subisci il veleno.\n\n**Esempio.** Prova 14 per raccogliere: manchi di 6 → subisci il veleno.",
     "en": "**Rule.** Four types. Contact: smeared on an object it stays potent until touched or washed off; it affects exposed skin. Ingested: a whole dose must be swallowed, in food or drink (the GM may reduce a partial dose's effect). Inhaled: powder or gas in a 5-foot Cube that dissipates at once; holding your breath doesn't help. Injury: applied as a Bonus Action to a weapon or ammunition, delivered by Piercing or Slashing damage. Harvesting poison from a venomous creature that is dead or Incapacitated takes 1d6 minutes and a DC 20 Intelligence (Nature) check with a Poisoner's Kit: success 1 dose (then nothing more from that creature), failure nothing, failure by 5 or more: you're subjected to the poison.\n\n**Example.** You roll 14 to harvest: you fail by 6 → you're subjected to the poison."
-   }
+   },
+   "links": [
+    "CND006"
+   ]
   },
   {
    "id": "REG135",
@@ -4392,7 +4695,14 @@
    "text": {
     "it": "**Regola.** Una maledizione è un peso magico che dura un tempo stabilito o finché non viene spezzata; un contagio magico è un effetto negativo di origine magica che si trasmette. Le maledizioni più semplici vengono da Scagliare maledizione e finiscono con Rimuovi maledizione; altre vengono da creature, oggetti maledetti, luoghi o dalla storia della campagna, e il DM decide come le colpiscono gli incantesimi. Possessione demoniaca (esempio di maledizione dei luoghi): tiro salvezza su Carisma CD 15; con un 1 su un test d20 il demone prende il controllo, e alla fine di ogni turno successivo si ripete il tiro per tornare in sé; dopo un Riposo lungo un successo la fa finire. Contagi: 3 giorni di convalescenza e un tiro salvezza su Costituzione CD 15 riuscito danno vantaggio ai tiri salvezza contro il contagio per 24 ore. Il DM può cambiare CD ed effetti.\n\n**Esempio.** Febbre ridente, Peste delle fogne e Marciume della vista sono contagi d'esempio.",
     "en": "**Rule.** A curse is a magical burden lasting a set time or until ended; a magical contagion is an adverse effect of magical origin that spreads. The simplest curses come from Bestow Curse and end with Remove Curse; others come from creatures, cursed items, places or the campaign's story, and the GM decides how spells affect them. Demonic Possession (an environmental curse): DC 15 Charisma saving throw; on a 1 on a D20 Test the demon takes control, and at the end of each later turn the creature repeats the save to regain control; after a Long Rest a success ends it. Contagions: 3 days of recuperation and a successful DC 15 Constitution save grant Advantage on saves against the contagion for 24 hours. The GM may change DCs and effects.\n\n**Example.** Cackle Fever, Sewer Plague and Sight Rot are sample contagions."
-   }
+   },
+   "links": [
+    "REG022",
+    "REG132",
+    "SPL172",
+    "SPL174",
+    "SPL230"
+   ]
   },
   {
    "id": "REG136",
@@ -4417,7 +4727,12 @@
    "text": {
     "it": "**Regola.** Acque profonde (oltre 30 m): senza Velocità di nuotare, ogni ora tiro salvezza su Costituzione CD 10 o 1 livello di Indebolimento. Freddo estremo (−18 °C o meno): ogni ora Costituzione CD 10 o 1 livello; riesce in automatico chi ha resistenza o immunità al freddo. Caldo estremo (38 °C o più) senza acqua potabile: ogni ora Costituzione, CD 5 la prima ora e +1 per ogni ora in più, o 1 livello; svantaggio con armatura media o pesante; riesce in automatico chi ha resistenza o immunità al fuoco. Acqua gelida: nessun effetto per tanti minuti quanto il punteggio di Costituzione, poi ogni minuto Costituzione CD 10 o 1 livello. Pioggia o neve fitta: area leggermente oscurata, svantaggio a Saggezza (Percezione), la pioggia spegne le fiamme libere. Alta quota (oltre 3.000 m): ogni ora di viaggio conta come 2 (ci si acclimata in 30 giorni, non oltre 6.000 m). Ghiaccio scivoloso: Terreno difficile; entrandoci o iniziando lì il turno, Destrezza CD 10 o Prono. Vento forte: svantaggio agli attacchi a distanza con armi, spegne le fiamme e disperde la nebbia, chi vola deve atterrare a fine turno o cade. Ghiaccio sottile: regge 3d10 × 10 libbre (3d10 × 4,5 kg circa) per quadrato di 3 m; se il peso supera, si rompe.\n\n**Esempio.** Caldo estremo, quarta ora senza acqua: tiro salvezza CD 8.",
     "en": "**Rule.** Deep water (over 100 feet): without a Swim Speed, each hour a DC 10 Constitution saving throw or 1 Exhaustion level. Extreme cold (0 °F or lower): each hour DC 10 Constitution or 1 level; automatic success with Cold Resistance or Immunity. Extreme heat (100 °F or higher) without drinkable water: each hour a Constitution save, DC 5 the first hour and +1 per extra hour, or 1 level; Disadvantage in Medium or Heavy armor; automatic success with Fire Resistance or Immunity. Frigid water: no effect for minutes equal to your Constitution score, then each minute DC 10 Constitution or 1 level. Heavy precipitation: Lightly Obscured, Disadvantage on Wisdom (Perception), rain puts out open flames. High altitude (10,000 feet or more): each hour of travel counts as 2 (acclimate in 30 days, not above 20,000 feet). Slippery ice: Difficult Terrain; entering it or starting a turn there, DC 10 Dexterity or Prone. Strong wind: Disadvantage on ranged weapon attacks, puts out flames and disperses fog, a flier must land at the end of its turn or fall. Thin ice: holds 3d10 × 10 pounds per 10-foot square; heavier, it breaks.\n\n**Example.** Extreme heat, fourth hour without water: DC 8 saving throw."
-   }
+   },
+   "links": [
+    "CND012",
+    "REG016",
+    "REG097"
+   ]
   },
   {
    "id": "REG137",
@@ -4467,7 +4782,10 @@
    "text": {
     "it": "**Regola.** Se attacchi un bersaglio che non vedi hai svantaggio, sia che tiri a indovinare sia che lo senta soltanto; se non è nel punto scelto, manchi. Se una creatura non vede te, hai vantaggio ai tiri per colpirla. Se sei nascosto, l'attacco (a segno o no) rivela dove sei.\n\n**Esempio.** Nel buio nessuno dei due vede l'altro: vantaggio e svantaggio si annullano.",
     "en": "**Rule.** If you attack a target you can't see you have Disadvantage, whether you guess its location or only hear it; if it isn't where you aimed, you miss. If a creature can't see you, you have Advantage on attack rolls against it. If you're hidden, the attack (hit or miss) gives away your location.\n\n**Example.** In darkness neither can see the other: Advantage and Disadvantage cancel out."
-   }
+   },
+   "links": [
+    "REG004"
+   ]
   },
   {
    "id": "REG139",
@@ -4495,7 +4813,10 @@
    "text": {
     "it": "**Regola.** Se una regola dice che puoi usare qualcosa un certo numero di volte al giorno, quando hai finito gli usi devi completare un Riposo lungo per usarla di nuovo.\n\n**Esempio.** Un tratto usabile 1 volta al giorno torna disponibile dopo il Riposo lungo.",
     "en": "**Rule.** If a rule says you can use something a certain number of times per day, once you run out of uses you must finish a Long Rest to use it again.\n\n**Example.** A 1/Day trait is available again after a Long Rest."
-   }
+   },
+   "links": [
+    "REG022"
+   ]
   },
   {
    "id": "REG140",
@@ -4520,7 +4841,10 @@
    "text": {
     "it": "**Regola.** Puoi provare a riconoscere un incantesimo non istantaneo ancora attivo dai suoi effetti visibili: usi l'azione Studio e superi una prova di Intelligenza (Arcano) CD 15.\n\n**Esempio.** Un muro di fuoco blocca il corridoio: Studio, prova 16 → è Muro di fuoco.",
     "en": "**Rule.** You can try to identify a non-instantaneous spell that's still active by its observable effects: take the Study action and succeed on a DC 15 Intelligence (Arcana) check.\n\n**Example.** A wall of flame blocks the corridor: Study, roll 16 → it's Wall of Fire."
-   }
+   },
+   "links": [
+    "SPL202"
+   ]
   },
   {
    "id": "REG141",
@@ -4545,7 +4869,12 @@
    "text": {
     "it": "**Regola.** Per creare un oggetto non magico servono lo strumento richiesto (con la competenza), materie prime pari alla metà del costo d'acquisto (arrotondato per difetto) e un numero di giorni di 8 ore pari al costo in mo diviso 10 (arrotondando per eccesso). Chi lavora insieme divide il tempo per il numero di personaggi: di solito un solo aiutante, il DM può concederne di più. Una pozione di guarigione richiede la competenza nella borsa da erborista, 25 mo e 1 giorno.\n\n**Esempio.** Un'armatura a piastre costa 1.500 mo: servono 750 mo di materie prime e 150 giorni; con un aiutante, 75 giorni.",
     "en": "**Rule.** To craft a nonmagical item you need the required tool (with proficiency), raw materials worth half the purchase cost (round down), and a number of 8-hour days equal to the cost in GP divided by 10 (round up). Characters working together divide the time by their number: normally only one assistant, though the GM might allow more. A Potion of Healing requires proficiency with the Herbalism Kit, 25 GP, and 1 day.\n\n**Example.** Plate Armor costs 1,500 GP: it needs 750 GP of raw materials and 150 days; with one assistant, 75 days."
-   }
+   },
+   "links": [
+    "ARM012",
+    "OBJ072",
+    "TLS020"
+   ]
   },
   {
    "id": "REG142",
@@ -4570,7 +4899,10 @@
    "text": {
     "it": "**Regola.** Trascrivere una pergamena richiede tempo e denaro secondo il livello dell'incantesimo: da 1 giorno e 15 mo per un trucchetto a 120 giorni e 50.000 mo per il 9° livello, con 8 ore di lavoro al giorno. Serve la competenza in Arcano o nelle scorte da calligrafo e l'incantesimo preparato ogni giorno di trascrizione.\n\n**Esempio.** Una pergamena di un incantesimo di 3° livello richiede 5 giorni e 150 mo.",
     "en": "**Rule.** Scribing a scroll takes time and money based on the spell's level: from 1 day and 15 GP for a cantrip to 120 days and 50,000 GP for level 9, working 8 hours a day. You need proficiency in Arcana or with Calligrapher's Supplies and the spell prepared on each day of inscription.\n\n**Example.** A scroll of a level 3 spell takes 5 days and 150 GP."
-   }
+   },
+   "links": [
+    "TLS003"
+   ]
   },
   {
    "id": "REG143",
@@ -4620,7 +4952,11 @@
    "text": {
     "it": "**Regola.** Un animale che tira un veicolo sposta fino a cinque volte la sua capacità di trasporto, veicolo compreso; più animali sommano le capacità. La bardatura costa quattro volte l'armatura e pesa il doppio. Riparare 1 punto ferita di una nave ormeggiata richiede 1 giorno e 20 mo; in un cantiere navale tempo e costo si dimezzano. Con gli alloggi privati una nave porta un quinto dei passeggeri.\n\n**Esempio.** Due cavalli da tiro (270 kg ciascuno) tirano fino a 2.700 kg, carro compreso.",
     "en": "**Rule.** An animal pulling a vehicle moves up to five times its carrying capacity, including the vehicle; multiple animals add their capacities together. Barding costs four times the armor and weighs twice as much. Repairing 1 Hit Point of a berthed ship takes 1 day and 20 GP; in a city shipyard the time and cost are halved. With private accommodations a ship carries one-fifth as many passengers.\n\n**Example.** Two Draft Horses (540 lb. each) pull up to 5,400 lb., wagon included."
-   }
+   },
+   "links": [
+    "OBJ105",
+    "REG031"
+   ]
   }
  ]
 }

@@ -14,26 +14,26 @@
   },
   "classes": {
    "file": "classes_srd.json",
-   "version": 7,
-   "sha256": "9ca802b99a38de265378f27eab77f15cdd80667c499301583f28ab89ae85315a",
+   "version": 8,
+   "sha256": "7fda659045659eb045e1308ce2ca5cfcd374945915a98ca68343fb2fe49a85d2",
    "entries": 24
   },
   "conditions": {
    "file": "conditions_srd.json",
-   "version": 2,
-   "sha256": "f7472fc6992c04ea9b3754ae380c832d491c0cfa492ccd9c26e54cf8d21c0b2c",
+   "version": 4,
+   "sha256": "75aa3908b2310fb05c68b9caae300c72e053f7130c0515d80632197cc4b5d2a6",
    "entries": 15
   },
   "feats": {
    "file": "feats_srd.json",
-   "version": 2,
-   "sha256": "33882a0964301944878217d7db89fa9cb50c6493629b90fdd6094bb0aa2dfca8",
+   "version": 3,
+   "sha256": "b37d5d18fa8c67bbf02a663c45a95a38529e353b205b22e6aa6cb0c26731366b",
    "entries": 17
   },
   "glossary": {
    "file": "glossary_srd.json",
-   "version": 2,
-   "sha256": "cd7ea8642618596f3382ec43680a99764cc882a4bd3efecdf979745a027d4179",
+   "version": 3,
+   "sha256": "cd535a79fbdf51e9c5a13b8207e44b2a5cec5ee92250969200493cca909e8637",
    "entries": 154
   },
   "languages": {
@@ -50,20 +50,20 @@
   },
   "objects": {
    "file": "objects_srd.json",
-   "version": 13,
-   "sha256": "8104558090059b61ec09f29eacb34064ccb5ef29924002920a6591fbb1c6fd01",
+   "version": 14,
+   "sha256": "17753f95c57b187768989e0e9083ccbf6516077d85f479ecec4450e8a41cc171",
    "entries": 128
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 25,
-   "sha256": "9702a2eeea643ab63f3c020a58a8339d11a44d9e6b713bffa9fcb3b1f73b381f",
+   "version": 26,
+   "sha256": "c4ff19cf012de127d1892f9d6efc7bd282548e97a38e1a44e5e9fb3a661bd207",
    "entries": 186
   },
   "species": {
    "file": "species_srd.json",
-   "version": 3,
-   "sha256": "3d50b4cf155c7d2b8e39bda3a216d64f875aa26297dfdd8532540b141e84b767",
+   "version": 4,
+   "sha256": "03caf6e19b8d3e9629d07be0e336f3e606a28c8420fd444822781eb20c589be8",
    "entries": 9
   },
   "spell_actions": {
@@ -74,20 +74,20 @@
   },
   "spells": {
    "file": "spells_srd.json",
-   "version": 6,
-   "sha256": "07b7846b461b8a72ae4ff1716559023735bf7acd11cee219be7bb1d3d51b6c8a",
+   "version": 7,
+   "sha256": "232710e8adaabb3c697f282d7be419c21904df13e2d2f5a49983c75b15d47584",
    "entries": 339
   },
   "tools": {
    "file": "tools_srd.json",
-   "version": 4,
-   "sha256": "181d24b34fe0b764567a48e7bf7624b45874e4a28562f101009547a281f8dc55",
+   "version": 5,
+   "sha256": "52f045130539668476ef06966a8a245cb621a3450fd59e4bcc1093e45d3e078b",
    "entries": 37
   },
   "weapons": {
    "file": "weapons_srd.json",
-   "version": 2,
-   "sha256": "bffd8bbf4de31720076907e053a23b5f057c37ce356908776557ca7b609679f1",
+   "version": 3,
+   "sha256": "bbfb91693bbb21fe122eac35309e1562d267a7bac15668dac3fbcb23b0e8e544",
    "entries": 56
   }
  }

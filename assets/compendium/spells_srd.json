@@ -1,7 +1,7 @@
 {
  "pack": "spells",
  "source": "srd52",
- "version": 6,
+ "version": 7,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -10,7 +10,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Artificio druidico",
     "en": "Druidcraft"
@@ -48,7 +48,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ018",
+    "OBJ090",
+    "REG113"
+   ]
   },
   {
    "id": "CAN003",
@@ -149,7 +153,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Dardo di fuoco",
     "en": "Fire Bolt"
@@ -188,7 +192,9 @@
     "it": "I danni aumentano di 1d10 quando l'incantatore raggiunge il 5º livello (2d10), l'11º livello (3d10) e il 17º livello (4d10).",
     "en": "The damage increases by 1d10 when you reach levels 5 (2d10), 11 (3d10), and 17 (4d10)."
    },
-   "links": []
+   "links": [
+    "REG114"
+   ]
   },
   {
    "id": "CAN006",
@@ -290,7 +296,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Fiamma sacra",
     "en": "Sacred Flame"
@@ -328,7 +334,9 @@
     "it": "I danni aumentano di 1d8 quando l'incantatore raggiunge il 5º livello (2d8), l'11º livello (3d8) e il 17º livello (4d8).",
     "en": "The damage increases by 1d8 when you reach levels 5 (2d8), 11 (3d8), and 17 (4d8)."
    },
-   "links": []
+   "links": [
+    "REG086"
+   ]
   },
   {
    "id": "CAN009",
@@ -429,7 +437,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Illusione minore",
     "en": "Minor Illusion"
@@ -470,7 +478,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CRE043",
+    "REG057"
+   ]
   },
   {
    "id": "CAN014",
@@ -526,7 +537,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Luce splendente",
     "en": "Starry Wisp"
@@ -565,7 +576,10 @@
     "it": "I danni aumentano di 1d8 quando l'incantatore raggiunge il 5º livello (2d8), l'11º livello (3d8) e il 17º livello (4d8).",
     "en": "The damage increases by 1d8 when you reach levels 5 (2d8), 11 (3d8), and 17 (4d8)."
    },
-   "links": []
+   "links": [
+    "CND008",
+    "SPL090"
+   ]
   },
   {
    "id": "CAN016",
@@ -573,7 +587,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Luci danzanti",
     "en": "Dancing Lights"
@@ -614,7 +628,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ090"
+   ]
   },
   {
    "id": "CAN017",
@@ -622,7 +638,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Mano magica",
     "en": "Mage Hand"
@@ -663,7 +679,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ037"
+   ]
   },
   {
    "id": "CAN018",
@@ -720,7 +738,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Prestidigitazione",
     "en": "Prestidigitation"
@@ -761,7 +779,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ018",
+    "OBJ090",
+    "SPL084"
+   ]
   },
   {
    "id": "CAN021",
@@ -861,7 +883,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Randello incantato",
     "en": "Shillelagh"
@@ -899,7 +921,10 @@
     "it": "I danni sono calcolati con un dado diverso quando l'incantatore raggiunge il 5º livello (d10), l'11º livello (d12) e il 17º livello (2d6).",
     "en": "The damage die changes when you reach levels 5 (d10), 11 (d12), and 17 (2d6)."
    },
-   "links": []
+   "links": [
+    "WPN002",
+    "WPN010"
+   ]
   },
   {
    "id": "CAN024",
@@ -953,7 +978,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Riparare",
     "en": "Mending"
@@ -995,7 +1020,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ022",
+    "OBJ064"
+   ]
   },
   {
    "id": "CAN028",
@@ -1099,7 +1127,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Stregoneria esplosiva",
     "en": "Sorcerous Burst"
@@ -1137,7 +1165,9 @@
     "it": "I danni di questo incantesimo aumentano di 1d8 quando l'incantatore raggiunge il 5º livello (2d8), l'11º livello (3d8) e il 17º livello (4d8).",
     "en": "The damage increases by 1d8 when you reach levels 5 (2d8), 11 (3d8), and 17 (4d8)."
    },
-   "links": []
+   "links": [
+    "REG002"
+   ]
   },
   {
    "id": "CAN032",
@@ -1145,7 +1175,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Stretta folgorante",
     "en": "Shocking Grasp"
@@ -1183,7 +1213,9 @@
     "it": "I danni aumentano di 1d8 quando l'incantatore raggiunge il 5º livello (2d8), l'11º livello (3d8) e il 17º livello (4d8).",
     "en": "The damage increases by 1d8 when you reach levels 5 (2d8), 11 (3d8), and 17 (4d8)."
    },
-   "links": []
+   "links": [
+    "REG085"
+   ]
   },
   {
    "id": "CAN033",
@@ -1191,7 +1223,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Taumaturgia",
     "en": "Thaumaturgy"
@@ -1228,7 +1260,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CRE026"
+   ]
   },
   {
    "id": "CAN034",
@@ -1283,7 +1317,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Allarme",
     "en": "Alarm"
@@ -1323,7 +1357,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ017"
+   ]
   },
   {
    "id": "SPL002",
@@ -1331,7 +1367,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Amicizia con gli animali",
     "en": "Animal Friendship"
@@ -1372,7 +1408,9 @@
     "it": "L'incantatore può scegliere come bersaglio una bestia aggiuntiva per ogni slot di livello superiore al 1º.",
     "en": "You can target one additional Beast for each spell slot level above 1."
    },
-   "links": []
+   "links": [
+    "CND002"
+   ]
   },
   {
    "id": "SPL003",
@@ -1571,7 +1609,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Caduta morbida",
     "en": "Feather Fall"
@@ -1611,7 +1649,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG113"
+   ]
   },
   {
    "id": "SPL010",
@@ -1619,7 +1659,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Camuffare se stesso",
     "en": "Disguise Self"
@@ -1658,7 +1698,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG057"
+   ]
   },
   {
    "id": "SPL011",
@@ -1666,7 +1708,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Charme su persone",
     "en": "Charm Person"
@@ -1708,7 +1750,9 @@
     "it": "L'incantatore può bersagliare una creatura aggiuntiva per ogni slot di livello superiore al 1º.",
     "en": "You can target one additional creature for each spell slot level above 1."
    },
-   "links": []
+   "links": [
+    "CND002"
+   ]
   },
   {
    "id": "SPL012",
@@ -1716,7 +1760,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Colpo intrappolante",
     "en": "Ensnaring Strike"
@@ -1752,7 +1796,10 @@
     "it": "I danni aumentano di 1d6 per ogni slot di livello superiore al 1º.",
     "en": "The damage increases by 1d6 for each spell slot level above 1."
    },
-   "links": []
+   "links": [
+    "CND015",
+    "REG057"
+   ]
   },
   {
    "id": "SPL013",
@@ -1808,7 +1855,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Comando",
     "en": "Command"
@@ -1847,7 +1894,9 @@
     "it": "L'incantatore può influenzare una creatura aggiuntiva per ogni slot di livello superiore al 1º.",
     "en": "You can affect one additional creature for each spell slot level above 1."
    },
-   "links": []
+   "links": [
+    "CND012"
+   ]
   },
   {
    "id": "SPL015",
@@ -1952,7 +2001,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Cura ferite",
     "en": "Cure Wounds"
@@ -1993,7 +2042,9 @@
     "it": "La guarigione aumenta di 2d8 per ogni slot di livello superiore al 1º.",
     "en": "The healing increases by 2d8 for each spell slot level above 1."
    },
-   "links": []
+   "links": [
+    "REG002"
+   ]
   },
   {
    "id": "SPL018",
@@ -2001,7 +2052,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Dardo incantato",
     "en": "Magic Missile"
@@ -2040,7 +2091,9 @@
     "it": "L'incantesimo crea un dardo aggiuntivo per ogni slot di livello superiore al 1º.",
     "en": "The spell creates one more dart for each spell slot level above 1."
    },
-   "links": []
+   "links": [
+    "WPN013"
+   ]
   },
   {
    "id": "SPL020",
@@ -2141,7 +2194,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Eroismo",
     "en": "Heroism"
@@ -2179,7 +2232,10 @@
     "it": "L'incantatore può bersagliare una creatura aggiuntiva per ogni slot di livello superiore al 1º.",
     "en": "You can target one additional creature for each spell slot level above 1."
    },
-   "links": []
+   "links": [
+    "CND013",
+    "REG002"
+   ]
   },
   {
    "id": "SPL024",
@@ -2327,7 +2383,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Immagine silenziosa",
     "en": "Silent Image"
@@ -2368,7 +2424,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG057"
+   ]
   },
   {
    "id": "SPL028",
@@ -2376,7 +2434,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Individuazione del bene e del male",
     "en": "Detect Evil and Good"
@@ -2414,7 +2472,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL260"
+   ]
   },
   {
    "id": "SPL029",
@@ -2422,7 +2482,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Individuazione delle malattie e dei veleni",
     "en": "Detect Poison and Disease"
@@ -2463,7 +2523,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG134",
+    "SPL230"
+   ]
   },
   {
    "id": "SPL030",
@@ -2614,7 +2677,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Intralciare",
     "en": "Entangle"
@@ -2653,7 +2716,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND015",
+    "REG057",
+    "REG097"
+   ]
   },
   {
    "id": "SPL034",
@@ -2661,7 +2728,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Luminescenza",
     "en": "Faerie Fire"
@@ -2699,7 +2766,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND008",
+    "SPL090"
+   ]
   },
   {
    "id": "SPL035",
@@ -2707,7 +2777,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Mani brucianti",
     "en": "Burning Hands"
@@ -2745,7 +2815,9 @@
     "it": "I danni aumentano di 1d6 per ogni slot di livello superiore al 1º.",
     "en": "The damage increases by 1d6 for each spell slot level above 1."
    },
-   "links": []
+   "links": [
+    "REG114"
+   ]
   },
   {
    "id": "SPL036",
@@ -2798,7 +2870,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Nube di nebbia",
     "en": "Fog Cloud"
@@ -2839,7 +2911,9 @@
     "it": "Il raggio della sfera di nebbia aumenta di 6 metri per ogni slot di livello superiore al 1º.",
     "en": "The fog’s radius increases by 20 feet for each spell slot level above 1."
    },
-   "links": []
+   "links": [
+    "SPL084"
+   ]
   },
   {
    "id": "SPL038",
@@ -2943,7 +3017,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Parola guaritrice",
     "en": "Healing Word"
@@ -2982,7 +3056,9 @@
     "it": "La guarigione aumenta di 2d4 per ogni slot di livello superiore al 1º.",
     "en": "The healing increases by 2d4 for each spell slot level above 1."
    },
-   "links": []
+   "links": [
+    "REG002"
+   ]
   },
   {
    "id": "SPL041",
@@ -3039,7 +3115,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Protezione dal bene e dal male",
     "en": "Protection from Evil and Good"
@@ -3081,7 +3157,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND002",
+    "CND013"
+   ]
   },
   {
    "id": "SPL044",
@@ -3225,7 +3304,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Raggio di infermità",
     "en": "Ray of Sickness"
@@ -3264,7 +3343,9 @@
     "it": "I danni aumentano di 1d8 per ogni slot di livello superiore al 1º.",
     "en": "The damage increases by 1d8 for each spell slot level above 1."
    },
-   "links": []
+   "links": [
+    "CND005"
+   ]
   },
   {
    "id": "SPL050",
@@ -3272,7 +3353,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Risata incontenibile",
     "en": "Hideous Laughter"
@@ -3313,7 +3394,10 @@
     "it": "L'incantatore può bersagliare una creatura aggiuntiva per ogni slot di livello superiore al 1º.",
     "en": "You can target one additional creature for each spell slot level above 1."
    },
-   "links": []
+   "links": [
+    "CND006",
+    "CND012"
+   ]
   },
   {
    "id": "SPL051",
@@ -3419,7 +3503,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Santuario",
     "en": "Sanctuary"
@@ -3458,7 +3542,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG121"
+   ]
   },
   {
    "id": "SPL054",
@@ -3466,7 +3552,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Scritto illusorio",
     "en": "Illusory Script"
@@ -3505,7 +3591,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ021",
+    "OBJ070",
+    "REG110"
+   ]
   },
   {
    "id": "SPL055",
@@ -3513,7 +3603,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Scudo",
     "en": "Shield"
@@ -3551,7 +3641,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL018"
+   ]
   },
   {
    "id": "SPL056",
@@ -3607,7 +3699,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Servitore inosservato",
     "en": "Unseen Servant"
@@ -3648,7 +3740,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND008"
+   ]
   },
   {
    "id": "SPL058",
@@ -3656,7 +3750,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Sonno",
     "en": "Sleep"
@@ -3697,7 +3791,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND006",
+    "CND007",
+    "CND011"
+   ]
   },
   {
    "id": "SPL059",
@@ -3752,7 +3850,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Spruzzo colorato",
     "en": "Color Spray"
@@ -3792,7 +3890,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND001"
+   ]
   },
   {
    "id": "SPL061",
@@ -3892,7 +3992,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Unto",
     "en": "Grease"
@@ -3932,7 +4032,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND012",
+    "REG097"
+   ]
   },
   {
    "id": "SPL064",
@@ -3987,7 +4090,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Aculeo mentale",
     "en": "Mind Spike"
@@ -4026,7 +4129,9 @@
     "it": "I danni aumentano di 1d8 per ogni slot di livello superiore al 2º.",
     "en": "The damage increases by 1d8 for each spell slot level above 2."
    },
-   "links": []
+   "links": [
+    "CND008"
+   ]
   },
   {
    "id": "SPL066",
@@ -4085,7 +4190,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Allucinazione di forza",
     "en": "Phantasmal Force"
@@ -4126,7 +4231,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG057"
+   ]
   },
   {
    "id": "SPL068",
@@ -4134,7 +4241,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Alterare se stesso",
     "en": "Alter Self"
@@ -4172,7 +4279,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG002",
+    "SPL169"
+   ]
   },
   {
    "id": "SPL069",
@@ -4277,7 +4387,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Arma spirituale",
     "en": "Spiritual Weapon"
@@ -4315,7 +4425,9 @@
     "it": "I danni aumentano di 1d8 per ogni slot di livello superiore al 2º.",
     "en": "The damage increases by 1d8 for every slot level above 2."
    },
-   "links": []
+   "links": [
+    "REG002"
+   ]
   },
   {
    "id": "SPL073",
@@ -4323,7 +4435,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Bagliore lunare",
     "en": "Moonbeam"
@@ -4362,7 +4474,9 @@
     "it": "I danni aumentano di 1d10 per ogni slot di livello superiore al 2º.",
     "en": "The damage increases by 1d10 for each spell slot level above 2."
    },
-   "links": []
+   "links": [
+    "SPL201"
+   ]
   },
   {
    "id": "SPL074",
@@ -4370,7 +4484,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Blocca persone",
     "en": "Hold Person"
@@ -4414,7 +4528,9 @@
     "it": "L'incantatore può bersagliare un umanoide aggiuntivo per ogni slot di livello superiore al 2º.",
     "en": "You can target one additional Humanoid for each spell slot level above 2."
    },
-   "links": []
+   "links": [
+    "CND009"
+   ]
   },
   {
    "id": "SPL075",
@@ -4422,7 +4538,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Bocca magica",
     "en": "Magic Mouth"
@@ -4462,7 +4578,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ017"
+   ]
   },
   {
    "id": "SPL076",
@@ -4470,7 +4588,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Calmare emozioni",
     "en": "Calm Emotions"
@@ -4509,7 +4627,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND002",
+    "CND013"
+   ]
   },
   {
    "id": "SPL077",
@@ -4568,7 +4689,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Cecità/Sordità",
     "en": "Blindness/Deafness"
@@ -4608,7 +4729,10 @@
     "it": "L'incantatore può bersagliare una creatura aggiuntiva per ogni slot di livello superiore al 2º.",
     "en": "You can target one additional creature for each spell slot level above 2."
    },
-   "links": []
+   "links": [
+    "CND001",
+    "CND004"
+   ]
   },
   {
    "id": "SPL081",
@@ -4616,7 +4740,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Crescita di spine",
     "en": "Spike Growth"
@@ -4656,7 +4780,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG057",
+    "REG097"
+   ]
   },
   {
    "id": "SPL082",
@@ -4711,7 +4838,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Fiamma perenne",
     "en": "Continual Flame"
@@ -4751,7 +4878,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ024"
+   ]
   },
   {
    "id": "SPL084",
@@ -4904,7 +5033,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Immagine speculare",
     "en": "Mirror Image"
@@ -4944,7 +5073,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND001",
+    "REG109",
+    "REG110"
+   ]
   },
   {
    "id": "SPL088",
@@ -4952,7 +5085,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Individuazione dei pensieri",
     "en": "Detect Thoughts"
@@ -4992,7 +5125,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG057"
+   ]
   },
   {
    "id": "SPL089",
@@ -5050,7 +5185,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Invisibilità",
     "en": "Invisibility"
@@ -5091,7 +5226,9 @@
     "it": "L'incantatore può bersagliare una creatura aggiuntiva per ogni slot di livello superiore al 2º.",
     "en": "You can target one additional creature for each spell slot level above 2."
    },
-   "links": []
+   "links": [
+    "CND008"
+   ]
   },
   {
    "id": "SPL091",
@@ -5099,7 +5236,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Lama infuocata",
     "en": "Flame Blade"
@@ -5138,7 +5275,10 @@
     "it": "I danni aumentano di 1d6 per ogni slot di livello superiore al 2º.",
     "en": "The damage increases by 1d6 for each spell slot level above 2."
    },
-   "links": []
+   "links": [
+    "REG002",
+    "WPN026"
+   ]
   },
   {
    "id": "SPL092",
@@ -5341,7 +5481,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Oscurità",
     "en": "Darkness"
@@ -5381,7 +5521,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL115"
+   ]
   },
   {
    "id": "SPL098",
@@ -5529,7 +5671,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Preghiera di guarigione",
     "en": "Prayer of Healing"
@@ -5567,7 +5709,9 @@
     "it": "La guarigione aumenta di 1d8 per ogni slot di livello superiore al 2º.",
     "en": "The healing increases by 1d8 for each spell slot level above 2."
    },
-   "links": []
+   "links": [
+    "REG022"
+   ]
   },
   {
    "id": "SPL103",
@@ -5575,7 +5719,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Presagio",
     "en": "Augury"
@@ -5615,7 +5759,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG022"
+   ]
   },
   {
    "id": "SPL104",
@@ -5623,7 +5769,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Protezione dai veleni",
     "en": "Protection from Poison"
@@ -5663,7 +5809,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND005"
+   ]
   },
   {
    "id": "SPL105",
@@ -5671,7 +5819,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Punizione splendente",
     "en": "Shining Smite"
@@ -5707,7 +5855,10 @@
     "it": "I danni aumentano di 1d6 per ogni slot di livello superiore al 2º.",
     "en": "The damage increases by 1d6 for each spell slot level above 2."
    },
-   "links": []
+   "links": [
+    "CND008",
+    "SPL090"
+   ]
   },
   {
    "id": "SPL106",
@@ -5809,7 +5960,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Ragnatela",
     "en": "Web"
@@ -5849,7 +6000,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND015",
+    "REG057",
+    "REG097"
+   ]
   },
   {
    "id": "SPL110",
@@ -5857,7 +6012,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Riposo inviolato",
     "en": "Gentle Repose"
@@ -5897,7 +6052,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL255"
+   ]
   },
   {
    "id": "SPL111",
@@ -5953,7 +6110,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Ristorare inferiore",
     "en": "Lesser Restoration"
@@ -5994,7 +6151,12 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND001",
+    "CND004",
+    "CND005",
+    "CND009"
+   ]
   },
   {
    "id": "SPL113",
@@ -6002,7 +6164,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Scassinare",
     "en": "Knock"
@@ -6041,7 +6203,12 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ047",
+    "OBJ056",
+    "OBJ080",
+    "SPL116"
+   ]
   },
   {
    "id": "SPL114",
@@ -6049,7 +6216,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Scopri trappole",
     "en": "Find Traps"
@@ -6089,7 +6256,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL001",
+    "SPL149"
+   ]
   },
   {
    "id": "SPL115",
@@ -6097,7 +6267,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Scurovisione",
     "en": "Darkvision"
@@ -6138,7 +6308,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG108"
+   ]
   },
   {
    "id": "SPL116",
@@ -6146,7 +6318,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Serratura arcana",
     "en": "Arcane Lock"
@@ -6184,7 +6356,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ080"
+   ]
   },
   {
    "id": "SPL117",
@@ -6192,7 +6366,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Sfera infuocata",
     "en": "Flaming Sphere"
@@ -6233,7 +6407,9 @@
     "it": "I danni aumentano di 1d6 per ogni slot di livello superiore al 2º.",
     "en": "The damage increases by 1d6 for each spell slot level above 2."
    },
-   "links": []
+   "links": [
+    "REG114"
+   ]
   },
   {
    "id": "SPL118",
@@ -6241,7 +6417,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Sfocatura",
     "en": "Blur"
@@ -6278,7 +6454,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG109",
+    "REG110"
+   ]
   },
   {
    "id": "SPL119",
@@ -6286,7 +6465,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Silenzio",
     "en": "Silence"
@@ -6326,7 +6505,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND004"
+   ]
   },
   {
    "id": "SPL120",
@@ -6381,7 +6562,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Suggestione",
     "en": "Suggestion"
@@ -6422,7 +6603,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND002"
+   ]
   },
   {
    "id": "SPL122",
@@ -6430,7 +6613,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Trova cavalcatura",
     "en": "Find Steed"
@@ -6468,7 +6651,14 @@
     "it": "Usa il livello dello slot incantesimo relativo al livello dell'incantesimo nella scheda delle statistiche.",
     "en": "Use the spell slot’s level for the spell’s level in the stat block."
    },
-   "links": []
+   "links": [
+    "CND006",
+    "CRE001",
+    "CRE012",
+    "CRE047",
+    "OBJ095",
+    "REG092"
+   ]
   },
   {
    "id": "SPL123",
@@ -6476,7 +6666,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Trucco della corda",
     "en": "Rope Trick"
@@ -6514,7 +6704,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND008",
+    "OBJ025"
+   ]
   },
   {
    "id": "SPL124",
@@ -6522,7 +6715,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Vedere invisibilità",
     "en": "See Invisibility"
@@ -6562,7 +6755,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND008"
+   ]
   },
   {
    "id": "SPL126",
@@ -6713,7 +6908,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Anti-individuazione",
     "en": "Nondetection"
@@ -6753,7 +6948,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL187",
+    "SPL262"
+   ]
   },
   {
    "id": "SPL132",
@@ -6860,7 +7058,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Cerchio magico",
     "en": "Magic Circle"
@@ -6902,7 +7100,10 @@
     "it": "La durata aumenta di 1 ora per ogni slot di livello superiore al 3º.",
     "en": "The duration increases by 1 hour for each spell slot level above 3."
    },
-   "links": []
+   "links": [
+    "CND002",
+    "CND013"
+   ]
   },
   {
    "id": "SPL135",
@@ -6910,7 +7111,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Chiaroveggenza",
     "en": "Clairvoyance"
@@ -6952,7 +7153,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND008",
+    "REG110",
+    "SPL124"
+   ]
   },
   {
    "id": "SPL136",
@@ -7007,7 +7212,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Creare cibo e acqua",
     "en": "Create Food and Water"
@@ -7046,7 +7251,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG032",
+    "REG116",
+    "REG117"
+   ]
   },
   {
    "id": "SPL138",
@@ -7201,7 +7410,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Evoca animali",
     "en": "Conjure Animals"
@@ -7240,7 +7449,9 @@
     "it": "I danni aumentano di 1d10 per ogni slot di livello superiore al 3º.",
     "en": "The damage increases by 1d10 for each spell slot level above 3."
    },
-   "links": []
+   "links": [
+    "SPL332"
+   ]
   },
   {
    "id": "SPL144",
@@ -7248,7 +7459,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Faro di speranza",
     "en": "Beacon of Hope"
@@ -7286,7 +7497,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG020"
+   ]
   },
   {
    "id": "SPL145",
@@ -7294,7 +7507,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Fondersi nella pietra",
     "en": "Meld into Stone"
@@ -7333,7 +7546,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND012"
+   ]
   },
   {
    "id": "SPL146",
@@ -7341,7 +7556,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Forma gassosa",
     "en": "Gaseous Form"
@@ -7381,7 +7596,9 @@
     "it": "L'incantatore può bersagliare una creatura aggiuntiva per ogni slot di livello superiore al 3º.",
     "en": "You can target one additional creature for each spell slot level above 3."
    },
-   "links": []
+   "links": [
+    "CND012"
+   ]
   },
   {
    "id": "SPL148",
@@ -7436,7 +7653,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Glifo di interdizione",
     "en": "Glyph of Warding"
@@ -7476,7 +7693,11 @@
     "it": "I danni di una runa esplosiva aumentano di 1d8 per ogni slot di livello superiore al 3º. Se l'incantatore crea un glifo magico, può custodirvi qualsiasi incantesimo di livello pari o inferiore a quello dello slot incantesimo usato per il glifo di interdizione.",
     "en": "The damage of an explosive rune increases by 1d8 for each spell slot level above 3. If you create a spell glyph, you can store any spell of up to the same level as the spell slot you use for the Glyph of Warding."
    },
-   "links": []
+   "links": [
+    "OBJ047",
+    "REG057",
+    "REG086"
+   ]
   },
   {
    "id": "SPL150",
@@ -7530,7 +7751,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Immagine maggiore",
     "en": "Major Image"
@@ -7572,7 +7793,9 @@
     "it": "L'incantesimo dura finché non viene dissolto, e non necessita di concentrazione, se viene lanciato con uno slot incantesimo 4º livello o superiore.",
     "en": "The spell lasts until dispelled, without requiring Concentration, if cast with a level 4+ spell slot."
    },
-   "links": []
+   "links": [
+    "REG057"
+   ]
   },
   {
    "id": "SPL152",
@@ -7675,7 +7898,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Invocare il fulmine",
     "en": "Call Lightning"
@@ -7713,7 +7936,9 @@
     "it": "I danni aumentano di 1d10 per ogni slot di livello superiore al 3º.",
     "en": "The damage increases by 1d10 for each spell slot level above 3."
    },
-   "links": []
+   "links": [
+    "SPL148"
+   ]
   },
   {
    "id": "SPL155",
@@ -7869,7 +8094,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Muro di vento",
     "en": "Wind Wall"
@@ -7909,7 +8134,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ058",
+    "OBJ059",
+    "SPL146"
+   ]
   },
   {
    "id": "SPL161",
@@ -7917,7 +8146,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Nube maleodorante",
     "en": "Stinking Cloud"
@@ -7958,7 +8187,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND005",
+    "SPL084"
+   ]
   },
   {
    "id": "SPL162",
@@ -7966,7 +8198,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Palla di fuoco",
     "en": "Fireball"
@@ -8006,7 +8238,9 @@
     "it": "I danni aumentano di 1d6 per ogni slot di livello superiore al 3º.",
     "en": "The damage increases by 1d6 for each spell slot level above 3."
    },
-   "links": []
+   "links": [
+    "REG114"
+   ]
   },
   {
    "id": "SPL163",
@@ -8014,7 +8248,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Parlare con i morti",
     "en": "Speak with Dead"
@@ -8055,7 +8289,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL184"
+   ]
   },
   {
    "id": "SPL164",
@@ -8063,7 +8299,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Parlare con i vegetali",
     "en": "Speak with Plants"
@@ -8102,7 +8338,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG097",
+    "SPL138"
+   ]
   },
   {
    "id": "SPL165",
@@ -8110,7 +8349,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Parola guaritrice di massa",
     "en": "Mass Healing Word"
@@ -8148,7 +8387,9 @@
     "it": "La guarigione aumenta di 1d4 per ogni slot di livello superiore al 3º.",
     "en": "The healing increases by 1d4 for each spell slot level above 3."
    },
-   "links": []
+   "links": [
+    "REG002"
+   ]
   },
   {
    "id": "SPL166",
@@ -8156,7 +8397,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Paura",
     "en": "Fear"
@@ -8197,7 +8438,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND013"
+   ]
   },
   {
    "id": "SPL167",
@@ -8448,7 +8691,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Tempesta di nevischio",
     "en": "Sleet Storm"
@@ -8489,7 +8732,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND012",
+    "REG097"
+   ]
   },
   {
    "id": "SPL176",
@@ -8544,7 +8790,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Trama ipnotica",
     "en": "Hypnotic Pattern"
@@ -8585,7 +8831,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND002",
+    "CND006"
+   ]
   },
   {
    "id": "SPL178",
@@ -8593,7 +8842,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Velocità",
     "en": "Haste"
@@ -8633,7 +8882,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND006"
+   ]
   },
   {
    "id": "SPL179",
@@ -8781,7 +9032,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Charme sui mostri",
     "en": "Charm Monster"
@@ -8823,7 +9074,9 @@
     "it": "L'incantatore può bersagliare una creatura aggiuntiva per ogni slot di livello superiore al 4º.",
     "en": "You can target one additional creature for each spell slot level above 4."
    },
-   "links": []
+   "links": [
+    "CND002"
+   ]
   },
   {
    "id": "SPL184",
@@ -8831,7 +9084,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Compulsione",
     "en": "Compulsion"
@@ -8869,7 +9122,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND002"
+   ]
   },
   {
    "id": "SPL185",
@@ -8927,7 +9182,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Controllare acqua",
     "en": "Control Water"
@@ -8968,7 +9223,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ086",
+    "REG057"
+   ]
   },
   {
    "id": "SPL187",
@@ -8976,7 +9234,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Divinazione",
     "en": "Divination"
@@ -9016,7 +9274,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG022"
+   ]
   },
   {
    "id": "SPL188",
@@ -9024,7 +9284,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Dominare bestie",
     "en": "Dominate Beast"
@@ -9064,7 +9324,10 @@
     "it": "La concentrazione dell'incantatore può durare più a lungo utilizzando uno slot incantesimo di 5º livello (fino a 10 minuti), di 6º livello (fino a 1 ora) o di 7º livello o superiore (fino a 8 ore).",
     "en": "Your Concentration can last longer with a spell slot of level 5 (up to 10 minutes), 6 (up to 1 hour), or 7+ (up to 8 hours)."
    },
-   "links": []
+   "links": [
+    "CND002",
+    "SPL243"
+   ]
   },
   {
    "id": "SPL189",
@@ -9072,7 +9335,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Esilio",
     "en": "Banishment"
@@ -9115,7 +9378,10 @@
     "it": "L'incantatore può bersagliare una creatura aggiuntiva per ogni slot di livello superiore al 4º.",
     "en": "You can target one additional creature for each spell slot level above 4."
    },
-   "links": []
+   "links": [
+    "CND006",
+    "SPL337"
+   ]
   },
   {
    "id": "SPL190",
@@ -9169,7 +9435,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Evoca elementali minori",
     "en": "Conjure Minor Elementals"
@@ -9207,7 +9473,9 @@
     "it": "I danni aumentano di 1d8 per ogni slot di livello superiore al 4º.",
     "en": "The damage increases by 1d8 for each spell slot level above 4."
    },
-   "links": []
+   "links": [
+    "REG097"
+   ]
   },
   {
    "id": "SPL192",
@@ -9215,7 +9483,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Fabbricare",
     "en": "Fabricate"
@@ -9253,7 +9521,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ025"
+   ]
   },
   {
    "id": "SPL194",
@@ -9355,7 +9625,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Insetto gigante",
     "en": "Giant Insect"
@@ -9393,7 +9663,12 @@
     "it": "Usa il livello dello slot incantesimo relativo al livello dell'incantesimo nella scheda delle statistiche.",
     "en": "Use the spell slot’s level for the spell’s level in the stat block."
    },
-   "links": []
+   "links": [
+    "CRE050",
+    "CRE065",
+    "CRE066",
+    "CRE095"
+   ]
   },
   {
    "id": "SPL197",
@@ -9447,7 +9722,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Invisibilità superiore",
     "en": "Greater Invisibility"
@@ -9486,7 +9761,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND008"
+   ]
   },
   {
    "id": "SPL199",
@@ -9494,7 +9771,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Libertà di movimento",
     "en": "Freedom of Movement"
@@ -9535,7 +9812,13 @@
     "it": "L'incantatore può bersagliare una creatura aggiuntiva per ogni slot di livello superiore al 4º.",
     "en": "You can target one additional creature for each spell slot level above 4."
    },
-   "links": []
+   "links": [
+    "CND003",
+    "CND009",
+    "CND015",
+    "OBJ056",
+    "REG097"
+   ]
   },
   {
    "id": "SPL200",
@@ -9543,7 +9826,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Localizza creatura",
     "en": "Locate Creature"
@@ -9586,7 +9869,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL201",
+    "SPL275"
+   ]
   },
   {
    "id": "SPL201",
@@ -9594,7 +9880,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Metamorfosi",
     "en": "Polymorph"
@@ -9636,7 +9922,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG128"
+   ]
   },
   {
    "id": "SPL202",
@@ -9693,7 +9981,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Occhio arcano",
     "en": "Arcane Eye"
@@ -9732,7 +10020,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND008",
+    "REG108",
+    "SPL115"
+   ]
   },
   {
    "id": "SPL204",
@@ -9837,7 +10129,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Santuario privato",
     "en": "Private Sanctum"
@@ -9876,7 +10168,11 @@
     "it": "L'incantatore può aumentare le dimensioni del cubo di 30 metri per spigolo per ogni slot di livello superiore al 4º.",
     "en": "You can increase the size of the Cube by 100 feet for each spell slot level above 4."
    },
-   "links": []
+   "links": [
+    "REG108",
+    "SPL115",
+    "SPL187"
+   ]
   },
   {
    "id": "SPL212",
@@ -9884,7 +10180,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Scolpire pietra",
     "en": "Stone Shape"
@@ -9924,7 +10220,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ047"
+   ]
   },
   {
    "id": "SPL213",
@@ -9932,7 +10230,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Scrigno segreto",
     "en": "Secret Chest"
@@ -9970,7 +10268,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ047"
+   ]
   },
   {
    "id": "SPL214",
@@ -10026,7 +10326,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Segugio fedele",
     "en": "Faithful Hound"
@@ -10065,7 +10365,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG110"
+   ]
   },
   {
    "id": "SPL216",
@@ -10121,7 +10423,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Sfera elastica",
     "en": "Resilient Sphere"
@@ -10160,7 +10462,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL281"
+   ]
   },
   {
    "id": "SPL218",
@@ -10168,7 +10472,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Tempesta di ghiaccio",
     "en": "Ice Storm"
@@ -10209,7 +10513,9 @@
     "it": "I danni contundenti aumentano di 1d10 per ogni slot di livello superiore al 4º.",
     "en": "The Bludgeoning damage increases by 1d10 for each spell slot level above 4."
    },
-   "links": []
+   "links": [
+    "REG097"
+   ]
   },
   {
    "id": "SPL219",
@@ -10217,7 +10523,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Tentacoli neri",
     "en": "Black Tentacles"
@@ -10256,7 +10562,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND015",
+    "REG057",
+    "REG097"
+   ]
   },
   {
    "id": "SPL220",
@@ -10264,7 +10574,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Terreno illusorio",
     "en": "Hallucinatory Terrain"
@@ -10306,7 +10616,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG057",
+    "REG097"
+   ]
   },
   {
    "id": "SPL221",
@@ -10314,7 +10627,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Animare oggetti",
     "en": "Animate Objects"
@@ -10354,7 +10667,9 @@
     "it": "I danni da Schianto della creatura aumentano di 1d4 (taglia Media o inferiore), 1d6 (taglia Grande) o 1d12 (taglia Enorme) per ogni slot di livello superiore al 5º.",
     "en": "The creature’s Slam damage increases by 1d4 (Medium or smaller), 1d6 (Large), or 1d12 (Huge) for each spell slot level above 5."
    },
-   "links": []
+   "links": [
+    "REG002"
+   ]
   },
   {
    "id": "SPL222",
@@ -10362,7 +10677,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Blocca mostri",
     "en": "Hold Monster"
@@ -10404,7 +10719,9 @@
     "it": "L'incantatore può bersagliare una creatura aggiuntiva per ogni slot di livello superiore al 5º.",
     "en": "You can target one additional creature for each spell slot level above 5."
    },
-   "links": []
+   "links": [
+    "CND009"
+   ]
   },
   {
    "id": "SPL224",
@@ -10508,7 +10825,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Comunione",
     "en": "Commune"
@@ -10546,7 +10863,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG022"
+   ]
   },
   {
    "id": "SPL227",
@@ -10554,7 +10873,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Comunione con la natura",
     "en": "Commune with Nature"
@@ -10592,7 +10911,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL226"
+   ]
   },
   {
    "id": "SPL228",
@@ -10696,7 +11017,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Contagio",
     "en": "Contagion"
@@ -10734,7 +11055,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND005"
+   ]
   },
   {
    "id": "SPL231",
@@ -10742,7 +11065,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Contattare altri piani",
     "en": "Contact Other Plane"
@@ -10779,7 +11102,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND006",
+    "REG022",
+    "SPL258"
+   ]
   },
   {
    "id": "SPL232",
@@ -10787,7 +11114,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Costrizione",
     "en": "Geas"
@@ -10828,7 +11155,11 @@
     "it": "Se l'incantatore usa uno slot incantesimo di 7º o 8º livello, la durata diventa 365 giorni. Se l'incantatore usa uno slot incantesimo di 9º livello, l'incantesimo dura finché uno degli incantesimi menzionati sopra non vi pone fine.",
     "en": "If you use a level 7 or 8 spell slot, the duration is 365 days. If you use a level 9 spell slot, the spell lasts until it is ended by one of the spells mentioned above."
    },
-   "links": []
+   "links": [
+    "CND002",
+    "SPL172",
+    "SPL258"
+   ]
   },
   {
    "id": "SPL233",
@@ -10836,7 +11167,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Creazione",
     "en": "Creation"
@@ -10876,7 +11207,9 @@
     "it": "Il cubo aumenta di 1,5 metri per spigolo per ogni slot di livello superiore al 5º.",
     "en": "The Cube increases by 5 feet for each spell slot level above 5."
    },
-   "links": []
+   "links": [
+    "OBJ025"
+   ]
   },
   {
    "id": "SPL234",
@@ -10884,7 +11217,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Cura ferite di massa",
     "en": "Mass Cure Wounds"
@@ -10924,7 +11257,9 @@
     "it": "La guarigione aumenta di 1d8 per ogni slot di livello superiore al 5º.",
     "en": "The healing increases by 1d8 for each spell slot level above 5."
    },
-   "links": []
+   "links": [
+    "REG002"
+   ]
   },
   {
    "id": "SPL235",
@@ -10932,7 +11267,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Dissolvi il bene e il male",
     "en": "Dispel Evil and Good"
@@ -10971,7 +11306,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND002",
+    "CND013",
+    "REG129"
+   ]
   },
   {
    "id": "SPL236",
@@ -10979,7 +11318,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Dominare persone",
     "en": "Dominate Person"
@@ -11019,7 +11358,10 @@
     "it": "La concentrazione dell'incantatore può durare più a lungo utilizzando uno slot incantesimo di 6º livello (fino a 10 minuti), di 7º livello (fino a 1 ora) o di 8º livello o superiore (fino a 8 ore).",
     "en": "Your Concentration can last longer with a spell slot of level 6 (up to 10 minutes), 7 (up to 1 hour), or 8+ (up to 8 hours)."
    },
-   "links": []
+   "links": [
+    "CND002",
+    "SPL243"
+   ]
   },
   {
    "id": "SPL237",
@@ -11027,7 +11369,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Evoca elementale",
     "en": "Conjure Elemental"
@@ -11066,7 +11408,9 @@
     "it": "I danni aumentano di 1d8 per ogni slot di livello superiore al 5º.",
     "en": "The damage increases by 1d8 for each spell slot level above 5."
    },
-   "links": []
+   "links": [
+    "CND015"
+   ]
   },
   {
    "id": "SPL240",
@@ -11074,7 +11418,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Fuorviare",
     "en": "Mislead"
@@ -11112,7 +11456,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND008",
+    "SPL090"
+   ]
   },
   {
    "id": "SPL241",
@@ -11165,7 +11512,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Legame planare",
     "en": "Planar Binding"
@@ -11208,7 +11555,9 @@
     "it": "La durata aumenta con uno slot incantesimo di 6º livello (10 giorni), di 7º livello (30 giorni), di 8º livello (180 giorni) e di 9º livello (366 giorni).",
     "en": "The duration increases with a spell slot of level 6 (10 days), 7 (30 days), 8 (180 days), and 9 (366 days)."
    },
-   "links": []
+   "links": [
+    "SPL134"
+   ]
   },
   {
    "id": "SPL243",
@@ -11264,7 +11613,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Modificare memoria",
     "en": "Modify Memory"
@@ -11303,7 +11652,14 @@
     "it": "L'incantatore può alterare i ricordi del bersaglio relativi a un evento risalente fino a 7 giorni prima (slot incantesimo di 6º livello), 30 giorni prima (slot incantesimo di 7º livello), 365 giorni prima (slot incantesimo di 8º livello) o a un qualsiasi momento del suo passato (slot incantesimo di 9º livello).",
     "en": "You can alter the target’s memories of an event that took place up to 7 days ago (level 6 spell slot), 30 days ago (level 7 spell slot), 365 days ago (level 8 spell slot), or any time in the creature’s past (level 9 spell slot)."
    },
-   "links": []
+   "links": [
+    "CND002",
+    "CND006",
+    "REG128",
+    "SPL172",
+    "SPL258",
+    "SPL264"
+   ]
   },
   {
    "id": "SPL246",
@@ -11311,7 +11667,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Muro di forza",
     "en": "Wall of Force"
@@ -11350,7 +11706,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND008",
+    "SPL140",
+    "SPL281"
+   ]
   },
   {
    "id": "SPL247",
@@ -11407,7 +11767,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Nube mortale",
     "en": "Cloudkill"
@@ -11446,7 +11806,9 @@
     "it": "I danni aumentano di 1d8 per ogni slot di livello superiore al 4º.",
     "en": "The damage increases by 1d8 for each spell slot level above 5."
    },
-   "links": []
+   "links": [
+    "SPL084"
+   ]
   },
   {
    "id": "SPL250",
@@ -11501,7 +11863,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Piaga degli insetti",
     "en": "Insect Plague"
@@ -11542,7 +11904,9 @@
     "it": "I danni aumentano di 1d10 per ogni slot di livello superiore al 5º.",
     "en": "The damage increases by 1d10 for each spell slot level above 5."
    },
-   "links": []
+   "links": [
+    "REG097"
+   ]
   },
   {
    "id": "SPL254",
@@ -11596,7 +11960,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Rianimare morti",
     "en": "Raise Dead"
@@ -11636,7 +12000,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG022",
+    "REG134"
+   ]
   },
   {
    "id": "SPL257",
@@ -11691,7 +12058,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Ristorare superiore",
     "en": "Greater Restoration"
@@ -11733,7 +12100,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND002",
+    "CND007",
+    "CND010"
+   ]
   },
   {
    "id": "SPL259",
@@ -11741,7 +12112,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Risveglio",
     "en": "Awaken"
@@ -11780,7 +12151,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND002"
+   ]
   },
   {
    "id": "SPL260",
@@ -11788,7 +12161,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Santificare",
     "en": "Hallow"
@@ -11826,7 +12199,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND002",
+    "CND013",
+    "REG129"
+   ]
   },
   {
    "id": "SPL262",
@@ -11834,7 +12211,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Scrutare",
     "en": "Scrying"
@@ -11876,7 +12253,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND008",
+    "OBJ080",
+    "REG132"
+   ]
   },
   {
    "id": "SPL263",
@@ -11884,7 +12265,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Sembrare",
     "en": "Seeming"
@@ -11924,7 +12305,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG057"
+   ]
   },
   {
    "id": "SPL264",
@@ -11932,7 +12315,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Sogno",
     "en": "Dream"
@@ -11973,7 +12356,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND006"
+   ]
   },
   {
    "id": "SPL265",
@@ -11981,7 +12366,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Telecinesi",
     "en": "Telekinesis"
@@ -12020,7 +12405,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND015"
+   ]
   },
   {
    "id": "SPL267",
@@ -12074,7 +12461,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Alleato planare",
     "en": "Planar Ally"
@@ -12112,7 +12499,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL184"
+   ]
   },
   {
    "id": "SPL270",
@@ -12120,7 +12509,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Bagliore solare",
     "en": "Sunbeam"
@@ -12161,7 +12550,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND001"
+   ]
   },
   {
    "id": "SPL271",
@@ -12169,7 +12560,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Banchetto degli eroi",
     "en": "Heroes' Feast"
@@ -12209,7 +12600,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND005",
+    "CND013"
+   ]
   },
   {
    "id": "SPL272",
@@ -12217,7 +12611,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Barriera di lame",
     "en": "Blade Barrier"
@@ -12255,7 +12649,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG086",
+    "REG097"
+   ]
   },
   {
    "id": "SPL274",
@@ -12263,7 +12660,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Camminare nel vento",
     "en": "Wind Walk"
@@ -12302,7 +12699,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND012",
+    "CND014",
+    "SPL146"
+   ]
   },
   {
    "id": "SPL275",
@@ -12310,7 +12711,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Carne in pietra",
     "en": "Flesh to Stone"
@@ -12351,7 +12752,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND010",
+    "CND015",
+    "SPL258"
+   ]
   },
   {
    "id": "SPL276",
@@ -12359,7 +12764,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Catena di fulmini",
     "en": "Chain Lightning"
@@ -12399,7 +12804,10 @@
     "it": "Un fulmine aggiuntivo si trasmette dal primo bersaglio a un altro bersaglio per ogni slot di livello superiore al 6º.",
     "en": "One additional bolt leaps from the first target to another target for each spell slot level above 6."
    },
-   "links": []
+   "links": [
+    "OBJ059",
+    "SPL148"
+   ]
   },
   {
    "id": "SPL277",
@@ -12456,7 +12864,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Contingenza",
     "en": "Contingency"
@@ -12494,7 +12902,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL169"
+   ]
   },
   {
    "id": "SPL279",
@@ -12551,7 +12961,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Danza irresistibile",
     "en": "Irresistible Dance"
@@ -12589,7 +12999,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND002"
+   ]
   },
   {
    "id": "SPL281",
@@ -12597,7 +13009,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Disintegrazione",
     "en": "Disintegrate"
@@ -12637,7 +13049,10 @@
     "it": "I danni aumentano di 3d6 per ogni slot di livello superiore al 6º.",
     "en": "The damage increases by 3d6 for each spell slot level above 6."
    },
-   "links": []
+   "links": [
+    "SPL246",
+    "SPL354"
+   ]
   },
   {
    "id": "SPL282",
@@ -12645,7 +13060,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Evoca folletto",
     "en": "Conjure Fey"
@@ -12683,7 +13098,10 @@
     "it": "I danni aumentano di 1d12 per ogni slot di livello superiore al 6º.",
     "en": "The damage increases by 1d12 for each spell slot level above 6."
    },
-   "links": []
+   "links": [
+    "CND013",
+    "REG002"
+   ]
   },
   {
    "id": "SPL283",
@@ -12691,7 +13109,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Evocazioni istantanee",
     "en": "Instant Summons"
@@ -12729,7 +13147,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND008"
+   ]
   },
   {
    "id": "SPL284",
@@ -12783,7 +13203,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Giara magica",
     "en": "Magic Jar"
@@ -12821,7 +13241,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND006",
+    "SPL042",
+    "SPL134"
+   ]
   },
   {
    "id": "SPL286",
@@ -12829,7 +13253,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Globo di invulnerabilità",
     "en": "Globe of Invulnerability"
@@ -12868,7 +13292,9 @@
     "it": "La barriera blocca incantesimi superiori di 1 livello per ogni slot di livello superiore al 6º.",
     "en": "The barrier blocks spells of 1 level higher for each spell slot level above 6."
    },
-   "links": []
+   "links": [
+    "REG121"
+   ]
   },
   {
    "id": "SPL287",
@@ -12876,7 +13302,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Guarigione",
     "en": "Heal"
@@ -12915,7 +13341,11 @@
     "it": "La guarigione aumenta di 10 per ogni slot di livello superiore al 6º.",
     "en": "The healing increases by 10 for each spell slot level above 6."
    },
-   "links": []
+   "links": [
+    "CND001",
+    "CND004",
+    "CND005"
+   ]
   },
   {
    "id": "SPL288",
@@ -12923,7 +13353,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Illusione programmata",
     "en": "Programmed Illusion"
@@ -12963,7 +13393,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG057"
+   ]
   },
   {
    "id": "SPL289",
@@ -12971,7 +13403,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Muovere il terreno",
     "en": "Move Earth"
@@ -13012,7 +13444,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL138"
+   ]
   },
   {
    "id": "SPL290",
@@ -13114,7 +13548,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Parola del ritiro",
     "en": "Word of Recall"
@@ -13151,7 +13585,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL053"
+   ]
   },
   {
    "id": "SPL294",
@@ -13159,7 +13595,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Proibizione",
     "en": "Forbiddance"
@@ -13197,7 +13633,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL320"
+   ]
   },
   {
    "id": "SPL296",
@@ -13253,7 +13691,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Sfera congelante",
     "en": "Freezing Sphere"
@@ -13293,7 +13731,12 @@
     "it": "I danni aumentano di 1d6 per ogni slot di livello superiore al 6º.",
     "en": "The damage increases by 1d6 for each spell slot level above 6."
    },
-   "links": []
+   "links": [
+    "CND015",
+    "OBJ086",
+    "REG057",
+    "WPN014"
+   ]
   },
   {
    "id": "SPL298",
@@ -13301,7 +13744,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Sguardo penetrante",
     "en": "Eyebite"
@@ -13341,7 +13784,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND005",
+    "CND011",
+    "CND013"
+   ]
   },
   {
    "id": "SPL299",
@@ -13349,7 +13796,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Suggestione di massa",
     "en": "Mass Suggestion"
@@ -13389,7 +13836,9 @@
     "it": "La durata aumenta con uno slot incantesimo di 7º livello (10 giorni), 8º livello (30 giorni) o 9º livello (366 giorni).",
     "en": "The duration is longer with a spell slot of level 7 (10 days), 8 (30 days), or 9 (366 days)."
    },
-   "links": []
+   "links": [
+    "CND002"
+   ]
   },
   {
    "id": "SPL300",
@@ -13443,7 +13892,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Vigilanza e interdizione",
     "en": "Guards and Wards"
@@ -13482,7 +13931,17 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CAN016",
+    "REG086",
+    "SPL075",
+    "SPL084",
+    "SPL108",
+    "SPL116",
+    "SPL121",
+    "SPL140",
+    "SPL161"
+   ]
   },
   {
    "id": "SPL302",
@@ -13490,7 +13949,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Visione del vero",
     "en": "True Seeing"
@@ -13532,7 +13991,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG110"
+   ]
   },
   {
    "id": "SPL303",
@@ -13540,7 +14001,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Celare",
     "en": "Sequester"
@@ -13578,7 +14039,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND008",
+    "CND011",
+    "SPL187"
+   ]
   },
   {
    "id": "SPL304",
@@ -13634,7 +14099,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Evoca celestiale",
     "en": "Conjure Celestial"
@@ -13672,7 +14137,9 @@
     "it": "I danni e la guarigione aumentano di 1d12 per ogni slot di livello superiore al 7º.",
     "en": "The healing and damage increase by 1d12 for each spell slot level above 7."
    },
-   "links": []
+   "links": [
+    "REG002"
+   ]
   },
   {
    "id": "SPL306",
@@ -13729,7 +14196,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Gabbia di forza",
     "en": "Forcecage"
@@ -13770,7 +14237,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND008",
+    "SPL140"
+   ]
   },
   {
    "id": "SPL308",
@@ -13778,7 +14248,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Immagine proiettata",
     "en": "Project Image"
@@ -13818,7 +14288,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG057"
+   ]
   },
   {
    "id": "SPL309",
@@ -13875,7 +14347,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Miraggio arcano",
     "en": "Mirage Arcane"
@@ -13915,7 +14387,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG097",
+    "REG110",
+    "SPL220"
+   ]
   },
   {
    "id": "SPL311",
@@ -13923,7 +14399,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Palla di fuoco ritardata",
     "en": "Delayed Blast Fireball"
@@ -13963,7 +14439,9 @@
     "it": "I danni base aumentano di 1d6 per ogni slot di livello superiore al 7º.",
     "en": "The base damage increases by 1d6 for each spell slot level above 7."
    },
-   "links": []
+   "links": [
+    "REG114"
+   ]
   },
   {
    "id": "SPL313",
@@ -13971,7 +14449,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Parola divina",
     "en": "Divine Word"
@@ -14008,7 +14486,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND001",
+    "CND004",
+    "CND014"
+   ]
   },
   {
    "id": "SPL314",
@@ -14064,7 +14546,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Resurrezione",
     "en": "Resurrection"
@@ -14103,7 +14585,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG022",
+    "REG134"
+   ]
   },
   {
    "id": "SPL316",
@@ -14159,7 +14644,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Simbolo",
     "en": "Symbol"
@@ -14200,7 +14685,15 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND006",
+    "CND011",
+    "CND013",
+    "CND014",
+    "OBJ047",
+    "REG057",
+    "REG086"
+   ]
   },
   {
    "id": "SPL318",
@@ -14208,7 +14701,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Simulacro",
     "en": "Simulacrum"
@@ -14246,7 +14739,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG022"
+   ]
   },
   {
    "id": "SPL320",
@@ -14254,7 +14749,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Spostamento planare",
     "en": "Plane Shift"
@@ -14296,7 +14791,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL224"
+   ]
   },
   {
    "id": "SPL321",
@@ -14304,7 +14801,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Spruzzo prismatico",
     "en": "Prismatic Spray"
@@ -14343,7 +14840,12 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND001",
+    "CND010",
+    "CND015",
+    "SPL258"
+   ]
   },
   {
    "id": "SPL322",
@@ -14351,7 +14853,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Teletrasporto",
     "en": "Teleport"
@@ -14390,7 +14892,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ057",
+    "SPL224",
+    "SPL262"
+   ]
   },
   {
    "id": "SPL323",
@@ -14398,7 +14904,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Tempesta di fuoco",
     "en": "Fire Storm"
@@ -14438,7 +14944,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG114"
+   ]
   },
   {
    "id": "SPL324",
@@ -14446,7 +14954,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Antipatia/Simpatia",
     "en": "Antipathy/Sympathy"
@@ -14487,7 +14995,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND002",
+    "CND013"
+   ]
   },
   {
    "id": "SPL325",
@@ -14495,7 +15006,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Aura sacra",
     "en": "Holy Aura"
@@ -14533,7 +15044,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND001"
+   ]
   },
   {
    "id": "SPL326",
@@ -14541,7 +15054,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Campo anti-magia",
     "en": "Antimagic Field"
@@ -14580,7 +15093,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG121",
+    "SPL140"
+   ]
   },
   {
    "id": "SPL327",
@@ -14682,7 +15198,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Disorientare",
     "en": "Befuddlement"
@@ -14724,7 +15240,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL258"
+   ]
   },
   {
    "id": "SPL330",
@@ -14732,7 +15250,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Dominare mostri",
     "en": "Dominate Monster"
@@ -14773,7 +15291,10 @@
     "it": "La concentrazione dell'incantatore può durare più a lungo usando uno slot incantesimo di 9º livello (fino a 8 ore).",
     "en": "Your Concentration can last longer with a level 9 spell slot (up to 8 hours)."
    },
-   "links": []
+   "links": [
+    "CND002",
+    "SPL243"
+   ]
   },
   {
    "id": "SPL331",
@@ -14781,7 +15302,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Esplosione solare",
     "en": "Sunburst"
@@ -14823,7 +15344,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND001"
+   ]
   },
   {
    "id": "SPL332",
@@ -14831,7 +15354,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Forme animali",
     "en": "Animal Shapes"
@@ -14871,7 +15394,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG128"
+   ]
   },
   {
    "id": "SPL333",
@@ -14879,7 +15404,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Labirinto",
     "en": "Maze"
@@ -14917,7 +15442,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL337"
+   ]
   },
   {
    "id": "SPL334",
@@ -14970,7 +15497,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Nube incendiaria",
     "en": "Incendiary Cloud"
@@ -15010,7 +15537,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "OBJ024",
+    "SPL084"
+   ]
   },
   {
    "id": "SPL336",
@@ -15018,7 +15548,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Parola del potere stordire",
     "en": "Power Word Stun"
@@ -15058,7 +15588,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND014"
+   ]
   },
   {
    "id": "SPL337",
@@ -15066,7 +15598,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Semipiano",
     "en": "Demiplane"
@@ -15105,7 +15637,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND012"
+   ]
   },
   {
    "id": "SPL339",
@@ -15113,7 +15647,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Terremoto",
     "en": "Earthquake"
@@ -15154,7 +15688,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND012",
+    "REG097"
+   ]
   },
   {
    "id": "SPL340",
@@ -15162,7 +15699,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Tsunami",
     "en": "Tsunami"
@@ -15200,7 +15737,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG057"
+   ]
   },
   {
    "id": "SPL341",
@@ -15208,7 +15747,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Vuoto mentale",
     "en": "Mind Blank"
@@ -15246,7 +15785,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND002",
+    "REG128"
+   ]
   },
   {
    "id": "SPL342",
@@ -15254,7 +15796,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Desiderio",
     "en": "Wish"
@@ -15291,7 +15833,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG022",
+    "SPL258"
+   ]
   },
   {
    "id": "SPL343",
@@ -15299,7 +15844,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Fatale",
     "en": "Weird"
@@ -15338,7 +15883,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND013"
+   ]
   },
   {
    "id": "SPL344",
@@ -15391,7 +15938,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Guarigione di massa",
     "en": "Mass Heal"
@@ -15429,7 +15976,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND001",
+    "CND004",
+    "CND005"
+   ]
   },
   {
    "id": "SPL346",
@@ -15437,7 +15988,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Imprigionare",
     "en": "Imprisonment"
@@ -15477,7 +16028,15 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND011",
+    "CND015",
+    "SPL140",
+    "SPL187",
+    "SPL232",
+    "SPL333",
+    "SPL337"
+   ]
   },
   {
    "id": "SPL347",
@@ -15485,7 +16044,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Metamorfosi pura",
     "en": "True Polymorph"
@@ -15526,7 +16085,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG128"
+   ]
   },
   {
    "id": "SPL348",
@@ -15534,7 +16095,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Muro prismatico",
     "en": "Prismatic Wall"
@@ -15573,7 +16134,17 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND001",
+    "CND010",
+    "CND015",
+    "SPL084",
+    "SPL140",
+    "SPL157",
+    "SPL250",
+    "SPL258",
+    "SPL326"
+   ]
   },
   {
    "id": "SPL349",
@@ -15581,7 +16152,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Parola del potere guarire",
     "en": "Power Word Heal"
@@ -15619,7 +16190,14 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND002",
+    "CND005",
+    "CND009",
+    "CND012",
+    "CND013",
+    "CND014"
+   ]
   },
   {
    "id": "SPL350",
@@ -15774,7 +16352,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Proiezione astrale",
     "en": "Astral Projection"
@@ -15815,7 +16393,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND008",
+    "CND011"
+   ]
   },
   {
    "id": "SPL354",
@@ -15870,7 +16451,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Sciame di meteore",
     "en": "Meteor Swarm"
@@ -15909,7 +16490,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG114"
+   ]
   },
   {
    "id": "SPL356",
@@ -15917,7 +16500,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Tempesta di vendetta",
     "en": "Storm of Vengeance"
@@ -15955,7 +16538,11 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "CND004",
+    "OBJ059",
+    "REG097"
+   ]
   },
   {
    "id": "SPL357",
@@ -15963,7 +16550,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Trasformazione",
     "en": "Shapechange"
@@ -16002,7 +16589,10 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG128",
+    "REG131"
+   ]
   },
   {
    "id": "SPL244",
@@ -16010,7 +16600,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Mano arcana",
     "en": "Arcane Hand"
@@ -16050,7 +16640,13 @@
     "it": "I danni del pugno serrato aumentano di 2d8 e quelli della mano stritolatrice di 2d6 per ogni slot di livello superiore al 5º.",
     "en": "The damage of the Clenched Fist increases by 2d8 and the damage of the Grasping Hand increases by 2d6 for each spell slot level above 5."
    },
-   "links": []
+   "links": [
+    "CND003",
+    "REG002",
+    "REG057",
+    "REG086",
+    "REG097"
+   ]
   },
   {
    "id": "SPL319",
@@ -16058,7 +16654,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Spada arcana",
     "en": "Arcane Sword"
@@ -16098,7 +16694,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "REG002"
+   ]
   },
   {
    "id": "SPL072",
@@ -16106,7 +16704,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Aura magica dell'arcanista",
     "en": "Arcanist's Magic Aura"
@@ -16144,7 +16742,9 @@
     "it": "",
     "en": ""
    },
-   "links": []
+   "links": [
+    "SPL030"
+   ]
   }
  ]
 }

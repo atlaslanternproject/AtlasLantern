@@ -1,7 +1,7 @@
 {
  "pack": "classes",
  "source": "srd52",
- "version": 7,
+ "version": 8,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -10,7 +10,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Barbaro",
     "en": "Barbarian"
@@ -462,7 +462,14 @@
     "ABL017",
     "WPN016",
     "WPN001",
-    "OBJ031"
+    "OBJ031",
+    "CND006",
+    "CND011",
+    "REG022",
+    "REG045",
+    "REG085",
+    "TLN009",
+    "TLN034"
    ]
   },
   {
@@ -471,7 +478,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Bardo",
     "en": "Bard"
@@ -1003,7 +1010,23 @@
     "AST002",
     "ARM002",
     "WPN008",
-    "OBJ032"
+    "OBJ032",
+    "CAN003",
+    "CAN016",
+    "CND002",
+    "CND013",
+    "REG003",
+    "REG022",
+    "REG127",
+    "REG130",
+    "SPL011",
+    "SPL040",
+    "SPL060",
+    "SPL061",
+    "SPL349",
+    "SPL350",
+    "TLN009",
+    "TLN031"
    ]
   },
   {
@@ -1012,7 +1035,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Chierico",
     "en": "Cleric"
@@ -1582,7 +1605,20 @@
     "OBJ082",
     "OBJ083",
     "OBJ084",
-    "OBJ033"
+    "OBJ033",
+    "CAN008",
+    "CAN033",
+    "CND006",
+    "CND013",
+    "REG022",
+    "REG057",
+    "REG127",
+    "SPL007",
+    "SPL017",
+    "SPL020",
+    "SPL056",
+    "TLN009",
+    "TLN029"
    ]
   },
   {
@@ -1591,7 +1627,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Druido",
     "en": "Druid"
@@ -2207,7 +2243,26 @@
     "ARM013",
     "WPN003",
     "WPN002",
-    "OBJ031"
+    "OBJ031",
+    "CAN002",
+    "CAN021",
+    "CND006",
+    "CRE046",
+    "CRE065",
+    "CRE092",
+    "OBJ096",
+    "REG003",
+    "REG022",
+    "REG127",
+    "SPL002",
+    "SPL017",
+    "SPL034",
+    "SPL038",
+    "SPL039",
+    "SPL062",
+    "SPL332",
+    "TLN009",
+    "TLN032"
    ]
   },
   {
@@ -2216,7 +2271,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Guerriero",
     "en": "Fighter"
@@ -2666,7 +2721,13 @@
     "OBJ036",
     "WPM004",
     "WPM005",
-    "WPM006"
+    "WPM006",
+    "REG022",
+    "REG045",
+    "REG085",
+    "SPL155",
+    "TLN009",
+    "TLN039"
    ]
   },
   {
@@ -2675,7 +2736,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Ladro",
     "en": "Rogue"
@@ -3122,7 +3183,21 @@
     "WPN011",
     "OBJ058",
     "OBJ036",
-    "OBJ034"
+    "OBJ034",
+    "CND001",
+    "CND005",
+    "CND006",
+    "CND011",
+    "CND012",
+    "REG003",
+    "REG022",
+    "REG045",
+    "REG085",
+    "REG130",
+    "SPL185",
+    "TLN009",
+    "TLN040",
+    "TLS025"
    ]
   },
   {
@@ -3131,7 +3206,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Mago",
     "en": "Wizard"
@@ -3677,7 +3752,21 @@
     "WPN002",
     "OBJ092",
     "OBJ035",
-    "CLS007"
+    "CLS007",
+    "CAN017",
+    "CAN022",
+    "OBJ025",
+    "REG022",
+    "REG069",
+    "REG127",
+    "REG130",
+    "SPL005",
+    "SPL009",
+    "SPL018",
+    "SPL030",
+    "SPL038",
+    "TLN009",
+    "TLN031"
    ]
   },
   {
@@ -3686,7 +3775,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Monaco",
     "en": "Monk"
@@ -4095,7 +4184,20 @@
     "ABL005",
     "WPN005",
     "WPN008",
-    "OBJ031"
+    "OBJ031",
+    "CND002",
+    "CND005",
+    "CND006",
+    "CND007",
+    "CND013",
+    "CND014",
+    "REG003",
+    "REG022",
+    "REG085",
+    "REG086",
+    "REG113",
+    "TLN009",
+    "TLN034"
    ]
   },
   {
@@ -4104,7 +4206,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Paladino",
     "en": "Paladin"
@@ -4619,7 +4721,28 @@
     "OBJ082",
     "OBJ083",
     "OBJ084",
-    "OBJ033"
+    "OBJ033",
+    "CAN008",
+    "CND001",
+    "CND002",
+    "CND004",
+    "CND005",
+    "CND006",
+    "CND008",
+    "CND009",
+    "CND013",
+    "CND014",
+    "REG022",
+    "REG045",
+    "REG057",
+    "REG127",
+    "SPL023",
+    "SPL044",
+    "SPL045",
+    "SPL122",
+    "SPL260",
+    "TLN009",
+    "TLN038"
    ]
   },
   {
@@ -4628,7 +4751,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Ranger",
     "en": "Ranger"
@@ -5174,7 +5297,21 @@
     "OBJ058",
     "OBJ036",
     "OBJ046",
-    "OBJ031"
+    "OBJ031",
+    "CAN015",
+    "CND007",
+    "CND008",
+    "REG022",
+    "REG045",
+    "REG109",
+    "REG127",
+    "REG130",
+    "SPL012",
+    "SPL017",
+    "SPL036",
+    "SPL090",
+    "TLN009",
+    "TLN032"
    ]
   },
   {
@@ -5183,7 +5320,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Stregone",
     "en": "Sorcerer"
@@ -5794,7 +5931,18 @@
     "WPN005",
     "WPN008",
     "OBJ041",
-    "OBJ029"
+    "OBJ029",
+    "CAN020",
+    "CAN031",
+    "CAN032",
+    "REG022",
+    "REG057",
+    "REG127",
+    "SPL011",
+    "SPL030",
+    "SPL035",
+    "TLN009",
+    "TLN032"
    ]
   },
   {
@@ -5803,7 +5951,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Warlock",
     "en": "Warlock"
@@ -6503,7 +6651,38 @@
     "OBJ042",
     "OBJ055",
     "OBJ035",
-    "CLS012"
+    "CLS012",
+    "CAN006",
+    "CAN020",
+    "CND012",
+    "CRE080",
+    "CRE096",
+    "CRE097",
+    "CRE098",
+    "CRE099",
+    "CRE100",
+    "CRE101",
+    "REG022",
+    "REG057",
+    "REG110",
+    "REG127",
+    "SPL005",
+    "SPL010",
+    "SPL011",
+    "SPL027",
+    "SPL059",
+    "SPL062",
+    "SPL064",
+    "SPL068",
+    "SPL070",
+    "SPL090",
+    "SPL092",
+    "SPL163",
+    "SPL169",
+    "SPL203",
+    "SPL231",
+    "TLN009",
+    "TLN029"
    ]
   },
   {
@@ -6512,7 +6691,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Cammino del berserker",
     "en": "Path of the Berserker"
@@ -6563,7 +6742,11 @@
     "en": "**Channel Rage into Violent Fury**\n\nBarbarians who walk the Path of the Berserker direct their Rage primarily toward violence. Their path is one of untrammeled fury, and they thrill in the chaos of battle as they allow their Rage to seize and empower them.\n\n**Level 3: Frenzy**\n\nIf you use Reckless Attack while your Rage is active, you deal extra damage to the first target you hit on your turn with a Strength-based attack. To determine the extra damage, roll a number of d6s equal to your Rage Damage bonus, and add them together. The damage has the same type as the weapon or Unarmed Strike used for the attack.\n\n**Level 6: Mindless Rage**\n\nYou have Immunity to the Charmed and Frightened conditions while your Rage is active. If you’re Charmed or Frightened when you enter your Rage, the condition ends on you.\n\n**Level 10: Retaliation**\n\nWhen you take damage from a creature that is within 5 feet of you, you can take a Reaction to make one melee attack against that creature, using a weapon or an Unarmed Strike.\n\n**Level 14: Intimidating Presence**\n\nAs a Bonus Action, you can strike terror into others with your menacing presence and primal power. When you do so, each creature of your choice in a 30-foot Emanation originating from you must make a Wisdom saving throw (DC 8 plus your Strength modifier and Proficiency Bonus). On a failed save, a creature has the Frightened condition for 1 minute. At the end of each of the Frightened creature’s turns, the creature repeats the save, ending the effect on itself on a success.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you expend a use of your Rage (no action required) to restore your use of it."
    },
    "links": [
-    "CLS001"
+    "CLS001",
+    "CND002",
+    "CND013",
+    "REG003",
+    "REG022"
    ]
   },
   {
@@ -6658,7 +6841,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Dominio della Vita",
     "en": "Life Domain"
@@ -6747,7 +6930,8 @@
     "SPL182",
     "SPL197",
     "SPL258",
-    "SPL234"
+    "SPL234",
+    "REG095"
    ]
   },
   {
@@ -6756,7 +6940,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Circolo della Terra",
     "en": "Circle of the Land"
@@ -6971,7 +7155,12 @@
     "SPL108",
     "SPL161",
     "SPL201",
-    "SPL251"
+    "SPL251",
+    "CND005",
+    "CND006",
+    "REG022",
+    "REG057",
+    "REG086"
    ]
   },
   {
@@ -6980,7 +7169,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Campione",
     "en": "Champion"
@@ -7057,7 +7246,11 @@
     "en": "**Pursue Physical Excellence in Combat**\n\nA Champion focuses on the development of martial prowess in a relentless pursuit of victory. Champions combine rigorous training with physical excellence to deal devastating blows, withstand peril, and garner glory. Whether in athletic contests or bloody battle, Champions strive for the crown of the victor.\n\n**Level 3: Improved Critical**\n\nYour attack rolls with weapons and Unarmed Strikes can score a Critical Hit on a roll of 19 or 20 on the d20.\n\n**Level 3: Remarkable Athlete**\n\nThanks to your athleticism, you have Advantage on Initiative rolls and Strength (Athletics) checks.\n\nIn addition, immediately after you score a Critical Hit, you can move up to half your Speed without provoking Opportunity Attacks.\n\n**Level 7: Additional Fighting Style**\n\nYou gain another Fighting Style feat of your choice.\n\n**Level 10: Heroic Warrior**\n\nThe thrill of battle drives you toward victory. During combat, you can give yourself Heroic Inspiration whenever you start your turn without it.\n\n**Level 15: Superior Critical**\n\nYour attack rolls with weapons and Unarmed Strikes can now score a Critical Hit on a roll of 18–20 on the d20.\n\n**Level 18: Survivor**\n\nYou attain the pinnacle of resilience in battle, giving you these benefits.\n\n**Defy Death.** You have Advantage on Death Saving Throws. Moreover, when you roll 18–20 on a Death Saving Throw, you gain the benefit of rolling a 20 on it.\n\n**Heroic Rally.** At the start of each of your turns, you regain Hit Points equal to 5 plus your Constitution modifier if you are Bloodied and have at least 1 Hit Point."
    },
    "links": [
-    "CLS005"
+    "CLS005",
+    "REG006",
+    "REG020",
+    "REG085",
+    "REG095"
    ]
   },
   {
@@ -7066,7 +7259,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Furfante",
     "en": "Thief"
@@ -7125,7 +7318,12 @@
     "en": "**Hunt for Treasure as a Classic Adventurer**\n\nA mix of burglar, treasure hunter, and explorer, you are the epitome of an adventurer. In addition to improving your agility and stealth, you gain abilities useful for delving into ruins and getting maximum benefit from the magic items you find there.\n\n**Level 3: Fast Hands**\n\nAs a Bonus Action, you can do one of the following.\n\n**Sleight of Hand.** Make a Dexterity (Sleight of Hand) check to pick a lock or disarm a trap with Thieves’ Tools or to pick a pocket.\n\n**Use an Object.** Take the Utilize action, or take the Magic action to use a magic item that requires that action.\n\n**Level 3: Second-Story Work**\n\nYou’ve trained to get into especially hard-to-reach places, granting you these benefits.\n\n**Climber.** You gain a Climb Speed equal to your Speed.\n\n**Jumper.** You can determine your jump distance using your Dexterity rather than your Strength.\n\n**Level 9: Supreme Sneak**\n\nYou gain the following Cunning Strike option.\n\nStealth Attack (Cost: 1d6). If you have the Hide action’s Invisible condition, this attack doesn’t end that condition on you if you end the turn behind Three-Quarters Cover or Total Cover.\n\n**Level 13: Use Magic Device**\n\nYou’ve learned how to maximize use of magic items, granting you the following benefits.\n\n**Attunement.** You can attune to up to four magic items at once.\n\n**Charges.** Whenever you use a magic item property that expends charges, roll 1d6. On a roll of 6, you use the property without expending the charges.\n\n**Scrolls.** You can use any Spell Scroll, using Intelligence as your spellcasting ability for the spell. If the spell is a cantrip or a level 1 spell, you can cast it reliably. If the scroll contains a higher-level spell, you must first succeed on an Intelligence (Arcana) check (DC 10 plus the spell’s level). On a successful check, you cast the spell from the scroll. On a failed check, the scroll disintegrates.\n\n**Level 17: Thief’s Reflexes**\n\nYou are adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal Initiative and your second turn at your Initiative minus 10."
    },
    "links": [
-    "CLS006"
+    "CLS006",
+    "CND008",
+    "OBJ080",
+    "REG086",
+    "SPL113",
+    "TLS019"
    ]
   },
   {
@@ -7134,7 +7332,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Invocatore",
     "en": "Evoker"
@@ -7193,7 +7391,10 @@
     "en": "**Create Explosive Elemental Effects**\n\nYour studies focus on magic that creates powerful elemental effects such as bitter cold, searing flame, rolling thunder, crackling lightning, and burning acid. Some Evokers find employment in military forces, serving as artillery to blast armies from afar. Others use their power to protect others, while some seek their own gain.\n\n**Level 3: Evocation Savant**\n\nChoose two Wizard spells from the Evocation school, each of which must be no higher than level 2, and add them to your spellbook for free.\n\nIn addition, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Evocation school to your spellbook for free. The chosen spell must be of a level for which you have spell slots.\n\n**Level 3: Potent Cantrip**\n\nYour damaging cantrips affect even creatures that avoid the brunt of the effect. When you cast a cantrip at a creature and you miss with the attack roll or the target succeeds on a saving throw against the cantrip, the target takes half the cantrip’s damage (if any) but suffers no additional effect from the cantrip.\n\n**Level 6: Sculpt Spells**\n\nYou can create pockets of relative safety within the effects of your evocations. When you cast an Evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 plus the spell’s level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save.\n\n**Level 10: Empowered Evocation**\n\nWhenever you cast a Wizard spell from the Evocation school, you can add your Intelligence modifier to one damage roll of that spell.\n\n**Level 14: Overchannel**\n\nYou can increase the power of your spells. When you cast a Wizard spell with a spell slot of levels 1–5 that deals damage, you can deal maximum damage with that spell on the turn you cast it.\n\nThe first time you do so, you suffer no adverse effect. If you use this feature again before you finish a Long Rest, you take 2d12 Necrotic damage for each level of the spell slot immediately after you cast it. This damage ignores Resistance and Immunity.\n\nEach time you use this feature again before finishing a Long Rest, the Necrotic damage per spell level increases by 1d12."
    },
    "links": [
-    "CLS007"
+    "CLS007",
+    "REG022",
+    "REG069",
+    "REG114"
    ]
   },
   {
@@ -7202,7 +7403,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Guerriero della Mano Aperta",
     "en": "Warrior of the Open Hand"
@@ -7284,7 +7485,10 @@
     "en": "**Master Unarmed Combat Techniques**\n\nWarriors of the Open Hand are masters of unarmed combat. They learn techniques to push and trip their opponents and manipulate their own energy to protect themselves from harm.\n\n**Level 3: Open Hand Technique**\n\nWhenever you hit a creature with an attack granted by your Flurry of Blows, you can impose one of the following effects on that target.\n\n**Addle.** The target can’t make Opportunity Attacks until the start of its next turn.\n\n**Push.** The target must succeed on a Strength saving throw or be pushed up to 15 feet away from you.\n\n**Topple.** The target must succeed on a Dexterity saving throw or have the Prone condition.\n\n**Level 6: Wholeness of Body**\n\nYou gain the ability to heal yourself. As a Bonus Action, you can roll your Martial Arts die. You regain a number of Hit Points equal to the number rolled plus your Wisdom modifier (minimum of 1 Hit Point regained).\n\nYou can use this feature a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest.\n\n**Level 11: Fleet Step**\n\nWhen you take a Bonus Action other than Step of the Wind, you can also use Step of the Wind immediately after that Bonus Action.\n\n**Level 17: Quivering Palm**\n\nYou gain the ability to set up lethal vibrations in someone’s body. When you hit a creature with an Unarmed Strike, you can expend 4 Focus Points to start these imperceptible vibrations, which last for a number of days equal to your Monk level. The vibrations are harmless unless you take an action to end them. Alternatively, when you take the Attack action on your turn, you can forgo one of the attacks to end the vibrations. To end them, you and the target must be on the same plane of existence. When you end them, the target must make a Constitution saving throw, taking 10d12 Force damage on a failed save or half as much damage on a successful one.\n\nYou can have only one creature under the effect of this feature at a time. You can end the vibrations harmlessly (no action required)."
    },
    "links": [
-    "CLS008"
+    "CLS008",
+    "CND012",
+    "REG022",
+    "REG085"
    ]
   },
   {
@@ -7293,7 +7497,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Giuramento di devozione",
     "en": "Oath of Devotion"
@@ -7384,7 +7588,12 @@
     "SPL199",
     "SPL194",
     "SPL226",
-    "SPL225"
+    "SPL225",
+    "CND002",
+    "REG003",
+    "REG022",
+    "REG086",
+    "SPL044"
    ]
   },
   {
@@ -7393,7 +7602,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Cacciatore",
     "en": "Hunter"
@@ -7498,7 +7707,10 @@
     "en": "**Protect Nature and People from Destruction**\n\nYou stalk prey in the wilds and elsewhere, using your abilities as a Hunter to protect nature and people everywhere from forces that would destroy them.\n\n**Level 3: Hunter’s Lore**\n\nYou can call on the forces of nature to reveal certain strengths and weaknesses of your prey. While a creature is marked by your Hunter’s Mark, you know whether that creature has any Immunities, Resistances, or Vulnerabilities, and if the creature has any, you know what they are.\n\n**Level 3: Hunter’s Prey**\n\nYou gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n**Colossus Slayer.** Your tenacity can wear down even the most resilient foes. When you hit a creature with a weapon, the weapon deals an extra 1d8 damage to the target if it’s missing any of its Hit Points. You can deal this extra damage only once per turn.\n\n**Horde Breaker.** Once on each of your turns when you make an attack with a weapon, you can make another attack with the same weapon against a different creature that is within 5 feet of the original target, that is within the weapon’s range, and that you haven’t attacked this turn.\n\n**Level 7: Defensive Tactics**\n\nYou gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n**Escape the Horde.** Opportunity Attacks have Disadvantage against you.\n\n**Multiattack Defense.** When a creature hits you with an attack roll, that creature has Disadvantage on all other attack rolls against you this turn.\n\n**Level 11: Superior Hunter’s Prey**\n\nOnce per turn when you deal damage to a creature marked by your Hunter’s Mark, you can also deal that spell’s extra damage to a different creature that you can see within 30 feet of the first creature.\n\n**Level 15: Superior Hunter’s Defense**\n\nWhen you take damage, you can take a Reaction to give yourself Resistance to that damage and any other damage of the same type until the end of the current turn."
    },
    "links": [
-    "CLS010"
+    "CLS010",
+    "REG022",
+    "REG085",
+    "SPL036"
    ]
   },
   {
@@ -7507,7 +7719,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Stregoneria draconica",
     "en": "Draconic Sorcery"
@@ -7618,7 +7830,8 @@
     "DMG003",
     "DMG004",
     "DMG006",
-    "DMG009"
+    "DMG009",
+    "REG022"
    ]
   },
   {
@@ -7627,7 +7840,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Patrono immondo",
     "en": "Fiend Patron"
@@ -7752,7 +7965,10 @@
     "DMG010",
     "DMG011",
     "DMG012",
-    "DMG013"
+    "DMG013",
+    "CND006",
+    "REG022",
+    "REG057"
    ]
   }
  ]

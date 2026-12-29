@@ -16,5 +16,7 @@
   "icon": "EQG002",
   "passengers": 3
  },
- "links": []
+ "links": [
+  "OBJ113"
+ ]
 }

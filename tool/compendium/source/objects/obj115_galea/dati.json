@@ -18,6 +18,8 @@
   "damageThreshold": 20
  },
  "links": [
-  "GLO045"
+  "GLO045",
+  "OBJ112",
+  "OBJ113"
  ]
 }

@@ -14,5 +14,8 @@
   "rarity": "common",
   "spellLevel": 1
  },
- "links": []
+ "links": [
+  "OBJ069",
+  "REG057"
+ ]
 }

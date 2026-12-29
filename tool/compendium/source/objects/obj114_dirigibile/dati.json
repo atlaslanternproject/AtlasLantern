@@ -17,5 +17,8 @@
   "passengers": 20,
   "cargoTons": 1
  },
- "links": []
+ "links": [
+  "OBJ112",
+  "OBJ113"
+ ]
 }

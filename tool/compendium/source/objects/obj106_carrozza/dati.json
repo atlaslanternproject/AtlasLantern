@@ -11,5 +11,11 @@
   "attunement": false,
   "icon": "EQG002"
  },
- "links": []
+ "links": [
+  "OBJ103",
+  "OBJ104",
+  "OBJ105",
+  "OBJ111",
+  "REG031"
+ ]
 }

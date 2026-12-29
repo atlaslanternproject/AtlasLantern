@@ -14,6 +14,12 @@
   "creature": "CRE051"
  },
  "links": [
-  "CRE051"
+  "CRE051",
+  "OBJ103",
+  "OBJ104",
+  "OBJ105",
+  "OBJ106",
+  "OBJ111",
+  "REG031"
  ]
 }

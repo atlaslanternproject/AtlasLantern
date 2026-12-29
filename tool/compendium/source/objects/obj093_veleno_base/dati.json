@@ -11,5 +11,8 @@
   "attunement": false,
   "use": "consume"
  },
- "links": []
+ "links": [
+  "CND005",
+  "OBJ037"
+ ]
 }

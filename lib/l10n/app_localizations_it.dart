@@ -5326,4 +5326,54 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA74 => 'Quell\'incantesimo chiede solo un tiro salvezza o un tiro per colpire, senza danni né cure: la carta dice quale tiro serve, il bersaglio lo fa e il DM decide l\'effetto leggendo la descrizione. I pulsanti compaiono solo quando c\'è davvero qualcosa da tirare.';
+
+  @override
+  String get unitFoot => 'piede';
+
+  @override
+  String get unitFeet => 'piedi';
+
+  @override
+  String get unitMile => 'miglio';
+
+  @override
+  String get unitMiles => 'miglia';
+
+  @override
+  String get unitInch => 'pollice';
+
+  @override
+  String get unitInches => 'pollici';
+
+  @override
+  String get unitPound => 'libbra';
+
+  @override
+  String get unitPounds => 'libbre';
+
+  @override
+  String unitSquareFeet(String n) {
+    return '$n piedi quadrati';
+  }
+
+  @override
+  String unitSquareSide(String n) {
+    return 'un quadrato di $n piedi di lato';
+  }
+
+  @override
+  String unitRange(String a, String b) {
+    return 'da $a a $b';
+  }
+
+  @override
+  String compLinkHint(String name) {
+    return 'Apri $name';
+  }
+
+  @override
+  String get faqQ75 => 'Perché alcune parole nei testi sono sottolineate?';
+
+  @override
+  String get faqA75 => 'Sono nomi di altre voci del compendio (incantesimi, condizioni, regole, oggetti, talenti, creature): toccali per aprire la loro carta. Le parole comuni, come \"luce\" o \"scudo\" usate nel senso di tutti i giorni, non si collegano.';
 }

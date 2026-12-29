@@ -59,7 +59,8 @@ void main() {
       for (final c in crafts) {
         expect(known, contains(c), reason: '${e.id} → $c');
       }
-      expect(e.links, crafts, reason: e.id);
+      // 29/12/2026 (Parte 7): prima ciò che si fabbrica, poi i nomi trovati nel testo.
+      expect(e.links.take(crafts.length), crafts, reason: e.id);
     }
     // Calligrafo: inchiostro + pergamene magiche (trucchetto e 1° livello).
     expect(tools.firstWhere((e) => e.id == 'TLS003').data['crafts'], containsAll(['OBJ068', 'OBJ069']));

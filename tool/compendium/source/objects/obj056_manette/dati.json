@@ -10,5 +10,12 @@
   "consumable": false,
   "attunement": false
  },
- "links": []
+ "links": [
+  "CND003",
+  "CND006",
+  "CND015",
+  "OBJ022",
+  "OBJ080",
+  "TLS019"
+ ]
 }

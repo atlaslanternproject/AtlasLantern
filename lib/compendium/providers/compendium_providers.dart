@@ -43,7 +43,11 @@ final compendiumProvider = FutureProvider<CompendiumData>((ref) async {
   await loadPrivateFiles(store, include: uid != null);
   if (!kIsWeb) {
     // Non blocca: i pacchetti nuovi si usano dal prossimo avvio.
-    PackUpdater(store: store, fetch: _fetch).check(data.versions);
+    PackUpdater(
+      store: store,
+      fetch: _fetch,
+      knownIds: {for (final p in data.packs) if (p.source != EntrySource.privato) ...p.entries.map((e) => e.id)},
+    ).check(data.versions);
   }
   if (FeatureFlags.groupListPublished && uid != null) {
     PrivatePackSync(

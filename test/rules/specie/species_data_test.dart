@@ -24,7 +24,8 @@ void main() {
       expect(File('assets/models/items/${e.id}.png').existsSync(), isTrue, reason: e.id);
       expect(e.status, EntryStatus.approvata, reason: '${e.id}: approvata il 24/12/2026');
       expect(speciesProblems(e.data), isEmpty, reason: e.id);
-      expect(e.links.toSet(), speciesLinkedIds(e.data), reason: '${e.id}: collegamenti = voci citate');
+      // 29/12/2026 (Parte 7): le voci citate nei dati, più i nomi trovati nel testo.
+      expect(e.links.toSet(), containsAll(speciesLinkedIds(e.data)), reason: '${e.id}: collegamenti ⊇ voci citate');
     }
   });
 

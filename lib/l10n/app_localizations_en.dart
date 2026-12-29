@@ -5318,4 +5318,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA74 => 'That spell only calls for a saving throw or an attack roll, with no damage or healing: the card says which roll is needed, the target makes it and the GM decides the effect by reading the description. Buttons appear only when there is really something to roll.';
+
+  @override
+  String get unitFoot => 'foot';
+
+  @override
+  String get unitFeet => 'feet';
+
+  @override
+  String get unitMile => 'mile';
+
+  @override
+  String get unitMiles => 'miles';
+
+  @override
+  String get unitInch => 'inch';
+
+  @override
+  String get unitInches => 'inches';
+
+  @override
+  String get unitPound => 'pound';
+
+  @override
+  String get unitPounds => 'pounds';
+
+  @override
+  String unitSquareFeet(String n) {
+    return '$n square feet';
+  }
+
+  @override
+  String unitSquareSide(String n) {
+    return 'a $n-foot square';
+  }
+
+  @override
+  String unitRange(String a, String b) {
+    return '$a to $b';
+  }
+
+  @override
+  String compLinkHint(String name) {
+    return 'Open $name';
+  }
+
+  @override
+  String get faqQ75 => 'Why are some words in the texts underlined?';
+
+  @override
+  String get faqA75 => 'They are names of other compendium entries (spells, conditions, rules, items, feats, creatures): tap them to open their card. Common words, like \"light\" or \"shield\" in their everyday sense, are not linked.';
 }

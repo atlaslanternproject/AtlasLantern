@@ -8338,6 +8338,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That spell only calls for a saving throw or an attack roll, with no damage or healing: the card says which roll is needed, the target makes it and the GM decides the effect by reading the description. Buttons appear only when there is really something to roll.'**
   String get faqA74;
+
+  /// No description provided for @unitFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'foot'**
+  String get unitFoot;
+
+  /// No description provided for @unitFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'feet'**
+  String get unitFeet;
+
+  /// No description provided for @unitMile.
+  ///
+  /// In en, this message translates to:
+  /// **'mile'**
+  String get unitMile;
+
+  /// No description provided for @unitMiles.
+  ///
+  /// In en, this message translates to:
+  /// **'miles'**
+  String get unitMiles;
+
+  /// No description provided for @unitInch.
+  ///
+  /// In en, this message translates to:
+  /// **'inch'**
+  String get unitInch;
+
+  /// No description provided for @unitInches.
+  ///
+  /// In en, this message translates to:
+  /// **'inches'**
+  String get unitInches;
+
+  /// No description provided for @unitPound.
+  ///
+  /// In en, this message translates to:
+  /// **'pound'**
+  String get unitPound;
+
+  /// No description provided for @unitPounds.
+  ///
+  /// In en, this message translates to:
+  /// **'pounds'**
+  String get unitPounds;
+
+  /// No description provided for @unitSquareFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} square feet'**
+  String unitSquareFeet(String n);
+
+  /// No description provided for @unitSquareSide.
+  ///
+  /// In en, this message translates to:
+  /// **'a {n}-foot square'**
+  String unitSquareSide(String n);
+
+  /// No description provided for @unitRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} to {b}'**
+  String unitRange(String a, String b);
+
+  /// No description provided for @compLinkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}'**
+  String compLinkHint(String name);
+
+  /// No description provided for @faqQ75.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are some words in the texts underlined?'**
+  String get faqQ75;
+
+  /// No description provided for @faqA75.
+  ///
+  /// In en, this message translates to:
+  /// **'They are names of other compendium entries (spells, conditions, rules, items, feats, creatures): tap them to open their card. Common words, like \"light\" or \"shield\" in their everyday sense, are not linked.'**
+  String get faqA75;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
