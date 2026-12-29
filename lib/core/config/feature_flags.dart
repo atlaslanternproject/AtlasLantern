@@ -41,7 +41,9 @@ class FeatureFlags {
   /// Lista del gruppo e pacchetto privato del compendio (Questionario 9, 08/12/2026):
   /// true SOLO dopo l'ok del proprietario e la pubblicazione di regole Firestore e
   /// Storage + funzione groupMembers (docs/decisioni/DA-CONFERMARE.md n. 10).
-  static const bool groupListPublished = false;
+  /// 29/12/2026 (Pubblicazione C): regole Storage e funzioni pubblicate, file caricati → acceso.
+  /// Se qualcosa di privato si vede da ospite: rimettere false e ripubblicare il sito.
+  static const bool groupListPublished = true;
 
   /// Personaggi (F5.2, 22/12/2026): regole Firestore di players/{uid}/characters.
   /// true SOLO dopo l'ok del proprietario E `firebase deploy --only firestore:rules`.

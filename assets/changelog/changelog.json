@@ -2,6 +2,16 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.115.1",
+      "date": "2026-12-29",
+      "it": [
+        "Lista del gruppo attiva: il proprietario aggiunge le persone da Impostazioni > Sviluppatore > Lista del gruppo; chi è nella lista, dopo l'accesso, scarica il pacchetto privato con le sue immagini. Ospiti e altri account non vedono niente di privato."
+      ],
+      "en": [
+        "Group list active: the owner adds people from Settings > Developer > Group list; people on the list download the private pack with its pictures after signing in. Guests and other accounts see nothing private."
+      ]
+    },
+    {
       "version": "0.115.0",
       "date": "2026-12-29",
       "it": [
