@@ -2267,6 +2267,12 @@ Mockup: `04_taverna\crea-metodo` (approvato), `crea-classe` … `crea-riepilogo`
 7. **Personaggi pronti**: (A) solo scelte di regole, nome e storia li scrive il giocatore; (B) con nome e storia già scritti. **Consiglio A** (regola del roleplay: l'app non scrive storie al posto dei giocatori).
 8. **Scheda veloce**: (A) dopo la guidata, con gli stessi controlli; (B) prima. **Consiglio A**.
 
+*Decisioni di Yato (29/12/2026, prompt_pubblica_0103)*
+- Caratteristiche: **solo la serie standard** 15, 14, 13, 12, 10, 8 (REG026) più gli aumenti del background; nessuna scelta del metodo a schermo, una frase dice che in campagna il metodo lo sceglie il DM. **Niente** schermate crea-4d6 / crea-4d6-manuale; REG027, REG028 e `abilityMethod` restano come sono (qui `standard`).
+- Bozza solo sul dispositivo, con la frase che si perde cancellando i dati del browser. Partenza dal 1° livello. Del passo Classe solo i dati del compendio (niente frasi inventate).
+- Tutto dalle voci che si vedono in Biblioteca (`visibleCompendiumProvider`): niente elenchi, numeri o ID scritti a mano nelle schermate.
+- Casuale, Pronti e Scheda veloce dopo la guidata. Passi 8–10 (Aspetto, Dettagli, Riepilogo) non ancora: prima la proposta del campo `story` (`docs/decisioni/PROPOSTA-STORY.md`).
+
 *Tappe che consiglio dopo (una riga ciascuna)*
 - Scheda personaggio nuova (Esplorazione, Battaglia, Abilità, "Perché questo numero?", Magia con provenienza, Privilegi): dopo la creazione guidata, riusa le linguette e le righe chiuse di questa tappa.
 - PDF: dopo la scheda nuova; incantesimi in tabella con V/S/M, slot dei 9 livelli da aggiornare a matita (regola 11).
@@ -2294,5 +2300,24 @@ Foto: `..\risorse\verifica_mockup_1\` (tel/pc, scuro/chiaro: mappa con lente, ri
   2. Emulatore: 131/131 e Storage 17/17.
   3. **Regole Firestore dello schema 2 pubblicate** alle 09:49 UTC (ricontrollate: online = `firestore.rules`).
   4. **FERMO**: per provare con un personaggio di prova sul sito v0.98 serve un account; Claude non ne ha uno → lo chiede a Yato.
-  5–6. Il sito NON è pubblicato: è ancora alla v0.98. La build della v0.103.1 è pronta in `build/web`.
-- La Parte 3 (creazione guidata) non è iniziata: parte solo dopo che la Parte 2 è finita bene.
+  4. Risposta di Yato: "ok, l'oggetto resta" (prova sul sito v0.98 superata).
+  5. Prova fissa Lucien 8/8, **sito pubblicato** (solo Hosting): `version.json` = 0.103.1+144; controllo da ospite: Classi 12 voci, Warlock presente, nessun errore.
+  6. **DA FARE (Yato)**: sul sito nuovo, personaggio di prova → aggiungi una moneta → riapri: deve essere ancora lì.
+
+## Creazione guidata, passi 1–7 (29/12/2026) — branch `tappa-creazione-guidata` (NON pubblicato)
+Valutazione: esistevano schema 2, regole REG026/053/054/055/060/065–067 e i componenti comuni → nuova cartella `lib/features/creation/` (bozza, scelte dai dati, un file per passo) che riusa tutto identico; regole nuove solo dove mancavano, verificate sull'SRD 5.2.1.
+- v0.103.2: pacchetto privato, 3 difetti corretti con un test ciascuno (`validatePack` con i codici noti; `build_compendium --private` conosce i codici SRD; `versions` solo dei pacchetti pubblici).
+- v0.104.0 "Crea personaggio" (4 modi, solo in modalità sviluppatore) e passo Classe · v0.105.0 Background · v0.106.0 Specie · v0.107.0 Lingue (regola nuova **REG068**, SRD p. 20) e **REG069** libro degli incantesimi (p. 78) · v0.108.0 Caratteristiche (solo serie standard) · v0.109.0 Equipaggiamento (regola nuova **REG070**, p. 20) · v0.110.0 Incantesimi + FAQ 68 · v0.110.1 nomi delle caselle interi e barra dei passi che segue il passo aperto.
+- Prove con un finto pacchetto privato (classe, sottoclasse, background, specie, incantesimo): si vedono solo nel gruppo. 988 test, analyze pulito.
+- Foto: `..\risorse\verifica_mockup_2\crea_*.png` (telefono e computer, scuro e chiaro, i 7 passi; fatte con lo strumento di prova, perché da ospite la creazione non si apre).
+- Rimandati: scelte interne dei talenti (Iniziato alla magia, talento dell'Umano), scelte dei privilegi del 1° livello, strumenti della classe (Bardo, Monaco: lo strumento del Monaco oggi si sceglie solo nell'equipaggiamento), tiro d12 delle lingue, libro degli incantesimi per classi private (REG069 vale solo per la lista del Mago), nomi delle opzioni di specie private (testo generico).
+
+*Prove da fare (Yato, con la modalità sviluppatore, quando il branch sarà pubblicato)*
+1. Personaggi → "Crea personaggio" → "Ti guido io": barra dei 10 passi, 8–10 "in arrivo".
+2. Classe Mago → riquadro con dati, sottoclassi e "Scopri di più"; scegli 2 abilità → Avanti si accende.
+3. Background Soldato: scegli il gioco, poi "+2 e +1".
+4. Specie Elfo: lignaggio, caratteristica degli incantesimi, abilità.
+5. Lingue: Comune già segnato + 2.
+6. Caratteristiche: tocca e assegna, un numero già usato si scambia; vedi "15 + 2 dal background".
+7. Equipaggiamento: Chierico A → scegli il simbolo sacro.
+8. Incantesimi del Mago: 3 trucchetti, 6 nel libro, 4 preparati dal libro. Chiudi e riapri: la bozza c'è ancora.
