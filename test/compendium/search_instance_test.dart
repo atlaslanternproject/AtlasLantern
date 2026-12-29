@@ -67,8 +67,9 @@ void main() {
     // 24/12/2026: approvati anche 17 talenti, 4 background e REG051-055 → 691.
     // 24/12/2026 (v0.92.1): approvati anche 80 dati di tiro, 9 specie e REG056-064 → 789;
     // 26/12/2026 (v0.98): 12 classi, 12 sottoclassi e REG065-067 → 816.
+    // 29/12/2026 (v0.111): REG071-140 tranne 7 da confermare (63 regole) → 879.
     // Le voci nuove resteranno bozze finché non le approva nella revisione.
-    expect(data.visible(includeDrafts: false).length, 816);
+    expect(data.visible(includeDrafts: false).length, 879);
     expect(data.visible(includeDrafts: true).length, _allEntries());
     expect(_allEntries(), greaterThan(433));
   });

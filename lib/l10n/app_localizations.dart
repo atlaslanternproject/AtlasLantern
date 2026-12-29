@@ -7774,6 +7774,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It\'s the guided creation, still in preview: turn it on with developer mode. It takes you step by step (class, background, species, languages, ability scores, equipment, spells) using only the entries you see in the Library. The draft stays only on this device: clearing the browser data loses it. Saving the character will come with the Summary.'**
   String get faqA68;
+
+  /// No description provided for @compRuleTextOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'No calculation'**
+  String get compRuleTextOnly;
+
+  /// No description provided for @faqQ69.
+  ///
+  /// In en, this message translates to:
+  /// **'What does \"No calculation\" mean on a rule?'**
+  String get faqQ69;
+
+  /// No description provided for @faqA69.
+  ///
+  /// In en, this message translates to:
+  /// **'Some rules only explain what happens at the table (for example Alignment or Teleportation): there\'s no number to compute, so the app shows the text and the reason. Rules with a number (DCs, damage, distances) have a tested calculation the app will use on the sheet and in rolls. The GM always has the final word.'**
+  String get faqA69;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

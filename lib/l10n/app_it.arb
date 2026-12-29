@@ -1292,5 +1292,8 @@
   "creationSpellsShort": "Nella Biblioteca ci sono {count} voci per questa scelta, ne servono {needed}: chiedi al DM come completarla.",
   "creationSpellHint": "Tocca un incantesimo per sceglierlo o toglierlo: la sua scheda breve compare nel riquadro.",
   "faqQ68": "Cos'è \"Ti guido io\" e dove trovo il personaggio che sto creando?",
-  "faqA68": "È la creazione guidata, ancora in prova: si accende con la modalità sviluppatore. Ti accompagna passo per passo (classe, background, specie, lingue, caratteristiche, equipaggiamento, incantesimi) usando solo le voci che vedi in Biblioteca. La bozza resta solo su questo dispositivo: se cancelli i dati del browser si perde. Il salvataggio del personaggio arriverà con il Riepilogo."
+  "faqA68": "È la creazione guidata, ancora in prova: si accende con la modalità sviluppatore. Ti accompagna passo per passo (classe, background, specie, lingue, caratteristiche, equipaggiamento, incantesimi) usando solo le voci che vedi in Biblioteca. La bozza resta solo su questo dispositivo: se cancelli i dati del browser si perde. Il salvataggio del personaggio arriverà con il Riepilogo.",
+  "compRuleTextOnly": "Senza calcolo",
+  "faqQ69": "Cosa vuol dire \"Senza calcolo\" in una regola?",
+  "faqA69": "Alcune regole spiegano solo cosa succede al tavolo (per esempio Allineamento o Teletrasporto): non c'è un numero da calcolare, quindi l'app mostra il testo e il motivo. Le regole con un numero (CD, danni, distanze) hanno invece un calcolo provato che l'app userà nella scheda e nei tiri. Il DM ha sempre l'ultima parola."
 }

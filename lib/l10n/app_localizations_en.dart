@@ -4914,4 +4914,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA68 => 'It\'s the guided creation, still in preview: turn it on with developer mode. It takes you step by step (class, background, species, languages, ability scores, equipment, spells) using only the entries you see in the Library. The draft stays only on this device: clearing the browser data loses it. Saving the character will come with the Summary.';
+
+  @override
+  String get compRuleTextOnly => 'No calculation';
+
+  @override
+  String get faqQ69 => 'What does \"No calculation\" mean on a rule?';
+
+  @override
+  String get faqA69 => 'Some rules only explain what happens at the table (for example Alignment or Teleportation): there\'s no number to compute, so the app shows the text and the reason. Rules with a number (DCs, damage, distances) have a tested calculation the app will use on the sheet and in rolls. The GM always has the final word.';
 }

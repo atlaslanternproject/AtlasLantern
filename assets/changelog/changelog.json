@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.111.0",
+      "date": "2026-12-29",
+      "it": [
+        "Biblioteca > Regole: 70 regole nuove dall'SRD 5.2.1 (azioni, combattimento, movimento, vista e sensi, pericoli, incantesimi, personaggio, mondo), ognuna con esempio e pagina. Quelle con un calcolo hanno la loro funzione provata; le altre sono segnate \"Senza calcolo\" con il motivo.",
+        "Ogni regola ha l'icona del suo argomento."
+      ],
+      "en": [
+        "Library > Rules: 70 new rules from SRD 5.2.1 (actions, combat, movement, vision and senses, hazards, spells, character, world), each with an example and page. Those with a calculation have their own tested function; the others are marked \"No calculation\" with the reason.",
+        "Each rule shows its topic's icon."
+      ]
+    },
+    {
       "version": "0.110.1",
       "date": "2026-12-29",
       "it": [

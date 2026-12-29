@@ -43,7 +43,10 @@ List<(String, String)> entryFacts(AppLocalizations l10n, CompendiumEntry e, Atla
       return [
         (l10n.compRuleSource, l10n.compRuleSourcePage((d['page'] as num?)?.toInt() ?? 0)),
         (l10n.compRuleFolder, '${d['folder']}'),
-        (l10n.compRuleTest, '${d['test']}'),
+        if (d['calc'] == false)
+          (l10n.compRuleTextOnly, '${(d['reason'] as Map?)?[l10n.localeName] ?? (d['reason'] as Map?)?['en'] ?? ''}')
+        else
+          (l10n.compRuleTest, '${d['test']}'),
       ];
     case 'item':
       return isPack(e) ? packFacts(l10n, e, formats, names) : itemFacts(l10n, e, formats);

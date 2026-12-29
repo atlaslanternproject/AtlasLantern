@@ -1,6 +1,7 @@
 // Icona di una voce del compendio (08/12/2026): UNICO posto che sceglie l'icona.
 // Il nome del file è l'ID della voce: incantesimi → SpellIcon (assets/icons/spells),
-// tipi di danno → DamageSymbol (simbolo colorato, F1 09/12/2026), regole REG → libro,
+// tipi di danno → DamageSymbol (simbolo colorato, F1 09/12/2026), regole REG → icona del loro
+// argomento (data.icon, RGT…; mappa_icone.json di Yato, 29/12/2026; senza: CAT002 Regole),
 // dati di tiro SAZ → icona dell'incantesimo collegato,
 // lingue LNG001–019 → un'icona sola LNG000 (approvata il 23/12/2026; è solo un'immagine,
 // non una voce), sottoclassi SCL → la LORO icona (SCL001… dal 26/12/2026), tutto il resto (condizioni CND, oggetti, armi...) → ItemIcon (assets/models/items).
@@ -15,6 +16,9 @@ import '../domain/compendium_entry.dart';
 /// Icona unica di tutte le lingue (assets/models/items/LNG000.png e la versione chiara).
 const String languageIconId = 'LNG000';
 
+/// Icona del riquadro Regole, per una regola senza argomento.
+const String ruleFallbackIcon = 'CAT002';
+
 class EntryIcon extends StatelessWidget {
   const EntryIcon({super.key, required this.entry, this.size = 48, this.semanticLabel});
 
@@ -27,8 +31,8 @@ class EntryIcon extends StatelessWidget {
         'spell' => SpellIcon(spellId: entry.id, size: size, semanticLabel: semanticLabel),
         // Dati di tiro (24/12/2026): l'icona del loro incantesimo, niente file nuovi.
         'spell_action' => SpellIcon(spellId: '${entry.data['spell']}', size: size, semanticLabel: semanticLabel),
-        // Regole del motore (F2): un'icona sola, niente file per ognuna.
-        'rule' => Icon(Icons.menu_book, size: size * 0.8, semanticLabel: semanticLabel),
+        // Regole (29/12/2026): l'icona del loro argomento (RGT001–RGT011), non una per regola.
+        'rule' => ItemIcon(itemId: '${entry.data['icon'] ?? ruleFallbackIcon}', size: size, semanticLabel: semanticLabel),
         'damage_type' => DamageSymbol(code: '${entry.data['code']}', size: size, semanticLabel: semanticLabel),
         'language' => ItemIcon(itemId: languageIconId, size: size, semanticLabel: semanticLabel),
         _ => ItemIcon(itemId: entry.id, size: size, semanticLabel: semanticLabel),

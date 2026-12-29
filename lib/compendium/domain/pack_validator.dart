@@ -68,7 +68,8 @@ const Map<String, List<String>> requiredData = {
   'skill': ['code', 'ability'],
   'damage_type': ['code'],
   'coin': ['code', 'valueCp'],
-  'rule': ['folder', 'file', 'page', 'test'],
+  // Regole: con un calcolo anche file e test (controllo sotto); senza calcolo calc: false + reason.
+  'rule': ['folder', 'page', 'icon'],
   'item': ['category', 'priceCp', 'weightLb'],
   'tool': ['category', 'toolKind', 'ability', 'utilizeDc', 'priceCp', 'weightLb'],
   'weapon': ['category', 'weaponCategory', 'attackKind', 'damage', 'properties', 'mastery', 'priceCp', 'weightLb'],
@@ -132,6 +133,16 @@ List<String> validatePack(CompendiumPack p, {required bool public, Set<String> k
     }
     for (final f in requiredData[e.type]!) {
       if (!e.data.containsKey(f)) problems.add(bad('manca data.$f'));
+    }
+    if (e.type == 'rule') {
+      if (e.data['calc'] == false) {
+        final r = e.data['reason'];
+        if (r is! Map || (r['it'] ?? '') == '' || (r['en'] ?? '') == '') problems.add(bad('regola senza calcolo: manca reason {it, en}'));
+      } else {
+        for (final f in const ['file', 'test']) {
+          if (!e.data.containsKey(f)) problems.add(bad('manca data.$f'));
+        }
+      }
     }
     if (e.type == spellActionType) {
       for (final why in spellActionProblems(e.data)) {

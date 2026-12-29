@@ -4922,4 +4922,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA68 => 'È la creazione guidata, ancora in prova: si accende con la modalità sviluppatore. Ti accompagna passo per passo (classe, background, specie, lingue, caratteristiche, equipaggiamento, incantesimi) usando solo le voci che vedi in Biblioteca. La bozza resta solo su questo dispositivo: se cancelli i dati del browser si perde. Il salvataggio del personaggio arriverà con il Riepilogo.';
+
+  @override
+  String get compRuleTextOnly => 'Senza calcolo';
+
+  @override
+  String get faqQ69 => 'Cosa vuol dire \"Senza calcolo\" in una regola?';
+
+  @override
+  String get faqA69 => 'Alcune regole spiegano solo cosa succede al tavolo (per esempio Allineamento o Teletrasporto): non c\'è un numero da calcolare, quindi l\'app mostra il testo e il motivo. Le regole con un numero (CD, danni, distanze) hanno invece un calcolo provato che l\'app userà nella scheda e nei tiri. Il DM ha sempre l\'ultima parola.';
 }

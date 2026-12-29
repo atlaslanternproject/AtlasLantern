@@ -847,3 +847,13 @@ Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice 
 7. **Scheda**: le 6 caratteristiche sono i punteggi di partenza; i bonus di background e talenti si sommeranno quando arriva la creazione guidata. Dal pulsante "Modifica" si cambia ancora solo la Forza (modulo approvato, non toccato).
 8. **Test vecchio aggiornato**: "le specie non sono collegate ai personaggi" ora dice "sono nel personaggio solo come dati"; tre test della scheda ora scorrono fino al carico e ai riposi, che stanno più in basso.
 9. **FAQ 65** nuova (perché le altre caratteristiche sono 10).
+
+### 52. Compendio al 100%, Parte 1: regole nuove REG071–REG140 (29/12/2026, branch `tappa-compendio-100`) — DA CONFERMARE
+Testi scritti dall'SRD 5.2.1 (inglese) con l'italiano del glossario SRD; misure in metri in italiano, in piedi in inglese.
+1. **Regole senza calcolo** (`calc: false` + motivo, niente file né test): 071, 073–075, 078–082, 084, 089, 102, 104, 109–112, 122, 124, 128, 129, 131–133, 135, 139. Il controllo del pacchetto chiede il motivo in IT ed EN.
+2. **Trovate fuori dall'elenco, restano "da approvare"**: REG106 Velocità speciali (p. 188), REG124 Combinare gli effetti degli incantesimi (p. 106), REG137 Interagire con gli oggetti (p. 11), REG138 Attaccanti e bersagli non visti (p. 14), REG139 Al giorno (p. 186), REG140 Identificare un incantesimo in corso (p. 106).
+3. **REG127 Multiclasse resta "da approvare"**: l'SRD 5.2.1 conta solo incantatori pieni (Bardo, Chierico, Druido, Mago, Stregone) e mezzi (Paladino, Ranger). Le sottoclassi a un terzo (private) non sono contate: serve una tua decisione.
+4. **REG133 Interazioni sociali**: solo testo; il calcolo della prova resta nell'azione Influenza (REG077), per non avere due regole uguali. Il testo dice che l'app non suggerisce mai cosa dire.
+5. **REG126**: il testo riporta anche gli oggetti magici della tabella "Starting Equipment at Higher Levels" (guida del DM); gli oggetti magici non sono nel compendio.
+6. **REG136 temperature**: 0 °F e 100 °F scritti come −18 °C e 38 °C (arrotondati); 10.000 piedi = 3.000 m; ghiaccio sottile "3d10 × 4,5 kg circa".
+7. **Differenze dal 2014** notate (solo dove sicuro): un solo slot per turno (prima: regola dell'azione bonus), Influenza con CD minima 15 o Intelligenza, Nascondersi CD 15 fissa, Sanguinante come termine di regola, Colpo senz'armi con afferrare/spingere.

@@ -2321,3 +2321,9 @@ Valutazione: esistevano schema 2, regole REG026/053/054/055/060/065–067 e i co
 6. Caratteristiche: tocca e assegna, un numero già usato si scambia; vedi "15 + 2 dal background".
 7. Equipaggiamento: Chierico A → scegli il simbolo sacro.
 8. Incantesimi del Mago: 3 trucchetti, 6 nel libro, 4 preparati dal libro. Chiudi e riapri: la bozza c'è ancora.
+
+## Compendio al 100% (29/12/2026) — branch `tappa-compendio-100` (da `tappa-creazione-guidata` v0.110.1) — IN CORSO
+Istruzioni: `..\risorse\prompt_compendio_100_2026-12-29.md` (parti 0–9, modalità notte). Per riprendere: "continua".
+Valutazione: le regole esistono come voci `rule` + file in `lib/rules/` → stesso schema (un file per regola, catalogo, test); nuovo solo il caso "regola senza calcolo" (`calc: false` + `reason`, controllato da `pack_validator.dart`); icone per argomento (RGT001–011) in `data.icon`.
+- Parte 0: fatta (file presenti, branch creato).
+- Parte 1 (regole): fatte Azioni REG071–082, Combattimento REG083–096, Movimento REG097–106. Restano: Vista e sensi 107–112, Pericoli 113–117, Incantesimi 118–124, Personaggio 125–132, Mondo 133–136, extra 137–140. Icone copiate da `..\risorse\icone_compendio\` (+ chiare).
