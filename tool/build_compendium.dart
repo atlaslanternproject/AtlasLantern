@@ -58,7 +58,11 @@ Future<void> main(List<String> args) async {
         : null;
     packs.add(buildPack(source, previous, reviews, file: file));
   }
-  final known = {for (final p in packs) ...p.pack.entries.map((e) => e.id)};
+  // Il privato può citare voci SRD (29/12/2026): si aggiungono gli ID dei pacchetti pubblici.
+  final known = {
+    for (final p in packs) ...p.pack.entries.map((e) => e.id),
+    if (isPrivate) ...publicIds(Directory(_outDir)),
+  };
   final problems = [
     for (final p in packs) ...validatePack(p.pack, public: !isPrivate, knownIds: known),
   ];
@@ -107,3 +111,10 @@ bool _insideRepo(String path) {
       .toLowerCase();
   return target.startsWith('$repo/') || '$target/'.startsWith('$repo/');
 }
+
+/// ID delle voci dei pacchetti pubblici già costruiti in [dir] (assets/compendium/*_srd.json):
+/// il pacchetto privato può citarli (un background privato verso talenti e abilità SRD).
+Set<String> publicIds(Directory dir) => {
+      for (final f in dir.listSync().whereType<File>().where((f) => f.path.endsWith('_srd.json')))
+        ...CompendiumPack.fromJson(jsonDecode(f.readAsStringSync()) as Map<String, Object?>).entries.map((e) => e.id),
+    };

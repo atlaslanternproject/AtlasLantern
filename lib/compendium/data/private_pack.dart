@@ -7,6 +7,8 @@
 // - Chi esce dalla lista perde anche la copia sul dispositivo.
 // - Ospite (nessun accesso, 22/12/2026): forgetPrivatePacks cancella la copia rimasta
 //   (uscita interrotta, sessione scaduta) prima di caricare il compendio.
+// - Collegamenti (29/12/2026): una voce privata può citare voci SRD ([knownIds]) e voci di
+//   altri pacchetti privati (scaricati ora o già salvati): prima si scarica tutto, poi si controlla.
 // Spento finché FeatureFlags.groupListPublished è false (regole non pubblicate).
 import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -57,10 +59,13 @@ Future<int> forgetPrivatePacks(PackStore store) async {
 }
 
 class PrivatePackSync {
-  PrivatePackSync({required this.store, required this.source});
+  PrivatePackSync({required this.store, required this.source, this.knownIds = const {}});
 
   final PackStore store;
   final PrivateSource source;
+
+  /// ID delle voci pubbliche (SRD) che le voci private possono citare.
+  final Set<String> knownIds;
 
   Future<UpdateResult> check(String uid, {DateTime? now}) async {
     final at = now ?? DateTime.now();
@@ -76,7 +81,7 @@ class PrivatePackSync {
       }
       final manifest = jsonDecode(utf8.decode(await source.download('manifest.json'))) as Map;
       await store.setLastCheck(at, scope: 'privato');
-      var updated = false;
+      final fresh = <String, (String, CompendiumPack)>{};
       for (final MapEntry(:key, :value) in (manifest['packs'] as Map).entries) {
         final info = value as Map;
         final name = '$privatePackPrefix$key';
@@ -87,7 +92,20 @@ class PrivatePackSync {
         if (sha256.convert(bytes).toString() != info['sha256']) continue;
         final text = utf8.decode(bytes);
         final pack = CompendiumPack.fromJson(jsonDecode(text) as Map<String, Object?>);
-        if (pack.source != EntrySource.privato || validatePack(pack, public: false).isNotEmpty) continue;
+        if (pack.source == EntrySource.privato) fresh[name] = (text, pack);
+      }
+      // Tutte le voci che si possono citare: SRD + private nuove + private già salvate.
+      final known = {...knownIds, for (final (_, p) in fresh.values) ...p.entries.map((e) => e.id)};
+      for (final n in await store.names()) {
+        if (!n.startsWith(privatePackPrefix) || fresh.containsKey(n)) continue;
+        try {
+          final saved = CompendiumPack.fromJson(jsonDecode((await store.read(n)) ?? '') as Map<String, Object?>);
+          known.addAll(saved.entries.map((e) => e.id));
+        } catch (_) {} // copia rovinata: si ignora
+      }
+      var updated = false;
+      for (final MapEntry(key: name, value: (text, pack)) in fresh.entries) {
+        if (validatePack(pack, public: false, knownIds: known).isNotEmpty) continue;
         await store.write(name, text);
         updated = true;
       }

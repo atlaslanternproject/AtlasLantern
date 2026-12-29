@@ -43,7 +43,11 @@ final compendiumProvider = FutureProvider<CompendiumData>((ref) async {
     PackUpdater(store: store, fetch: _fetch).check(data.versions);
   }
   if (FeatureFlags.groupListPublished && uid != null) {
-    PrivatePackSync(store: store, source: FirebasePrivateSource()).check(uid);
+    PrivatePackSync(
+      store: store,
+      source: FirebasePrivateSource(),
+      knownIds: {for (final p in data.packs) if (p.source != EntrySource.privato) ...p.entries.map((e) => e.id)},
+    ).check(uid);
   }
   return data;
 });

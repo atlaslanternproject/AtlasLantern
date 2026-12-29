@@ -42,8 +42,9 @@ class CompendiumData {
   final List<CompendiumPack> packs;
   final Map<String, CompendiumEntry> byId;
 
-  /// Versione in uso di ogni pacchetto (per gli aggiornamenti).
-  Map<String, int> get versions => {for (final p in packs) p.pack: p.version};
+  /// Versione in uso di ogni pacchetto PUBBLICO (per gli aggiornamenti del sito). I privati
+  /// hanno lo stesso nome ("feats") ma versioni loro: non devono prendere il posto dei pubblici.
+  Map<String, int> get versions => {for (final p in packs) if (p.source != EntrySource.privato) p.pack: p.version};
 
   /// Voci visibili: solo le approvate, oppure anche le bozze (modalità sviluppatore).
   List<CompendiumEntry> visible({required bool includeDrafts}) => [
