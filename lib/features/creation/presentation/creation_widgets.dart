@@ -32,9 +32,22 @@ class CreationPickGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scale = MediaQuery.textScalerOf(context).scale(1);
+    final lang = Localizations.localeOf(context).languageCode;
+    // La casella deve contenere la parola più lunga dei nomi: così nessuna parola si spezza a metà
+    // (es. "Prestidigitazione"); se non ci sta, meno colonne.
+    final style = DefaultTextStyle.of(context).style.merge(AtlasText.body.copyWith(fontWeight: FontWeight.bold));
+    var longest = 0.0;
+    for (final e in entries) {
+      for (final w in e.displayName(lang).split(RegExp(r"\s+"))) {
+        final tp = TextPainter(text: TextSpan(text: w, style: style), textScaler: MediaQuery.textScalerOf(context), textDirection: TextDirection.ltr, maxLines: 1)..layout();
+        if (tp.width > longest) longest = tp.width;
+        tp.dispose();
+      }
+    }
     return LayoutBuilder(builder: (context, c) {
       const gap = AtlasSpacing.sm;
-      final columns = ((c.maxWidth + gap) / (_tileMin * scale.clamp(1, 1.6) + gap)).floor().clamp(1, maxColumns);
+      final tile = [_tileMin * scale.clamp(1, 1.6), longest + AtlasSpacing.xs * 2 + 4].reduce((a, b) => a > b ? a : b);
+      final columns = ((c.maxWidth + gap) / (tile + gap)).floor().clamp(1, maxColumns);
       final width = (c.maxWidth - gap * (columns - 1)) / columns;
       return Wrap(spacing: gap, runSpacing: gap, children: [
         for (final e in entries)
