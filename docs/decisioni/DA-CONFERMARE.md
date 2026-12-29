@@ -935,3 +935,15 @@ Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (
 4. **"Cambiato rispetto al 2014"**: la riga esiste già nella carta (`data.changed2014`), ma **nessuna voce** la ha. Non ne ho aggiunte: il testo del 2014 non è nel repository, quindi nessuna differenza è "sicura". DA VERIFICARE con Yato quali voci (es. condizioni e incantesimi cambiati nel 2024).
 5. **Note personali**: solo la proposta (`docs/decisioni/PROPOSTA-NOTE-PERSONALI.md`), servono regole Firestore nuove.
 6. **Dati degli incantesimi in inglese**: nel riquadro DATI (e quindi anche nel Confronto) la Durata e i materiali delle Componenti degli incantesimi pubblici escono in inglese ("Instantaneous", "a ball of bat guano and sulfur"). Era già così nella carta: non l'ho cambiato. Proposta: usare l'intestazione italiana anche per le voci pubbliche, come per le private (`headerIt`, `materialIt`).
+
+### 60. Compendio al 100%, Parte 9: pagina "Cosa manca" (29/12/2026, v0.119.0) — DA CONFERMARE
+1. **Pagina** in Impostazioni > Sviluppatore > Cosa manca: per ogni capitolo (riquadri della Biblioteca + Sottoclassi + Tira dalla carta) il numero di voci complete, quante mancano per ciascuna delle sei condizioni e l'elenco delle voci. Sotto: regole che nessuna schermata usa e, a parte, le regole senza inglese.
+2. **Come conta** (`lib/compendium/domain/completeness.dart`), scelte da confermare:
+   - *Testo*: armi, armature, mostri e dati di tiro sono schede fatte solo di dati (niente paragrafo); un termine del glossario con il rimando (`data.ref`) usa il testo della voce richiamata.
+   - *Dati*: almeno un campo oltre all'icona; i termini del glossario non ne hanno bisogno (sono definizioni).
+   - *Icona*: file scuro **e** chiaro (o immagine privata), mai la riserva.
+   - *Collegamenti*: ogni nome che il testo cita, con lo stesso calcolo dello strumento (`link_words.dart`, spostato senza cambiarlo); una voce pubblica conta solo i nomi pubblici.
+   - *Ricerca e filtri*: nome italiano e una categoria della Biblioteca (le sottoclassi si trovano con la ricerca).
+3. **Regole senza schermata**: `tool/rules_usage.dart` legge i nomi pubblici di ogni file `regNNN_*.dart` e li cerca nel resto di `lib/` (fuori da regole e traduzioni, senza i commenti); file `assets/compendium/checks/rules_usage.json`, controllato da un test. Oggi **84 su 118** non hanno ancora una schermata: si collegano con la scheda, non ora.
+4. **Privato** (fuori dal repository): con lo stesso strumento (`fill_links.dart --private`) aggiunti **158 collegamenti a 87 voci private** (solo il campo `links`, copia dei sorgenti in `risorse/backup_sorgenti_privati_2026-12-29/`); collegate le icone di gruppo CRT alle **12 creature private** dalla `mappa_icone.json`. Pacchetto privato ricostruito e provato (474 aperture senza errori).
+5. **Numeri di oggi** (pubblico + privato): testo, dati, icone, collegamenti e ricerca al 100% in ogni capitolo. Restano solo le approvazioni: 11 regole, 2 termini del glossario, 17 dati di tiro pubblici e 33 privati (motivi nei punti 52, 53, 57).

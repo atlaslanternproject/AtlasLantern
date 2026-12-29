@@ -50,5 +50,6 @@ class AppRoutes {
   // Prova icone e contrasti (modalità sviluppatore, 08/12/2026 sera).
   static const String devContrast = '/settings/developer/contrast';
   static const String devMascot = '/settings/developer/mascot';
+  static const String devMissing = '/settings/developer/missing';
   static const String permissionsSettings = '/settings/permissions';
 }

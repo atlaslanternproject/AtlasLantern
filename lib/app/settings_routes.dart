@@ -13,6 +13,7 @@ import '../features/settings/presentation/pages/data_privacy_settings_page.dart'
 import '../features/settings/presentation/pages/dev_contrast_page.dart';
 import '../features/settings/presentation/pages/dev_mascot_page.dart';
 import '../features/settings/presentation/pages/developer_page.dart';
+import '../compendium/presentation/review/missing_page.dart';
 import '../features/settings/presentation/pages/faq_page.dart';
 import '../features/settings/presentation/pages/gameplay_settings_page.dart';
 import '../features/settings/presentation/pages/information_settings_page.dart';
@@ -94,6 +95,10 @@ final List<GoRoute> settingsRoutes = [
   GoRoute(
     path: AppRoutes.devMascot,
     builder: (context, state) => const DevMascotPage(),
+  ),
+  GoRoute(
+    path: AppRoutes.devMissing,
+    builder: (context, state) => const MissingPage(),
   ),
   GoRoute(
     path: AppRoutes.groupList,

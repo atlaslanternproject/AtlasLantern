@@ -101,6 +101,13 @@ class DeveloperPage extends ConsumerWidget {
           subtitle: l10n.devCompendiumReviewSubtitle,
           onTap: () => context.push(AppRoutes.compendiumReview),
         ),
+        // Cosa manca (29/12/2026, Parte 9): le sei condizioni del 100% per capitolo.
+        AtlasSettingsCard(
+          iconAsset: AtlasIcons.devMissing,
+          title: l10n.devMissing,
+          subtitle: l10n.devMissingSubtitle,
+          onTap: () => context.push(AppRoutes.devMissing),
+        ),
         // Lista del gruppo (08/12/2026): spenta finché regole e funzione non sono pubblicate.
         AtlasSettingsCard(
           iconAsset: AtlasIcons.devGroup,

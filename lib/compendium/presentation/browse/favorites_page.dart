@@ -10,6 +10,7 @@ import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
+import '../../../core/widgets/icons/atlas_icon.dart';
 import '../../../core/widgets/layout/atlas_fixed_header_page.dart';
 import '../../../core/widgets/layout/atlas_page_inset.dart';
 import '../../domain/compendium_entry.dart';
@@ -61,7 +62,16 @@ class FavoritesPage extends ConsumerWidget {
           else
             SliverPadding(padding: pad, sliver: grid('favorites', stars)),
           if (recent.isNotEmpty) ...[
-            SliverPadding(padding: pad, sliver: SliverToBoxAdapter(child: Text(l10n.compRecent, style: title))),
+            SliverPadding(
+              padding: pad,
+              sliver: SliverToBoxAdapter(
+                child: Row(children: [
+                  AtlasIcon(AtlasIcons.setRecent, color: context.atlas.primary, size: 24),
+                  const SizedBox(width: AtlasSpacing.sm),
+                  Expanded(child: Text(l10n.compRecent, style: title)),
+                ]),
+              ),
+            ),
             SliverPadding(padding: pad, sliver: grid('recent', recent)),
           ],
         ]);

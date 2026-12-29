@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.119.0",
+      "date": "2026-12-29",
+      "it": [
+        "Modalità sviluppatore: nuova pagina \"Cosa manca\", che conta da sola per ogni capitolo del compendio testo, dati, icona, collegamenti, ricerca e approvazione, con l'elenco delle voci.",
+        "Nella stessa pagina: le regole che nessuna schermata usa ancora e, a parte, quelle senza testo inglese.",
+        "Biblioteca: icone approvate per Confronta, Preferiti e Aperti di recente."
+      ],
+      "en": [
+        "Developer mode: new \"What's missing\" page, which counts by itself for every compendium chapter text, data, icon, links, search and approval, with the list of entries.",
+        "On the same page: the rules no screen uses yet and, apart, those without English text.",
+        "Library: approved icons for Compare, Favourites and Recently opened."
+      ]
+    },
+    {
       "version": "0.118.0",
       "date": "2026-12-29",
       "it": [

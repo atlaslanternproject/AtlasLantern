@@ -16,6 +16,7 @@ import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
 import '../../../core/widgets/feedback/coming_soon.dart';
+import '../../../core/widgets/icons/atlas_icon.dart';
 import '../../domain/compendium_entry.dart';
 import '../../domain/item_price.dart';
 import '../../providers/compendium_choices_providers.dart';
@@ -115,7 +116,7 @@ class EntryViewerActions extends ConsumerWidget {
           child: OutlinedButton.icon(
             key: const Key('viewer-compare'),
             onPressed: () => showComparePicker(context, entry),
-            icon: const Icon(Icons.compare_arrows),
+            icon: AtlasIcon(AtlasIcons.setCompare, color: p.primary, size: 24),
             label: Text(l10n.compCompare),
             style: outlined,
           ),

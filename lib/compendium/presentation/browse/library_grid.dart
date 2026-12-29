@@ -19,6 +19,7 @@ import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
 import '../../../core/widgets/cards/atlas_card.dart';
+import '../../../core/widgets/icons/atlas_icon.dart';
 import '../../../core/widgets/layout/atlas_page_inset.dart';
 import '../../../features/auth/providers/guest_provider.dart';
 import '../../domain/compendium_browse.dart';
@@ -118,7 +119,7 @@ class LibraryGrid extends ConsumerWidget {
                 child: OutlinedButton.icon(
                   key: const Key('library-favorites'),
                   onPressed: () => context.push(AppRoutes.compendiumFavorites),
-                  icon: Icon(Icons.star, color: p.gold),
+                  icon: AtlasIcon(AtlasIcons.setFavorites, color: p.gold, size: 24),
                   label: Text(l10n.compFavoritesOpen),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(AtlasLayout.minTouchTarget, AtlasLayout.minTouchTarget),

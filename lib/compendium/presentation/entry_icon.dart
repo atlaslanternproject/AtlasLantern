@@ -13,13 +13,9 @@ import '../../core/widgets/icons/damage_symbol.dart';
 import '../../core/widgets/icons/item_icon.dart';
 import '../../core/widgets/icons/spell_icon.dart';
 import '../domain/compendium_entry.dart';
-import '../domain/glossary.dart' show glossaryIcon;
+import '../domain/entry_icon_ref.dart';
 
-/// Icona unica di tutte le lingue (assets/models/items/LNG000.png e la versione chiara).
-const String languageIconId = 'LNG000';
-
-/// Icona del riquadro Regole, per una regola senza argomento.
-const String ruleFallbackIcon = 'CAT002';
+export '../domain/entry_icon_ref.dart' show languageIconId, ruleFallbackIcon;
 
 class EntryIcon extends StatelessWidget {
   const EntryIcon({super.key, required this.entry, this.size = 48, this.semanticLabel});
@@ -29,23 +25,13 @@ class EntryIcon extends StatelessWidget {
   final String? semanticLabel;
 
   @override
-  Widget build(BuildContext context) => switch (entry.type) {
-        'spell' => SpellIcon(spellId: entry.id, size: size, semanticLabel: semanticLabel),
-        // Dati di tiro (24/12/2026): l'icona del loro incantesimo, niente file nuovi.
-        'spell_action' => SpellIcon(spellId: '${entry.data['spell']}', size: size, semanticLabel: semanticLabel),
-        // Regole (29/12/2026): l'icona del loro argomento (RGT001–RGT011), non una per regola.
-        'rule' => ItemIcon(itemId: '${entry.data['icon'] ?? ruleFallbackIcon}', size: size, semanticLabel: semanticLabel),
-        'damage_type' => DamageSymbol(code: '${entry.data['code']}', size: size, semanticLabel: semanticLabel),
-        'language' => ItemIcon(itemId: languageIconId, size: size, semanticLabel: semanticLabel),
-        // Glossario (29/12/2026): l'icona della voce richiamata (data.icon), altrimenti CAT004.
-        'glossary' => ItemIcon(itemId: '${entry.data['icon'] ?? glossaryIcon}', size: size, semanticLabel: semanticLabel),
-        // Piani (29/12/2026, solo pacchetto privato): la loro icona; la voce generale usa CAT005.
-        'plane' => ItemIcon(
-            itemId: '${entry.data['icon'] ?? (entry.data['group'] == 'overview' ? 'CAT005' : entry.id)}',
-            size: size,
-            semanticLabel: semanticLabel),
-        // Tutto il resto: la propria icona; data.icon = icona del gruppo (29/12/2026: cavalcature,
-        // veicoli e navi EQG001–002, tabelle dell'equipaggiamento EQT → EQG001–010).
-        _ => ItemIcon(itemId: '${entry.data['icon'] ?? entry.id}', size: size, semanticLabel: semanticLabel),
-      };
+  Widget build(BuildContext context) {
+    // Quale icona: compendium/domain/entry_icon_ref.dart (29/12/2026, stessa scelta di prima).
+    final ref = entryIconRef(entry);
+    return switch (ref.kind) {
+      EntryIconKind.spell => SpellIcon(spellId: ref.id, size: size, semanticLabel: semanticLabel),
+      EntryIconKind.damage => DamageSymbol(code: ref.id, size: size, semanticLabel: semanticLabel),
+      EntryIconKind.item => ItemIcon(itemId: ref.id, size: size, semanticLabel: semanticLabel),
+    };
+  }
 }

@@ -88,6 +88,7 @@ List<(String, String)> _faq(AppLocalizations l) => [
       (l.faqQ74, l.faqA74),
       (l.faqQ75, l.faqA75),
       (l.faqQ76, l.faqA76),
+      (l.faqQ77, l.faqA77),
     ];
 
 class FaqPage extends StatelessWidget {

@@ -5414,4 +5414,77 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA76 => 'Apri una voce e tocca \"Confronta\" sotto la carta: scegli un\'altra voce dello stesso tipo dall\'elenco (puoi cercarla per nome). Si apre una tabella con i dati delle due voci uno accanto all\'altro; dove una voce non ha un dato c\'è \"—\". L\'app non dice quale sia meglio: decidete voi al tavolo.';
+
+  @override
+  String get devMissing => 'Cosa manca';
+
+  @override
+  String get devMissingSubtitle => 'Le sei condizioni del 100%, capitolo per capitolo';
+
+  @override
+  String devMissingTotal(int done, int total) {
+    return '$done voci complete su $total';
+  }
+
+  @override
+  String devMissingChapter(int done, int total) {
+    return '$done su $total';
+  }
+
+  @override
+  String get devMissingNone => 'Niente: capitolo completo.';
+
+  @override
+  String devMissingLacks(String list) {
+    return 'manca: $list';
+  }
+
+  @override
+  String get devNeedText => 'Testo italiano';
+
+  @override
+  String get devNeedData => 'Dati nei campi';
+
+  @override
+  String get devNeedIcon => 'Icona';
+
+  @override
+  String get devNeedLinks => 'Collegamenti';
+
+  @override
+  String get devNeedSearch => 'Ricerca e filtri';
+
+  @override
+  String get devNeedApproved => 'Approvazione';
+
+  @override
+  String get devChapterSubclasses => 'Sottoclassi';
+
+  @override
+  String get devChapterSpellRolls => 'Tira dalla carta';
+
+  @override
+  String get devChapterOther => 'Altro';
+
+  @override
+  String get devRulesUnused => 'Regole che nessuna schermata usa ancora';
+
+  @override
+  String devRulesUnusedHint(int n, int total) {
+    return '$n su $total. Si collegano con la scheda del personaggio, non ora.';
+  }
+
+  @override
+  String get devRulesNoEnglish => 'Regole senza testo inglese';
+
+  @override
+  String devRulesNoEnglishHint(int n) {
+    return '$n: contate a parte, non bloccano il 100% (per ora l\'app è in italiano).';
+  }
+
+  @override
+  String get faqQ77 => 'Come faccio a sapere se il compendio è completo?';
+
+  @override
+  String get faqA77 => 'Con la Modalità sviluppatore attiva, apri Impostazioni > Sviluppatore > Cosa manca. Per ogni capitolo vedi quante voci sono complete e, aprendo la tendina, quali voci mancano di testo, dati, icona, collegamenti, ricerca o approvazione. La pagina conta da sola e non cambia niente.';
 }

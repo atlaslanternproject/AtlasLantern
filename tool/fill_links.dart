@@ -2,124 +2,27 @@
 //   dart run tool/fill_links.dart --stats   → nomi trovati più spesso (per scegliere le parole comuni)
 //   dart run tool/fill_links.dart --check   → cosa cambierebbe, senza scrivere
 //   dart run tool/fill_links.dart           → scrive SOLO `links` nei sorgenti (testi, dati e approvazioni no)
+//   dart run tool/fill_links.dart --private <cartella>  → (29/12/2026) legge anche i sorgenti PRIVATI
+//     (fuori dal repository) e scrive SOLO i loro `links`; i pubblici non si toccano.
 // Stesso confronto della schermata (lib/compendium/domain/text_links.dart). Si collegano incantesimi,
 // condizioni, regole, oggetti, armi, armature, strumenti, talenti e creature. I collegamenti già
-// presenti restano; i nomi che sono anche parole comuni ([commonWords]) non si aggiungono mai da
-// soli: si mettono a mano nei `links` se servono. Poi: dart run tool/build_compendium.dart.
+// presenti restano; i nomi che sono anche parole comuni ([commonWords], in
+// lib/compendium/domain/link_words.dart dal 29/12/2026) non si aggiungono mai da soli: si mettono
+// a mano nei `links` se servono. Poi: dart run tool/build_compendium.dart.
 import 'dart:convert';
 import 'dart:io';
+import 'package:atlaslantern_flutter/compendium/domain/link_words.dart';
 import 'package:atlaslantern_flutter/compendium/domain/text_links.dart';
 
 const _source = 'tool/compendium/source';
-
-/// Tipi da collegare nei testi.
-const Set<String> linkTypes = {'spell', 'condition', 'rule', 'item', 'weapon', 'armor', 'tool', 'feat', 'monster'};
-
-/// Nomi che sono anche parole comuni (per lingua, minuscolo): mai aggiunti in automatico.
-const Map<String, Set<String>> commonWords = {
-  'it': {
-    'tiro',
-    'lancia',
-    'velocità',
-    'luce',
-    'resistenza',
-    'libro',
-    'dadi',
-    'fulmine',
-    'simbolo',
-    'pergamena',
-    'acido',
-    'creazione',
-    'viola',
-    'scudo',
-    'aiuto',
-    'paura',
-    'comando',
-    'guarigione',
-    'teletrasporto',
-    'al giorno',
-    'oscurità',
-    'corno',
-    'inviare',
-    'sembrare',
-    'salto',
-    'saltare',
-    'scavare',
-    'volare',
-    'guida',
-    'difesa',
-    'abile',
-    'desiderio',
-    'messaggio',
-    'trasformazione',
-    'silenzio',
-    'sonno',
-    'portale',
-    'riparare',
-    'identificare',
-    'ricarica',
-    'strisciare',
-    'risveglio',
-    'caduta',
-    'lottatore',
-    'allerta',
-  },
-  'en': {
-    'light',
-    'resistance',
-    'per day',
-    'book',
-    'symbol',
-    'acid',
-    'skilled',
-    'dice',
-    'darkness',
-    'fly',
-    'command',
-    'creation',
-    'teleport',
-    'teleportation',
-    'slow',
-    'shield',
-    'harm',
-    'horn',
-    'alarm',
-    'alert',
-    'dream',
-    'heal',
-    'aid',
-    'fear',
-    'sleep',
-    'wish',
-    'message',
-    'jump',
-    'chest',
-    'defense',
-    'identify',
-    'mending',
-    'gate',
-    'silence',
-    'knock',
-    'string',
-    'guidance',
-    'suggestion',
-    'daylight',
-    'blur',
-    'grappler',
-  },
-};
-
-/// Collegamenti da non aggiungere mai (voce → codici), per errori dei testi segnalati in
-/// DA-CONFERMARE: CND006 Incapacitato dice "paralizzato" nel testo italiano (n. 58).
-const Map<String, Set<String>> excludedLinks = {
-  'CND006': {'CND009'},
-};
 
 String _enc(Object o) => '${const JsonEncoder.withIndent(' ').convert(o)}\n';
 
 void main(List<String> args) {
   final stats = args.contains('--stats');
   final check = args.contains('--check');
+  final privateDir = args.contains('--private') ? args[args.indexOf('--private') + 1] : null;
+  final privateFiles = <String, Map<String, Object?>>{};
   // Sorgenti: file unici (pack.json con entries) e cartelle (una per voce).
   final files = <String, Map<String, Object?>>{};
   final dirEntries = <String, Map<String, Object?>>{}; // dati.json → voce completa
@@ -142,43 +45,51 @@ void main(List<String> args) {
       }
     }
   }
-  List<LinkTarget> targets(String lang) => [
-    for (final e in all)
-      if (linkTypes.contains(e['type']))
-        LinkTarget('${e['id']}', [
-          for (final n in [(e['name'] as Map?)?[lang], ...(((e['aliases'] as Map?)?[lang] as List?) ?? const [])])
-            if (n is String && !(commonWords[lang] ?? const {}).contains(n.toLowerCase()))
-              ...linkForms(n, condition: e['type'] == 'condition'),
-        ]),
-  ];
-  final byLang = {
-    for (final l in ['it', 'en']) l: targets(l),
-  };
+  // Sorgenti privati (un file per pacchetto): servono come nomi da collegare e si aggiornano solo loro.
+  if (privateDir != null) {
+    for (final f in Directory(privateDir).listSync().whereType<File>().where((f) => f.path.endsWith('.json'))) {
+      final j = jsonDecode(f.readAsStringSync()) as Map<String, Object?>;
+      if (j['entries'] is! List) continue;
+      privateFiles[f.path] = j;
+      all.addAll((j['entries']! as List).cast());
+    }
+  }
   String textOf(Map e, String lang) =>
       [(e['text'] as Map?)?[lang], (e['higherLevels'] as Map?)?[lang]].whereType<String>().join('\n');
-  final found = <String, Set<String>>{};
+  List<String> namesOf(Map e, String lang) => [
+        for (final n in [(e['name'] as Map?)?[lang], ...(((e['aliases'] as Map?)?[lang] as List?) ?? const [])])
+          if (n is String) n,
+      ];
+  // Stesso calcolo della pagina "Cosa manca" e del test (link_words.dart).
+  final found = expectedLinks<Map<String, Object?>>(all,
+      id: (e) => '${e['id']}', type: (e) => '${e['type']}', names: namesOf, text: textOf);
   final count = <String, int>{};
-  for (final e in all) {
-    if (e['type'] == 'spell_action') continue;
-    final ids = <String>{};
-    for (final l in ['it', 'en']) {
-      for (final para in textOf(e, l).split('\n')) {
-        // Niente collegamenti nei titoli (parti in grassetto).
-        final parts = para.split('**');
-        final used = <String>{};
-        for (var i = 0; i < parts.length; i += 2) {
-          ids.addAll(linkedIds(parts[i], byLang[l]!, selfId: '${e['id']}'));
-          for (final p in linkify(parts[i], byLang[l]!, selfId: '${e['id']}', used: used)) {
-            if (p.id != null && stats) {
-              count['$l:${p.text.toLowerCase()}'] = (count['$l:${p.text.toLowerCase()}'] ?? 0) + 1;
+  if (stats) {
+    final targets = {
+      for (final l in ['it', 'en'])
+        l: [
+          for (final e in all)
+            if (linkTypes.contains(e['type']))
+              LinkTarget('${e['id']}', [
+                for (final n in namesOf(e, l))
+                  if (!(commonWords[l] ?? const {}).contains(n.toLowerCase()))
+                    ...linkForms(n, condition: e['type'] == 'condition'),
+              ]),
+        ],
+    };
+    for (final e in all) {
+      for (final l in ['it', 'en']) {
+        for (final para in textOf(e, l).split('\n')) {
+          final used = <String>{};
+          for (final (i, part) in para.split('**').indexed) {
+            if (i.isOdd) continue;
+            for (final p in linkify(part, targets[l]!, selfId: '${e['id']}', used: used)) {
+              if (p.id != null) count['$l:${p.text.toLowerCase()}'] = (count['$l:${p.text.toLowerCase()}'] ?? 0) + 1;
             }
           }
         }
       }
     }
-    found['${e['id']}'] = ids;
-  }
-  if (stats) {
     final top = count.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
     for (final t in top.take(int.tryParse(args.lastOrNull ?? '') ?? 80)) {
       stdout.writeln('${t.value}\t${t.key}');
@@ -202,6 +113,14 @@ void main(List<String> args) {
     };
   }
 
+  if (privateDir != null) {
+    for (final MapEntry(key: path, value: j) in privateFiles.entries) {
+      final entries = [for (final e in (j['entries']! as List).cast<Map<String, Object?>>()) withLinks(e)];
+      if (!check) File(path).writeAsStringSync(_enc({...j, 'entries': entries}));
+    }
+    stdout.writeln('Privati: ${check ? 'da cambiare' : 'cambiate'} $changed voci, $added collegamenti nuovi.');
+    return;
+  }
   for (final MapEntry(key: path, value: j) in files.entries) {
     final entries = [for (final e in (j['entries']! as List).cast<Map<String, Object?>>()) withLinks(e)];
     if (!check) File(path).writeAsStringSync(_enc({...j, 'entries': entries}));

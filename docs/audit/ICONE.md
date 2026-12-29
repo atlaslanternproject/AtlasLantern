@@ -194,3 +194,9 @@ Le 9 specie dell'SRD 5.2.1 usano le icone SPC che esistono già, scure e chiare 
 Le 12 classi dell'SRD 5.2.1 usano le icone CLS che esistono già, scure e chiare (`items/` e `items_light/`), nell'ordine alfabetico italiano: CLS001 Barbaro, CLS002 Bardo, CLS003 Chierico, CLS004 Druido, CLS005 Guerriero, CLS006 Ladro, CLS007 Mago, CLS008 Monaco, CLS009 Paladino, CLS010 Ranger, CLS011 Stregone, CLS012 Warlock. Controllo nei test (`test/compendium/class_view_test.dart`).
 - Sottoclassi: dal 26/12/2026 ognuna ha la **sua** icona SCL001–SCL012 (tue, approvate; 256×256), scura in `items/` e chiara in `items_light/` creata con `tool/make_light_icons.dart` (le altre icone chiare non sono cambiate). `entry_icon.dart` usa l'ID della sottoclasse, non più quello della classe. Test: `class_view_test.dart`.
 - **Icona di riserva** (26/12/2026, approvata): una voce senza icona propria mostra `fallback.png` (`items_light/fallback.png` nel tema chiaro), mai uno spazio vuoto né l'icona di un'altra voce. Unico posto: `ThemedPictureIcon` (ordine: chiara → scura → riserva), vale anche offline. Oggi nessuna voce dei pacchetti pubblici la usa. Test: `test/themed_icons_test.dart`.
+
+## M. Compendio al 100% (29/12/2026, branch `tappa-compendio-100`) — NIENTE DA FARE
+Controllo automatico della pagina "Cosa manca" (Modalità sviluppatore) e del test `test/compendium/completeness_test.dart`: **nessuna voce usa l'icona di riserva**, né pubblica né privata. Icona scura e chiara presenti per tutte le 1.274 voci pubbliche e per le 237 private.
+- Interfaccia: usate le icone già approvate `set_confronta` (Confronta), `set_preferiti` (Preferiti), `set_recenti` (Aperti di recente) e `dev_cosa_manca` (Cosa manca).
+- Creature private: le 12 voci (solo codici CRE501–512) prendono l'icona del loro gruppo CRT dalla `mappa_icone.json` di Yato (collegata nel sorgente privato, fuori dal repository).
+- Nessuna icona creata, nessuna mancante.

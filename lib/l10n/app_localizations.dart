@@ -8494,6 +8494,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open an entry and tap \"Compare\" below the card: pick another entry of the same type from the list (you can search it by name). A table opens with the data of both entries side by side; where an entry has no value you see \"—\". The app doesn\'t say which is better: you decide at the table.'**
   String get faqA76;
+
+  /// No description provided for @devMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s missing'**
+  String get devMissing;
+
+  /// No description provided for @devMissingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The six 100% conditions, chapter by chapter'**
+  String get devMissingSubtitle;
+
+  /// No description provided for @devMissingTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} complete entries out of {total}'**
+  String devMissingTotal(int done, int total);
+
+  /// No description provided for @devMissingChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String devMissingChapter(int done, int total);
+
+  /// No description provided for @devMissingNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing: chapter complete.'**
+  String get devMissingNone;
+
+  /// No description provided for @devMissingLacks.
+  ///
+  /// In en, this message translates to:
+  /// **'missing: {list}'**
+  String devMissingLacks(String list);
+
+  /// No description provided for @devNeedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Italian text'**
+  String get devNeedText;
+
+  /// No description provided for @devNeedData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data in fields'**
+  String get devNeedData;
+
+  /// No description provided for @devNeedIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get devNeedIcon;
+
+  /// No description provided for @devNeedLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Links'**
+  String get devNeedLinks;
+
+  /// No description provided for @devNeedSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search and filters'**
+  String get devNeedSearch;
+
+  /// No description provided for @devNeedApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval'**
+  String get devNeedApproved;
+
+  /// No description provided for @devChapterSubclasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Subclasses'**
+  String get devChapterSubclasses;
+
+  /// No description provided for @devChapterSpellRolls.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll from the card'**
+  String get devChapterSpellRolls;
+
+  /// No description provided for @devChapterOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get devChapterOther;
+
+  /// No description provided for @devRulesUnused.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules no screen uses yet'**
+  String get devRulesUnused;
+
+  /// No description provided for @devRulesUnusedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total}. They get connected with the character sheet, not now.'**
+  String devRulesUnusedHint(int n, int total);
+
+  /// No description provided for @devRulesNoEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules without English text'**
+  String get devRulesNoEnglish;
+
+  /// No description provided for @devRulesNoEnglishHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}: counted apart, they don\'t block 100% (for now the app is in Italian).'**
+  String devRulesNoEnglishHint(int n);
+
+  /// No description provided for @faqQ77.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I know whether the compendium is complete?'**
+  String get faqQ77;
+
+  /// No description provided for @faqA77.
+  ///
+  /// In en, this message translates to:
+  /// **'With Developer mode on, open Settings > Developer > What\'s missing. For every chapter you see how many entries are complete and, opening the row, which entries lack text, data, icon, links, search or approval. The page counts by itself and changes nothing.'**
+  String get faqA77;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

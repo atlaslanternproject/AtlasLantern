@@ -5406,4 +5406,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA76 => 'Open an entry and tap \"Compare\" below the card: pick another entry of the same type from the list (you can search it by name). A table opens with the data of both entries side by side; where an entry has no value you see \"—\". The app doesn\'t say which is better: you decide at the table.';
+
+  @override
+  String get devMissing => 'What\'s missing';
+
+  @override
+  String get devMissingSubtitle => 'The six 100% conditions, chapter by chapter';
+
+  @override
+  String devMissingTotal(int done, int total) {
+    return '$done complete entries out of $total';
+  }
+
+  @override
+  String devMissingChapter(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get devMissingNone => 'Nothing: chapter complete.';
+
+  @override
+  String devMissingLacks(String list) {
+    return 'missing: $list';
+  }
+
+  @override
+  String get devNeedText => 'Italian text';
+
+  @override
+  String get devNeedData => 'Data in fields';
+
+  @override
+  String get devNeedIcon => 'Icon';
+
+  @override
+  String get devNeedLinks => 'Links';
+
+  @override
+  String get devNeedSearch => 'Search and filters';
+
+  @override
+  String get devNeedApproved => 'Approval';
+
+  @override
+  String get devChapterSubclasses => 'Subclasses';
+
+  @override
+  String get devChapterSpellRolls => 'Roll from the card';
+
+  @override
+  String get devChapterOther => 'Other';
+
+  @override
+  String get devRulesUnused => 'Rules no screen uses yet';
+
+  @override
+  String devRulesUnusedHint(int n, int total) {
+    return '$n of $total. They get connected with the character sheet, not now.';
+  }
+
+  @override
+  String get devRulesNoEnglish => 'Rules without English text';
+
+  @override
+  String devRulesNoEnglishHint(int n) {
+    return '$n: counted apart, they don\'t block 100% (for now the app is in Italian).';
+  }
+
+  @override
+  String get faqQ77 => 'How do I know whether the compendium is complete?';
+
+  @override
+  String get faqA77 => 'With Developer mode on, open Settings > Developer > What\'s missing. For every chapter you see how many entries are complete and, opening the row, which entries lack text, data, icon, links, search or approval. The page counts by itself and changes nothing.';
 }

@@ -10,6 +10,7 @@ import '../../../app/app_routes.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_layout.dart';
 import '../../../core/widgets/feedback/atlas_popup.dart';
+import '../../../core/widgets/icons/atlas_icon.dart';
 import '../../../features/settings/presentation/widgets/settings_search_field.dart';
 import '../../domain/compendium_browse.dart';
 import '../../domain/compendium_entry.dart';
@@ -45,7 +46,7 @@ class _ComparePickerState extends ConsumerState<_ComparePicker> {
         if (e.type == widget.entry.type && e.id != widget.entry.id && nameMatches(e, q)) e,
     ]..sort((a, b) => a.displayName(lang).compareTo(b.displayName(lang)));
     return AtlasPopup(
-      icon: Icons.compare_arrows,
+      iconAsset: AtlasIcons.setCompare,
       title: l10n.compCompareWith(widget.entry.displayName(lang)),
       content: Column(mainAxisSize: MainAxisSize.min, children: [
         SettingsSearchField(
