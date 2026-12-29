@@ -26,9 +26,13 @@ String rollKindName(AppLocalizations l10n, WidgetRef ref, SpellRollSpec spec, St
       SpellRollKind.tempHp => l10n.spellKindTempHp,
     };
 
-/// "3 + 5 + 1 + 2 mod." (il meno tipografico per i modificatori negativi).
+/// "3 + 5 + 1 + 2 mod." (il meno tipografico per i modificatori negativi). Dadi veri
+/// (28/12/2026): "23 (8d6, dadi veri) + 2 mod.".
 String _formula(AppLocalizations l10n, RolledPart p) {
-  final parts = [...p.values.map((v) => '$v'), if (p.bonus > 0) '${p.bonus}'];
+  final dice = p.manualCount == null
+      ? p.values.map((v) => '$v')
+      : [l10n.spellRollRealDice(p.values.first, '${p.manualCount}d${p.sides}')];
+  final parts = [...dice, if (p.bonus > 0) '${p.bonus}'];
   var s = parts.join(' + ');
   if (p.mod != 0) s += ' ${p.mod > 0 ? '+' : '−'} ${p.mod.abs()} ${l10n.spellRollModifierWord}';
   return s;

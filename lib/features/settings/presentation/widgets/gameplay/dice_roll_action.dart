@@ -9,6 +9,10 @@
 // - Motore di base (08/12/2026): [mode] vantaggio/svantaggio (due d20; con il dado
 //   fisico si scrivono entrambi) e [dc] facoltativa, anche nascosta ([dcHidden]).
 // Restituisce la voce del tiro, o null se il giocatore annulla.
+// 28/12/2026 (mockup, regola 4 di Yato): [rollsWithRealDice] è l'UNICO punto che decide il modo
+// di tiro, per OGNI pulsante "Tira" (anche i dadi della carta di un incantesimo e il prototipo):
+// Automatico = tira Atlas, Manuale = si scrive il dado vero e Atlas somma i modificatori. Mai
+// chiesto ogni volta. test/dice_roll_source_test.dart fallisce se un pulsante nuovo lo salta.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/dice/dice_mode.dart';
@@ -27,6 +31,22 @@ import '../../../../achievements/domain/achievement.dart';
 import '../../../../achievements/provider/achievements_provider.dart';
 import 'manual_roll_popup.dart';
 
+/// true = Manuale in Torre > Gameplay: il giocatore tira i suoi dadi e scrive il risultato.
+bool rollsWithRealDice(WidgetRef ref) => ref.read(settingsControllerProvider) == DiceMode.manual;
+
+/// Totali di più gruppi di dadi ([groups]: quanti dadi e quante facce) con i dadi VERI: un
+/// pop-up per gruppo, si scrive il totale (es. 8d6: da 8 a 48). null = il giocatore annulla.
+Future<List<int>?> askRealDiceTotals(BuildContext context, List<(int, int)> groups) async {
+  final totals = <int>[];
+  for (final (count, sides) in groups) {
+    final dice = DiceType.values.firstWhere((t) => t.sides == sides, orElse: () => DiceType.d20);
+    final value = await showManualRollPopup(context, dice, count: count);
+    if (value == null || !context.mounted) return null;
+    totals.add(value);
+  }
+  return totals;
+}
+
 Future<RollHistoryEntry?> rollDice(
   BuildContext context,
   WidgetRef ref,
@@ -37,8 +57,7 @@ Future<RollHistoryEntry?> rollDice(
   int? dc,
   bool dcHidden = false,
 }) async {
-  final usePhysical =
-      physical ?? ref.read(settingsControllerProvider) == DiceMode.manual;
+  final usePhysical = physical ?? rollsWithRealDice(ref);
   final DiceRollResult result;
   if (usePhysical) {
     final effective = dice == DiceType.d20 ? mode : RollMode.normal;

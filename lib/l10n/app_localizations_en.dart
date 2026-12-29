@@ -4603,4 +4603,30 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String diceTestEnterTotal(String dice) {
+    return 'Enter the total of $dice';
+  }
+
+  @override
+  String diceTestRangeTotal(int min, int max) {
+    return '$min - $max';
+  }
+
+  @override
+  String diceTestOutOfRangeTotal(String dice, int min, int max) {
+    return 'The total of $dice goes from $min to $max';
+  }
+
+  @override
+  String spellRollRealDice(int total, String dice) {
+    return '$total ($dice, real dice)';
+  }
+
+  @override
+  String get faqQ67 => 'I chose Manual: how do I roll a spell\'s damage?';
+
+  @override
+  String get faqA67 => 'Roll your real dice at the table. Atlas asks for the total of each group of dice (e.g. \"Enter the total of 8d6\", from 8 to 48) and adds fixed numbers and the modifier by itself. It works for every \"Roll\" button in the app; to let Atlas roll, choose Automatic in Tower > Gameplay.';
 }

@@ -2,6 +2,20 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.103.0",
+      "date": "2026-12-29",
+      "it": [
+        "Ogni pulsante \"Tira\" segue Torre > Gameplay, senza chiederlo ogni volta: su Automatico tira Atlas, su Manuale scrivi il risultato del tuo dado vero e Atlas somma i modificatori.",
+        "La carta di un incantesimo (Tira danni, Tira cura, Tira PF temporanei) ora segue il Manuale: scrivi il totale di ogni gruppo di dadi (es. 8d6) e il risultato dice \"dadi veri\".",
+        "Anche il prototipo dei dadi 3D della modalità sviluppatore segue la stessa scelta."
+      ],
+      "en": [
+        "Every \"Roll\" button follows Tower > Gameplay, without asking each time: on Automatic Atlas rolls, on Manual you enter your real die and Atlas adds the modifiers.",
+        "A spell card (Roll damage, Roll healing, Roll temporary HP) now follows Manual: enter the total of each group of dice (e.g. 8d6) and the result says \"real dice\".",
+        "The developer-mode 3D dice prototype follows the same choice too."
+      ]
+    },
+    {
       "version": "0.102.0",
       "date": "2026-12-29",
       "it": [

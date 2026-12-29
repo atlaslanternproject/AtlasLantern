@@ -2213,3 +2213,12 @@ Valutazione: l'effetto del fallimento era in `dice_roll_effects.dart` (scossa), 
 - Il contorno del dado (d4…d20) è disegnato a linee e diviso lungo una crepa: il modello 3D non si può tagliare a metà, quindi il dado spezzato è un disegno 2D leggero (2 disegni + 6 schegge).
 - Un tocco salta l'animazione; "Riduci animazioni" = dado già spezzato e fermo.
 - Correzione: la scritta "Fallimento critico"/"Critico!" va a capo con il testo grande (prima usciva dal riquadro a 320 px).
+
+**Passo 4: "Tira" segue sempre Torre > Gameplay (v0.103.0+143)**
+Valutazione: esisteva già il tiro unico `rollDice` (dice_roll_action.dart) con Automatico/Manuale; **esteso lì** con `rollsWithRealDice` (UNICO punto che decide) e `askRealDiceTotals` (più dadi: si scrive il totale). Regola estesa senza cambiare il comportamento di prima: `spell_roll.dart` (`spellDiceGroups`, `manualTotals`). Test: `test/dice_roll_source_test.dart` (legge tutto `lib/` e fallisce se un pulsante nuovo tira da solo), `spell_roll_ui_test.dart` (Manuale con 8d6).
+Pulsanti controllati:
+- Torre > Gameplay > Prova dei dadi ("Lancia d20"…): seguiva già le impostazioni (rollDice). Nessuna modifica.
+- Carta di un incantesimo: "Tira danni", "Tira cura", "Tira PF temporanei": **CORRETTI** (prima tiravano sempre con i dadi dell'app). Su Manuale si scrive il totale di ogni gruppo (es. 8d6, da 8 a 48), il risultato dice "dadi veri".
+- Modalità sviluppatore, prototipo dei dadi 3D ("Lancia d6/d20"): **CORRETTO** (ora passa da rollDice; su Manuale si scrive il numero, poi l'animazione).
+- Modalità sviluppatore, "Prova critico/fallimento": non tirano (mostrano un risultato fisso per provare gli effetti). Scelta dei dadi: sceglie e basta.
+- Non esistono ancora altri pulsanti di tiro (scheda personaggio, campagne).

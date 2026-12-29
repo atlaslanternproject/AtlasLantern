@@ -1218,5 +1218,11 @@
   "classNoSubclasses": "Nessuna sottoclasse da mostrare.",
   "classCantrips": "Trucchetti",
   "classSpellLevel": "{level}° livello",
-  "classSpellCount": "{count, plural, =1{1 incantesimo} other{{count} incantesimi}}"
+  "classSpellCount": "{count, plural, =1{1 incantesimo} other{{count} incantesimi}}",
+  "diceTestEnterTotal": "Scrivi il totale di {dice}",
+  "diceTestRangeTotal": "{min} - {max}",
+  "diceTestOutOfRangeTotal": "Il totale di {dice} va da {min} a {max}",
+  "spellRollRealDice": "{total} ({dice}, dadi veri)",
+  "faqQ67": "Ho scelto Manuale: come tiro i danni di un incantesimo?",
+  "faqA67": "Tira i tuoi dadi veri al tavolo. Atlas ti chiede il totale di ogni gruppo di dadi (es. \"Scrivi il totale di 8d6\", da 8 a 48) e aggiunge da solo numeri fissi e modificatore. Vale per ogni pulsante \"Tira\" dell'app; per farli tirare ad Atlas scegli Automatico in Torre > Gameplay."
 }

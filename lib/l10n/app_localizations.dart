@@ -7330,6 +7330,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 spell} other{{count} spells}}'**
   String classSpellCount(int count);
+
+  /// No description provided for @diceTestEnterTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the total of {dice}'**
+  String diceTestEnterTotal(String dice);
+
+  /// No description provided for @diceTestRangeTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} - {max}'**
+  String diceTestRangeTotal(int min, int max);
+
+  /// No description provided for @diceTestOutOfRangeTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'The total of {dice} goes from {min} to {max}'**
+  String diceTestOutOfRangeTotal(String dice, int min, int max);
+
+  /// No description provided for @spellRollRealDice.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} ({dice}, real dice)'**
+  String spellRollRealDice(int total, String dice);
+
+  /// No description provided for @faqQ67.
+  ///
+  /// In en, this message translates to:
+  /// **'I chose Manual: how do I roll a spell\'s damage?'**
+  String get faqQ67;
+
+  /// No description provided for @faqA67.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll your real dice at the table. Atlas asks for the total of each group of dice (e.g. \"Enter the total of 8d6\", from 8 to 48) and adds fixed numbers and the modifier by itself. It works for every \"Roll\" button in the app; to let Atlas roll, choose Automatic in Tower > Gameplay.'**
+  String get faqA67;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

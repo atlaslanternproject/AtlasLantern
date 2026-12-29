@@ -1448,5 +1448,15 @@
   "classSpellLevel": "Level {level}",
   "@classSpellLevel": {"placeholders":{"level":{"type":"int"}}},
   "classSpellCount": "{count, plural, =1{1 spell} other{{count} spells}}",
-  "@classSpellCount": {"placeholders":{"count":{"type":"int"}}}
+  "@classSpellCount": {"placeholders":{"count":{"type":"int"}}},
+  "diceTestEnterTotal": "Enter the total of {dice}",
+  "@diceTestEnterTotal": {"placeholders":{"dice":{"type":"String"}}},
+  "diceTestRangeTotal": "{min} - {max}",
+  "@diceTestRangeTotal": {"placeholders":{"min":{"type":"int"},"max":{"type":"int"}}},
+  "diceTestOutOfRangeTotal": "The total of {dice} goes from {min} to {max}",
+  "@diceTestOutOfRangeTotal": {"placeholders":{"dice":{"type":"String"},"min":{"type":"int"},"max":{"type":"int"}}},
+  "spellRollRealDice": "{total} ({dice}, real dice)",
+  "@spellRollRealDice": {"placeholders":{"total":{"type":"int"},"dice":{"type":"String"}}},
+  "faqQ67": "I chose Manual: how do I roll a spell's damage?",
+  "faqA67": "Roll your real dice at the table. Atlas asks for the total of each group of dice (e.g. \"Enter the total of 8d6\", from 8 to 48) and adds fixed numbers and the modifier by itself. It works for every \"Roll\" button in the app; to let Atlas roll, choose Automatic in Tower > Gameplay."
 }

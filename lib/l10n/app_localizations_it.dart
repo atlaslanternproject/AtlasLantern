@@ -4611,4 +4611,30 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String diceTestEnterTotal(String dice) {
+    return 'Scrivi il totale di $dice';
+  }
+
+  @override
+  String diceTestRangeTotal(int min, int max) {
+    return '$min - $max';
+  }
+
+  @override
+  String diceTestOutOfRangeTotal(String dice, int min, int max) {
+    return 'Il totale di $dice va da $min a $max';
+  }
+
+  @override
+  String spellRollRealDice(int total, String dice) {
+    return '$total ($dice, dadi veri)';
+  }
+
+  @override
+  String get faqQ67 => 'Ho scelto Manuale: come tiro i danni di un incantesimo?';
+
+  @override
+  String get faqA67 => 'Tira i tuoi dadi veri al tavolo. Atlas ti chiede il totale di ogni gruppo di dadi (es. \"Scrivi il totale di 8d6\", da 8 a 48) e aggiunge da solo numeri fissi e modificatore. Vale per ogni pulsante \"Tira\" dell\'app; per farli tirare ad Atlas scegli Automatico in Torre > Gameplay.';
 }
