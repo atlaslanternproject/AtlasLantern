@@ -93,7 +93,7 @@ class _ResultRow extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(where ?? labels.name, style: AtlasText.body.copyWith(color: p.textPrimary, fontWeight: FontWeight.bold)),
-                Text(where == null ? labels.subtitle : '${labels.name} · ${labels.subtitle}', style: sub),
+                Text(where == null ? labels.subtitle : '${labels.name} · ${l10n.compTypeName(result.entry.type)}', style: sub),
                 if (hit != null)
                   Text.rich(
                     TextSpan(style: sub, children: [

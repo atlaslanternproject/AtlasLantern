@@ -9,7 +9,9 @@ enum CompendiumCategory {
   spells(['spell'], 'SPL162'),
   items(['item', 'weapon', 'armor', 'tool', 'gear', 'magicItem'], 'OBJ001'),
   conditions(['condition'], 'CND001'),
-  classes(['class', 'subclass'], 'CLS001'),
+  // Mockup del 28/12/2026 (regola 7 di Yato): solo le 12 classi; le sottoclassi si aprono dalla
+  // loro classe (class_view.dart) e la ricerca le trova lo stesso (global_search.dart).
+  classes(['class'], 'CLS001'),
   species(['species'], 'SPC001'),
   backgrounds(['background'], 'BCK001'),
   feats(['feat'], 'TLN001'),

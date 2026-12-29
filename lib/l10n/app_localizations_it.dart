@@ -4327,7 +4327,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ63 => 'Dove trovo le classi e le sottoclassi?';
 
   @override
-  String get faqA63 => 'In Biblioteca > Classi: le 12 classi e le 12 sottoclassi dell\'SRD 5.2.1, approvate, visibili a tutti, anche agli ospiti e senza rete. Ogni sottoclasse ha la sua icona; la scheda di una classe ha la tabella dei livelli dal 1° al 20°.';
+  String get faqA63 => 'In Biblioteca > Classi ci sono le 12 classi dell\'SRD 5.2.1, visibili a tutti, anche agli ospiti e senza rete. Le sottoclassi si aprono dalla loro classe, nella linguetta Sottoclassi; la Ricerca ovunque le trova lo stesso e dice di quale classe sono. La scheda di una classe è a linguette: Tabella dei livelli dal 1° al 20°, Privilegi (righe chiuse da aprire al tocco), Suppliche o Metamagia se la classe le ha, Sottoclassi e Incantesimi.';
 
   @override
   String compClassFeatChoice(String category) {
@@ -4569,4 +4569,46 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA66 => 'Tocca la lente in alto nella Mappa e scegli \"Anche nel testo\". Prima arrivano le voci con quel nome, poi le frasi trovate nei testi, con la parola evidenziata. Con \"Altri filtri\" cerchi solo in una classe o in un tipo di voce. Servono almeno 3 lettere; funziona anche senza rete.';
+
+  @override
+  String get classTabTable => 'Tabella';
+
+  @override
+  String get classTabFeatures => 'Privilegi';
+
+  @override
+  String get classTabSubclasses => 'Sottoclassi';
+
+  @override
+  String get classTabSpells => 'Incantesimi';
+
+  @override
+  String get classIntroTitle => 'Primo livello e multiclasse';
+
+  @override
+  String classSubclassChosenAt(int level) {
+    return 'Si sceglie al $level° livello.';
+  }
+
+  @override
+  String get classNoSubclasses => 'Nessuna sottoclasse da mostrare.';
+
+  @override
+  String get classCantrips => 'Trucchetti';
+
+  @override
+  String classSpellLevel(int level) {
+    return '$level° livello';
+  }
+
+  @override
+  String classSpellCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count incantesimi',
+      one: '1 incantesimo',
+    );
+    return '$_temp0';
+  }
 }

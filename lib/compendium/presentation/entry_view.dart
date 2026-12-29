@@ -13,6 +13,9 @@
 // - 24/12/2026: sotto un incantesimo con dati di tiro, "Tira dalla carta" (spell/spell_roll_section.dart).
 // - 24/12/2026: testo con tabelle vere (entry_text.dart, componente comune AtlasTable).
 // - 24/12/2026: per una classe la tabella dei livelli 1–20 tra i dati e il testo (class_level_table.dart).
+// - 28/12/2026 (mockup): una CLASSE si mostra a linguette (class_view.dart: Tabella, Privilegi,
+//   Suppliche/Metamagia, Sottoclassi, Incantesimi), con gli stessi testi; il riquadro dei dati è
+//   in entry_facts_card.dart (estratto da qui senza cambiarlo).
 // Colori, spazi e caratteri dai token del tema.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,11 +24,11 @@ import '../../core/theme/atlas_palette.dart';
 import '../../core/theme/atlas_spacing.dart';
 import '../../core/theme/atlas_typography.dart';
 import '../../core/widgets/cards/atlas_card.dart';
-import 'class_level_table.dart';
+import 'class_view.dart';
+import 'entry_facts_card.dart';
 import 'entry_icon.dart';
-import '../../features/settings/provider/regional_provider.dart';
 import '../domain/compendium_entry.dart';
-import 'entry_facts.dart';
+import 'entry_facts.dart' show EntryName;
 import 'entry_text.dart';
 import 'spell/spell_roll_section.dart';
 
@@ -57,11 +60,6 @@ class EntryView extends ConsumerWidget {
     final english = e.textIn('en');
     final unofficial = (e.data['unofficialText'] as List?)?.contains(lang) == true;
     final higher = e.higherLevels[lang]?.isNotEmpty == true ? e.higherLevels[lang] : e.higherLevels['en'];
-    final changed = switch (e.data['changed2014']) {
-      final Map m => (m[lang] ?? m['en'])?.toString(),
-      final String t => t,
-      _ => null,
-    };
     // Armi e armature non hanno un testo nell'SRD (solo la tabella): niente "Testo in arrivo".
     final noText = text == null && english == null && (e.type == 'weapon' || e.type == 'armor');
     Widget rich(String t) => EntryText(t);
@@ -81,25 +79,11 @@ class EntryView extends ConsumerWidget {
         ]),
       ),
       const SizedBox(height: AtlasSpacing.md),
-      AtlasCard(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          for (final (label, value) in entryFacts(l10n, e, ref.watch(atlasFormatsProvider), nameOf: nameOf))
-            Padding(
-              padding: const EdgeInsets.only(bottom: AtlasSpacing.xs),
-              child: Text.rich(TextSpan(style: body, children: [
-                TextSpan(text: l10n.compFactLabel(label), style: bold),
-                TextSpan(text: value),
-              ])),
-            ),
-          if (changed != null && changed.isNotEmpty)
-            Text.rich(TextSpan(style: body, children: [
-              TextSpan(text: l10n.compFactLabel(l10n.compChanged2014), style: bold.copyWith(color: context.atlas.primary)),
-              TextSpan(text: changed),
-            ])),
-        ]),
-      ),
-      // Classi: la tabella dei livelli subito dopo i dati, prima del testo lungo.
-      if (e.type == 'class') ClassLevelTable(data: e.data),
+      // Classi (28/12/2026): linguette al posto di dati, tabella e testo unico.
+      if (e.type == 'class') ...[
+        ClassView(entry: e, nameOf: nameOf, focus: focus),
+      ] else ...[
+      EntryFactsCard(entry: e, nameOf: nameOf),
       if (!noText) const SizedBox(height: AtlasSpacing.md),
       if (!noText)
       AtlasCard(
@@ -125,6 +109,7 @@ class EntryView extends ConsumerWidget {
         ]),
       ),
       if (e.type == 'spell') SpellRollSection(spell: e),
+      ],
     ]);
   }
 }

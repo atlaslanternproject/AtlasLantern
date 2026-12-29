@@ -6974,7 +6974,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA63.
   ///
   /// In en, this message translates to:
-  /// **'In Library > Classes: the 12 classes and 12 subclasses of SRD 5.2.1, approved and visible to everyone, guests and offline included. Each subclass has its own icon; a class card has the level table from 1 to 20.'**
+  /// **'Library > Classes holds the 12 classes of SRD 5.2.1, visible to everyone, guests and offline included. Subclasses open from their class, in the Subclasses tab; Search everywhere still finds them and says which class they belong to. A class card has tabs: the level Table from 1 to 20, Features (closed rows that open with a tap), Invocations or Metamagic if the class has them, Subclasses and Spells.'**
   String get faqA63;
 
   /// No description provided for @compClassFeatChoice.
@@ -7270,6 +7270,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap the magnifying glass at the top of the Map and choose \"Also in the text\". Entries with that name come first, then the sentences found in the texts, with the word highlighted. With \"More filters\" you search only one class or one type of entry. You need at least 3 letters; it works offline too.'**
   String get faqA66;
+
+  /// No description provided for @classTabTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get classTabTable;
+
+  /// No description provided for @classTabFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Features'**
+  String get classTabFeatures;
+
+  /// No description provided for @classTabSubclasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Subclasses'**
+  String get classTabSubclasses;
+
+  /// No description provided for @classTabSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Spells'**
+  String get classTabSpells;
+
+  /// No description provided for @classIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 1 and multiclassing'**
+  String get classIntroTitle;
+
+  /// No description provided for @classSubclassChosenAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen at level {level}.'**
+  String classSubclassChosenAt(int level);
+
+  /// No description provided for @classNoSubclasses.
+  ///
+  /// In en, this message translates to:
+  /// **'No subclasses to show.'**
+  String get classNoSubclasses;
+
+  /// No description provided for @classCantrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrips'**
+  String get classCantrips;
+
+  /// No description provided for @classSpellLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String classSpellLevel(int level);
+
+  /// No description provided for @classSpellCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 spell} other{{count} spells}}'**
+  String classSpellCount(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

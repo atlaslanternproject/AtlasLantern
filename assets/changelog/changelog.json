@@ -2,6 +2,22 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.101.0",
+      "date": "2026-12-29",
+      "it": [
+        "In Biblioteca la categoria Classi mostra le 12 classi; le sottoclassi si aprono dalla loro classe. Le schede delle sottoclassi non cambiano e la Ricerca ovunque le trova ancora, con scritto di quale classe sono (es. \"Sottoclasse · Warlock\").",
+        "La scheda di una classe è a linguette: Tabella (dati e livelli dal 1° al 20°), Privilegi, Suppliche o Metamagia se la classe le ha, Sottoclassi e Incantesimi.",
+        "Privilegi e suppliche sono righe chiuse con il livello: un tocco apre il testo, identico a prima. Gli incantesimi della classe sono divisi per livello.",
+        "Dalla Ricerca ovunque, una parola trovata in un privilegio o in una supplica apre la classe su quella riga, già aperta."
+      ],
+      "en": [
+        "In the Library the Classes category shows the 12 classes; subclasses open from their class. Subclass cards do not change and Search everywhere still finds them, saying which class they belong to (e.g. \"Subclass · Warlock\").",
+        "A class card has tabs: Table (traits and levels 1 to 20), Features, Invocations or Metamagic if the class has them, Subclasses and Spells.",
+        "Features and invocations are closed rows with their level: a tap opens the text, the same as before. The class spells are grouped by level.",
+        "From Search everywhere, a word found in a feature or invocation opens the class on that row, already open."
+      ]
+    },
+    {
       "version": "0.100.0",
       "date": "2026-12-29",
       "it": [

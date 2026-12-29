@@ -4327,7 +4327,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ63 => 'Where do I find classes and subclasses?';
 
   @override
-  String get faqA63 => 'In Library > Classes: the 12 classes and 12 subclasses of SRD 5.2.1, approved and visible to everyone, guests and offline included. Each subclass has its own icon; a class card has the level table from 1 to 20.';
+  String get faqA63 => 'Library > Classes holds the 12 classes of SRD 5.2.1, visible to everyone, guests and offline included. Subclasses open from their class, in the Subclasses tab; Search everywhere still finds them and says which class they belong to. A class card has tabs: the level Table from 1 to 20, Features (closed rows that open with a tap), Invocations or Metamagic if the class has them, Subclasses and Spells.';
 
   @override
   String compClassFeatChoice(String category) {
@@ -4561,4 +4561,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA66 => 'Tap the magnifying glass at the top of the Map and choose \"Also in the text\". Entries with that name come first, then the sentences found in the texts, with the word highlighted. With \"More filters\" you search only one class or one type of entry. You need at least 3 letters; it works offline too.';
+
+  @override
+  String get classTabTable => 'Table';
+
+  @override
+  String get classTabFeatures => 'Features';
+
+  @override
+  String get classTabSubclasses => 'Subclasses';
+
+  @override
+  String get classTabSpells => 'Spells';
+
+  @override
+  String get classIntroTitle => 'Level 1 and multiclassing';
+
+  @override
+  String classSubclassChosenAt(int level) {
+    return 'Chosen at level $level.';
+  }
+
+  @override
+  String get classNoSubclasses => 'No subclasses to show.';
+
+  @override
+  String get classCantrips => 'Cantrips';
+
+  @override
+  String classSpellLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String classSpellCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spells',
+      one: '1 spell',
+    );
+    return '$_temp0';
+  }
 }

@@ -1159,7 +1159,7 @@
   "reviewClassFilter": "Classe",
   "compClassChoice": "{feature} ({level}° livello)",
   "faqQ63": "Dove trovo le classi e le sottoclassi?",
-  "faqA63": "In Biblioteca > Classi: le 12 classi e le 12 sottoclassi dell'SRD 5.2.1, approvate, visibili a tutti, anche agli ospiti e senza rete. Ogni sottoclasse ha la sua icona; la scheda di una classe ha la tabella dei livelli dal 1° al 20°.",
+  "faqA63": "In Biblioteca > Classi ci sono le 12 classi dell'SRD 5.2.1, visibili a tutti, anche agli ospiti e senza rete. Le sottoclassi si aprono dalla loro classe, nella linguetta Sottoclassi; la Ricerca ovunque le trova lo stesso e dice di quale classe sono. La scheda di una classe è a linguette: Tabella dei livelli dal 1° al 20°, Privilegi (righe chiuse da aprire al tocco), Suppliche o Metamagia se la classe le ha, Sottoclassi e Incantesimi.",
   "compClassFeatChoice": "un {category} a scelta",
   "compClassOptionLevel": "{name} ({level}°+)",
   "compClassChoiceColumn": "quante indica la colonna {column}, a scelta tra: {list}",
@@ -1208,5 +1208,15 @@
   "searchRecentNote": "Salvate solo su questo dispositivo.",
   "searchTextMin": "Per cercare dentro i testi scrivi almeno {count} lettere.",
   "faqQ66": "Come cerco una parola dentro le descrizioni?",
-  "faqA66": "Tocca la lente in alto nella Mappa e scegli \"Anche nel testo\". Prima arrivano le voci con quel nome, poi le frasi trovate nei testi, con la parola evidenziata. Con \"Altri filtri\" cerchi solo in una classe o in un tipo di voce. Servono almeno 3 lettere; funziona anche senza rete."
+  "faqA66": "Tocca la lente in alto nella Mappa e scegli \"Anche nel testo\". Prima arrivano le voci con quel nome, poi le frasi trovate nei testi, con la parola evidenziata. Con \"Altri filtri\" cerchi solo in una classe o in un tipo di voce. Servono almeno 3 lettere; funziona anche senza rete.",
+  "classTabTable": "Tabella",
+  "classTabFeatures": "Privilegi",
+  "classTabSubclasses": "Sottoclassi",
+  "classTabSpells": "Incantesimi",
+  "classIntroTitle": "Primo livello e multiclasse",
+  "classSubclassChosenAt": "Si sceglie al {level}° livello.",
+  "classNoSubclasses": "Nessuna sottoclasse da mostrare.",
+  "classCantrips": "Trucchetti",
+  "classSpellLevel": "{level}° livello",
+  "classSpellCount": "{count, plural, =1{1 incantesimo} other{{count} incantesimi}}"
 }
