@@ -2343,3 +2343,15 @@ Valutazione: le regole esistono come voci `rule` + file in `lib/rules/` → stes
 - Prossimo: Parte 9 (pagina "Cosa manca" in Modalità sviluppatore), poi Pubblicazione D.
 - Parte 9 **fatta** (v0.119.0). Valutazione: nessun controllo del "100%" esisteva → nuovo modulo `domain/completeness.dart` (riusa il calcolo dei collegamenti, spostato da `tool/fill_links.dart` in `domain/link_words.dart`, e la scelta dell'icona, estratta da `entry_icon.dart` in `domain/entry_icon_ref.dart`, senza cambiarli); pagina `review/missing_page.dart` (Sviluppatore > Cosa manca); regole senza schermata da `tool/rules_usage.dart` → `assets/compendium/checks/rules_usage.json`. Test `completeness_test`. Privato: collegamenti e icone delle creature completati fuori dal repository. DA-CONFERMARE 60.
 - Prossimo: Pubblicazione D (sito + pacchetto privato), poi resoconto finale.
+- Pubblicazione D **fatta** (29/12/2026): analisi e 1.149 test superati, commit e push; `flutter clean` + build; controllo di `build/web` e del repository: nessuna frase né immagine privata (l'unico nome trovato, "Carica", è dentro la parola "Caricamento"). Solo Hosting: online **v0.119.0+163** (`version.json` ok). Pacchetto privato ricostruito (collegamenti, icone delle creature, dati di tiro privati da approvare) e caricato in `compendium/privato/`: 82 file, manifest per ultimo, uguale a quello locale; senza accesso 403. Da ospite: niente Multiverso, 0 richieste al privato, 0 chiavi private sul dispositivo, Confronta funziona, 339 incantesimi, 0 errori.
+- **Prompt "Compendio al 100%" completato** (parti 0–9 + pubblicazioni A–D). Non unito in `main` (serve l'ok di Yato).
+
+*Prove da fare (Yato)*
+1. Biblioteca → pulsante "Preferiti": le voci con la stella di tutte le categorie e, sotto, gli aperti di recente.
+2. Apri Palla di fuoco → "Confronta" → scegli Globo cromatico: tabella dei dati (sul telefono l'etichetta sta sopra i due valori).
+3. Incantesimi → Filtri → "Tipo di danno" Fuoco, poi "Tiro salvezza" Destrezza: l'elenco si restringe.
+4. Apri una voce con un nome sottolineato nel testo e toccalo; poi Torre > Lingua in piedi e libbre: le misure del testo cambiano.
+5. Modalità sviluppatore → Sviluppatore → "Cosa manca": con il tuo account nella lista del gruppo 1.448 voci complete su 1.511; aprendo un capitolo vedi le voci da approvare.
+6. Sviluppatore → Lista del gruppo: c'è il tuo account? Se sì, compare il Multiverso e le 12 creature private hanno la loro icona.
+7. In Modalità sviluppatore apri un incantesimo privato: c'è "Tira dalla carta" (dati di tiro privati, da approvare).
+8. Esci e apri il sito da ospite: niente Multiverso, Confronta funziona.
