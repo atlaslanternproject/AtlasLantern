@@ -2355,3 +2355,14 @@ Valutazione: le regole esistono come voci `rule` + file in `lib/rules/` → stes
 6. Sviluppatore → Lista del gruppo: c'è il tuo account? Se sì, compare il Multiverso e le 12 creature private hanno la loro icona.
 7. In Modalità sviluppatore apri un incantesimo privato: c'è "Tira dalla carta" (dati di tiro privati, da approvare).
 8. Esci e apri il sito da ospite: niente Multiverso, Confronta funziona.
+
+## Correzioni del compendio (30/12/2026) — branch `tappa-compendio-100` (v0.120.0)
+- Valutazione: dati di tiro, schede e testi esistono → stesse voci; schema dei tiri esteso con campi facoltativi (`noCrit`, `noSave`, `apart`, `label`, `note`) senza cambiare chi non li usa; controllo "metà dei danni" nuovo (`domain/half_save_check.dart`, avvisi di `tool/build_compendium.dart`); schede in italiano con i campi che la carta leggeva già per le private (`headerIt`, `materialIt`, `castingTriggerIt`), misure con il modulo condiviso `presentation/unit_words.dart`. Test: `spell_roll_fields_test`, `spell_roll_apart_ui_test`, `half_save_check_test`, `spell_facts_it_test`.
+- Fatto: SAZ127/508/528/529 metà; SAZ088/134/082/148/520/521 tiri separati ed etichette; 339 intestazioni dall'SRD italiano; gittate in miglia; CND006, REG105, REG112, FAQ 60 corretti; approvate le 63 voci. "Cosa manca" (pubblico + privato): **1.511 su 1.511**, 0 mancanti, 0 da approvare. DA-CONFERMARE 61.
+
+*Prove da fare (Yato)*
+1. Apri Coltello di ghiaccio → Tira danni: il colpo nel totale, l'esplosione "a parte" con il tiro salvezza su Destrezza.
+2. Apri Sfera al vetriolo → Tira danni: la metà riguarda solo i 10d4; i 5d4 stanno a parte.
+3. Apri Scrigno segreto: durata e materiali in italiano; poi Torre > Lingua in piedi: "3 × 2 × 2 piedi".
+4. Apri Chiaroveggenza: gittata "1,5 km" (in piedi: "1 mi").
+5. Sviluppatore → Cosa manca: 1.511 su 1.511.

@@ -9,7 +9,8 @@
   "rolls": [
    {
     "dice": "2d10",
-    "kind": "heal"
+    "kind": "heal",
+    "label": "max_hp"
    }
   ]
  },

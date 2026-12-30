@@ -3860,7 +3860,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ60 => 'Perché alcuni incantesimi non hanno i pulsanti di tiro?';
 
   @override
-  String get faqA60 => 'I pulsanti ci sono solo per gli incantesimi con danni, cure o punti ferita temporanei da tirare, e solo dopo che i loro dati sono stati controllati e approvati. Gli incantesimi con effetti che cambiano secondo i casi (per esempio un tipo di danno a scelta) restano solo testo: decide il DM leggendo la descrizione.';
+  String get faqA60 => 'I pulsanti ci sono solo per gli incantesimi con danni, cure o punti ferita temporanei da tirare, e solo dopo che i loro dati sono stati controllati e approvati. Gli incantesimi con effetti che cambiano secondo i casi restano solo testo: decide il DM leggendo la descrizione.';
 
   @override
   String get spellRollCritRays => 'Colpo critico, raggio per raggio: tocca quelli che hanno fatto critico';
@@ -5487,4 +5487,61 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA77 => 'Con la Modalità sviluppatore attiva, apri Impostazioni > Sviluppatore > Cosa manca. Per ogni capitolo vedi quante voci sono complete e, aprendo la tendina, quali voci mancano di testo, dati, icona, collegamenti, ricerca o approvazione. La pagina conta da sola e non cambia niente.';
+
+  @override
+  String spellRollLabel(String label) {
+    String _temp0 = intl.Intl.selectLogic(
+      label,
+      {
+        'damage_taken': 'da sottrarre ai danni subiti',
+        'max_hp': 'punti ferita massimi e attuali in più',
+        'other': 'tiro',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String spellRollNote(String note) {
+    String _temp0 = intl.Intl.selectLogic(
+      note,
+      {
+        'explosion': 'Esplosione, a segno o mancato: il bersaglio e le creature vicine.',
+        'next_turn_failed_save': 'Alla fine del suo turno successivo, solo se il tiro salvezza è fallito.',
+        'start_of_turn': 'All\'inizio del turno, senza tiro salvezza.',
+        'end_of_turn': 'Alla fine del turno.',
+        'half_on_miss': 'Metà se il colpo manca.',
+        'nearby_creatures': 'Le creature vicine al bersaglio.',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spellRollApart => 'A parte, fuori dal totale';
+
+  @override
+  String get spellRollSaveNone => 'Se il bersaglio riesce il tiro salvezza: nessun danno.';
+
+  @override
+  String get spellFactNoCrit => 'il critico non lo raddoppia';
+
+  @override
+  String get spellFactNoSave => 'il tiro salvezza non lo riguarda';
+
+  @override
+  String get spellFactApart => 'a parte, fuori dal totale';
+
+  @override
+  String get compRangeUnlimited => 'Illimitata';
+
+  @override
+  String get compRangeSight => 'Vista';
+
+  @override
+  String get faqQ78 => 'Perché alcuni tiri compaiono \"a parte, fuori dal totale\"?';
+
+  @override
+  String get faqA78 => 'Perché nella regola sono danni diversi: per esempio l\'esplosione di Coltello di ghiaccio colpisce anche le creature vicine e ha il suo tiro salvezza, oppure dei danni arrivano solo al turno dopo. L\'app li tira e li mostra sotto il totale, ognuno con la sua frase, così non si sommano per sbaglio. Il DM decide come sempre.';
 }

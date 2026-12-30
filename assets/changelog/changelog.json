@@ -2,6 +2,24 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.120.0",
+      "date": "2026-12-30",
+      "it": [
+        "Tira dalla carta: i tiri separati nella regola ora sono separati anche nel risultato. Coltello di ghiaccio mostra l'esplosione a parte con il tiro salvezza su Destrezza e il critico raddoppia solo il colpo; Sfera al vetriolo mostra a parte i danni del turno dopo; Resistenza e Banchetto degli eroi hanno l'etichetta giusta.",
+        "Controllare acqua: metà dei danni se il tiro salvezza riesce, come dice il testo. Un controllo automatico confronta ora il testo e i dati.",
+        "Schede degli incantesimi in italiano: durata, tempo di lancio, materiali e condizione della reazione presi dall'SRD italiano, con le misure in metri o piedi secondo Torre > Lingua. Le gittate in miglia ora si vedono (in km o miglia), e Inviare e Miraggio arcano dicono \"Illimitata\" e \"Vista\".",
+        "Testi corretti: Incapacitato, Passo di viaggio (45 km al giorno) e l'esempio della Telepatia.",
+        "Compendio approvato tutto: le ultime regole, i due termini del glossario e i dati di tiro rimasti."
+      ],
+      "en": [
+        "Roll from the card: rolls that the rule keeps separate are now separate in the result too. Ice Knife shows the explosion apart with its Dexterity saving throw and a critical hit doubles only the hit; Vitriolic Sphere shows the next-turn damage apart; Resistance and Heroes' Feast have the right label.",
+        "Control Water: half damage on a successful saving throw, as the text says. An automatic check now compares text and data.",
+        "Spell cards in Italian: duration, casting time, materials and reaction trigger from the Italian SRD, with measures in metres or feet as set in Tower > Language. Ranges in miles are now shown (in km or miles), and Sending and Mirage Arcane say \"Unlimited\" and \"Sight\".",
+        "Fixed texts: Incapacitated, Travel Pace (45 km a day) and the Telepathy example.",
+        "The whole compendium is approved: the last rules, the two glossary terms and the remaining roll data."
+      ]
+    },
+    {
       "version": "0.119.0",
       "date": "2026-12-29",
       "it": [

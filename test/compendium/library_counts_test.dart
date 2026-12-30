@@ -54,17 +54,17 @@ CompendiumPack _private(EntryStatus status) => CompendiumPack(
 );
 
 void main() {
-  test('numeri dai pacchetti veri: 339 incantesimi, 15 condizioni, 216 oggetti, 212 regole, 17 talenti, 4 background, 9 specie, 12 classi, 102 mostri, il resto vuoto', () {
+  test('numeri dai pacchetti veri: 339 incantesimi, 15 condizioni, 216 oggetti, 223 regole, 17 talenti, 4 background, 9 specie, 12 classi, 102 mostri, il resto vuoto', () {
     final counts = countByCategory(CompendiumData(_realPacks()).visible(includeDrafts: false));
     expect(counts[CompendiumCategory.spells], 339);
     expect(counts[CompendiumCategory.conditions], 15);
     expect(counts[CompendiumCategory.items], 216);
-    expect(counts[CompendiumCategory.rules], 212);
+    expect(counts[CompendiumCategory.rules], 223); // 30/12/2026: approvate le ultime 11
     expect(counts[CompendiumCategory.classes], 12);
     expect(counts[CompendiumCategory.species], 9);
     expect(counts[CompendiumCategory.feats], 17);
     expect(counts[CompendiumCategory.backgrounds], 4);
-    expect(counts[CompendiumCategory.glossary], 152);
+    expect(counts[CompendiumCategory.glossary], 154); // 30/12/2026: GLO042 e GLO135
     expect(counts[CompendiumCategory.monsters], 102); // CRE001-102 (v0.114, 29/12/2026)
     const full = {
       CompendiumCategory.monsters,
@@ -91,7 +91,7 @@ void main() {
     expect(spells(EntryStatus.bozza), 339);
   });
 
-  testWidgets('riquadri: 339, 15, 216, 212, 17, 4, 9 e 12 scritti, "In arrivo" solo sulla categoria vuota', (t) async {
+  testWidgets('riquadri: 339, 15, 216, 223, 17, 4, 9 e 12 scritti, "In arrivo" solo sulla categoria vuota', (t) async {
     SharedPreferences.setMockInitialValues({});
     t.view.physicalSize = const Size(412, 1400);
     t.view.devicePixelRatio = 1;
@@ -113,12 +113,12 @@ void main() {
     expect(find.text('339'), findsOneWidget);
     expect(find.text('15'), findsOneWidget);
     expect(find.text('216'), findsOneWidget);
-    expect(find.text('212'), findsOneWidget);
+    expect(find.text('223'), findsOneWidget);
     expect(find.text('17'), findsOneWidget);
     expect(find.text('4'), findsOneWidget);
     expect(find.text('9'), findsOneWidget);
     expect(find.text('12'), findsOneWidget);
-    expect(find.text('152'), findsOneWidget);
+    expect(find.text('154'), findsOneWidget);
     expect(find.text('102'), findsOneWidget);
     expect(find.text('In arrivo'), findsNWidgets(CompendiumCategory.values.where((c) => !c.hiddenWhenEmpty).length - 10));
   });

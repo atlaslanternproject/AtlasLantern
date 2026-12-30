@@ -37,6 +37,13 @@ List<String> spellActionProblems(Map<String, Object?> d) {
     if (kind == SpellRollKind.damage && options == null && Dmg.byCode(r['damage'] as String?) == null) p.add('tipo di danno mancante');
     if (kind != SpellRollKind.damage && (r['damage'] != null || options != null)) p.add('tipo di danno solo per i danni');
     if (r['onHit'] == true && kind != SpellRollKind.damage) p.add('onHit solo per i danni');
+    // 30/12/2026: campi facoltativi del singolo tiro.
+    for (final k in ['noCrit', 'noSave', 'apart']) {
+      if (r[k] != null && r[k] != true) p.add('$k vale solo true');
+    }
+    if (r['noSave'] == true && d['save'] == null) p.add('noSave senza tiro salvezza');
+    if (r['label'] != null && !spellRollLabels.contains(r['label'])) p.add('label sconosciuta');
+    if (r['note'] != null && !spellRollNotes.contains(r['note'])) p.add('note sconosciuta');
     if (r['onHit'] == true && d['attack'] != null) p.add('onHit non serve: l\'incantesimo ha già il tiro per colpire');
   }
   final up = d['upcast'];
@@ -44,8 +51,8 @@ List<String> spellActionProblems(Map<String, Object?> d) {
     if (up is! Map || up['from'] is! int || (up['from']! as int) < 1 || (up['from']! as int) > 9) return p..add('upcast.from non valido');
     if (up['every'] != null && (up['every'] is! int || (up['every']! as int) < 1)) p.add('upcast.every non valido');
     for (final a in (up['add'] as List?) ?? const []) {
-      final ok = a is Map && a['roll'] is int && (a['roll']! as int) >= 0 && (a['roll']! as int) < rolls.length &&
-          (SpellDice.parse(a['dice']) != null || (a['flat'] is int && (a['flat']! as int) > 0));
+      final ok =
+          a is Map && a['roll'] is int && (a['roll']! as int) >= 0 && (a['roll']! as int) < rolls.length && (SpellDice.parse(a['dice']) != null || (a['flat'] is int && (a['flat']! as int) > 0));
       if (!ok) p.add('upcast.add non valido');
     }
     if (((up['add'] as List?) ?? const []).isEmpty && (up['count'] ?? 0) == 0) p.add('upcast senza aumento');

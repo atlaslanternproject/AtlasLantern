@@ -1,7 +1,7 @@
 {
  "pack": "spell_actions",
  "source": "srd52",
- "version": 7,
+ "version": 9,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -3077,8 +3077,8 @@
    "slug": "spell_action.resistance",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Resistenza",
     "en": "Resistance"
@@ -3093,7 +3093,8 @@
     "rolls": [
      {
       "dice": "1d4",
-      "kind": "penalty"
+      "kind": "penalty",
+      "label": "damage_taken"
      }
     ]
    },
@@ -3264,8 +3265,8 @@
    "slug": "spell_action.ice_knife",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Coltello di ghiaccio",
     "en": "Ice Knife"
@@ -3291,14 +3292,20 @@
      {
       "dice": "1d10",
       "kind": "damage",
-      "damage": "DMG008"
+      "damage": "DMG008",
+      "noSave": true
      },
      {
       "dice": "2d6",
       "kind": "damage",
-      "damage": "DMG003"
+      "damage": "DMG003",
+      "noCrit": true,
+      "apart": true,
+      "note": "explosion"
      }
-    ]
+    ],
+    "save": "AST002",
+    "onSave": "none"
    },
    "text": {},
    "links": [
@@ -3777,7 +3784,7 @@
    "slug": "spell_action.acid_arrow",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Freccia acida",
@@ -3854,7 +3861,7 @@
    "slug": "spell_action.enlarge_reduce",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Ingrandire/Ridurre",
@@ -4233,7 +4240,7 @@
    "slug": "spell_action.call_lightning",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Invocare il fulmine",
@@ -4465,7 +4472,7 @@
    "slug": "spell_action.confusion",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Confusione",
@@ -4493,7 +4500,7 @@
    "type": "spell_action",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Controllare acqua",
     "en": "Control Water"
@@ -4506,7 +4513,7 @@
     "spell": "SPL186",
     "batch": 4,
     "save": "AST001",
-    "onSave": "none",
+    "onSave": "half",
     "rolls": [
      {
       "dice": "2d8",
@@ -4626,7 +4633,7 @@
    "slug": "spell_action.guardian_of_faith",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Guardiano della fede",
@@ -4714,8 +4721,8 @@
    "slug": "spell_action.vitriolic_sphere",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Sfera al vetriolo",
     "en": "Vitriolic Sphere"
@@ -4747,7 +4754,10 @@
      {
       "dice": "5d4",
       "kind": "damage",
-      "damage": "DMG001"
+      "damage": "DMG001",
+      "noSave": true,
+      "apart": true,
+      "note": "next_turn_failed_save"
      }
     ]
    },
@@ -4815,7 +4825,7 @@
    "slug": "spell_action.contact_other_plane",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Contattare altri piani",
@@ -4902,7 +4912,7 @@
    "slug": "spell_action.conjure_elemental",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Evoca elementale",
@@ -4976,7 +4986,7 @@
    "slug": "spell_action.arcane_hand",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Mano arcana",
@@ -5152,8 +5162,8 @@
    "slug": "spell_action.heroes_feast",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
-   "version": 1,
+   "status": "approvata",
+   "version": 2,
    "name": {
     "it": "Banchetto degli eroi",
     "en": "Heroes' Feast"
@@ -5168,7 +5178,8 @@
     "rolls": [
      {
       "dice": "2d10",
-      "kind": "heal"
+      "kind": "heal",
+      "label": "max_hp"
      }
     ]
    },
@@ -5296,7 +5307,7 @@
    "slug": "spell_action.wall_of_ice",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Muro di ghiaccio",
@@ -5338,7 +5349,7 @@
    "slug": "spell_action.wall_of_thorns",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Muro di spine",
@@ -5523,7 +5534,7 @@
    "slug": "spell_action.delayed_blast_fireball",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Palla di fuoco ritardata",
@@ -5700,7 +5711,7 @@
    "slug": "spell_action.earthquake",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Terremoto",
@@ -5847,7 +5858,7 @@
    "slug": "spell_action.storm_of_vengeance",
    "type": "spell_action",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Tempesta di vendetta",

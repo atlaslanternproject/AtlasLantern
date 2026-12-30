@@ -783,6 +783,9 @@
   "GLO041": {
    "status": "approvata"
   },
+  "GLO042": {
+   "status": "approvata"
+  },
   "GLO043": {
    "status": "approvata"
   },
@@ -1057,6 +1060,9 @@
    "status": "approvata"
   },
   "GLO134": {
+   "status": "approvata"
+  },
+  "GLO135": {
    "status": "approvata"
   },
   "GLO136": {
@@ -1743,6 +1749,15 @@
   "REG067": {
    "status": "approvata"
   },
+  "REG068": {
+   "status": "approvata"
+  },
+  "REG069": {
+   "status": "approvata"
+  },
+  "REG070": {
+   "status": "approvata"
+  },
   "REG071": {
    "status": "approvata"
   },
@@ -1848,6 +1863,9 @@
   "REG105": {
    "status": "approvata"
   },
+  "REG106": {
+   "status": "approvata"
+  },
   "REG107": {
    "status": "approvata"
   },
@@ -1899,10 +1917,16 @@
   "REG123": {
    "status": "approvata"
   },
+  "REG124": {
+   "status": "approvata"
+  },
   "REG125": {
    "status": "approvata"
   },
   "REG126": {
+   "status": "approvata"
+  },
+  "REG127": {
    "status": "approvata"
   },
   "REG128": {
@@ -1930,6 +1954,21 @@
    "status": "approvata"
   },
   "REG136": {
+   "status": "approvata"
+  },
+  "REG137": {
+   "status": "approvata"
+  },
+  "REG138": {
+   "status": "approvata"
+  },
+  "REG139": {
+   "status": "approvata"
+  },
+  "REG140": {
+   "status": "approvata"
+  },
+  "REG141": {
    "status": "approvata"
   },
   "REG142": {
@@ -2184,6 +2223,9 @@
   "SAZ081": {
    "status": "approvata"
   },
+  "SAZ082": {
+   "status": "approvata"
+  },
   "SAZ083": {
    "status": "approvata"
   },
@@ -2197,6 +2239,9 @@
    "status": "approvata"
   },
   "SAZ087": {
+   "status": "approvata"
+  },
+  "SAZ088": {
    "status": "approvata"
   },
   "SAZ089": {
@@ -2247,7 +2292,13 @@
   "SAZ104": {
    "status": "approvata"
   },
+  "SAZ105": {
+   "status": "approvata"
+  },
   "SAZ106": {
+   "status": "approvata"
+  },
+  "SAZ107": {
    "status": "approvata"
   },
   "SAZ108": {
@@ -2280,6 +2331,9 @@
   "SAZ117": {
    "status": "approvata"
   },
+  "SAZ118": {
+   "status": "approvata"
+  },
   "SAZ119": {
    "status": "approvata"
   },
@@ -2301,6 +2355,9 @@
   "SAZ125": {
    "status": "approvata"
   },
+  "SAZ126": {
+   "status": "approvata"
+  },
   "SAZ127": {
    "status": "approvata"
   },
@@ -2313,10 +2370,16 @@
   "SAZ130": {
    "status": "approvata"
   },
+  "SAZ131": {
+   "status": "approvata"
+  },
   "SAZ132": {
    "status": "approvata"
   },
   "SAZ133": {
+   "status": "approvata"
+  },
+  "SAZ134": {
    "status": "approvata"
   },
   "SAZ135": {
@@ -2325,13 +2388,22 @@
   "SAZ136": {
    "status": "approvata"
   },
+  "SAZ137": {
+   "status": "approvata"
+  },
   "SAZ138": {
    "status": "approvata"
   },
   "SAZ139": {
    "status": "approvata"
   },
+  "SAZ140": {
+   "status": "approvata"
+  },
   "SAZ141": {
+   "status": "approvata"
+  },
+  "SAZ142": {
    "status": "approvata"
   },
   "SAZ143": {
@@ -2349,6 +2421,9 @@
   "SAZ147": {
    "status": "approvata"
   },
+  "SAZ148": {
+   "status": "approvata"
+  },
   "SAZ149": {
    "status": "approvata"
   },
@@ -2359,6 +2434,12 @@
    "status": "approvata"
   },
   "SAZ152": {
+   "status": "approvata"
+  },
+  "SAZ153": {
+   "status": "approvata"
+  },
+  "SAZ154": {
    "status": "approvata"
   },
   "SAZ155": {
@@ -2376,6 +2457,9 @@
   "SAZ159": {
    "status": "approvata"
   },
+  "SAZ160": {
+   "status": "approvata"
+  },
   "SAZ161": {
    "status": "approvata"
   },
@@ -2391,6 +2475,9 @@
   "SAZ165": {
    "status": "approvata"
   },
+  "SAZ166": {
+   "status": "approvata"
+  },
   "SAZ167": {
    "status": "approvata"
   },
@@ -2401,6 +2488,9 @@
    "status": "approvata"
   },
   "SAZ170": {
+   "status": "approvata"
+  },
+  "SAZ171": {
    "status": "approvata"
   },
   "SCL001": {

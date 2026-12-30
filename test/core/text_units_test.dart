@@ -29,6 +29,7 @@ void main() {
     expect(_c('2,5 cm'), '1 pollice');
     expect(_c('30 cm'), '1 piede');
     expect(_c('60 × 60 cm'), '2 × 2 piedi');
+    expect(_c('uno scrigno che misura 90 x 60 x 60 centimetri'), 'uno scrigno che misura 3 × 2 × 2 piedi');
     expect(_c('alti 120-210 centimetri'), 'alti da 4 a 7 piedi');
   });
   test('peso', () {

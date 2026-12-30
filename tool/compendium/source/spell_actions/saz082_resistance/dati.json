@@ -9,7 +9,8 @@
   "rolls": [
    {
     "dice": "1d4",
-    "kind": "penalty"
+    "kind": "penalty",
+    "label": "damage_taken"
    }
   ]
  },

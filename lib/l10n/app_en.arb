@@ -1240,7 +1240,7 @@
   "faqQ59": "Can I roll a spell's damage from its card?",
   "faqA59": "Yes, for spells with numbers (damage, healing, Temporary Hit Points), once their roll data is approved. Choose the slot (or the character level for cantrips), type your spellcasting ability modifier if needed and tap \"Roll damage\" or \"Roll healing\". The app explains the result but doesn't apply it to anyone: you read it at the table and the GM decides. It also works offline.",
   "faqQ60": "Why do some spells have no roll buttons?",
-  "faqA60": "Buttons are only there for spells with damage, healing or Temporary Hit Points to roll, and only after their data has been checked and approved. Spells whose effects change case by case (for example a damage type of your choice) stay text only: the GM decides by reading the description.",
+  "faqA60": "Buttons are only there for spells with damage, healing or Temporary Hit Points to roll, and only after their data has been checked and approved. Spells whose effects change case by case stay text only: the GM decides by reading the description.",
   "spellRollCritRays": "Critical hit, ray by ray: tap the ones that scored a critical",
   "spellRollCritOnHit": "A critical doubles only the dice of the hit's damage, not those of later turns.",
   "spellFactOnHit": "damage added to a hit: critical allowed",
@@ -1720,5 +1720,18 @@
   "devRulesNoEnglishHint": "{n}: counted apart, they don't block 100% (for now the app is in Italian).",
   "@devRulesNoEnglishHint": {"placeholders":{"n":{"type":"int"}}},
   "faqQ77": "How do I know whether the compendium is complete?",
-  "faqA77": "With Developer mode on, open Settings > Developer > What's missing. For every chapter you see how many entries are complete and, opening the row, which entries lack text, data, icon, links, search or approval. The page counts by itself and changes nothing."
+  "faqA77": "With Developer mode on, open Settings > Developer > What's missing. For every chapter you see how many entries are complete and, opening the row, which entries lack text, data, icon, links, search or approval. The page counts by itself and changes nothing.",
+  "spellRollLabel": "{label, select, damage_taken{to subtract from the damage taken} max_hp{extra maximum and current Hit Points} other{roll}}",
+  "@spellRollLabel": {"placeholders":{"label":{"type":"String"}}},
+  "spellRollNote": "{note, select, explosion{Explosion, hit or miss: the target and nearby creatures.} next_turn_failed_save{At the end of its next turn, only if the saving throw failed.} start_of_turn{At the start of the turn, no saving throw.} end_of_turn{At the end of the turn.} half_on_miss{Half if the attack misses.} nearby_creatures{The creatures near the target.} other{}}",
+  "@spellRollNote": {"placeholders":{"note":{"type":"String"}}},
+  "spellRollApart": "Separately, not in the total",
+  "spellRollSaveNone": "If the target succeeds on the saving throw: no damage.",
+  "spellFactNoCrit": "not doubled on a critical hit",
+  "spellFactNoSave": "not affected by the saving throw",
+  "spellFactApart": "separate, not in the total",
+  "compRangeUnlimited": "Unlimited",
+  "compRangeSight": "Sight",
+  "faqQ78": "Why do some rolls appear \"separately, not in the total\"?",
+  "faqA78": "Because in the rule they are separate damage: for example Ice Knife's explosion also hits nearby creatures and has its own saving throw, or some damage only comes on the next turn. The app rolls them and shows them under the total, each with its own sentence, so they aren't added by mistake. The GM decides, as always."
 }

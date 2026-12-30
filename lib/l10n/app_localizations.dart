@@ -6476,7 +6476,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA60.
   ///
   /// In en, this message translates to:
-  /// **'Buttons are only there for spells with damage, healing or Temporary Hit Points to roll, and only after their data has been checked and approved. Spells whose effects change case by case (for example a damage type of your choice) stay text only: the GM decides by reading the description.'**
+  /// **'Buttons are only there for spells with damage, healing or Temporary Hit Points to roll, and only after their data has been checked and approved. Spells whose effects change case by case stay text only: the GM decides by reading the description.'**
   String get faqA60;
 
   /// No description provided for @spellRollCritRays.
@@ -8620,6 +8620,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'With Developer mode on, open Settings > Developer > What\'s missing. For every chapter you see how many entries are complete and, opening the row, which entries lack text, data, icon, links, search or approval. The page counts by itself and changes nothing.'**
   String get faqA77;
+
+  /// No description provided for @spellRollLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{label, select, damage_taken{to subtract from the damage taken} max_hp{extra maximum and current Hit Points} other{roll}}'**
+  String spellRollLabel(String label);
+
+  /// No description provided for @spellRollNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{note, select, explosion{Explosion, hit or miss: the target and nearby creatures.} next_turn_failed_save{At the end of its next turn, only if the saving throw failed.} start_of_turn{At the start of the turn, no saving throw.} end_of_turn{At the end of the turn.} half_on_miss{Half if the attack misses.} nearby_creatures{The creatures near the target.} other{}}'**
+  String spellRollNote(String note);
+
+  /// No description provided for @spellRollApart.
+  ///
+  /// In en, this message translates to:
+  /// **'Separately, not in the total'**
+  String get spellRollApart;
+
+  /// No description provided for @spellRollSaveNone.
+  ///
+  /// In en, this message translates to:
+  /// **'If the target succeeds on the saving throw: no damage.'**
+  String get spellRollSaveNone;
+
+  /// No description provided for @spellFactNoCrit.
+  ///
+  /// In en, this message translates to:
+  /// **'not doubled on a critical hit'**
+  String get spellFactNoCrit;
+
+  /// No description provided for @spellFactNoSave.
+  ///
+  /// In en, this message translates to:
+  /// **'not affected by the saving throw'**
+  String get spellFactNoSave;
+
+  /// No description provided for @spellFactApart.
+  ///
+  /// In en, this message translates to:
+  /// **'separate, not in the total'**
+  String get spellFactApart;
+
+  /// No description provided for @compRangeUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get compRangeUnlimited;
+
+  /// No description provided for @compRangeSight.
+  ///
+  /// In en, this message translates to:
+  /// **'Sight'**
+  String get compRangeSight;
+
+  /// No description provided for @faqQ78.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do some rolls appear \"separately, not in the total\"?'**
+  String get faqQ78;
+
+  /// No description provided for @faqA78.
+  ///
+  /// In en, this message translates to:
+  /// **'Because in the rule they are separate damage: for example Ice Knife\'s explosion also hits nearby creatures and has its own saving throw, or some damage only comes on the next turn. The app rolls them and shows them under the total, each with its own sentence, so they aren\'t added by mistake. The GM decides, as always.'**
+  String get faqA78;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

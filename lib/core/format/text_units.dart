@@ -5,7 +5,7 @@
 // Forme (prompt_pezzi, punto 6; un test ciascuna in test/core/text_units_test.dart):
 // metri con virgola, coppie "18/36 metri", "10 × 3 metri" (solo la misura), "1d10 × 3 metri",
 // "lunga 9 metri e larga 1,5" (numero senza unità dopo un altro), aree ("metri quadrati"),
-// chilometri, centimetri ("60 × 60 cm", "120-210 centimetri"), chili. Litri e grammi no.
+// chilometri, centimetri ("60 × 60 cm", "120-210 centimetri", "90 x 60 x 60 centimetri"), chili. Litri e grammi no.
 // Le voci in [noAutoConvert] restano in metri (il numero cambia significato).
 // Solo Dart puro. Se una forma non si converte: guardare le espressioni qui sotto.
 import 'atlas_formats.dart';
@@ -46,6 +46,11 @@ String convertTextUnits(String text, UnitWords w, {required bool feet, required 
     s = s.replaceAllMapped(RegExp('$_n-$_n (?:centimetri|cm)\\b'), (m) {
       final b = _v(m[2]!);
       return '${w.range(cm(_v(m[1]!)), cm(b))} ${cmWord(b, cm(b))}';
+    });
+    // 30/12/2026: tre misure "90 x 60 x 60 centimetri" (Scrigno segreto), con x o ×.
+    s = s.replaceAllMapped(RegExp('$_n [x×] $_n [x×] $_n (?:centimetri|cm)\\b'), (m) {
+      final c = _v(m[3]!);
+      return '${cm(_v(m[1]!))} × ${cm(_v(m[2]!))} × ${cm(c)} ${cmWord(c, cm(c))}';
     });
     s = s.replaceAllMapped(RegExp('$_n × $_n (?:centimetri|cm)\\b'), (m) {
       final b = _v(m[2]!);

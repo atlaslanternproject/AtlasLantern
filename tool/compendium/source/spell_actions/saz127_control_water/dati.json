@@ -7,7 +7,7 @@
   "spell": "SPL186",
   "batch": 4,
   "save": "AST001",
-  "onSave": "none",
+  "onSave": "half",
   "rolls": [
    {
     "dice": "2d8",

@@ -26,6 +26,7 @@ import '../domain/text_links.dart';
 import '../providers/compendium_providers.dart';
 import 'browse/entry_viewer.dart';
 import 'entry_text_scope.dart';
+import 'unit_words.dart';
 
 /// Spazio tra un paragrafo e una tabella (o tra due tabelle).
 const double _gap = AtlasSpacing.sm2;
@@ -71,11 +72,7 @@ class _EntryTextState extends ConsumerState<EntryText> {
     if ((feet || pounds) && !noAutoConvert.contains(entry?.id)) {
       text = convertTextUnits(
         text,
-        UnitWords(
-          foot: l10n.unitFoot, feet: l10n.unitFeet, mile: l10n.unitMile, miles: l10n.unitMiles,
-          inch: l10n.unitInch, inches: l10n.unitInches, pound: l10n.unitPound, pounds: l10n.unitPounds,
-          squareFeet: l10n.unitSquareFeet, squareSide: l10n.unitSquareSide, range: l10n.unitRange,
-        ),
+        unitWordsOf(l10n),
         feet: feet,
         pounds: pounds,
         locale: lang,

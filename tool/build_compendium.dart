@@ -21,11 +21,16 @@
 // 4. controlli (lib/compendium/domain/pack_validator.dart): se uno fallisce si ferma e
 //    dice quale voce e perché;
 // 5. scrive assets/compendium/<pacchetto>.json + manifest.json (versione + sha256);
+// 4b. avvisi "metà dei danni" (30/12/2026, half_save_check.dart): dati di tiro con onSave
+//    diverso da quello che dice il testo italiano; eccezioni con il motivo in
+//    tool/compendium/half_save_exceptions.json (privato: lo stesso nome accanto alle sorgenti).
 // 6. copia le revisioni in assets/compendium/reviews.json (la Revisione parte da lì).
 import 'dart:convert';
 import 'dart:io';
 import 'package:crypto/crypto.dart';
+import 'package:atlaslantern_flutter/compendium/domain/compendium_entry.dart';
 import 'package:atlaslantern_flutter/compendium/domain/compendium_pack.dart';
+import 'package:atlaslantern_flutter/compendium/domain/half_save_check.dart';
 import 'package:atlaslantern_flutter/compendium/domain/pack_validator.dart';
 import 'compendium/pack_builder.dart';
 
@@ -82,6 +87,7 @@ Future<void> main(List<String> args) async {
     problems.forEach(stderr.writeln);
     exit(1);
   }
+  _halfSaveWarnings(packs, isPrivate ? '$src/../half_save_exceptions.json' : 'tool/compendium/half_save_exceptions.json', isPrivate);
   for (final p in packs) {
     final target = File('$out/${p.file}');
     final same = target.existsSync() && target.readAsStringSync() == p.json;
@@ -149,3 +155,20 @@ Set<String> publicIds(Directory dir) => {
       for (final f in dir.listSync().whereType<File>().where((f) => f.path.endsWith('_srd.json')))
         ...CompendiumPack.fromJson(jsonDecode(f.readAsStringSync()) as Map<String, Object?>).entries.map((e) => e.id),
     };
+
+/// Avvisi "metà dei danni" (non fermano lo script): incantesimi dai pacchetti costruiti e,
+/// per il privato, anche da quelli pubblici.
+void _halfSaveWarnings(List<BuiltPack> packs, String exceptionsPath, bool isPrivate) {
+  final all = <CompendiumEntry>[
+    for (final p in packs) ...p.pack.entries,
+    if (isPrivate)
+      for (final f in Directory(_outDir).listSync().whereType<File>().where((f) => f.path.endsWith('_srd.json')))
+        ...CompendiumPack.fromJson(jsonDecode(f.readAsStringSync()) as Map<String, Object?>).entries,
+  ];
+  final ex = File(exceptionsPath);
+  final exceptions = ex.existsSync() ? (jsonDecode(ex.readAsStringSync()) as Map).cast<String, String>() : const <String, String>{};
+  final warnings = halfSaveWarnings([for (final p in packs) ...p.pack.entries], {for (final e in all) e.id: e}, exceptions);
+  for (final w in warnings) {
+    stderr.writeln('AVVISO $w');
+  }
+}

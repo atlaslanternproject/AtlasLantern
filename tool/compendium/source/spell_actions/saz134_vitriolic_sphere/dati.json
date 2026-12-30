@@ -26,7 +26,10 @@
    {
     "dice": "5d4",
     "kind": "damage",
-    "damage": "DMG001"
+    "damage": "DMG001",
+    "noSave": true,
+    "apart": true,
+    "note": "next_turn_failed_save"
    }
   ]
  },

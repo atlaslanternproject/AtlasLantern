@@ -20,14 +20,20 @@
    {
     "dice": "1d10",
     "kind": "damage",
-    "damage": "DMG008"
+    "damage": "DMG008",
+    "noSave": true
    },
    {
     "dice": "2d6",
     "kind": "damage",
-    "damage": "DMG003"
+    "damage": "DMG003",
+    "noCrit": true,
+    "apart": true,
+    "note": "explosion"
    }
-  ]
+  ],
+  "save": "AST002",
+  "onSave": "none"
  },
  "links": [
   "SPL013"

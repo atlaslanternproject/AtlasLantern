@@ -8,8 +8,10 @@
 // [nameOf] dà i nomi delle voci collegate (proprietà, munizioni…). Dotazioni e lingue
 // (24/12/2026): pack_language_facts.dart. Talenti e background (24/12/2026): feat_background_facts.dart.
 // Specie (24/12/2026): species_facts.dart. Classi e sottoclassi (24/12/2026): class_facts.dart, subclass_facts.dart.
-// Valori ancora in inglese nei dati (es. durata "1 minute"): si traducono quando si
-// scrivono i testi italiani.
+// 30/12/2026: incantesimi pubblici con durata, tempo di lancio lungo, materiali e condizione
+// della reazione in italiano dall'SRD (headerIt, materialIt, castingTriggerIt), misure secondo
+// Torre > Lingua (unit_words.dart); gittate in miglia (km dall'SRD italiano) e parole giuste
+// per "illimitata" e "vista". La gittata la calcola sempre l'app (mai headerIt.range nei pubblici).
 import 'package:flutter/material.dart';
 import '../../features/settings/provider/regional_provider.dart';
 import '../../l10n/app_localizations.dart';
@@ -22,6 +24,7 @@ import 'item_facts.dart';
 import 'pack_language_facts.dart';
 import 'plane_facts.dart';
 import 'species_facts.dart';
+import 'unit_words.dart';
 import 'subclass_facts.dart';
 
 export 'equipment_facts.dart' show EntryName;
@@ -84,8 +87,14 @@ List<(String, String)> entryFacts(AppLocalizations l10n, CompendiumEntry e, Atla
   final rangeText = switch (range['kind']) {
     'self' => l10n.compRangeSelf,
     'touch' => l10n.compRangeTouch,
-    'special' => l10n.compRangeSpecial,
-    _ => range['feet'] is int ? formats.length((range['feet'] as int).toDouble()) : '—',
+    'special' => switch (range['raw']) {
+        'Unlimited' => l10n.compRangeUnlimited,
+        'Sight' => l10n.compRangeSight,
+        _ => l10n.compRangeSpecial,
+      },
+    _ when range['feet'] is int => formats.length((range['feet'] as int).toDouble()),
+    _ when range['miles'] is num => formats.miles((range['miles'] as num).toDouble(), km: (range['km'] as num?)?.toDouble()),
+    _ => '—',
   };
   final cast = switch (d['castingTime']) {
     'action' => l10n.compActionAction,
@@ -97,17 +106,18 @@ List<(String, String)> entryFacts(AppLocalizations l10n, CompendiumEntry e, Atla
   // castingTriggerIt) quando la voce li ha; altrimenti i campi di sempre.
   final it = l10n.localeName == 'it';
   final header = it ? (d['headerIt'] as Map?) : null;
-  final trigger = (it ? d['castingTriggerIt'] : null) ?? d['castingTrigger'];
+  String? local(Object? v) => v == null ? null : (it ? localUnits('$v', l10n, formats, id: e.id) : '$v');
+  final trigger = local((it ? d['castingTriggerIt'] : null) ?? d['castingTrigger']);
   final comps = ((d['components'] as List?) ?? const []).map((c) => '$c'.toUpperCase()).join(', ');
-  final material = (it ? d['materialIt'] : null) ?? d['material'];
+  final material = local((it ? d['materialIt'] : null) ?? d['material']);
   return [
     (l10n.compLevel, level == 0 ? l10n.compCantrip : '$level'),
     (l10n.compSchool, l10n.compSchoolName('${d['school']}')),
     (l10n.compClasses, ((d['classes'] as List?) ?? const []).map((c) => l10n.compClassName('$c')).join(', ')),
-    (l10n.compCastingTime, '${header?['castingTime'] ?? (trigger == null ? cast : '$cast, $trigger')}'),
-    (l10n.compRange, '${header?['range'] ?? rangeText}'),
+    (l10n.compCastingTime, local(header?['castingTime']) ?? (trigger == null ? cast : '$cast, $trigger')),
+    (l10n.compRange, local(header?['range']) ?? rangeText),
     (l10n.compComponents, material == null ? comps : '$comps ($material)'),
-    (l10n.compDuration, '${header?['duration'] ?? d['duration']}'),
+    (l10n.compDuration, local(header?['duration']) ?? '${d['duration']}'),
     (l10n.compConcentration, d['concentration'] == true ? l10n.compYes : l10n.compNo),
     (l10n.compRitual, d['ritual'] == true ? l10n.compYes : l10n.compNo),
   ];

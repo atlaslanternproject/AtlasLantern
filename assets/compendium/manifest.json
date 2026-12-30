@@ -20,8 +20,8 @@
   },
   "conditions": {
    "file": "conditions_srd.json",
-   "version": 4,
-   "sha256": "75aa3908b2310fb05c68b9caae300c72e053f7130c0515d80632197cc4b5d2a6",
+   "version": 5,
+   "sha256": "c0e9e0cdbc2998884f62f4d23794d35910c37c3aa16813ddfc349a1a98b156b3",
    "entries": 15
   },
   "feats": {
@@ -32,8 +32,8 @@
   },
   "glossary": {
    "file": "glossary_srd.json",
-   "version": 3,
-   "sha256": "cd535a79fbdf51e9c5a13b8207e44b2a5cec5ee92250969200493cca909e8637",
+   "version": 4,
+   "sha256": "e3440243dbf4256aca52b05b99f6bbd86a57343c2e67d86fe092793778c05024",
    "entries": 154
   },
   "languages": {
@@ -56,8 +56,8 @@
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 26,
-   "sha256": "c4ff19cf012de127d1892f9d6efc7bd282548e97a38e1a44e5e9fb3a661bd207",
+   "version": 27,
+   "sha256": "0452acdf6f910715dd41267d5759873b1b5c8a87bbc24ea569c61157672963bc",
    "entries": 186
   },
   "species": {
@@ -68,14 +68,14 @@
   },
   "spell_actions": {
    "file": "spell_actions_srd.json",
-   "version": 7,
-   "sha256": "b96bf45be05e651ccb1162622b7642ca4c59f06388f78fab7435cbe1b545da02",
+   "version": 9,
+   "sha256": "c58eb48199acc7d3fe458a79aba865d40e807020df05f0b28c2310d4a4a9a53d",
    "entries": 171
   },
   "spells": {
    "file": "spells_srd.json",
-   "version": 7,
-   "sha256": "232710e8adaabb3c697f282d7be419c21904df13e2d2f5a49983c75b15d47584",
+   "version": 8,
+   "sha256": "7baba1d4051b6ad7974c70502791465f253d715c127f3fd84b742c692a3ec6e1",
    "entries": 339
   },
   "tools": {

@@ -38,8 +38,8 @@ void main() {
     expect(all.where((e) => matchesBatch(e, const {})).length, all.length, reason: 'nessun lotto scelto = tutto');
     expect(all.where((e) => e.type == 'spell' && matchesBatch(e, {1})), isEmpty);
     expect(all.where((e) => e.type == 'spell_action' && matchesBatch(e, {1, 2, 3})).every((e) => e.isApproved), isTrue, reason: 'approvati il 24/12/2026');
-    // Lotto 4: 17 restano da approvare (dubbi in DA-CONFERMARE 57).
-    expect(all.where((e) => e.type == 'spell_action' && matchesBatch(e, {4}) && !e.isApproved).length, 17);
+    // Lotto 4: i 17 rimasti da approvare (DA-CONFERMARE 57) approvati il 30/12/2026.
+    expect(all.where((e) => e.type == 'spell_action' && matchesBatch(e, {4}) && !e.isApproved).length, 0);
   });
 
   testWidgets('scheda di revisione SAZ: dati in parole + testo dell\'incantesimo', (t) async {

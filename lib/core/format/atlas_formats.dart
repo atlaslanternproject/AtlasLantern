@@ -53,6 +53,11 @@ String formatLength(double feet, {String unit = lengthMeters, String locale = 'i
 String formatTravelSpeed(double mph, {String unit = lengthMeters, String locale = 'it'}) =>
     unit == lengthFeet ? '${_number(mph, locale)} mph' : '${_number(mph * kilometersPerMile, locale)} km/h';
 
+/// Distanza lunga dalle miglia del manuale (30/12/2026, gittate in miglia): "1 mi" oppure
+/// "1,5 km" (1 miglio = 1,5 km; [km] = il numero dell'SRD italiano quando lo dà).
+String formatMiles(double miles, {String unit = lengthMeters, String locale = 'it', double? km}) =>
+    unit == lengthFeet ? '${_number(miles, locale)} mi' : '${_number(km ?? miles * kilometersPerMile, locale)} km';
+
 /// Peso dalle libbre del manuale, es. 3 lb → "1,5 kg" oppure "3 lb".
 String formatWeight(double pounds, {String unit = weightKilograms, String locale = 'it'}) =>
     unit == weightPounds

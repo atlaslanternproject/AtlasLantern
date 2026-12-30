@@ -9,6 +9,8 @@
 //   (24/12/2026: ogni raggio ha il suo tiro per colpire);
 // - modificatore da incantatore: lo scrive il giocatore, mai inventato (null = manca);
 // - tiro salvezza riuscito con "metà": metà del totale, per difetto.
+// - 30/12/2026: un tiro "a parte" (apart) non entra nel totale e ha la sua metà; un tiro
+//   "noSave" resta intero anche se il tiro salvezza riesce.
 // - dadi veri (28/12/2026, Torre > Gameplay su Manuale): il giocatore scrive il TOTALE di ogni
 //   gruppo di dadi (spellDiceGroups dice quali, nell'ordine) e qui si aggiungono numero fisso e
 //   modificatore, come con i dadi dell'app ([manualTotals]); senza, tutto come prima.
@@ -33,8 +35,7 @@ class SpellRollPlan {
 }
 
 /// Gradini di potenziamento con lo slot [slot] (0 se lo slot è quello base).
-int upcastSteps(SpellUpcast? up, int slot) =>
-    up == null || slot <= up.from ? 0 : (slot - up.from) ~/ up.every;
+int upcastSteps(SpellUpcast? up, int slot) => up == null || slot <= up.from ? 0 : (slot - up.from) ~/ up.every;
 
 /// Piano dei dadi per lo slot [level] (o il livello del personaggio per i trucchetti).
 SpellRollPlan planSpellRoll(SpellAction a, int level) {
@@ -59,7 +60,17 @@ SpellRollPlan planSpellRoll(SpellAction a, int level) {
 
 /// Un pezzo del risultato: un tiro di un dardo/raggio.
 class RolledPart {
-  const RolledPart({required this.instance, required this.spec, required this.sides, required this.values, required this.bonus, required this.mod, required this.total, this.critical = false, this.manualCount});
+  const RolledPart({
+    required this.instance,
+    required this.spec,
+    required this.sides,
+    required this.values,
+    required this.bonus,
+    required this.mod,
+    required this.total,
+    this.critical = false,
+    this.manualCount,
+  });
 
   final int instance;
   final SpellRollSpec spec;
@@ -83,21 +94,41 @@ class SpellRollResult {
   bool get critical => parts.any((p) => p.critical);
   final bool halfOnSave;
 
+  /// Pezzi che entrano nel totale (30/12/2026: senza quelli "a parte").
+  List<RolledPart> get main => [
+    for (final p in parts)
+      if (!p.spec.apart) p,
+  ];
+
+  /// Pezzi mostrati a parte, fuori dal totale.
+  List<RolledPart> get apart => [
+    for (final p in parts)
+      if (p.spec.apart) p,
+  ];
+
+  /// Il tiro salvezza riguarda il pezzo [p] (incantesimo con metà e tiro non "noSave").
+  bool savesHalf(RolledPart p) => halfOnSave && !p.spec.noSave;
+
   /// Totale per tipo (danni per tipo di danno, cura, PF temporanei).
   Map<String, int> get totals {
     final out = <String, int>{};
-    for (final p in parts) {
+    for (final p in main) {
       // Danni di un tipo a scelta (29/12/2026): chiave "choice".
-      final key = p.spec.kind == SpellRollKind.damage ? (p.spec.damage?.code ?? 'choice') : p.spec.kind.name;
+      final key = p.spec.label ?? (p.spec.kind == SpellRollKind.damage ? (p.spec.damage?.code ?? 'choice') : p.spec.kind.name);
       out[key] = (out[key] ?? 0) + p.total;
     }
     return out;
   }
 
-  int get total => parts.fold(0, (a, p) => a + p.total);
+  int get total => main.fold(0, (a, p) => a + p.total);
 
-  /// Totale se il tiro salvezza riesce ("metà dei danni", per difetto).
-  int? get onSuccessfulSave => halfOnSave ? total ~/ 2 : null;
+  /// Totale se il tiro salvezza riesce ("metà dei danni", per difetto): i tiri "noSave"
+  /// restano interi; null se la metà non riguarda nessun pezzo del totale.
+  int? get onSuccessfulSave {
+    final half = main.where(savesHalf);
+    if (half.isEmpty) return null;
+    return main.where((p) => !savesHalf(p)).fold(0, (a, p) => a + p.total) + half.fold(0, (a, p) => a + p.total) ~/ 2;
+  }
 }
 
 /// Errore: serve il modificatore da incantatore e non è stato scritto.
@@ -107,11 +138,10 @@ class MissingSpellModifier implements Exception {
 
 /// Gruppi di dadi da tirare, nell'ordine di [rollSpell]: (quanti dadi, facce).
 List<(int, int)> spellDiceGroups(SpellAction a, SpellRollPlan plan, {required Set<SpellRollKind> kinds, Set<int> critical = const {}}) => [
-      for (var i = 0; i < plan.instances; i++)
-        for (final r in plan.rolls)
-          if (kinds.contains(r.spec.kind) && r.dice.count > 0)
-            (critical.contains(i) && a.critFor(r.spec) ? r.dice.count * 2 : r.dice.count, r.dice.sides),
-    ];
+  for (var i = 0; i < plan.instances; i++)
+    for (final r in plan.rolls)
+      if (kinds.contains(r.spec.kind) && r.dice.count > 0) (critical.contains(i) && a.critFor(r.spec) ? r.dice.count * 2 : r.dice.count, r.dice.sides),
+];
 
 /// Tira i dadi del piano. [die] dà un numero da 1 a sides (dadi dell'app o fissi nei test).
 /// [kinds] = quali tiri fare (danni, oppure cura e PF temporanei).

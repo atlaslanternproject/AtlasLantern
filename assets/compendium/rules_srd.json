@@ -1,7 +1,7 @@
 {
  "pack": "rules",
  "source": "srd52",
- "version": 26,
+ "version": 27,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -3021,7 +3021,7 @@
    "slug": "rule.lingue_iniziali",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Lingue iniziali",
@@ -3049,7 +3049,7 @@
    "slug": "rule.libro_incantesimi",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Libro degli incantesimi",
@@ -3077,7 +3077,7 @@
    "slug": "rule.equipaggiamento_classe",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Equipaggiamento iniziale della classe",
@@ -4163,7 +4163,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Passo di viaggio e ordine di marcia",
     "en": "Travel Pace and Marching Order"
@@ -4180,7 +4180,7 @@
     "test": "test/rules/movimento/reg105_passo_viaggio_test.dart"
    },
    "text": {
-    "it": "**Regola.** Veloce: 120 m al minuto, 6 km all'ora, 48 km al giorno; svantaggio a Saggezza (Percezione o Sopravvivenza) e Destrezza (Furtività). Normale: 90 m, 4,5 km, 36 km; svantaggio a Destrezza (Furtività). Lento: 60 m, 3 km, 27 km; vantaggio a Saggezza (Percezione o Sopravvivenza). A cavallo si percorre il doppio per 1 ora, poi le cavalcature hanno bisogno di un riposo. Il terreno fissa il passo massimo; una buona strada lo alza di un gradino; se qualcuno ha la Velocità ridotta alla metà o meno si va Lenti. Oltre 8 ore al giorno: alla fine di ogni ora in più, tiro salvezza su Costituzione con CD 10 + 1 per ogni ora oltre le 8, o 1 livello di Indebolimento. Con un movimento speciale a lungo (per esempio in volo): chilometri all'ora = Velocità in metri ÷ 2 circa (miglia all'ora = Velocità in piedi ÷ 10). Il gruppo decide e annota l'ordine di marcia: serve a sapere chi incontra per primo trappole e nemici.\n\n**Esempio.** Nona ora di viaggio → tiro salvezza CD 11.",
+    "it": "**Regola.** Veloce: 120 m al minuto, 6 km all'ora, 45 km al giorno; svantaggio a Saggezza (Percezione o Sopravvivenza) e Destrezza (Furtività). Normale: 90 m, 4,5 km, 36 km; svantaggio a Destrezza (Furtività). Lento: 60 m, 3 km, 27 km; vantaggio a Saggezza (Percezione o Sopravvivenza). A cavallo si percorre il doppio per 1 ora, poi le cavalcature hanno bisogno di un riposo. Il terreno fissa il passo massimo; una buona strada lo alza di un gradino; se qualcuno ha la Velocità ridotta alla metà o meno si va Lenti. Oltre 8 ore al giorno: alla fine di ogni ora in più, tiro salvezza su Costituzione con CD 10 + 1 per ogni ora oltre le 8, o 1 livello di Indebolimento. Con un movimento speciale a lungo (per esempio in volo): chilometri all'ora = Velocità in metri ÷ 2 circa (miglia all'ora = Velocità in piedi ÷ 10). Il gruppo decide e annota l'ordine di marcia: serve a sapere chi incontra per primo trappole e nemici.\n\n**Esempio.** Nona ora di viaggio → tiro salvezza CD 11.",
     "en": "**Rule.** Fast: 400 feet per minute, 4 miles per hour, 30 miles per day; Disadvantage on Wisdom (Perception or Survival) and Dexterity (Stealth). Normal: 300 feet, 3 miles, 24 miles; Disadvantage on Dexterity (Stealth). Slow: 200 feet, 2 miles, 18 miles; Advantage on Wisdom (Perception or Survival). On mounts the group moves twice as far for 1 hour, then the mounts need a rest. Terrain sets the maximum pace; a good road raises it one step; if anyone's Speed is halved or worse, the group goes Slow. Beyond 8 hours a day: at the end of each extra hour, a Constitution saving throw with DC 10 + 1 per hour past 8, or 1 Exhaustion level. Long special movement (such as flying): miles per hour = Speed ÷ 10. The group sets and records its marching order: it shows who meets traps and enemies first.\n\n**Example.** Ninth hour of travel → DC 11 saving throw."
    },
    "links": [
@@ -4193,7 +4193,7 @@
    "slug": "rule.velocita_speciali",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Velocità e velocità speciali",
@@ -4388,7 +4388,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Telepatia",
     "en": "Telepathy"
@@ -4408,7 +4408,7 @@
     }
    },
    "text": {
-    "it": "**Regola.** La telepatia è una capacità magica per comunicare mentalmente con una creatura entro una gittata. La creatura contattata non deve conoscere la tua lingua, ma deve capirne almeno una o essere telepatica. Non serve vederla; inizi e chiudi il contatto quando vuoi, senza azione. Il contatto non parte e si rompe se uno dei due è Incapacitato, se l'altra creatura esce dalla gittata o se contatti un'altra creatura. Chi non è telepatico riceve i messaggi e, una volta contattato, può rispondere finché dura il contatto, ma non può iniziarlo.\n\n**Esempio.** Un mind flayer parla nella mente di un guerriero a 30 m che non conosce la sua lingua.",
+    "it": "**Regola.** La telepatia è una capacità magica per comunicare mentalmente con una creatura entro una gittata. La creatura contattata non deve conoscere la tua lingua, ma deve capirne almeno una o essere telepatica. Non serve vederla; inizi e chiudi il contatto quando vuoi, senza azione. Il contatto non parte e si rompe se uno dei due è Incapacitato, se l'altra creatura esce dalla gittata o se contatti un'altra creatura. Chi non è telepatico riceve i messaggi e, una volta contattato, può rispondere finché dura il contatto, ma non può iniziarlo.\n\n**Esempio.** Una creatura telepatica parla nella mente di un guerriero a 30 m che non conosce la sua lingua.",
     "en": "**Rule.** Telepathy is a magical ability to communicate mentally with a creature within a specified range. The contacted creature needn't share a language with you, but it must understand at least one language or be telepathic. You needn't see it; you start or end contact at any time, no action required. Contact can't start, and breaks, if either of you is Incapacitated, if the other creature leaves the range, or if you contact a different creature. A non-telepath receives messages and, once contacted, can answer while the contact lasts, but can't start it.\n\n**Example.** A telepathic creature speaks into the mind of a fighter 100 feet away who doesn't know its language."
    },
    "links": [
@@ -4758,7 +4758,7 @@
    "slug": "rule.combinare_effetti",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Combinare gli effetti degli incantesimi",
@@ -4850,7 +4850,7 @@
    "slug": "rule.multiclasse",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Multiclasse",
@@ -5173,7 +5173,7 @@
    "slug": "rule.interagire_oggetti",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 1,
    "name": {
     "it": "Interagire con gli oggetti",
@@ -5201,7 +5201,7 @@
    "slug": "rule.non_visti",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Attaccanti e bersagli non visti",
@@ -5231,7 +5231,7 @@
    "slug": "rule.al_giorno",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Al giorno",
@@ -5264,7 +5264,7 @@
    "slug": "rule.identificare_incantesimo",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Identificare un incantesimo in corso",
@@ -5294,7 +5294,7 @@
    "slug": "rule.creare_oggetti",
    "type": "rule",
    "source": "srd52",
-   "status": "bozza",
+   "status": "approvata",
    "version": 2,
    "name": {
     "it": "Creare oggetti non magici",

@@ -3860,7 +3860,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ60 => 'Why do some spells have no roll buttons?';
 
   @override
-  String get faqA60 => 'Buttons are only there for spells with damage, healing or Temporary Hit Points to roll, and only after their data has been checked and approved. Spells whose effects change case by case (for example a damage type of your choice) stay text only: the GM decides by reading the description.';
+  String get faqA60 => 'Buttons are only there for spells with damage, healing or Temporary Hit Points to roll, and only after their data has been checked and approved. Spells whose effects change case by case stay text only: the GM decides by reading the description.';
 
   @override
   String get spellRollCritRays => 'Critical hit, ray by ray: tap the ones that scored a critical';
@@ -5479,4 +5479,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA77 => 'With Developer mode on, open Settings > Developer > What\'s missing. For every chapter you see how many entries are complete and, opening the row, which entries lack text, data, icon, links, search or approval. The page counts by itself and changes nothing.';
+
+  @override
+  String spellRollLabel(String label) {
+    String _temp0 = intl.Intl.selectLogic(
+      label,
+      {
+        'damage_taken': 'to subtract from the damage taken',
+        'max_hp': 'extra maximum and current Hit Points',
+        'other': 'roll',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String spellRollNote(String note) {
+    String _temp0 = intl.Intl.selectLogic(
+      note,
+      {
+        'explosion': 'Explosion, hit or miss: the target and nearby creatures.',
+        'next_turn_failed_save': 'At the end of its next turn, only if the saving throw failed.',
+        'start_of_turn': 'At the start of the turn, no saving throw.',
+        'end_of_turn': 'At the end of the turn.',
+        'half_on_miss': 'Half if the attack misses.',
+        'nearby_creatures': 'The creatures near the target.',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spellRollApart => 'Separately, not in the total';
+
+  @override
+  String get spellRollSaveNone => 'If the target succeeds on the saving throw: no damage.';
+
+  @override
+  String get spellFactNoCrit => 'not doubled on a critical hit';
+
+  @override
+  String get spellFactNoSave => 'not affected by the saving throw';
+
+  @override
+  String get spellFactApart => 'separate, not in the total';
+
+  @override
+  String get compRangeUnlimited => 'Unlimited';
+
+  @override
+  String get compRangeSight => 'Sight';
+
+  @override
+  String get faqQ78 => 'Why do some rolls appear \"separately, not in the total\"?';
+
+  @override
+  String get faqA78 => 'Because in the rule they are separate damage: for example Ice Knife\'s explosion also hits nearby creatures and has its own saving throw, or some damage only comes on the next turn. The app rolls them and shows them under the total, each with its own sentence, so they aren\'t added by mistake. The GM decides, as always.';
 }

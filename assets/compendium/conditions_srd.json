@@ -1,7 +1,7 @@
 {
  "pack": "conditions",
  "source": "srd52",
- "version": 4,
+ "version": 5,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -153,7 +153,7 @@
    "type": "condition",
    "source": "srd52",
    "status": "approvata",
-   "version": 4,
+   "version": 5,
    "name": {
     "it": "Incapacitato",
     "en": "Incapacitated"
@@ -174,7 +174,7 @@
     ]
    },
    "text": {
-    "it": "Quando il tuo personaggio ha la condizione \"paralizzato\", subisce i seguenti effetti:\n\n**Inattività.** Il personaggio non è in grado di effettuare azioni, azioni bonus o reazioni.\n\n**Nessuna concentrazione.** La concentrazione del personaggio è interrotta.\n\n**Senza parole.** Il personaggio non è in grado di parlare.\n\n**Sorpresa.** Se il personaggio è incapacitato quando tira per l'iniziativa, subisce svantaggio al tiro.",
+    "it": "Quando il tuo personaggio ha la condizione \"incapacitato\", subisce i seguenti effetti:\n\n**Inattività.** Il personaggio non è in grado di effettuare azioni, azioni bonus o reazioni.\n\n**Nessuna concentrazione.** La concentrazione del personaggio è interrotta.\n\n**Senza parole.** Il personaggio non è in grado di parlare.\n\n**Sorpresa.** Se il personaggio è incapacitato quando tira per l'iniziativa, subisce svantaggio al tiro.",
     "en": "While you have the Incapacitated condition, you experience the following effects.\n\n**Inactive.** You can’t take any action, Bonus Action, or Reaction.\n\n**No Concentration.** Your Concentration is broken.\n\n**Speechless.** You can’t speak.\n\n**Surprised.** If you’re Incapacitated when you roll Initiative, you have Disadvantage on the roll."
    },
    "links": []

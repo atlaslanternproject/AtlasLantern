@@ -74,7 +74,8 @@ void main() {
     // 29/12/2026 (v0.113): 24 oggetti, 10 tabelle, REG142-144 → 1068.
     // 29/12/2026 (v0.114): 102 creature CRE → 1170.
     // 29/12/2026 (v0.116): 74 dati di tiro nuovi approvati (SAZ081-171 tranne 17 da confermare) → 1244.
-    expect(data.visible(includeDrafts: false).length, 1244);
+    // 30/12/2026: approvate le ultime 11 regole, 2 termini e 17 dati di tiro → 1274.
+    expect(data.visible(includeDrafts: false).length, 1274);
     expect(data.visible(includeDrafts: true).length, _allEntries());
     expect(_allEntries(), greaterThan(433));
   });

@@ -16,6 +16,12 @@
 //             con un critico si tirano due volte i dadi, REG017)}]
 //   count   3          dardi, raggi o fasci: ognuno tira tutti i rolls (di base 1)
 //   upcast  {from: 1, every: 1, count: 1, add: [{roll: 0, dice: "1d6"} | {roll: 0, flat: 5}]}
+//   30/12/2026, campi facoltativi di ogni tiro (chi non li usa resta com'era):
+//     noCrit: true   il critico non raddoppia questo tiro (es. l'esplosione di Coltello di ghiaccio)
+//     noSave: true   il tiro salvezza e la sua metà non riguardano questo tiro
+//     apart: true    si mostra a parte e non entra nel totale
+//     label: codice  nome del tiro al posto del tipo (vedi [spellRollLabels], testi spellRollLabel)
+//     note: codice   breve frase accanto al tiro (vedi [spellRollNotes], testi spellRollNote)
 //   cantrip "dice" | "count"   trucchetto: crescono i dadi o i raggi (REG059)
 //   trigger "hp_over_100" | "teleport_blocked" | "stone_broken" | "against_command" |
 //           "wakes_after_failed_save"   i danni si tirano solo
@@ -42,6 +48,12 @@ enum SpellRollKind { damage, heal, tempHp, bonus, penalty }
 /// Casi in cui i danni si tirano solo a una condizione (testo IT/EN: spellTrigger…).
 const List<String> spellTriggers = ['hp_over_100', 'teleport_blocked', 'stone_broken', 'against_command', 'wakes_after_failed_save'];
 
+/// Nomi dei tiri al posto del tipo (30/12/2026; testo IT/EN: spellRollLabel…).
+const List<String> spellRollLabels = ['damage_taken', 'max_hp'];
+
+/// Frasi brevi accanto a un tiro (30/12/2026; testo IT/EN: spellRollNote…).
+const List<String> spellRollNotes = ['explosion', 'next_turn_failed_save', 'start_of_turn', 'end_of_turn', 'half_on_miss', 'nearby_creatures'];
+
 /// "2d4+4" → 2 dadi da 4 + 4. Solo i dadi che esistono nell'app (d4–d12).
 final RegExp _diceRe = RegExp(r'^(\d+)d(4|6|8|10|12)(?:\+(\d+))?$');
 
@@ -63,7 +75,20 @@ class SpellDice {
 }
 
 class SpellRollSpec {
-  const SpellRollSpec({required this.dice, required this.kind, this.damage, this.damageOptions = const [], this.addMod = false, this.perTurn = false, this.onHit = false});
+  const SpellRollSpec({
+    required this.dice,
+    required this.kind,
+    this.damage,
+    this.damageOptions = const [],
+    this.addMod = false,
+    this.perTurn = false,
+    this.onHit = false,
+    this.noCrit = false,
+    this.noSave = false,
+    this.apart = false,
+    this.label,
+    this.note,
+  });
 
   final SpellDice dice;
   final SpellRollKind kind;
@@ -74,6 +99,11 @@ class SpellRollSpec {
   final bool addMod;
   final bool perTurn;
   final bool onHit;
+  final bool noCrit;
+  final bool noSave;
+  final bool apart;
+  final String? label;
+  final String? note;
 }
 
 /// Aumento per ogni gradino di slot: altri dadi ([dice]) o un numero fisso ([flat]) al tiro [roll].
@@ -95,18 +125,7 @@ class SpellUpcast {
 }
 
 class SpellAction {
-  const SpellAction({
-    required this.spell,
-    required this.batch,
-    required this.rolls,
-    this.attack,
-    this.save,
-    this.onSave,
-    this.count = 1,
-    this.upcast,
-    this.cantrip,
-    this.trigger,
-  });
+  const SpellAction({required this.spell, required this.batch, required this.rolls, this.attack, this.save, this.onSave, this.count = 1, this.upcast, this.cantrip, this.trigger});
 
   final String spell;
   final int batch;
@@ -123,7 +142,7 @@ class SpellAction {
   bool has(SpellRollKind k) => rolls.any((r) => r.kind == k);
 
   /// Il critico vale per questo tiro: incantesimo con tiro per colpire, o danni aggiunti a un colpo.
-  bool critFor(SpellRollSpec r) => r.kind == SpellRollKind.damage && (attack != null || r.onHit);
+  bool critFor(SpellRollSpec r) => r.kind == SpellRollKind.damage && !r.noCrit && (attack != null || r.onHit);
 
   /// Si può scegliere il critico (almeno un tiro di danni lo ammette).
   bool get canCrit => rolls.any(critFor);
@@ -151,6 +170,11 @@ class SpellAction {
             addMod: r['addMod'] == true,
             perTurn: r['perTurn'] == true,
             onHit: r['onHit'] == true,
+            noCrit: r['noCrit'] == true,
+            noSave: r['noSave'] == true,
+            apart: r['apart'] == true,
+            label: r['label'] as String?,
+            note: r['note'] as String?,
           ),
       ],
       upcast: up == null
@@ -159,10 +183,7 @@ class SpellAction {
               from: (up['from'] as num).toInt(),
               every: (up['every'] as num?)?.toInt() ?? 1,
               count: (up['count'] as num?)?.toInt() ?? 0,
-              add: [
-                for (final a in (up['add'] as List?) ?? const [])
-                  UpcastAdd(roll: ((a as Map)['roll'] as num).toInt(), dice: SpellDice.parse(a['dice']), flat: (a['flat'] as num?)?.toInt() ?? 0),
-              ],
+              add: [for (final a in (up['add'] as List?) ?? const []) UpcastAdd(roll: ((a as Map)['roll'] as num).toInt(), dice: SpellDice.parse(a['dice']), flat: (a['flat'] as num?)?.toInt() ?? 0)],
             ),
     );
   }
