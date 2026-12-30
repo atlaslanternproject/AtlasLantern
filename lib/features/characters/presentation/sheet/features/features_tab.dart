@@ -18,6 +18,7 @@ import '../../../../../rules/rules.dart';
 import '../../../../creation/domain/creation_catalog.dart';
 import '../../../../creation/presentation/creation_names.dart';
 import '../../../domain/character.dart';
+import '../../../domain/character_scores.dart' show abilityMaxKey;
 import '../../../domain/sheet/sheet_features.dart';
 import '../../../providers/sheet_providers.dart';
 import '../sheet_card.dart';
@@ -145,7 +146,7 @@ class FeaturesTab extends ConsumerWidget {
       for (final (i, f) in character.base.build.feats.indexed)
         if (catalog.entry(f.id, 'feat') case final e?)
           () {
-            final picks = [for (final MapEntry(:key, :value) in f.choices.entries) for (final c in value) pick(key, c)].join(', ');
+            final picks = [for (final MapEntry(:key, :value) in f.choices.entries) if (key != abilityMaxKey) for (final c in value) pick(key, c)].join(', ');
             return FeatureRow(
               key: Key('feat-$i-${f.id}'),
               entry: e,

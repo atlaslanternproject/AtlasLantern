@@ -5,28 +5,33 @@
 // 1. gli aumenti del background (REG054);
 // 2. gli aumenti dei talenti (choices "abilities": ogni codice vale +1, REG053);
 // 3. le correzioni a mano (overrides "abilities.AST001"), che vincono su tutto: decide il DM.
-// Un aumento non porta oltre 20. I doni epici (fino a 30) arriveranno con "Sali di livello".
+// Un aumento non porta oltre 20; per i doni epici il talento salva il suo massimo (30) nella
+// scelta [abilityMaxKey] (level_up_result.dart).
 // Un personaggio senza costruzione ha gli stessi numeri di partenza. Solo Dart puro.
 import '../../../rules/rules.dart';
 import 'character.dart';
+
+/// Scelta di un talento con il massimo dei suoi aumenti (es. ["30"]); assente = 20.
+const String abilityMaxKey = 'abilityMax';
 
 /// Percorso della correzione a mano di un punteggio.
 String abilityOverridePath(Ast a) => 'abilities.${a.code}';
 
 Map<Ast, int> finalAbilities(CharacterBase base) {
   final out = base.abilities;
-  void raise(String code, int by) {
+  void raise(String code, int by, [int max = backgroundIncreaseMax]) {
     final a = Ast.byCode(code);
     if (a == null) return;
     final now = out[a]!;
     // Se un punteggio di partenza è già oltre 20 (scritto dal DM), l'aumento non lo abbassa.
-    out[a] = now >= backgroundIncreaseMax ? now : (now + by).clamp(now, backgroundIncreaseMax);
+    out[a] = now >= max ? now : (now + by).clamp(now, max);
   }
 
-  base.build.background?.increase.forEach(raise);
+  base.build.background?.increase.forEach((code, by) => raise(code, by));
   for (final f in base.build.feats) {
+    final max = int.tryParse(f.choices[abilityMaxKey]?.firstOrNull ?? '') ?? backgroundIncreaseMax;
     for (final code in f.choices['abilities'] ?? const <String>[]) {
-      raise(code, 1);
+      raise(code, 1, max);
     }
   }
   for (final a in Ast.values) {

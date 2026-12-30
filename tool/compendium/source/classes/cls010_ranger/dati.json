@@ -487,6 +487,12 @@
       "name": {
        "it": "Guerriero druidico",
        "en": "Druidic Warrior"
+      },
+      "grants": {
+       "cantrips": {
+        "count": 2,
+        "list": "druid"
+       }
       }
      }
     ]

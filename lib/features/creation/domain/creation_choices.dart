@@ -72,12 +72,13 @@ List<CreationChoice> _classChoices(CreationDraft d, CreationCatalog c, Compendiu
   return out;
 }
 
-/// Talenti visibili della categoria [category] che si possono prendere al 1° livello (REG051).
-List<String> featsOf(CreationCatalog c, String category, {Set<String> features = const {}}) => [
+/// Talenti visibili della categoria [category] (null = tutte) che si possono prendere al livello
+/// [level] con i punteggi [scores] (REG051). Senza livello: il 1° della creazione.
+List<String> featsOf(CreationCatalog c, String? category, {Set<String> features = const {}, int level = creationLevel, Map<Ast, int> scores = const {}}) => [
       for (final f in c.ofType('feat'))
-        if (f.data['category'] == category &&
+        if ((category == null || f.data['category'] == category) &&
             creationUnusable(f).isEmpty &&
-            missingFeatPrerequisites(FeatPrerequisite.fromData(f.data['prerequisite']), level: creationLevel, scores: const {}, features: features).isEmpty)
+            missingFeatPrerequisites(FeatPrerequisite.fromData(f.data['prerequisite']), level: level, scores: scores, features: features).isEmpty)
           f.id,
     ];
 

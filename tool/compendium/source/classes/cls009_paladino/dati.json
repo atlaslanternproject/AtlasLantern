@@ -482,6 +482,12 @@
       "name": {
        "it": "Guerriero benedetto",
        "en": "Blessed Warrior"
+      },
+      "grants": {
+       "cantrips": {
+        "count": 2,
+        "list": "cleric"
+       }
       }
      }
     ]
