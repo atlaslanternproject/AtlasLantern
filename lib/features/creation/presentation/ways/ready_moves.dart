@@ -1,13 +1,16 @@
 // CREAZIONE — i riquadri della pagina di un personaggio pronto (disegno "pronto", 30/12/2026):
 // le sei caratteristiche, "Come si gioca, in tre mosse" e "Cosa porta con sé". Le frasi delle
-// mosse sono testi fissi tradotti; i numeri li calcola creation_attacks.dart.
+// mosse sono testi fissi tradotti; i numeri li calcola creation_attacks.dart. Dove non ci sono
+// numeri la riga sotto spiega la mossa (creationReadyMoveNote, verificata sul testo SRD 5.2). Di
+// ciò che porta si vedono le prime cose, il resto in una riga chiusa.
 import 'package:flutter/material.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_radius.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
-import '../../../../core/widgets/cards/atlas_card.dart';
+import '../../../../core/widgets/cards/atlas_fold_row.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../rules/rules.dart';
 import '../../domain/creation_attacks.dart';
 import '../../domain/creation_inventory.dart';
@@ -17,9 +20,16 @@ import '../../domain/creation_view.dart';
 import '../creation_ability_card.dart';
 import '../creation_equipment_list.dart';
 import '../creation_names.dart';
+import '../creation_theme.dart';
 
 /// Voce del glossario con il nome "Colpo senz'armi".
 const String _unarmedId = 'GLO148';
+
+/// Cose che si vedono subito in "Cosa porta con sé" (disegno "pronto").
+const int _gearShown = 3;
+
+/// Mosse che curano: cuore al posto dello scudo.
+const Set<String> _healMoves = {'CLS005_2', 'CLS009_2'};
 
 /// Larghezza minima di una caratteristica: sei in fila, poi tre, poi due.
 const double _scoreMin = 48;
@@ -33,7 +43,7 @@ class ReadyScores extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.atlas;
     final l10n = context.l10n;
-    final primary = view.cls == null ? const <String>[] : classPrimary(view.cls!);
+    final primary = view.cls == null ? const <String>[] : playedPrimary(view.cls!, view.scores);
     return LayoutBuilder(builder: (context, c) {
       const gap = AtlasSpacing.sm;
       final fit = ((c.maxWidth + gap) / (_scoreMin * MediaQuery.textScalerOf(context).scale(1) + gap)).floor();
@@ -68,17 +78,17 @@ class ReadyScores extends StatelessWidget {
 class _Titled extends StatelessWidget {
   const _Titled({required this.icon, required this.title, required this.children});
 
-  final IconData icon;
+  final String icon;
   final String title;
   final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
     final p = context.atlas;
-    return AtlasCard(
+    return CreationCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          Icon(icon, color: p.primary),
+          AtlasIcon(icon, color: p.primary),
           const SizedBox(width: AtlasSpacing.sm),
           Expanded(child: Text(title, style: AtlasText.optionTitle.copyWith(color: p.textPrimary).withTitleFont(context))),
         ]),
@@ -123,19 +133,25 @@ class ReadyMoves extends StatelessWidget {
     final p = context.atlas;
     final l10n = context.l10n;
     final names = CreationNames.of(context, view.catalog);
-    return _Titled(icon: Icons.star_outline, title: l10n.creationMovesTitle, children: [
+    String move(int i) => '${view.draft.classId}_${i + 1}';
+    List<String> under(int i, String id) {
+      final numbers = _lines(context, names, id), note = l10n.creationReadyMoveNote(move(i));
+      return numbers.isEmpty && note.isNotEmpty ? [note] : numbers;
+    }
+
+    return _Titled(icon: AtlasIcons.setFavorites, title: l10n.creationMovesTitle, children: [
       for (final (i, id) in moves.indexed) ...[
         if (i > 0) Divider(height: 1, color: p.border),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: AtlasSpacing.sm),
           child: Row(children: [
-            SizedBox(width: 32, child: Center(child: id.isEmpty ? Icon(Icons.shield_outlined, color: p.primary) : equipmentIcon(names, id, 32))),
+            SizedBox(width: 32, child: Center(child: id.isEmpty ? Icon(_healMoves.contains(move(i)) ? Icons.favorite_border : Icons.shield_outlined, color: p.primary) : equipmentIcon(names, id, 32))),
             const SizedBox(width: AtlasSpacing.sm2),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(l10n.creationReadyMove('${view.draft.classId}_${i + 1}'),
+                Text(l10n.creationReadyMove(move(i)),
                     style: AtlasText.body.copyWith(color: p.textPrimary, fontWeight: FontWeight.bold, height: 1.2)),
-                for (final t in _lines(context, names, id)) Text(t, style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
+                for (final t in under(i, id)) Text(t, style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
               ]),
             ),
           ]),
@@ -155,11 +171,21 @@ class ReadyGear extends StatelessWidget {
     final l10n = context.l10n;
     final names = CreationNames.of(context, view.catalog);
     String name(EquipmentLine l) => l.id != null ? names.entry(l.id!) : (l.name[names.lang] ?? l.name['en'] ?? '');
-    return _Titled(icon: Icons.backpack_outlined, title: l10n.creationGearTitle, children: [
-      CreationEquipmentList(names: names, gp: startingGold(view), lines: [
-        for (final l in startingLines(view) ?? const <EquipmentLine>[])
-          (text: l.count > 1 ? l10n.compPackItem(l.count, name(l)) : name(l), id: view.catalog.byId.containsKey(l.id) ? l.id : null),
-      ]),
+    final all = <EquipmentText>[
+      for (final l in startingLines(view) ?? const <EquipmentLine>[])
+        (text: l.count > 1 ? l10n.compPackItem(l.count, name(l)) : name(l), id: view.catalog.byId.containsKey(l.id) ? l.id : null),
+    ];
+    final gold = startingGold(view);
+    final first = all.take(_gearShown).toList(), rest = all.skip(_gearShown).toList();
+    return _Titled(icon: AtlasIcons.setInventory, title: l10n.creationGearTitle, children: [
+      CreationEquipmentList(names: names, gp: rest.isEmpty ? gold : 0, lines: first),
+      if (rest.isNotEmpty)
+        AtlasFoldRow(
+          key: const Key('ready-gear-more'),
+          title: l10n.creationGearMore(rest.length + (gold > 0 ? 1 : 0)),
+          preview: [for (final l in rest) l.text, if (gold > 0) l10n.creationEquipmentGp(gold)].join(', '),
+          child: CreationEquipmentList(names: names, gp: gold, lines: rest),
+        ),
     ]);
   }
 }

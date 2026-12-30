@@ -1,8 +1,9 @@
 // Misure di pagina per telefono, tablet e computer: UNICA fonte (regola di CLAUDE.md,
 // approvata il 02/12/2026). Ogni pagina le legge da qui, mai numeri scritti a mano.
-// Solo calcoli (niente widget): coperto da test/atlas_layout_test.dart.
+// Solo calcoli (nessun widget disegnato): coperto da test/atlas_layout_test.dart.
 // Se una pagina è troppo larga/stretta su un formato: cambiare i valori qui.
 import 'dart:math' as math;
+import 'package:flutter/widgets.dart' show BuildContext, MediaQuery;
 
 enum AtlasFormFactor { phone, tablet, computer }
 
@@ -50,6 +51,9 @@ class AtlasLayout {
     if (width >= tabletMinWidth) return AtlasFormFactor.tablet;
     return AtlasFormFactor.phone;
   }
+
+  /// Lo schermo di [context] è un telefono?
+  static bool isPhone(BuildContext context) => formFactor(MediaQuery.sizeOf(context).width) == AtlasFormFactor.phone;
 
   /// Margine laterale della pagina: 16 · 24 · 32.
   static double pageMargin(double width) => switch (formFactor(width)) {
@@ -127,6 +131,16 @@ class AtlasLayout {
 
   /// Larghezza del riquadro della voce scelta a destra delle scelte (solo computer).
   static const double creationSideWidth = 380;
+
+  /// Altezza del panorama illustrato della creazione: telefono, tablet e computer.
+  static const double creationPanoramaPhone = 88;
+  static const double creationPanoramaLarge = 190;
+
+  /// Larghezza della cornice del ritratto nella creazione: telefono, riquadro con i numeri
+  /// (tablet e computer), passo Aspetto (tablet e computer).
+  static const double creationFramePhone = 100;
+  static const double creationFrameLarge = 150;
+  static const double creationFrameAlone = 200;
 
   /// Larghezza del contenuto della creazione: come la Biblioteca.
   static double creationContentWidth(double available, {required double screenWidth}) =>

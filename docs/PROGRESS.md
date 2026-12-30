@@ -2439,3 +2439,13 @@ Ok di Yato delle 16:34Z ("Approvo tutto anche il PG. Porta su main e rendi pubbl
 - **Da provare con il telefono**: ritaglio con una foto vera, creazione completa con l'account, un personaggio vecchio.
 
 **Pubblicato il 30/12/2026: sito v0.126.0** (ricontrollati versione, codice online, pagina privacy, solo voci SRD) e unito in `main`; prima, etichetta `prima-di-v0.126.0` sul main precedente (v0.98.0).
+
+## v0.126.1 (30/12/2026): creazione con l'aspetto dei disegni (ramo `tappa-creazione-aspetto`, NON pubblicata)
+Valutazione:
+- Esiste già? Sì, tutta la creazione: cambia solo l'aspetto; regole e dati della bozza non cambiano.
+- Moduli condivisi nuovi: `creation_panorama.dart`, `creation_theme.dart` (pulsanti e riquadri solo della creazione), `creation_fold.dart`, `creation_follow.dart`, `creation_fact.dart`, `creation_method_card.dart`, `atlas_scene_colors.dart`. Nei componenti comuni solo opzioni spente altrove (`AtlasFoldRow.flagged/badge`, `AtlasFixedHeaderPage.compactOnPhone`).
+- Tocca: creazione e fondo della cornice nella scheda. Test: `test/creation/look_test.dart`, aggiornati Classe e Incantesimi.
+
+Altezze a 390x844, bozza completa, prima → dopo (px; 844 = sta in una schermata, senza la barra in basso): Classe 1165 → 910; Background 1539 → 1230; Specie 1285 → 905; Lingue 1012 → 844; Caratteristiche 944 → 844; Equipaggiamento 1532 → 844; Incantesimi 3486 → 844; Aspetto 1299 → 1091; Dettagli 1172 → 920; Riepilogo 1138 → 974; Casuale regole 911 → 844; Casuale risultato 1092 → 882; elenco Pronti 1162 → 1113; Pronto Guerriero 1589 → 1046. Con scelte ancora da fare Background sale (1539 → 1747), perché le tendine da completare restano aperte.
+
+Restano diversi dai disegni: livello di partenza (deciso: solo 1º), frasi di presentazione di classi, background e specie (testi in attesa), freccia indietro senza riquadro (componente comune), "Modifica" completa, sprite in arrivo. Testi da approvare: DA-CONFERMARE 68. Foto accanto ai disegni: `risorse/verifica_aspetto_2026-12-30`.

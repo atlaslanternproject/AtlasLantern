@@ -12,6 +12,7 @@ import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
 import '../../settings/provider/regional_provider.dart';
 import 'creation_detail_card.dart';
+import 'creation_panorama.dart';
 
 class CreationSpellCard extends ConsumerWidget {
   const CreationSpellCard({super.key, required this.entry});
@@ -26,6 +27,7 @@ class CreationSpellCard extends ConsumerWidget {
     final text = entry.textIn(Localizations.localeOf(context).languageCode)?.split('\n\n').first.replaceAll('**', '');
     return CreationDetailCard(
       entry: entry,
+      scene: CreationScene.castle,
       facts: [
         labels.subtitle,
         for (final (label, value) in entryFacts(l10n, entry, ref.watch(atlasFormatsProvider)))

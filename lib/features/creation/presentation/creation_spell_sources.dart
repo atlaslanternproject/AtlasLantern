@@ -1,16 +1,19 @@
 // CREAZIONE — "Da altre fonti, già pronti" (mockup "crea-incantesimi"): trucchetti e incantesimi
 // che arrivano da talenti, specie e privilegi, con la provenienza. Non contano nei numeri della
-// classe. Toccandoli si apre la carta della Biblioteca. Letti da CreationView.grants.
+// classe. Toccandoli si apre la carta della Biblioteca. Letti da CreationView.grants. Sul telefono
+// stanno in una riga chiusa.
 import 'package:flutter/material.dart';
 import '../../../compendium/domain/compendium_entry.dart';
 import '../../../compendium/presentation/browse/entry_labels.dart';
 import '../../../compendium/presentation/browse/entry_viewer.dart';
 import '../../../compendium/presentation/entry_icon.dart';
 import '../../../core/l10n/l10n_extension.dart';
+import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_radius.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
+import '../../../core/widgets/cards/atlas_fold_row.dart';
 import '../domain/creation_choice.dart';
 import '../domain/creation_view.dart';
 import 'creation_names.dart';
@@ -32,8 +35,9 @@ class CreationSpellSources extends StatelessWidget {
           if (view.catalog.byId[g.id] case final e?) (e, g),
     ];
     if (list.isEmpty) return const SizedBox.shrink();
-    return Column(key: const Key('creation-spell-sources'), crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      CreationSectionTitle(l10n.creationOtherSources),
+    final phone = AtlasLayout.isPhone(context);
+    final body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (!phone) CreationSectionTitle(l10n.creationOtherSources),
       Text(l10n.creationOtherSourcesHint, style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
       for (final (i, (e, g)) in list.indexed)
         Padding(
@@ -63,5 +67,13 @@ class CreationSpellSources extends StatelessWidget {
           ),
         ),
     ]);
+    if (!phone) return KeyedSubtree(key: const Key('creation-spell-sources'), child: body);
+    return AtlasFoldRow(
+      key: const Key('creation-spell-sources'),
+      leading: Icon(Icons.star_outline, color: p.primary),
+      title: l10n.creationOtherSources,
+      preview: [for (final (e, _) in list) e.displayName(names.lang)].join(', '),
+      child: body,
+    );
   }
 }

@@ -1,6 +1,7 @@
 // CREAZIONE — pacchetti di classe o background (mockup "crea-borsa"): un riquadro grande per
 // opzione (in oro quello scelto), l'elenco del contenuto con le spunte e le voci da scegliere.
 // Ogni voce ha la sua icona della Biblioteca; sul computer il contenuto sta nella colonna a destra.
+// Sul telefono il contenuto è una riga chiusa e ogni voce da scegliere la sua tendina.
 // Usato due volte dal passo 6 (steps/equipment_step.dart).
 import 'package:flutter/material.dart';
 import '../../../core/l10n/l10n_extension.dart';
@@ -9,13 +10,15 @@ import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_radius.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
-import '../../../core/widgets/cards/atlas_card.dart';
 import '../../../rules/rules.dart';
+import '../../../core/widgets/cards/atlas_fold_row.dart';
 import 'creation_equipment_list.dart';
+import 'creation_fold.dart';
 import 'creation_gold.dart';
 import 'creation_layout.dart';
 import 'creation_names.dart';
 import 'creation_widgets.dart';
+import 'creation_theme.dart';
 
 /// Un'opzione: codice (a, b, c), monete d'oro e contenuto già in parole.
 class EquipmentPack {
@@ -124,25 +127,47 @@ class CreationEquipmentGroup extends StatelessWidget {
         );
       }),
     ]);
+    Widget pickChips(EquipmentPick x) => CreationChips(
+          keyPrefix: '$keyPrefix-pick-${x.index}',
+          options: [for (final id in x.from) CreationOption(id, names.entry(id))],
+          selected: [if (x.value.isNotEmpty) x.value],
+          onChanged: (l) => onPick(x.index, l.firstOrNull ?? ''),
+        );
+    final phone = AtlasLayout.isPhone(context);
+    final content = chosen == null ? null : CreationEquipmentList(names: names, lines: chosen.lines, gp: chosen.gp, checks: true);
     final side = chosen == null
         ? null
-        : AtlasCard(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text(l10n.creationEquipmentContent, style: AtlasText.optionTitle.copyWith(color: p.textPrimary)),
-            CreationEquipmentList(names: names, lines: chosen.lines, gp: chosen.gp, checks: true),
-            for (final x in picks)
-              if (!x.fixed) ...[
-                CreationSectionTitle(l10n.creationEquipmentChoose, count: x.value.isEmpty ? 0 : 1, of: 1),
-                CreationChips(
-                  keyPrefix: '$keyPrefix-pick-${x.index}',
-                  options: [for (final id in x.from) CreationOption(id, names.entry(id))],
-                  selected: [if (x.value.isNotEmpty) x.value],
-                  onChanged: (l) => onPick(x.index, l.firstOrNull ?? ''),
+        : phone
+            ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: AtlasSpacing.sm, children: [
+                for (final x in picks)
+                  if (!x.fixed)
+                    CreationFold(
+                      key: ValueKey('$keyPrefix-${chosen.code}-${x.index}'),
+                      id: '$keyPrefix-${x.index}',
+                      title: l10n.creationEquipmentChoose,
+                      preview: x.value.isEmpty ? l10n.creationToFinish : names.entry(x.value),
+                      done: x.value.isNotEmpty,
+                      child: pickChips(x),
+                    ),
+                AtlasFoldRow(
+                  key: Key('$keyPrefix-content'),
+                  title: l10n.creationEquipmentContent,
+                  preview: [for (final l in chosen.lines) l.text, if (chosen.gp > 0) l10n.creationEquipmentGp(chosen.gp)].join(', '),
+                  child: content!,
                 ),
-              ],
-          ]),
-        );
-    return Padding(padding: const EdgeInsets.only(bottom: AtlasSpacing.md), child: CreationTwoPanes(main: main, side: side));
+              ])
+            : CreationCard(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Text(l10n.creationEquipmentContent, style: AtlasText.optionTitle.copyWith(color: p.textPrimary).withTitleFont(context)),
+                  content!,
+                  for (final x in picks)
+                    if (!x.fixed) ...[
+                      CreationSectionTitle(l10n.creationEquipmentChoose, count: x.value.isEmpty ? 0 : 1, of: 1),
+                      pickChips(x),
+                    ],
+                ]),
+              );
+    return Padding(padding: EdgeInsets.only(bottom: phone ? AtlasSpacing.sm : AtlasSpacing.md), child: CreationTwoPanes(main: main, side: side));
   }
 }
 
@@ -169,7 +194,7 @@ class _PackTile extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(AtlasRadius.md),
           child: Ink(
-            padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.sm, vertical: AtlasSpacing.md),
+            padding: EdgeInsets.symmetric(horizontal: AtlasSpacing.sm, vertical: AtlasLayout.isPhone(context) ? AtlasSpacing.sm : AtlasSpacing.md),
             decoration: creationBox(p, selected: selected),
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
               icon,

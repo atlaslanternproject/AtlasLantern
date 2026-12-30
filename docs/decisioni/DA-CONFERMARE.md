@@ -1006,3 +1006,30 @@ Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (
 6. **Esportazione dei dati**: il ritratto non c'è, come quello del profilo.
 7. **Senza ritratto** l'elenco dei personaggi mostra l'icona di oggi (quella dei personaggi, non della classe): non l'ho cambiata. La scheda mostra l'icona della classe nella cornice.
 8. **Sprite a pezzi**: resta "in arrivo".
+
+## 68. Creazione con l'aspetto dei disegni (30/12/2026, v0.126.1) — DA APPROVARE
+1. **Righe nuove sotto le mosse dei Personaggi pronti** (dove non ci sono numeri), verificate sul testo SRD 5.2:
+
+| Mossa | Riga IT | Riga EN |
+|---|---|---|
+| Vai in ira prima di colpire | Azione bonus: più danni e resistenza ai danni fisici | Bonus Action: more damage and Resistance to physical damage |
+| Resta davanti: sopporti più colpi dei compagni | Il tuo Dado Vita è il d12, il più alto di tutti | Your Hit Point Die is the d12, the highest of all |
+| Dai Ispirazione bardica a un compagno | Azione bonus: se fallisce una prova con il d20, aggiunge 1d6 | Bonus Action: if they fail a D20 Test, they add 1d6 |
+| Apri con Benedizione su chi attacca di più | Fino a tre creature: +1d4 a tiri per colpire e tiri salvezza | Up to three creatures: +1d4 to attack rolls and saving throws |
+| Quando sei ferito, usa Recuperare energie | Azione bonus: recuperi 1d10 + 1 PF | Bonus Action: regain 1d10 + 1 HP |
+| Resta vicino a chi ha pochi punti ferita | I nemici dovranno passare da te | Enemies will have to get past you |
+| Colpisci un nemico già impegnato con un compagno: fai Attacco furtivo | Una volta per turno: 1d6 danni in più | Once per turn: 1d6 extra damage |
+| Se ti raggiungono, allontanati e nasconditi di nuovo | Nasconderti usa la tua azione: cerca un buon riparo | Hiding takes your action: look for good cover |
+| A inizio giornata lancia Armatura magica su di te | Senza armatura la tua CA diventa 13 + Destrezza | Without armor your AC becomes 13 + Dexterity |
+| Agisci presto: Allerta ti aiuta nell'iniziativa | Aggiungi il bonus di competenza all'iniziativa | Add your Proficiency Bonus to Initiative |
+| Non indossare armature: la tua difesa viene da Destrezza e Saggezza | Senza armatura né scudo la CA è 10 + Destrezza + Saggezza | With no armor or shield your AC is 10 + Dexterity + Wisdom |
+| Usa Imposizione delle mani su chi sta per cadere | Azione bonus: 5 PF da distribuire, tornano con un riposo lungo | Bonus Action: 5 HP to share out, back after a Long Rest |
+| Contro più nemici vicini usa il Soffio | Al posto di un attacco: 1d10 danni in un cono o in una linea | Instead of one attack: 1d10 damage in a cone or a line |
+| Segna un nemico con Marchio del cacciatore | Azione bonus: 1d6 danni in più ogni volta che lo colpisci | Bonus Action: 1d6 extra damage each time you hit it |
+| Attiva Stregoneria innata prima degli incantesimi importanti | Azione bonus, 1 minuto: CD +1 e vantaggio per colpire con gli incantesimi | Bonus Action, 1 minute: DC +1 and Advantage on spell attacks |
+| Lancia Armatura magica su di te con la supplica | Senza usare uno slot: la CA diventa 13 + Destrezza | Without a spell slot: your AC becomes 13 + Dexterity |
+| Metti Sortilegio sul nemico più forte | Azione bonus: 1d6 danni in più ogni volta che lo colpisci | Bonus Action: 1d6 extra damage each time you hit it |
+
+2. **Aree da toccare**: tenute a 48 px (regola fissa), non 44.
+3. **Fondo viola della cornice**: la cornice è la stessa della scheda del personaggio, quindi cambia anche lì.
+4. **Incantesimi sul telefono**: si parte da sei voci (prima i consigliati); "Mostra tutti e cerca" apre l'elenco intero.

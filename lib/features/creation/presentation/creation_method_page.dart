@@ -1,24 +1,27 @@
 // CREAZIONE — "Crea personaggio" (mockup approvato "crea-metodo", 29/12/2026): Lucien e i
 // quattro modi, tutti con la stessa bozza (30/12/2026). Se una bozza è iniziata, "Ti guido io" la
 // riprende e sotto c'è "Butta la bozza e ricomincia" (si chiede conferma).
-// Componenti comuni: AtlasFixedHeaderPage, AtlasPageList, AtlasSettingsCard, Lucien.
+// Sul computer le strade stanno due per due, larghe come i passi. Componenti comuni:
+// AtlasFixedHeaderPage, AtlasPageList, CreationMethodCard, Lucien.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/app_routes.dart';
 import '../../../core/l10n/l10n_extension.dart';
+import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_spacing.dart';
+import '../../../core/widgets/icons/atlas_icon.dart';
 import '../../../core/widgets/layout/atlas_fixed_header_page.dart';
 import '../../../core/widgets/layout/atlas_page_list.dart';
 import '../../../core/widgets/mascot/atlas_mascot.dart';
 import '../../../core/widgets/mascot/atlas_speech_bubble.dart';
 import '../../../core/widgets/mascot/lucien_mood.dart';
-import '../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../mascot/presentation/guide/guide_steps.dart';
 import '../../mascot/presentation/guide/guide_target.dart';
 import '../../mascot/presentation/guide/page_guide_gate.dart';
 import '../data/creation_draft_provider.dart';
 import '../domain/creation_draft.dart';
+import 'creation_method_card.dart';
 import 'creation_replace.dart';
 
 /// Altezza di Lucien accanto al fumetto (come nell'elenco dei personaggi).
@@ -31,53 +34,49 @@ class CreationMethodPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final started = !ref.watch(creationDraftProvider).isEmpty;
+    final width = MediaQuery.sizeOf(context).width;
+    final wide = AtlasLayout.formFactor(width) == AtlasFormFactor.computer;
+    Widget way(String id, String icon, String title, String subtitle, String route) => CreationMethodCard(
+          key: Key('creation-method-$id'),
+          icon: icon,
+          title: title,
+          subtitle: subtitle,
+          onTap: () => context.push(route),
+        );
+    final guided = GuideTarget(
+      id: GuideTargets.creationGuided,
+      child: way('guided', AtlasIcons.setBeginner, l10n.creationMethodGuided, started ? l10n.creationMethodResume : l10n.creationMethodGuidedHint, AppRoutes.creationGuided),
+    );
+    final quick = way('quick', AtlasIcons.setEdit, l10n.creationMethodQuick, l10n.creationMethodQuickHint, AppRoutes.creationQuick);
+    final random = way('random', AtlasIcons.setDice, l10n.creationMethodRandom, l10n.creationMethodRandomHint, AppRoutes.creationRandom);
+    final ready = way('ready', AtlasIcons.setMainCharacter, l10n.creationMethodReady, l10n.creationMethodReadyHint, AppRoutes.creationReady);
+    Widget pair(Widget a, Widget b) => IntrinsicHeight(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: AtlasSpacing.sm2, children: [Expanded(child: a), Expanded(child: b)]),
+        );
     return PageGuideGate(
       page: PageGuides.creation,
       child: AtlasFixedHeaderPage(
       title: l10n.creationTitle,
       trailing: (context, width) => const PageGuideButton(page: PageGuides.creation),
       onBack: () => context.pop(),
+      contentWidth: wide ? (available) => AtlasLayout.creationContentWidth(available, screenWidth: width) : null,
       body: AtlasPageList(children: [
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           const AtlasMascot(mood: LucienMood.saluta, size: _lucienSize),
           Expanded(child: AtlasSpeechBubble(speaker: l10n.mascotName, text: l10n.creationMethodLucien)),
         ]),
-        GuideTarget(
-          id: GuideTargets.creationGuided,
-          child: AtlasSettingsCard(
-            key: const Key('creation-method-guided'),
-            icon: Icons.auto_stories_outlined,
-            title: l10n.creationMethodGuided,
-            subtitle: started ? l10n.creationMethodResume : l10n.creationMethodGuidedHint,
-            onTap: () => context.push(AppRoutes.creationGuided),
+        if (wide)
+          GuideTarget(
+            id: GuideTargets.creationOthers,
+            child: Column(spacing: AtlasSpacing.sm2, children: [pair(guided, quick), pair(random, ready)]),
+          )
+        else ...[
+          guided,
+          GuideTarget(
+            id: GuideTargets.creationOthers,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: AtlasSpacing.sm, children: [quick, random, ready]),
           ),
-        ),
-        GuideTarget(
-          id: GuideTargets.creationOthers,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: AtlasSpacing.sm, children: [
-            AtlasSettingsCard(
-              key: const Key('creation-method-quick'),
-              icon: Icons.edit_outlined,
-              title: l10n.creationMethodQuick,
-              subtitle: l10n.creationMethodQuickHint,
-              onTap: () => context.push(AppRoutes.creationQuick),
-            ),
-            AtlasSettingsCard(
-              key: const Key('creation-method-random'),
-              icon: Icons.casino_outlined,
-              title: l10n.creationMethodRandom,
-              subtitle: l10n.creationMethodRandomHint,
-              onTap: () => context.push(AppRoutes.creationRandom),
-            ),
-            AtlasSettingsCard(
-              key: const Key('creation-method-ready'),
-              icon: Icons.person_outline,
-              title: l10n.creationMethodReady,
-              subtitle: l10n.creationMethodReadyHint,
-              onTap: () => context.push(AppRoutes.creationReady),
-            ),
-          ]),
-        ),
+        ],
         if (started)
           TextButton(
             key: const Key('creation-restart'),

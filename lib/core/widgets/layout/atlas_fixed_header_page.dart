@@ -13,7 +13,9 @@
 // [scrollsWithBody] (23/12/2026, DA-CONFERMARE n. 40): l'intestazione scorre con il
 // contenuto, per quando non resterebbe spazio sotto (testo grande su telefono stretto).
 // Il contenuto allora non deve scorrere da solo (altezza propria). Spento = come prima.
+// [compactOnPhone] (30/12/2026, creazione): intestazione bassa sul telefono. Spento = come prima.
 import 'package:flutter/material.dart';
+import '../../theme/atlas_layout.dart';
 import '../navigation/atlas_settings_header.dart';
 import 'atlas_background.dart';
 import 'atlas_page_inset.dart';
@@ -31,7 +33,11 @@ class AtlasFixedHeaderPage extends StatelessWidget {
     this.trailing,
     this.titleReplacement,
     this.scrollsWithBody = false,
+    this.compactOnPhone = false,
   });
+
+  /// true = sul telefono titolo più piccolo e meno spazio sopra e sotto.
+  final bool compactOnPhone;
 
   final String title;
   final String? subtitle;
@@ -69,6 +75,7 @@ class AtlasFixedHeaderPage extends StatelessWidget {
               onBack: onBack,
               trailing: trailing,
               titleReplacement: titleReplacement,
+              compact: compactOnPhone && AtlasLayout.isPhone(context),
             );
             if (scrollsWithBody) return SingleChildScrollView(child: Column(children: [header, body]));
             return Column(children: [header, Expanded(child: body)]);

@@ -17,9 +17,16 @@ import '../../settings/provider/regional_provider.dart';
 import '../domain/creation_numbers.dart';
 import '../domain/creation_view.dart';
 import 'creation_names.dart';
+import 'creation_theme.dart';
+
+/// I quattro numeri, nell'ordine dei disegni.
+const List<String> creationNumberIds = ['hp', 'ac', 'initiative', 'speed'];
 
 class CreationNumbersRow extends ConsumerWidget {
-  const CreationNumbersRow({super.key, required this.view});
+  const CreationNumbersRow({super.key, required this.view, this.only = creationNumberIds});
+
+  /// Quali numeri mostrare (il disegno "casuale" ne ha tre, in fila).
+  final List<String> only;
 
   final CreationView view;
 
@@ -68,7 +75,7 @@ class CreationNumbersRow extends ConsumerWidget {
         label: '${l10n.creationNumberName(id)}: $shown',
         excludeSemantics: true,
         child: Material(
-          color: p.background,
+          color: creationSoft(p),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AtlasRadius.md), side: BorderSide(color: p.border)),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
@@ -89,9 +96,12 @@ class CreationNumbersRow extends ConsumerWidget {
       );
     }
 
-    final boxes = [box('hp', n.hp), box('ac', n.ac), box('initiative', n.initiative), box('speed', n.speed)];
+    final values = {'hp': n.hp, 'ac': n.ac, 'initiative': n.initiative, 'speed': n.speed};
+    final boxes = [for (final id in only) box(id, values[id])];
     return LayoutBuilder(builder: (context, c) {
-      final columns = AtlasLayout.isCramped(c.maxWidth, MediaQuery.textScalerOf(context).scale(1)) ? 2 : 4;
+      // Quattro in fila o due e due; tre stanno in fila anche in un posto più stretto.
+      final need = AtlasLayout.crampedRowWidth * boxes.length / creationNumberIds.length - AtlasSpacing.md;
+      final columns = c.maxWidth / MediaQuery.textScalerOf(context).scale(1) < need ? 2 : boxes.length;
       final width = (c.maxWidth - AtlasSpacing.sm * (columns - 1)) / columns;
       return Wrap(spacing: AtlasSpacing.sm, runSpacing: AtlasSpacing.sm, children: [for (final b in boxes) SizedBox(width: width, child: b)]);
     });

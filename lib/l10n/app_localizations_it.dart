@@ -4757,7 +4757,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get creationDraftNote => 'Bozza salvata automaticamente, solo su questo dispositivo: si perde cancellando i dati del browser o dell\'app.';
+  String get creationDraftNote => 'Bozza salvata automaticamente';
 
   @override
   String get creationBack => 'Indietro';
@@ -4906,7 +4906,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get creationSpellHint => 'Tocca un incantesimo per sceglierlo o toglierlo: la sua scheda breve compare lì sotto.';
+  String get creationSpellHint => 'Tocca un incantesimo per sceglierlo o toglierlo: ne vedi subito la scheda breve.';
 
   @override
   String get faqQ68 => 'Cos\'è \"Ti guido io\" e dove trovo il personaggio che sto creando?';
@@ -6422,4 +6422,42 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA83 => 'Mentre lo crei, nel passo Aspetto, o dopo dalla sua scheda: tocca \"Carica un ritratto\", scegli l\'immagine e ritagliala nella cornice. Con \"Cambia\" e \"Togli\" la modifichi quando vuoi. Durante la creazione l\'immagine resta sul dispositivo e va online solo dopo \"Conferma\". La vedi solo tu e si cancella con il personaggio. L\'app non crea immagini: usa quelle che hai già.';
+
+  @override
+  String creationSpellShowAll(int count) {
+    return 'Mostra tutti e cerca ($count)';
+  }
+
+  @override
+  String creationGearMore(int count) {
+    return 'E altre $count cose';
+  }
+
+  @override
+  String creationReadyMoveNote(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'CLS001_1': 'Azione bonus: più danni e resistenza ai danni fisici',
+        'CLS001_3': 'Il tuo Dado Vita è il d12, il più alto di tutti',
+        'CLS002_1': 'Azione bonus: se fallisce una prova con il d20, aggiunge 1d6',
+        'CLS003_1': 'Fino a tre creature: +1d4 a tiri per colpire e tiri salvezza',
+        'CLS005_2': 'Azione bonus: recuperi 1d10 + 1 PF',
+        'CLS005_3': 'I nemici dovranno passare da te',
+        'CLS006_2': 'Una volta per turno: 1d6 danni in più',
+        'CLS006_3': 'Nasconderti usa la tua azione: cerca un buon riparo',
+        'CLS007_1': 'Senza armatura la tua CA diventa 13 + Destrezza',
+        'CLS008_2': 'Aggiungi il bonus di competenza all\'iniziativa',
+        'CLS008_3': 'Senza armatura né scudo la CA è 10 + Destrezza + Saggezza',
+        'CLS009_2': 'Azione bonus: 5 PF da distribuire, tornano con un riposo lungo',
+        'CLS009_3': 'Al posto di un attacco: 1d10 danni in un cono o in una linea',
+        'CLS010_1': 'Azione bonus: 1d6 danni in più ogni volta che lo colpisci',
+        'CLS011_1': 'Azione bonus, 1 minuto: CD +1 e vantaggio per colpire con gli incantesimi',
+        'CLS012_1': 'Senza usare uno slot: la CA diventa 13 + Destrezza',
+        'CLS012_2': 'Azione bonus: 1d6 danni in più ogni volta che lo colpisci',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
 }

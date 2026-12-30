@@ -33,7 +33,8 @@ class CreationFrame extends StatelessWidget {
     return Stack(clipBehavior: Clip.none, children: [
       Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(AtlasSpacing.sm2),
+        // Le caselle corte sono basse, come nel disegno.
+        padding: diamonds ? const EdgeInsets.all(AtlasSpacing.sm2) : const EdgeInsets.fromLTRB(AtlasSpacing.sm2, 0, AtlasSpacing.sm2, AtlasSpacing.sm),
         decoration: BoxDecoration(
           color: p.surface,
           borderRadius: BorderRadius.circular(AtlasRadius.md),
@@ -144,15 +145,15 @@ class _CreationTextFrameState extends State<CreationTextFrame> {
           scrollPadding: const EdgeInsets.all(AtlasSpacing.xl),
           inputFormatters: [_Limit(widget.max)],
           style: AtlasText.body.copyWith(color: p.textPrimary),
-          decoration: const InputDecoration(
+          decoration: InputDecoration(
             isDense: true,
             // Area da toccare di almeno 48 px anche con una riga sola.
-            constraints: BoxConstraints(minHeight: AtlasLayout.minTouchTarget),
+            constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget),
             filled: false,
             border: InputBorder.none,
             enabledBorder: InputBorder.none,
             focusedBorder: InputBorder.none,
-            contentPadding: EdgeInsets.symmetric(vertical: AtlasSpacing.sm),
+            contentPadding: const EdgeInsets.symmetric(vertical: AtlasSpacing.sm),
           ),
           onChanged: (t) {
             setState(() {});

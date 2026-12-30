@@ -10,6 +10,7 @@ import '../../../core/widgets/brand/atlas_loader.dart';
 import '../../../core/widgets/layout/atlas_fixed_header_page.dart';
 import '../../../core/widgets/layout/atlas_page_inset.dart';
 import '../data/creation_view_provider.dart';
+import 'creation_theme.dart';
 
 class CreationShell extends ConsumerWidget {
   const CreationShell({super.key, required this.title, this.subtitle, this.onBack, required this.builder});
@@ -26,7 +27,8 @@ class CreationShell extends ConsumerWidget {
     final ready = ref.watch(creationReadyProvider);
     // Testo grande su telefono stretto: il titolo scorre con il resto, sennò non resta spazio.
     final together = AtlasLayout.isCramped(MediaQuery.sizeOf(context).width, MediaQuery.textScalerOf(context).scale(1));
-    return AtlasFixedHeaderPage(
+    return CreationTheme(child: AtlasFixedHeaderPage(
+      compactOnPhone: true,
       scrollsWithBody: together,
       title: title,
       subtitle: subtitle,
@@ -36,12 +38,12 @@ class CreationShell extends ConsumerWidget {
           ? const Center(child: AtlasLoader())
           : Builder(builder: (context) {
               final inset = AtlasPageInset.of(context);
-              final padding = EdgeInsets.fromLTRB(inset, 0, inset, AtlasSpacing.lg);
+              final padding = EdgeInsets.fromLTRB(inset, 0, inset, AtlasLayout.isPhone(context) ? AtlasSpacing.sm2 : AtlasSpacing.lg);
               final content = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: builder(context));
               return together
                   ? Padding(padding: padding, child: content)
                   : SingleChildScrollView(key: const Key('creation-scroll'), padding: padding, child: content);
             }),
-    );
+    ));
   }
 }

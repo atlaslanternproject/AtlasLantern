@@ -1483,7 +1483,7 @@
   "@creationStepHint": {"placeholders":{"step":{"type":"String"}}},
   "creationStepLabel": "Step {n}: {name}",
   "@creationStepLabel": {"placeholders":{"n":{"type":"int"},"name":{"type":"String"}}},
-  "creationDraftNote": "Draft saved automatically, only on this device: it is lost if you clear the browser or app data.",
+  "creationDraftNote": "Draft saved automatically",
   "creationBack": "Back",
   "creationNext": "Next",
   "creationMore": "Learn more",
@@ -1537,7 +1537,7 @@
   "creationNoSpells": "Your class doesn't cast spells at level 1: you can go on.",
   "creationSpellsShort": "The Library has {count} entries for this choice, {needed} are needed: ask the DM how to complete it.",
   "@creationSpellsShort": {"placeholders":{"count":{"type":"int"},"needed":{"type":"int"}}},
-  "creationSpellHint": "Tap a spell to choose or remove it: its short card appears right below.",
+  "creationSpellHint": "Tap a spell to choose or remove it: you see its short card right away.",
   "faqQ68": "What is \"Guide me\" and where is the character I'm creating?",
   "faqA68": "It's the guided creation: find it in the Tavern, under \"New character\". It takes you through ten steps, from class to Summary, using only the entries you see in the Library. The draft stays only on this device: clearing the browser data loses it. With \"Confirm\" the character is saved to your account and you'll find it in the Tavern.",
   "compRuleTextOnly": "No calculation",
@@ -1928,5 +1928,11 @@
   "portraitNotSent": "Your character is safe, but the portrait change didn't get online. For now it stays on this device: check your connection and try again.",
   "portraitWaiting": "Portrait on its way online: for now you only see it on this device.",
   "faqQ83": "How do I add a portrait to my character?",
-  "faqA83": "While creating it, in the Appearance step, or later from its sheet: tap \"Upload a portrait\", pick the image and crop it to the frame. Use \"Change\" and \"Remove\" whenever you like. During creation the image stays on your device and goes online only after \"Confirm\". Only you can see it, and it is deleted with the character. The app doesn't create images: it uses the ones you already have."
+  "faqA83": "While creating it, in the Appearance step, or later from its sheet: tap \"Upload a portrait\", pick the image and crop it to the frame. Use \"Change\" and \"Remove\" whenever you like. During creation the image stays on your device and goes online only after \"Confirm\". Only you can see it, and it is deleted with the character. The app doesn't create images: it uses the ones you already have.",
+  "creationSpellShowAll": "Show all and search ({count})",
+  "@creationSpellShowAll": {"placeholders":{"count":{"type":"int"}}},
+  "creationGearMore": "And {count} more things",
+  "@creationGearMore": {"placeholders":{"count":{"type":"int"}}},
+  "creationReadyMoveNote": "{id, select, CLS001_1{Bonus Action: more damage and Resistance to physical damage} CLS001_3{Your Hit Point Die is the d12, the highest of all} CLS002_1{Bonus Action: if they fail a D20 Test, they add 1d6} CLS003_1{Up to three creatures: +1d4 to attack rolls and saving throws} CLS005_2{Bonus Action: regain 1d10 + 1 HP} CLS005_3{Enemies will have to get past you} CLS006_2{Once per turn: 1d6 extra damage} CLS006_3{Hiding takes your action: look for good cover} CLS007_1{Without armor your AC becomes 13 + Dexterity} CLS008_2{Add your Proficiency Bonus to Initiative} CLS008_3{With no armor or shield your AC is 10 + Dexterity + Wisdom} CLS009_2{Bonus Action: 5 HP to share out, back after a Long Rest} CLS009_3{Instead of one attack: 1d10 damage in a cone or a line} CLS010_1{Bonus Action: 1d6 extra damage each time you hit it} CLS011_1{Bonus Action, 1 minute: DC +1 and Advantage on spell attacks} CLS012_1{Without a spell slot: your AC becomes 13 + Dexterity} CLS012_2{Bonus Action: 1d6 extra damage each time you hit it} other{}}",
+  "@creationReadyMoveNote": {"placeholders":{"id":{"type":"String"}}}
 }

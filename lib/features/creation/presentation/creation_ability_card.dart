@@ -13,6 +13,7 @@ import '../../../core/theme/atlas_selection.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
 import '../../../rules/rules.dart';
+import 'creation_theme.dart';
 
 /// Quanto tenere premuto prima di trascinare (così la pagina scorre ancora col dito).
 const Duration _hold = Duration(milliseconds: 250);
@@ -31,7 +32,7 @@ class _Number extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(minWidth: AtlasLayout.minTouchTarget, minHeight: AtlasLayout.minTouchTarget),
       padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.sm),
-      decoration: BoxDecoration(color: p.raisedSurface, borderRadius: BorderRadius.circular(AtlasRadius.md), border: Border.all(color: p.border)),
+      decoration: BoxDecoration(color: creationSoft(p), borderRadius: BorderRadius.circular(AtlasRadius.md), border: Border.all(color: p.border)),
       child: Center(
         widthFactor: 1,
         heightFactor: 1,
@@ -104,7 +105,7 @@ class CreationAbilityCard extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(AtlasSpacing.sm2),
+            padding: AtlasLayout.isPhone(context) ? const EdgeInsets.symmetric(horizontal: AtlasSpacing.sm2, vertical: AtlasSpacing.xs) : const EdgeInsets.all(AtlasSpacing.sm2),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 if (entry != null) ...[EntryIcon(entry: entry!, size: 26), const SizedBox(width: AtlasSpacing.sm)],

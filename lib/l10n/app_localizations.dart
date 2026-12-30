@@ -7484,7 +7484,7 @@ abstract class AppLocalizations {
   /// No description provided for @creationDraftNote.
   ///
   /// In en, this message translates to:
-  /// **'Draft saved automatically, only on this device: it is lost if you clear the browser or app data.'**
+  /// **'Draft saved automatically'**
   String get creationDraftNote;
 
   /// No description provided for @creationBack.
@@ -7730,7 +7730,7 @@ abstract class AppLocalizations {
   /// No description provided for @creationSpellHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap a spell to choose or remove it: its short card appears right below.'**
+  /// **'Tap a spell to choose or remove it: you see its short card right away.'**
   String get creationSpellHint;
 
   /// No description provided for @faqQ68.
@@ -9544,6 +9544,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'While creating it, in the Appearance step, or later from its sheet: tap \"Upload a portrait\", pick the image and crop it to the frame. Use \"Change\" and \"Remove\" whenever you like. During creation the image stays on your device and goes online only after \"Confirm\". Only you can see it, and it is deleted with the character. The app doesn\'t create images: it uses the ones you already have.'**
   String get faqA83;
+
+  /// No description provided for @creationSpellShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all and search ({count})'**
+  String creationSpellShowAll(int count);
+
+  /// No description provided for @creationGearMore.
+  ///
+  /// In en, this message translates to:
+  /// **'And {count} more things'**
+  String creationGearMore(int count);
+
+  /// No description provided for @creationReadyMoveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, CLS001_1{Bonus Action: more damage and Resistance to physical damage} CLS001_3{Your Hit Point Die is the d12, the highest of all} CLS002_1{Bonus Action: if they fail a D20 Test, they add 1d6} CLS003_1{Up to three creatures: +1d4 to attack rolls and saving throws} CLS005_2{Bonus Action: regain 1d10 + 1 HP} CLS005_3{Enemies will have to get past you} CLS006_2{Once per turn: 1d6 extra damage} CLS006_3{Hiding takes your action: look for good cover} CLS007_1{Without armor your AC becomes 13 + Dexterity} CLS008_2{Add your Proficiency Bonus to Initiative} CLS008_3{With no armor or shield your AC is 10 + Dexterity + Wisdom} CLS009_2{Bonus Action: 5 HP to share out, back after a Long Rest} CLS009_3{Instead of one attack: 1d10 damage in a cone or a line} CLS010_1{Bonus Action: 1d6 extra damage each time you hit it} CLS011_1{Bonus Action, 1 minute: DC +1 and Advantage on spell attacks} CLS012_1{Without a spell slot: your AC becomes 13 + Dexterity} CLS012_2{Bonus Action: 1d6 extra damage each time you hit it} other{}}'**
+  String creationReadyMoveNote(String id);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

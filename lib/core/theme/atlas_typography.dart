@@ -23,6 +23,9 @@ class AtlasText {
   /// Titolo di pagina (intestazione fissa: impostazioni, dadi).
   static const pageTitle = TextStyle(fontSize: 28, fontWeight: FontWeight.bold);
 
+  /// Titolo di pagina in un'intestazione bassa sul telefono (creazione, 30/12/2026).
+  static const compactTitle = TextStyle(fontSize: 22, fontWeight: FontWeight.bold);
+
   /// Titolo di un riquadro (accesso, registrazione, verifica email, nome del dado).
   static const cardTitle = TextStyle(fontSize: 26, fontWeight: FontWeight.bold);
 

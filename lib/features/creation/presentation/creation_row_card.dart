@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../compendium/domain/compendium_entry.dart';
 import '../../../compendium/presentation/entry_icon.dart';
 import '../../../core/l10n/l10n_extension.dart';
+import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_radius.dart';
 import '../../../core/theme/atlas_spacing.dart';
@@ -37,7 +38,7 @@ class CreationRowCard extends StatelessWidget {
           onTap: usable ? onTap : null,
           borderRadius: BorderRadius.circular(AtlasRadius.md),
           child: Ink(
-            padding: const EdgeInsets.all(AtlasSpacing.sm2),
+            padding: EdgeInsets.symmetric(horizontal: AtlasSpacing.sm2, vertical: AtlasLayout.isPhone(context) ? AtlasSpacing.sm : AtlasSpacing.sm2),
             decoration: creationBox(p, selected: selected),
             child: Row(children: [
               Opacity(opacity: usable ? 1 : .5, child: EntryIcon(entry: entry, size: 44)),

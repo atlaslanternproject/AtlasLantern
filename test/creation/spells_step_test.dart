@@ -37,6 +37,11 @@ void main() {
 
   testWidgets('Mago: 3 trucchetti, libro di 6, 4 preparati dal libro; togliere dal libro toglie il preparato', (t) async {
     await pumpCreation(t, _plain, prefs: _draft({'classId': 'CLS007'}));
+    // Sul telefono si parte da sei voci: "Mostra tutti" apre l'elenco intero.
+    expect(find.text('Tocco gelido'), findsNothing);
+    await tapKey(t, 'creation-cantrip-all');
+    expect(find.text('Tocco gelido'), findsOneWidget);
+    await tapKey(t, 'creation-book-all');
     expect(find.byKey(const Key('creation-book-SPL900')), findsNothing, reason: 'incantesimo privato: solo nel gruppo');
     for (final c in ['CAN004', 'CAN005', 'CAN007']) {
       await tapKey(t, 'creation-cantrip-$c');
@@ -63,6 +68,7 @@ void main() {
 
   testWidgets('nel gruppo: l\'incantesimo privato nel libro del Mago; la classe privata avvisa che le voci non bastano', (t) async {
     await pumpCreation(t, _member, prefs: _draft({'classId': 'CLS007'}));
+    await tapKey(t, 'creation-book-all');
     expect(find.byKey(const Key('creation-book-SPL900')), findsOneWidget);
     // Il libro (REG069) vale solo per la lista del Mago: la classe privata ha i preparati diretti.
     await pumpCreation(t, _member, prefs: _draft({'classId': 'CLS900'}));

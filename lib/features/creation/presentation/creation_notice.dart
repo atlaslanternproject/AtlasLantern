@@ -13,6 +13,7 @@ import '../../../core/theme/atlas_typography.dart';
 import '../domain/creation_steps.dart';
 import '../domain/creation_view.dart';
 import 'creation_names.dart';
+import 'creation_theme.dart';
 
 class CreationNotice extends StatelessWidget {
   const CreationNotice({super.key, required this.title, this.body, this.onGo, this.info = false, this.icon});
@@ -35,7 +36,7 @@ class CreationNotice extends StatelessWidget {
     final button = onGo == null
         ? null
         : OutlinedButton(
-            style: OutlinedButton.styleFrom(minimumSize: const Size(AtlasLayout.minTouchTarget, AtlasLayout.minTouchTarget)),
+            style: creationSmallButton(context),
             onPressed: onGo,
             child: Text(context.l10n.creationGo),
           );

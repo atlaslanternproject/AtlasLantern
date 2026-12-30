@@ -15,6 +15,7 @@ import '../creation_choice_section.dart';
 import '../creation_detail_card.dart';
 import '../creation_layout.dart';
 import '../creation_names.dart';
+import '../creation_panorama.dart';
 import '../creation_widgets.dart';
 
 class SpeciesStep extends ConsumerWidget {
@@ -41,6 +42,7 @@ class SpeciesStep extends ConsumerWidget {
           ? null
           : CreationDetailCard(
               entry: chosen,
+              scene: CreationScene.mountains,
               facts: [
                 if (data != null && data.sizes.length == 1) l10n.characterSize(data.sizes.single.name),
                 if (data != null) l10n.creationSpeed(ref.watch(atlasFormatsProvider).length(data.speed.toDouble())),

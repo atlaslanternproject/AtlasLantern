@@ -38,6 +38,8 @@ void main() {
     await tapKey(t, 'creation-class-CLS007');
     expect(find.text('Dado Vita d6'), findsOneWidget);
     expect(find.text('Sottoclassi (si sceglie al 3° livello)'), findsOneWidget);
+    expect(find.byKey(const Key('creation-subclass-SCL007')), findsNothing, reason: 'sul telefono la riga parte chiusa');
+    await tapKey(t, 'creation-fold-subclasses');
     expect(find.byKey(const Key('creation-subclass-SCL007')), findsOneWidget);
     expect(find.text('0 di 2'), findsOneWidget);
     await tapKey(t, 'creation-skill-ABL003');
@@ -54,6 +56,7 @@ void main() {
     await pumpCreation(t, _member, prefs: {creationDraftKey: jsonEncode({'classId': 'CLS900'})});
     expect(find.byKey(const Key('creation-detail-CLS900')), findsOneWidget);
     expect(find.text('Testo in arrivo'), findsOneWidget);
+    await tapKey(t, 'creation-fold-subclasses');
     expect(find.byKey(const Key('creation-subclass-SCL900')), findsOneWidget, reason: 'sottoclasse privata della classe privata');
     await tapKey(t, 'creation-class-CLS901');
     expect(find.byKey(const Key('creation-detail-CLS901')), findsNothing, reason: 'non si sceglie');
