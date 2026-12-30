@@ -2455,3 +2455,5 @@ Valutazione:
 - Esiste già? No: il riquadro della scelta mostrava solo i dati.
 - Come? Campo `intro` nei dati della voce (stesso posto per pubblico e privato), letto da `CompendiumEntry.introIn`, mostrato da `creation_detail_card.dart`. Lo stato "approvata" delle voci non cambia.
 - Tocca: 12 classi, 4 background, 9 specie; pacchetti classes, backgrounds, species. Test: `look_test.dart`.
+
+**Pubblicato il 30/12/2026 (ok di Yato delle 17:21Z, "Pubblica tutto per tutti"): solo il sito, v0.126.2** (v0.126.1 compresa). Ricontrollati versione, codice, pacchetti e Novità online: identici alla copia locale, solo voci SRD. In attesa di conferma diretta: unione in `main` e caricamento del pacchetto privato aggiornato (pronto sul PC).
