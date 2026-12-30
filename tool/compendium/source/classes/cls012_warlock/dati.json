@@ -335,6 +335,10 @@
     5,
     5,
     5
+   ],
+   "swapOnLevel": [
+    "cantrips",
+    "prepared"
    ]
   },
   "choices": [

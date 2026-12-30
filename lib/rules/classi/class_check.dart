@@ -27,6 +27,8 @@ List<String> _spellProblems(Object? sc) {
   final kind = sc['kind'];
   if (kind != 'full' && kind != 'half' && kind != 'pact') return p..add('spellcasting.kind non valido');
   if (!_twenty(sc['prepared'])) p.add('spellcasting.prepared: servono 20 livelli');
+  final swap = sc['swapOnLevel'];
+  if (swap != null && (swap is! List || swap.any((x) => x != 'cantrips' && x != 'prepared'))) p.add('spellcasting.swapOnLevel non valido');
   if (kind != 'half' && !_twenty(sc['cantrips'])) p.add('spellcasting.cantrips: servono 20 livelli');
   if (kind == 'pact') {
     if (!_twenty(sc['pactSlots'])) p.add('spellcasting.pactSlots: servono 20 livelli');

@@ -16,7 +16,9 @@
 //   choices       scelte dei privilegi (Ordine divino, Colpo brutale, Maestria…): schema in class_choice.dart
 //   spellcasting  {ability: AST…, kind: "full" | "half" | "pact", cantrips?: [20], prepared: [20],
 //                  slots?: [[slot per livello di incantesimo] × 20], pactSlots?: [20], slotLevel?: [20],
-//                  spellbook?: {start: 6, perLevel: 2}}   libro degli incantesimi (REG069)
+//                  spellbook?: {start: 6, perLevel: 2},   libro degli incantesimi (REG069)
+//                  swapOnLevel?: ["cantrips", "prepared"]}   salendo di livello se ne può sostituire uno
+//                  ("Whenever you gain a … level, you can replace one…", SRD 5.2.1 pp. 32, 35, 42, 66, 71)
 //   grants, recommended, standardArray   cosa dà la classe e i consigli dell'SRD: class_grants.dart
 // La lista degli incantesimi NON è copiata: viene da data.classes degli incantesimi.
 // Ogni codice di un'altra voce (AST, ABL, TLS, WPN, WPM, ARM, OBJ, DMG, CLS) va anche in `links`.
@@ -72,6 +74,7 @@ class ClassSpellcasting {
     this.pactSlots,
     this.slotLevel,
     this.spellbook,
+    this.swapOnLevel = const {},
   });
   final String ability;
   final CasterKind kind;
@@ -83,6 +86,9 @@ class ClassSpellcasting {
 
   /// Libro degli incantesimi: quanti all'inizio e quanti in più a ogni livello (null = niente libro).
   final ({int start, int perLevel})? spellbook;
+
+  /// Cosa si può sostituire (uno) salendo di livello nella classe: 'cantrips', 'prepared'.
+  final Set<String> swapOnLevel;
 }
 
 class ClassData {
@@ -158,6 +164,7 @@ class ClassData {
                 final Map b => (start: (b['start'] as num).toInt(), perLevel: (b['perLevel'] as num).toInt()),
                 _ => null,
               },
+              swapOnLevel: {for (final x in (sc['swapOnLevel'] as List?) ?? const []) '$x'},
             ),
     );
   }

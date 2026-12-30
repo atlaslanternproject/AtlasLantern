@@ -5,6 +5,7 @@
 // Regole: REG054, REG060, REG066, REG067, REG068, REG069, REG051, REG146, REG147. Solo Dart puro.
 import '../../../compendium/domain/compendium_entry.dart';
 import '../../../rules/rules.dart';
+import 'class_choice_options.dart';
 import 'creation_catalog.dart';
 import 'creation_choice.dart';
 import 'creation_draft.dart';
@@ -50,20 +51,8 @@ List<CreationChoice> _classChoices(CreationDraft d, CreationCatalog c, Compendiu
     final id = 'class.${classChoiceKey(ch)}';
     final title = cls.features.where((f) => f.code == ch.feature).firstOrNull?.name ?? const <String, String>{};
     final picks = d.picks(id);
-    final (kind, from) = switch (ch) {
-      _ when ch.featCategory != null => (ChoiceKind.feat, featsOf(c, ch.featCategory!, features: {ch.featCategory!})),
-      _ when ch.options.isNotEmpty => (ChoiceKind.option, [
-          for (final o in ch.options) if (optionAllowed(o, creationLevel, taken: {...picks}..remove(o.code))) o.code,
-        ]),
-      ClassChoice(pick: 'expertise') => (ChoiceKind.expertise, [for (final s in c.idsOf('skill')) if (skills.contains(s)) s]),
-      ClassChoice(pick: 'skill') => (ChoiceKind.skill, ch.from.isNotEmpty ? ch.from : c.idsOf('skill')),
-      ClassChoice(pick: 'language') => (ChoiceKind.language, c.idsOf('language')),
-      ClassChoice(pick: 'weaponMastery') => (ChoiceKind.weapon, [
-          for (final w in c.ofType('weapon'))
-            if (isWeaponProficient(trained, w.data) && (ch.attackKind == null || w.data['attackKind'] == ch.attackKind)) w.id,
-        ]),
-      _ => (ChoiceKind.option, ch.from),
-    };
+    final (:kind, :from) = classChoiceOptions(ch, c,
+        level: creationLevel, trained: trained, skills: skills, taken: {...picks}, feats: (cat) => featsOf(c, cat, features: {cat}));
     if (from.isEmpty) continue;
     out.add(CreationChoice(id: id, step: step, source: GrantSource.privilegio, kind: kind, count: count, from: from, title: title, optionNames: {for (final o in ch.options) o.code: o.name}));
     if (kind == ChoiceKind.feat) {

@@ -193,7 +193,7 @@
     "code": "greaterDivineIntervention",
     "level": 20,
     "name": {
-     "it": "Intervento divino",
+     "it": "Intervento divino superiore",
      "en": "Greater Divine Intervention"
     }
    }
@@ -497,6 +497,9 @@
      1,
      1
     ]
+   ],
+   "swapOnLevel": [
+    "cantrips"
    ]
   },
   "choices": [
