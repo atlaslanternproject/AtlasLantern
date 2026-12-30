@@ -2979,7 +2979,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get characterSheetGuide1 => 'This is the character sheet. \"Edit\" changes name, Strength and size; the bin at the top deletes the character, after asking you first.';
+  String get characterSheetGuide1 => 'This is the character sheet. The tabs at the top split sheet, magic and bag. The gear opens the menu: \"Edit character\", this guide and \"Delete\", which always asks first.';
 
   @override
   String get faqQ41 => 'How do I create a character?';
@@ -6450,4 +6450,267 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String sheetTabName(String tab) {
+    String _temp0 = intl.Intl.selectLogic(
+      tab,
+      {
+        'scheda': 'Sheet',
+        'magia': 'Magic',
+        'borsa': 'Bag',
+        'privilegi': 'Features',
+        'storia': 'Story',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetMenu => 'Sheet menu';
+
+  @override
+  String get sheetDelete => 'Delete character';
+
+  @override
+  String sheetSpellOrigin(String origin) {
+    String _temp0 = intl.Intl.selectLogic(
+      origin,
+      {
+        'classe': 'Class',
+        'sottoclasse': 'Subclass',
+        'specie': 'Species',
+        'supplica': 'Invocation',
+        'privilegio': 'Feature',
+        'talento': 'Feat',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sheetSpellLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String sheetSpellLevelShort(int level) {
+    return '$level';
+  }
+
+  @override
+  String get sheetSpellGone => 'Spell not available';
+
+  @override
+  String sheetSpellGoneBody(String id) {
+    return '$id: it isn\'t in your Library right now. It stays saved in the character.';
+  }
+
+  @override
+  String sheetSpellState(String state) {
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'book': 'In the book',
+        'prepared': 'Prepared',
+        'always': 'Always prepared',
+        'cantrip': 'Known cantrip',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sheetSpellGroup(String state) {
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'book': 'In the book, not prepared today',
+        'prepared': 'Prepared',
+        'always': 'Always prepared',
+        'cantrip': 'Known cantrips',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sheetSpellView(String view) {
+    String _temp0 = intl.Intl.selectLogic(
+      view,
+      {
+        'prepared': 'Prepared',
+        'book': 'In the book',
+        'all': 'All',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetSpellOriginTitle => 'Where from';
+
+  @override
+  String get sheetSpellOriginHint => 'The coloured label tells where each spell comes from.';
+
+  @override
+  String get sheetSpellFilterHint => 'Tap a label to see only those.';
+
+  @override
+  String get sheetSpellFilterEmpty => 'No spell with this label here.';
+
+  @override
+  String get sheetSpellsNone => 'This character doesn\'t cast spells. If it learns one from a feat or its species, you will find it here.';
+
+  @override
+  String get sheetSpellsEmpty => 'This character can cast spells, but none is saved yet.';
+
+  @override
+  String get sheetSpellsNoClass => 'This character has no class: it was made with the short form, before guided creation. To get spells and slots, create a new one from the Tavern.';
+
+  @override
+  String get sheetClassGone => 'This character\'s class isn\'t in your Library right now: slots and other numbers can\'t be worked out. Your choices stay saved.';
+
+  @override
+  String get sheetSlots => 'Spell slots';
+
+  @override
+  String get sheetSlotsPact => 'Spell slots, Pact Magic';
+
+  @override
+  String sheetSlotsSpoken(int count, int level) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count slots',
+      one: '1 slot',
+    );
+    return '$_temp0 of level $level';
+  }
+
+  @override
+  String sheetSlotsHint(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'pact': 'In total. They return after a Short or Long Rest.',
+        'other': 'In total. They return after a Long Rest.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sheetSpellDc(int dc) {
+    return 'DC $dc';
+  }
+
+  @override
+  String sheetSpellAttack(String bonus) {
+    return 'Attack $bonus';
+  }
+
+  @override
+  String sheetSpellAbility(String ability, String who) {
+    return '$ability: $who';
+  }
+
+  @override
+  String get sheetSpellDcName => 'Your spell save DC';
+
+  @override
+  String get sheetSpellDcNote => 'The number enemies must reach on their saving throw to resist your spell.';
+
+  @override
+  String get sheetSpellAttackName => 'Spell attack';
+
+  @override
+  String get sheetSpellAttackNote => 'Added to the d20 when a spell calls for an attack roll.';
+
+  @override
+  String sheetWhyStep(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'spellBase': 'Base of every DC',
+        'proficiencyBonus': 'Proficiency Bonus',
+        'base': 'Base without armor',
+        'hitDie': 'Maximum Hit Point Die',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetMeaningTitle => 'What does it mean?';
+
+  @override
+  String get sheetMeaningState => 'The state';
+
+  @override
+  String get sheetMeaningOrigin => 'Where it comes from';
+
+  @override
+  String sheetMeaningStateBody(String state) {
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'book': 'It is written in the spellbook. To cast it you must prepare it first.',
+        'prepared': 'Ready to cast. You have a maximum number.',
+        'always': 'Ready, and it doesn\'t count towards the maximum.',
+        'cantrip': 'Cast it whenever you like, without a slot.',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sheetMeaningOriginName(String origin) {
+    String _temp0 = intl.Intl.selectLogic(
+      origin,
+      {
+        'classe': 'From the class',
+        'sottoclasse': 'From the subclass',
+        'specie': 'From the species',
+        'supplica': 'From an invocation',
+        'privilegio': 'From a class feature',
+        'talento': 'From a feat',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sheetMeaningOriginBody(String origin) {
+    String _temp0 = intl.Intl.selectLogic(
+      origin,
+      {
+        'classe': 'Chosen from your class list. They count towards the maximum.',
+        'sottoclasse': 'Granted by the subclass. Always prepared.',
+        'specie': 'Granted by species traits: the trait text tells how many times you can cast them without a slot.',
+        'supplica': 'They follow the rule written in the invocation.',
+        'privilegio': 'They follow the rule written in the feature.',
+        'talento': 'For example Magic Initiate: once without a slot per Long Rest, or using slots.',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetMeaningNote => 'In the 2024 rules \"known\" applies only to cantrips: other spells are prepared. In 2014 the Warlock had known spells instead.';
+
+  @override
+  String get faqQ84 => 'Where do I find my character\'s spells?';
+
+  @override
+  String get faqA84 => 'On its sheet, in the \"Magic\" tab: cantrips, prepared, always prepared and, for those with a spellbook, the ones not prepared. The coloured label tells where each comes from (class, species, feat…); \"What does it mean?\" explains the words. Tap a spell to open its card. The slots shown are the totals: for now, keep track of used ones at the table.';
 }

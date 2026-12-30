@@ -5150,7 +5150,7 @@ abstract class AppLocalizations {
   /// No description provided for @characterSheetGuide1.
   ///
   /// In en, this message translates to:
-  /// **'This is the character sheet. \"Edit\" changes name, Strength and size; the bin at the top deletes the character, after asking you first.'**
+  /// **'This is the character sheet. The tabs at the top split sheet, magic and bag. The gear opens the menu: \"Edit character\", this guide and \"Delete\", which always asks first.'**
   String get characterSheetGuide1;
 
   /// No description provided for @faqQ41.
@@ -9562,6 +9562,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{id, select, CLS001_1{Bonus Action: more damage and Resistance to physical damage} CLS001_3{Your Hit Point Die is the d12, the highest of all} CLS002_1{Bonus Action: if they fail a D20 Test, they add 1d6} CLS003_1{Up to three creatures: +1d4 to attack rolls and saving throws} CLS005_2{Bonus Action: regain 1d10 + 1 HP} CLS005_3{Enemies will have to get past you} CLS006_2{Once per turn: 1d6 extra damage} CLS006_3{Hiding takes your action: look for good cover} CLS007_1{Without armor your AC becomes 13 + Dexterity} CLS008_2{Add your Proficiency Bonus to Initiative} CLS008_3{With no armor or shield your AC is 10 + Dexterity + Wisdom} CLS009_2{Bonus Action: 5 HP to share out, back after a Long Rest} CLS009_3{Instead of one attack: 1d10 damage in a cone or a line} CLS010_1{Bonus Action: 1d6 extra damage each time you hit it} CLS011_1{Bonus Action, 1 minute: DC +1 and Advantage on spell attacks} CLS012_1{Without a spell slot: your AC becomes 13 + Dexterity} CLS012_2{Bonus Action: 1d6 extra damage each time you hit it} other{}}'**
   String creationReadyMoveNote(String id);
+
+  /// No description provided for @sheetTabName.
+  ///
+  /// In en, this message translates to:
+  /// **'{tab, select, scheda{Sheet} magia{Magic} borsa{Bag} privilegi{Features} storia{Story} other{}}'**
+  String sheetTabName(String tab);
+
+  /// No description provided for @sheetMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheet menu'**
+  String get sheetMenu;
+
+  /// No description provided for @sheetDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete character'**
+  String get sheetDelete;
+
+  /// No description provided for @sheetSpellOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'{origin, select, classe{Class} sottoclasse{Subclass} specie{Species} supplica{Invocation} privilegio{Feature} talento{Feat} other{}}'**
+  String sheetSpellOrigin(String origin);
+
+  /// No description provided for @sheetSpellLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String sheetSpellLevel(int level);
+
+  /// No description provided for @sheetSpellLevelShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{level}'**
+  String sheetSpellLevelShort(int level);
+
+  /// No description provided for @sheetSpellGone.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell not available'**
+  String get sheetSpellGone;
+
+  /// No description provided for @sheetSpellGoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{id}: it isn\'t in your Library right now. It stays saved in the character.'**
+  String sheetSpellGoneBody(String id);
+
+  /// No description provided for @sheetSpellState.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, book{In the book} prepared{Prepared} always{Always prepared} cantrip{Known cantrip} other{}}'**
+  String sheetSpellState(String state);
+
+  /// No description provided for @sheetSpellGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, book{In the book, not prepared today} prepared{Prepared} always{Always prepared} cantrip{Known cantrips} other{}}'**
+  String sheetSpellGroup(String state);
+
+  /// No description provided for @sheetSpellView.
+  ///
+  /// In en, this message translates to:
+  /// **'{view, select, prepared{Prepared} book{In the book} all{All} other{}}'**
+  String sheetSpellView(String view);
+
+  /// No description provided for @sheetSpellOriginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where from'**
+  String get sheetSpellOriginTitle;
+
+  /// No description provided for @sheetSpellOriginHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The coloured label tells where each spell comes from.'**
+  String get sheetSpellOriginHint;
+
+  /// No description provided for @sheetSpellFilterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a label to see only those.'**
+  String get sheetSpellFilterHint;
+
+  /// No description provided for @sheetSpellFilterEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No spell with this label here.'**
+  String get sheetSpellFilterEmpty;
+
+  /// No description provided for @sheetSpellsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'This character doesn\'t cast spells. If it learns one from a feat or its species, you will find it here.'**
+  String get sheetSpellsNone;
+
+  /// No description provided for @sheetSpellsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This character can cast spells, but none is saved yet.'**
+  String get sheetSpellsEmpty;
+
+  /// No description provided for @sheetSpellsNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'This character has no class: it was made with the short form, before guided creation. To get spells and slots, create a new one from the Tavern.'**
+  String get sheetSpellsNoClass;
+
+  /// No description provided for @sheetClassGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This character\'s class isn\'t in your Library right now: slots and other numbers can\'t be worked out. Your choices stay saved.'**
+  String get sheetClassGone;
+
+  /// No description provided for @sheetSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell slots'**
+  String get sheetSlots;
+
+  /// No description provided for @sheetSlotsPact.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell slots, Pact Magic'**
+  String get sheetSlotsPact;
+
+  /// No description provided for @sheetSlotsSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 slot} other{{count} slots}} of level {level}'**
+  String sheetSlotsSpoken(int count, int level);
+
+  /// No description provided for @sheetSlotsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, pact{In total. They return after a Short or Long Rest.} other{In total. They return after a Long Rest.}}'**
+  String sheetSlotsHint(String kind);
+
+  /// No description provided for @sheetSpellDc.
+  ///
+  /// In en, this message translates to:
+  /// **'DC {dc}'**
+  String sheetSpellDc(int dc);
+
+  /// No description provided for @sheetSpellAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'Attack {bonus}'**
+  String sheetSpellAttack(String bonus);
+
+  /// No description provided for @sheetSpellAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'{ability}: {who}'**
+  String sheetSpellAbility(String ability, String who);
+
+  /// No description provided for @sheetSpellDcName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your spell save DC'**
+  String get sheetSpellDcName;
+
+  /// No description provided for @sheetSpellDcNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The number enemies must reach on their saving throw to resist your spell.'**
+  String get sheetSpellDcNote;
+
+  /// No description provided for @sheetSpellAttackName.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell attack'**
+  String get sheetSpellAttackName;
+
+  /// No description provided for @sheetSpellAttackNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the d20 when a spell calls for an attack roll.'**
+  String get sheetSpellAttackNote;
+
+  /// No description provided for @sheetWhyStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, spellBase{Base of every DC} proficiencyBonus{Proficiency Bonus} base{Base without armor} hitDie{Maximum Hit Point Die} other{{code}}}'**
+  String sheetWhyStep(String code);
+
+  /// No description provided for @sheetMeaningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What does it mean?'**
+  String get sheetMeaningTitle;
+
+  /// No description provided for @sheetMeaningState.
+  ///
+  /// In en, this message translates to:
+  /// **'The state'**
+  String get sheetMeaningState;
+
+  /// No description provided for @sheetMeaningOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it comes from'**
+  String get sheetMeaningOrigin;
+
+  /// No description provided for @sheetMeaningStateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, book{It is written in the spellbook. To cast it you must prepare it first.} prepared{Ready to cast. You have a maximum number.} always{Ready, and it doesn\'t count towards the maximum.} cantrip{Cast it whenever you like, without a slot.} other{}}'**
+  String sheetMeaningStateBody(String state);
+
+  /// No description provided for @sheetMeaningOriginName.
+  ///
+  /// In en, this message translates to:
+  /// **'{origin, select, classe{From the class} sottoclasse{From the subclass} specie{From the species} supplica{From an invocation} privilegio{From a class feature} talento{From a feat} other{}}'**
+  String sheetMeaningOriginName(String origin);
+
+  /// No description provided for @sheetMeaningOriginBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{origin, select, classe{Chosen from your class list. They count towards the maximum.} sottoclasse{Granted by the subclass. Always prepared.} specie{Granted by species traits: the trait text tells how many times you can cast them without a slot.} supplica{They follow the rule written in the invocation.} privilegio{They follow the rule written in the feature.} talento{For example Magic Initiate: once without a slot per Long Rest, or using slots.} other{}}'**
+  String sheetMeaningOriginBody(String origin);
+
+  /// No description provided for @sheetMeaningNote.
+  ///
+  /// In en, this message translates to:
+  /// **'In the 2024 rules \"known\" applies only to cantrips: other spells are prepared. In 2014 the Warlock had known spells instead.'**
+  String get sheetMeaningNote;
+
+  /// No description provided for @faqQ84.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do I find my character\'s spells?'**
+  String get faqQ84;
+
+  /// No description provided for @faqA84.
+  ///
+  /// In en, this message translates to:
+  /// **'On its sheet, in the \"Magic\" tab: cantrips, prepared, always prepared and, for those with a spellbook, the ones not prepared. The coloured label tells where each comes from (class, species, feat…); \"What does it mean?\" explains the words. Tap a spell to open its card. The slots shown are the totals: for now, keep track of used ones at the table.'**
+  String get faqA84;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

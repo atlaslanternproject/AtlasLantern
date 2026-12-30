@@ -82,8 +82,7 @@ void main() {
     expect(find.text('2 di 20 personaggi'), findsOneWidget);
     await t.tap(find.text('Zed'));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const Key('character-edit')));
-    await t.pumpAndSettle();
+    await openSheetMenu(t, 'character-edit');
     await t.enterText(find.byKey(const Key('character-name')), 'Zed il Grande');
     await t.tap(find.byKey(const Key('character-form-save')));
     await t.pumpAndSettle();
@@ -94,15 +93,13 @@ void main() {
   testWidgets('Elimina: Lucien serio, Annulla non tocca niente, Elimina toglie e torna indietro', (t) async {
     final repo = FakeCharacterRepository()..seed(_c('a', 'Bram'));
     await pumpCharacterApp(t, repo, initial: '/characters/a');
-    await t.tap(find.byKey(const Key('character-delete')));
-    await t.pumpAndSettle();
+    await openSheetMenu(t, 'character-delete');
     expect(find.byKey(const Key('popup-lucien')), findsOneWidget);
     expect(find.text('Eliminare Bram?'), findsOneWidget);
     await t.tap(find.text('Annulla'));
     await t.pumpAndSettle();
     expect(repo.docs.containsKey('a'), isTrue);
-    await t.tap(find.byKey(const Key('character-delete')));
-    await t.pumpAndSettle();
+    await openSheetMenu(t, 'character-delete');
     await t.tap(find.widgetWithText(ElevatedButton, 'Elimina'));
     await t.pumpAndSettle();
     expect(repo.docs, isEmpty);
@@ -125,8 +122,7 @@ void main() {
     final repo = FakeCharacterRepository()..seed(_c('a', 'Bram'));
     final container = await pumpCharacterApp(t, repo, initial: '/characters/a');
     repo.failNext = 'permission-denied';
-    await t.tap(find.byKey(const Key('character-edit')));
-    await t.pumpAndSettle();
+    await openSheetMenu(t, 'character-edit');
     await t.enterText(find.byKey(const Key('character-name')), 'Bram II');
     await t.tap(find.byKey(const Key('character-form-save')));
     await t.pumpAndSettle();
@@ -158,6 +154,9 @@ void main() {
     repo.docs['a'] = {...encodeCharacter(_c('a', 'Futuro')), 'schema': 99};
     await pumpCharacterApp(t, repo, initial: '/characters/a');
     expect(find.textContaining('versione più nuova'), findsOneWidget);
+    await t.tap(find.byKey(const Key('character-menu')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('character-delete')), findsOneWidget);
     expect(find.byKey(const Key('character-edit')), findsNothing);
   });
 

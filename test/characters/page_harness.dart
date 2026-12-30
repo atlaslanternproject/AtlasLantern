@@ -1,6 +1,7 @@
 // Aiuti comuni ai test delle PAGINE dei personaggi (F5.3, 22/12/2026).
 // - FakeCharacterRepository: un "Firestore finto" in memoria (stesso applyFields dell'app),
 //   con l'elenco dal vivo come watchAll; [failNext] fa rifiutare la prossima scrittura.
+// - [style] = stile di classe, [shell] = con la barra di navigazione (30/12/2026);
 // - pumpCharacterApp: l'app con il router vero delle pagine dei personaggi, il catalogo
 //   VERO degli oggetti, la lingua italiana e i suggerimenti di Lucien spenti.
 import 'dart:async';
@@ -9,6 +10,7 @@ import 'dart:io';
 
 import 'package:atlaslantern_flutter/app/app_routes.dart';
 import 'package:atlaslantern_flutter/app/character_routes.dart';
+import 'package:atlaslantern_flutter/app/main_shell.dart';
 import 'package:atlaslantern_flutter/compendium/data/compendium_repository.dart';
 import 'package:atlaslantern_flutter/compendium/domain/compendium_pack.dart';
 import 'package:atlaslantern_flutter/compendium/providers/compendium_providers.dart';
@@ -110,6 +112,25 @@ class FakeCharacterRepository implements CharacterRepository {
   }
 }
 
+/// Apre una linguetta della scheda ('scheda', 'magia', 'borsa'…; 30/12/2026).
+Future<void> openSheetTab(WidgetTester t, String tab) async {
+  // Con il testo molto grande su un telefono stretto le linguette scorrono con il contenuto.
+  if (find.byKey(Key('sheet-tab-$tab')).evaluate().isEmpty) {
+    t.state<ScrollableState>(find.descendant(of: find.byType(ListView).last, matching: find.byType(Scrollable)).first).position.jumpTo(0);
+    await t.pumpAndSettle();
+  }
+  await t.tap(find.byKey(Key('sheet-tab-$tab')));
+  await t.pumpAndSettle();
+}
+
+/// Apre il menu della scheda e tocca il comando con la chiave [key].
+Future<void> openSheetMenu(WidgetTester t, String key) async {
+  await t.tap(find.byKey(const Key('character-menu')));
+  await t.pumpAndSettle();
+  await t.tap(find.byKey(Key(key)));
+  await t.pumpAndSettle();
+}
+
 /// Catalogo VERO degli oggetti (come nell'app).
 CompendiumData realCatalog() => CompendiumData([
       CompendiumPack.fromJson(
@@ -127,6 +148,9 @@ Future<ProviderContainer> pumpCharacterApp(
   Widget? home,
   List<Override> overrides = const [],
   bool tips = false,
+  CompendiumData? compendium,
+  String? style,
+  bool shell = false,
 }) async {
   SharedPreferences.setMockInitialValues({});
   t.view.physicalSize = size;
@@ -135,7 +159,7 @@ Future<ProviderContainer> pumpCharacterApp(
   final router = GoRouter(initialLocation: initial, routes: [
     GoRoute(path: '/', builder: (_, _) => home ?? const CharactersPage()),
     GoRoute(path: AppRoutes.home, builder: (_, _) => home ?? const CharactersPage()),
-    ...characterRoutes,
+    if (shell) ShellRoute(builder: (c, s, child) => MainShell(location: s.uri.path, child: child), routes: characterRoutes) else ...characterRoutes,
   ]);
   addTearDown(router.dispose);
   await t.pumpWidget(ProviderScope(
@@ -147,13 +171,13 @@ Future<ProviderContainer> pumpCharacterApp(
       mascotAccountProvider.overrideWithValue('acc'),
       initialMascotProvider.overrideWithValue(MascotSettings(tips: tips, guideSeenBy: const {'acc'})),
       currentVersionProvider.overrideWith((ref) async => '0.1.0'),
-      compendiumProvider.overrideWith((ref) async => realCatalog()),
+      compendiumProvider.overrideWith((ref) async => compendium ?? realCatalog()),
       ...overrides,
     ],
     child: MaterialApp.router(
       routerConfig: router,
-      theme: buildAppTheme(light: true),
-      darkTheme: buildAppTheme(),
+      theme: style == null ? buildAppTheme(light: true) : buildAppTheme(light: true, style: style),
+      darkTheme: style == null ? buildAppTheme() : buildAppTheme(style: style),
       themeMode: theme,
       locale: const Locale('it'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,

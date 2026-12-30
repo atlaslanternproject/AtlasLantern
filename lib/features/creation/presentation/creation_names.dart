@@ -36,6 +36,12 @@ class CreationNames {
     };
   }
 
+  /// Nome di una discendenza, di un lignaggio o di un retaggio (nei dati, altrimenti nei testi).
+  String speciesOption(SpeciesOption o) {
+    final own = switch (o.raw['name']) { final Map n => _local({for (final e in n.entries) '${e.key}': '${e.value}'}), _ => '' };
+    return own.isEmpty ? l10n.speciesOptionName(o.code) : own;
+  }
+
   /// Titolo della scelta: "Iniziato alla magia: trucchetti", "Stile di combattimento"…
   String title(CreationChoice c) => switch (c.id) {
         'classSkills' => l10n.creationClassSkills,

@@ -1037,3 +1037,9 @@ Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (
 ## 69. Frasi di presentazione (30/12/2026, v0.126.2)
 1. Le 25 frasi italiane di classi, background e specie SRD arrivano dal progetto, con l'ok a pubblicare del 30/12/2026. Stanno nei dati della voce (`data.intro`), visibili sotto il nome nel riquadro della scelta.
 2. **Da rileggere**: la traduzione inglese delle 25 frasi.
+
+## 70. Scheda del personaggio come nei disegni (30/12/2026, dalla v0.127.0) — DA CONFERMARE
+1. **Testi della Magia**: il riquadro "Cosa vuol dire?" (stati e provenienze), le frasi per chi non lancia incantesimi e per un incantesimo che non è nella Biblioteca (chiavi `sheet…` in `lib/l10n/app_it.arb` e `app_en.arb`).
+2. **Slot**: si vede il totale del livello, non quelli già usati (non si possono salvare oggi). La Magia del patto ha la sua riga e torna anche con un riposo breve.
+3. **Lo stesso incantesimo da due parti** (es. classe e talento) è una riga sola con due etichette; se una delle due lo dà sempre preparato, sta fra i "sempre preparati".
+4. **CD e attacco**: una riga per ogni caratteristica usata (es. Carisma per il Warlock, Saggezza per Iniziato alla magia).

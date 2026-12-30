@@ -21,6 +21,7 @@ Future<FakeCharacterRepository> _open(WidgetTester t, Map<String, InventoryItem>
   final repo = FakeCharacterRepository()
     ..seed(Character(id: 'a', base: const CharacterBase(name: 'Bram'), play: PlayState(items: items)));
   await pumpCharacterApp(t, repo, initial: '/characters/a', size: _tall);
+  await openSheetTab(t, 'borsa');
   return repo;
 }
 
@@ -88,6 +89,7 @@ void main() {
       'kit0000001': _row(healersKit, charges: 3, overrides: {'data.recharge': 'longRest'}),
       'kit0000002': _row(healersKit, charges: 4),
     });
+    await openSheetTab(t, 'scheda'); // i riposi stanno nella Scheda (30/12/2026)
     // Dal 26/12/2026 la scheda ha anche le 6 caratteristiche: i riposi stanno più giù.
     await t.scrollUntilVisible(find.byKey(const Key('rest-short')), 300,
         scrollable: find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first);

@@ -75,9 +75,10 @@ void main() {
   // Dal 26/12/2026 (schema 2) la specie è nel personaggio come CODICE (character_build*.dart);
   // nessuna schermata la usa ancora (arriva con la creazione guidata).
   // Le schermate delle specie sono arrivate con la creazione guidata (29/12/2026, lib/features/creation/).
-  test('le specie sono nel personaggio solo come dati, fuori dalla creazione guidata', () {
+  // Dal 30/12/2026 le legge anche la SCHEDA (characters/domain/sheet, presentation/sheet e la riga sotto il nome).
+  test('le specie sono nel personaggio solo come dati, fuori dalla creazione guidata e dalla scheda', () {
     final hits = Directory('lib/features').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.dart'))
-        .where((f) => !f.uri.path.contains('features/creation/')).where(
+        .where((f) => !['features/creation/', 'characters/domain/sheet/', 'characters/presentation/sheet/', 'character_labels.dart'].any(f.uri.path.contains)).where(
           (f) => f.readAsStringSync().contains('species'),
         );
     expect(hits.map((f) => f.uri.pathSegments.last).toSet(), {'character_build.dart', 'character_build_codec.dart', 'character_build_check.dart'});

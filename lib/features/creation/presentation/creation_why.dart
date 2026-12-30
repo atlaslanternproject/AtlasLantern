@@ -10,9 +10,8 @@ import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_radius.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
-import '../../../core/widgets/feedback/atlas_popup.dart';
-import '../../../core/widgets/tables/atlas_table.dart';
 import '../../../rules/rules.dart';
+import '../../characters/presentation/why/why_popup.dart';
 import '../../settings/provider/regional_provider.dart';
 import '../domain/creation_numbers.dart';
 import '../domain/creation_view.dart';
@@ -50,25 +49,14 @@ class CreationNumbersRow extends ConsumerWidget {
       final speed = id == 'speed';
       String show(int v, {bool sign = false}) => speed ? feet(v) : (sign ? signed(v) : '$v');
       final shown = value == null ? '—' : show(value.value, sign: id == 'initiative');
-      void why() => showAtlasPopup<void>(
+      void why() => showWhyPopup(
             context,
-            (c) => AtlasPopup(
-              key: Key('creation-why-$id'),
-              title: l10n.creationWhyTitle,
-              content: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text(l10n.creationWhyCase(l10n.creationNumberName(id), shown), textAlign: TextAlign.center, style: AtlasText.body.copyWith(color: p.textPrimary)),
-                if (!speed && value!.steps.length > 1)
-                  Text(formula(value), textAlign: TextAlign.center, style: AtlasText.optionTitle.copyWith(color: p.gold)),
-                const SizedBox(height: AtlasSpacing.sm),
-                AtlasTable(
-                  header: [l10n.creationWhyFrom, l10n.creationWhyValue],
-                  rows: [for (final (i, s) in value!.steps.indexed) [label(s), show(s.value, sign: !speed && (i > 0 || id == 'initiative'))]],
-                ),
-                const SizedBox(height: AtlasSpacing.sm),
-                Text(l10n.creationWhyNote(id), style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
-              ]),
-              actions: [AtlasPopupButton(text: l10n.commonUnderstood, onPressed: () => Navigator.pop(c))],
-            ),
+            key: Key('creation-why-$id'),
+            name: l10n.creationNumberName(id),
+            shown: shown,
+            formula: !speed && value!.steps.length > 1 ? formula(value) : null,
+            rows: [for (final (i, s) in value!.steps.indexed) (label(s), show(s.value, sign: !speed && (i > 0 || id == 'initiative')))],
+            note: l10n.creationWhyNote(id),
           );
       return Semantics(
         button: value != null,

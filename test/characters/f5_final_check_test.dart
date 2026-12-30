@@ -60,7 +60,7 @@ Future<void> _checkPage(WidgetTester t) async {
 
 /// Lo scorrimento della pagina (l'elenco si costruisce solo dove si guarda).
 ScrollPosition _page(WidgetTester t) => t
-    .state<ScrollableState>(find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first)
+    .state<ScrollableState>(find.descendant(of: find.byType(ListView).last, matching: find.byType(Scrollable)).first)
     .position;
 
 /// Controlla tutta la pagina, dall'alto in basso, un pezzo di schermo alla volta.
@@ -90,14 +90,17 @@ void main() {
         await t.pumpAndSettle();
         await t.tap(find.text('Aurelia della Torre Spezzata'));
         await t.pumpAndSettle();
-        // Dal 26/12/2026 la scheda ha anche le 6 caratteristiche: il carico può stare più giù.
-        final scrollable = find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first;
+        await _checkWholePage(t);
+        expect(find.byKey(const Key('rest-only-items')), findsOneWidget); // arrivati in fondo
+        await openSheetTab(t, 'magia');
+        await _checkWholePage(t);
+        await openSheetTab(t, 'borsa');
+        final scrollable = find.descendant(of: find.byType(ListView).last, matching: find.byType(Scrollable)).first;
         await t.scrollUntilVisible(find.byKey(const Key('load-over')), 300, scrollable: scrollable);
         expect(find.byKey(const Key('load-over')), findsOneWidget);
         _page(t).jumpTo(0);
         await t.pumpAndSettle();
         await _checkWholePage(t);
-        expect(find.byKey(const Key('rest-only-items')), findsOneWidget); // arrivati in fondo
         semantics.dispose();
       });
     }
@@ -106,8 +109,12 @@ void main() {
   testWidgets('telefono stretto, testo 200%: i pop-up nuovi stanno nello schermo', (t) async {
     final semantics = t.ensureSemantics();
     await pumpCharacterApp(t, _repo(), initial: '/characters/a', size: const Size(320, 5000), textScale: 2);
-    for (final open in [
-      const Key('character-edit'), // in ordine dall'alto in basso
+    await openSheetMenu(t, 'character-edit');
+    await _checkPage(t);
+    await t.tapAt(const Offset(4, 4));
+    await t.pumpAndSettle();
+    await openSheetTab(t, 'borsa');
+    for (final open in [ // in ordine dall'alto in basso
       const Key('purse-exchange'),
       const Key('inventory-row-tor0000001'),
       const Key('inventory-add-personal'),

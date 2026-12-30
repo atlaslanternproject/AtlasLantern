@@ -1,15 +1,16 @@
-// PERSONAGGI — la scheda di un personaggio (F5.3, 22/12/2026; sezioni nuove in F5.4–F5.6).
-// Intestazione fissa con il nome, freccia indietro ed "Elimina" (Lucien serio).
-// Sotto, in ordine: avviso delle modifiche non salvate, avviso "versione più nuova" (si
-// guarda ma non si modifica), poi le sezioni della scheda (sheet/…, riquadro comune
-// SheetSection). Se il personaggio non c'è più (eliminato altrove) lo dice.
-// Per aggiungere una sezione: un widget in sheet/ e una riga in _sections.
+// PERSONAGGI — la scheda di un personaggio (F5.3, 22/12/2026; a linguette dal 30/12/2026, disegni
+// 04_taverna). Intestazione fissa con nome, specie, classe e livello, e l'ingranaggio del menu
+// (sheet/sheet_menu.dart: Modifica, guida, Elimina con Lucien serio).
+// Sotto: avviso delle modifiche non salvate, avviso "versione più nuova" (si guarda ma non si
+// modifica) e la linguetta aperta. La cornice (telefono, computer) è sheet/sheet_frame.dart.
+// Se il personaggio non c'è più (eliminato altrove) lo dice.
+// Per aggiungere una sezione: un widget in sheet/ e una riga in _content.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/app_routes.dart';
 import '../../../core/l10n/l10n_extension.dart';
-import '../../../core/theme/atlas_palette.dart';
+import '../../../core/theme/atlas_layout.dart';
 import '../../../core/widgets/brand/atlas_loader.dart';
 import '../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../core/widgets/icons/atlas_icon.dart';
@@ -17,11 +18,14 @@ import '../../../core/widgets/layout/atlas_fixed_header_page.dart';
 import '../../../core/widgets/layout/atlas_page_list.dart';
 import '../../mascot/presentation/guide/guide_steps.dart';
 import '../../mascot/presentation/guide/page_guide_gate.dart';
+import '../../mascot/provider/guide_session_provider.dart';
 import '../domain/character.dart';
 import '../providers/character_providers.dart';
 import '../providers/last_character_provider.dart';
 import '../providers/portrait_providers.dart';
+import '../providers/sheet_providers.dart';
 import 'character_delete.dart';
+import 'character_labels.dart';
 import 'save_issue_watcher.dart';
 import 'inventory/inventory_section.dart';
 import 'sheet/base_section.dart';
@@ -29,29 +33,68 @@ import 'sheet/load_section.dart';
 import 'sheet/portrait_section.dart';
 import 'sheet/purse_section.dart';
 import 'sheet/rest_section.dart';
+import 'sheet/sheet_edit.dart';
+import 'sheet/sheet_frame.dart';
+import 'sheet/sheet_menu.dart';
+import 'sheet/sheet_tabs.dart';
+import 'sheet/spells/spells_tab.dart';
 
-class CharacterSheetPage extends ConsumerWidget {
+class CharacterSheetPage extends ConsumerStatefulWidget {
   const CharacterSheetPage({super.key, required this.characterId});
 
   final String characterId;
 
-  List<Widget> _sections(Character c, bool editable, bool portraits) => [
-        if (editable && portraits) PortraitSection(character: c),
-        BaseSection(character: c, editable: editable),
-        PurseSection(character: c, editable: editable), // F5.4
-        LoadSection(character: c), // F5.4
-        InventorySection(character: c, editable: editable), // F5.5
+  @override
+  ConsumerState<CharacterSheetPage> createState() => _CharacterSheetPageState();
+}
+
+class _CharacterSheetPageState extends ConsumerState<CharacterSheetPage> {
+  SheetTab _tab = SheetTab.scheda;
+
+  void _back() => context.canPop() ? context.pop() : context.go(AppRoutes.home);
+
+  /// Sul computer sta nella colonna di sinistra, altrimenti nella linguetta Scheda.
+  List<Widget> _side(Character c, bool editable) => [
+        if (editable && ref.watch(portraitsEnabledProvider)) PortraitSection(character: c),
         if (editable) RestSection(character: c), // F5.6
       ];
 
+  List<Widget> _content(Character c, bool editable, bool wide) => switch (_tab) {
+        SheetTab.scheda => [
+            if (!wide) ..._side(c, editable).take(1),
+            BaseSection(character: c),
+            if (!wide) ..._side(c, editable).skip(1),
+          ],
+        SheetTab.magia => [SpellsTab(character: c)],
+        SheetTab.borsa => [
+            PurseSection(character: c, editable: editable), // F5.4
+            LoadSection(character: c), // F5.4
+            InventorySection(character: c, editable: editable), // F5.5
+          ],
+      };
+
+  Future<void> _menu(Character c, bool editable) async {
+    final command = await showSheetMenu(context, name: c.base.name, editable: editable);
+    if (!mounted) return;
+    switch (command) {
+      case SheetCommand.edit:
+        await editCharacterBase(context, ref, c);
+      case SheetCommand.guide:
+        ref.read(guideSessionProvider.notifier).replay(PageGuides.characterSheet);
+      case SheetCommand.delete:
+        if (await confirmDeleteCharacter(context, ref, c) && mounted) _back();
+      case null:
+    }
+  }
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final async = ref.watch(characterListProvider);
     final listing = async.value;
-    final c = listing?.byId(characterId);
-    void back() => context.canPop() ? context.pop() : context.go(AppRoutes.home);
+    final c = listing?.byId(widget.characterId);
     Widget body;
+    var editable = false;
     if (listing == null) {
       body = async.hasError
           ? AtlasPageList(children: [AtlasErrorBox(message: l10n.characterLoadError, lucien: true)])
@@ -59,31 +102,38 @@ class CharacterSheetPage extends ConsumerWidget {
     } else if (c == null) {
       body = AtlasPageList(children: [AtlasErrorBox(message: l10n.characterNotFound, info: true)]);
     } else {
-      final editable = listing.canEdit(c.id);
+      editable = listing.canEdit(c.id);
       // Ultimo personaggio aperto: "Aggiungi all'inventario" lo propone già scelto (F5.5).
       Future.microtask(() => ref.read(lastCharacterProvider.notifier).opened(c.id));
-      body = AtlasPageList(children: [
-        const UnsavedChangesBanner(),
-        if (!editable) AtlasErrorBox(message: l10n.characterNewerVersion, info: true),
-        ..._sections(c, editable, ref.watch(portraitsEnabledProvider)),
-      ]);
+      // Il ritratto resta in ascolto anche nelle altre linguette: così tornando su Scheda non riparte.
+      ref.watch(characterPortraitProvider(c.id));
+      final wide = SheetFrame.isWide(context);
+      body = SheetFrame(
+        tab: _tab,
+        onTab: (t) => setState(() => _tab = t),
+        notices: [
+          const UnsavedChangesBanner(),
+          if (!editable) AtlasErrorBox(message: l10n.characterNewerVersion, info: true),
+        ],
+        side: wide ? _side(c, editable) : const [],
+        content: _content(c, editable, wide),
+      );
     }
+    final who = c == null ? '' : characterWho(context, ref.watch(sheetCatalogProvider), c.base);
     final page = AtlasFixedHeaderPage(
       title: c?.base.name ?? l10n.navCharactersPage,
-      onBack: back,
+      subtitle: who.isEmpty ? null : who,
+      compactOnPhone: true,
+      contentWidth: (w) => AtlasLayout.sheetContentWidth(w, screenWidth: MediaQuery.sizeOf(context).width),
+      onBack: _back,
       trailing: c == null
           ? null
-          : (context, width) => Row(mainAxisSize: MainAxisSize.min, children: [
-                const PageGuideButton(page: PageGuides.characterSheet),
-                IconButton(
-                  key: const Key('character-delete'),
-                  tooltip: l10n.characterDelete,
-                  icon: AtlasIcon(AtlasIcons.setTrash, color: context.atlas.error),
-                  onPressed: () async {
-                    if (await confirmDeleteCharacter(context, ref, c) && context.mounted) back();
-                  },
-                ),
-              ]),
+          : (context, width) => IconButton(
+                key: const Key('character-menu'),
+                tooltip: l10n.sheetMenu,
+                icon: const AtlasIcon(AtlasIcons.navSettings),
+                onPressed: () => _menu(c, editable),
+              ),
       body: SaveIssueWatcher(child: body),
     );
     return c == null ? page : PageGuideGate(page: PageGuides.characterSheet, child: page);

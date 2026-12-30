@@ -2457,3 +2457,11 @@ Valutazione:
 - Tocca: 12 classi, 4 background, 9 specie; pacchetti classes, backgrounds, species. Test: `look_test.dart`.
 
 **Pubblicato il 30/12/2026 (ok di Yato delle 17:21Z, "Pubblica tutto per tutti"): solo il sito, v0.126.2** (v0.126.1 compresa). Ricontrollati versione, codice, pacchetti e Novità online: identici alla copia locale, solo voci SRD. Unito in `main` con l'ok di Yato delle 17:51Z; prima, etichetta `prima-di-v0.126.2` sul main precedente (v0.126.0).
+
+## Scheda del personaggio come nei disegni, Passo 1: cornice e Magia (30/12/2026, v0.127.0, ramo `tappa-scheda-personaggio`)
+Valutazione:
+- Esiste già? Gli incantesimi scelti sono già salvati (`build.spells`, scelte di classe, specie, talenti): mancava solo chi li mostra. Borsa, carico, inventario, riposi, ritratto ed eliminazione esistono → **spostati nelle linguette, comportamento uguale**.
+- Moduli condivisi: il riquadro "Perché questo numero?" della creazione è ora unico (`characters/presentation/why/why_popup.dart`); la carta dell'incantesimo è quella della Biblioteca. Nuovi: `characters/domain/sheet/` (lettura e numeri, Dart puro) e `characters/presentation/sheet/spells/`.
+- Tocca: pagina della scheda, testi IT/EN, FAQ 84. Test: `test/characters/sheet/` (12 classi dalla bozza alla scheda, provenienze, voce non visibile, modulo breve, 320/390 px, testo 200%, tema chiaro) e le prove vecchie della scheda, che ora aprono la linguetta giusta.
+
+Non cambiati: regole Firestore, forma dei dati, pacchetto privato. **Niente pubblicato, niente unito in `main`** (richiesta della tappa: anche il sito aspetta l'ok).

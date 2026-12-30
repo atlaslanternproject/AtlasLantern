@@ -2979,7 +2979,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get characterSheetGuide1 => 'Questa è la scheda del personaggio. Con \"Modifica\" cambi nome, Forza e taglia; il cestino in alto lo elimina, dopo averti chiesto conferma.';
+  String get characterSheetGuide1 => 'Questa è la scheda del personaggio. Le linguette in alto dividono scheda, magia e borsa. L\'ingranaggio apre il menu: \"Modifica personaggio\", questa guida ed \"Elimina\", che chiede sempre conferma.';
 
   @override
   String get faqQ41 => 'Come creo un personaggio?';
@@ -6460,4 +6460,267 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String sheetTabName(String tab) {
+    String _temp0 = intl.Intl.selectLogic(
+      tab,
+      {
+        'scheda': 'Scheda',
+        'magia': 'Magia',
+        'borsa': 'Borsa',
+        'privilegi': 'Privilegi',
+        'storia': 'Storia',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetMenu => 'Menu della scheda';
+
+  @override
+  String get sheetDelete => 'Elimina personaggio';
+
+  @override
+  String sheetSpellOrigin(String origin) {
+    String _temp0 = intl.Intl.selectLogic(
+      origin,
+      {
+        'classe': 'Classe',
+        'sottoclasse': 'Sottoclasse',
+        'specie': 'Specie',
+        'supplica': 'Supplica',
+        'privilegio': 'Privilegio',
+        'talento': 'Talento',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sheetSpellLevel(int level) {
+    return '$levelº livello';
+  }
+
+  @override
+  String sheetSpellLevelShort(int level) {
+    return '$levelº';
+  }
+
+  @override
+  String get sheetSpellGone => 'Incantesimo non disponibile';
+
+  @override
+  String sheetSpellGoneBody(String id) {
+    return '$id: adesso non è nella tua Biblioteca. Resta salvato nel personaggio.';
+  }
+
+  @override
+  String sheetSpellState(String state) {
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'book': 'Nel libro',
+        'prepared': 'Preparato',
+        'always': 'Sempre preparato',
+        'cantrip': 'Trucchetto conosciuto',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sheetSpellGroup(String state) {
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'book': 'Nel libro, non preparati oggi',
+        'prepared': 'Preparati',
+        'always': 'Sempre preparati',
+        'cantrip': 'Trucchetti conosciuti',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sheetSpellView(String view) {
+    String _temp0 = intl.Intl.selectLogic(
+      view,
+      {
+        'prepared': 'Preparati',
+        'book': 'Nel libro',
+        'all': 'Tutti',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetSpellOriginTitle => 'Provenienza';
+
+  @override
+  String get sheetSpellOriginHint => 'L\'etichetta colorata dice da dove viene ogni incantesimo.';
+
+  @override
+  String get sheetSpellFilterHint => 'Tocca un\'etichetta per vedere solo quelli.';
+
+  @override
+  String get sheetSpellFilterEmpty => 'Qui non c\'è nessun incantesimo con questa etichetta.';
+
+  @override
+  String get sheetSpellsNone => 'Questo personaggio non lancia incantesimi. Se ne impara uno da un talento o dalla specie, lo trovi qui.';
+
+  @override
+  String get sheetSpellsEmpty => 'Questo personaggio può lanciare incantesimi, ma non ne ha ancora nessuno salvato.';
+
+  @override
+  String get sheetSpellsNoClass => 'Questo personaggio non ha una classe: è nato con il modulo breve, prima della creazione guidata. Per avere incantesimi e slot creane uno nuovo dalla Taverna.';
+
+  @override
+  String get sheetClassGone => 'La classe di questo personaggio adesso non è nella tua Biblioteca: slot e altri numeri non si possono calcolare. Le tue scelte restano salvate.';
+
+  @override
+  String get sheetSlots => 'Slot incantesimo';
+
+  @override
+  String get sheetSlotsPact => 'Slot incantesimo, Magia del patto';
+
+  @override
+  String sheetSlotsSpoken(int count, int level) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count slot',
+      one: '1 slot',
+    );
+    return '$_temp0 di $levelº livello';
+  }
+
+  @override
+  String sheetSlotsHint(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'pact': 'In tutto. Tornano con un riposo breve o lungo.',
+        'other': 'In tutto. Tornano con un riposo lungo.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sheetSpellDc(int dc) {
+    return 'CD $dc';
+  }
+
+  @override
+  String sheetSpellAttack(String bonus) {
+    return 'Attacco $bonus';
+  }
+
+  @override
+  String sheetSpellAbility(String ability, String who) {
+    return '$ability: $who';
+  }
+
+  @override
+  String get sheetSpellDcName => 'CD dei tuoi incantesimi';
+
+  @override
+  String get sheetSpellDcNote => 'È il numero che i nemici devono raggiungere con il tiro salvezza per resistere al tuo incantesimo.';
+
+  @override
+  String get sheetSpellAttackName => 'Attacco con incantesimo';
+
+  @override
+  String get sheetSpellAttackNote => 'Si somma al d20 quando un incantesimo chiede un tiro per colpire.';
+
+  @override
+  String sheetWhyStep(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'spellBase': 'Base di ogni CD',
+        'proficiencyBonus': 'Bonus di competenza',
+        'base': 'Base senza armatura',
+        'hitDie': 'Dado Vita al massimo',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetMeaningTitle => 'Cosa vuol dire?';
+
+  @override
+  String get sheetMeaningState => 'Lo stato';
+
+  @override
+  String get sheetMeaningOrigin => 'Da dove viene';
+
+  @override
+  String sheetMeaningStateBody(String state) {
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'book': 'È scritto nel libro degli incantesimi. Per lanciarlo devi prima prepararlo.',
+        'prepared': 'Pronto da lanciare. Hai un numero massimo.',
+        'always': 'Pronto e non conta nel massimo.',
+        'cantrip': 'Lo lanci quando vuoi, senza slot.',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sheetMeaningOriginName(String origin) {
+    String _temp0 = intl.Intl.selectLogic(
+      origin,
+      {
+        'classe': 'Dalla classe',
+        'sottoclasse': 'Dalla sottoclasse',
+        'specie': 'Dalla specie',
+        'supplica': 'Da una supplica',
+        'privilegio': 'Da un privilegio della classe',
+        'talento': 'Da un talento',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sheetMeaningOriginBody(String origin) {
+    String _temp0 = intl.Intl.selectLogic(
+      origin,
+      {
+        'classe': 'Scelti dalla lista della tua classe. Contano nel massimo.',
+        'sottoclasse': 'Li dà la sottoclasse. Sempre preparati.',
+        'specie': 'Li danno i tratti della specie: il testo del tratto dice quante volte puoi lanciarli senza slot.',
+        'supplica': 'Seguono la regola scritta nella supplica.',
+        'privilegio': 'Seguono la regola scritta nel privilegio.',
+        'talento': 'Per esempio Iniziato alla magia: una volta senza slot per riposo lungo, oppure con gli slot.',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetMeaningNote => 'Nelle regole 2024 \"conosciuto\" vale solo per i trucchetti: gli altri incantesimi sono preparati. Nel 2014 il Warlock aveva invece incantesimi conosciuti.';
+
+  @override
+  String get faqQ84 => 'Dove trovo gli incantesimi del mio personaggio?';
+
+  @override
+  String get faqA84 => 'Nella sua scheda, linguetta \"Magia\": trucchetti, preparati, sempre preparati e, per chi ha un libro degli incantesimi, quelli non preparati. L\'etichetta colorata dice da dove arriva ognuno (classe, specie, talento…); \"Cosa vuol dire?\" spiega le parole. Tocca un incantesimo per aprire la sua carta. Gli slot mostrati sono quelli totali: quelli già usati per ora si segnano al tavolo.';
 }

@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.127.0",
+      "date": "2026-12-30",
+      "it": ["Scheda del personaggio con le linguette Scheda, Magia e Borsa: la riga sotto il nome dice specie, classe e livello, e la rotella in alto apre Modifica, guida ed Elimina.", "Nuova linguetta Magia: trucchetti, incantesimi preparati, sempre preparati e libro del Mago, con da dove viene ognuno, gli slot, la CD e il bonus di attacco. Tocca un incantesimo per aprire la sua carta."],
+      "en": ["Character sheet with the Sheet, Magic and Bag tabs: the line under the name shows species, class and level, and the gear at the top opens Edit, guide and Delete.", "New Magic tab: cantrips, prepared and always prepared spells and the Wizard's spellbook, with where each one comes from, spell slots, save DC and attack bonus. Tap a spell to open its card."]
+    },
+    {
       "version": "0.126.2",
       "date": "2026-12-30",
       "it": ["Creazione del personaggio: ogni classe, background e specie ha una breve presentazione che spiega com'è e cosa sa fare."],

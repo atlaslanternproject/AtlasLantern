@@ -75,6 +75,7 @@ void main() {
   testWidgets('scheda: righe ad albero, quantità, Sposta, Togli (il contenuto resta)', (t) async {
     final repo = FakeCharacterRepository()..seed(_packed());
     await pumpCharacterApp(t, repo, initial: '/characters/a', size: _tall);
+    await openSheetTab(t, 'borsa');
     expect(find.byKey(const Key('inventory-row-torch00001')), findsOneWidget);
     // Quantità: + sulle frecce.
     await t.tap(find.byKey(const Key('inventory-row-arrows0001')));
@@ -112,6 +113,7 @@ void main() {
         'torch00001': _row(torch, q: 10, box: 'bag0000002'),
       })));
     await pumpCharacterApp(t, repo, initial: '/characters/a', size: _tall);
+    await openSheetTab(t, 'borsa');
     expect(find.byKey(const Key('inventory-full-bag0000002')), findsOneWidget);
   });
 }

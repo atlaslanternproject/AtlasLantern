@@ -16,7 +16,7 @@ void main() {
   test('personaggi, inventario e ospiti usano le icone del proprietario (ICONE.md F e G)', () {
     const uses = {
       'lib/features/characters/presentation/characters_page.dart': ['setNewCharacter'],
-      'lib/features/characters/presentation/sheet/base_section.dart': ['setEdit'],
+      'lib/features/characters/presentation/sheet/sheet_menu.dart': ['setEdit', 'setGuide', 'setTrash'],
       'lib/features/characters/presentation/inventory/inventory_section.dart': ['setInventory', 'setPersonalItem', 'setAddItem', 'navCompendium'],
       'lib/features/characters/presentation/inventory/item_actions_popup.dart': ['setMove', 'setEdit', 'navCompendium'],
       'lib/features/characters/presentation/sheet/purse_section.dart': ['setCoinExchange'],

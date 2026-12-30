@@ -662,8 +662,10 @@
   },
   "REG061": {
    "file": "specie/reg061_tratti_per_livello",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "speciesSpellsAt"
+   ]
   },
   "REG062": {
    "file": "specie/reg062_usi_tratti",

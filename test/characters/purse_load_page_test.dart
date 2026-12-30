@@ -25,6 +25,7 @@ Future<FakeCharacterRepository> _open(WidgetTester t, {Map<Coin, int> purse = co
       play: PlayState(purse: purse, items: items),
     ));
   await pumpCharacterApp(t, repo, initial: '/characters/a', size: _tall);
+  await openSheetTab(t, 'borsa');
   return repo;
 }
 
