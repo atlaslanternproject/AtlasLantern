@@ -54,6 +54,12 @@ CreationNumbers creationNumbers(CreationView v) {
   );
 }
 
+/// Categorie di armatura e scudo usate per la CA mostrata ('light', 'shield'…); vuoto = niente addosso.
+Set<String> creationArmorKinds(CreationView v) => {
+      for (final s in creationNumbers(v).ac?.steps ?? const <ExplainStep>[])
+        if (v.catalog.byId[s.detail] case final e? when e.data['category'] == 'armor') '${e.data['armorCategory']}',
+    };
+
 int? _int(CompendiumEntry e, String key) => (e.data[key] as num?)?.toInt();
 Iterable<Map> _effects(CompendiumEntry feat) => ((feat.data['effects'] as List?) ?? const []).whereType<Map>();
 

@@ -14,8 +14,8 @@
   },
   "classes": {
    "file": "classes_srd.json",
-   "version": 12,
-   "sha256": "bfe298f75e2f147f12aa5b1ec0d699f5b72773f99187df3ed96d9c3d88cb4f04",
+   "version": 13,
+   "sha256": "5b3de07bb65afab0bde0372b448ea5d15771fdb0bc81cb1bd35377c4cb034151",
    "entries": 24
   },
   "conditions": {
@@ -56,9 +56,9 @@
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 33,
-   "sha256": "01393a525eefcf8ab0fa9f787623a45bf463a8e9db665c685441c92a0908e531",
-   "entries": 189
+   "version": 34,
+   "sha256": "11ac8c07002b2dc95b973cdde0629ac559996de7c02144ffb7826a6eba6493ae",
+   "entries": 190
   },
   "species": {
    "file": "species_srd.json",

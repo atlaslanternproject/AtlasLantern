@@ -18,6 +18,9 @@ import '../creation_ability_card.dart';
 import '../creation_equipment_list.dart';
 import '../creation_names.dart';
 
+/// Voce del glossario con il nome "Colpo senz'armi".
+const String _unarmedId = 'GLO148';
+
 /// Larghezza minima di una caratteristica: sei in fila, poi tre, poi due.
 const double _scoreMin = 48;
 
@@ -95,9 +98,8 @@ class ReadyMoves extends StatelessWidget {
   final List<String> moves;
 
   /// "Spadone: +5 per colpire, 2d6 + 3 taglienti" (null = niente numeri).
-  String? _numbers(BuildContext context, CreationNames names, String id) {
+  String? _numbers(BuildContext context, CreationNames names, String id, MoveNumbers? n) {
     final l10n = context.l10n;
-    final n = id.isEmpty ? null : moveNumbers(view, id);
     if (n == null) return null;
     final dice = n.dice == null ? null : '${n.dice}${n.modifier == 0 ? '' : ' ${n.modifier > 0 ? '+' : '−'} ${n.modifier.abs()}'}';
     final parts = [
@@ -108,6 +110,13 @@ class ReadyMoves extends StatelessWidget {
     ];
     return l10n.creationMoveLine(names.entry(id), parts.join(', '));
   }
+
+  /// Righe dei numeri di una mossa: la voce e, con un'arma da mischia di chi ha Arti marziali
+  /// (REG148), anche il colpo senz'armi.
+  List<String> _lines(BuildContext context, CreationNames names, String id) => [
+        ?_numbers(context, names, id, id.isEmpty ? null : moveNumbers(view, id)),
+        if (view.catalog.entry(id, 'weapon') != null) ?_numbers(context, names, _unarmedId, unarmedNumbers(view)),
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -126,7 +135,7 @@ class ReadyMoves extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(l10n.creationReadyMove('${view.draft.classId}_${i + 1}'),
                     style: AtlasText.body.copyWith(color: p.textPrimary, fontWeight: FontWeight.bold, height: 1.2)),
-                if (_numbers(context, names, id) case final t?) Text(t, style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
+                for (final t in _lines(context, names, id)) Text(t, style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
               ]),
             ),
           ]),

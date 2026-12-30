@@ -139,3 +139,4 @@ export 'equipaggiamento/reg144_cavalcature_veicoli.dart';
 export 'caratteristiche/reg145_serie_per_classe.dart';
 export 'equipaggiamento/reg146_competenza_armi.dart';
 export 'classi/reg147_prerequisiti_opzioni.dart';
+export 'classi/reg148_arti_marziali.dart';

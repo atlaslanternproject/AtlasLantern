@@ -46,7 +46,7 @@ void main() {
     await t.pumpAndSettle();
   }
 
-  test('numeri delle mosse: calcolati, e nessun numero per il Monaco', () {
+  test('numeri delle mosse: calcolati, con le Arti marziali del Monaco (REG148)', () {
     final catalog = CreationCatalog(data.byId.values);
     MoveNumbers? of(String cls, int move) {
       final c = readyCharacters().firstWhere((c) => c.id == cls);
@@ -57,7 +57,12 @@ void main() {
     expect((sword.hit, sword.dice, sword.modifier), (5, '2d6', 3));
     final bolt = of('CLS007', 1)!;
     expect((bolt.hit, bolt.dice, bolt.modifier), (5, '1d10', 0));
-    expect(of('CLS008', 0), isNull);
+    final spear = of('CLS008', 0)!;
+    expect((spear.hit, spear.dice, spear.modifier, spear.damage), (5, '1d6', 3, 'DMG008'));
+    MoveNumbers? unarmed(String cls) => unarmedNumbers(CreationView(readyCharacters().firstWhere((c) => c.id == cls).draft, catalog));
+    final strike = unarmed('CLS008')!;
+    expect((strike.hit, strike.dice, strike.modifier, strike.damage), (5, '1d6', 3, 'DMG002'));
+    expect([for (final c in readyCharacters()) if (unarmed(c.id) != null) c.id], ['CLS008']);
   });
 
   testWidgets('pronti: dodici, con i filtri', (t) async {

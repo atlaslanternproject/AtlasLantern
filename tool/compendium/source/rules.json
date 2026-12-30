@@ -5136,6 +5136,36 @@
    "links": [
     "CLS012"
    ]
+  },
+  {
+   "id": "REG148",
+   "slug": "rule.arti_marziali",
+   "type": "rule",
+   "source": "srd52",
+   "name": {
+    "it": "Arti marziali",
+    "en": "Martial Arts"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "classi",
+    "icon": "RGT002",
+    "page": 50,
+    "file": "reg148_arti_marziali",
+    "test": "test/rules/classi/reg148_arti_marziali_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Le armi da monaco sono le armi da mischia semplici e le armi da mischia da guerra con la proprietà Leggera. Finché sei senz'armi o impugni solo armi da monaco, non indossi armature e non impugni uno scudo:\n\n• puoi fare un colpo senz'armi come azione bonus;\n• puoi tirare il dado di Arti marziali al posto dei danni normali del colpo senz'armi o dell'arma da monaco: 1d6, poi 1d8 dal 5° livello, 1d10 dall'11° e 1d12 dal 17°;\n• puoi usare la Destrezza al posto della Forza per colpire e per i danni, e per la CD di afferrare e spingere.\n\n**Esempio.** Al 1° livello, con Forza +1, Destrezza +3 e competenza +2, il colpo senz'armi ha +5 per colpire e fa 1d6 + 3 danni contundenti. La CD per afferrare o spingere è 13.",
+    "en": "**Rule.** Monk weapons are Simple Melee weapons and Martial Melee weapons with the Light property. While you are unarmed or wielding only Monk weapons, and you aren't wearing armor or wielding a Shield:\n\n• you can make an Unarmed Strike as a Bonus Action;\n• you can roll your Martial Arts die in place of the normal damage of your Unarmed Strike or Monk weapon: 1d6, then 1d8 from level 5, 1d10 from level 11 and 1d12 from level 17;\n• you can use Dexterity instead of Strength for attack and damage rolls, and for the save DC to Grapple or Shove.\n\n**Example.** At level 1, with Strength +1, Dexterity +3 and a proficiency bonus of +2, your Unarmed Strike has +5 to hit and deals 1d6 + 3 Bludgeoning damage. The DC to Grapple or Shove is 13."
+   },
+   "links": [
+    "CLS008",
+    "REG087",
+    "REG003"
+   ]
   }
  ]
 }

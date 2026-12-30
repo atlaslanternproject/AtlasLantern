@@ -11,6 +11,9 @@ import '../carico/reg031_carico.dart';
 const RuleInfo reg087Info =
     RuleInfo(code: 'REG087', folder: 'combattimento', file: 'reg087_colpo_senz_armi', srdPage: 190);
 
+/// Parte fissa della CD contro presa e spinta.
+const int unarmedDcBase = 8;
+
 /// Bonus al tiro per colpire: Forza + bonus di competenza.
 Explained<int> unarmedAttackBonus(int strMod, int proficiency) => Explained.sum([
       ExplainStep('mod.ability', strMod, detail: 'str'),
@@ -22,7 +25,7 @@ int unarmedDamage(int strMod) => 1 + strMod < 0 ? 0 : 1 + strMod;
 
 /// CD del tiro salvezza contro presa o spinta (e per sfuggire alla presa): 8 + Forza + competenza.
 Explained<int> unarmedSaveDc(int strMod, int proficiency) => Explained.sum([
-      const ExplainStep('base', 8),
+      const ExplainStep('base', unarmedDcBase),
       ExplainStep('mod.ability', strMod, detail: 'str'),
       ExplainStep('prof', proficiency),
     ]);

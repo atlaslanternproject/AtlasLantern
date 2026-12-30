@@ -2417,3 +2417,8 @@ Valutazione: 1) esiste già? sì, tre riquadri in `monster_view.dart`; 2) estrat
 - **"Fuori dall'SRD"** nelle carte: testo più piccolo, su due righe o sotto i componenti; la carta non si allunga.
 - Riquadri affiancati così stretti non ci sono in altre schede (armi, armature, specie, classi): nessun'altra modifica.
 - Test: `test/stat_tiles_test.dart` (102 creature pubbliche, IT/EN, 100% e 200%); le 12 private provate fuori dal repository. Foto in `..\risorse\verifica_mostri_2026-12-30\`.
+
+## Arti marziali del Monaco (30/12/2026) — branch `tappa-creazione-100` (v0.124.0, NON pubblicata)
+Valutazione: 1) esistono REG039, REG040, REG087 e REG146 → riusate; 2) regola nuova in un solo file `lib/rules/classi/reg148_arti_marziali.dart`, dado dalla colonna `martialArts` dei dati; 3) tocca `creation_attacks.dart` e le mosse dei Personaggi pronti, test `reg148_arti_marziali_test` e `ways_test`.
+- Tolta l'eccezione "nessun numero per il Monaco"; sotto la lancia compare anche il colpo senz'armi. Nessuna classe citata nel codice.
+- Da approvare: REG148 (DA-CONFERMARE 66).

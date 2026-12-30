@@ -124,6 +124,7 @@ import '../equipaggiamento/reg144_cavalcature_veicoli.dart';
 import '../caratteristiche/reg145_serie_per_classe.dart';
 import '../equipaggiamento/reg146_competenza_armi.dart';
 import '../classi/reg147_prerequisiti_opzioni.dart';
+import '../classi/reg148_arti_marziali.dart';
 
 const List<RuleInfo> allRules = [
   reg001Info,
@@ -247,4 +248,5 @@ const List<RuleInfo> allRules = [
   reg145Info,
   reg146Info,
   reg147Info,
+  reg148Info,
 ];

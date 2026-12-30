@@ -126,6 +126,17 @@
     "optionAllowed"
    ]
   },
+  "REG148": {
+   "file": "classi/reg148_arti_marziali",
+   "used": true,
+   "usedNames": [
+    "MartialAttack",
+    "martialArtsActive",
+    "martialArtsDie",
+    "martialUnarmed",
+    "martialWeapon"
+   ]
+  },
   "REG083": {
    "file": "combattimento/reg083_iniziativa",
    "used": false,

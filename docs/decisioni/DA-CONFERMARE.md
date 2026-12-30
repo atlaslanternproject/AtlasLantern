@@ -986,7 +986,13 @@ Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (
 
 ## 65. Pronti, Casuale e Scheda veloce (30/12/2026)
 1. **Mosse dei dodici personaggi pronti** e frasi brevi: testi fissi IT/EN **da approvare** (`creationReadyMove`, `creationReadyLine`).
-2. **Monaco pronto**: le mosse non mostrano numeri. Le Arti marziali cambiano caratteristica e dado delle armi e l'app non ha ancora quella regola: meglio niente che un numero sbagliato.
+2. **Monaco pronto**: risolto con la v0.124.0 (REG148, vedi n. 66): lancia e colpo senz'armi mostrano +5 per colpire e 1d6 + 3.
 3. **Casuale, blocchi**: bloccare i Punteggi blocca anche il background, bloccare le Abilità blocca classe, specie e background, perché dipendono da quelli. La pagina lo dice.
 4. **Scheda veloce**: non c'era un disegno; riusa le righe e i passi già fatti.
 5. **Interruttore** `guidedCreationForAll`: spento. Per aprire la creazione a tutti serve il tuo ok.
+
+## 66. Arti marziali del Monaco (30/12/2026)
+1. **REG148 da approvare** (testo IT/EN in Biblioteca), dall'SRD 5.2.1 p. 50.
+2. **Scelta proposta dall'app**: tra Forza e Destrezza, e tra dado dell'arma e dado di Arti marziali, mostra il valore più alto. Al tavolo si può usare l'altro.
+3. **Nella creazione** i benefici valgono se la CA mostrata non usa armatura né scudo; un Monaco con un'armatura addosso torna ai numeri normali.
+4. **2014 → 2024**: il dado parte da 1d6 (era 1d4) e il colpo bonus non richiede più di aver attaccato prima.
