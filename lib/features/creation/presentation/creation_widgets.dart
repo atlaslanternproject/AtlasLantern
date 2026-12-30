@@ -23,6 +23,10 @@ export 'creation_chips.dart';
 /// Larghezza minima di una casella (se le caselle sono troppo strette: cambiare qui).
 const double _tileMin = 76;
 
+/// Colonne che si vogliono almeno sul telefono: se la parola più lunga non ci sta, il nome si
+/// scrive più piccolo, ma mai sotto AtlasText.tileNameMin; oltre, meno colonne.
+const int _wantedColumns = 3;
+
 class CreationPickGrid extends StatelessWidget {
   const CreationPickGrid({
     super.key,
@@ -70,7 +74,16 @@ class CreationPickGrid extends StatelessWidget {
       const gap = AtlasSpacing.sm;
       final word = longest + AtlasSpacing.xs * 2 + 4;
       final tile = word > _tileMin * scale ? word : _tileMin * scale;
-      final columns = ((c.maxWidth + gap) / (tile + gap)).floor().clamp(1, maxColumns);
+      var columns = ((c.maxWidth + gap) / (tile + gap)).floor().clamp(1, maxColumns);
+      var size = AtlasText.body.fontSize!;
+      if (columns < _wantedColumns && maxColumns >= _wantedColumns) {
+        final room = (c.maxWidth - gap * (_wantedColumns - 1)) / _wantedColumns - AtlasSpacing.xs * 2 - 5;
+        final smaller = size * room / longest;
+        if (smaller >= AtlasText.tileNameMin && _tileMin * scale <= room) {
+          columns = _wantedColumns;
+          size = smaller;
+        }
+      }
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         for (var i = 0; i < entries.length; i += columns) ...[
           if (i > 0) const SizedBox(height: gap),
@@ -78,7 +91,7 @@ class CreationPickGrid extends StatelessWidget {
             child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               for (var k = i; k < i + columns; k++) ...[
                 if (k > i) const SizedBox(width: gap),
-                Expanded(child: k < entries.length ? _tile(entries[k]) : const SizedBox()),
+                Expanded(child: k < entries.length ? _tile(entries[k], size) : const SizedBox()),
               ],
             ]),
           ),
@@ -89,19 +102,21 @@ class CreationPickGrid extends StatelessWidget {
     });
   }
 
-  Widget _tile(CompendiumEntry e) => _Tile(
+  Widget _tile(CompendiumEntry e, double nameSize) => _Tile(
         key: Key('$keyPrefix-${e.id}'),
         entry: e,
         selected: selected.contains(e.id),
         note: notes[e.id],
+        nameSize: nameSize,
         onTap: () => onPick(e),
       );
 }
 
 class _Tile extends StatelessWidget {
-  const _Tile({super.key, required this.entry, required this.selected, required this.onTap, this.note});
+  const _Tile({super.key, required this.entry, required this.selected, required this.onTap, required this.nameSize, this.note});
 
   final CompendiumEntry entry;
+  final double nameSize;
   final bool selected;
   final VoidCallback onTap;
   final String? note;
@@ -135,7 +150,7 @@ class _Tile extends StatelessWidget {
                 Text(
                   name,
                   textAlign: TextAlign.center,
-                  style: AtlasText.body.copyWith(color: usable ? p.textPrimary : p.textMuted, fontWeight: FontWeight.bold, height: 1.2),
+                  style: AtlasText.tileName(nameSize).copyWith(color: usable ? p.textPrimary : p.textMuted, fontWeight: FontWeight.bold),
                 ),
                 if (note != null) Text(note!, textAlign: TextAlign.center, style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
               ]),
@@ -163,7 +178,7 @@ class CreationCount extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.sm, vertical: AtlasSpacing.xs),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(AtlasRadius.lg), border: Border.all(color: color)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (done) Icon(Icons.check, size: 16, color: color),
+        if (done) ...[Icon(Icons.check, size: 16, color: color), const SizedBox(width: AtlasSpacing.xs)],
         Text(context.l10n.creationCount(count, of), style: AtlasText.subtitle.copyWith(color: color)),
       ]),
     );

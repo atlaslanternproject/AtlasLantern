@@ -2,6 +2,8 @@
 // Nome (massimo 40 caratteri, non vuoto), Forza (1–30, REG001, con − e + o scritta a mano
 // toccando il numero) e taglia (6 taglie, REG031). Un solo pop-up per creare e
 // modificare: con [initial] è una modifica. Restituisce il CharacterBase scelto, o null.
+// Personaggio creato con la guida (30/12/2026): qui si cambia solo il nome; punteggi e taglia
+// vengono dalle scelte fatte (classe, background, specie) e cambiarli a mano le romperebbe.
 // Nessuna regola qui: limiti da character_limits.dart e dalle regole di lib/rules/.
 import 'package:flutter/material.dart';
 import '../../../core/l10n/l10n_extension.dart';
@@ -34,6 +36,9 @@ class _CharacterFormState extends State<_CharacterForm> {
   late int _strength = widget.initial?.strength ?? defaultStrength;
   late CreatureSize _size = widget.initial?.size ?? CreatureSize.medium;
   bool _nameMissing = false;
+
+  /// Costruito con la guida: Forza e taglia non si toccano da qui.
+  late final bool _built = widget.initial?.build.classes.isNotEmpty ?? false;
 
   @override
   void dispose() {
@@ -83,39 +88,43 @@ class _CharacterFormState extends State<_CharacterForm> {
             errorText: _nameMissing ? l10n.characterFormNameEmpty : null,
             onChanged: (_) => _nameMissing ? setState(() => _nameMissing = false) : null,
           ),
-          const SizedBox(height: AtlasSpacing.sm),
-          Text(l10n.characterFormStrength, style: label),
-          Text(l10n.characterFormStrengthHelp, style: help),
-          Center(
-            child: AtlasNumberStepper(
-              key: const Key('character-strength'),
-              value: _strength,
-              min: minAbilityScore,
-              max: maxAbilityScore,
-              decreaseLabel: l10n.characterFormStrengthDown,
-              increaseLabel: l10n.characterFormStrengthUp,
-              valueLabel: '${l10n.characterFormStrength} $_strength',
-              onChanged: (v) => setState(() => _strength = v),
-              onTapValue: _typeStrength,
+          if (_built)
+            Text(l10n.characterFormBuilt, key: const Key('character-built-note'), style: help)
+          else ...[
+            const SizedBox(height: AtlasSpacing.sm),
+            Text(l10n.characterFormStrength, style: label),
+            Text(l10n.characterFormStrengthHelp, style: help),
+            Center(
+              child: AtlasNumberStepper(
+                key: const Key('character-strength'),
+                value: _strength,
+                min: minAbilityScore,
+                max: maxAbilityScore,
+                decreaseLabel: l10n.characterFormStrengthDown,
+                increaseLabel: l10n.characterFormStrengthUp,
+                valueLabel: '${l10n.characterFormStrength} $_strength',
+                onChanged: (v) => setState(() => _strength = v),
+                onTapValue: _typeStrength,
+              ),
             ),
-          ),
-          const SizedBox(height: AtlasSpacing.sm),
-          Text(l10n.characterFormSize, style: label),
-          const SizedBox(height: AtlasSpacing.xs),
-          Wrap(
-            spacing: AtlasSpacing.sm,
-            runSpacing: AtlasSpacing.xs,
-            children: [
-              for (final s in CreatureSize.values)
-                ChoiceChip(
-                  key: Key('character-size-${s.name}'),
-                  materialTapTargetSize: MaterialTapTargetSize.padded,
-                  label: Text(sizeLabel(l10n, s)),
-                  selected: s == _size,
-                  onSelected: (_) => setState(() => _size = s),
-                ),
-            ],
-          ),
+            const SizedBox(height: AtlasSpacing.sm),
+            Text(l10n.characterFormSize, style: label),
+            const SizedBox(height: AtlasSpacing.xs),
+            Wrap(
+              spacing: AtlasSpacing.sm,
+              runSpacing: AtlasSpacing.xs,
+              children: [
+                for (final s in CreatureSize.values)
+                  ChoiceChip(
+                    key: Key('character-size-${s.name}'),
+                    materialTapTargetSize: MaterialTapTargetSize.padded,
+                    label: Text(sizeLabel(l10n, s)),
+                    selected: s == _size,
+                    onSelected: (_) => setState(() => _size = s),
+                  ),
+              ],
+            ),
+          ],
         ],
       ),
       actions: [

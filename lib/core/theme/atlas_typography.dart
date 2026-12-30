@@ -47,6 +47,11 @@ class AtlasText {
   /// Testo normale dei riquadri.
   static const body = TextStyle(fontSize: 16, height: 1.5);
 
+  /// Nome in una casella stretta (creazione, 30/12/2026): il testo normale, rimpicciolito a [size]
+  /// perché la parola più lunga non si spezzi; mai sotto [tileNameMin].
+  static const double tileNameMin = 12;
+  static TextStyle tileName(double size) => body.copyWith(fontSize: size < tileNameMin ? tileNameMin : size, height: 1.2);
+
   /// Sottotitolo dell'intestazione.
   static const subtitle = TextStyle(fontSize: 14);
 

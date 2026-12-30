@@ -373,6 +373,64 @@ await check('113b. S2 limite di Firestore: modifico inventario e punteggi del pe
   () => updateDoc(pg2r('u1', 'max'), { 'base.abilities.AST001': 11, 'play.items.r000000001.quantity': increment(-1), updatedAt: serverTimestamp() }));
 await check('114. S2 modifica di una sola parte non valida (specie senza codice) rifiutata', false,
   () => updateDoc(pg2r('u1', 'max'), { 'base.species': { option: 'abyssal' }, updatedAt: serverTimestamp() }));
+// --- Aspetto, carattere e storia (30/12/2026, docs/decisioni/PROPOSTA-STORY.md) ---
+// Stessi limiti di storyLimits (lib/features/characters/domain/character_story.dart).
+const limits = { age: 40, height: 40, weight: 40, eyes: 40, skin: 40, hair: 40, appearance: 2000, personality: 1000,
+  ideals: 1000, bonds: 1000, flaws: 1000, backstory: 8000, allies: 1000 };
+// Le regole hanno un limite solo, sulla somma dei testi; quello di ogni campo lo controlla l'app.
+const total = Object.values(limits).reduce((a, b) => a + b, 0);
+const fullStory = () => ({ ...Object.fromEntries(Object.entries(limits).map(([k, n]) => [k, 'è'.repeat(n)])), alignment: 'NG' });
+// L'app scrive sempre tutti i 14 campi ('' = non scritto).
+const emptyStory = { ...Object.fromEntries(Object.keys(limits).map((k) => [k, ''])), alignment: '' };
+const withStory = (id, over) => () => setDoc(pg2r('u1', id), pg2({ base: { story: { ...emptyStory, ...over } } }));
+const rawStory = (id, story) => () => setDoc(pg2r('u1', id), pg2({ base: { story } }));
+const put = (id, fields) => () => updateDoc(pg2r('u1', id), { ...fields, updatedAt: serverTimestamp() });
+await check('115a. ST story con tutti i campi vuoti', true, withStory('st1', {}));
+await check('115b. ST story senza campi', false, rawStory('st5', {}));
+await check('115c. ST manca un campo', false, () => { const { age, ...less } = emptyStory; return rawStory('st5', less)(); });
+await check('115d. ST campo sconosciuto al posto di uno vero', false, () => { const { age, ...less } = emptyStory; return rawStory('st5', { ...less, secret: 'x' })(); });
+await check('116. ST story completa', true, withStory('st2', { ...Object.fromEntries(Object.keys(limits).map((k) => [k, 'Testo'])), alignment: 'CE' }));
+await check('117. ST tutti i testi alla lunghezza massima', true, withStory('st3', fullStory()));
+await check('118. ST campo sconosciuto', false, withStory('st5', { age: '24', secret: 'x' }));
+await check('119a. ST testi troppo lunghi in tutto (limite + 1)', false, withStory('st5', { ...fullStory(), age: 'x'.repeat(41) }));
+await check('119b. ST un testo solo oltre il limite totale', false, withStory('st5', { backstory: 'x'.repeat(total + 1) }));
+await check('119c. ST nome di campo che ne contiene uno valido', false, withStory('st5', { ages: 'x' }));
+await check('119d. ST nome di campo con una virgola', false, withStory('st5', { 'age,hair': 'x' }));
+for (const k of Object.keys(limits)) {
+  await check(`120. ST "${k}" numero al posto del testo`, false, withStory('st5', { [k]: 5 }));
+  await check(`121. ST "${k}" lista al posto del testo`, false, withStory('st5', { [k]: ['x'] }));
+}
+await check('122. ST allineamento sconosciuto', false, withStory('st5', { alignment: 'XX' }));
+await check('123. ST story che non è una mappa', false, rawStory('st5', 'testo'));
+await check('124. ST cambio un solo testo (solo il campo cambiato)', true, put('st2', { 'base.story.age': '25' }));
+await check('125. ST cambio un solo testo, troppo lungo', false, put('st2', { 'base.story.age': 'x'.repeat(total + 1) }));
+await check('126. ST aggiungo story a un personaggio schema 2 che non l\'aveva', true, put('s2a', { 'base.story': { ...emptyStory, hair: 'Rossi' } }));
+await check('127. ST tolgo tutta la story', true, put('s2a', { 'base.story': deleteField() }));
+await check('128. ST app vecchia: cambia nome e inventario, la story resta', true, async () => {
+  await put('st2', { 'base.name': 'Nuovo', 'play.items.abcdefghij': row })();
+  const d = (await getDoc(pg2r('u1', 'st2'))).data();
+  if (d.base.story.backstory !== 'Testo') throw new Error('story persa');
+});
+await check('129. ST un altro utente non legge', false, () => getDoc(pc('u2', 'u1', 'st2')));
+await check('130. ST un altro utente non scrive la story', false, () => updateDoc(pc('u2', 'u1', 'st2'), { 'base.story.age': '1', updatedAt: serverTimestamp() }));
+await check('131. ST story su un personaggio schema 1 (senza passaggio)', false, async () => {
+  await setDoc(pg2r('u1', 'st6'), newPg());
+  return put('st6', { 'base.story': { ...emptyStory, age: '1' } })();
+});
+await check('132. ST passaggio 1 -> 2 con la story al massimo', true, () => updateDoc(pg2r('u1', 'st6'), {
+  schema: 2, base: base2({ story: fullStory() }), updatedAt: serverTimestamp() }));
+// Limite di 1000 espressioni con TUTTO al massimo, testi compresi: creazione, modifica di tutto,
+// passaggio 1 -> 2 (il caso peggiore: controlla tutto "base" e confronta il vecchio).
+const maxAll = () => { const m = maxPg(); return { ...m, base: { ...m.base, story: fullStory() } }; };
+await check('133. ST limite di Firestore: creo un personaggio al massimo di tutto, testi pieni', true, () => setDoc(pg2r('u1', 'max2'), maxAll()));
+await check('134. ST limite di Firestore: cambio TUTTO "base" e la borsa insieme', true, () => {
+  const b = maxAll().base;
+  return updateDoc(pg2r('u1', 'st1'), { base: b, 'play.purse': { MON001: 1, MON002: 2, MON003: 3, MON004: 4, MON005: 5 }, updatedAt: serverTimestamp() });
+});
+await check('135. ST limite di Firestore: passaggio 1 -> 2 al massimo di tutto', true, async () => {
+  await setDoc(pg2r('u1', 'st7'), newPg());
+  return updateDoc(pg2r('u1', 'st7'), { schema: 2, base: maxAll().base, 'play.purse': { MON001: 1, MON002: 2, MON003: 3, MON004: 4, MON005: 5 }, updatedAt: serverTimestamp() });
+});
 await env.cleanup();
 
 // --- Risultato ---

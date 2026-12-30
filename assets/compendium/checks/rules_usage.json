@@ -59,8 +59,10 @@
   },
   "REG145": {
    "file": "caratteristiche/reg145_serie_per_classe",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "suggestedStandardArray"
+   ]
   },
   "REG031": {
    "file": "carico/reg031_carico",
@@ -237,13 +239,17 @@
   },
   "REG039": {
    "file": "equipaggiamento/reg039_caratteristica_arma",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "weaponAbilities"
+   ]
   },
   "REG040": {
    "file": "equipaggiamento/reg040_danni_arma",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "weaponDamage"
+   ]
   },
   "REG041": {
    "file": "equipaggiamento/reg041_arma_pesante",
@@ -274,13 +280,17 @@
    "file": "equipaggiamento/reg046_classe_armatura",
    "used": true,
    "usedNames": [
+    "ArmorAc",
     "armorClass"
    ]
   },
   "REG047": {
    "file": "equipaggiamento/reg047_forza_armatura",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "armorSpeedPenalty",
+    "armorSpeedPenaltyFt"
+   ]
   },
   "REG048": {
    "file": "equipaggiamento/reg048_furtivita_armatura",
@@ -321,18 +331,23 @@
    "file": "equipaggiamento/reg146_competenza_armi",
    "used": true,
    "usedNames": [
+    "finesseProperty",
     "isWeaponProficient"
    ]
   },
   "REG056": {
    "file": "incantesimi/reg056_attacco_incantesimo",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "spellAttackBonus"
+   ]
   },
   "REG057": {
    "file": "incantesimi/reg057_cd_tiro_salvezza",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "saveDc"
+   ]
   },
   "REG058": {
    "file": "incantesimi/reg058_concentrazione",
@@ -502,7 +517,8 @@
    "usedNames": [
     "applyBackgroundIncrease",
     "backgroundAbilities",
-    "backgroundIncrease"
+    "backgroundIncrease",
+    "backgroundIncreaseMax"
    ]
   },
   "REG055": {
@@ -629,7 +645,8 @@
    "used": true,
    "usedNames": [
     "speciesSize",
-    "speciesSizeIsChoice"
+    "speciesSizeIsChoice",
+    "speciesSpeed"
    ]
   },
   "REG061": {
@@ -649,8 +666,10 @@
   },
   "REG064": {
    "file": "specie/reg064_robustezza_nanica",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "speciesHpBonus"
+   ]
   },
   "REG004": {
    "file": "tiri/reg004_vantaggio_svantaggio",
@@ -703,8 +722,10 @@
   },
   "REG011": {
    "file": "tiri/reg011_bonus_attacco_arma",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "weaponAttackBonus"
+   ]
   },
   "REG012": {
    "file": "tiri/reg012_prove_passive",

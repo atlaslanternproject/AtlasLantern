@@ -20,9 +20,6 @@ enum CreationStep {
   riepilogo;
 }
 
-/// Ultimo passo pronto (i seguenti dicono "in arrivo").
-const CreationStep lastReadyStep = CreationStep.incantesimi;
-
 /// Passo completo con le scelte della bozza. Il Riepilogo è completo quando lo sono gli altri e c'è il nome.
 bool stepDone(CreationStep s, CreationView v) {
   bool choices() => v.choicesOf(s).every(v.choiceDone);

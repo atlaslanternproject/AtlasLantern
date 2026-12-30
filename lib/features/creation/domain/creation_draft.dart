@@ -35,6 +35,7 @@ class CreationDraft {
     this.choices = const {},
     this.name = '',
     this.story = const {},
+    this.savedId,
   });
 
   /// Passo aperto (0 = Classe … 9 = Riepilogo).
@@ -73,6 +74,9 @@ class CreationDraft {
   /// Nome del personaggio (l'unico testo obbligatorio) e testi facoltativi (chiavi di story).
   final String name;
   final Map<String, String> story;
+
+  /// Codice del personaggio già mandato al server, finché non risponde (creation_save.dart).
+  final String? savedId;
 
   /// Niente di scelto né di scritto.
   bool get isEmpty =>
@@ -133,6 +137,7 @@ class CreationDraft {
   CreationDraft withScores(Map<String, int> m) => copy(scores: m);
   CreationDraft withClassEquipment(String? o, [List<String> picks = const []]) => copy(classEquipment: o, classPicks: picks);
   CreationDraft withBgEquipment(String? o, [List<String> picks = const []]) => copy(bgEquipment: o, bgPicks: picks);
+  CreationDraft withSavedId(String? id) => copy(savedId: id);
   CreationDraft withName(String n) => copy(name: n);
 
   /// Un testo facoltativo di Aspetto o Dettagli ('' = tolto).
@@ -164,6 +169,7 @@ class CreationDraft {
     Map<String, List<String>>? choices,
     String? name,
     Map<String, String>? story,
+    Object? savedId = _keep,
   }) {
     String? s(Object? v, String? old) => identical(v, _keep) ? old : v as String?;
     return CreationDraft(
@@ -190,6 +196,7 @@ class CreationDraft {
       choices: choices ?? this.choices,
       name: name ?? this.name,
       story: story ?? this.story,
+      savedId: s(savedId, this.savedId),
     );
   }
 }

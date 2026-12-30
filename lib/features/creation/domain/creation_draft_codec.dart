@@ -28,6 +28,7 @@ Map<String, Object?> draftToJson(CreationDraft d) => {
       'choices': d.choices,
       'name': d.name,
       'story': d.story,
+      'savedId': d.savedId,
     };
 
 CreationDraft draftFromJson(Map<String, Object?> j) {
@@ -60,5 +61,6 @@ CreationDraft draftFromJson(Map<String, Object?> j) {
     choices: {for (final e in m('choices').entries) if (strings(e.value).isNotEmpty) '${e.key}': strings(e.value)},
     name: s('name') ?? '',
     story: {for (final e in m('story').entries) if (e.value is String) '${e.key}': e.value as String},
+    savedId: s('savedId'),
   );
 }

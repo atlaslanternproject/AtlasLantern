@@ -51,7 +51,7 @@
        "it": "Libro degli incantesimi",
        "en": "Spellbook"
       },
-      "count": 1
+      "weightLb": 3, "count": 1
      },
      {
       "id": "OBJ035",

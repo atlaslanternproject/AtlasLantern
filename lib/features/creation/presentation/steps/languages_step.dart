@@ -63,15 +63,13 @@ class _LanguagesStepState extends ConsumerState<LanguagesStep> {
     final muted = AtlasText.body.copyWith(color: p.textSecondary);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       CreationSectionTitle(names.title(choice), count: picks.length, of: choice.count),
-      CreationChips(
-        keyPrefix: 'creation-language',
+      CreationChoiceOptions(
+        view: view,
+        choice: choice,
+        onChange: widget.onChange,
         columns: 2,
-        options: [for (final e in always) CreationOption(e.id, l10n.creationLanguageAlways(e.displayName(names.lang)))],
-        selected: [for (final e in always) e.id],
-        onChanged: (_) {},
+        fixed: [for (final e in always) CreationOption(e.id, l10n.creationLanguageAlways(e.displayName(names.lang)), fixed: true)],
       ),
-      const SizedBox(height: AtlasSpacing.sm),
-      CreationChoiceOptions(view: view, choice: choice, onChange: widget.onChange, columns: 2),
       const SizedBox(height: AtlasSpacing.md),
       AtlasCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

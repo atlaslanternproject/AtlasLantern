@@ -50,4 +50,10 @@ class FeatureFlags {
   /// Finché è false: l'esportazione e l'eliminazione dell'account non leggono i
   /// personaggi (con le regole vecchie verrebbero rifiutate e bloccherebbero tutto).
   static const bool characterRulesPublished = true; // regole F5.2 pubblicate il 22/12/2026 (emulatore 99/99)
+
+  /// Creazione guidata per tutti (30/12/2026). Spento = "Nuovo personaggio" apre il modulo breve e
+  /// la guidata si vede solo in Modalità sviluppatore. Acceso = "Nuovo personaggio" apre "Crea
+  /// personaggio" per tutti e il modulo breve resta solo per "Modifica".
+  /// true SOLO dopo le prove e l'ok del proprietario. Lo legge creation_open_provider.dart.
+  static const bool guidedCreationForAll = false;
 }

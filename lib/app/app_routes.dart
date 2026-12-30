@@ -25,6 +25,10 @@ class AppRoutes {
   /// Creazione del personaggio (29/12/2026): i quattro modi e "Ti guido io".
   static const String creation = '/create';
   static const String creationGuided = '/create/guided';
+  static const String creationQuick = '/create/quick';
+  static const String creationRandom = '/create/random';
+  static const String creationReady = '/create/ready';
+  static String creationReadyOne(String classId) => '$creationReady/$classId';
   // Sottopagine delle impostazioni (menu a card come AmaterasuTrip).
   static const String accountSettings = '/settings/account';
   static const String profileSettings = '/settings/profile';

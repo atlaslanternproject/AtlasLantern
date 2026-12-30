@@ -1,0 +1,883 @@
+{
+ "version": 1,
+ "source": "srd52",
+ "characters": [
+  {
+   "difficulty": "easy",
+   "kind": "fight",
+   "moves": [
+    "",
+    "WPN016",
+    ""
+   ],
+   "expected": {
+    "scores": {
+     "AST001": 17,
+     "AST002": 14,
+     "AST003": 14,
+     "AST004": 8,
+     "AST005": 12,
+     "AST006": 10
+    },
+    "hp": 14
+   },
+   "draft": {
+    "classId": "CLS001",
+    "classSkills": [
+     "ABL013",
+     "ABL017"
+    ],
+    "backgroundId": "BCK015",
+    "bgIncrease": {
+     "AST001": 2,
+     "AST002": 1
+    },
+    "bgTool": "TLS021",
+    "speciesId": "SPC008",
+    "languages": [
+     "LNG010",
+     "LNG006"
+    ],
+    "scores": {
+     "AST001": 15,
+     "AST002": 13,
+     "AST003": 14,
+     "AST004": 8,
+     "AST005": 12,
+     "AST006": 10
+    },
+    "classEquipment": "a",
+    "classPicks": [],
+    "bgEquipment": "a",
+    "bgPicks": [],
+    "cantrips": [],
+    "prepared": [],
+    "book": [],
+    "choices": {
+     "class.weaponMastery_1": [
+      "WPN016",
+      "WPN001"
+     ]
+    }
+   }
+  },
+  {
+   "difficulty": "medium",
+   "kind": "magic",
+   "moves": [
+    "",
+    "SPL061",
+    "SPL040"
+   ],
+   "expected": {
+    "scores": {
+     "AST001": 8,
+     "AST002": 14,
+     "AST003": 13,
+     "AST004": 10,
+     "AST005": 13,
+     "AST006": 17
+    },
+    "hp": 9
+   },
+   "draft": {
+    "classId": "CLS002",
+    "classSkills": [
+     "ABL009",
+     "ABL014",
+     "ABL007"
+    ],
+    "backgroundId": "BCK001",
+    "bgIncrease": {
+     "AST006": 2,
+     "AST005": 1
+    },
+    "speciesId": "SPC010",
+    "speciesSize": "medium",
+    "speciesSkill": "ABL013",
+    "languages": [
+     "LNG003",
+     "LNG007"
+    ],
+    "scores": {
+     "AST001": 8,
+     "AST002": 14,
+     "AST003": 13,
+     "AST004": 10,
+     "AST005": 12,
+     "AST006": 15
+    },
+    "classEquipment": "a",
+    "classPicks": [
+     "TLS032"
+    ],
+    "bgEquipment": "a",
+    "bgPicks": [
+     "OBJ082"
+    ],
+    "cantrips": [
+     "CAN003",
+     "CAN016"
+    ],
+    "prepared": [
+     "SPL011",
+     "SPL060",
+     "SPL061",
+     "SPL040"
+    ],
+    "book": [],
+    "choices": {
+     "class.tools_1": [
+      "TLS032",
+      "TLS030",
+      "TLS033"
+     ],
+     "bgFeat.spellAbility": [
+      "AST006"
+     ],
+     "bgFeat.cantrips": [
+      "CAN011",
+      "CAN008"
+     ],
+     "bgFeat.spell": [
+      "SPL007"
+     ],
+     "species.feat": [
+      "TLN001"
+     ],
+     "speciesFeat.proficiencies": [
+      "ABL001",
+      "ABL005",
+      "ABL006"
+     ]
+    }
+   }
+  },
+  {
+   "difficulty": "medium",
+   "kind": "magic",
+   "moves": [
+    "SPL007",
+    "CAN008",
+    "SPL017"
+   ],
+   "expected": {
+    "scores": {
+     "AST001": 13,
+     "AST002": 12,
+     "AST003": 14,
+     "AST004": 8,
+     "AST005": 17,
+     "AST006": 11
+    },
+    "hp": 11
+   },
+   "draft": {
+    "classId": "CLS003",
+    "classSkills": [
+     "ABL011",
+     "ABL014"
+    ],
+    "backgroundId": "BCK001",
+    "bgIncrease": {
+     "AST005": 2,
+     "AST006": 1
+    },
+    "speciesId": "SPC007",
+    "languages": [
+     "LNG009",
+     "LNG004"
+    ],
+    "scores": {
+     "AST001": 13,
+     "AST002": 12,
+     "AST003": 14,
+     "AST004": 8,
+     "AST005": 15,
+     "AST006": 10
+    },
+    "classEquipment": "a",
+    "classPicks": [
+     "OBJ082"
+    ],
+    "bgEquipment": "a",
+    "bgPicks": [
+     "OBJ083"
+    ],
+    "cantrips": [
+     "CAN011",
+     "CAN008",
+     "CAN033"
+    ],
+    "prepared": [
+     "SPL007",
+     "SPL017",
+     "SPL020",
+     "SPL056"
+    ],
+    "book": [],
+    "choices": {
+     "class.divineOrder_1": [
+      "protector"
+     ],
+     "bgFeat.spellAbility": [
+      "AST005"
+     ],
+     "bgFeat.cantrips": [
+      "CAN014",
+      "CAN028"
+     ],
+     "bgFeat.spell": [
+      "SPL040"
+     ]
+    }
+   }
+  },
+  {
+   "difficulty": "hard",
+   "kind": "magic",
+   "moves": [
+    "SPL034",
+    "CAN021",
+    "SPL038"
+   ],
+   "expected": {
+    "scores": {
+     "AST001": 8,
+     "AST002": 14,
+     "AST003": 14,
+     "AST004": 12,
+     "AST005": 17,
+     "AST006": 10
+    },
+    "hp": 10
+   },
+   "draft": {
+    "classId": "CLS004",
+    "classSkills": [
+     "ABL012",
+     "ABL013"
+    ],
+    "backgroundId": "BCK013",
+    "bgIncrease": {
+     "AST005": 2,
+     "AST003": 1
+    },
+    "speciesId": "SPC004",
+    "speciesOption": "rockGnome",
+    "speciesSpellAbility": "AST005",
+    "languages": [
+     "LNG005",
+     "LNG003"
+    ],
+    "scores": {
+     "AST001": 8,
+     "AST002": 14,
+     "AST003": 13,
+     "AST004": 12,
+     "AST005": 15,
+     "AST006": 10
+    },
+    "classEquipment": "a",
+    "classPicks": [],
+    "bgEquipment": "a",
+    "bgPicks": [],
+    "cantrips": [
+     "CAN002",
+     "CAN021"
+    ],
+    "prepared": [
+     "SPL002",
+     "SPL017",
+     "SPL034",
+     "SPL038"
+    ],
+    "book": [],
+    "choices": {
+     "class.primalOrder_1": [
+      "magician"
+     ],
+     "class.magician_1_cantrip": [
+      "CAN023"
+     ],
+     "bgFeat.spellAbility": [
+      "AST005"
+     ],
+     "bgFeat.cantrips": [
+      "CAN014",
+      "CAN017"
+     ],
+     "bgFeat.spell": [
+      "SPL055"
+     ]
+    }
+   }
+  },
+  {
+   "difficulty": "easy",
+   "kind": "fight",
+   "moves": [
+    "WPN029",
+    "",
+    ""
+   ],
+   "expected": {
+    "scores": {
+     "AST001": 17,
+     "AST002": 13,
+     "AST003": 15,
+     "AST004": 8,
+     "AST005": 12,
+     "AST006": 10
+    },
+    "hp": 13
+   },
+   "draft": {
+    "classId": "CLS005",
+    "classSkills": [
+     "ABL013",
+     "ABL017"
+    ],
+    "backgroundId": "BCK015",
+    "bgIncrease": {
+     "AST001": 2,
+     "AST003": 1
+    },
+    "bgTool": "TLS021",
+    "speciesId": "SPC007",
+    "languages": [
+     "LNG009",
+     "LNG004"
+    ],
+    "scores": {
+     "AST001": 15,
+     "AST002": 13,
+     "AST003": 14,
+     "AST004": 8,
+     "AST005": 12,
+     "AST006": 10
+    },
+    "classEquipment": "a",
+    "classPicks": [],
+    "bgEquipment": "a",
+    "bgPicks": [],
+    "cantrips": [],
+    "prepared": [],
+    "book": [],
+    "choices": {
+     "class.fightingStyle_1": [
+      "TLN028"
+     ],
+     "class.weaponMastery_1": [
+      "WPN029",
+      "WPN024",
+      "WPN004"
+     ]
+    }
+   }
+  },
+  {
+   "difficulty": "easy",
+   "kind": "fight",
+   "moves": [
+    "WPN011",
+    "",
+    ""
+   ],
+   "expected": {
+    "scores": {
+     "AST001": 8,
+     "AST002": 17,
+     "AST003": 14,
+     "AST004": 14,
+     "AST005": 12,
+     "AST006": 10
+    },
+    "hp": 10
+   },
+   "draft": {
+    "classId": "CLS006",
+    "classSkills": [
+     "ABL001",
+     "ABL013",
+     "ABL006",
+     "ABL007"
+    ],
+    "backgroundId": "BCK005",
+    "bgIncrease": {
+     "AST002": 2,
+     "AST003": 1
+    },
+    "speciesId": "SPC006",
+    "languages": [
+     "LNG007",
+     "LNG006"
+    ],
+    "scores": {
+     "AST001": 8,
+     "AST002": 15,
+     "AST003": 13,
+     "AST004": 14,
+     "AST005": 12,
+     "AST006": 10
+    },
+    "classEquipment": "a",
+    "classPicks": [],
+    "bgEquipment": "a",
+    "bgPicks": [],
+    "cantrips": [],
+    "prepared": [],
+    "book": [],
+    "choices": {
+     "class.expertise_1": [
+      "ABL015",
+      "ABL005"
+     ],
+     "class.thievesCant_1_language": [
+      "LNG003"
+     ],
+     "class.weaponMastery_1": [
+      "WPN008",
+      "WPN011"
+     ]
+    }
+   }
+  },
+  {
+   "difficulty": "hard",
+   "kind": "magic",
+   "moves": [
+    "SPL005",
+    "CAN005",
+    "SPL058"
+   ],
+   "expected": {
+    "scores": {
+     "AST001": 8,
+     "AST002": 14,
+     "AST003": 14,
+     "AST004": 17,
+     "AST005": 12,
+     "AST006": 10
+    },
+    "hp": 8
+   },
+   "draft": {
+    "classId": "CLS007",
+    "classSkills": [
+     "ABL006",
+     "ABL010"
+    ],
+    "backgroundId": "BCK013",
+    "bgIncrease": {
+     "AST004": 2,
+     "AST003": 1
+    },
+    "speciesId": "SPC003",
+    "speciesOption": "highElf",
+    "speciesSpellAbility": "AST004",
+    "speciesSkill": "ABL013",
+    "languages": [
+     "LNG003",
+     "LNG002"
+    ],
+    "scores": {
+     "AST001": 8,
+     "AST002": 14,
+     "AST003": 13,
+     "AST004": 15,
+     "AST005": 12,
+     "AST006": 10
+    },
+    "classEquipment": "a",
+    "classPicks": [],
+    "bgEquipment": "a",
+    "bgPicks": [],
+    "cantrips": [
+     "CAN014",
+     "CAN017",
+     "CAN022"
+    ],
+    "prepared": [
+     "SPL005",
+     "SPL018",
+     "SPL058",
+     "SPL038"
+    ],
+    "book": [
+     "SPL030",
+     "SPL009",
+     "SPL005",
+     "SPL018",
+     "SPL058",
+     "SPL038"
+    ],
+    "choices": {
+     "bgFeat.spellAbility": [
+      "AST004"
+     ],
+     "bgFeat.cantrips": [
+      "CAN005",
+      "CAN012"
+     ],
+     "bgFeat.spell": [
+      "SPL055"
+     ]
+    }
+   }
+  },
+  {
+   "difficulty": "medium",
+   "kind": "fight",
+   "moves": [
+    "WPN005",
+    "",
+    ""
+   ],
+   "expected": {
+    "scores": {
+     "AST001": 12,
+     "AST002": 17,
+     "AST003": 14,
+     "AST004": 10,
+     "AST005": 14,
+     "AST006": 8
+    },
+    "hp": 10
+   },
+   "draft": {
+    "classId": "CLS008",
+    "classSkills": [
+     "ABL001",
+     "ABL010"
+    ],
+    "backgroundId": "BCK005",
+    "bgIncrease": {
+     "AST002": 2,
+     "AST003": 1
+    },
+    "speciesId": "SPC010",
+    "speciesSize": "medium",
+    "speciesSkill": "ABL013",
+    "languages": [
+     "LNG003",
+     "LNG009"
+    ],
+    "scores": {
+     "AST001": 12,
+     "AST002": 15,
+     "AST003": 13,
+     "AST004": 10,
+     "AST005": 14,
+     "AST006": 8
+    },
+    "classEquipment": "a",
+    "classPicks": [
+     "TLS030"
+    ],
+    "bgEquipment": "a",
+    "bgPicks": [],
+    "cantrips": [],
+    "prepared": [],
+    "book": [],
+    "choices": {
+     "class.tools_1": [
+      "TLS030"
+     ],
+     "species.feat": [
+      "TLN001"
+     ],
+     "speciesFeat.proficiencies": [
+      "ABL004",
+      "ABL018",
+      "ABL017"
+     ]
+    }
+   }
+  },
+  {
+   "difficulty": "medium",
+   "kind": "fight",
+   "moves": [
+    "WPN028",
+    "",
+    ""
+   ],
+   "expected": {
+    "scores": {
+     "AST001": 17,
+     "AST002": 10,
+     "AST003": 14,
+     "AST004": 8,
+     "AST005": 12,
+     "AST006": 14
+    },
+    "hp": 12
+   },
+   "draft": {
+    "classId": "CLS009",
+    "classSkills": [
+     "ABL014",
+     "ABL016"
+    ],
+    "backgroundId": "BCK015",
+    "bgIncrease": {
+     "AST001": 2,
+     "AST003": 1
+    },
+    "bgTool": "TLS023",
+    "speciesId": "SPC002",
+    "speciesOption": "gold",
+    "languages": [
+     "LNG002",
+     "LNG009"
+    ],
+    "scores": {
+     "AST001": 15,
+     "AST002": 10,
+     "AST003": 13,
+     "AST004": 8,
+     "AST005": 12,
+     "AST006": 14
+    },
+    "classEquipment": "a",
+    "classPicks": [
+     "OBJ082"
+    ],
+    "bgEquipment": "a",
+    "bgPicks": [],
+    "cantrips": [],
+    "prepared": [
+     "SPL023",
+     "SPL045"
+    ],
+    "book": [],
+    "choices": {
+     "class.weaponMastery_1": [
+      "WPN028",
+      "WPN004"
+     ]
+    }
+   }
+  },
+  {
+   "difficulty": "medium",
+   "kind": "fight",
+   "moves": [
+    "SPL036",
+    "WPN033",
+    "WPN027"
+   ],
+   "expected": {
+    "scores": {
+     "AST001": 12,
+     "AST002": 17,
+     "AST003": 14,
+     "AST004": 10,
+     "AST005": 14,
+     "AST006": 8
+    },
+    "hp": 12
+   },
+   "draft": {
+    "classId": "CLS010",
+    "classSkills": [
+     "ABL012",
+     "ABL017",
+     "ABL004"
+    ],
+    "backgroundId": "BCK005",
+    "bgIncrease": {
+     "AST002": 2,
+     "AST003": 1
+    },
+    "speciesId": "SPC003",
+    "speciesOption": "woodElf",
+    "speciesSpellAbility": "AST005",
+    "speciesSkill": "ABL013",
+    "languages": [
+     "LNG003",
+     "LNG006"
+    ],
+    "scores": {
+     "AST001": 12,
+     "AST002": 15,
+     "AST003": 13,
+     "AST004": 10,
+     "AST005": 14,
+     "AST006": 8
+    },
+    "classEquipment": "a",
+    "classPicks": [],
+    "bgEquipment": "a",
+    "bgPicks": [],
+    "cantrips": [],
+    "prepared": [
+     "SPL017",
+     "SPL012"
+    ],
+    "book": [],
+    "choices": {
+     "class.weaponMastery_1": [
+      "WPN033",
+      "WPN027"
+     ]
+    }
+   }
+  },
+  {
+   "difficulty": "hard",
+   "kind": "magic",
+   "moves": [
+    "",
+    "CAN031",
+    "SPL035"
+   ],
+   "expected": {
+    "scores": {
+     "AST001": 8,
+     "AST002": 14,
+     "AST003": 13,
+     "AST004": 10,
+     "AST005": 13,
+     "AST006": 17
+    },
+    "hp": 7
+   },
+   "draft": {
+    "classId": "CLS011",
+    "classSkills": [
+     "ABL003",
+     "ABL014"
+    ],
+    "backgroundId": "BCK001",
+    "bgIncrease": {
+     "AST006": 2,
+     "AST005": 1
+    },
+    "speciesId": "SPC004",
+    "speciesOption": "forestGnome",
+    "speciesSpellAbility": "AST006",
+    "languages": [
+     "LNG005",
+     "LNG002"
+    ],
+    "scores": {
+     "AST001": 8,
+     "AST002": 14,
+     "AST003": 13,
+     "AST004": 10,
+     "AST005": 12,
+     "AST006": 15
+    },
+    "classEquipment": "a",
+    "classPicks": [],
+    "bgEquipment": "a",
+    "bgPicks": [
+     "OBJ084"
+    ],
+    "cantrips": [
+     "CAN014",
+     "CAN020",
+     "CAN032",
+     "CAN031"
+    ],
+    "prepared": [
+     "SPL035",
+     "SPL030"
+    ],
+    "book": [],
+    "choices": {
+     "bgFeat.spellAbility": [
+      "AST006"
+     ],
+     "bgFeat.cantrips": [
+      "CAN011",
+      "CAN008"
+     ],
+     "bgFeat.spell": [
+      "SPL017"
+     ]
+    }
+   }
+  },
+  {
+   "difficulty": "medium",
+   "kind": "magic",
+   "moves": [
+    "SPL005",
+    "SPL059",
+    "CAN006"
+   ],
+   "expected": {
+    "scores": {
+     "AST001": 8,
+     "AST002": 14,
+     "AST003": 13,
+     "AST004": 10,
+     "AST005": 13,
+     "AST006": 17
+    },
+    "hp": 9
+   },
+   "draft": {
+    "classId": "CLS012",
+    "classSkills": [
+     "ABL003",
+     "ABL007"
+    ],
+    "backgroundId": "BCK001",
+    "bgIncrease": {
+     "AST006": 2,
+     "AST005": 1
+    },
+    "speciesId": "SPC009",
+    "speciesSize": "medium",
+    "speciesOption": "infernal",
+    "speciesSpellAbility": "AST006",
+    "languages": [
+     "LNG002",
+     "LNG003"
+    ],
+    "scores": {
+     "AST001": 8,
+     "AST002": 14,
+     "AST003": 13,
+     "AST004": 10,
+     "AST005": 12,
+     "AST006": 15
+    },
+    "classEquipment": "a",
+    "classPicks": [],
+    "bgEquipment": "a",
+    "bgPicks": [
+     "OBJ083"
+    ],
+    "cantrips": [
+     "CAN006",
+     "CAN020"
+    ],
+    "prepared": [
+     "SPL011",
+     "SPL059"
+    ],
+    "book": [],
+    "choices": {
+     "class.eldritchInvocations_1": [
+      "armorOfShadows"
+     ],
+     "bgFeat.spellAbility": [
+      "AST006"
+     ],
+     "bgFeat.cantrips": [
+      "CAN011",
+      "CAN014"
+     ],
+     "bgFeat.spell": [
+      "SPL017"
+     ]
+    }
+   }
+  }
+ ]
+}

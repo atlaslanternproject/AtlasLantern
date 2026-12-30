@@ -20,11 +20,14 @@ const RuleInfo reg070Info =
 
 /// Una voce che arriva: codice del compendio oppure nome (oggetto senza scheda), e quantità.
 class EquipmentLine {
-  const EquipmentLine({this.id, this.name = const {}, this.count = 1});
+  const EquipmentLine({this.id, this.name = const {}, this.count = 1, this.weightLb = 0});
 
   final String? id;
   final Map<String, String> name;
   final int count;
+
+  /// Peso di un pezzo in libbre, solo per gli oggetti senza scheda (gli altri lo hanno nella loro voce).
+  final double weightLb;
 }
 
 /// Pacchetti offerti dalla classe, in ordine ('a', 'b', 'c').
@@ -70,7 +73,7 @@ List<EquipmentLine>? classEquipment(
       lines.add(EquipmentLine(name: {
         for (final MapEntry(:key, :value) in (it['name'] as Map).entries)
           if (value is String) '$key': value,
-      }, count: count));
+      }, count: count, weightLb: (it['weightLb'] as num? ?? 0).toDouble()));
     } else {
       return null;
     }

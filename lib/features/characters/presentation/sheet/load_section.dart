@@ -14,6 +14,7 @@ import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../rules/rules.dart';
 import '../../../settings/provider/regional_provider.dart';
 import '../../domain/character.dart';
+import '../../domain/character_scores.dart';
 import '../../domain/inventory_weight.dart';
 import '../../providers/character_providers.dart';
 import '../character_labels.dart';
@@ -37,10 +38,11 @@ class LoadSection extends ConsumerWidget {
     final f = ref.watch(atlasFormatsProvider);
     final lookup = ref.watch(catalogLookupProvider);
     final base = character.base;
+    final strength = finalStrength(base); // con gli aumenti della creazione
     final load = totalLoadLb(character, lookup);
-    final capacity = carryCapacityLb(base.strength, size: base.size);
-    final drag = f.weight(dragLiftPushLb(base.strength, size: base.size));
-    final over = checkLoad(load, strength: base.strength, size: base.size) != null;
+    final capacity = carryCapacityLb(strength, size: base.size);
+    final drag = f.weight(dragLiftPushLb(strength, size: base.size));
+    final over = checkLoad(load, strength: strength, size: base.size) != null;
     final color = over ? p.warning : p.primary;
     return SheetSection(
       icon: AtlasIcon(AtlasIcons.setWeight, color: p.primary),
@@ -74,7 +76,7 @@ class LoadSection extends ConsumerWidget {
             ),
           ]),
         Text(
-          l10n.characterLoadHelp(f.weight(capacity), base.strength, sizeLabel(l10n, base.size), drag),
+          l10n.characterLoadHelp(f.weight(capacity), strength, sizeLabel(l10n, base.size), drag),
           style: AtlasText.subtitle.copyWith(color: p.textMuted),
         ),
         if (!character.play.countCoinWeight)

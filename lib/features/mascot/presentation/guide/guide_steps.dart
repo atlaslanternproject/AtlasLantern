@@ -23,6 +23,7 @@ abstract final class PageGuides {
   static const library = 'library';
   static const characters = 'characters';
   static const characterSheet = 'character-sheet';
+  static const creation = 'creation';
 }
 
 /// Id degli elementi evidenziati (uguali nei GuideTarget delle pagine).
@@ -34,6 +35,8 @@ abstract final class GuideTargets {
   static const homeContinue = 'home-continue';
   static const charactersNew = 'characters-new';
   static const charactersList = 'characters-list';
+  static const creationGuided = 'creation-guided';
+  static const creationOthers = 'creation-others';
 
   /// Voce [index] della navigazione principale (3 = Biblioteca, 4 = Torre).
   static String nav(int index) => 'nav-$index';
@@ -70,5 +73,11 @@ final Map<String, List<GuideStep>> pageGuideSteps = {
     GuideStep(LucienMood.indica, (l) => l.characterSheetGuide1),
     GuideStep(LucienMood.compiaciuto, (l) => l.characterSheetGuide2),
     GuideStep(LucienMoods.library, (l) => l.characterSheetGuide3),
+  ],
+  // "Come vuoi iniziare?" (30/12/2026).
+  PageGuides.creation: [
+    GuideStep(LucienMood.saluta, (l) => l.creationGuide1, targets: [GuideTargets.creationGuided]),
+    GuideStep(LucienMood.indica, (l) => l.creationGuide2, targets: [GuideTargets.creationOthers]),
+    GuideStep(LucienMood.compiaciuto, (l) => l.creationGuide3),
   ],
 };

@@ -4559,6 +4559,17 @@
     "folder": "personaggio",
     "icon": "RGT007",
     "page": 176,
+    "alignments": [
+     {"code": "LG", "name": {"it": "Legale buono", "en": "Lawful Good"}},
+     {"code": "NG", "name": {"it": "Neutrale buono", "en": "Neutral Good"}},
+     {"code": "CG", "name": {"it": "Caotico buono", "en": "Chaotic Good"}},
+     {"code": "LN", "name": {"it": "Legale neutrale", "en": "Lawful Neutral"}},
+     {"code": "N", "name": {"it": "Neutrale", "en": "Neutral"}},
+     {"code": "CN", "name": {"it": "Caotico neutrale", "en": "Chaotic Neutral"}},
+     {"code": "LE", "name": {"it": "Legale malvagio", "en": "Lawful Evil"}},
+     {"code": "NE", "name": {"it": "Neutrale malvagio", "en": "Neutral Evil"}},
+     {"code": "CE", "name": {"it": "Caotico malvagio", "en": "Chaotic Evil"}}
+    ],
     "calc": false,
     "reason": {
      "it": "Descrive il carattere; lo sceglie il giocatore, non si calcola.",

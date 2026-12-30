@@ -4672,7 +4672,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creationTryTitle => 'Guided creation (preview)';
 
   @override
-  String get creationTryHint => 'Developer mode only: it doesn\'t save the character yet';
+  String get creationTryHint => 'Being tested, developer mode only';
 
   @override
   String get creationMethodLucien => 'First time? Choose \"Guide me\": ten steps, and I\'ll explain every odd word.';
@@ -4734,8 +4734,8 @@ class AppLocalizationsEn extends AppLocalizations {
         'caratteristiche': 'Assign the numbers to the six abilities.',
         'equipaggiamento': 'Choose your starting equipment.',
         'incantesimi': 'Choose your cantrips and spells.',
-        'aspetto': 'What does your character look like? All optional: fill it in whenever you like.',
-        'dettagli': 'Only the name is needed. The rest is optional: fill it in whenever you like.',
+        'aspetto': 'As on the second page of the 2014 sheet.',
+        'dettagli': 'Name, personality and story.',
         'riepilogo': 'Check everything before confirming.',
         'other': '',
       },
@@ -4747,9 +4747,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String creationStepLabel(int n, String name) {
     return 'Step $n: $name';
   }
-
-  @override
-  String get creationStepComing => 'Appearance, Details and Summary (which saves the character) come later.';
 
   @override
   String get creationDraftNote => 'Draft saved automatically, only on this device: it is lost if you clear the browser or app data.';
@@ -5768,4 +5765,627 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creationSpellHelpButton => 'What does it mean?';
+
+  @override
+  String creationCharsLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n characters left',
+      one: '1 character left',
+      zero: 'You reached the limit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationPortrait => 'Upload a portrait';
+
+  @override
+  String get creationSprite => 'Build the sprite from pieces';
+
+  @override
+  String get creationSpriteHint => 'They are ready-made pieces you choose: no AI-generated images.';
+
+  @override
+  String creationSoonLabel(String name) {
+    return '$name (coming soon)';
+  }
+
+  @override
+  String get creationNoName => 'No name yet';
+
+  @override
+  String get creationAllOptional => 'All optional: fill it in whenever you like.';
+
+  @override
+  String get creationOptional => 'Optional';
+
+  @override
+  String get creationNameLabel => 'Character name';
+
+  @override
+  String get creationDetailsNote => 'Optional: they add personality and don\'t change the numbers. You see them and, in a campaign, so does the DM.';
+
+  @override
+  String creationStoryLabel(String field) {
+    String _temp0 = intl.Intl.selectLogic(
+      field,
+      {
+        'age': 'Age',
+        'height': 'Height',
+        'weight': 'Weight',
+        'eyes': 'Eyes',
+        'skin': 'Skin',
+        'hair': 'Hair',
+        'appearance': 'Character appearance',
+        'personality': 'Personality traits',
+        'ideals': 'Ideals',
+        'bonds': 'Bonds',
+        'flaws': 'Flaws',
+        'backstory': 'Character backstory',
+        'allies': 'Allies and organizations',
+        'alignment': 'Alignment',
+        'other': '$field',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationClassLevel(String name, int level) {
+    return '$name $level';
+  }
+
+  @override
+  String get creationAllSet => 'All set';
+
+  @override
+  String get creationToFinish => 'To be completed';
+
+  @override
+  String get creationNoSpellsShort => 'None at level 1';
+
+  @override
+  String get creationSummaryTitle => 'Character summary';
+
+  @override
+  String get creationLooksAndDetails => 'Appearance and details';
+
+  @override
+  String get creationConfirm => 'Confirm';
+
+  @override
+  String creationMissingWhat(String what) {
+    String _temp0 = intl.Intl.selectLogic(
+      what,
+      {
+        'classe': 'The class is missing',
+        'background': 'The background is missing',
+        'specie': 'The species is missing',
+        'increase': 'The background score increases are missing',
+        'scores': 'Some ability scores are missing',
+        'equipment': 'An equipment choice is missing',
+        'name': 'The character name is missing',
+        'other': 'A choice is missing',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationMissingChoice(String id, int n, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n spells are missing from the spellbook',
+      one: 'One spell is missing from the spellbook',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n prepared spells are missing',
+      one: 'One prepared spell is missing',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cantrips are missing',
+      one: 'One cantrip is missing',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n languages are missing',
+      one: 'One language is missing',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n class skills are missing',
+      one: 'One class skill is missing',
+    );
+    String _temp5 = intl.Intl.selectLogic(
+      id,
+      {
+        'book': '$_temp0',
+        'prepared': '$_temp1',
+        'cantrips': '$_temp2',
+        'languages': '$_temp3',
+        'classSkills': '$_temp4',
+        'other': 'To complete: $name',
+      },
+    );
+    return '$_temp5';
+  }
+
+  @override
+  String creationMissingHave(String id, int have, int need) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'other': 'You chose $have of $need',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationNumber(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'hp': 'HP',
+        'ac': 'AC',
+        'initiative': 'Init.',
+        'speed': 'Speed',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationNumberName(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'hp': 'Hit Points',
+        'ac': 'Armor Class',
+        'initiative': 'Initiative',
+        'speed': 'Speed',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationWhyTitle => 'Why this number?';
+
+  @override
+  String creationWhyCase(String name, String value) {
+    return '$name, in your case: $value';
+  }
+
+  @override
+  String get creationWhyFrom => 'Where it comes from';
+
+  @override
+  String get creationWhyValue => 'Value';
+
+  @override
+  String creationWhyAbility(String name, int score) {
+    return '$name $score';
+  }
+
+  @override
+  String creationWhyProficiency(String name) {
+    return 'Proficiency Bonus ($name)';
+  }
+
+  @override
+  String creationWhyHeavyArmor(String name) {
+    return '$name: needs more Strength';
+  }
+
+  @override
+  String creationWhyStep(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'hitDie': 'Highest Hit Die roll',
+        'base': 'Base without armor',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationWhyNote(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'hp': 'Your Hit Point maximum at level 1.',
+        'ac': 'With the armor and shield in your packs, if you wear them. It can change with spells, items or cover.',
+        'initiative': 'Added to the d20 when combat starts.',
+        'speed': 'How far you move on a turn. It can change with spells and conditions.',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationSaveProblem(String reason) {
+    String _temp0 = intl.Intl.selectLogic(
+      reason,
+      {
+        'account': 'You need an account to save the character: sign in or register, the draft stays here.',
+        'loading': 'I can\'t read your characters yet. Check your connection and try again soon: the draft stays here.',
+        'invalid': 'The character has something that can\'t be saved. Check the steps and try again: the draft stays here.',
+        'denied': 'The server didn\'t accept the character. Update the app or reload the page, then try again: the draft stays here.',
+        'other': 'I couldn\'t save the character. Try again soon: the draft stays here.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get characterFormBuilt => 'This character was made with the guided creation: scores and size come from your choices. For now you can change the name here.';
+
+  @override
+  String creationHeroName(String species, String cls) {
+    return '$species $cls';
+  }
+
+  @override
+  String get creationReplaceTitle => 'Replace the draft?';
+
+  @override
+  String get creationReplaceBody => 'You already have a draft in progress, and only one can be kept. If you continue, the old one is lost.';
+
+  @override
+  String get creationReplaceConfirm => 'Replace';
+
+  @override
+  String get creationMethodResume => 'Resume the draft you started';
+
+  @override
+  String get creationRestart => 'Discard the draft and start over';
+
+  @override
+  String get creationNameAsk => 'What is their name?';
+
+  @override
+  String get creationReadySubtitle => 'Twelve level 1 heroes, one for each class';
+
+  @override
+  String creationReadyFilter(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'all': 'All',
+        'easy': 'Easy',
+        'fight': 'Fighters',
+        'magic': 'Spellcasters',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationReadyDifficulty(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'easy': 'Easy',
+        'medium': 'Medium',
+        'hard': 'Hard',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationReadyDifficultyLabel(String level) {
+    return 'difficulty: $level';
+  }
+
+  @override
+  String creationReadyLine(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'CLS001': 'Hits hard, takes hits even better',
+        'CLS002': 'Helps everyone and knows how to talk',
+        'CLS003': 'Heals and endures',
+        'CLS004': 'Speaks with nature',
+        'CLS005': 'The easiest to play',
+        'CLS006': 'Silent and precise',
+        'CLS007': 'Many spells, few HP',
+        'CLS008': 'Fast, fights bare-handed',
+        'CLS009': 'Protects and punishes',
+        'CLS010': 'Bow and exploration',
+        'CLS011': 'Magic that comes from within',
+        'CLS012': 'Few slots, plenty of character',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationReadyMove(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'CLS001_1': 'Rage before you strike',
+        'CLS001_2': 'Move in and strike with the greataxe',
+        'CLS001_3': 'Stay in front: you can take more hits than your companions',
+        'CLS002_1': 'Give Bardic Inspiration to a companion',
+        'CLS002_2': 'Use Dissonant Whispers against the most dangerous enemy',
+        'CLS002_3': 'If a companion falls, use Healing Word',
+        'CLS003_1': 'Open with Bless on those who attack the most',
+        'CLS003_2': 'Use Sacred Flame from afar, the mace up close',
+        'CLS003_3': 'Keep a slot for Cure Wounds',
+        'CLS004_1': 'Light up enemies with Faerie Fire: your companions hit them more easily',
+        'CLS004_2': 'Attack from afar with Produce Flame',
+        'CLS004_3': 'If they surround you, use Thunderwave',
+        'CLS005_1': 'Move in and strike with the greatsword',
+        'CLS005_2': 'When you are hurt, use Second Wind',
+        'CLS005_3': 'Stay close to those with few Hit Points',
+        'CLS006_1': 'Hide, then attack with the shortbow',
+        'CLS006_2': 'Hit an enemy already fighting a companion: you deal Sneak Attack',
+        'CLS006_3': 'If they reach you, move away and hide again',
+        'CLS007_1': 'At the start of the day cast Mage Armor on yourself',
+        'CLS007_2': 'Stay back and use Fire Bolt',
+        'CLS007_3': 'Use Sleep on a group of enemies, Shield if they hit you',
+        'CLS008_1': 'Attack with the spear, then with an Unarmed Strike',
+        'CLS008_2': 'Act early: Alert helps your Initiative',
+        'CLS008_3': 'Wear no armor: your defense comes from Dexterity and Wisdom',
+        'CLS009_1': 'Hold the front line with sword and shield',
+        'CLS009_2': 'Use Lay On Hands on those about to fall',
+        'CLS009_3': 'Against several close enemies use your Breath Weapon',
+        'CLS010_1': 'Mark an enemy with Hunter\'s Mark',
+        'CLS010_2': 'Shoot the longbow from afar',
+        'CLS010_3': 'Up close use the shortsword and scimitar',
+        'CLS011_1': 'Activate Innate Sorcery before your important spells',
+        'CLS011_2': 'Attack from afar with Sorcerous Burst',
+        'CLS011_3': 'If enemies are close and grouped, use Burning Hands',
+        'CLS012_1': 'Cast Mage Armor on yourself with your invocation',
+        'CLS012_2': 'Put Hex on the strongest enemy',
+        'CLS012_3': 'Blast it from afar with Eldritch Blast',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationReadyError => 'I can\'t read the ready characters. Reload the page or restart the app; meanwhile you can use \"Guide me\".';
+
+  @override
+  String get creationReadyCopyTitle => 'You get a copy';
+
+  @override
+  String get creationReadyCopyBody => 'We prepare them by hand with the 2024 rules and check them one by one. You can change your copy as you like.';
+
+  @override
+  String creationReadyLevel(String background) {
+    return 'Level 1, $background background';
+  }
+
+  @override
+  String get creationMovesTitle => 'How to play it, in three moves';
+
+  @override
+  String get creationGearTitle => 'What they carry';
+
+  @override
+  String creationMoveLine(String name, String numbers) {
+    return '$name: $numbers';
+  }
+
+  @override
+  String creationMoveHit(String bonus) {
+    return '$bonus to hit';
+  }
+
+  @override
+  String creationMoveDc(int dc, String ability) {
+    return 'DC $dc $ability';
+  }
+
+  @override
+  String creationMoveDamage(String dice) {
+    return '$dice damage';
+  }
+
+  @override
+  String creationMoveDamageType(String dice, String type) {
+    return '$dice $type damage';
+  }
+
+  @override
+  String creationMoveHeal(String dice) {
+    return 'heals $dice';
+  }
+
+  @override
+  String get creationReadyPlay => 'Play right away';
+
+  @override
+  String get creationReadyLooks => 'Change name and appearance';
+
+  @override
+  String get creationReadyAll => 'Change everything else';
+
+  @override
+  String get creationReadyNote => 'This copy is yours: the original stays the same for everyone.';
+
+  @override
+  String get creationRandomRules => 'First choose the rules of the game';
+
+  @override
+  String get creationRandomResult => 'Lock what you like, reroll the rest';
+
+  @override
+  String creationRandomMode(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'balanced': 'Balanced',
+        'wild': 'Completely random',
+        'choose': 'I choose a part',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationRandomModeHint(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'balanced': 'Recommended. Fate picks the class, then a fitting background, scores and equipment',
+        'wild': 'Any combination the rules allow, even the strangest',
+        'choose': 'You set class, species or background. Fate decides the rest',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationRandomFix(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'class': 'Class',
+        'species': 'Species',
+        'background': 'Background',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationRandomFate => 'Fate decides';
+
+  @override
+  String get creationRandomHow => 'How it works';
+
+  @override
+  String creationRandomHowTitle(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'rules': 'Always follows the 2024 rules',
+        'scores': 'Scores from the Standard Array',
+        'gear': 'Equipment already chosen',
+        'story': 'It doesn\'t decide the story',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationRandomHowBody(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'rules': 'If two choices don\'t fit together, it rolls another',
+        'scores': '15, 14, 13, 12, 10, 8. In Balanced the highest goes to the class ability',
+        'gear': 'The class and background packs',
+        'story': 'You write name, appearance, personality and bonds',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationRandomRoll => 'Roll the dice';
+
+  @override
+  String creationRandomRow(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'classe': 'Class',
+        'specie': 'Species',
+        'background': 'Background',
+        'punteggi': 'Scores',
+        'abilita': 'Skills',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationRandomLock(String state) {
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'on': 'Locked',
+        'other': 'Lock',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationRandomMore(String names, int n) {
+    return '$names and $n more';
+  }
+
+  @override
+  String get creationRandomLockNote => 'Scores depend on the background and skills on class, species and background: locking them locks those too.';
+
+  @override
+  String get creationRandomLucien => 'Chance has good taste, now and then.';
+
+  @override
+  String get creationRandomKeep => 'Keep this character';
+
+  @override
+  String get creationRandomAgain => 'Reroll the rest';
+
+  @override
+  String get creationRandomNote => 'Before saving you go through the Summary: there you write the name and can still change anything.';
+
+  @override
+  String get creationGuide1 => '\"Guide me\" is ten steps. Every choice is explained, and I tell you what is missing before you save.';
+
+  @override
+  String get creationGuide2 => 'Already know the rules? Quick sheet. Want to try your luck? Random. In a hurry? Take a ready character.';
+
+  @override
+  String get creationGuide3 => 'There is only one draft and it stays on this device. You can stop whenever you want and pick it up from here.';
+
+  @override
+  String get faqQ80 => 'How do I create a character?';
+
+  @override
+  String get faqA80 => 'Four ways, all with the same 2024 rules at level 1: \"Guide me\" in ten steps, \"Quick sheet\" on one page, \"Random character\" and \"Ready characters\". They all end with \"Confirm\", which saves the character and opens its sheet. Creation is still being tested: for now it opens from the Tavern only in developer mode, while \"New character\" opens the short form.';
+
+  @override
+  String get faqQ81 => 'Where is the character draft kept?';
+
+  @override
+  String get faqA81 => 'Only on the device you are using, saved by itself at every choice. It doesn\'t move to your other devices and is lost if you clear the browser or app data. There is only one: the app asks before replacing it. After \"Confirm\" the character is saved to your account and the draft disappears.';
+
+  @override
+  String get faqQ82 => 'Why is only the Standard Array available for scores?';
+
+  @override
+  String get faqA82 => 'For now the app only uses the Standard Array of the 2024 rules (15, 14, 13, 12, 10, 8): it\'s the same for everyone and there are no rolls or purchases to check. The background then adds +2 and +1, or +1 to three abilities. Rolling dice and Point Buy are in the rules, but not in the app yet.';
 }

@@ -5,8 +5,12 @@
 import 'package:flutter/widgets.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../rules/rules.dart';
 import '../domain/creation_catalog.dart';
 import '../domain/creation_choice.dart';
+import '../domain/creation_choices.dart';
+import '../domain/creation_steps.dart';
+import '../domain/creation_view.dart';
 
 class CreationNames {
   CreationNames.of(BuildContext context, this.catalog)
@@ -51,6 +55,40 @@ class CreationNames {
             final name => l10n.creationChoiceTitle(name, l10n.creationChoiceWhat(c.kind.name)),
           },
       };
+
+  /// "Umano, Mago 1, Sapiente": solo ciò che è già scelto.
+  String who(CreationView v) => [
+        if (v.species case final e?) e.displayName(lang),
+        if (v.cls case final e?) l10n.creationClassLevel(e.displayName(lang), creationLevel),
+        if (v.background case final e?) e.displayName(lang),
+      ].join(', ');
+
+  /// "Nano Guerriero": un personaggio senza nome (Casuale e Pronti).
+  String hero(CreationView v) => l10n.creationHeroName(v.species?.displayName(lang) ?? '', v.cls?.displayName(lang) ?? '');
+
+  /// Nome di un allineamento, dai dati della regola REG128.
+  String alignment(String code) {
+    for (final a in ((catalog.byId['REG128']?.data['alignments'] as List?) ?? const []).whereType<Map>()) {
+      if (a['code'] == code && a['name'] is Map) return _local({for (final e in (a['name'] as Map).entries) '${e.key}': '${e.value}'});
+    }
+    return code;
+  }
+
+  /// La scelta fatta nel passo [s], in una riga (Riepilogo e Scheda veloce).
+  String summary(CreationView v, CreationStep s, bool done) {
+    final state = done ? l10n.creationAllSet : l10n.creationToFinish;
+    return switch (s) {
+      CreationStep.classe => v.cls == null ? state : l10n.creationClassLevel(v.cls!.displayName(lang), creationLevel),
+      CreationStep.background => v.background?.displayName(lang) ?? state,
+      CreationStep.specie => v.species == null ? state : [v.species!.displayName(lang), for (final o in v.draft.picks('speciesOption')) option(v.choice('speciesOption')!, o)].join(', '),
+      CreationStep.lingue => [
+          for (final e in catalog.ofType('language')) if (isEveryCharacterLanguage(e.data)) e.displayName(lang),
+          for (final x in v.draft.languages) entry(x),
+        ].join(', '),
+      CreationStep.incantesimi when v.cls != null && v.choicesOf(s).isEmpty => l10n.creationNoSpellsShort,
+      _ => state,
+    };
+  }
 
   String from(CreationGrant g) => l10n.creationFrom(g.source.name);
 }

@@ -90,7 +90,7 @@ service cloud.firestore {
     // lunghezza (le regole non sanno scorrerle): i codici dentro le liste li controlla l'app.
     function validBase2(b, ch) {
       return b.keys().hasOnly(['name', 'size', 'abilities', 'abilityMethod', 'species', 'background',
-                               'languages', 'classes', 'feats', 'spells', 'equipment', 'overrides'])
+                               'languages', 'classes', 'feats', 'spells', 'equipment', 'overrides', 'story'])
         && b.keys().hasAll(['name', 'size', 'abilities'])
         && (!ch.hasAny(['name', 'size']) || nameAndSize(b))
         && (!('abilities' in ch) || validAbilities(b.abilities))
@@ -102,7 +102,22 @@ service cloud.firestore {
         && (!('feats' in ch) || !('feats' in b) || b.feats.size() <= 30)
         && (!('spells' in ch) || !('spells' in b) || validSpells(b.spells))
         && (!('equipment' in ch) || !('equipment' in b) || validEquipment(b.equipment))
-        && (!('overrides' in ch) || !('overrides' in b) || b.overrides.size() <= 40);
+        && (!('overrides' in ch) || !('overrides' in b) || b.overrides.size() <= 40)
+        && (!('story' in ch) || !('story' in b) || validStory(b.story));
+    }
+
+    // Aspetto, carattere e storia (30/12/2026): solo testi scritti dal giocatore. Campi e limiti
+    // in storyLimits (character_story.dart). Per restare nelle 1000 espressioni:
+    // - i 14 campi ci sono sempre tutti ('' = non scritto): 14 in tutto e questi 14 letti sotto
+    //   (se ne manca uno è un errore) = nessun campo sconosciuto;
+    // - la lunghezza è UNICA per tutti i testi insieme (somma dei limiti: 15240 caratteri);
+    //   il limite di ogni campo lo controlla l'app;
+    // - '' + ... : sommare un valore che non è un testo è un errore, quindi viene rifiutato.
+    function validStory(s) {
+      return s.size() == 14
+        && s.alignment.matches('([LNC][GE]|LN|CN|N)?')
+        && ('' + s.age + s.height + s.weight + s.eyes + s.skin + s.hair + s.appearance + s.personality
+            + s.ideals + s.bonds + s.flaws + s.backstory + s.allies).size() <= 15240;
     }
 
     // Codice del compendio: testo di 1-10 caratteri.

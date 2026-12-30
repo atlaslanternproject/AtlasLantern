@@ -33,6 +33,7 @@ class CharacterBase {
     this.size = CreatureSize.medium,
     Map<Ast, int>? abilities,
     this.build = const CharacterBuild(),
+    this.story = const {},
   })  : _givenStrength = strength,
         _givenAbilities = abilities;
 
@@ -46,6 +47,9 @@ class CharacterBase {
   /// Specie, background, classi, talenti… (schema 2).
   final CharacterBuild build;
 
+  /// Aspetto, carattere e storia scritti dal giocatore (campi: storyLimits in character_story.dart).
+  final Map<String, String> story;
+
   /// I 6 punteggi DI PARTENZA (1–30, REG001), prima dei bonus di background e talenti.
   Map<Ast, int> get abilities => {
         for (final a in Ast.values) a: _givenAbilities?[a] ?? (_givenAbilities == null && a == Ast.str ? _givenStrength : defaultAbilityScore),
@@ -54,11 +58,12 @@ class CharacterBase {
   /// Punteggio di Forza: serve al carico (REG031).
   int get strength => abilities[Ast.str]!;
 
-  CharacterBase copyWith({String? name, int? strength, CreatureSize? size, Map<Ast, int>? abilities, CharacterBuild? build}) => CharacterBase(
+  CharacterBase copyWith({String? name, int? strength, CreatureSize? size, Map<Ast, int>? abilities, CharacterBuild? build, Map<String, String>? story}) => CharacterBase(
         name: name ?? this.name,
         size: size ?? this.size,
         abilities: {...this.abilities, ...?abilities, Ast.str: ?strength},
         build: build ?? this.build,
+        story: story ?? this.story,
       );
 }
 

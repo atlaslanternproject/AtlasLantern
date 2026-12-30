@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/creation_draft_provider.dart';
+import '../data/creation_save.dart';
 import '../data/creation_view_provider.dart';
 import '../domain/creation_draft_codec.dart';
 import '../domain/creation_prune.dart';
@@ -25,7 +26,10 @@ class _CreationDraftGuardState extends ConsumerState<CreationDraftGuard> {
   @override
   void initState() {
     super.initState();
-    _drafts.loaded.then((_) => _check());
+    _drafts.loaded.then((_) {
+      _check();
+      if (mounted) ref.read(creationSaverProvider).resume();
+    });
     ref.listenManual(creationReadyProvider, (_, _) => _check());
     ref.listenManual(creationCatalogProvider, (_, _) => _check());
   }

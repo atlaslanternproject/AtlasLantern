@@ -12,6 +12,7 @@ import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../compendium/domain/glossary.dart';
 import '../../../../compendium/presentation/glossary/glossary_help.dart';
 import '../../domain/character.dart';
+import '../../domain/character_scores.dart';
 import '../character_form_popup.dart';
 import '../character_labels.dart';
 import 'abilities_table.dart';
@@ -52,7 +53,7 @@ class BaseSection extends ConsumerWidget {
         ]),
         const SizedBox(height: AtlasSpacing.sm),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: AbilitiesTable(scores: character.base.abilities)),
+          Expanded(child: AbilitiesTable(scores: finalAbilities(character.base))),
           const GlossaryHelpButton(termId: GlossaryTerm.abilityScore),
         ]),
         const SizedBox(height: AtlasSpacing.sm),

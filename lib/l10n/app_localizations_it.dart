@@ -4680,7 +4680,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get creationTryTitle => 'Creazione guidata (in prova)';
 
   @override
-  String get creationTryHint => 'Solo in modalità sviluppatore: non salva ancora il personaggio';
+  String get creationTryHint => 'In prova, solo in modalità sviluppatore';
 
   @override
   String get creationMethodLucien => 'Prima volta? Scegli \"Ti guido io\": dieci passi, e ti spiego ogni parola strana.';
@@ -4742,8 +4742,8 @@ class AppLocalizationsIt extends AppLocalizations {
         'caratteristiche': 'Assegna i numeri alle sei caratteristiche.',
         'equipaggiamento': 'Scegli il tuo equipaggiamento iniziale.',
         'incantesimi': 'Scegli i trucchetti e gli incantesimi.',
-        'aspetto': 'Com\'è il tuo personaggio? Tutto facoltativo: puoi completarlo quando vuoi.',
-        'dettagli': 'Serve solo il nome. Il resto è facoltativo: puoi completarlo quando vuoi.',
+        'aspetto': 'Come nella seconda pagina della scheda 2014.',
+        'dettagli': 'Il nome, il carattere e la storia.',
         'riepilogo': 'Controlla tutto prima di confermare.',
         'other': '',
       },
@@ -4755,9 +4755,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String creationStepLabel(int n, String name) {
     return 'Passo $n: $name';
   }
-
-  @override
-  String get creationStepComing => 'Aspetto, Dettagli e Riepilogo (con il salvataggio del personaggio) arrivano dopo.';
 
   @override
   String get creationDraftNote => 'Bozza salvata automaticamente, solo su questo dispositivo: si perde cancellando i dati del browser o dell\'app.';
@@ -5776,4 +5773,629 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get creationSpellHelpButton => 'Cosa vuol dire?';
+
+  @override
+  String creationCharsLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Restano $n caratteri',
+      one: 'Resta 1 carattere',
+      zero: 'Hai raggiunto il limite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationPortrait => 'Carica un ritratto';
+
+  @override
+  String get creationSprite => 'Componi lo sprite a pezzi';
+
+  @override
+  String get creationSpriteHint => 'Sono pezzi già disegnati che scegli tu: nessuna immagine creata con l\'AI.';
+
+  @override
+  String creationSoonLabel(String name) {
+    return '$name (in arrivo)';
+  }
+
+  @override
+  String get creationNoName => 'Senza nome';
+
+  @override
+  String get creationAllOptional => 'Tutto facoltativo: puoi completarlo quando vuoi.';
+
+  @override
+  String get creationOptional => 'Facoltativo';
+
+  @override
+  String get creationNameLabel => 'Nome del personaggio';
+
+  @override
+  String get creationDetailsNote => 'Facoltativi: danno carattere e non cambiano i numeri. Li vedi tu e, in campagna, il DM.';
+
+  @override
+  String creationStoryLabel(String field) {
+    String _temp0 = intl.Intl.selectLogic(
+      field,
+      {
+        'age': 'Età',
+        'height': 'Altezza',
+        'weight': 'Peso',
+        'eyes': 'Occhi',
+        'skin': 'Carnagione',
+        'hair': 'Capelli',
+        'appearance': 'Aspetto del personaggio',
+        'personality': 'Tratti caratteriali',
+        'ideals': 'Ideali',
+        'bonds': 'Legami',
+        'flaws': 'Difetti',
+        'backstory': 'Storia del personaggio',
+        'allies': 'Alleati e organizzazioni',
+        'alignment': 'Allineamento',
+        'other': '$field',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationClassLevel(String name, int level) {
+    return '$name $level';
+  }
+
+  @override
+  String get creationAllSet => 'Tutto a posto';
+
+  @override
+  String get creationToFinish => 'Da completare';
+
+  @override
+  String get creationNoSpellsShort => 'Nessuno al 1º livello';
+
+  @override
+  String get creationSummaryTitle => 'Riepilogo del personaggio';
+
+  @override
+  String get creationLooksAndDetails => 'Aspetto e dettagli';
+
+  @override
+  String get creationConfirm => 'Conferma';
+
+  @override
+  String creationMissingWhat(String what) {
+    String _temp0 = intl.Intl.selectLogic(
+      what,
+      {
+        'classe': 'Manca la classe',
+        'background': 'Manca il background',
+        'specie': 'Manca la specie',
+        'increase': 'Mancano gli aumenti dei punteggi del background',
+        'scores': 'Mancano dei punteggi nelle caratteristiche',
+        'equipment': 'Manca una scelta nell\'equipaggiamento',
+        'name': 'Manca il nome del personaggio',
+        'other': 'Manca una scelta',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationMissingChoice(String id, int n, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Mancano $n incantesimi nel libro',
+      one: 'Manca un incantesimo nel libro',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Mancano $n incantesimi preparati',
+      one: 'Manca un incantesimo preparato',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Mancano $n trucchetti',
+      one: 'Manca un trucchetto',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Mancano $n lingue',
+      one: 'Manca una lingua',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Mancano $n abilità della classe',
+      one: 'Manca un\'abilità della classe',
+    );
+    String _temp5 = intl.Intl.selectLogic(
+      id,
+      {
+        'book': '$_temp0',
+        'prepared': '$_temp1',
+        'cantrips': '$_temp2',
+        'languages': '$_temp3',
+        'classSkills': '$_temp4',
+        'other': 'Da completare: $name',
+      },
+    );
+    return '$_temp5';
+  }
+
+  @override
+  String creationMissingHave(String id, int have, int need) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'languages': 'Ne hai scelte $have su $need',
+        'classSkills': 'Ne hai scelte $have su $need',
+        'other': 'Ne hai scelti $have su $need',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationNumber(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'hp': 'PF',
+        'ac': 'CA',
+        'initiative': 'Iniz.',
+        'speed': 'Velocità',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationNumberName(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'hp': 'Punti ferita',
+        'ac': 'Classe Armatura',
+        'initiative': 'Iniziativa',
+        'speed': 'Velocità',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationWhyTitle => 'Perché questo numero?';
+
+  @override
+  String creationWhyCase(String name, String value) {
+    return '$name, nel tuo caso: $value';
+  }
+
+  @override
+  String get creationWhyFrom => 'Da dove viene';
+
+  @override
+  String get creationWhyValue => 'Valore';
+
+  @override
+  String creationWhyAbility(String name, int score) {
+    return '$name $score';
+  }
+
+  @override
+  String creationWhyProficiency(String name) {
+    return 'Bonus di competenza ($name)';
+  }
+
+  @override
+  String creationWhyHeavyArmor(String name) {
+    return '$name: chiede più Forza';
+  }
+
+  @override
+  String creationWhyStep(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'hitDie': 'Dado Vita al massimo',
+        'base': 'Base senza armatura',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationWhyNote(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'hp': 'Sono i punti ferita massimi al 1º livello.',
+        'ac': 'Con l\'armatura e lo scudo dei tuoi pacchetti, se li indossi. Può cambiare con incantesimi, oggetti o copertura.',
+        'initiative': 'Si somma al d20 quando inizia un combattimento.',
+        'speed': 'Quanto ti muovi in un turno. Può cambiare con incantesimi e condizioni.',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationSaveProblem(String reason) {
+    String _temp0 = intl.Intl.selectLogic(
+      reason,
+      {
+        'account': 'Per salvare il personaggio serve un account: accedi o registrati, la bozza resta qui.',
+        'loading': 'Non riesco ancora a leggere i tuoi personaggi. Controlla la connessione e riprova tra poco: la bozza resta qui.',
+        'invalid': 'Il personaggio ha un dato che non si può salvare. Ricontrolla i passi e riprova: la bozza resta qui.',
+        'denied': 'Il server non ha accettato il personaggio. Aggiorna l\'app o ricarica la pagina, poi riprova: la bozza resta qui.',
+        'other': 'Non sono riuscito a salvare il personaggio. Riprova tra poco: la bozza resta qui.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get characterFormBuilt => 'Questo personaggio è nato con la creazione guidata: punteggi e taglia vengono dalle tue scelte. Da qui per ora puoi cambiare il nome.';
+
+  @override
+  String creationHeroName(String species, String cls) {
+    return '$species $cls';
+  }
+
+  @override
+  String get creationReplaceTitle => 'Sostituire la bozza?';
+
+  @override
+  String get creationReplaceBody => 'Hai già una bozza iniziata, e se ne può tenere una sola. Se continui, quella di prima si perde.';
+
+  @override
+  String get creationReplaceConfirm => 'Sostituisci';
+
+  @override
+  String get creationMethodResume => 'Riprendi la bozza che hai iniziato';
+
+  @override
+  String get creationRestart => 'Butta la bozza e ricomincia';
+
+  @override
+  String get creationNameAsk => 'Come si chiama?';
+
+  @override
+  String get creationReadySubtitle => 'Dodici eroi di 1º livello, uno per ogni classe';
+
+  @override
+  String creationReadyFilter(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'all': 'Tutti',
+        'easy': 'Facili',
+        'fight': 'Combattono',
+        'magic': 'Lanciano magie',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationReadyDifficulty(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'easy': 'Facile',
+        'medium': 'Media',
+        'hard': 'Alta',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationReadyDifficultyLabel(String level) {
+    return 'difficoltà: $level';
+  }
+
+  @override
+  String creationReadyLine(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'CLS001': 'Colpisce forte, incassa meglio',
+        'CLS002': 'Aiuta tutti e sa parlare',
+        'CLS003': 'Cura e resiste',
+        'CLS004': 'Parla con la natura',
+        'CLS005': 'Il più semplice da giocare',
+        'CLS006': 'Silenzioso e preciso',
+        'CLS007': 'Tante magie, pochi PF',
+        'CLS008': 'Veloce, combatte a mani nude',
+        'CLS009': 'Protegge e punisce',
+        'CLS010': 'Arco ed esplorazione',
+        'CLS011': 'Magia che nasce da dentro',
+        'CLS012': 'Pochi slot, tanto carattere',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationReadyMove(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'CLS001_1': 'Vai in ira prima di colpire',
+        'CLS001_2': 'Avvicinati e colpisci con l\'ascia bipenne',
+        'CLS001_3': 'Resta davanti: sopporti più colpi dei compagni',
+        'CLS002_1': 'Dai Ispirazione bardica a un compagno',
+        'CLS002_2': 'Usa Sussurri dissonanti contro il nemico più pericoloso',
+        'CLS002_3': 'Se un compagno cade, usa Parola guaritrice',
+        'CLS003_1': 'Apri con Benedizione su chi attacca di più',
+        'CLS003_2': 'Da lontano usa Fiamma sacra, da vicino la mazza',
+        'CLS003_3': 'Tieni uno slot per Cura ferite',
+        'CLS004_1': 'Illumina i nemici con Luminescenza: i compagni li colpiscono meglio',
+        'CLS004_2': 'Attacca da lontano con Produrre fiamma',
+        'CLS004_3': 'Se ti circondano, usa Onda tonante',
+        'CLS005_1': 'Avvicinati e colpisci con lo spadone',
+        'CLS005_2': 'Quando sei ferito, usa Recuperare energie',
+        'CLS005_3': 'Resta vicino a chi ha pochi punti ferita',
+        'CLS006_1': 'Nasconditi, poi attacca con l\'arco corto',
+        'CLS006_2': 'Colpisci un nemico già impegnato con un compagno: fai Attacco furtivo',
+        'CLS006_3': 'Se ti raggiungono, allontanati e nasconditi di nuovo',
+        'CLS007_1': 'A inizio giornata lancia Armatura magica su di te',
+        'CLS007_2': 'Resta lontano e usa Dardo di fuoco',
+        'CLS007_3': 'Usa Sonno su un gruppo di nemici, Scudo se ti colpiscono',
+        'CLS008_1': 'Attacca con la lancia, poi con un colpo senz\'armi',
+        'CLS008_2': 'Agisci presto: Allerta ti aiuta nell\'iniziativa',
+        'CLS008_3': 'Non indossare armature: la tua difesa viene da Destrezza e Saggezza',
+        'CLS009_1': 'Stai in prima linea con spada e scudo',
+        'CLS009_2': 'Usa Imposizione delle mani su chi sta per cadere',
+        'CLS009_3': 'Contro più nemici vicini usa il Soffio',
+        'CLS010_1': 'Segna un nemico con Marchio del cacciatore',
+        'CLS010_2': 'Tira con l\'arco lungo da lontano',
+        'CLS010_3': 'Da vicino usa spada corta e scimitarra',
+        'CLS011_1': 'Attiva Stregoneria innata prima degli incantesimi importanti',
+        'CLS011_2': 'Attacca da lontano con Stregoneria esplosiva',
+        'CLS011_3': 'Se i nemici sono vicini e in gruppo, usa Mani brucianti',
+        'CLS012_1': 'Lancia Armatura magica su di te con la supplica',
+        'CLS012_2': 'Metti Sortilegio sul nemico più forte',
+        'CLS012_3': 'Colpiscilo da lontano con Deflagrazione occulta',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationReadyError => 'Non riesco a leggere i personaggi pronti. Ricarica la pagina o riavvia l\'app; intanto puoi usare \"Ti guido io\".';
+
+  @override
+  String get creationReadyCopyTitle => 'Ne ricevi una copia';
+
+  @override
+  String get creationReadyCopyBody => 'Li prepariamo a mano con le regole 2024 e li controlliamo uno per uno. Puoi cambiare la tua copia come vuoi.';
+
+  @override
+  String creationReadyLevel(String background) {
+    return '1º livello, background $background';
+  }
+
+  @override
+  String get creationMovesTitle => 'Come si gioca, in tre mosse';
+
+  @override
+  String get creationGearTitle => 'Cosa porta con sé';
+
+  @override
+  String creationMoveLine(String name, String numbers) {
+    return '$name: $numbers';
+  }
+
+  @override
+  String creationMoveHit(String bonus) {
+    return '$bonus per colpire';
+  }
+
+  @override
+  String creationMoveDc(int dc, String ability) {
+    return 'CD $dc su $ability';
+  }
+
+  @override
+  String creationMoveDamage(String dice) {
+    return '$dice danni';
+  }
+
+  @override
+  String creationMoveDamageType(String dice, String type) {
+    return '$dice danni ($type)';
+  }
+
+  @override
+  String creationMoveHeal(String dice) {
+    return 'cura $dice';
+  }
+
+  @override
+  String get creationReadyPlay => 'Gioca subito così';
+
+  @override
+  String get creationReadyLooks => 'Cambia nome e aspetto';
+
+  @override
+  String get creationReadyAll => 'Cambia tutto il resto';
+
+  @override
+  String get creationReadyNote => 'È una copia tua: l\'originale resta uguale per tutti.';
+
+  @override
+  String get creationRandomRules => 'Prima scegli le regole del gioco';
+
+  @override
+  String get creationRandomResult => 'Blocca quello che ti piace, rigenera il resto';
+
+  @override
+  String creationRandomMode(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'balanced': 'Equilibrato',
+        'wild': 'Tutto a caso',
+        'choose': 'Una parte la scelgo io',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationRandomModeHint(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'balanced': 'Consigliato. La sorte sceglie la classe, poi background, punteggi ed equipaggiamento adatti',
+        'wild': 'Qualsiasi combinazione permessa dalle regole, anche la più strana',
+        'choose': 'Fissi classe, specie o background. Il resto lo decide la sorte',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationRandomFix(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'class': 'Classe',
+        'species': 'Specie',
+        'background': 'Background',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationRandomFate => 'Decide la sorte';
+
+  @override
+  String get creationRandomHow => 'Come funziona';
+
+  @override
+  String creationRandomHowTitle(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'rules': 'Rispetta sempre le regole 2024',
+        'scores': 'Punteggi con la serie standard',
+        'gear': 'Equipaggiamento già pronto',
+        'story': 'Non decide la storia',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationRandomHowBody(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'rules': 'Se due scelte non vanno insieme, ne tira un\'altra',
+        'scores': '15, 14, 13, 12, 10, 8. In Equilibrato il più alto va alla caratteristica della classe',
+        'gear': 'Il pacchetto della classe e del background',
+        'story': 'Nome, aspetto, carattere e legami li scrivi tu',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationRandomRoll => 'Tira la sorte';
+
+  @override
+  String creationRandomRow(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'classe': 'Classe',
+        'specie': 'Specie',
+        'background': 'Background',
+        'punteggi': 'Punteggi',
+        'abilita': 'Abilità',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationRandomLock(String state) {
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'on': 'Bloccato',
+        'other': 'Blocca',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationRandomMore(String names, int n) {
+    return '$names e altre $n';
+  }
+
+  @override
+  String get creationRandomLockNote => 'I punteggi dipendono dal background e le abilità da classe, specie e background: bloccandoli si bloccano anche quelli.';
+
+  @override
+  String get creationRandomLucien => 'Il caso ha buon gusto, ogni tanto.';
+
+  @override
+  String get creationRandomKeep => 'Tieni questo personaggio';
+
+  @override
+  String get creationRandomAgain => 'Rigenera il resto';
+
+  @override
+  String get creationRandomNote => 'Prima di salvare passi dal Riepilogo: lì scrivi il nome e puoi ancora cambiare ogni cosa.';
+
+  @override
+  String get creationGuide1 => '\"Ti guido io\" sono dieci passi. Ogni scelta è spiegata, e ti dico cosa manca prima di salvare.';
+
+  @override
+  String get creationGuide2 => 'Conosci già le regole? Scheda veloce. Vuoi tentare la sorte? Casuale. Hai fretta? Prendi un personaggio pronto.';
+
+  @override
+  String get creationGuide3 => 'La bozza è una sola e resta su questo dispositivo. Puoi fermarti quando vuoi e riprenderla da qui.';
+
+  @override
+  String get faqQ80 => 'Come si crea un personaggio?';
+
+  @override
+  String get faqA80 => 'Quattro strade, con le stesse regole 2024 al 1º livello: \"Ti guido io\" in dieci passi, \"Scheda veloce\" in una pagina, \"Personaggio casuale\" e \"Personaggi pronti\". Tutte finiscono con \"Conferma\", che salva il personaggio e apre la sua scheda. La creazione è ancora in prova: per ora si apre dalla Taverna solo in modalità sviluppatore, mentre \"Nuovo personaggio\" apre il modulo breve.';
+
+  @override
+  String get faqQ81 => 'Dove resta la bozza del personaggio?';
+
+  @override
+  String get faqA81 => 'Solo sul dispositivo che stai usando, salvata da sola a ogni scelta. Non passa sugli altri tuoi dispositivi e si perde se cancelli i dati del browser o dell\'app. Ce n\'è una sola: prima di sostituirla l\'app chiede. Dopo \"Conferma\" il personaggio è salvato sul tuo account e la bozza sparisce.';
+
+  @override
+  String get faqQ82 => 'Perché per i punteggi c\'è solo la serie standard?';
+
+  @override
+  String get faqA82 => 'Per ora l\'app usa solo la serie standard del manuale 2024 (15, 14, 13, 12, 10, 8): è uguale per tutti e non serve controllare tiri o acquisti. Il background aggiunge poi +2 e +1, oppure +1 a tre caratteristiche. I tiri di dado e l\'acquisto a punti sono nelle regole, ma non ancora nell\'app.';
 }

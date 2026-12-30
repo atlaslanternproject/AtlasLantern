@@ -29,6 +29,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:atlaslantern_flutter/features/auth/providers/guest_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -72,6 +73,9 @@ class FakeCharacterRepository implements CharacterRepository {
     docs[c.id] = encodeCharacter(c);
     _emit();
   }
+
+  @override
+  Future<bool> isOnServer(String uid, String id) async => docs.containsKey(id);
 
   @override
   Future<void> writeFields(String uid, String id, Map<String, Object?> fields) async {
@@ -121,6 +125,8 @@ Future<ProviderContainer> pumpCharacterApp(
   double textScale = 1,
   ThemeMode theme = ThemeMode.dark,
   Widget? home,
+  List<Override> overrides = const [],
+  bool tips = false,
 }) async {
   SharedPreferences.setMockInitialValues({});
   t.view.physicalSize = size;
@@ -139,9 +145,10 @@ Future<ProviderContainer> pumpCharacterApp(
       isGuestProvider.overrideWithValue(false), // accesso fatto (ospiti: guest_library_test.dart)
       initialLanguageProvider.overrideWithValue(const Locale('it')), // numeri all'italiana (3,5)
       mascotAccountProvider.overrideWithValue('acc'),
-      initialMascotProvider.overrideWithValue(const MascotSettings(tips: false, guideSeenBy: {'acc'})),
+      initialMascotProvider.overrideWithValue(MascotSettings(tips: tips, guideSeenBy: const {'acc'})),
       currentVersionProvider.overrideWith((ref) async => '0.1.0'),
       compendiumProvider.overrideWith((ref) async => realCatalog()),
+      ...overrides,
     ],
     child: MaterialApp.router(
       routerConfig: router,

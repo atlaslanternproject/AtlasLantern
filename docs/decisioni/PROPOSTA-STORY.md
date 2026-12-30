@@ -1,6 +1,11 @@
 # Proposta: campo `story` del personaggio (Aspetto e Dettagli) — 29/12/2026
 
-**Solo proposta: niente è stato cambiato né pubblicato.** Serve per i passi 8–9 della creazione guidata (Aspetto, Dettagli).
+**Aggiornamento del 30/12/2026 (v0.122.0): scritto e provato, non ancora pubblicato.** Differenze dalla proposta qui sotto:
+- in più il campo `allies` (Alleati e organizzazioni, 1000 caratteri), come nel disegno;
+- quando c'è almeno un testo si salvano **sempre tutti i 14 campi** (`''` = non scritto) e le regole controllano un limite solo, la somma (15240 caratteri). Con un controllo per campo si superavano le 1000 espressioni permesse;
+- misura sull'emulatore, margine nel caso peggiore: creazione da circa 126 a 52 espressioni, passaggio schema 1→2 circa 24, modifica di tutto circa 77. Prove 182/182.
+
+Proposta originale: serve per i passi 8–9 della creazione guidata (Aspetto, Dettagli).
 
 ## Perché serve
 Oggi le regole Firestore accettano nel personaggio (`base`, schema 2) solo i campi `name, size, abilities, abilityMethod, species, background, languages, classes, feats, spells, equipment, overrides` (`validBase2` in `firestore.rules`). Qualunque campo in più viene **rifiutato**: senza una modifica, aspetto e storia non si possono salvare.

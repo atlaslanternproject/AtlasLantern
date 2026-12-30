@@ -1,7 +1,8 @@
 // PERSONAGGI — da personaggio a dati salvabili e ritorno (F5.1, 22/12/2026).
 // Forma del documento (players/{uid}/characters/{id}, da F5.2):
 //   { schema: 2,
-//     base: { name, size, abilities: { AST001: 10, … AST006 }, …costruzione (character_build_codec.dart) },
+//     base: { name, size, abilities: { AST001: 10, … AST006 }, …costruzione (character_build_codec.dart),
+//             story?: { age, appearance, alignment… } (character_story.dart, 30/12/2026) },
 //     (schema 1, fino al 26/12/2026: base: { name, strength, size }: si legge ancora, vedi decodeCharacter)
 //     play: { countCoinWeight, purse: { MON004: 12, … },
 //             items: { <id>: { ref, refVersion, quantity, containerId?, chargesLeft?,
@@ -19,6 +20,7 @@ import '../../../rules/rules.dart';
 import 'character.dart';
 import 'character_build_codec.dart';
 import 'character_limits.dart';
+import 'character_story.dart';
 import 'inventory_item.dart';
 import 'item_ids.dart';
 import 'personal_item.dart';
@@ -37,6 +39,7 @@ Json encodeBase(CharacterBase b) => {
       'size': b.size.name,
       'abilities': {for (final e in b.abilities.entries) e.key.code: e.value},
       ...encodeBuild(b.build),
+      'story': ?encodeStory(b.story),
     };
 
 Json encodePlay(PlayState p) => {
@@ -91,6 +94,7 @@ Character decodeCharacter(String id, Json data) {
           ? {Ast.str: isValidAbilityScore(strength) ? strength : defaultStrength}
           : {for (final a in Ast.values) a: score(a)},
       build: stored == 1 ? const CharacterBuild() : decodeBuild(base),
+      story: stored == 1 ? const {} : decodeStory(base['story']),
     ),
     play: PlayState(
       countCoinWeight: play['countCoinWeight'] == true,

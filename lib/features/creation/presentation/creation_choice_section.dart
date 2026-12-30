@@ -60,12 +60,15 @@ class CreationShortNotice extends StatelessWidget {
 
 /// Le voci di una scelta (senza titolo).
 class CreationChoiceOptions extends StatelessWidget {
-  const CreationChoiceOptions({super.key, required this.view, required this.choice, required this.onChange, this.columns});
+  const CreationChoiceOptions({super.key, required this.view, required this.choice, required this.onChange, this.columns, this.fixed = const []});
 
   final CreationView view;
   final CreationChoice choice;
   final DraftChange onChange;
   final int? columns;
+
+  /// Voci che si hanno sempre, mostrate per prime nella stessa griglia (il Comune).
+  final List<CreationOption> fixed;
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +93,7 @@ class CreationChoiceOptions extends StatelessWidget {
       CreationShortNotice(view: view, choice: choice),
       CreationChips(
         keyPrefix: creationKeyPrefix(choice.id),
-        options: options,
+        options: [...fixed, ...options],
         selected: picks,
         max: choice.count,
         columns: columns,

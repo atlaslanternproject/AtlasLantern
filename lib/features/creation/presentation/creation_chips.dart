@@ -2,7 +2,8 @@
 // 04_taverna: riquadri azzurri con la spunta). Il testo va a capo invece di tagliarsi (telefono
 // da 320 px con testo al 200%); [CreationOption.note] è la riga piccola sotto il nome: da dove
 // arriva già ("dal background") o un dato (la maestria di un'arma).
-// Una voce spenta si vede ma non si tocca; una già scelta si può sempre togliere.
+// Una voce spenta si vede ma non si tocca; una già scelta si può sempre togliere, tranne quelle
+// fisse ([CreationOption.fixed]: il Comune, che hanno tutti).
 import 'package:flutter/material.dart';
 import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_palette.dart';
@@ -12,12 +13,15 @@ import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
 
 class CreationOption {
-  const CreationOption(this.code, this.label, {this.note, this.enabled = true});
+  const CreationOption(this.code, this.label, {this.note, this.enabled = true, this.fixed = false});
 
   final String code;
   final String label;
   final String? note;
   final bool enabled;
+
+  /// Sempre segnata, non si toglie e non conta fra le scelte.
+  final bool fixed;
 }
 
 class CreationChips extends StatelessWidget {
@@ -52,8 +56,8 @@ class CreationChips extends StatelessWidget {
               child: _Chip(
                 key: Key('$keyPrefix-${o.code}'),
                 option: o,
-                selected: selected.contains(o.code),
-                onTap: o.enabled || selected.contains(o.code) ? () => _tap(o.code) : null,
+                selected: o.fixed || selected.contains(o.code),
+                onTap: !o.fixed && (o.enabled || selected.contains(o.code)) ? () => _tap(o.code) : null,
               ),
             ),
         ]);

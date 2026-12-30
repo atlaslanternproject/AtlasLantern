@@ -12,13 +12,13 @@ import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
-import '../../../core/widgets/feedback/coming_soon.dart';
 import '../../../core/widgets/layout/atlas_fixed_header_page.dart';
 import '../../../core/widgets/layout/atlas_page_inset.dart';
 import '../data/creation_draft_provider.dart';
 import '../data/creation_view_provider.dart';
 import '../domain/creation_steps.dart';
 import 'creation_buttons.dart';
+import 'creation_confirm.dart';
 import 'creation_draft_guard.dart';
 import 'creation_draft_note.dart';
 import 'creation_notice.dart';
@@ -33,10 +33,9 @@ class CreationPage extends ConsumerWidget {
     final l10n = context.l10n;
     final p = context.atlas;
     final view = ref.watch(creationViewProvider);
-    final step = CreationStep.values[view.draft.step.clamp(0, lastReadyStep.index)];
-    void open(CreationStep s) => s.index > lastReadyStep.index
-        ? showComingSoon(context, message: l10n.creationStepComing)
-        : ref.read(creationDraftProvider.notifier).update((d) => d.withStep(s.index));
+    final step = CreationStep.values[view.draft.step.clamp(0, CreationStep.values.length - 1)];
+    void open(CreationStep s) => ref.read(creationDraftProvider.notifier).update((d) => d.withStep(s.index));
+    final last = step == CreationStep.riepilogo;
     return CreationDraftGuard(
       child: AtlasFixedHeaderPage(
       title: l10n.creationTitle,
@@ -45,7 +44,6 @@ class CreationPage extends ConsumerWidget {
       body: Builder(builder: (context) {
         final inset = AtlasPageInset.of(context);
         return ListView(
-
           key: const Key('creation-list'),
           padding: EdgeInsets.fromLTRB(inset, 0, inset, AtlasSpacing.lg),
           children: [
@@ -54,16 +52,29 @@ class CreationPage extends ConsumerWidget {
             Text(l10n.creationStepName(step.name), style: AtlasText.pageTitle.copyWith(color: p.textPrimary).withTitleFont(context)),
             Text(l10n.creationStepHint(step.name), style: AtlasText.body.copyWith(color: p.textSecondary)),
             const SizedBox(height: AtlasSpacing.md),
-            CreationProblems(view: view, current: step, onOpen: open),
-            KeyedSubtree(key: ValueKey(step), child: creationStepBody(step, view, (f) => changeDraft(ref, f))),
+            // Nel Riepilogo gli avvisi stanno sotto l'elenco dei passi.
+            if (!last) CreationProblems(view: view, current: step, onOpen: open),
+            KeyedSubtree(
+              key: ValueKey(step),
+              child: creationStepBody(
+                step,
+                view,
+                change: (f) => changeDraft(ref, f),
+                write: (f) => ref.read(creationDraftProvider.notifier).updateLater(f),
+                open: open,
+              ),
+            ),
             const SizedBox(height: AtlasSpacing.md),
             const CreationDraftNote(),
             const SizedBox(height: AtlasSpacing.md),
-            CreationButtons(
-              onBack: step.index == 0 ? () => context.pop() : () => open(CreationStep.values[step.index - 1]),
-              nextLabel: l10n.creationNext,
-              onNext: view.done.contains(step) ? () => open(CreationStep.values[step.index + 1]) : null,
-            ),
+            if (last)
+              CreationConfirm(view: view, onBack: () => open(CreationStep.dettagli))
+            else
+              CreationButtons(
+                onBack: step.index == 0 ? () => context.pop() : () => open(CreationStep.values[step.index - 1]),
+                nextLabel: l10n.creationNext,
+                onNext: view.done.contains(step) ? () => open(CreationStep.values[step.index + 1]) : null,
+              ),
           ],
         );
       }),

@@ -2,6 +2,42 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.123.0",
+      "date": "2026-12-30",
+      "it": [
+        "Creazione del personaggio (in prova, solo in modalità sviluppatore): ora funzionano tutte e quattro le strade.",
+        "Personaggi pronti: dodici eroi di 1º livello, uno per classe, con \"Come si gioca, in tre mosse\" e i numeri calcolati dall'app. Ricevi sempre una copia, da giocare subito o da cambiare.",
+        "Personaggio casuale: Equilibrato, Tutto a caso o Una parte la scelgo io. Blocchi quello che ti piace e rigeneri il resto; nome e storia li scrivi tu.",
+        "Scheda veloce: tutti i passi in una pagina sola.",
+        "Lucien spiega \"Crea personaggio\" la prima volta che lo apri. Tre domande nuove nelle FAQ."
+      ],
+      "en": [
+        "Character creation (being tested, developer mode only): all four ways now work.",
+        "Ready characters: twelve level 1 heroes, one per class, with \"How to play it, in three moves\" and numbers worked out by the app. You always get a copy, to play right away or to change.",
+        "Random character: Balanced, Completely random or I choose a part. Lock what you like and reroll the rest; you write the name and the story.",
+        "Quick sheet: every step on a single page.",
+        "Lucien explains \"Create character\" the first time you open it. Three new questions in the FAQ."
+      ]
+    },
+    {
+      "version": "0.122.0",
+      "date": "2026-12-30",
+      "it": [
+        "Creazione guidata (in prova, solo in modalità sviluppatore): ci sono tutti e dieci i passi. Aspetto e Dettagli hanno le cornici della scheda; il Riepilogo dice cosa manca, con \"Vai\", e mostra PF, CA, Iniziativa e Velocità spiegati.",
+        "\"Conferma\" salva il personaggio una volta sola e apre la sua scheda. Se qualcosa va storto la bozza resta com'è, con il motivo.",
+        "Una competenza, una lingua o un incantesimo che hai già non si può scegliere due volte: l'app dice da dove arriva.",
+        "Le scelte del 1º livello di tutte le classi: Maestria, Padronanze, ordini di Chierico e Druido, suppliche del Warlock, strumenti e talenti.",
+        "I punteggi della scheda contano gli aumenti del background e dei talenti."
+      ],
+      "en": [
+        "Guided creation (being tested, developer mode only): all ten steps are here. Appearance and Details use the sheet frames; the Summary says what is missing, with \"Go\", and explains HP, AC, Initiative and Speed.",
+        "\"Confirm\" saves the character only once and opens its sheet. If something goes wrong the draft stays as it is, with the reason.",
+        "A proficiency, language or spell you already have can't be chosen twice: the app says where it comes from.",
+        "The level 1 choices of every class: Expertise, Weapon Mastery, Cleric and Druid orders, Warlock invocations, tools and feats.",
+        "The scores on the sheet count the increases from background and feats."
+      ]
+    },
+    {
       "version": "0.121.0",
       "date": "2026-12-30",
       "it": [

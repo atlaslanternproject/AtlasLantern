@@ -7406,7 +7406,7 @@ abstract class AppLocalizations {
   /// No description provided for @creationTryHint.
   ///
   /// In en, this message translates to:
-  /// **'Developer mode only: it doesn\'t save the character yet'**
+  /// **'Being tested, developer mode only'**
   String get creationTryHint;
 
   /// No description provided for @creationMethodLucien.
@@ -7472,7 +7472,7 @@ abstract class AppLocalizations {
   /// No description provided for @creationStepHint.
   ///
   /// In en, this message translates to:
-  /// **'{step, select, classe{Choose your character\'s class.} background{Choose what they did before adventuring.} specie{Choose your species.} lingue{You know Common and two more languages of your choice.} caratteristiche{Assign the numbers to the six abilities.} equipaggiamento{Choose your starting equipment.} incantesimi{Choose your cantrips and spells.} aspetto{What does your character look like? All optional: fill it in whenever you like.} dettagli{Only the name is needed. The rest is optional: fill it in whenever you like.} riepilogo{Check everything before confirming.} other{}}'**
+  /// **'{step, select, classe{Choose your character\'s class.} background{Choose what they did before adventuring.} specie{Choose your species.} lingue{You know Common and two more languages of your choice.} caratteristiche{Assign the numbers to the six abilities.} equipaggiamento{Choose your starting equipment.} incantesimi{Choose your cantrips and spells.} aspetto{As on the second page of the 2014 sheet.} dettagli{Name, personality and story.} riepilogo{Check everything before confirming.} other{}}'**
   String creationStepHint(String step);
 
   /// No description provided for @creationStepLabel.
@@ -7480,12 +7480,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Step {n}: {name}'**
   String creationStepLabel(int n, String name);
-
-  /// No description provided for @creationStepComing.
-  ///
-  /// In en, this message translates to:
-  /// **'Appearance, Details and Summary (which saves the character) come later.'**
-  String get creationStepComing;
 
   /// No description provided for @creationDraftNote.
   ///
@@ -8962,6 +8956,546 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What does it mean?'**
   String get creationSpellHelpButton;
+
+  /// No description provided for @creationCharsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{You reached the limit} =1{1 character left} other{{n} characters left}}'**
+  String creationCharsLeft(int n);
+
+  /// No description provided for @creationPortrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a portrait'**
+  String get creationPortrait;
+
+  /// No description provided for @creationSprite.
+  ///
+  /// In en, this message translates to:
+  /// **'Build the sprite from pieces'**
+  String get creationSprite;
+
+  /// No description provided for @creationSpriteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They are ready-made pieces you choose: no AI-generated images.'**
+  String get creationSpriteHint;
+
+  /// No description provided for @creationSoonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (coming soon)'**
+  String creationSoonLabel(String name);
+
+  /// No description provided for @creationNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'No name yet'**
+  String get creationNoName;
+
+  /// No description provided for @creationAllOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'All optional: fill it in whenever you like.'**
+  String get creationAllOptional;
+
+  /// No description provided for @creationOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get creationOptional;
+
+  /// No description provided for @creationNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Character name'**
+  String get creationNameLabel;
+
+  /// No description provided for @creationDetailsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: they add personality and don\'t change the numbers. You see them and, in a campaign, so does the DM.'**
+  String get creationDetailsNote;
+
+  /// No description provided for @creationStoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{field, select, age{Age} height{Height} weight{Weight} eyes{Eyes} skin{Skin} hair{Hair} appearance{Character appearance} personality{Personality traits} ideals{Ideals} bonds{Bonds} flaws{Flaws} backstory{Character backstory} allies{Allies and organizations} alignment{Alignment} other{{field}}}'**
+  String creationStoryLabel(String field);
+
+  /// No description provided for @creationClassLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {level}'**
+  String creationClassLevel(String name, int level);
+
+  /// No description provided for @creationAllSet.
+  ///
+  /// In en, this message translates to:
+  /// **'All set'**
+  String get creationAllSet;
+
+  /// No description provided for @creationToFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'To be completed'**
+  String get creationToFinish;
+
+  /// No description provided for @creationNoSpellsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'None at level 1'**
+  String get creationNoSpellsShort;
+
+  /// No description provided for @creationSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Character summary'**
+  String get creationSummaryTitle;
+
+  /// No description provided for @creationLooksAndDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance and details'**
+  String get creationLooksAndDetails;
+
+  /// No description provided for @creationConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get creationConfirm;
+
+  /// No description provided for @creationMissingWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'{what, select, classe{The class is missing} background{The background is missing} specie{The species is missing} increase{The background score increases are missing} scores{Some ability scores are missing} equipment{An equipment choice is missing} name{The character name is missing} other{A choice is missing}}'**
+  String creationMissingWhat(String what);
+
+  /// No description provided for @creationMissingChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, book{{n, plural, =1{One spell is missing from the spellbook} other{{n} spells are missing from the spellbook}}} prepared{{n, plural, =1{One prepared spell is missing} other{{n} prepared spells are missing}}} cantrips{{n, plural, =1{One cantrip is missing} other{{n} cantrips are missing}}} languages{{n, plural, =1{One language is missing} other{{n} languages are missing}}} classSkills{{n, plural, =1{One class skill is missing} other{{n} class skills are missing}}} other{To complete: {name}}}'**
+  String creationMissingChoice(String id, int n, String name);
+
+  /// No description provided for @creationMissingHave.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, other{You chose {have} of {need}}}'**
+  String creationMissingHave(String id, int have, int need);
+
+  /// No description provided for @creationNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, hp{HP} ac{AC} initiative{Init.} speed{Speed} other{{id}}}'**
+  String creationNumber(String id);
+
+  /// No description provided for @creationNumberName.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, hp{Hit Points} ac{Armor Class} initiative{Initiative} speed{Speed} other{{id}}}'**
+  String creationNumberName(String id);
+
+  /// No description provided for @creationWhyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this number?'**
+  String get creationWhyTitle;
+
+  /// No description provided for @creationWhyCase.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, in your case: {value}'**
+  String creationWhyCase(String name, String value);
+
+  /// No description provided for @creationWhyFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it comes from'**
+  String get creationWhyFrom;
+
+  /// No description provided for @creationWhyValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get creationWhyValue;
+
+  /// No description provided for @creationWhyAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {score}'**
+  String creationWhyAbility(String name, int score);
+
+  /// No description provided for @creationWhyProficiency.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficiency Bonus ({name})'**
+  String creationWhyProficiency(String name);
+
+  /// No description provided for @creationWhyHeavyArmor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: needs more Strength'**
+  String creationWhyHeavyArmor(String name);
+
+  /// No description provided for @creationWhyStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, hitDie{Highest Hit Die roll} base{Base without armor} other{{code}}}'**
+  String creationWhyStep(String code);
+
+  /// No description provided for @creationWhyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, hp{Your Hit Point maximum at level 1.} ac{With the armor and shield in your packs, if you wear them. It can change with spells, items or cover.} initiative{Added to the d20 when combat starts.} speed{How far you move on a turn. It can change with spells and conditions.} other{}}'**
+  String creationWhyNote(String id);
+
+  /// No description provided for @creationSaveProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason, select, account{You need an account to save the character: sign in or register, the draft stays here.} loading{I can\'t read your characters yet. Check your connection and try again soon: the draft stays here.} invalid{The character has something that can\'t be saved. Check the steps and try again: the draft stays here.} denied{The server didn\'t accept the character. Update the app or reload the page, then try again: the draft stays here.} other{I couldn\'t save the character. Try again soon: the draft stays here.}}'**
+  String creationSaveProblem(String reason);
+
+  /// No description provided for @characterFormBuilt.
+  ///
+  /// In en, this message translates to:
+  /// **'This character was made with the guided creation: scores and size come from your choices. For now you can change the name here.'**
+  String get characterFormBuilt;
+
+  /// No description provided for @creationHeroName.
+  ///
+  /// In en, this message translates to:
+  /// **'{species} {cls}'**
+  String creationHeroName(String species, String cls);
+
+  /// No description provided for @creationReplaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the draft?'**
+  String get creationReplaceTitle;
+
+  /// No description provided for @creationReplaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a draft in progress, and only one can be kept. If you continue, the old one is lost.'**
+  String get creationReplaceBody;
+
+  /// No description provided for @creationReplaceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get creationReplaceConfirm;
+
+  /// No description provided for @creationMethodResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume the draft you started'**
+  String get creationMethodResume;
+
+  /// No description provided for @creationRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard the draft and start over'**
+  String get creationRestart;
+
+  /// No description provided for @creationNameAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'What is their name?'**
+  String get creationNameAsk;
+
+  /// No description provided for @creationReadySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Twelve level 1 heroes, one for each class'**
+  String get creationReadySubtitle;
+
+  /// No description provided for @creationReadyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, all{All} easy{Easy} fight{Fighters} magic{Spellcasters} other{{id}}}'**
+  String creationReadyFilter(String id);
+
+  /// No description provided for @creationReadyDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, easy{Easy} medium{Medium} hard{Hard} other{{id}}}'**
+  String creationReadyDifficulty(String id);
+
+  /// No description provided for @creationReadyDifficultyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'difficulty: {level}'**
+  String creationReadyDifficultyLabel(String level);
+
+  /// No description provided for @creationReadyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, CLS001{Hits hard, takes hits even better} CLS002{Helps everyone and knows how to talk} CLS003{Heals and endures} CLS004{Speaks with nature} CLS005{The easiest to play} CLS006{Silent and precise} CLS007{Many spells, few HP} CLS008{Fast, fights bare-handed} CLS009{Protects and punishes} CLS010{Bow and exploration} CLS011{Magic that comes from within} CLS012{Few slots, plenty of character} other{}}'**
+  String creationReadyLine(String id);
+
+  /// No description provided for @creationReadyMove.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, CLS001_1{Rage before you strike} CLS001_2{Move in and strike with the greataxe} CLS001_3{Stay in front: you can take more hits than your companions} CLS002_1{Give Bardic Inspiration to a companion} CLS002_2{Use Dissonant Whispers against the most dangerous enemy} CLS002_3{If a companion falls, use Healing Word} CLS003_1{Open with Bless on those who attack the most} CLS003_2{Use Sacred Flame from afar, the mace up close} CLS003_3{Keep a slot for Cure Wounds} CLS004_1{Light up enemies with Faerie Fire: your companions hit them more easily} CLS004_2{Attack from afar with Produce Flame} CLS004_3{If they surround you, use Thunderwave} CLS005_1{Move in and strike with the greatsword} CLS005_2{When you are hurt, use Second Wind} CLS005_3{Stay close to those with few Hit Points} CLS006_1{Hide, then attack with the shortbow} CLS006_2{Hit an enemy already fighting a companion: you deal Sneak Attack} CLS006_3{If they reach you, move away and hide again} CLS007_1{At the start of the day cast Mage Armor on yourself} CLS007_2{Stay back and use Fire Bolt} CLS007_3{Use Sleep on a group of enemies, Shield if they hit you} CLS008_1{Attack with the spear, then with an Unarmed Strike} CLS008_2{Act early: Alert helps your Initiative} CLS008_3{Wear no armor: your defense comes from Dexterity and Wisdom} CLS009_1{Hold the front line with sword and shield} CLS009_2{Use Lay On Hands on those about to fall} CLS009_3{Against several close enemies use your Breath Weapon} CLS010_1{Mark an enemy with Hunter\'s Mark} CLS010_2{Shoot the longbow from afar} CLS010_3{Up close use the shortsword and scimitar} CLS011_1{Activate Innate Sorcery before your important spells} CLS011_2{Attack from afar with Sorcerous Burst} CLS011_3{If enemies are close and grouped, use Burning Hands} CLS012_1{Cast Mage Armor on yourself with your invocation} CLS012_2{Put Hex on the strongest enemy} CLS012_3{Blast it from afar with Eldritch Blast} other{}}'**
+  String creationReadyMove(String id);
+
+  /// No description provided for @creationReadyError.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t read the ready characters. Reload the page or restart the app; meanwhile you can use \"Guide me\".'**
+  String get creationReadyError;
+
+  /// No description provided for @creationReadyCopyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You get a copy'**
+  String get creationReadyCopyTitle;
+
+  /// No description provided for @creationReadyCopyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We prepare them by hand with the 2024 rules and check them one by one. You can change your copy as you like.'**
+  String get creationReadyCopyBody;
+
+  /// No description provided for @creationReadyLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 1, {background} background'**
+  String creationReadyLevel(String background);
+
+  /// No description provided for @creationMovesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to play it, in three moves'**
+  String get creationMovesTitle;
+
+  /// No description provided for @creationGearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What they carry'**
+  String get creationGearTitle;
+
+  /// No description provided for @creationMoveLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {numbers}'**
+  String creationMoveLine(String name, String numbers);
+
+  /// No description provided for @creationMoveHit.
+  ///
+  /// In en, this message translates to:
+  /// **'{bonus} to hit'**
+  String creationMoveHit(String bonus);
+
+  /// No description provided for @creationMoveDc.
+  ///
+  /// In en, this message translates to:
+  /// **'DC {dc} {ability}'**
+  String creationMoveDc(int dc, String ability);
+
+  /// No description provided for @creationMoveDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'{dice} damage'**
+  String creationMoveDamage(String dice);
+
+  /// No description provided for @creationMoveDamageType.
+  ///
+  /// In en, this message translates to:
+  /// **'{dice} {type} damage'**
+  String creationMoveDamageType(String dice, String type);
+
+  /// No description provided for @creationMoveHeal.
+  ///
+  /// In en, this message translates to:
+  /// **'heals {dice}'**
+  String creationMoveHeal(String dice);
+
+  /// No description provided for @creationReadyPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play right away'**
+  String get creationReadyPlay;
+
+  /// No description provided for @creationReadyLooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Change name and appearance'**
+  String get creationReadyLooks;
+
+  /// No description provided for @creationReadyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Change everything else'**
+  String get creationReadyAll;
+
+  /// No description provided for @creationReadyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This copy is yours: the original stays the same for everyone.'**
+  String get creationReadyNote;
+
+  /// No description provided for @creationRandomRules.
+  ///
+  /// In en, this message translates to:
+  /// **'First choose the rules of the game'**
+  String get creationRandomRules;
+
+  /// No description provided for @creationRandomResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock what you like, reroll the rest'**
+  String get creationRandomResult;
+
+  /// No description provided for @creationRandomMode.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, balanced{Balanced} wild{Completely random} choose{I choose a part} other{{id}}}'**
+  String creationRandomMode(String id);
+
+  /// No description provided for @creationRandomModeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, balanced{Recommended. Fate picks the class, then a fitting background, scores and equipment} wild{Any combination the rules allow, even the strangest} choose{You set class, species or background. Fate decides the rest} other{}}'**
+  String creationRandomModeHint(String id);
+
+  /// No description provided for @creationRandomFix.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, class{Class} species{Species} background{Background} other{{id}}}'**
+  String creationRandomFix(String id);
+
+  /// No description provided for @creationRandomFate.
+  ///
+  /// In en, this message translates to:
+  /// **'Fate decides'**
+  String get creationRandomFate;
+
+  /// No description provided for @creationRandomHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get creationRandomHow;
+
+  /// No description provided for @creationRandomHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, rules{Always follows the 2024 rules} scores{Scores from the Standard Array} gear{Equipment already chosen} story{It doesn\'t decide the story} other{}}'**
+  String creationRandomHowTitle(String id);
+
+  /// No description provided for @creationRandomHowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, rules{If two choices don\'t fit together, it rolls another} scores{15, 14, 13, 12, 10, 8. In Balanced the highest goes to the class ability} gear{The class and background packs} story{You write name, appearance, personality and bonds} other{}}'**
+  String creationRandomHowBody(String id);
+
+  /// No description provided for @creationRandomRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll the dice'**
+  String get creationRandomRoll;
+
+  /// No description provided for @creationRandomRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, classe{Class} specie{Species} background{Background} punteggi{Scores} abilita{Skills} other{{id}}}'**
+  String creationRandomRow(String id);
+
+  /// No description provided for @creationRandomLock.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Locked} other{Lock}}'**
+  String creationRandomLock(String state);
+
+  /// No description provided for @creationRandomMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} and {n} more'**
+  String creationRandomMore(String names, int n);
+
+  /// No description provided for @creationRandomLockNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Scores depend on the background and skills on class, species and background: locking them locks those too.'**
+  String get creationRandomLockNote;
+
+  /// No description provided for @creationRandomLucien.
+  ///
+  /// In en, this message translates to:
+  /// **'Chance has good taste, now and then.'**
+  String get creationRandomLucien;
+
+  /// No description provided for @creationRandomKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this character'**
+  String get creationRandomKeep;
+
+  /// No description provided for @creationRandomAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Reroll the rest'**
+  String get creationRandomAgain;
+
+  /// No description provided for @creationRandomNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Before saving you go through the Summary: there you write the name and can still change anything.'**
+  String get creationRandomNote;
+
+  /// No description provided for @creationGuide1.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Guide me\" is ten steps. Every choice is explained, and I tell you what is missing before you save.'**
+  String get creationGuide1;
+
+  /// No description provided for @creationGuide2.
+  ///
+  /// In en, this message translates to:
+  /// **'Already know the rules? Quick sheet. Want to try your luck? Random. In a hurry? Take a ready character.'**
+  String get creationGuide2;
+
+  /// No description provided for @creationGuide3.
+  ///
+  /// In en, this message translates to:
+  /// **'There is only one draft and it stays on this device. You can stop whenever you want and pick it up from here.'**
+  String get creationGuide3;
+
+  /// No description provided for @faqQ80.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I create a character?'**
+  String get faqQ80;
+
+  /// No description provided for @faqA80.
+  ///
+  /// In en, this message translates to:
+  /// **'Four ways, all with the same 2024 rules at level 1: \"Guide me\" in ten steps, \"Quick sheet\" on one page, \"Random character\" and \"Ready characters\". They all end with \"Confirm\", which saves the character and opens its sheet. Creation is still being tested: for now it opens from the Tavern only in developer mode, while \"New character\" opens the short form.'**
+  String get faqA80;
+
+  /// No description provided for @faqQ81.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the character draft kept?'**
+  String get faqQ81;
+
+  /// No description provided for @faqA81.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on the device you are using, saved by itself at every choice. It doesn\'t move to your other devices and is lost if you clear the browser or app data. There is only one: the app asks before replacing it. After \"Confirm\" the character is saved to your account and the draft disappears.'**
+  String get faqA81;
+
+  /// No description provided for @faqQ82.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is only the Standard Array available for scores?'**
+  String get faqQ82;
+
+  /// No description provided for @faqA82.
+  ///
+  /// In en, this message translates to:
+  /// **'For now the app only uses the Standard Array of the 2024 rules (15, 14, 13, 12, 10, 8): it\'s the same for everyone and there are no rolls or purchases to check. The background then adds +2 and +1, or +1 to three abilities. Rolling dice and Point Buy are in the rules, but not in the app yet.'**
+  String get faqA82;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

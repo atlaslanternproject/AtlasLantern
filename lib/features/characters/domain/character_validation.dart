@@ -8,6 +8,7 @@ import '../../../rules/rules.dart';
 import 'character.dart';
 import 'character_build_check.dart';
 import 'character_limits.dart';
+import 'character_story.dart';
 import 'item_ids.dart';
 import 'personal_item.dart';
 
@@ -29,6 +30,7 @@ List<String> validateCharacter(Character c) {
   // Schema 2 (26/12/2026): i 6 punteggi e la costruzione (character_build_check.dart).
   problems.addAll(abilityProblems(c.base.abilities));
   problems.addAll(buildProblems(c.base.build));
+  problems.addAll(storyProblems(c.base.story));
   if (c.play.items.length > maxInventoryItems) problems.add(problemTooManyItems);
   for (final v in c.play.purse.values) {
     if (v < 0 || v > maxCoinsPerType) problems.add(problemCoins);

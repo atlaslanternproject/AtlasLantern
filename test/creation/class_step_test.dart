@@ -74,10 +74,7 @@ void main() {
       await t.drag(find.byKey(const Key('creation-list')), const Offset(0, 5000));
       await t.pumpAndSettle();
       await tapKey(t, 'creation-step-10');
-      await t.ensureVisible(find.text('Ho capito'));
-      await t.pumpAndSettle();
-      await t.tap(find.text('Ho capito'));
-      await t.pumpAndSettle();
+      expect(find.byKey(const Key('creation-summary-classe')), findsOneWidget, reason: 'il Riepilogo si apre');
       expect(t.takeException(), isNull);
       await pumpCreation(t, _plain, size: const Size(1440, 1000), light: light);
       await tapKey(t, 'creation-class-CLS003');

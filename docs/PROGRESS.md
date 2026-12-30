@@ -2381,12 +2381,20 @@ Valutazione: le regole esistono come voci `rule` + file in `lib/rules/` → stes
 
 Prompt: `..\risorse\prompt_creazione_personaggio_100_2026-12-30.md` (parti 0–9 e Pubblicazioni). Sito ancora alla v0.121.0: niente è stato pubblicato.
 
-**Valutazione.** Esiste già: passi 1–7 della guidata, bozza, regole REG026–070. Si modifica quello che c'è: un punto unico (`creation_view.dart`) per scelte e doppioni, letto da tutti i passi. Tocca solo `lib/features/creation`, dati delle classi e tre regole nuove; test in `test/creation` e `test/rules`.
+**Parti 1–6 (v0.122.0)**
+- Valutazione: passi 1–7, bozza, salvataggio dei personaggi e regole REG026–070 esistono → si modificano. Moduli unici nuovi: `creation_view.dart` (scelte e doppioni), `creation_result.dart` (bozza → personaggio per tutte le strade), `creation_save.dart` (Conferma), `character_scores.dart` (punteggi finali). Tocca `lib/features/creation`, i personaggi (campo `story`, punteggi finali), i dati di classi e REG128, le regole Firestore (non pubblicate). Test in `test/creation`, `test/characters`, `test/rules`, `test/firestore_rules`.
+- Fatto 1–3: punto unico di scelte e doppioni, scelte del 1º livello dai dati, REG145–147 (da approvare), d12 delle lingue, schermate dei passi 1–7 rifatte sui disegni.
+- Fatto 4: campo `base.story` (14 campi fissi, limite unico 15240). Emulatore Firestore 182/182, Storage 17/17. Limite di 1000 espressioni, margine nel caso peggiore: creazione da circa 126 a 52, passaggio schema 1→2 circa 24, modifica di tutto circa 77.
+- Fatto 5–6: Aspetto, Dettagli, Riepilogo con i quattro numeri spiegati, mancanze con "Vai", Conferma (un solo salvataggio; la bozza si cancella solo quando il server accetta; senza rete aspetta). "Modifica personaggio" su un personaggio della guida cambia solo il nome.
+- Dubbi: DA-CONFERMARE 63–64.
 
-- Fatto: Parte 0.
-- Scritto, sotto-passo NON chiuso: Parti 1–2 (doppioni, scelte del 1º livello, REG145–147 da approvare, d12 delle lingue) e Parte 3 (schermate dei passi 1–7).
-- Test di creazione, compendio e regole superati (642), analisi pulita; il resto della serie NON è stato lanciato.
-- Manca per chiudere le Parti 1–3: tutta la serie dei test, foto accanto ai disegni, test 320 px delle righe chiuse, versione 0.122.0, Novità IT/EN, punto 63 in DA-CONFERMARE (doppione fra competenze fisse: nessuna regola nell'SRD 5.2.1; Ladro + Criminale, arnesi da scasso).
-- Da fare: Parti 4–9, Pubblicazioni, resoconto. I passi 8–10 dicono ancora "in arrivo" (`lastReadyStep` in `creation_steps.dart`).
-- Differenze dai disegni già note: niente panorama nei riquadri (nei disegni è un segnaposto); scheda breve dell'incantesimo sotto la riga toccata anche al computer.
-- File privati: nome delle opzioni di specie in `name: {it, en}`; competenze dei talenti come `{"code":"proficiencies","count":N,"kinds":["artisan"|"instrument"|"gaming"|"tool"|"skill"]}`.
+**Parti 7–8 e prove della 9 (v0.123.0)**
+- Valutazione: bozza, passi, Riepilogo e salvataggio esistono → riusati identici; estratti in moduli unici la cornice ornata (`creation_ornate_frame.dart`), l'elenco dell'equipaggiamento (`creation_equipment_list.dart`), la pagina (`creation_shell.dart`), la domanda prima di sostituire la bozza (`creation_replace.dart`) e il salvataggio con errore (`CreationSaving` in `creation_confirm.dart`). Tocca Taverna (interruttore), guide di Lucien, FAQ. Test: `ways_test`, `random_test`, `end_to_end_test`, `access_test`.
+- Fatto 7: Personaggi pronti (`assets/creation/ready.json`, dodici, numeri delle mosse calcolati in `creation_attacks.dart`), Personaggio casuale (REG145, 2.400 generati nei test), Scheda veloce.
+- Fatto 8: `FeatureFlags.guidedCreationForAll` **spento** (lo legge `creation_open_provider.dart`; un test controlla che resti spento), guida di Lucien della pagina "Crea personaggio", FAQ 80–82. Quando si accende: aggiornare la FAQ 80 (dice "in prova").
+- Fatto 9 (prove): 12 classi e casi scelti da bozza a rilettura, uscita dal gruppo, 320 px e 200%, Warlock chiaro e scuro, 48 px, tastiera, lettore. Corretto: i campi delle cornici erano alti 40 px.
+- Controlli: analisi pulita, 1296 test superati (7 saltati).
+
+**Da fare:** Pubblicazioni, resoconto; poi `..\risorse\prompt_tre_incantesimi_2026-12-30.md`.
+
+**Per i file privati:** nome delle opzioni di specie in `name: {it, en}`; competenze dei talenti come `{"code":"proficiencies","count":N,"kinds":["artisan"|"instrument"|"gaming"|"tool"|"skill"]}`.

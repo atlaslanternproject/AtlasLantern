@@ -5,16 +5,20 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:atlaslantern_flutter/app/app_routes.dart';
+import 'package:atlaslantern_flutter/app/character_routes.dart';
 import 'package:atlaslantern_flutter/compendium/data/compendium_repository.dart';
 import 'package:atlaslantern_flutter/compendium/data/pack_store.dart';
 import 'package:atlaslantern_flutter/compendium/providers/compendium_providers.dart';
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
+import 'package:atlaslantern_flutter/features/auth/providers/guest_provider.dart';
+import 'package:atlaslantern_flutter/features/characters/domain/character_listing.dart';
+import 'package:atlaslantern_flutter/features/characters/providers/character_providers.dart';
 import 'package:atlaslantern_flutter/features/creation/data/creation_view_provider.dart';
-import 'package:atlaslantern_flutter/features/creation/presentation/creation_page.dart';
 import 'package:atlaslantern_flutter/features/settings/data/account_preferences_sync.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -63,21 +67,26 @@ Future<CompendiumData> loadCompendium({bool member = false}) {
   return CompendiumRepository(loadAsset: (p) => File(p).readAsString(), store: store).load();
 }
 
-/// Apre "Ti guido io" come nell'app.
+/// Apre "Ti guido io" (o la strada [start]) come nell'app, con le rotte vere.
 Future<void> pumpCreation(WidgetTester t, CompendiumData data,
-    {Size size = const Size(412, 2400), double text = 1, bool light = false, Map<String, Object> prefs = const {}}) async {
+    {String start = AppRoutes.creationGuided, List<Override> overrides = const [], Size size = const Size(412, 2400), double text = 1, bool light = false, String? style, Map<String, Object> prefs = const {}}) async {
   SharedPreferences.setMockInitialValues(prefs);
   t.view.physicalSize = size;
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
-  final router = GoRouter(initialLocation: AppRoutes.creationGuided, routes: [
+  final router = GoRouter(initialLocation: start, routes: [
     GoRoute(path: '/', builder: (_, _) => const SizedBox()),
-    GoRoute(path: AppRoutes.creationGuided, builder: (_, _) => const CreationPage()),
+    GoRoute(path: AppRoutes.home, builder: (_, _) => const SizedBox()),
+    ...characterRoutes,
   ]);
   addTearDown(router.dispose);
   await t.pumpWidget(const SizedBox());
   await t.pumpWidget(ProviderScope(
     overrides: [
+      // Senza Firebase: chi non passa un "server finto" ha un account con l'elenco vuoto.
+      if (overrides.isEmpty) characterListProvider.overrideWith((ref) => Stream.value(CharacterListing.empty)),
+      isGuestProvider.overrideWithValue(false),
+      ...overrides,
       preferencesUidProvider.overrideWithValue('u1'),
       compendiumProvider.overrideWith((ref) async => data),
       // Nei test non c'è Firebase: chi guarda si sa appena il compendio è caricato.
@@ -85,7 +94,7 @@ Future<void> pumpCreation(WidgetTester t, CompendiumData data,
     ],
     child: MaterialApp.router(
       routerConfig: router,
-      theme: buildAppTheme(light: light),
+      theme: style == null ? buildAppTheme(light: light) : buildAppTheme(light: light, style: style),
       locale: const Locale('it'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,

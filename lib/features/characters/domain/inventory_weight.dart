@@ -7,6 +7,7 @@
 // Solo Dart puro.
 import '../../../rules/rules.dart';
 import 'character.dart';
+import 'character_scores.dart';
 import 'inventory_item.dart';
 import 'item_stats.dart';
 
@@ -42,7 +43,7 @@ double totalLoadLb(Character c, CatalogLookup lookup) {
 /// Avvisi dell'inventario: carico superato, contenitori troppo pieni, voci mancanti.
 List<RuleNotice> inventoryNotices(Character c, CatalogLookup lookup) {
   final notices = <RuleNotice>[];
-  final load = checkLoad(totalLoadLb(c, lookup), strength: c.base.strength, size: c.base.size);
+  final load = checkLoad(totalLoadLb(c, lookup), strength: finalStrength(c.base), size: c.base.size);
   if (load != null) notices.add(load);
   for (final e in c.play.items.entries) {
     final stats = statsOf(e.value, lookup);

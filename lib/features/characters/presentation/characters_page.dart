@@ -6,7 +6,8 @@
 // volta e con il "?" (guide_steps.dart). Componenti comuni: AtlasFixedHeaderPage,
 // AtlasPageList, AtlasSettingsCard, AtlasPrimaryButton.
 // Modalità sviluppatore (29/12/2026): "Creazione guidata (in prova)" apre i quattro modi di
-// creare (creation_method_page.dart); non salva ancora un personaggio (Riepilogo in arrivo).
+// creare (creation_method_page.dart). Con FeatureFlags.guidedCreationForAll li apre direttamente
+// "Nuovo personaggio", per tutti.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -26,6 +27,7 @@ import '../../../core/widgets/mascot/atlas_mascot.dart';
 import '../../../core/widgets/mascot/atlas_speech_bubble.dart';
 import '../../../core/widgets/mascot/lucien_mood.dart';
 import '../../../core/widgets/settings/atlas_settings_card.dart';
+import '../../creation/data/creation_open_provider.dart';
 import '../../mascot/presentation/guide/guide_steps.dart';
 import '../../settings/provider/dev_mode_provider.dart';
 import '../../mascot/presentation/guide/guide_target.dart';
@@ -48,6 +50,10 @@ class CharactersPage extends ConsumerWidget {
     final l10n = context.l10n;
     if (!listing.canCreate) {
       await showAtlasMessage(context, l10n.characterLimitReached(maxCharacters));
+      return;
+    }
+    if (ref.read(guidedCreationProvider)) {
+      context.push(AppRoutes.creation);
       return;
     }
     final base = await showCharacterForm(context);
@@ -78,7 +84,7 @@ class CharactersPage extends ConsumerWidget {
             onPressed: () => _create(context, ref, listing),
           ),
         ),
-        if (ref.watch(devModeProvider).enabled)
+        if (ref.watch(devModeProvider).enabled && !ref.watch(guidedCreationProvider))
           AtlasSettingsCard(
             key: const Key('character-guided'),
             icon: Icons.auto_stories_outlined,
