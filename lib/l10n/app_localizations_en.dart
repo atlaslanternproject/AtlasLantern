@@ -1937,9 +1937,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compAddToCharacter => 'Add to character';
 
   @override
-  String get compAddToCharacterSoon => 'Adding to a character will come with characters: the scribes are working on it.';
-
-  @override
   String get compPrevious => 'Previous entry';
 
   @override
@@ -2016,9 +2013,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeContinueNone => 'Nothing yet';
-
-  @override
-  String get homeCharactersSoon => 'The character sheet is coming soon: here you will see your active hero, with hit points and level.';
 
   @override
   String get devModeTurnOff => 'Turn off developer mode';
@@ -2180,7 +2174,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ25 => 'How do I use the Map?';
 
   @override
-  String get faqA25 => 'The Map is the main page. Each place opens a part of the app: the Tavern your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The same places are in the navigation bar. Tap the place or its name. At the top you find your portrait, the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Tower (Settings) > Appearance > \"Map as a list\".';
+  String get faqA25 => 'The Map is the main page. Each place opens a part of the app: the Tavern your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The same places are in the navigation bar. Tap the place or its name. At the top you find the active character (the last one opened): tap it to see Hit Points and AC, open the sheet or choose another. Next to it are the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Tower (Settings) > Appearance > \"Map as a list\".';
 
   @override
   String get faqQ26 => 'Why can some spells be found under another name too?';
@@ -6467,6 +6461,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'supplica': 'Invocation',
         'privilegio': 'Feature',
         'talento': 'Feat',
+        'aggiunto': 'Added by hand',
         'other': '',
       },
     );
@@ -6674,6 +6669,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'supplica': 'From an invocation',
         'privilegio': 'From a class feature',
         'talento': 'From a feat',
+        'aggiunto': 'Added by hand',
         'other': '',
       },
     );
@@ -6691,6 +6687,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'supplica': 'They follow the rule written in the invocation.',
         'privilegio': 'They follow the rule written in the feature.',
         'talento': 'For example Magic Initiate: once without a slot per Long Rest, or using slots.',
+        'aggiunto': 'You added it from the Library: it isn\'t on your class list. It counts towards the maximum.',
         'other': '',
       },
     );
@@ -7194,7 +7191,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get levelYourChoices => 'Your choices';
 
   @override
-  String get levelUndoHint => 'After confirming you can still undo from the next page. Once you go back to the sheet, the level stays.';
+  String get levelUndoHint => 'After confirming you can still undo: right away from the next page, or later from the sheet, with the gear > Edit, on this device.';
 
   @override
   String levelDoneTitle(int level) {
@@ -7240,7 +7237,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ86 => 'How do I level up my character?';
 
   @override
-  String get faqA86 => 'Open the sheet and tap the arrow at the top. In four steps the app lets you choose Hit Points (average or die), features, feats and new spells, then shows what changes before you confirm. If you made a mistake, tap \"Undo the level up\" on the final page: once you go back to the sheet it can no longer be undone. For now it works with a single class.';
+  String get faqA86 => 'Open the sheet and tap the arrow at the top. In four steps the app lets you choose Hit Points (average or die), features, feats and new spells, then shows what changes before you confirm. If you made a mistake, tap \"Undo the level up\" on the final page, or later gear > Edit > \"Undo the last level up\". For now it works with a single class.';
 
   @override
   String get portraitRemoveTitle => 'Remove the portrait?';
@@ -7266,4 +7263,172 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA87 => 'Yes: tap the portrait on the character sheet or in Edit, or your photo in Tower (Settings) > Profile. Zoom with two fingers, the mouse wheel or a double tap. To close, tap the X or outside the image.';
+
+  @override
+  String get libraryAddNoCharacters => 'To add an entry you need a character: create one in the Tavern (Characters).';
+
+  @override
+  String libraryPlace(String place) {
+    String _temp0 = intl.Intl.selectLogic(
+      place,
+      {
+        'cantrips': 'Cantrips',
+        'prepared': 'Prepared',
+        'book': 'Spellbook',
+        'feat': 'Feats',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String libraryAdded(String entry, String name, String place) {
+    String _temp0 = intl.Intl.selectLogic(
+      place,
+      {
+        'cantrips': 'among the cantrips',
+        'prepared': 'among the prepared spells',
+        'book': 'in the spellbook',
+        'feat': 'among the feats',
+        'other': '',
+      },
+    );
+    return '$entry: added to $name, $_temp0.';
+  }
+
+  @override
+  String libraryAlready(String name, String place) {
+    String _temp0 = intl.Intl.selectLogic(
+      place,
+      {
+        'cantrips': 'among the cantrips',
+        'prepared': 'among the prepared spells',
+        'book': 'in the spellbook',
+        'feat': 'among the feats',
+        'other': '',
+      },
+    );
+    return '$name already has it $_temp0.';
+  }
+
+  @override
+  String libraryWarning(String code, String cls, int n, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'level $max',
+      zero: 'cantrips only',
+    );
+    String _temp1 = intl.Intl.selectLogic(
+      code,
+      {
+        'noClass': 'This character has no saved class: the app can\'t check list, number and level.',
+        'noMagic': 'By the rules the $cls class doesn\'t cast spells.',
+        'offList': 'It isn\'t on the $cls spell list.',
+        'tooHigh': 'It\'s a level $n spell: the $cls class for now reaches $_temp0.',
+        'over': 'You would have $n: the $cls maximum at this level is $max.',
+        'notInBook': 'It isn\'t in the spellbook: usually you only prepare those written there.',
+        'prerequisite': 'The character doesn\'t meet the prerequisites written in the feat.',
+        'other': '',
+      },
+    );
+    return '$_temp1';
+  }
+
+  @override
+  String get libraryWarnFree => 'You can add it anyway: it\'s up to you and the DM.';
+
+  @override
+  String get libraryAddAnyway => 'Add anyway';
+
+  @override
+  String libraryFull(String name) {
+    return 'No room left: $name already has the highest number of entries the app can save. Remove one from the sheet and try again.';
+  }
+
+  @override
+  String libraryRemoveFrom(String place) {
+    String _temp0 = intl.Intl.selectLogic(
+      place,
+      {
+        'cantrips': 'Remove from cantrips',
+        'prepared': 'Remove from prepared',
+        'book': 'Remove from the spellbook',
+        'feat': 'Remove the feat',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String libraryRemoved(String entry, String name) {
+    return '$entry: removed from $name\'s sheet.';
+  }
+
+  @override
+  String get levelUndoLast => 'Undo the last level up';
+
+  @override
+  String levelUndoAsk(String name, int level) {
+    return '$name goes back to level $level. Here is what changes:';
+  }
+
+  @override
+  String get levelTableNow => 'Now';
+
+  @override
+  String get levelUndoOut => 'Going away:';
+
+  @override
+  String get levelUndoBack => 'Coming back:';
+
+  @override
+  String get levelUndoKeeps => 'Bag, coins, story, portrait and what you added after levelling up stay as they are.';
+
+  @override
+  String get levelUndoNotHere => 'The last level up can only be undone on the device where you did it and until you sign out: there is no copy here of how it was before.';
+
+  @override
+  String get homeProfileTitle => 'Your hero';
+
+  @override
+  String get homeOpenSheet => 'Open the sheet';
+
+  @override
+  String get homeChooseActive => 'Choose the active character';
+
+  @override
+  String get homeCreateFirst => 'You have no character yet: create one in the Tavern and you\'ll find it here, with hit points and level.';
+
+  @override
+  String get homeGoTavern => 'Go to the Tavern';
+
+  @override
+  String homeLevel(int n) {
+    return 'Level $n';
+  }
+
+  @override
+  String homeHp(int n) {
+    return 'HP $n';
+  }
+
+  @override
+  String levelUndoStay(int level) {
+    return 'Stay at level $level';
+  }
+
+  @override
+  String get faqQ88 => 'How do I add a spell or a feat to a character?';
+
+  @override
+  String get faqA88 => 'Open the entry in the Library and tap \"Add to character\": choose the character and, if needed, where to put it. The app warns you if it isn\'t on the class list, is too high level or goes over the number, but it\'s up to you and the DM. Feats with choices are taken when levelling up, so the button isn\'t there. To remove a spell, tap it in the sheet\'s Magic tab; an added feat is removed from the Features tab.';
+
+  @override
+  String get faqQ89 => 'Why can\'t I undo the last level up?';
+
+  @override
+  String get faqA89 => 'How the character was before levelling up is kept only on the device where you did it, until you sign out. On another phone or computer, or after another change to the class, the app can\'t go back without risking mistakes, so it doesn\'t offer it. Only the last level up can be undone, once.';
 }

@@ -23,7 +23,7 @@ const Duration entryFlip = Duration(milliseconds: 340);
 
 /// Apre la carta [index] di [entries] a schermo intero. [focus] (ricerca ovunque, 28/12/2026):
 /// parte del testo di una classe da aprire subito (class_text.dart), solo per quella carta.
-Future<void> openEntryViewer(BuildContext context, List<CompendiumEntry> entries, int index, {String? focus}) {
+Future<void> openEntryViewer(BuildContext context, List<CompendiumEntry> entries, int index, {String? focus, Widget Function(CompendiumEntry entry)? extra}) {
   final still = MediaQuery.disableAnimationsOf(context);
   return Navigator.of(context).push(
     PageRouteBuilder<void>(
@@ -32,7 +32,7 @@ Future<void> openEntryViewer(BuildContext context, List<CompendiumEntry> entries
       barrierDismissible: true,
       transitionDuration: still ? Duration.zero : entryFlip,
       reverseTransitionDuration: still ? Duration.zero : const Duration(milliseconds: 200),
-      pageBuilder: (_, _, _) => EntryViewer(entries: entries, initial: index, focus: focus),
+      pageBuilder: (_, _, _) => EntryViewer(entries: entries, initial: index, focus: focus, extra: extra),
       transitionsBuilder: (_, a, _, child) {
         final t = Curves.easeOutCubic.transform(a.value);
         return Opacity(
@@ -52,11 +52,14 @@ Future<void> openEntryViewer(BuildContext context, List<CompendiumEntry> entries
 }
 
 class EntryViewer extends ConsumerStatefulWidget {
-  const EntryViewer({super.key, required this.entries, required this.initial, this.focus});
+  const EntryViewer({super.key, required this.entries, required this.initial, this.focus, this.extra});
 
   final List<CompendiumEntry> entries;
   final int initial;
   final String? focus;
+
+  /// Pulsanti in più sotto la carta (es. "Togli" quando si apre dalla scheda).
+  final Widget Function(CompendiumEntry entry)? extra;
 
   @override
   ConsumerState<EntryViewer> createState() => _EntryViewerState();
@@ -101,6 +104,7 @@ class _EntryViewerState extends ConsumerState<EntryViewer> {
     pages: _pages,
     entries: widget.entries,
     index: _index,
+    extra: widget.extra,
     focus: (i) => i == widget.initial ? widget.focus : null,
     onPage: (i) {
       setState(() => _index = i);

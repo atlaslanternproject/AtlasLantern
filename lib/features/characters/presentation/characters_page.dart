@@ -139,6 +139,7 @@ class CharactersPage extends ConsumerWidget {
     return PageGuideGate(
       page: PageGuides.characters,
       child: AtlasFixedHeaderPage(
+        compactOnPhone: true, // così "Taverna · Personaggi" sta su una riga
         title: l10n.navPageTitle(l10n.navCharacters, l10n.navCharactersPage), // come la barra
         trailing: (context, width) => const PageGuideButton(page: PageGuides.characters),
         body: SaveIssueWatcher(child: body),

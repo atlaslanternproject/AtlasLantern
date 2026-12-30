@@ -1937,9 +1937,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get compAddToCharacter => 'Aggiungi al personaggio';
 
   @override
-  String get compAddToCharacterSoon => 'Aggiungere al personaggio arriverà con i personaggi: gli scribi ci stanno lavorando.';
-
-  @override
   String get compPrevious => 'Voce precedente';
 
   @override
@@ -2016,9 +2013,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get homeContinueNone => 'Ancora niente';
-
-  @override
-  String get homeCharactersSoon => 'La scheda del personaggio è in arrivo: qui vedrai il tuo eroe attivo, con i punti ferita e il livello.';
 
   @override
   String get devModeTurnOff => 'Spegni modalità sviluppatore';
@@ -2180,7 +2174,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ25 => 'Come si usa la Mappa?';
 
   @override
-  String get faqA25 => 'La Mappa è la pagina principale. Ogni luogo apre una parte dell\'app: la Taverna i personaggi, il Tavolo le campagne, la Biblioteca il compendio e la Torre le impostazioni. Gli stessi luoghi sono nella barra di navigazione. Tocca il luogo o il suo nome. In alto trovi il tuo ritratto, la prossima sessione e \"Continua\", che riapre l\'ultima pagina. Se preferisci un elenco, accendi Torre (Impostazioni) > Aspetto > \"Mappa a elenco\".';
+  String get faqA25 => 'La Mappa è la pagina principale. Ogni luogo apre una parte dell\'app: la Taverna i personaggi, il Tavolo le campagne, la Biblioteca il compendio e la Torre le impostazioni. Gli stessi luoghi sono nella barra di navigazione. Tocca il luogo o il suo nome. In alto trovi il personaggio attivo (l\'ultimo aperto): toccalo per vedere punti ferita e CA, aprire la scheda o sceglierne un altro. Accanto ci sono la prossima sessione e \"Continua\", che riapre l\'ultima pagina. Se preferisci un elenco, accendi Torre (Impostazioni) > Aspetto > \"Mappa a elenco\".';
 
   @override
   String get faqQ26 => 'Perché alcuni incantesimi si trovano anche con un altro nome?';
@@ -6477,6 +6471,7 @@ class AppLocalizationsIt extends AppLocalizations {
         'supplica': 'Supplica',
         'privilegio': 'Privilegio',
         'talento': 'Talento',
+        'aggiunto': 'Aggiunto a mano',
         'other': '',
       },
     );
@@ -6684,6 +6679,7 @@ class AppLocalizationsIt extends AppLocalizations {
         'supplica': 'Da una supplica',
         'privilegio': 'Da un privilegio della classe',
         'talento': 'Da un talento',
+        'aggiunto': 'Aggiunto a mano',
         'other': '',
       },
     );
@@ -6701,6 +6697,7 @@ class AppLocalizationsIt extends AppLocalizations {
         'supplica': 'Seguono la regola scritta nella supplica.',
         'privilegio': 'Seguono la regola scritta nel privilegio.',
         'talento': 'Per esempio Iniziato alla magia: una volta senza slot per riposo lungo, oppure con gli slot.',
+        'aggiunto': 'Lo hai aggiunto tu dalla Biblioteca: non è nella lista della tua classe. Conta nel massimo.',
         'other': '',
       },
     );
@@ -7204,7 +7201,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get levelYourChoices => 'Le tue scelte';
 
   @override
-  String get levelUndoHint => 'Dopo la conferma puoi ancora annullare dalla pagina seguente. Quando torni alla scheda, il livello resta.';
+  String get levelUndoHint => 'Dopo la conferma puoi ancora annullare: subito dalla pagina seguente, o più tardi dalla scheda, con l\'ingranaggio > Modifica, su questo dispositivo.';
 
   @override
   String levelDoneTitle(int level) {
@@ -7250,7 +7247,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ86 => 'Come faccio salire di livello il mio personaggio?';
 
   @override
-  String get faqA86 => 'Apri la sua scheda e tocca la freccia in alto. In quattro passi l\'app ti fa scegliere punti ferita (media o dado), privilegi, talenti e incantesimi nuovi, poi ti mostra cosa cambia prima della conferma. Se hai sbagliato, tocca \"Annulla la salita\" nella pagina finale: dopo il ritorno alla scheda non si può più annullare. Per ora funziona con una classe sola.';
+  String get faqA86 => 'Apri la sua scheda e tocca la freccia in alto. In quattro passi l\'app ti fa scegliere punti ferita (media o dado), privilegi, talenti e incantesimi nuovi, poi ti mostra cosa cambia prima della conferma. Se hai sbagliato, tocca \"Annulla la salita\" nella pagina finale, o più tardi ingranaggio > Modifica > \"Annulla l\'ultima salita di livello\". Per ora funziona con una classe sola.';
 
   @override
   String get portraitRemoveTitle => 'Togliere il ritratto?';
@@ -7276,4 +7273,172 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA87 => 'Sì: tocca il ritratto nella scheda del personaggio o in Modifica, oppure la tua foto in Torre (Impostazioni) > Profilo. Ingrandisci con due dita, con la rotella o con un doppio tocco. Per chiudere tocca la X o fuori dall\'immagine.';
+
+  @override
+  String get libraryAddNoCharacters => 'Per aggiungere una voce serve un personaggio: creane uno nella Taverna (Personaggi).';
+
+  @override
+  String libraryPlace(String place) {
+    String _temp0 = intl.Intl.selectLogic(
+      place,
+      {
+        'cantrips': 'Trucchetti',
+        'prepared': 'Preparati',
+        'book': 'Libro degli incantesimi',
+        'feat': 'Talenti',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String libraryAdded(String entry, String name, String place) {
+    String _temp0 = intl.Intl.selectLogic(
+      place,
+      {
+        'cantrips': 'fra i trucchetti',
+        'prepared': 'fra i preparati',
+        'book': 'nel libro degli incantesimi',
+        'feat': 'fra i talenti',
+        'other': '',
+      },
+    );
+    return '$entry: aggiunto a $name, $_temp0.';
+  }
+
+  @override
+  String libraryAlready(String name, String place) {
+    String _temp0 = intl.Intl.selectLogic(
+      place,
+      {
+        'cantrips': 'fra i trucchetti',
+        'prepared': 'fra gli incantesimi preparati',
+        'book': 'nel libro degli incantesimi',
+        'feat': 'fra i talenti',
+        'other': '',
+      },
+    );
+    return '$name ce l\'ha già $_temp0.';
+  }
+
+  @override
+  String libraryWarning(String code, String cls, int n, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'al $maxº',
+      zero: 'solo ai trucchetti',
+    );
+    String _temp1 = intl.Intl.selectLogic(
+      code,
+      {
+        'noClass': 'Questo personaggio non ha una classe salvata: l\'app non può controllare lista, numero e livello.',
+        'noMagic': 'Secondo le regole la classe $cls non lancia incantesimi.',
+        'offList': 'Non è nella lista degli incantesimi della classe $cls.',
+        'tooHigh': 'È di $nº livello: la classe $cls per ora arriva $_temp0.',
+        'over': 'Saresti a $n: il massimo della classe $cls a questo livello è $max.',
+        'notInBook': 'Non è nel libro degli incantesimi: di solito si preparano solo quelli scritti lì.',
+        'prerequisite': 'Il personaggio non ha i prerequisiti scritti nel talento.',
+        'other': '',
+      },
+    );
+    return '$_temp1';
+  }
+
+  @override
+  String get libraryWarnFree => 'Puoi aggiungerlo lo stesso: decidete tu e il DM.';
+
+  @override
+  String get libraryAddAnyway => 'Aggiungi lo stesso';
+
+  @override
+  String libraryFull(String name) {
+    return 'Non c\'è più posto: $name ha già il numero più alto di voci che l\'app può salvare. Togline una dalla scheda e riprova.';
+  }
+
+  @override
+  String libraryRemoveFrom(String place) {
+    String _temp0 = intl.Intl.selectLogic(
+      place,
+      {
+        'cantrips': 'Togli dai trucchetti',
+        'prepared': 'Togli dai preparati',
+        'book': 'Togli dal libro',
+        'feat': 'Togli il talento',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String libraryRemoved(String entry, String name) {
+    return '$entry: tolto dalla scheda di $name.';
+  }
+
+  @override
+  String get levelUndoLast => 'Annulla l\'ultima salita di livello';
+
+  @override
+  String levelUndoAsk(String name, int level) {
+    return '$name torna al $levelº livello. Ecco che cosa cambia:';
+  }
+
+  @override
+  String get levelTableNow => 'Adesso';
+
+  @override
+  String get levelUndoOut => 'Escono:';
+
+  @override
+  String get levelUndoBack => 'Tornano:';
+
+  @override
+  String get levelUndoKeeps => 'Borsa, monete, storia, ritratto e ciò che hai aggiunto dopo la salita restano come sono.';
+
+  @override
+  String get levelUndoNotHere => 'L\'ultima salita di livello si può annullare solo sul dispositivo dove l\'hai fatta e finché non esci dall\'account: qui non c\'è una copia di com\'era prima.';
+
+  @override
+  String get homeProfileTitle => 'Il tuo eroe';
+
+  @override
+  String get homeOpenSheet => 'Apri la scheda';
+
+  @override
+  String get homeChooseActive => 'Scegli il personaggio attivo';
+
+  @override
+  String get homeCreateFirst => 'Non hai ancora un personaggio: creane uno nella Taverna e lo troverai qui, con punti ferita e livello.';
+
+  @override
+  String get homeGoTavern => 'Vai alla Taverna';
+
+  @override
+  String homeLevel(int n) {
+    return 'Livello $n';
+  }
+
+  @override
+  String homeHp(int n) {
+    return 'PF $n';
+  }
+
+  @override
+  String levelUndoStay(int level) {
+    return 'Resta al $levelº livello';
+  }
+
+  @override
+  String get faqQ88 => 'Come aggiungo un incantesimo o un talento a un personaggio?';
+
+  @override
+  String get faqA88 => 'Apri la voce in Biblioteca e tocca \"Aggiungi al personaggio\": scegli il personaggio e, se serve, dove metterla. L\'app avvisa se non è nella lista della classe, se è di livello troppo alto o se superi il numero, ma decidete tu e il DM. I talenti con scelte da fare si prendono salendo di livello, quindi lì il pulsante non c\'è. Per togliere un incantesimo toccalo nella linguetta Magia della scheda; un talento aggiunto si toglie dalla linguetta Privilegi.';
+
+  @override
+  String get faqQ89 => 'Perché non posso annullare l\'ultima salita di livello?';
+
+  @override
+  String get faqA89 => 'Com\'era il personaggio prima della salita resta scritto solo sul dispositivo dove l\'hai fatta, finché non esci dall\'account. Su un altro telefono o computer, o dopo un\'altra modifica alla classe, l\'app non può tornare indietro senza rischiare errori, quindi non lo propone. Si annulla solo l\'ultima salita, una volta.';
 }

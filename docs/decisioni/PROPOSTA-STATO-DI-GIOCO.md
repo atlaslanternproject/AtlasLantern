@@ -1,5 +1,7 @@
 # PROPOSTA — Stato di gioco del personaggio (30/12/2026) — DA DECIDERE
 
+> **31/12/2026**: la parte B è sostituita da `PROPOSTA-UNICA-STATO-E-CLASSI.md` (un solo cambio delle regole, pronto anche per la multiclasse). La parte A resta valida.
+
 Solo una proposta: **nessun codice scritto, nessuna regola cambiata**. Spiega che cosa chiedono i disegni della scheda e oggi non si può salvare, come lo salverei e che effetto ha.
 Le regole di gioco citate vanno riverificate sul testo SRD 5.2 prima del codice, come sempre.
 

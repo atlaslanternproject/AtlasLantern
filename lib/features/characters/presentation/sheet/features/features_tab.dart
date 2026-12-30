@@ -18,9 +18,14 @@ import '../../../../creation/domain/creation_catalog.dart';
 import '../../../../creation/presentation/creation_names.dart';
 import '../../../domain/character.dart';
 import '../../../domain/character_scores.dart' show abilityMaxKey;
+import '../../../domain/library_add.dart';
 import '../../../domain/sheet/sheet_features.dart';
+import '../../../providers/character_actions.dart';
+import '../../../providers/character_providers.dart';
 import '../../../providers/sheet_providers.dart';
+import '../../add/undo_popup.dart';
 import '../sheet_card.dart';
+import '../sheet_edit.dart';
 import '../sheet_frame.dart';
 import 'feature_row.dart';
 import 'sheet_feature_row.dart';
@@ -50,7 +55,7 @@ class FeaturesTab extends ConsumerWidget {
       if (gone.isNotEmpty) AtlasErrorBox(key: const Key('features-gone'), message: l10n.sheetFeaturesGone(gone.toSet().join(', ')), info: true),
     ];
     final classes = [for (final g in sheetFeatureGroups(character.base, catalog)) ?_group(context, names, g)];
-    final rows = [..._species(context, names, catalog), ..._feats(context, names, catalog)];
+    final rows = [..._species(context, names, catalog), ..._feats(context, ref, names)];
     final origin = [if (rows.isNotEmpty) _titled(context, l10n.sheetSpeciesAndFeats, rows)];
     if (!SheetFrame.isWide(context) || origin.isEmpty || classes.isEmpty) return _column([...notes, ...classes, ...origin], gap: AtlasSpacing.sm);
     return _column([
@@ -114,8 +119,16 @@ class FeaturesTab extends ConsumerWidget {
     ];
   }
 
-  List<Widget> _feats(BuildContext context, CreationNames names, CreationCatalog catalog) {
-    final l10n = context.l10n;
+  void _removeFeat(BuildContext context, WidgetRef ref, int index, String name) {
+    final after = applyCharacterChange(ref, character, (c) => removeFeat(c, index));
+    if (after == null) return;
+    showDoneWithUndo(context, ref.read(characterActionsProvider),
+        message: context.l10n.libraryRemoved(name, character.base.name), before: character, after: after);
+  }
+
+  List<Widget> _feats(BuildContext context, WidgetRef ref, CreationNames names) {
+    final l10n = context.l10n, catalog = names.catalog;
+    final editable = ref.watch(characterListProvider).value?.canEdit(character.id) ?? false;
     String pick(String key, String code) => switch (key) {
           'spellList' => l10n.compClassName(code),
           'spellAbility' || 'abilities' => l10n.ruleAbilityName(code),
@@ -133,6 +146,7 @@ class FeaturesTab extends ConsumerWidget {
               preview: picks.isEmpty ? l10n.sheetFeatFrom(f.source.name) : picks,
               chosen: picks.isEmpty ? null : l10n.sheetChosen(picks),
               text: _text(e, names.lang),
+              onRemove: editable && f.source == FeatSource.other ? () => _removeFeat(context, ref, i, e.displayName(names.lang)) : null,
             );
           }(),
     ];

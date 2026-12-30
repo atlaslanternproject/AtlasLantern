@@ -87,7 +87,7 @@ void main() {
     expect(_ids(s, SpellState.cantrip), ['CAN900']);
     final twice = s.all.where((x) => x.id == 'SPL041').single;
     expect(twice.state, SpellState.always);
-    expect({for (final x in twice.sources) x.origin}, {SpellOrigin.classe, SpellOrigin.talento});
+    expect({for (final x in twice.sources) x.origin}, {SpellOrigin.aggiunto, SpellOrigin.talento}, reason: 'fuori dalla lista della classe');
   });
 
   test('CD, attacco e slot dal livello salvato', () {

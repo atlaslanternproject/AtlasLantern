@@ -2,7 +2,8 @@
 // - Oggetti: "Usa" (solo se l'oggetto ha un uso: Accendi per le luci → pop-up REG037;
 //   Usa / Usa una carica → arriva con l'inventario), "Aggiungi all'inventario" (da F5.5:
 //   pop-up add_to_inventory_popup.dart, personaggio + contenitore + quantità) e Preferito.
-// - Altre voci: "Aggiungi al personaggio" (in arrivo) e Preferito.
+// - Incantesimi e talenti senza scelte: "Aggiungi al personaggio" (31/12/2026,
+//   add_to_character_popup.dart); le altre voci hanno solo Preferito.
 // - Ospite (22/12/2026): "Aggiungi…" e Preferito chiedono l'accesso (sign_in_prompt.dart);
 //   sotto, la fonte della voce (SRD 5.2.1, CC-BY-4.0). "Usa" delle luci resta: non salva.
 // - Tutte (29/12/2026, Parte 8): "Confronta" con un'altra voce dello stesso tipo
@@ -20,6 +21,8 @@ import '../../../core/widgets/icons/atlas_icon.dart';
 import '../../domain/compendium_entry.dart';
 import '../../domain/item_price.dart';
 import '../../providers/compendium_choices_providers.dart';
+import '../../../features/characters/domain/library_add.dart';
+import '../../../features/characters/presentation/add/add_to_character_popup.dart';
 import '../../../features/characters/presentation/inventory/add_to_inventory_popup.dart';
 import '../../../features/auth/presentation/widgets/sign_in_prompt.dart';
 import '../../../features/auth/providers/guest_provider.dart';
@@ -39,9 +42,10 @@ class EntryViewerActions extends ConsumerWidget {
     final lang = Localizations.localeOf(context).languageCode;
     final favorite = ref.watch(shownFavoritesProvider).contains(entry.id);
     final item = isInventoryItem(entry);
+    final addable = item || canAddToCharacter(entry);
     final guest = ref.watch(isGuestProvider);
-    // Tiene pronto l'elenco dei personaggi per "Aggiungi all'inventario" (F5.5).
-    if (item && !guest) ref.watch(characterListProvider);
+    // Tiene pronto l'elenco dei personaggi per "Aggiungi…" (F5.5).
+    if (addable && !guest) ref.watch(characterListProvider);
     final use = item ? entry.data['use'] as String? : null;
     final tall = const Size.fromHeight(AtlasLayout.minTouchTarget);
     final outlined = OutlinedButton.styleFrom(
@@ -79,24 +83,26 @@ class EntryViewerActions extends ConsumerWidget {
         ],
         Row(
           children: [
-            Expanded(
-              child: FilledButton.icon(
-                key: const Key('viewer-add'),
-                onPressed: () => guest
-                    ? showSignInPrompt(context, item ? l10n.signInReasonInventory : l10n.signInReasonCharacter)
-                    : item
-                    ? showAddToInventory(context, ref, entry)
-                    : showComingSoon(context, message: l10n.compAddToCharacterSoon),
-                icon: Icon(item ? Icons.backpack_outlined : Icons.person_add_alt),
-                label: Text(item ? l10n.compItemAddInventory : l10n.compAddToCharacter),
-                style: FilledButton.styleFrom(
-                  minimumSize: tall,
-                  backgroundColor: p.primary,
-                  foregroundColor: p.onPrimary,
+            if (addable) ...[
+              Expanded(
+                child: FilledButton.icon(
+                  key: const Key('viewer-add'),
+                  onPressed: () => guest
+                      ? showSignInPrompt(context, item ? l10n.signInReasonInventory : l10n.signInReasonCharacter)
+                      : item
+                      ? showAddToInventory(context, ref, entry)
+                      : showAddToCharacter(context, ref, entry),
+                  icon: Icon(item ? Icons.backpack_outlined : Icons.person_add_alt),
+                  label: Text(item ? l10n.compItemAddInventory : l10n.compAddToCharacter),
+                  style: FilledButton.styleFrom(
+                    minimumSize: tall,
+                    backgroundColor: p.primary,
+                    foregroundColor: p.onPrimary,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: AtlasSpacing.sm),
+              const SizedBox(width: AtlasSpacing.sm),
+            ],
             Expanded(
               child: OutlinedButton.icon(
                 key: const Key('viewer-favorite'),

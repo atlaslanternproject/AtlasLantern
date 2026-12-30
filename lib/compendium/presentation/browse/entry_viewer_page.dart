@@ -29,6 +29,7 @@ class EntryViewerPage extends ConsumerWidget {
     required this.onPrev,
     required this.onNext,
     this.focus,
+    this.extra,
   });
 
   final PageController pages;
@@ -40,6 +41,9 @@ class EntryViewerPage extends ConsumerWidget {
 
   /// Parte del testo da aprire subito nella carta [i] (ricerca ovunque), null = nessuna.
   final String? Function(int i)? focus;
+
+  /// Pulsanti in più sotto la carta (es. "Togli" quando si apre dalla scheda).
+  final Widget Function(CompendiumEntry entry)? extra;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -98,7 +102,7 @@ class EntryViewerPage extends ConsumerWidget {
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.md),
-                  child: EntryViewerActions(entry: current),
+                  child: Column(children: [EntryViewerActions(entry: current), ?extra?.call(current)]),
                 ),
                 Padding(
                   padding: const EdgeInsets.all(AtlasSpacing.md),

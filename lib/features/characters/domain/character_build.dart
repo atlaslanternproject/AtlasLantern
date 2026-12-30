@@ -99,6 +99,20 @@ class CharacterBuild {
 
   /// Livello del personaggio (somma dei livelli di classe; 0 = nessuna classe).
   int get level => classes.fold(0, (n, c) => n + c.level);
+
+  /// Cambia solo classi, talenti e incantesimi: il resto non si tocca dopo la creazione.
+  CharacterBuild copyWith({List<ClassPick>? classes, List<FeatPick>? feats, SpellPicks? spells}) => CharacterBuild(
+        abilityMethod: abilityMethod,
+        species: species,
+        background: background,
+        languages: languages,
+        classes: classes ?? this.classes,
+        feats: feats ?? this.feats,
+        spells: spells ?? this.spells,
+        classEquipment: classEquipment,
+        backgroundEquipment: backgroundEquipment,
+        overrides: overrides,
+      );
 }
 
 /// Metodi ammessi per i punteggi.

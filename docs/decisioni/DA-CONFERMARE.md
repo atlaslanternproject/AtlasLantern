@@ -1067,3 +1067,10 @@ Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (
 4. **Privilegi contati nei numeri**: Movimento veloce, Girovago e Movimento senza armatura valgono con l'armatura usata per la CA mostrata. L'Aura di protezione è sommata ai propri tiri salvezza: non vale se si è incapacitati. Factotum si somma alle abilità senza competenza.
 5. **+4 del 20º livello** (Barbaro e Monaco, massimo 25): si applicano salendo al 20º.
 6. **Testi nuovi**: chiavi `level…` e `portrait…` in `lib/l10n/app_it.arb` e `app_en.arb`, FAQ 53, 57, 61, 83, 86.
+
+## 74. Aggiungi al personaggio, annullare l'ultima salita, personaggio attivo (31/12/2026, v0.131.0) — DA CONFERMARE
+1. **Talenti dalla Biblioteca**: solo quelli senza scelte (nell'SRD: Allerta, Attaccante selvaggio e i quattro stili di combattimento). Gli altri chiedono caratteristiche, incantesimi o competenze: si prendono salendo di livello. Per loro il pulsante non compare.
+2. **Fuori lista** = incantesimo aggiunto a mano: etichetta "Aggiunto a mano" e conta nel massimo. Se è un dono del DM che non deve contare, oggi non si può segnare: servirebbe un campo in più (da valutare con lo stato di gioco).
+3. **Limiti che l'app non supera**: 12 trucchetti, 40 preparati, 100 nel libro, i massimi delle regole Firestore. Oltre, lo dice e non salva.
+4. **Annulla l'ultima salita**: nel personaggio salvato non c'è com'era prima (quali incantesimi o opzioni sono usciti con una sostituzione). La copia sta sul dispositivo dove si è saliti, fino all'uscita dall'account: niente campi nuovi e regole invariate. Per farlo da ogni dispositivo servirebbe salvarla online.
+5. **Personaggio attivo**: l'ultimo aperto o scelto, ricordato sul dispositivo. All'inizio, il primo in ordine di nome.

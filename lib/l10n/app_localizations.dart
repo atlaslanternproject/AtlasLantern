@@ -3275,12 +3275,6 @@ abstract class AppLocalizations {
   /// **'Add to character'**
   String get compAddToCharacter;
 
-  /// No description provided for @compAddToCharacterSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Adding to a character will come with characters: the scribes are working on it.'**
-  String get compAddToCharacterSoon;
-
   /// No description provided for @compPrevious.
   ///
   /// In en, this message translates to:
@@ -3376,12 +3370,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing yet'**
   String get homeContinueNone;
-
-  /// No description provided for @homeCharactersSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'The character sheet is coming soon: here you will see your active hero, with hit points and level.'**
-  String get homeCharactersSoon;
 
   /// No description provided for @devModeTurnOff.
   ///
@@ -3704,7 +3692,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA25.
   ///
   /// In en, this message translates to:
-  /// **'The Map is the main page. Each place opens a part of the app: the Tavern your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The same places are in the navigation bar. Tap the place or its name. At the top you find your portrait, the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Tower (Settings) > Appearance > \"Map as a list\".'**
+  /// **'The Map is the main page. Each place opens a part of the app: the Tavern your characters, the Table your campaigns, the Library the compendium and the Tower the settings. The same places are in the navigation bar. Tap the place or its name. At the top you find the active character (the last one opened): tap it to see Hit Points and AC, open the sheet or choose another. Next to it are the next session and \"Continue\", which reopens the last page. If you prefer a list, turn on Tower (Settings) > Appearance > \"Map as a list\".'**
   String get faqA25;
 
   /// No description provided for @faqQ26.
@@ -9554,7 +9542,7 @@ abstract class AppLocalizations {
   /// No description provided for @sheetSpellOrigin.
   ///
   /// In en, this message translates to:
-  /// **'{origin, select, classe{Class} sottoclasse{Subclass} specie{Species} supplica{Invocation} privilegio{Feature} talento{Feat} other{}}'**
+  /// **'{origin, select, classe{Class} sottoclasse{Subclass} specie{Species} supplica{Invocation} privilegio{Feature} talento{Feat} aggiunto{Added by hand} other{}}'**
   String sheetSpellOrigin(String origin);
 
   /// No description provided for @sheetSpellLevel.
@@ -9746,13 +9734,13 @@ abstract class AppLocalizations {
   /// No description provided for @sheetMeaningOriginName.
   ///
   /// In en, this message translates to:
-  /// **'{origin, select, classe{From the class} sottoclasse{From the subclass} specie{From the species} supplica{From an invocation} privilegio{From a class feature} talento{From a feat} other{}}'**
+  /// **'{origin, select, classe{From the class} sottoclasse{From the subclass} specie{From the species} supplica{From an invocation} privilegio{From a class feature} talento{From a feat} aggiunto{Added by hand} other{}}'**
   String sheetMeaningOriginName(String origin);
 
   /// No description provided for @sheetMeaningOriginBody.
   ///
   /// In en, this message translates to:
-  /// **'{origin, select, classe{Chosen from your class list. They count towards the maximum.} sottoclasse{Granted by the subclass. Always prepared.} specie{Granted by species traits: the trait text tells how many times you can cast them without a slot.} supplica{They follow the rule written in the invocation.} privilegio{They follow the rule written in the feature.} talento{For example Magic Initiate: once without a slot per Long Rest, or using slots.} other{}}'**
+  /// **'{origin, select, classe{Chosen from your class list. They count towards the maximum.} sottoclasse{Granted by the subclass. Always prepared.} specie{Granted by species traits: the trait text tells how many times you can cast them without a slot.} supplica{They follow the rule written in the invocation.} privilegio{They follow the rule written in the feature.} talento{For example Magic Initiate: once without a slot per Long Rest, or using slots.} aggiunto{You added it from the Library: it isn\'t on your class list. It counts towards the maximum.} other{}}'**
   String sheetMeaningOriginBody(String origin);
 
   /// No description provided for @sheetMeaningNote.
@@ -10370,7 +10358,7 @@ abstract class AppLocalizations {
   /// No description provided for @levelUndoHint.
   ///
   /// In en, this message translates to:
-  /// **'After confirming you can still undo from the next page. Once you go back to the sheet, the level stays.'**
+  /// **'After confirming you can still undo: right away from the next page, or later from the sheet, with the gear > Edit, on this device.'**
   String get levelUndoHint;
 
   /// No description provided for @levelDoneTitle.
@@ -10424,7 +10412,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA86.
   ///
   /// In en, this message translates to:
-  /// **'Open the sheet and tap the arrow at the top. In four steps the app lets you choose Hit Points (average or die), features, feats and new spells, then shows what changes before you confirm. If you made a mistake, tap \"Undo the level up\" on the final page: once you go back to the sheet it can no longer be undone. For now it works with a single class.'**
+  /// **'Open the sheet and tap the arrow at the top. In four steps the app lets you choose Hit Points (average or die), features, feats and new spells, then shows what changes before you confirm. If you made a mistake, tap \"Undo the level up\" on the final page, or later gear > Edit > \"Undo the last level up\". For now it works with a single class.'**
   String get faqA86;
 
   /// No description provided for @portraitRemoveTitle.
@@ -10468,6 +10456,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yes: tap the portrait on the character sheet or in Edit, or your photo in Tower (Settings) > Profile. Zoom with two fingers, the mouse wheel or a double tap. To close, tap the X or outside the image.'**
   String get faqA87;
+
+  /// No description provided for @libraryAddNoCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'To add an entry you need a character: create one in the Tavern (Characters).'**
+  String get libraryAddNoCharacters;
+
+  /// No description provided for @libraryPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'{place, select, cantrips{Cantrips} prepared{Prepared} book{Spellbook} feat{Feats} other{}}'**
+  String libraryPlace(String place);
+
+  /// No description provided for @libraryAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{entry}: added to {name}, {place, select, cantrips{among the cantrips} prepared{among the prepared spells} book{in the spellbook} feat{among the feats} other{}}.'**
+  String libraryAdded(String entry, String name, String place);
+
+  /// No description provided for @libraryAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already has it {place, select, cantrips{among the cantrips} prepared{among the prepared spells} book{in the spellbook} feat{among the feats} other{}}.'**
+  String libraryAlready(String name, String place);
+
+  /// No description provided for @libraryWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, noClass{This character has no saved class: the app can\'t check list, number and level.} noMagic{By the rules the {cls} class doesn\'t cast spells.} offList{It isn\'t on the {cls} spell list.} tooHigh{It\'s a level {n} spell: the {cls} class for now reaches {max, plural, =0{cantrips only} other{level {max}}}.} over{You would have {n}: the {cls} maximum at this level is {max}.} notInBook{It isn\'t in the spellbook: usually you only prepare those written there.} prerequisite{The character doesn\'t meet the prerequisites written in the feat.} other{}}'**
+  String libraryWarning(String code, String cls, int n, int max);
+
+  /// No description provided for @libraryWarnFree.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add it anyway: it\'s up to you and the DM.'**
+  String get libraryWarnFree;
+
+  /// No description provided for @libraryAddAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Add anyway'**
+  String get libraryAddAnyway;
+
+  /// No description provided for @libraryFull.
+  ///
+  /// In en, this message translates to:
+  /// **'No room left: {name} already has the highest number of entries the app can save. Remove one from the sheet and try again.'**
+  String libraryFull(String name);
+
+  /// No description provided for @libraryRemoveFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{place, select, cantrips{Remove from cantrips} prepared{Remove from prepared} book{Remove from the spellbook} feat{Remove the feat} other{}}'**
+  String libraryRemoveFrom(String place);
+
+  /// No description provided for @libraryRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{entry}: removed from {name}\'s sheet.'**
+  String libraryRemoved(String entry, String name);
+
+  /// No description provided for @levelUndoLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo the last level up'**
+  String get levelUndoLast;
+
+  /// No description provided for @levelUndoAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} goes back to level {level}. Here is what changes:'**
+  String levelUndoAsk(String name, int level);
+
+  /// No description provided for @levelTableNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get levelTableNow;
+
+  /// No description provided for @levelUndoOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Going away:'**
+  String get levelUndoOut;
+
+  /// No description provided for @levelUndoBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming back:'**
+  String get levelUndoBack;
+
+  /// No description provided for @levelUndoKeeps.
+  ///
+  /// In en, this message translates to:
+  /// **'Bag, coins, story, portrait and what you added after levelling up stay as they are.'**
+  String get levelUndoKeeps;
+
+  /// No description provided for @levelUndoNotHere.
+  ///
+  /// In en, this message translates to:
+  /// **'The last level up can only be undone on the device where you did it and until you sign out: there is no copy here of how it was before.'**
+  String get levelUndoNotHere;
+
+  /// No description provided for @homeProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hero'**
+  String get homeProfileTitle;
+
+  /// No description provided for @homeOpenSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the sheet'**
+  String get homeOpenSheet;
+
+  /// No description provided for @homeChooseActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the active character'**
+  String get homeChooseActive;
+
+  /// No description provided for @homeCreateFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no character yet: create one in the Tavern and you\'ll find it here, with hit points and level.'**
+  String get homeCreateFirst;
+
+  /// No description provided for @homeGoTavern.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the Tavern'**
+  String get homeGoTavern;
+
+  /// No description provided for @homeLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {n}'**
+  String homeLevel(int n);
+
+  /// No description provided for @homeHp.
+  ///
+  /// In en, this message translates to:
+  /// **'HP {n}'**
+  String homeHp(int n);
+
+  /// No description provided for @levelUndoStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay at level {level}'**
+  String levelUndoStay(int level);
+
+  /// No description provided for @faqQ88.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I add a spell or a feat to a character?'**
+  String get faqQ88;
+
+  /// No description provided for @faqA88.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the entry in the Library and tap \"Add to character\": choose the character and, if needed, where to put it. The app warns you if it isn\'t on the class list, is too high level or goes over the number, but it\'s up to you and the DM. Feats with choices are taken when levelling up, so the button isn\'t there. To remove a spell, tap it in the sheet\'s Magic tab; an added feat is removed from the Features tab.'**
+  String get faqA88;
+
+  /// No description provided for @faqQ89.
+  ///
+  /// In en, this message translates to:
+  /// **'Why can\'t I undo the last level up?'**
+  String get faqQ89;
+
+  /// No description provided for @faqA89.
+  ///
+  /// In en, this message translates to:
+  /// **'How the character was before levelling up is kept only on the device where you did it, until you sign out. On another phone or computer, or after another change to the class, the app can\'t go back without risking mistakes, so it doesn\'t offer it. Only the last level up can be undone, once.'**
+  String get faqA89;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

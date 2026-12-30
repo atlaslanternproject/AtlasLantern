@@ -19,31 +19,20 @@ import '../../../../core/widgets/inputs/atlas_number_popup.dart';
 import '../../../../core/widgets/inputs/atlas_number_stepper.dart';
 import '../../domain/character.dart';
 import '../../domain/character_limits.dart';
-import '../../domain/character_listing.dart';
 import '../../domain/inventory_actions.dart';
 import '../../domain/inventory_tree.dart';
 import '../../domain/item_stats.dart';
 import '../../domain/pack_actions.dart';
 import '../../providers/character_providers.dart';
 import '../../providers/last_character_provider.dart';
+import '../add/editable_characters.dart';
 import '../sheet/sheet_edit.dart';
 import 'item_label.dart';
 
 Future<void> showAddToInventory(BuildContext context, WidgetRef ref, CompendiumEntry entry) async {
   final l10n = context.l10n;
-  // Aspetta l'elenco se nessuna pagina l'ha ancora letto (es. Taverna mai aperta).
-  CharacterListing? listing;
-  try {
-    listing = ref.read(characterListProvider).value ??
-        await ref.read(characterListProvider.future).timeout(const Duration(seconds: 5));
-  } catch (_) {
-    listing = null;
-  }
+  final editable = await editableCharacters(ref);
   if (!context.mounted) return;
-  final editable = [
-    for (final c in listing?.characters ?? const <Character>[])
-      if (listing!.canEdit(c.id)) c,
-  ];
   if (editable.isEmpty) {
     await showAtlasMessage(context, l10n.inventoryNoCharacters);
     return;
@@ -63,15 +52,10 @@ class _AddPopup extends ConsumerStatefulWidget {
 }
 
 class _AddPopupState extends ConsumerState<_AddPopup> {
-  late String _characterId = _initialCharacter();
+  late String _characterId = proposedCharacter(ref, widget.characters);
   String? _containerId;
   late int _quantity = (widget.entry.data['quantity'] as num?)?.toInt().clamp(1, maxItemQuantity) ?? 1;
   bool _full = false;
-
-  String _initialCharacter() {
-    final last = ref.read(lastCharacterProvider);
-    return widget.characters.any((c) => c.id == last) ? last! : widget.characters.first.id;
-  }
 
   Character get _character => widget.characters.firstWhere((c) => c.id == _characterId);
 

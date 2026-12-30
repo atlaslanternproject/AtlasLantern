@@ -9,19 +9,6 @@ import '../character_scores.dart';
 import 'level_up_slots.dart';
 import 'level_up_view.dart';
 
-CharacterBuild _with(CharacterBuild b, {required List<ClassPick> classes, List<FeatPick>? feats, SpellPicks? spells}) => CharacterBuild(
-      abilityMethod: b.abilityMethod,
-      species: b.species,
-      background: b.background,
-      languages: b.languages,
-      classes: classes,
-      feats: feats ?? b.feats,
-      spells: spells ?? b.spells,
-      classEquipment: b.classEquipment,
-      backgroundEquipment: b.backgroundEquipment,
-      overrides: b.overrides,
-    );
-
 List<ClassPick> _classes(LevelUpView v, {required Map<String, List<String>> choices, List<int>? hp}) => [
       for (final (i, c) in v.base.build.classes.indexed)
         i != v.index ? c : ClassPick(c.id, level: v.level, subclass: v.subclassId, skills: c.skills, hp: hp ?? c.hp, choices: choices),
@@ -52,7 +39,7 @@ SpellPicks _keptSpells(LevelUpView v) => SpellPicks(
 
 /// Il personaggio salito SENZA le scelte nuove (serve a sapere che cosa ha già).
 CharacterBase risenBase(LevelUpView v) =>
-    v.base.copyWith(build: _with(v.base.build, classes: _classes(v, choices: _keptChoices(v)), feats: _keptFeats(v), spells: _keptSpells(v)));
+    v.base.copyWith(build: v.base.build.copyWith(classes: _classes(v, choices: _keptChoices(v)), feats: _keptFeats(v), spells: _keptSpells(v)));
 
 /// Il personaggio salito con tutte le scelte; [die] = risultato del Dado Vita (null = valore fisso).
 CharacterBase result(LevelUpView v, {int? die}) {
@@ -97,8 +84,7 @@ CharacterBase result(LevelUpView v, {int? die}) {
   }
   final fixed = data == null ? 1 : fixedHitPointsPerLevel(data.hitDie);
   return v.base.copyWith(
-    build: _with(
-      b,
+    build: b.copyWith(
       classes: _classes(v, choices: {for (final e in choices.entries) if (e.value.isNotEmpty) e.key: e.value}, hp: [
         ...v.pick.hp.take(v.level - 1),
         // Livelli di prima senza valore salvato: quello fisso, che la scheda usava già.

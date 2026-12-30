@@ -11,14 +11,11 @@ import '../../../creation/domain/creation_grants.dart';
 import '../../../creation/domain/creation_view.dart';
 import '../character.dart';
 import '../character_scores.dart';
+import '../class_spell_lists.dart';
 import 'level_up_choices.dart';
 import 'level_up_owned.dart';
 import 'level_up_result.dart';
 import 'level_up_slots.dart';
-
-/// Segreti magici del Bardo (SRD 5.2.1 p. 33): i preparati anche da queste liste.
-const String _magicalSecrets = 'magicalSecrets';
-const List<String> _secretLists = ['cleric', 'druid', 'wizard'];
 
 const int maxLevelOfCharacter = 20;
 
@@ -74,8 +71,7 @@ class LevelUpView extends CreationView {
   List<String> classSpells(int? only) {
     final data = classData, e = cls;
     if (data == null || e == null) return const [];
-    final secrets = only == null && classFeaturesUpTo(data, level).any((f) => f.code == _magicalSecrets);
-    final lists = [classSpellListCode(e.slug), if (secrets) ..._secretLists];
+    final lists = spellListsOf(data, e, level, cantrips: only != null);
     return {
       for (final l in only != null ? [only] : [for (var l = highestSpellLevel(data, level); l >= 1; l--) l])
         for (final list in lists) ...catalog.spells(l, list: list),

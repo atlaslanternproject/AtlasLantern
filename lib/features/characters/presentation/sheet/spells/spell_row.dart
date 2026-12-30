@@ -11,17 +11,21 @@ import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/theme/atlas_typography.dart';
 import '../../../../../core/widgets/icons/spell_icon.dart';
 import '../../../domain/sheet/sheet_spells.dart';
+import '../../add/remove_spell_button.dart';
 import 'spell_labels.dart';
 import 'spell_origin_chip.dart';
 
 class SpellRow extends StatelessWidget {
-  const SpellRow({super.key, required this.spell, required this.group, required this.labels});
+  const SpellRow({super.key, required this.spell, required this.group, required this.labels, required this.characterId});
 
   final SheetSpell spell;
 
   /// Incantesimi dello stesso gruppo: nella carta si scorre fra questi.
   final List<SheetSpell> group;
   final SpellLabels labels;
+
+  /// Per "Togli" sotto la carta (remove_spell_button.dart).
+  final String characterId;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +39,7 @@ class SpellRow extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         key: Key('sheet-spell-${spell.id}'),
-        onTap: e == null ? null : () => openEntryViewer(context, entries, entries.indexOf(e)),
+        onTap: e == null ? null : () => openEntryViewer(context, entries, entries.indexOf(e), extra: (e) => RemoveSpellButton(characterId: characterId, entry: e)),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget),
           child: Padding(

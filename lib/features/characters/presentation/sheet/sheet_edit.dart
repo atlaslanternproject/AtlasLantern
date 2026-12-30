@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/character.dart';
 import '../../providers/character_actions.dart';
 import '../character_form_popup.dart';
+import '../level_up/level_undo_section.dart';
 import '../portrait/portrait_editor.dart';
 
 Character? applyCharacterChange(WidgetRef ref, Character c, Character Function(Character) change) {
@@ -24,6 +25,6 @@ Character? applyCharacterChange(WidgetRef ref, Character c, Character Function(C
 }
 
 Future<void> editCharacterBase(BuildContext context, WidgetRef ref, Character c) async {
-  final base = await showCharacterForm(context, initial: c.base, portrait: PortraitEditor(character: c));
+  final base = await showCharacterForm(context, initial: c.base, portrait: PortraitEditor(character: c), extra: LevelUndoSection(characterId: c.id));
   if (base != null) applyCharacterChange(ref, c, (c) => c.copyWith(base: base));
 }

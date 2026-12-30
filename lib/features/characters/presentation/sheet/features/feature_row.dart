@@ -14,7 +14,7 @@ import '../../../../../core/theme/atlas_typography.dart';
 import '../../../../../core/widgets/cards/atlas_fold_row.dart';
 
 class FeatureRow extends StatelessWidget {
-  const FeatureRow({super.key, required this.entry, required this.title, required this.preview, required this.text, this.parts = const [], this.chosen});
+  const FeatureRow({super.key, required this.entry, required this.title, required this.preview, required this.text, this.parts = const [], this.chosen, this.onRemove});
 
   final CompendiumEntry entry;
   final String title;
@@ -26,6 +26,9 @@ class FeatureRow extends StatelessWidget {
 
   /// "Scelto: …", ripetuto dentro perché da aperta l'anteprima sparisce.
   final String? chosen;
+
+  /// "Togli il talento": solo per quelli aggiunti a mano dalla Biblioteca (null = niente pulsante).
+  final VoidCallback? onRemove;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +52,10 @@ class FeatureRow extends StatelessWidget {
           ],
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: TextButton(onPressed: () => openEntryViewer(context, [entry], 0), child: Text(context.l10n.inventoryOpenLibrary)),
+            child: Wrap(children: [
+              TextButton(onPressed: () => openEntryViewer(context, [entry], 0), child: Text(context.l10n.inventoryOpenLibrary)),
+              if (onRemove != null) TextButton(key: const Key('feat-remove'), onPressed: onRemove, child: Text(context.l10n.libraryRemoveFrom('feat'))),
+            ]),
           ),
         ]),
       ),

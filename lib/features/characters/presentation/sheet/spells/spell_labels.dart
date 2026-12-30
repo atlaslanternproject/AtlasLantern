@@ -33,6 +33,7 @@ class SpellLabels {
         SpellOrigin.classe => p.primary,
         SpellOrigin.sottoclasse => p.gold,
         SpellOrigin.specie => p.error,
+        SpellOrigin.aggiunto => p.textSecondary,
         SpellOrigin.supplica || SpellOrigin.privilegio || SpellOrigin.talento => p.success,
       });
 

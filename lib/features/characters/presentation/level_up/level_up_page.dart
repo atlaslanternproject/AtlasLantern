@@ -23,9 +23,11 @@ import '../../../creation/domain/creation_draft.dart';
 import '../../../creation/presentation/creation_buttons.dart';
 import '../../../creation/presentation/creation_names.dart';
 import '../../../creation/presentation/creation_theme.dart';
+import '../../data/last_level_store.dart';
 import '../../domain/character.dart';
 import '../../domain/character_validation.dart';
 import '../../domain/level_up/level_up_result.dart';
+import '../../domain/level_up/level_up_undo.dart';
 import '../../domain/level_up/level_up_view.dart';
 import '../../providers/character_actions.dart';
 import '../../providers/character_providers.dart';
@@ -83,6 +85,8 @@ class _LevelUpPageState extends ConsumerState<LevelUpPage> {
   void _confirm(LevelUpView v, Character c) {
     final after = _after(v, c);
     ref.read(characterActionsProvider).update(c, after);
+    // Per annullare anche più tardi, da Modifica (level_undo_section.dart).
+    ref.read(lastLevelsProvider.notifier).put(c.id, LevelUndo(c.base.build, after.base.build)).ignore();
     setState(() => _done = (c, after));
   }
 
@@ -90,6 +94,7 @@ class _LevelUpPageState extends ConsumerState<LevelUpPage> {
     final l10n = context.l10n;
     final (before, after) = _done!;
     final complete = ref.read(characterActionsProvider).undo(before, after);
+    ref.read(lastLevelsProvider.notifier).put(before.id, null).ignore();
     await showAtlasMessage(context, complete ? l10n.levelUndone : l10n.characterUndoPartial);
     if (mounted) _leave();
   }

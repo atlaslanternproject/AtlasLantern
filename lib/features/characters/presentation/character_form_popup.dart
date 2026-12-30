@@ -19,16 +19,19 @@ import '../domain/character.dart';
 import '../domain/character_limits.dart';
 import 'character_labels.dart';
 
-Future<CharacterBase?> showCharacterForm(BuildContext context, {CharacterBase? initial, Widget? portrait}) =>
-    showAtlasPopup<CharacterBase>(context, (_) => _CharacterForm(initial: initial, portrait: portrait));
+Future<CharacterBase?> showCharacterForm(BuildContext context, {CharacterBase? initial, Widget? portrait, Widget? extra}) =>
+    showAtlasPopup<CharacterBase>(context, (_) => _CharacterForm(initial: initial, portrait: portrait, extra: extra));
 
 class _CharacterForm extends StatefulWidget {
-  const _CharacterForm({this.initial, this.portrait});
+  const _CharacterForm({this.initial, this.portrait, this.extra});
 
   final CharacterBase? initial;
 
   /// Anteprima e pulsanti del ritratto (portrait_editor.dart); null = un personaggio nuovo.
   final Widget? portrait;
+
+  /// In fondo, dopo i campi ("Annulla l'ultima salita", level_undo_section.dart).
+  final Widget? extra;
 
   @override
   State<_CharacterForm> createState() => _CharacterFormState();
@@ -129,6 +132,7 @@ class _CharacterFormState extends State<_CharacterForm> {
               ],
             ),
           ],
+          ?widget.extra,
         ],
       ),
       actions: [

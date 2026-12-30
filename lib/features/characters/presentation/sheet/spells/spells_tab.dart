@@ -115,7 +115,7 @@ class _SpellsTabState extends ConsumerState<SpellsTab> {
   List<Widget> _lists(SpellLabels labels, SheetSpells spells, SpellOrigin? only, bool wide) {
     final l10n = labels.l10n;
     List<SheetSpell> pick(Iterable<SheetSpell> l) => labels.sorted(l.where((s) => only == null || s.sources.any((x) => x.origin == only)));
-    List<Widget> rows(List<SheetSpell> l) => [for (final s in l) SpellRow(spell: s, group: l, labels: labels)];
+    List<Widget> rows(List<SheetSpell> l) => [for (final s in l) SpellRow(spell: s, group: l, labels: labels, characterId: widget.character.id)];
     Widget title(String text, int n) => Padding(
           padding: const EdgeInsets.only(top: AtlasSpacing.sm),
           child: Semantics(header: true, child: Text('$text ($n)', style: AtlasText.optionTitle.copyWith(color: labels.p.textPrimary))),

@@ -3,6 +3,7 @@
 // - scelti nella classe: build.spells (trucchetti, preparati, libro);
 // - sempre preparati: privilegi e opzioni della classe (data.grants), sottoclasse (data.spells e
 //   spellOptions), specie (REG061), talenti (scelte del talento);
+// - fuori lista: aggiunti a mano dalla Biblioteca (build.spells, come quelli della classe);
 // - incantesimi scelti con un'opzione (es. Patto del tomo): scelte della classe.
 // Tutto dipende dal LIVELLO salvato, mai dal 1° livello fisso. Un incantesimo che arriva da più
 // parti è una riga sola con più provenienze. Una voce che non è più visibile in Biblioteca resta
@@ -12,12 +13,13 @@ import '../../../../compendium/domain/compendium_entry.dart';
 import '../../../../rules/rules.dart';
 import '../../../creation/domain/creation_catalog.dart';
 import '../character.dart';
+import '../class_spell_lists.dart';
 
 /// Stato di un incantesimo, dal più debole al più forte (se arriva da più parti vince l'ultimo).
 enum SpellState { book, prepared, always, cantrip }
 
 /// Da dove arriva.
-enum SpellOrigin { classe, sottoclasse, specie, supplica, privilegio, talento }
+enum SpellOrigin { classe, sottoclasse, specie, supplica, privilegio, talento, aggiunto }
 
 /// Privilegio del Warlock: le sue opzioni hanno un'etichetta propria ("Supplica").
 const String _invocations = 'eldritchInvocations';
@@ -83,15 +85,28 @@ SheetSpells sheetSpells(CharacterBase base, CreationCatalog catalog) {
   }
 
   var hasBook = b.spells.book.isNotEmpty;
-  final first = SpellSource(SpellOrigin.classe, entryId: b.classes.firstOrNull?.id);
+  final pickOne = b.classes.firstOrNull;
+  final fromClass = SpellSource(SpellOrigin.classe, entryId: pickOne?.id);
+  final data = pickOne == null ? null : catalog.classData(pickOne.id), cls = catalog.entry(pickOne?.id, 'class');
+
+  /// Fuori dalle liste della classe = aggiunto a mano dalla Biblioteca (library_add.dart).
+  SpellSource first(String id) {
+    final e = catalog.entry(id, 'spell');
+    if (e == null) return fromClass;
+    if (pickOne == null) return const SpellSource(SpellOrigin.aggiunto);
+    if (data == null || cls == null) return fromClass;
+    final lists = spellListsOf(data, cls, pickOne.level, cantrips: CreationCatalog.spellLevel(e) == 0);
+    return ((e.data['classes'] as List?) ?? const []).any(lists.contains) ? fromClass : const SpellSource(SpellOrigin.aggiunto);
+  }
+
   for (final id in b.spells.cantrips) {
-    add(id, SpellState.cantrip, first);
+    add(id, SpellState.cantrip, first(id));
   }
   for (final id in b.spells.prepared) {
-    add(id, SpellState.prepared, first);
+    add(id, SpellState.prepared, first(id));
   }
   for (final id in b.spells.book) {
-    add(id, SpellState.book, first, book: true);
+    add(id, SpellState.book, first(id), book: true);
   }
   for (final pick in b.classes) {
     final cls = catalog.classData(pick.id);

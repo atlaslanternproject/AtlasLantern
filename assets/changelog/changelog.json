@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.131.0",
+      "date": "2026-12-31",
+      "it": ["Dalla Biblioteca puoi aggiungere incantesimi e alcuni talenti a un personaggio. Se non è nella lista della classe, è di livello troppo alto o supera il numero, l'app ti avvisa e decidi tu. Puoi annullare subito o toglierlo dalla scheda.", "Annulla l'ultima salita di livello anche dopo: ingranaggio > Modifica, con il confronto prima della conferma, sul dispositivo dove l'hai fatta.", "La Mappa mostra il personaggio attivo con ritratto, livello e punti ferita. Toccalo per vedere la CA, aprire la scheda o scegliere un altro personaggio."],
+      "en": ["From the Library you can add spells and some feats to a character. If it isn't on the class list, is too high level or goes over the number, the app warns you and you decide. You can undo right away or remove it from the sheet.", "Undo the last level up later too: gear > Edit, with a comparison before you confirm, on the device where you did it.", "The Map shows the active character with portrait, level and Hit Points. Tap it to see the AC, open the sheet or choose another character."]
+    },
+    {
       "version": "0.130.0",
       "date": "2026-12-30",
       "it": ["Sali di livello: tocca la freccia in alto nella scheda e scegli punti ferita, privilegi, talenti e incantesimi nuovi. Prima della conferma vedi cosa cambia, e nella pagina finale puoi annullare.", "La scheda conta anche i privilegi dei livelli alti che cambiano velocità, punti ferita, Classe Armatura, abilità e tiri salvezza.", "Il ritratto si cambia da ingranaggio > Modifica, e prima di toglierlo l'app chiede conferma. La scheda è più corta, con i punti ferita accanto al ritratto.", "Tocca il ritratto del personaggio, o la tua foto nel Profilo, per vederlo in grande e ingrandirlo.", "Corretti i nomi italiani di due privilegi di 20º livello: Colpo di fortuna (Ladro) e Intervento divino superiore (Chierico)."],

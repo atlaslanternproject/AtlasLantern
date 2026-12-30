@@ -2509,3 +2509,25 @@ Prove da fare (dopo la pubblicazione, che aspetta l'ok):
 6. Risali e torna alla scheda: PF, slot, incantesimi e privilegi sono quelli nuovi.
 7. Ingranaggio > Modifica: cambia il ritratto; "Togli" chiede conferma.
 8. Tocca il ritratto nella scheda: si apre in grande; doppio tocco, due dita, chiudi con X, fuori e tasto indietro.
+
+## Aggiungi al personaggio, annullare l'ultima salita, personaggio attivo (31/12/2026, ramo `tappa-sali-di-livello`, v0.131.0)
+Valutazione:
+- Esiste già? "Aggiungi all'inventario" sì → l'elenco dei personaggi è ora un modulo unico (`add/editable_characters.dart`); "Annulla" sì (`character_undo.dart`) → **riusato**; numeri, incantesimi e provenienza della scheda → **riusati**.
+- Nuovi: `library_add.dart`, `class_spell_lists.dart`, `level_up_undo.dart` (Dart puro), `last_level_store.dart` (solo dispositivo), `presentation/add/`, `level_undo_section.dart`, `level_table.dart` (tolta dalla conferma), `active_avatar.dart`.
+- Tocca: carta della Biblioteca, linguette Magia e Privilegi, Modifica, barra della Mappa, titolo della Taverna. Test: `library_add_test.dart`, `level_undo_test.dart`, `active_character_test.dart`.
+
+Fatto:
+- **Aggiungi al personaggio** per gli incantesimi e per i talenti senza scelte: personaggio (l'ultimo aperto già scelto), posto (trucchetti, preparati, libro), avvisi che non bloccano, "ce l'ha già", Annulla. "Togli" nella carta aperta dalla scheda e, per i talenti aggiunti, nella linguetta Privilegi. Dove non si può aggiungere il pulsante non c'è più (prima diceva "in arrivo").
+- **Annulla l'ultima salita** da ingranaggio > Modifica, con confronto e conferma. Provato per le 12 classi dal 2º al 20º: il personaggio torna identico; ciò che è cambiato dopo resta.
+- **Mappa**: in alto e nel profilo c'è il personaggio attivo. I titoli di quella pagina e della Taverna stanno su una riga a 390 px.
+- Regole Firestore e schema **non cambiati**. Costi: la Mappa ascolta l'elenco dei personaggi, al massimo 20 letture per apertura (già in `COSTI.md`).
+- **Pacchetto web della v0.130.0** costruito e controllato in una cartella separata, **non pubblicato**: solo voci SRD, si apre senza errori a misura telefono, immagine in grande provata in un browser (apri, ingrandisci, chiudi).
+
+Prove da fare (dopo la pubblicazione, che aspetta l'ok):
+1. Biblioteca > un incantesimo > "Aggiungi al personaggio": aggiungi, poi Annulla.
+2. Uno fuori dalla lista della classe: l'app avvisa e lascia decidere.
+3. Uno che hai già: lo dice.
+4. Scheda > Magia > tocca un incantesimo > "Togli".
+5. Sali di livello, torna alla scheda, ingranaggio > Modifica > "Annulla l'ultima salita di livello".
+6. Mappa: in alto ci sono nome, livello e PF; toccali e apri la scheda.
+7. Con due personaggi: scegli l'altro nel profilo e torna alla Mappa.
