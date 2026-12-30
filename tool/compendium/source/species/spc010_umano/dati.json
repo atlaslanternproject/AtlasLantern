@@ -26,7 +26,11 @@
      "recommended": "TLN001"
     }
    }
-  ]
+  ],
+  "intro": {
+   "it": "Ispirazione eroica dopo ogni riposo lungo, un'abilità in più e un talento Origini in più.",
+   "en": "Heroic Inspiration after every Long Rest, one extra skill and one extra Origin feat."
+  }
  },
  "links": [
   "REG006",

@@ -403,7 +403,11 @@
      "shield": false
     }
    }
-  ]
+  ],
+  "intro": {
+   "it": "Combatte a mani nude o con armi semplici da mischia. Veloce e preciso, non usa armature.",
+   "en": "Fights bare-handed or with simple melee weapons. Fast and precise, wears no armor."
+  }
  },
  "links": [
   "AST002",

@@ -50,6 +50,10 @@
     "items": [],
     "gp": 50
    }
+  },
+  "intro": {
+   "it": "Hai passato anni tra libri e pergamene. Conosci la magia e la storia.",
+   "en": "You spent years among books and scrolls. You know magic and history."
   }
  },
  "links": [

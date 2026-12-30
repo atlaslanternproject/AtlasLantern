@@ -54,6 +54,10 @@
     "items": [],
     "gp": 50
    }
+  },
+  "intro": {
+   "it": "Hai servito in un tempio, tra riti e preghiere. Conosci la religione e sai capire le persone.",
+   "en": "You served in a temple, among rites and prayers. You know religion and can read people."
   }
  },
  "links": [

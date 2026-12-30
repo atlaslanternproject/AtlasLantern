@@ -1,6 +1,6 @@
 // CREAZIONE GUIDATA — riquadro della voce scelta (mockup "crea-classe": icona, nome, dati in
-// chip e "Scopri di più"). Mostra SOLO dati del compendio (nessuna frase inventata, scelta del
-// 29/12/2026); "Testo in arrivo" se la voce non ha il testo nella lingua dell'app; il perché se
+// chip e "Scopri di più"). Mostra SOLO dati del compendio; sotto il nome la presentazione breve
+// (data.intro, frasi fisse approvate il 30/12/2026); "Testo in arrivo" se la voce non ha il testo nella lingua dell'app; il perché se
 // mancano dati per i calcoli. "Scopri di più" apre la STESSA carta della Biblioteca
 // (openEntryViewer). [children]: scelte del passo sotto i dati (abilità, aumenti…).
 // Dal 30/12/2026, come nei disegni: in alto il panorama ([scene]) con l'emblema; dove il panorama
@@ -61,6 +61,10 @@ class CreationDetailCard extends StatelessWidget {
     final lang = Localizations.localeOf(context).languageCode;
     final muted = AtlasText.body.copyWith(color: p.textMuted, fontStyle: FontStyle.italic);
     final panorama = scene != null && (sceneOnPhone || !AtlasLayout.isPhone(context));
+    final intro = switch (entry.introIn(lang)) {
+      final t? => Text(t, key: const Key('creation-intro'), style: AtlasText.body.copyWith(color: p.textPrimary, height: 1.25)),
+      _ => null,
+    };
     void more() => openEntryViewer(context, [entry], 0);
     return CreationCard(
       key: Key('creation-detail-${entry.id}'),
@@ -69,7 +73,8 @@ class CreationDetailCard extends StatelessWidget {
           CreationPanorama(scene: scene!, emblem: (size) => CreationRoundIcon(entry: entry, size: size)),
           const SizedBox(height: AtlasSpacing.sm),
           Text(entry.displayName(lang), style: AtlasText.sectionTitle.copyWith(color: p.gold).withTitleFont(context)),
-        ] else
+          if (intro != null) ...[const SizedBox(height: AtlasSpacing.xs), intro],
+        ] else ...[
           Row(children: [
             CreationRoundIcon(entry: entry),
             const SizedBox(width: AtlasSpacing.sm2),
@@ -87,6 +92,8 @@ class CreationDetailCard extends StatelessWidget {
               child: Icon(Icons.visibility_outlined, semanticLabel: l10n.creationMore),
             ),
           ]),
+          if (intro != null) ...[const SizedBox(height: AtlasSpacing.sm), intro],
+        ],
         if (entry.textIn(lang) == null) ...[
           const SizedBox(height: AtlasSpacing.xs),
           Text(l10n.creationTextComing, style: muted),

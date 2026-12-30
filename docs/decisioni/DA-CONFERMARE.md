@@ -1007,7 +1007,7 @@ Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (
 7. **Senza ritratto** l'elenco dei personaggi mostra l'icona di oggi (quella dei personaggi, non della classe): non l'ho cambiata. La scheda mostra l'icona della classe nella cornice.
 8. **Sprite a pezzi**: resta "in arrivo".
 
-## 68. Creazione con l'aspetto dei disegni (30/12/2026, v0.126.1) — DA APPROVARE
+## 68. Creazione con l'aspetto dei disegni (30/12/2026, v0.126.1) — APPROVATO il 30/12/2026
 1. **Righe nuove sotto le mosse dei Personaggi pronti** (dove non ci sono numeri), verificate sul testo SRD 5.2:
 
 | Mossa | Riga IT | Riga EN |
@@ -1033,3 +1033,7 @@ Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (
 2. **Aree da toccare**: tenute a 48 px (regola fissa), non 44.
 3. **Fondo viola della cornice**: la cornice è la stessa della scheda del personaggio, quindi cambia anche lì.
 4. **Incantesimi sul telefono**: si parte da sei voci (prima i consigliati); "Mostra tutti e cerca" apre l'elenco intero.
+
+## 69. Frasi di presentazione (30/12/2026, v0.126.2)
+1. Le 25 frasi italiane di classi, background e specie SRD arrivano dal progetto, con l'ok a pubblicare del 30/12/2026. Stanno nei dati della voce (`data.intro`), visibili sotto il nome nel riquadro della scelta.
+2. **Da rileggere**: la traduzione inglese delle 25 frasi.

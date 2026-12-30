@@ -32,7 +32,11 @@
     "action": "bonus",
     "tremorsense": 60
    }
-  ]
+  ],
+  "intro": {
+   "it": "Robusto e difficile da avvelenare. Ha un punto ferita in più a ogni livello.",
+   "en": "Sturdy and hard to poison. Has one extra hit point at every level."
+  }
  },
  "links": [
   "DMG009",

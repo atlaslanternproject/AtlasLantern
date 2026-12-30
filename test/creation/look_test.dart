@@ -55,6 +55,18 @@ void main() {
     expect(at('creation-language-roll').dx, greaterThan(chips.reduce((a, b) => a > b ? a : b)));
   });
 
+  test('ogni classe, background e specie SRD ha la presentazione in italiano e in inglese', () {
+    for (final e in data.byId.values.where((e) => RegExp(r'^(CLS|BCK|SPC)').hasMatch(e.id))) {
+      expect(e.introIn('it'), isNotNull, reason: e.id);
+      expect(e.introIn('en'), isNotNull, reason: e.id);
+    }
+  });
+
+  testWidgets('la presentazione sta nel riquadro della scelta', (t) async {
+    await pumpCreation(t, data, prefs: _draft({'classId': 'CLS007'}));
+    expect(find.text(data.byId['CLS007']!.introIn('it')!), findsOneWidget);
+  });
+
   test('Guerriero: in oro solo la più alta; classi con due primarie obbligatorie: tutte e due', () {
     final fighter = data.byId['CLS005']!;
     expect(classPrimary(fighter).length, 2);

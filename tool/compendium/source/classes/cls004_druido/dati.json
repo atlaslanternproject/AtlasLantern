@@ -634,7 +634,11 @@
      "SPL039"
     ]
    }
-  ]
+  ],
+  "intro": {
+   "it": "Usa la magia della natura e, dal 2º livello, può trasformarsi in animale.",
+   "en": "Uses the magic of nature and, from level 2, can turn into an animal."
+  }
  },
  "links": [
   "AST005",

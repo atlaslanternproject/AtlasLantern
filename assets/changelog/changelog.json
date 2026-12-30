@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.126.2",
+      "date": "2026-12-30",
+      "it": ["Creazione del personaggio: ogni classe, background e specie ha una breve presentazione che spiega com'è e cosa sa fare."],
+      "en": ["Character creation: every class, background and species has a short introduction that explains what it is like and what it can do."]
+    },
+    {
       "version": "0.126.1",
       "date": "2026-12-30",
       "it": ["Creazione del personaggio con l'aspetto dei disegni: panorama illustrato, cornici viola e oro, pulsanti e caratteri nuovi.", "Sul telefono i passi sono più corti: le parti lunghe stanno in righe che si aprono, e quelle ancora da scegliere restano aperte e segnate in oro.", "Sul computer le quattro strade stanno due per due, le lingue in tre colonne e la scheda dell'incantesimo resta a destra.", "Personaggi pronti: ogni mossa ha la sua spiegazione."],

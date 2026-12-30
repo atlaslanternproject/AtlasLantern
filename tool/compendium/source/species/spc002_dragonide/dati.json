@@ -85,6 +85,10 @@
      "damage": "DMG003"
     }
    ]
+  },
+  "intro": {
+   "it": "Discende dai draghi. Ha un soffio magico e resiste al tipo di danno del suo antenato.",
+   "en": "Descends from dragons. Has a magical breath and resists the damage type of its ancestor."
   }
  },
  "links": [

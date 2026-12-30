@@ -432,7 +432,11 @@
      "LNG015"
     ]
    }
-  ]
+  ],
+  "intro": {
+   "it": "Agile e furtivo. Colpisce nel punto giusto al momento giusto e conosce molte abilità.",
+   "en": "Agile and stealthy. Strikes the right spot at the right moment and knows many skills."
+  }
  },
  "links": [
   "AST002",

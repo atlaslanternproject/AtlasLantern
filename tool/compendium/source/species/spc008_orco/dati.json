@@ -25,7 +25,11 @@
     "uses": 1,
     "recharge": "longRest"
    }
-  ]
+  ],
+  "intro": {
+   "it": "Scatta in un attimo e non cade facilmente: una volta per riposo lungo resta in piedi con 1 punto ferita.",
+   "en": "Dashes in an instant and does not fall easily: once per Long Rest it stays up with 1 hit point."
+  }
  },
  "links": [
   "REG003",
