@@ -2395,6 +2395,18 @@ Prompt: `..\risorse\prompt_creazione_personaggio_100_2026-12-30.md` (parti 0–9
 - Fatto 9 (prove): 12 classi e casi scelti da bozza a rilettura, uscita dal gruppo, 320 px e 200%, Warlock chiaro e scuro, 48 px, tastiera, lettore. Corretto: i campi delle cornici erano alti 40 px.
 - Controlli: analisi pulita, 1296 test superati (7 saltati).
 
-**Da fare:** Pubblicazioni, resoconto; poi `..\risorse\prompt_tre_incantesimi_2026-12-30.md`.
+**Tre incantesimi (v0.123.1)**: SPL149, SPL213 e SPL307 allineati all'SRD nelle sorgenti (`tool/compendium/source/spells.json`), pacchetto rigenerato, voci ancora approvate, test su valori e filtro Concentrazione. Confrontate concentrazione e durata di tutti i 339 incantesimi con l'SRD inglese.
+
+**Pubblicazioni: IN ATTESA del sì di Yato.** Pronto: copia delle regole online in `..\risorse\backup_regole_2026-12-30\` (unica differenza: `story`), emulatore 182/182 e 17/17. Ordine: regole Firestore, ricontrollo, sito, `version.json`, visita da ospite. Online c'è ancora la v0.121.0.
+
+**Prove col telefono (dopo la pubblicazione, Modalità sviluppatore)**
+1. Taverna > "Creazione guidata": Lucien spiega la pagina solo la prima volta.
+2. "Ti guido io": Mago con Sapiente; Arcano e Storia risultano già ottenute.
+3. Chiudi l'app a metà e riaprila: la bozza c'è ancora.
+4. Riepilogo: "Vai" apre il passo che manca; "Conferma" apre la scheda e il personaggio è nella Taverna.
+5. "Personaggi pronti" > Guerriero > "Gioca subito così": chiede solo il nome.
+6. "Personaggio casuale": blocca la classe e rigenera; la classe resta.
+7. "Scheda veloce": apri e chiudi le righe, poi Conferma.
+8. Con la Modalità sviluppatore spenta "Nuovo personaggio" apre ancora il modulo breve.
 
 **Per i file privati:** nome delle opzioni di specie in `name: {it, en}`; competenze dei talenti come `{"code":"proficiencies","count":N,"kinds":["artisan"|"instrument"|"gaming"|"tool"|"skill"]}`.

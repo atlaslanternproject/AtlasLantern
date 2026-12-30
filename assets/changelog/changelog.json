@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.123.1",
+      "date": "2026-12-30",
+      "it": ["Tre incantesimi corretti sull'SRD: Gabbia di forza richiede concentrazione (fino a 1 ora), Glifo di interdizione no, Scrigno segreto dura finché non viene dissolto."],
+      "en": ["Three spells corrected against the SRD: Forcecage requires concentration (up to 1 hour), Glyph of Warding does not, Secret Chest lasts until dispelled."]
+    },
+    {
       "version": "0.123.0",
       "date": "2026-12-30",
       "it": [

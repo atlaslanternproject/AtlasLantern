@@ -1,7 +1,7 @@
 {
  "pack": "spells",
  "source": "srd52",
- "version": 9,
+ "version": 10,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -8222,7 +8222,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 4,
+   "version": 5,
    "name": {
     "it": "Glifo di interdizione",
     "en": "Glyph of Warding"
@@ -8251,7 +8251,7 @@
     ],
     "material": "powdered diamond worth 200+ GP, which the spell consumes",
     "duration": "Until dispelled or triggered",
-    "concentration": true,
+    "concentration": false,
     "ritual": false,
     "materialIt": "polvere di diamante del valore di 200 mo o più, che l'incantesimo consuma",
     "headerIt": {
@@ -10985,7 +10985,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 4,
+   "version": 5,
    "name": {
     "it": "Scrigno segreto",
     "en": "Secret Chest"
@@ -11011,7 +11011,7 @@
      "m"
     ],
     "material": "a chest, 3 feet by 2 feet by 2 feet, constructed from rare materials worth 5,000+ GP, and a Tiny replica of the chest made from the same materials worth 50+ GP",
-    "duration": "Instantaneous",
+    "duration": "Until dispelled",
     "concentration": false,
     "ritual": false,
     "materialIt": "uno scrigno che misura 90 x 60 x 60 centimetri, realizzato con materiali rari del valore di 5.000 mo o più e una riproduzione minuscola dello scrigno fatta degli stessi materiali del valore di 50 mo o più",
@@ -15269,7 +15269,7 @@
    "type": "spell",
    "source": "srd52",
    "status": "approvata",
-   "version": 4,
+   "version": 5,
    "name": {
     "it": "Gabbia di forza",
     "en": "Forcecage"
@@ -15298,12 +15298,12 @@
      "m"
     ],
     "material": "ruby dust worth 1,500+ GP, which the spell consumes",
-    "duration": "1 hour",
-    "concentration": false,
+    "duration": "up to 1 hour",
+    "concentration": true,
     "ritual": false,
     "materialIt": "polvere di rubino del valore di 1.500 mo o più, che l'incantesimo consuma",
     "headerIt": {
-     "duration": "concentrazione, fino a 1 ora"
+     "duration": "fino a 1 ora"
     }
    },
    "text": {

@@ -957,6 +957,7 @@ Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (
    - SPL149 Glifo di interdizione: nei dati concentrazione = sì; l'SRD non la indica.
    - SPL213 Scrigno segreto: nei dati inglesi durata "Instantaneous"; l'SRD dice "Until dispelled" (in italiano mostriamo "finché non viene dissolto").
    - SPL307 Gabbia di forza: nei dati concentrazione = no e durata "1 hour"; l'SRD dice "Concentration, up to 1 hour". In italiano la durata resta "concentrazione, fino a 1 ora" finché la riga Concentrazione dice "No".
+   - **Corretti il 30/12/2026 (v0.123.1)** con l'approvazione di Yato riportata nel prompt: valori come nell'SRD, voci ancora approvate, test `srd_three_spells_test.dart`.
 6. **Refusi dell'SRD italiano corretti**: CND006 Incapacitato diceva "ha la condizione "paralizzato"" → "incapacitato" (l'inglese dice Incapacitated). Altri: REG105 passo veloce 45 km al giorno (era 48), REG112 esempio con una creatura telepatica generica, FAQ 60 senza l'esempio del tipo di danno a scelta.
 7. **Approvate**: REG068–070, 106, 124, 127, 137–141; GLO042, GLO135; i 17 dati di tiro del punto 57; i 33 privati SAZ501–533.
 8. **Private non toccate**: le intestazioni italiane delle 52 private hanno ancora "concentrazione, " nella durata e la gittata scritta (`headerIt.range`); ora le misure seguono Torre > Lingua anche lì. Se vuoi, tolgo "concentrazione, " anche alle private.

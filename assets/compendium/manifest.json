@@ -74,8 +74,8 @@
   },
   "spells": {
    "file": "spells_srd.json",
-   "version": 9,
-   "sha256": "6db9ea8946d59ca5368392a3622f01cd95d512ef0b2d5b9de84857564b1d013a",
+   "version": 10,
+   "sha256": "f5384dd78804d0c56cd2d15c57e66aeeccc955015612ac277c6e1e91f93379fc",
    "entries": 339
   },
   "tools": {

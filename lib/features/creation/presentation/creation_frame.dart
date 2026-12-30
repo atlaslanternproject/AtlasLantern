@@ -147,7 +147,7 @@ class _CreationTextFrameState extends State<CreationTextFrame> {
           decoration: const InputDecoration(
             isDense: true,
             // Area da toccare di almeno 48 px anche con una riga sola.
-            constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget),
+            constraints: BoxConstraints(minHeight: AtlasLayout.minTouchTarget),
             filled: false,
             border: InputBorder.none,
             enabledBorder: InputBorder.none,
