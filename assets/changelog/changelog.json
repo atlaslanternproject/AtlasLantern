@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.129.0",
+      "date": "2026-12-30",
+      "it": ["Nuova linguetta Privilegi: classe, sottoclasse, specie e talenti in righe che si aprono, con le scelte che hai fatto.", "Nuova linguetta Storia: aspetto, tratti, ideali, legami, difetti, storia, alleati e allineamento, da cambiare quando vuoi. Si salva da sola.", "Borsa più compatta: monete, peso e valore in tre riquadri da toccare, oggetti divisi fra addosso e contenitori, filtri e un solo pulsante per aggiungere."],
+      "en": ["New Features tab: class, subclass, species and feats in rows you can open, with the choices you made.", "New Story tab: appearance, traits, ideals, bonds, flaws, backstory, allies and alignment, to change whenever you like. It saves by itself.", "More compact Bag: coins, weight and value in three tiles to tap, items split between on you and containers, filters and a single button to add."]
+    },
+    {
       "version": "0.128.0",
       "date": "2026-12-30",
       "it": ["Scheda del personaggio completa: ritratto, punti ferita massimi, CA, iniziativa, velocità, competenza e le sei caratteristiche in fila.", "Tocca un numero per leggere \"Perché questo numero?\", con la somma spiegata passo per passo.", "Abilità con competenza in vista e una pagina con tutte le 18 abilità e i 6 tiri salvezza; sensi, lingue e resistenze in una riga che si apre."],

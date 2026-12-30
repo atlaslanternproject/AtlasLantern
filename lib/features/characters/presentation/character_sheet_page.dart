@@ -27,15 +27,15 @@ import '../providers/sheet_providers.dart';
 import 'character_delete.dart';
 import 'character_labels.dart';
 import 'save_issue_watcher.dart';
-import 'inventory/inventory_section.dart';
-import 'sheet/load_section.dart';
+import 'sheet/bag/bag_tab.dart';
+import 'sheet/features/features_tab.dart';
 import 'sheet/overview/overview_tab.dart';
-import 'sheet/purse_section.dart';
 import 'sheet/sheet_edit.dart';
 import 'sheet/sheet_frame.dart';
 import 'sheet/sheet_menu.dart';
 import 'sheet/sheet_tabs.dart';
 import 'sheet/spells/spells_tab.dart';
+import 'sheet/story/story_tab.dart';
 
 class CharacterSheetPage extends ConsumerStatefulWidget {
   const CharacterSheetPage({super.key, required this.characterId});
@@ -63,11 +63,9 @@ class _CharacterSheetPageState extends ConsumerState<CharacterSheetPage> {
   List<Widget> _content(Character c, bool editable) => switch (_tab) {
         SheetTab.scheda => [OverviewTab(character: c, editable: editable, allChecks: _allChecks, onAllChecks: (v) => setState(() => _allChecks = v))],
         SheetTab.magia => [SpellsTab(character: c)],
-        SheetTab.borsa => [
-            PurseSection(character: c, editable: editable), // F5.4
-            LoadSection(character: c), // F5.4
-            InventorySection(character: c, editable: editable), // F5.5
-          ],
+        SheetTab.borsa => [BagTab(character: c, editable: editable)],
+        SheetTab.privilegi => [FeaturesTab(character: c)],
+        SheetTab.storia => [StoryTab(key: ValueKey('story-${c.id}'), character: c, editable: editable)],
       };
 
   Future<void> _menu(Character c, bool editable) async {

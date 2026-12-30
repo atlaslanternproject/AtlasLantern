@@ -12,7 +12,7 @@ import '../../../../core/theme/atlas_typography.dart';
 import 'sheet_colors.dart';
 
 class SheetTile extends StatelessWidget {
-  const SheetTile({super.key, required this.value, required this.label, required this.spoken, this.small, this.icon, this.gold = false, this.labelFirst = false, this.onTap});
+  const SheetTile({super.key, required this.value, required this.label, required this.spoken, this.small, this.icon, this.gold = false, this.labelFirst = false, this.valueColor, this.onTap});
 
   final String value;
   final String label;
@@ -23,6 +23,9 @@ class SheetTile extends StatelessWidget {
   final Widget? icon;
   final bool gold;
   final bool labelFirst;
+
+  /// Colore del valore (null = quello normale del riquadro).
+  final Color? valueColor;
   final VoidCallback? onTap;
 
   @override
@@ -30,7 +33,7 @@ class SheetTile extends StatelessWidget {
     final p = context.atlas;
     Widget line(String text, TextStyle style) => FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1, style: style));
     final name = line(label, AtlasText.subtitle.copyWith(color: gold && !labelFirst ? sheetGoldText(p) : p.textSecondary, height: 1.2, fontWeight: labelFirst ? FontWeight.bold : null));
-    final number = line(value, AtlasText.sectionTitle.copyWith(color: gold ? sheetGoldText(p) : p.textPrimary, height: 1.2));
+    final number = line(value, AtlasText.sectionTitle.copyWith(color: valueColor ?? (gold ? sheetGoldText(p) : p.textPrimary), height: 1.2));
     return Semantics(
       button: onTap != null,
       label: spoken,

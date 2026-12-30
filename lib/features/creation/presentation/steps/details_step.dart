@@ -18,6 +18,7 @@ import '../creation_choice_section.dart';
 import '../creation_frame.dart';
 import '../creation_layout.dart';
 import '../creation_names.dart';
+import '../creation_story_frames.dart';
 import 'appearance_step.dart';
 import '../creation_theme.dart';
 
@@ -92,13 +93,7 @@ class DetailsStep extends StatelessWidget {
           onChanged: (t) => onWrite((d) => d.withName(t)),
         ),
         gap,
-        LayoutBuilder(builder: (context, c) {
-          final columns = AtlasLayout.isCramped(c.maxWidth, MediaQuery.textScalerOf(context).scale(1)) ? 1 : 2;
-          final width = (c.maxWidth - AtlasSpacing.md * (columns - 1)) / columns;
-          return Wrap(spacing: AtlasSpacing.md, runSpacing: space, children: [
-            for (final id in const ['personality', 'ideals', 'bonds', 'flaws']) SizedBox(width: width, child: field(id, phone ? 2 : 3)),
-          ]);
-        }),
+        StoryTraitFrames(space: space, field: (id) => field(id, phone ? 2 : 3)),
         gap,
         field('backstory', phone ? 2 : 4),
       ]),

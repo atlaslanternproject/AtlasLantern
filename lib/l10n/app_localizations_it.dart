@@ -2976,7 +2976,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get characterSheetGuide1 => 'Questa è la scheda del personaggio. Le linguette in alto dividono scheda, magia e borsa. L\'ingranaggio apre il menu: \"Modifica personaggio\", questa guida ed \"Elimina\", che chiede sempre conferma.';
+  String get characterSheetGuide1 => 'Questa è la scheda del personaggio. Le linguette in alto dividono scheda, magia, borsa, privilegi e storia. L\'ingranaggio apre il menu: \"Modifica personaggio\", questa guida ed \"Elimina\", che chiede sempre conferma.';
 
   @override
   String get faqQ41 => 'Come creo un personaggio?';
@@ -3072,7 +3072,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get characterLoadNoCoins => 'Le monete non contano (interruttore spento).';
 
   @override
-  String get characterSheetGuide2 => 'Nella Borsa tocchi − e + per le monete, o il numero per scriverlo. \"Cambia in MO\" le cambia tutte in oro senza perdere niente. La barra del Carico ti avvisa se porti troppo, ma non blocca mai nulla: decide il DM.';
+  String get characterSheetGuide2 => 'Nella Borsa tocca Monete per aggiungerle, toglierle o cambiarle in oro, e Peso per vedere il carico. Se porti troppo compare un avviso, ma non blocca mai nulla: decide il DM.';
 
   @override
   String get faqQ42 => 'Come funzionano la Borsa e il Carico?';
@@ -3184,7 +3184,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get inventoryReadOnly => 'Solo da guardare';
 
   @override
-  String get characterSheetGuide3 => 'Nell\'Inventario tocca un oggetto per usarlo (una carica, una pozione, una torcia), cambiarne la quantità, spostarlo o toglierlo; se sbagli c\'è \"Annulla\". Gli oggetti arrivano dalla Biblioteca, oppure li scrivi tu come \"Oggetto personale\". I Riposi, per ora, ricaricano solo gli oggetti.';
+  String get characterSheetGuide3 => 'Sempre nella Borsa, tocca un oggetto per usarlo (una carica, una pozione, una torcia), cambiarne la quantità, spostarlo o toglierlo; se sbagli c\'è \"Annulla\". \"Aggiungi un oggetto\" lo prende dalla Biblioteca o te lo fa scrivere come \"Oggetto personale\". I Riposi, per ora, ricaricano solo gli oggetti.';
 
   @override
   String get faqQ43 => 'Come aggiungo e sistemo gli oggetti di un personaggio?';
@@ -6832,4 +6832,109 @@ class AppLocalizationsIt extends AppLocalizations {
   String sheetUncounted(String list) {
     return 'Non ancora contati, aggiungili tu: $list.';
   }
+
+  @override
+  String get sheetFeaturesIncomplete => 'Questo personaggio non ha ancora classe o specie salvate: qui compaiono solo i privilegi che si possono ricavare.';
+
+  @override
+  String sheetFeaturesGone(String codes) {
+    return 'Non trovo nella Biblioteca: $codes. I loro privilegi non si possono mostrare.';
+  }
+
+  @override
+  String get sheetNoSubclass => 'Sottoclasse non ancora scelta: i suoi privilegi compariranno qui.';
+
+  @override
+  String sheetChosen(String names) {
+    return 'Scelto: $names';
+  }
+
+  @override
+  String sheetTraitOf(String species) {
+    return 'Tratto: $species';
+  }
+
+  @override
+  String sheetFeatFrom(String source) {
+    String _temp0 = intl.Intl.selectLogic(
+      source,
+      {
+        'species': 'Dalla specie',
+        'background': 'Dal background',
+        'classFeature': 'Dalla classe',
+        'other': 'Talento',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetStoryEmpty => 'Non ancora scritto';
+
+  @override
+  String get sheetStoryNote => 'Tutto facoltativo: le parole sono tue. Quello che scrivi si salva da solo.';
+
+  @override
+  String inventoryFilter(String filter) {
+    String _temp0 = intl.Intl.selectLogic(
+      filter,
+      {
+        'all': 'Tutto',
+        'person': 'Addosso',
+        'consumables': 'Consumabili',
+        'containers': 'Contenitori',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inventoryFilterEmpty => 'Nessun oggetto qui.';
+
+  @override
+  String get inventoryAddItem => 'Aggiungi un oggetto';
+
+  @override
+  String get inventoryOpen => 'Mostra il contenuto';
+
+  @override
+  String get inventoryClose => 'Nascondi il contenuto';
+
+  @override
+  String get bagCoins => 'Monete';
+
+  @override
+  String get bagCoinsHint => 'Tocca per cambiarle';
+
+  @override
+  String get bagWeight => 'Peso';
+
+  @override
+  String bagWeightValue(String load, String capacity) {
+    return '$load / $capacity';
+  }
+
+  @override
+  String get bagWeightHint => 'Solo un avviso: decide il DM';
+
+  @override
+  String get bagValue => 'Valore';
+
+  @override
+  String get bagValueHint => 'Oggetti e monete';
+
+  @override
+  String bagValueDetail(String coins, String items) {
+    return 'Monete: $coins. Oggetti: $items, al prezzo del manuale. Gli oggetti personali non hanno un prezzo e non contano. Quanto si ricava vendendo lo decide il DM.';
+  }
+
+  @override
+  String get faqQ85 => 'Come cambio la storia del mio personaggio?';
+
+  @override
+  String get faqA85 => 'Apri la sua scheda, linguetta \"Storia\", e scrivi nelle cornici: aspetto, tratti, ideali, legami, difetti, storia, alleati e allineamento. Si salva da solo quando ti fermi. L\'app non scrive mai al posto tuo.';
+
+  @override
+  String get sheetSpeciesAndFeats => 'Specie e talenti';
 }

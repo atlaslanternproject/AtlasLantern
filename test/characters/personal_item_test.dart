@@ -48,6 +48,8 @@ void main() {
     final repo = FakeCharacterRepository()..seed(const Character(id: 'a', base: CharacterBase(name: 'Bram')));
     await pumpCharacterApp(t, repo, initial: '/characters/a', size: const Size(412, 3000)); // più alta: c'è il ritratto
     await openSheetTab(t, 'borsa');
+    await t.tap(find.byKey(const Key('inventory-add')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('inventory-add-personal')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('personal-save')));

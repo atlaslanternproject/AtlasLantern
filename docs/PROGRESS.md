@@ -2471,3 +2471,13 @@ Valutazione:
 - Esiste già? I calcoli di PF, CA, Iniziativa e Velocità erano nella creazione, solo per il 1º livello → **estratti in un modulo unico** (`characters/domain/numbers/character_numbers.dart`), usato da creazione e scheda; i risultati della creazione non cambiano (stesse prove).
 - Nuovi: abilità, tiri salvezza, sensi (`domain/sheet/sheet_skills.dart`), la linguetta (`presentation/sheet/overview/`). Tolti perché sostituiti: tabella delle caratteristiche, sezione "Dati del personaggio", riquadro grande del ritratto (stessi pulsanti, ora accanto ai PF).
 - Tocca: scheda, riposi (solo disposizione). Test: 12 classi con gli stessi numeri della creazione, livelli dopo il primo, armatura addosso, Maestria, Taumaturgo, modulo breve, 320/360/390 px, testo 200%, stile Warlock chiaro.
+
+## Scheda del personaggio come nei disegni, Passo 3: Privilegi, Storia e Borsa (30/12/2026, v0.129.0)
+Valutazione:
+- Esiste già? I testi dei privilegi sono nella Biblioteca (`splitClassText`), le cornici della storia nella creazione, borsa e inventario nella scheda → **riusati**. Cambia solo la disposizione della Borsa: un tocco in più per monete e aggiunta.
+- Moduli condivisi: `creation_story_frames.dart` (caselle e cornici, estratte dai passi 8 e 9), `trait_text.dart` (paragrafo di un tratto), `inventory_row.dart` (riga, estratta dall'inventario). Nuovi: `sheet_features.dart`, `inventory_value.dart`, `story_draft.dart` (salva dopo una pausa, solo i campi cambiati) e le tre linguette.
+- Tocca: scheda, passi Aspetto e Dettagli della creazione (stesso aspetto), guida della pagina, FAQ 85. Test: `features_story_bag_test.dart` e le prove vecchie della Borsa, che ora toccano prima "Monete" o "Aggiungi un oggetto".
+
+Restano diversi dai disegni, perché il dato non esiste: Battaglia, PF attuali e temporanei, slot e usi spesi, "Usa" nei privilegi, ispirazione, condizioni, "Equipaggiato" e "Missione", Compagni, Tesoro, Le mie note, "Sali di livello". Che cosa serve per lo stato di gioco: `docs/decisioni/PROPOSTA-STATO-DI-GIOCO.md`.
+
+**Pubblicato il 30/12/2026 (ok di Yato delle 22:16Z): solo il sito, v0.127.0** (commit `ce416fa`, costruito in una cartella separata). Ricontrollati 25 file online (versione, codice, pacchetti, Novità): identici alla copia locale, solo voci SRD. Non unito in `main`.

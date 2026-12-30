@@ -26,6 +26,8 @@ Future<FakeCharacterRepository> _open(WidgetTester t, {Map<Coin, int> purse = co
     ));
   await pumpCharacterApp(t, repo, initial: '/characters/a', size: _tall);
   await openSheetTab(t, 'borsa');
+  await t.tap(find.byKey(const Key('bag-coins')));
+  await t.pumpAndSettle();
   return repo;
 }
 
@@ -71,11 +73,14 @@ void main() {
     final repo = await _open(t, purse: {Coin.gp: 100});
     final sw = find.byKey(const Key('purse-coin-weight'));
     expect(t.widget<SwitchListTile>(sw).value, isFalse);
-    expect(find.text('0 kg di 75 kg'), findsOneWidget);
+    expect(find.text('0 / 75 kg'), findsOneWidget);
     await t.tap(sw);
     await t.pumpAndSettle();
     expect(_saved(repo).play.countCoinWeight, isTrue);
-    expect(find.text('1 kg di 75 kg'), findsOneWidget); // 100 monete = 2 lb = 1 kg
+    expect(find.text('1 / 75 kg'), findsOneWidget); // 100 monete = 2 lb = 1 kg
+    await t.tap(find.byKey(const Key('bag-load')));
+    await t.pumpAndSettle();
+    expect(find.text('1 kg di 75 kg'), findsOneWidget);
   });
 
   testWidgets('oltre il carico: barra piena e avviso, nessun blocco', (t) async {

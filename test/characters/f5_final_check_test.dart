@@ -92,8 +92,10 @@ void main() {
         await t.pumpAndSettle();
         await _checkWholePage(t);
         expect(find.byKey(const Key('rest-only-items')), findsOneWidget); // arrivati in fondo
-        await openSheetTab(t, 'magia');
-        await _checkWholePage(t);
+        for (final tab in ['magia', 'privilegi', 'storia']) {
+          await openSheetTab(t, tab);
+          await _checkWholePage(t);
+        }
         await openSheetTab(t, 'borsa');
         final scrollable = find.descendant(of: find.byType(ListView).last, matching: find.byType(Scrollable)).first;
         await t.scrollUntilVisible(find.byKey(const Key('load-over')), 300, scrollable: scrollable);
@@ -114,10 +116,12 @@ void main() {
     await t.tapAt(const Offset(4, 4));
     await t.pumpAndSettle();
     await openSheetTab(t, 'borsa');
+    await t.tap(find.byKey(const Key('bag-coins')));
+    await t.pumpAndSettle();
     for (final open in [ // in ordine dall'alto in basso
       const Key('purse-exchange'),
       const Key('inventory-row-tor0000001'),
-      const Key('inventory-add-personal'),
+      const Key('inventory-add'),
     ]) {
       final scrollable = find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first;
       await t.scrollUntilVisible(find.byKey(open), 300, scrollable: scrollable);

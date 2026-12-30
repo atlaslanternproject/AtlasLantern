@@ -61,6 +61,16 @@ class ClassText {
   }
 }
 
+/// Paragrafo del privilegio [name] di livello [level] (30/12/2026, linguetta Privilegi): stesso nome,
+/// anche se i dati aggiungono "(un utilizzo)"; meglio se dello stesso livello (i privilegi che tornano
+/// hanno un paragrafo solo). Se il nome non c'è, l'unico paragrafo di quel livello; altrimenti null.
+TextSection? featureSection(ClassText text, String name, int level) {
+  final plain = name.replaceFirst(RegExp(r' \([^)]*\)$'), '').toLowerCase();
+  final same = [for (final s in text.features) if (s.title.toLowerCase() == plain || s.title.toLowerCase() == name.toLowerCase()) s];
+  final here = [for (final s in text.features) if (s.level == level) s];
+  return same.where((s) => s.level == level).firstOrNull ?? same.firstOrNull ?? (here.length == 1 ? here.single : null);
+}
+
 final RegExp _boldParagraph = RegExp(r'(?:^|\n\n)\*\*([^*\n]+)\*\*(?=\n\n|$)');
 final RegExp _feature = RegExp(r'^(?:Livello|Level) (\d+): (.+)$');
 final RegExp _optionsTitle = RegExp(r'^(?:Opzioni d.+|.+ Options)$');

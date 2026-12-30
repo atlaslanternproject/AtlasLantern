@@ -5144,7 +5144,7 @@ abstract class AppLocalizations {
   /// No description provided for @characterSheetGuide1.
   ///
   /// In en, this message translates to:
-  /// **'This is the character sheet. The tabs at the top split sheet, magic and bag. The gear opens the menu: \"Edit character\", this guide and \"Delete\", which always asks first.'**
+  /// **'This is the character sheet. The tabs at the top split sheet, magic, bag, features and story. The gear opens the menu: \"Edit character\", this guide and \"Delete\", which always asks first.'**
   String get characterSheetGuide1;
 
   /// No description provided for @faqQ41.
@@ -5270,7 +5270,7 @@ abstract class AppLocalizations {
   /// No description provided for @characterSheetGuide2.
   ///
   /// In en, this message translates to:
-  /// **'In the Purse tap − and + for coins, or the number to type it. \"Change to GP\" changes them all to gold without losing anything. The Load bar warns you if you carry too much, but never blocks anything: the DM decides.'**
+  /// **'In the Bag tap Coins to add, remove or change them to gold, and Weight to see your load. If you carry too much you get a warning, but it never blocks anything: the DM decides.'**
   String get characterSheetGuide2;
 
   /// No description provided for @faqQ42.
@@ -5462,7 +5462,7 @@ abstract class AppLocalizations {
   /// No description provided for @characterSheetGuide3.
   ///
   /// In en, this message translates to:
-  /// **'In the Inventory tap an item to use it (a charge, a potion, a torch), change its quantity, move it or remove it; if you make a mistake there\'s \"Undo\". Items come from the Library, or you write them yourself as a \"Personal item\". Rests, for now, recharge only items.'**
+  /// **'Also in the Bag, tap an item to use it (a charge, a potion, a torch), change its quantity, move it or remove it; if you make a mistake there\'s \"Undo\". \"Add an item\" takes it from the Library or lets you write it yourself as a \"Personal item\". Rests, for now, recharge only items.'**
   String get characterSheetGuide3;
 
   /// No description provided for @faqQ43.
@@ -9934,6 +9934,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not counted yet, add them yourself: {list}.'**
   String sheetUncounted(String list);
+
+  /// No description provided for @sheetFeaturesIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'This character has no class or species saved yet: only the features that can be worked out appear here.'**
+  String get sheetFeaturesIncomplete;
+
+  /// No description provided for @sheetFeaturesGone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found in the Library: {codes}. Their features can\'t be shown.'**
+  String sheetFeaturesGone(String codes);
+
+  /// No description provided for @sheetNoSubclass.
+  ///
+  /// In en, this message translates to:
+  /// **'Subclass not chosen yet: its features will appear here.'**
+  String get sheetNoSubclass;
+
+  /// No description provided for @sheetChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen: {names}'**
+  String sheetChosen(String names);
+
+  /// No description provided for @sheetTraitOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Trait: {species}'**
+  String sheetTraitOf(String species);
+
+  /// No description provided for @sheetFeatFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{source, select, species{From species} background{From background} classFeature{From class} other{Feat}}'**
+  String sheetFeatFrom(String source);
+
+  /// No description provided for @sheetStoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Not written yet'**
+  String get sheetStoryEmpty;
+
+  /// No description provided for @sheetStoryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'All optional: the words are yours. What you write is saved automatically.'**
+  String get sheetStoryNote;
+
+  /// No description provided for @inventoryFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'{filter, select, all{All} person{On you} consumables{Consumables} containers{Containers} other{}}'**
+  String inventoryFilter(String filter);
+
+  /// No description provided for @inventoryFilterEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No items here.'**
+  String get inventoryFilterEmpty;
+
+  /// No description provided for @inventoryAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item'**
+  String get inventoryAddItem;
+
+  /// No description provided for @inventoryOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Show contents'**
+  String get inventoryOpen;
+
+  /// No description provided for @inventoryClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide contents'**
+  String get inventoryClose;
+
+  /// No description provided for @bagCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins'**
+  String get bagCoins;
+
+  /// No description provided for @bagCoinsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to change them'**
+  String get bagCoinsHint;
+
+  /// No description provided for @bagWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get bagWeight;
+
+  /// No description provided for @bagWeightValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{load} / {capacity}'**
+  String bagWeightValue(String load, String capacity);
+
+  /// No description provided for @bagWeightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a warning: the DM decides'**
+  String get bagWeightHint;
+
+  /// No description provided for @bagValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get bagValue;
+
+  /// No description provided for @bagValueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Items and coins'**
+  String get bagValueHint;
+
+  /// No description provided for @bagValueDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins: {coins}. Items: {items}, at the rulebook price. Personal items have no price and don\'t count. What they sell for is up to the DM.'**
+  String bagValueDetail(String coins, String items);
+
+  /// No description provided for @faqQ85.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I change my character\'s story?'**
+  String get faqQ85;
+
+  /// No description provided for @faqA85.
+  ///
+  /// In en, this message translates to:
+  /// **'Open its sheet, \"Story\" tab, and write in the frames: appearance, traits, ideals, bonds, flaws, backstory, allies and alignment. It saves by itself when you pause. The app never writes for you.'**
+  String get faqA85;
+
+  /// No description provided for @sheetSpeciesAndFeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Species and feats'**
+  String get sheetSpeciesAndFeats;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

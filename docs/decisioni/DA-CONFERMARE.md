@@ -1051,3 +1051,11 @@ Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (
 4. **Due classi**: competenze nelle armature e nei tiri salvezza solo dalla prima classe (REG127); quelle in più della seconda arriveranno con "Sali di livello".
 5. **Personaggi del modulo breve**: senza classe o specie PF, CA e velocità restano "—", con una frase che dice cosa manca.
 6. **Caratteristica in oro**: la primaria della classe; se la classe ne ammette due a scelta (Guerriero), la più alta.
+
+## 72. Privilegi, Storia e Borsa (30/12/2026, v0.129.0) — DA CONFERMARE
+1. **Filtri della Borsa**: "Tutto, Addosso, Consumabili, Contenitori". Nei disegni erano "Equipaggiato, Consumabili, Zaino, Missione", ma oggi nessun dato dice che cosa è equipaggiato o di missione.
+2. **Valore**: monete più oggetti al prezzo del manuale; gli oggetti personali non hanno prezzo e non contano.
+3. **Monete e Peso** si aprono toccando il loro riquadro. Oltre il carico l'avviso resta sempre in vista.
+4. **Storia**: si salva da sola circa un secondo e mezzo dopo l'ultima lettera, e quando si cambia linguetta o si lascia l'app.
+5. **Righe segnaposto** ("Privilegio della sottoclasse") tolte dai Privilegi: al loro posto ci sono i privilegi veri della sottoclasse.
+6. **Testi nuovi**: chiavi `sheet…`, `bag…` e `inventory…` in `lib/l10n/app_it.arb` e `app_en.arb`, FAQ 85 e le tre frasi della guida.

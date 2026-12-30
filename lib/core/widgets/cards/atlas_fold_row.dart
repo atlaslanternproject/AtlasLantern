@@ -3,7 +3,7 @@
 // (es. il livello in un cerchio), titolo e una riga di anteprima con "…"; aperta: il contenuto
 // sotto, con il bordo evidenziato. Alta almeno 48 px (area toccabile). Con "Riduci animazioni"
 // si apre subito, senza scorrere. [flagged] (30/12/2026): bordo oro, c'è ancora una scelta da
-// fare lì dentro; se [initiallyOpen] diventa vero dopo, la riga si apre. Colori, raggi e spazi dai token del tema.
+// fare lì dentro; [flat] (30/12/2026): senza riquadro, per le righe dentro una card; se [initiallyOpen] diventa vero dopo, la riga si apre. Colori, raggi e spazi dai token del tema.
 import 'package:flutter/material.dart';
 import '../../theme/atlas_layout.dart';
 import '../../theme/atlas_palette.dart';
@@ -15,7 +15,7 @@ import '../../theme/atlas_typography.dart';
 const Duration _openTime = Duration(milliseconds: 200);
 
 class AtlasFoldRow extends StatefulWidget {
-  const AtlasFoldRow({super.key, required this.title, required this.child, this.preview, this.leading, this.initiallyOpen = false, this.flagged = false, this.badge});
+  const AtlasFoldRow({super.key, required this.title, required this.child, this.preview, this.leading, this.initiallyOpen = false, this.flagged = false, this.flat = false, this.badge});
 
   final String title;
 
@@ -27,6 +27,9 @@ class AtlasFoldRow extends StatefulWidget {
 
   /// C'è qualcosa da completare: bordo oro.
   final bool flagged;
+
+  /// Senza fondo, bordo e margini ai lati: la riga sta già dentro una card.
+  final bool flat;
 
   /// Segno a destra del titolo, prima della freccia (es. "1 di 2"); null = niente.
   final Widget? badge;
@@ -47,23 +50,25 @@ class _AtlasFoldRowState extends State<AtlasFoldRow> {
   @override
   Widget build(BuildContext context) {
     final p = context.atlas;
+    final side = widget.flat ? 0.0 : AtlasSpacing.md;
     final still = MediaQuery.disableAnimationsOf(context);
     final content = !_open
         ? const SizedBox(width: double.infinity)
         : Padding(
-            padding: const EdgeInsets.fromLTRB(AtlasSpacing.md, 0, AtlasSpacing.md, AtlasSpacing.md),
+            padding: EdgeInsets.fromLTRB(side, 0, side, AtlasSpacing.md),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Divider(height: AtlasSpacing.md, color: p.border),
               widget.child,
             ]),
           );
     return Material(
-      color: p.surface,
-      shape: RoundedRectangleBorder(
+      type: widget.flat ? MaterialType.transparency : MaterialType.canvas,
+      color: widget.flat ? null : p.surface,
+      shape: widget.flat ? null : RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AtlasRadius.md),
         side: BorderSide(color: widget.flagged ? p.gold : (_open ? p.primary : p.border)),
       ),
-      clipBehavior: Clip.antiAlias,
+      clipBehavior: widget.flat ? Clip.none : Clip.antiAlias,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Semantics(
           button: true,
@@ -73,7 +78,7 @@ class _AtlasFoldRowState extends State<AtlasFoldRow> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.md, vertical: AtlasSpacing.sm),
+                padding: EdgeInsets.symmetric(horizontal: side, vertical: widget.flat ? AtlasSpacing.xs : AtlasSpacing.sm),
                 child: Row(children: [
                   if (widget.leading != null) ...[widget.leading!, const SizedBox(width: AtlasSpacing.sm2)],
                   Expanded(

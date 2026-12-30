@@ -15,7 +15,9 @@ import 'sheet_colors.dart';
 enum SheetTab {
   scheda(AtlasIcons.navCharacters),
   magia(AtlasIcons.navCompendium),
-  borsa(AtlasIcons.setInventory);
+  borsa(AtlasIcons.setInventory),
+  privilegi(AtlasIcons.setAchievements),
+  storia(AtlasIcons.setBio);
 
   const SheetTab(this.icon);
   final String icon;

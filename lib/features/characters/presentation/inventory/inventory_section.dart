@@ -1,11 +1,8 @@
-// PERSONAGGI — sezione "Inventario" della scheda (F5.5, 22/12/2026).
-// Le righe ad albero (inventory_tree.dart): ogni contenitore con il suo contenuto rientrato,
-// "Contenuto: 3 kg di 15 kg" e l'avviso se è troppo pieno (REG032, solo avviso). Tocco su
-// una riga = pop-up con quantità, Sposta, Togli, Apri nella Biblioteca
-// (item_actions_popup.dart). "Aggiungi dalla Biblioteca" apre la sezione Oggetti;
-// "Aggiungi oggetto personale" (F5.5b) apre personal_item_popup.dart. Le righe personali
-// hanno la scritta "Oggetto personale" e un'icona generica (manca quella del proprietario:
-// docs/audit/ICONE.md).
+// PERSONAGGI — gli oggetti nella linguetta Borsa (F5.5, 22/12/2026; a riquadri dal 30/12/2026,
+// disegno "inventario"): un riquadro "Addosso" e uno per ogni contenitore, che si chiude con la
+// freccia; dentro, le righe ad albero (inventory_tree.dart, inventory_row.dart). [filter] sceglie
+// cosa mostrare. "Aggiungi un oggetto" ([AddItemButton]) chiede da dove: Biblioteca o oggetto
+// personale. "Equipaggiato" e "Missione" dei disegni non ci sono: nessun dato lo dice.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -14,113 +11,149 @@ import '../../../../compendium/domain/compendium_category.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_layout.dart';
 import '../../../../core/theme/atlas_palette.dart';
+import '../../../../core/theme/atlas_radius.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
-import '../../../../core/widgets/icons/item_icon.dart';
-import '../../../settings/provider/regional_provider.dart';
+import '../../../../core/widgets/feedback/atlas_popup.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../domain/character.dart';
 import '../../domain/inventory_tree.dart';
-import '../../domain/inventory_weight.dart';
 import '../../domain/item_stats.dart';
 import '../../providers/character_providers.dart';
-import '../sheet/sheet_section.dart';
-import 'item_actions_popup.dart';
+import '../sheet/overview/checks_section.dart' show sheetButton;
+import '../sheet/sheet_card.dart';
+import 'inventory_row.dart';
 import 'item_label.dart';
 import 'personal_item_popup.dart';
-import '../../../../core/widgets/icons/atlas_icon.dart';
 
-/// Rientro di ogni livello dentro un contenitore (se troppo: cambiare qui).
+/// Rientro di un contenitore dentro un altro (se troppo: cambiare qui).
 const double _indent = AtlasSpacing.lg;
 
-class InventorySection extends ConsumerWidget {
-  const InventorySection({super.key, required this.character, required this.editable});
+/// Cosa mostrare: i nomi sono anche quelli delle traduzioni (inventoryFilter).
+enum InventoryFilter { all, person, consumables, containers }
+
+class InventorySection extends ConsumerStatefulWidget {
+  const InventorySection({super.key, required this.character, required this.editable, this.filter = InventoryFilter.all});
 
   final Character character;
   final bool editable;
+  final InventoryFilter filter;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<InventorySection> createState() => _InventorySectionState();
+}
+
+class _InventorySectionState extends ConsumerState<InventorySection> {
+  /// Contenitori chiusi (all'inizio tutti aperti).
+  final Set<String> _closed = {};
+
+  Widget _row(InventoryRow r, {int depth = 0, bool arrow = true}) => Padding(
+        padding: EdgeInsets.only(left: _indent * depth),
+        child: InventoryItemRow(character: widget.character, id: r.id, item: r.item, editable: widget.editable, arrow: arrow),
+      );
+
+  List<Widget> _divided(List<Widget> rows) => [
+        for (final (i, w) in rows.indexed) ...[if (i > 0) Divider(height: 1, color: context.atlas.border), w],
+      ];
+
+  Widget _list(String title, String icon, List<InventoryRow> rows) =>
+      SheetCard(title: title, icon: AtlasIcon(icon), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: _divided([for (final r in rows) _row(r)])));
+
+  Widget _box(InventoryRow box, List<InventoryRow> inside) {
+    final open = !_closed.contains(box.id);
     final l10n = context.l10n;
-    final p = context.atlas;
-    final f = ref.watch(atlasFormatsProvider);
+    return SheetCard(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Expanded(child: _row(box, arrow: inside.isEmpty)),
+          if (inside.isNotEmpty)
+            IconButton(
+              key: Key('inventory-fold-${box.id}'),
+              tooltip: open ? l10n.inventoryClose : l10n.inventoryOpen,
+              constraints: const BoxConstraints(minWidth: AtlasLayout.minTouchTarget, minHeight: AtlasLayout.minTouchTarget),
+              icon: Icon(open ? Icons.expand_less : Icons.expand_more, color: context.atlas.textMuted),
+              onPressed: () => setState(() => open ? _closed.add(box.id) : _closed.remove(box.id)),
+            ),
+        ]),
+        if (open && inside.isNotEmpty) ...[Divider(height: 1, color: context.atlas.border), ..._divided([for (final r in inside) _row(r, depth: r.depth - 1)])],
+      ]),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final lookup = ref.watch(catalogLookupProvider);
     final lang = Localizations.localeOf(context).languageCode;
-    final rows = inventoryRows(character, (i) => itemLabel(l10n, i, lookup, lang));
-    final muted = AtlasText.subtitle.copyWith(color: p.textMuted);
-
-    Widget row(InventoryRow r) {
-      final stats = statsOf(r.item, lookup);
-      final name = itemLabel(l10n, r.item, lookup, lang);
-      final cap = stats?.capacityLb;
-      final contents = cap == null ? 0.0 : contentsWeightLb(character, r.id, lookup);
-      final details = [
-        l10n.inventoryRowQuantity(r.item.quantity),
-        if (stats != null && stats.weightLb > 0) f.weight(rowWeightLb(r.item, lookup)),
-      ].join(' · ');
-      return Padding(
-        padding: EdgeInsets.only(left: _indent * r.depth),
-        child: InkWell(
-          key: Key('inventory-row-${r.id}'),
-          onTap: () => showItemActions(context, ref, character, r.id, editable: editable),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: AtlasSpacing.xs),
-              child: Row(children: [
-                if (r.item.personal != null)
-                  AtlasIcon(AtlasIcons.setPersonalItem, size: 32, color: p.primary, semanticLabel: name)
-                else
-                  ItemIcon(itemId: r.item.ref, size: 32, semanticLabel: name),
-                const SizedBox(width: AtlasSpacing.sm),
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(name, style: AtlasText.body.copyWith(color: p.textPrimary)),
-                    if (r.item.personal != null)
-                      Text(l10n.personalItemLabel, style: AtlasText.subtitle.copyWith(color: p.gold)),
-                    Text(details, style: muted),
-                    if (cap != null) Text(l10n.inventoryContents(f.weight(contents), f.weight(cap)), style: muted),
-                    if (cap != null && contents > cap)
-                      Text(l10n.inventoryContainerFull,
-                          key: Key('inventory-full-${r.id}'), style: AtlasText.subtitle.copyWith(color: p.warning)),
-                    if (stats == null) Text(l10n.inventoryMissingHelp, style: muted),
-                  ]),
-                ),
-                Icon(Icons.chevron_right, color: p.textMuted),
-              ]),
-            ),
-          ),
-        ),
+    final rows = inventoryRows(widget.character, (i) => itemLabel(l10n, i, lookup, lang));
+    final person = <InventoryRow>[];
+    final boxes = <(InventoryRow, List<InventoryRow>)>[];
+    for (final r in rows) {
+      if (r.depth > 0 && boxes.isNotEmpty) {
+        boxes.last.$2.add(r);
+      } else if (statsOf(r.item, lookup)?.isContainer == true || rows.any((x) => x.item.containerId == r.id)) {
+        boxes.add((r, []));
+      } else {
+        person.add(r);
+      }
+    }
+    final f = widget.filter;
+    final used = [for (final r in rows) if (statsOf(r.item, lookup)?.consumable == true) r];
+    final all = f == InventoryFilter.all;
+    final cards = [
+      if ((all || f == InventoryFilter.person) && person.isNotEmpty) _list(l10n.inventoryOnPerson, AtlasIcons.navCharacters, person),
+      if (f == InventoryFilter.consumables && used.isNotEmpty) _list(l10n.inventoryFilter(f.name), AtlasIcons.setInventory, used),
+      if (all || f == InventoryFilter.containers) for (final (box, inside) in boxes) _box(box, inside),
+    ];
+    if (cards.isEmpty) {
+      return SheetCard(
+        child: Text(rows.isEmpty ? l10n.inventoryEmpty : l10n.inventoryFilterEmpty, style: AtlasText.body.copyWith(color: context.atlas.textSecondary)),
       );
     }
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      for (final (i, w) in cards.indexed) ...[if (i > 0) const SizedBox(height: AtlasSpacing.sm), w],
+    ]);
+  }
+}
 
-    return SheetSection(
-      icon: const AtlasIcon(AtlasIcons.setInventory),
-      title: l10n.inventoryTitle,
-      children: [
-        if (rows.isEmpty) Text(l10n.inventoryEmpty, style: AtlasText.body.copyWith(color: p.textSecondary)),
-        for (final r in rows) row(r),
-        if (editable) ...[
+/// Pulsante oro "Aggiungi un oggetto": poi si sceglie da dove.
+class AddItemButton extends StatelessWidget {
+  const AddItemButton({super.key, required this.character});
+
+  final Character character;
+
+  Future<void> _ask(BuildContext context) async {
+    final library = await showAtlasPopup<bool>(context, (popup) {
+      final l10n = popup.l10n;
+      return AtlasPopup(
+        title: l10n.inventoryAddItem,
+        content: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          sheetButton(popup, key: const Key('inventory-add-library'), text: l10n.inventoryAddFromLibrary, icon: const AtlasIcon(AtlasIcons.navCompendium), onPressed: () => Navigator.pop(popup, true)),
           const SizedBox(height: AtlasSpacing.sm),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: OutlinedButton.icon(
-              key: const Key('inventory-add-library'),
-              onPressed: () => context.push(AppRoutes.compendiumCategory(CompendiumCategory.items.name)),
-              icon: const AtlasIcon(AtlasIcons.navCompendium),
-              label: Text(l10n.inventoryAddFromLibrary),
-            ),
-          ),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              key: const Key('inventory-add-personal'),
-              onPressed: () => showPersonalItemForm(context, character),
-              icon: const AtlasIcon(AtlasIcons.setAddItem),
-              label: Text(l10n.personalItemAdd),
-            ),
-          ),
-        ],
-      ],
+          sheetButton(popup, key: const Key('inventory-add-personal'), text: l10n.personalItemAdd, icon: const AtlasIcon(AtlasIcons.setAddItem), onPressed: () => Navigator.pop(popup, false)),
+        ]),
+        actions: [TextButton(onPressed: () => Navigator.pop(popup), child: Text(l10n.compClose))],
+      );
+    });
+    if (library == null || !context.mounted) return;
+    library ? context.push(AppRoutes.compendiumCategory(CompendiumCategory.items.name)) : showPersonalItemForm(context, character);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.atlas;
+    return FilledButton.icon(
+      key: const Key('inventory-add'),
+      style: FilledButton.styleFrom(
+        minimumSize: const Size.fromHeight(AtlasLayout.minTouchTarget),
+        backgroundColor: p.gold,
+        foregroundColor: p.readableOn(p.gold),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AtlasRadius.md)),
+      ),
+      onPressed: () => _ask(context),
+      icon: const Icon(Icons.add),
+      // Lo stile sta sul testo: così resta il carattere del tema.
+      label: Text(context.l10n.inventoryAddItem, textAlign: TextAlign.center, style: AtlasText.body.copyWith(color: p.readableOn(p.gold), fontWeight: FontWeight.bold, height: 1.2)),
     );
   }
 }

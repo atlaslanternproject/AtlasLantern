@@ -2976,7 +2976,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get characterSheetGuide1 => 'This is the character sheet. The tabs at the top split sheet, magic and bag. The gear opens the menu: \"Edit character\", this guide and \"Delete\", which always asks first.';
+  String get characterSheetGuide1 => 'This is the character sheet. The tabs at the top split sheet, magic, bag, features and story. The gear opens the menu: \"Edit character\", this guide and \"Delete\", which always asks first.';
 
   @override
   String get faqQ41 => 'How do I create a character?';
@@ -3072,7 +3072,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get characterLoadNoCoins => 'Coins don\'t count (switch off).';
 
   @override
-  String get characterSheetGuide2 => 'In the Purse tap − and + for coins, or the number to type it. \"Change to GP\" changes them all to gold without losing anything. The Load bar warns you if you carry too much, but never blocks anything: the DM decides.';
+  String get characterSheetGuide2 => 'In the Bag tap Coins to add, remove or change them to gold, and Weight to see your load. If you carry too much you get a warning, but it never blocks anything: the DM decides.';
 
   @override
   String get faqQ42 => 'How do the Purse and the Load work?';
@@ -3184,7 +3184,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inventoryReadOnly => 'View only';
 
   @override
-  String get characterSheetGuide3 => 'In the Inventory tap an item to use it (a charge, a potion, a torch), change its quantity, move it or remove it; if you make a mistake there\'s \"Undo\". Items come from the Library, or you write them yourself as a \"Personal item\". Rests, for now, recharge only items.';
+  String get characterSheetGuide3 => 'Also in the Bag, tap an item to use it (a charge, a potion, a torch), change its quantity, move it or remove it; if you make a mistake there\'s \"Undo\". \"Add an item\" takes it from the Library or lets you write it yourself as a \"Personal item\". Rests, for now, recharge only items.';
 
   @override
   String get faqQ43 => 'How do I add and arrange a character\'s items?';
@@ -6822,4 +6822,109 @@ class AppLocalizationsEn extends AppLocalizations {
   String sheetUncounted(String list) {
     return 'Not counted yet, add them yourself: $list.';
   }
+
+  @override
+  String get sheetFeaturesIncomplete => 'This character has no class or species saved yet: only the features that can be worked out appear here.';
+
+  @override
+  String sheetFeaturesGone(String codes) {
+    return 'Not found in the Library: $codes. Their features can\'t be shown.';
+  }
+
+  @override
+  String get sheetNoSubclass => 'Subclass not chosen yet: its features will appear here.';
+
+  @override
+  String sheetChosen(String names) {
+    return 'Chosen: $names';
+  }
+
+  @override
+  String sheetTraitOf(String species) {
+    return 'Trait: $species';
+  }
+
+  @override
+  String sheetFeatFrom(String source) {
+    String _temp0 = intl.Intl.selectLogic(
+      source,
+      {
+        'species': 'From species',
+        'background': 'From background',
+        'classFeature': 'From class',
+        'other': 'Feat',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetStoryEmpty => 'Not written yet';
+
+  @override
+  String get sheetStoryNote => 'All optional: the words are yours. What you write is saved automatically.';
+
+  @override
+  String inventoryFilter(String filter) {
+    String _temp0 = intl.Intl.selectLogic(
+      filter,
+      {
+        'all': 'All',
+        'person': 'On you',
+        'consumables': 'Consumables',
+        'containers': 'Containers',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inventoryFilterEmpty => 'No items here.';
+
+  @override
+  String get inventoryAddItem => 'Add an item';
+
+  @override
+  String get inventoryOpen => 'Show contents';
+
+  @override
+  String get inventoryClose => 'Hide contents';
+
+  @override
+  String get bagCoins => 'Coins';
+
+  @override
+  String get bagCoinsHint => 'Tap to change them';
+
+  @override
+  String get bagWeight => 'Weight';
+
+  @override
+  String bagWeightValue(String load, String capacity) {
+    return '$load / $capacity';
+  }
+
+  @override
+  String get bagWeightHint => 'Only a warning: the DM decides';
+
+  @override
+  String get bagValue => 'Value';
+
+  @override
+  String get bagValueHint => 'Items and coins';
+
+  @override
+  String bagValueDetail(String coins, String items) {
+    return 'Coins: $coins. Items: $items, at the rulebook price. Personal items have no price and don\'t count. What they sell for is up to the DM.';
+  }
+
+  @override
+  String get faqQ85 => 'How do I change my character\'s story?';
+
+  @override
+  String get faqA85 => 'Open its sheet, \"Story\" tab, and write in the frames: appearance, traits, ideals, bonds, flaws, backstory, allies and alignment. It saves by itself when you pause. The app never writes for you.';
+
+  @override
+  String get sheetSpeciesAndFeats => 'Species and feats';
 }
