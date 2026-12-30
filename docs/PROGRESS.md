@@ -2428,3 +2428,5 @@ Valutazione: 1) scelta, ritaglio e riduzione a 512 px esistono (`pick_image_flow
 - Prima di Conferma l'immagine resta sul dispositivo; parte solo dopo il sì del server; se fallisce il personaggio è salvo e la scheda dice "Riprova".
 - Nessuna modifica alle regole Firestore. Emulatore: Firestore 182/182, Storage 35/35 (18 prove nuove).
 - Accensione: ok del proprietario → `firebase deploy --only storage` → interruttore a true, testi di DA-CONFERMARE 67 → controlli → sito.
+
+**Pubblicato il 30/12/2026 (ok di Yato delle 16:33Z): solo il sito, v0.125.0**, con ritratto e creazione per tutti ancora spenti. Ricontrollati `version.json` e codice online, solo voci SRD. In attesa di conferma diretta: regole Storage e ritratto acceso, creazione aperta a tutti, unione in `main`, approvazione di REG145–148 e dei testi (DA-CONFERMARE 63–67).
