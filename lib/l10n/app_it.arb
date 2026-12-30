@@ -1578,11 +1578,11 @@
   "portraitChange": "Cambia",
   "portraitRemove": "Togli",
   "portraitLocalNote": "L'immagine resta su questo dispositivo finché non premi Conferma.",
-  "portraitDeviceFull": "Su questo dispositivo non c'è abbastanza spazio per tenere l'immagine. Libera un po' di spazio, o aggiungi il ritratto dalla scheda dopo aver creato il personaggio.",
+  "portraitDeviceFull": "Su questo dispositivo non c'è abbastanza spazio per tenere l'immagine. Libera un po' di spazio, o aggiungi il ritratto dopo aver creato il personaggio: nella scheda, ingranaggio > Modifica.",
   "portraitNotSent": "Il personaggio è salvo, ma il cambio del ritratto non è arrivato online. Per ora resta su questo dispositivo: controlla la connessione e riprova.",
   "portraitWaiting": "Ritratto in arrivo online: per ora lo vedi solo su questo dispositivo.",
   "faqQ83": "Come metto un ritratto al mio personaggio?",
-  "faqA83": "Mentre lo crei, nel passo Aspetto, o dopo dalla sua scheda: tocca \"Carica un ritratto\", scegli l'immagine e ritagliala nella cornice. Con \"Cambia\" e \"Togli\" la modifichi quando vuoi. Durante la creazione l'immagine resta sul dispositivo e va online solo dopo \"Conferma\". La vedi solo tu e si cancella con il personaggio. L'app non crea immagini: usa quelle che hai già.",
+  "faqA83": "Mentre lo crei, nel passo Aspetto, o dopo dalla sua scheda: tocca l'ingranaggio, poi \"Modifica\" e \"Carica un ritratto\", scegli l'immagine e ritagliala nella cornice. Con \"Cambia\" e \"Togli\", nello stesso posto, la modifichi quando vuoi. Durante la creazione l'immagine resta sul dispositivo e va online solo dopo \"Conferma\". La vedi solo tu e si cancella con il personaggio. L'app non crea immagini: usa quelle che hai già.",
   "creationSpellShowAll": "Mostra tutti e cerca ({count})",
   "creationGearMore": "E altre {count} cose",
   "creationReadyMoveNote": "{id, select, CLS001_1{Azione bonus: più danni e resistenza ai danni fisici} CLS001_3{Il tuo Dado Vita è il d12, il più alto di tutti} CLS002_1{Azione bonus: se fallisce una prova con il d20, aggiunge 1d6} CLS003_1{Fino a tre creature: +1d4 a tiri per colpire e tiri salvezza} CLS005_2{Azione bonus: recuperi 1d10 + 1 PF} CLS005_3{I nemici dovranno passare da te} CLS006_2{Una volta per turno: 1d6 danni in più} CLS006_3{Nasconderti usa la tua azione: cerca un buon riparo} CLS007_1{Senza armatura la tua CA diventa 13 + Destrezza} CLS008_2{Aggiungi il bonus di competenza all'iniziativa} CLS008_3{Senza armatura né scudo la CA è 10 + Destrezza + Saggezza} CLS009_2{Azione bonus: 5 PF da distribuire, tornano con un riposo lungo} CLS009_3{Al posto di un attacco: 1d10 danni in un cono o in una linea} CLS010_1{Azione bonus: 1d6 danni in più ogni volta che lo colpisci} CLS011_1{Azione bonus, 1 minuto: CD +1 e vantaggio per colpire con gli incantesimi} CLS012_1{Senza usare uno slot: la CA diventa 13 + Destrezza} CLS012_2{Azione bonus: 1d6 danni in più ogni volta che lo colpisci} other{}}",
@@ -1735,5 +1735,8 @@
   "levelUndone": "Salita annullata: il personaggio è tornato al livello di prima.",
   "levelBlocked": "{why, select, max{Questo personaggio è già al 20º livello, il massimo.} none{Per salire di livello serve una classe: questo personaggio non ne ha una salvata.} many{Per ora si può salire di livello solo con una classe sola.} readonly{Questo personaggio è stato salvato da una versione più nuova: aggiorna l''app per farlo salire di livello.} invalid{Il personaggio salito supera un limite dell''app: controlla le scelte.} other{La classe di questo personaggio non è nella tua Biblioteca: senza i suoi dati non posso calcolare il livello nuovo.}}",
   "faqQ86": "Come faccio salire di livello il mio personaggio?",
-  "faqA86": "Apri la sua scheda e tocca la freccia in alto. In quattro passi l'app ti fa scegliere punti ferita (media o dado), privilegi, talenti e incantesimi nuovi, poi ti mostra cosa cambia prima della conferma. Se hai sbagliato, tocca \"Annulla la salita\" nella pagina finale: dopo il ritorno alla scheda non si può più annullare. Per ora funziona con una classe sola."
+  "faqA86": "Apri la sua scheda e tocca la freccia in alto. In quattro passi l'app ti fa scegliere punti ferita (media o dado), privilegi, talenti e incantesimi nuovi, poi ti mostra cosa cambia prima della conferma. Se hai sbagliato, tocca \"Annulla la salita\" nella pagina finale: dopo il ritorno alla scheda non si può più annullare. Per ora funziona con una classe sola.",
+  "portraitRemoveTitle": "Togliere il ritratto?",
+  "portraitRemoveBody": "Il ritratto di {name} viene cancellato e al suo posto torna il simbolo della classe. Non si può annullare, ma puoi caricarne un altro quando vuoi.",
+  "portraitNow": "Il ritratto cambia subito, anche senza toccare \"Salva\"."
 }

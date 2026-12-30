@@ -1918,11 +1918,11 @@
   "portraitChange": "Change",
   "portraitRemove": "Remove",
   "portraitLocalNote": "The image stays on this device until you press Confirm.",
-  "portraitDeviceFull": "There isn't enough space on this device to keep the image. Free up some space, or add the portrait from the sheet after creating the character.",
+  "portraitDeviceFull": "There isn't enough space on this device to keep the image. Free up some space, or add the portrait after creating the character: on the sheet, gear > Edit.",
   "portraitNotSent": "Your character is safe, but the portrait change didn't get online. For now it stays on this device: check your connection and try again.",
   "portraitWaiting": "Portrait on its way online: for now you only see it on this device.",
   "faqQ83": "How do I add a portrait to my character?",
-  "faqA83": "While creating it, in the Appearance step, or later from its sheet: tap \"Upload a portrait\", pick the image and crop it to the frame. Use \"Change\" and \"Remove\" whenever you like. During creation the image stays on your device and goes online only after \"Confirm\". Only you can see it, and it is deleted with the character. The app doesn't create images: it uses the ones you already have.",
+  "faqA83": "While creating it, in the Appearance step, or later from its sheet: tap the gear, then \"Edit\" and \"Upload a portrait\", pick the image and crop it to the frame. Use \"Change\" and \"Remove\", in the same place, whenever you like. During creation the image stays on your device and goes online only after \"Confirm\". Only you can see it, and it is deleted with the character. The app doesn't create images: it uses the ones you already have.",
   "creationSpellShowAll": "Show all and search ({count})",
   "@creationSpellShowAll": {"placeholders":{"count":{"type":"int"}}},
   "creationGearMore": "And {count} more things",
@@ -2142,5 +2142,9 @@
   "levelBlocked": "{why, select, max{This character is already at level 20, the maximum.} none{Leveling up needs a class: this character has none saved.} many{For now you can only level up with a single class.} readonly{This character was saved by a newer version: update the app to level up.} invalid{The leveled-up character exceeds an app limit: check your choices.} other{This character's class is not in your Library: without its data I cannot work out the new level.}}",
   "@levelBlocked": {"placeholders":{"why":{"type":"String"}}},
   "faqQ86": "How do I level up my character?",
-  "faqA86": "Open the sheet and tap the arrow at the top. In four steps the app lets you choose Hit Points (average or die), features, feats and new spells, then shows what changes before you confirm. If you made a mistake, tap \"Undo the level up\" on the final page: once you go back to the sheet it can no longer be undone. For now it works with a single class."
+  "faqA86": "Open the sheet and tap the arrow at the top. In four steps the app lets you choose Hit Points (average or die), features, feats and new spells, then shows what changes before you confirm. If you made a mistake, tap \"Undo the level up\" on the final page: once you go back to the sheet it can no longer be undone. For now it works with a single class.",
+  "portraitRemoveTitle": "Remove the portrait?",
+  "portraitRemoveBody": "The portrait of {name} will be deleted and the class symbol will take its place. This can't be undone, but you can upload another one whenever you like.",
+  "@portraitRemoveBody": {"placeholders":{"name":{"type":"String"}}},
+  "portraitNow": "The portrait changes right away, even without tapping \"Save\"."
 }

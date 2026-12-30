@@ -256,8 +256,25 @@ void main() {
       expect(find.byType(RoundPortrait), findsNothing, reason: 'senza ritratto resta l\'icona');
       storage.fail = true;
       await open(AppRoutes.character('p1'));
-      await t.tap(find.byKey(const Key('portrait-pick')));
-      await t.pumpAndSettle();
+      expect(find.byKey(const Key('portrait-pick')), findsNothing, reason: 'i pulsanti stanno in Modifica');
+      Future<void> edit() async {
+        await t.tap(find.byKey(const Key('character-menu')));
+        await t.pumpAndSettle();
+        await t.tap(find.byKey(const Key('character-edit')));
+        await t.pumpAndSettle();
+      }
+
+      Future<void> tap(Finder f) async {
+        await t.ensureVisible(f);
+        await t.tap(f);
+        await t.pumpAndSettle();
+      }
+
+      await edit();
+      expect(find.text('Carica un ritratto'), findsOneWidget);
+      await tap(find.byKey(const Key('portrait-pick')));
+      expect(find.byKey(const Key('portrait-failed')), findsNWidgets(2), reason: 'in Modifica e sulla scheda');
+      await tap(find.text('Annulla'));
       expect(find.byType(OrnatePortrait), findsOneWidget);
       expect(find.byKey(const Key('portrait-failed')), findsOneWidget);
       storage.fail = false;
@@ -265,6 +282,14 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byKey(const Key('portrait-failed')), findsNothing);
       expect(storage.files.keys, ['p1']);
+      // Togliere chiede conferma.
+      await edit();
+      await tap(find.byKey(const Key('portrait-remove')));
+      await tap(find.text('Annulla').last);
+      expect(storage.files.keys, ['p1']);
+      await tap(find.byKey(const Key('portrait-remove')));
+      await tap(find.text('Togli').last);
+      expect(storage.files, isEmpty);
       expect(t.takeException(), isNull);
     });
   }

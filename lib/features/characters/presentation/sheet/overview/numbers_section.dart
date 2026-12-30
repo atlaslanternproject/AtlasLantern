@@ -39,6 +39,7 @@ class NumbersSection {
       spoken: '${l10n.creationNumberName(id)}: $shown',
       icon: wide || id == 'hp' ? icon : null,
       labelFirst: wide,
+      large: id == 'hp',
       onTap: value == null
           ? null
           : () => why.open(id,

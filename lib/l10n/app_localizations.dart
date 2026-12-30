@@ -9488,7 +9488,7 @@ abstract class AppLocalizations {
   /// No description provided for @portraitDeviceFull.
   ///
   /// In en, this message translates to:
-  /// **'There isn\'t enough space on this device to keep the image. Free up some space, or add the portrait from the sheet after creating the character.'**
+  /// **'There isn\'t enough space on this device to keep the image. Free up some space, or add the portrait after creating the character: on the sheet, gear > Edit.'**
   String get portraitDeviceFull;
 
   /// No description provided for @portraitNotSent.
@@ -9512,7 +9512,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA83.
   ///
   /// In en, this message translates to:
-  /// **'While creating it, in the Appearance step, or later from its sheet: tap \"Upload a portrait\", pick the image and crop it to the frame. Use \"Change\" and \"Remove\" whenever you like. During creation the image stays on your device and goes online only after \"Confirm\". Only you can see it, and it is deleted with the character. The app doesn\'t create images: it uses the ones you already have.'**
+  /// **'While creating it, in the Appearance step, or later from its sheet: tap the gear, then \"Edit\" and \"Upload a portrait\", pick the image and crop it to the frame. Use \"Change\" and \"Remove\", in the same place, whenever you like. During creation the image stays on your device and goes online only after \"Confirm\". Only you can see it, and it is deleted with the character. The app doesn\'t create images: it uses the ones you already have.'**
   String get faqA83;
 
   /// No description provided for @creationSpellShowAll.
@@ -10432,6 +10432,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the sheet and tap the arrow at the top. In four steps the app lets you choose Hit Points (average or die), features, feats and new spells, then shows what changes before you confirm. If you made a mistake, tap \"Undo the level up\" on the final page: once you go back to the sheet it can no longer be undone. For now it works with a single class.'**
   String get faqA86;
+
+  /// No description provided for @portraitRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the portrait?'**
+  String get portraitRemoveTitle;
+
+  /// No description provided for @portraitRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The portrait of {name} will be deleted and the class symbol will take its place. This can\'t be undone, but you can upload another one whenever you like.'**
+  String portraitRemoveBody(String name);
+
+  /// No description provided for @portraitNow.
+  ///
+  /// In en, this message translates to:
+  /// **'The portrait changes right away, even without tapping \"Save\".'**
+  String get portraitNow;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

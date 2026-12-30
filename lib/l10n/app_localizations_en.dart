@@ -6382,7 +6382,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get portraitLocalNote => 'The image stays on this device until you press Confirm.';
 
   @override
-  String get portraitDeviceFull => 'There isn\'t enough space on this device to keep the image. Free up some space, or add the portrait from the sheet after creating the character.';
+  String get portraitDeviceFull => 'There isn\'t enough space on this device to keep the image. Free up some space, or add the portrait after creating the character: on the sheet, gear > Edit.';
 
   @override
   String get portraitNotSent => 'Your character is safe, but the portrait change didn\'t get online. For now it stays on this device: check your connection and try again.';
@@ -6394,7 +6394,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ83 => 'How do I add a portrait to my character?';
 
   @override
-  String get faqA83 => 'While creating it, in the Appearance step, or later from its sheet: tap \"Upload a portrait\", pick the image and crop it to the frame. Use \"Change\" and \"Remove\" whenever you like. During creation the image stays on your device and goes online only after \"Confirm\". Only you can see it, and it is deleted with the character. The app doesn\'t create images: it uses the ones you already have.';
+  String get faqA83 => 'While creating it, in the Appearance step, or later from its sheet: tap the gear, then \"Edit\" and \"Upload a portrait\", pick the image and crop it to the frame. Use \"Change\" and \"Remove\", in the same place, whenever you like. During creation the image stays on your device and goes online only after \"Confirm\". Only you can see it, and it is deleted with the character. The app doesn\'t create images: it uses the ones you already have.';
 
   @override
   String creationSpellShowAll(int count) {
@@ -7246,4 +7246,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA86 => 'Open the sheet and tap the arrow at the top. In four steps the app lets you choose Hit Points (average or die), features, feats and new spells, then shows what changes before you confirm. If you made a mistake, tap \"Undo the level up\" on the final page: once you go back to the sheet it can no longer be undone. For now it works with a single class.';
+
+  @override
+  String get portraitRemoveTitle => 'Remove the portrait?';
+
+  @override
+  String portraitRemoveBody(String name) {
+    return 'The portrait of $name will be deleted and the class symbol will take its place. This can\'t be undone, but you can upload another one whenever you like.';
+  }
+
+  @override
+  String get portraitNow => 'The portrait changes right away, even without tapping \"Save\".';
 }

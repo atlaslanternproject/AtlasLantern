@@ -25,6 +25,9 @@ typedef HeaderTrailingBuilder = Widget Function(BuildContext context, double wid
 /// Spazio della freccia indietro (pulsante da 48 + spazio): serve a chi allinea con il titolo.
 const double headerBackWidth = AtlasLayout.minTouchTarget + AtlasSpacing.sm;
 
+/// Larghezza minima (con il testo normale) per tenere il sottotitolo accanto ai comandi.
+const double _nearWidth = 320;
+
 class AtlasSettingsHeader extends StatelessWidget {
   final String title;
   /// null = niente freccia indietro (pagine principali, es. Impostazioni).
@@ -69,6 +72,9 @@ class AtlasSettingsHeader extends StatelessWidget {
       alignment: Alignment.centerLeft,
       child: Text(title, maxLines: 1, style: titleStyle),
     );
+    final subtitleText = Text(subtitle ?? '', style: AtlasText.subtitle.copyWith(color: context.atlas.textSecondary, height: compact ? 1.2 : null));
+    // [compact] con i comandi: il sottotitolo sta subito sotto il titolo, se c'è posto accanto ai comandi.
+    bool near(double width) => compact && subtitle != null && titleReplacement == null && width / MediaQuery.textScalerOf(context).scale(1) >= _nearWidth;
     Widget row(double width) => Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -81,7 +87,14 @@ class AtlasSettingsHeader extends StatelessWidget {
               ),
               const SizedBox(width: AtlasSpacing.sm),
             ],
-            Expanded(child: titleReplacement ?? (trailing == null ? titles : oneLineTitle)),
+            Expanded(
+              child: titleReplacement ??
+                  (trailing == null
+                      ? titles
+                      : near(width)
+                          ? Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [oneLineTitle, subtitleText])
+                          : oneLineTitle),
+            ),
             if (trailing != null) trailing!(context, width),
             // Q11-5: simbolo grande della classe, solo nelle pagine principali.
             if (onBack == null) const ClassSymbolBadge(),
@@ -94,11 +107,11 @@ class AtlasSettingsHeader extends StatelessWidget {
           : LayoutBuilder(
               builder: (context, box) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 row(box.maxWidth),
-                if (subtitle != null)
+                if (subtitle != null && !near(box.maxWidth))
                   Padding(
                     // Allineato al titolo (dopo la freccia indietro).
                     padding: EdgeInsets.only(left: onBack == null ? 0 : headerBackWidth),
-                    child: Text(subtitle!, style: AtlasText.subtitle.copyWith(color: context.atlas.textSecondary)),
+                    child: subtitleText,
                   ),
               ]),
             ),

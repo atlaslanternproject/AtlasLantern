@@ -42,7 +42,7 @@ class OverviewSide extends ConsumerWidget {
     if (!ref.watch(sheetReadyProvider)) return const Center(child: AtlasLoader());
     final n = NumbersSection(context, character, SheetWhy.of(context, character, ref.watch(sheetCatalogProvider)), feet: _feet(ref));
     return _column([
-      HeadSection(character: character, editable: editable, hitPoints: n.hitPoints),
+      HeadSection(character: character, hitPoints: n.hitPoints),
       n.main(wide: true),
       n.abilities(wide: true),
       if (editable) RestSection(character: character), // F5.6
@@ -90,7 +90,7 @@ class OverviewTab extends ConsumerWidget {
     }
     final n = NumbersSection(context, character, why, feet: feet);
     return _column([
-      HeadSection(character: character, editable: editable, hitPoints: n.hitPoints),
+      HeadSection(character: character, hitPoints: n.hitPoints),
       n.main(wide: false),
       n.abilities(wide: false),
       ...notes,

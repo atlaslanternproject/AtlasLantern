@@ -6392,7 +6392,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get portraitLocalNote => 'L\'immagine resta su questo dispositivo finché non premi Conferma.';
 
   @override
-  String get portraitDeviceFull => 'Su questo dispositivo non c\'è abbastanza spazio per tenere l\'immagine. Libera un po\' di spazio, o aggiungi il ritratto dalla scheda dopo aver creato il personaggio.';
+  String get portraitDeviceFull => 'Su questo dispositivo non c\'è abbastanza spazio per tenere l\'immagine. Libera un po\' di spazio, o aggiungi il ritratto dopo aver creato il personaggio: nella scheda, ingranaggio > Modifica.';
 
   @override
   String get portraitNotSent => 'Il personaggio è salvo, ma il cambio del ritratto non è arrivato online. Per ora resta su questo dispositivo: controlla la connessione e riprova.';
@@ -6404,7 +6404,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ83 => 'Come metto un ritratto al mio personaggio?';
 
   @override
-  String get faqA83 => 'Mentre lo crei, nel passo Aspetto, o dopo dalla sua scheda: tocca \"Carica un ritratto\", scegli l\'immagine e ritagliala nella cornice. Con \"Cambia\" e \"Togli\" la modifichi quando vuoi. Durante la creazione l\'immagine resta sul dispositivo e va online solo dopo \"Conferma\". La vedi solo tu e si cancella con il personaggio. L\'app non crea immagini: usa quelle che hai già.';
+  String get faqA83 => 'Mentre lo crei, nel passo Aspetto, o dopo dalla sua scheda: tocca l\'ingranaggio, poi \"Modifica\" e \"Carica un ritratto\", scegli l\'immagine e ritagliala nella cornice. Con \"Cambia\" e \"Togli\", nello stesso posto, la modifichi quando vuoi. Durante la creazione l\'immagine resta sul dispositivo e va online solo dopo \"Conferma\". La vedi solo tu e si cancella con il personaggio. L\'app non crea immagini: usa quelle che hai già.';
 
   @override
   String creationSpellShowAll(int count) {
@@ -7256,4 +7256,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA86 => 'Apri la sua scheda e tocca la freccia in alto. In quattro passi l\'app ti fa scegliere punti ferita (media o dado), privilegi, talenti e incantesimi nuovi, poi ti mostra cosa cambia prima della conferma. Se hai sbagliato, tocca \"Annulla la salita\" nella pagina finale: dopo il ritorno alla scheda non si può più annullare. Per ora funziona con una classe sola.';
+
+  @override
+  String get portraitRemoveTitle => 'Togliere il ritratto?';
+
+  @override
+  String portraitRemoveBody(String name) {
+    return 'Il ritratto di $name viene cancellato e al suo posto torna il simbolo della classe. Non si può annullare, ma puoi caricarne un altro quando vuoi.';
+  }
+
+  @override
+  String get portraitNow => 'Il ritratto cambia subito, anche senza toccare \"Salva\".';
 }

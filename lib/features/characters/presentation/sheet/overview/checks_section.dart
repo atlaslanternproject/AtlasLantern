@@ -21,6 +21,8 @@ Widget sheetButton(BuildContext context, {required Key key, required String text
   final style = OutlinedButton.styleFrom(
     minimumSize: const Size.fromHeight(AtlasLayout.minTouchTarget),
     foregroundColor: p.textPrimary,
+    // Pieno come le altre caselle: lo sfondo di classe non passa sotto.
+    backgroundColor: p.surface,
     side: BorderSide(color: p.primary),
     padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.sm, vertical: AtlasSpacing.xs),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AtlasRadius.md)),
