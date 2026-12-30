@@ -55,6 +55,7 @@ class CreationNames {
         'cantrips' => l10n.creationCantrips,
         'book' => l10n.creationSpellbook,
         'prepared' => l10n.creationPreparedSpells,
+        'subclass' => l10n.levelSubclass,
         _ => switch (_local(c.title)) {
             '' => l10n.creationClassTools,
             final name when c.kind == ChoiceKind.option || c.kind == ChoiceKind.feat || c.kind == ChoiceKind.weapon => name,

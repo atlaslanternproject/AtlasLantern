@@ -104,7 +104,7 @@ class CreationChoiceOptions extends StatelessWidget {
         columns: columns,
         onChanged: (l) => onChange((d) => d.withPicks(choice.id, l)),
       ),
-      if (choice.kind == ChoiceKind.feat)
+      if (choice.kind == ChoiceKind.feat || choice.id == 'subclass')
         for (final f in picks)
           if (view.catalog.byId[f] case final feat?)
             Padding(
@@ -146,19 +146,23 @@ class CreationChoiceSection extends StatelessWidget {
 }
 
 class CreationChoiceFold extends StatelessWidget {
-  const CreationChoiceFold({super.key, required this.view, required this.choice, required this.onChange, this.help});
+  const CreationChoiceFold({super.key, required this.view, required this.choice, required this.onChange, this.help, this.title, this.child});
 
   final CreationView view;
   final CreationChoice choice;
   final DraftChange onChange;
+
+  /// Titolo e contenuto propri (Sali di livello); null = quelli della scelta.
+  final String? title;
+  final Widget? child;
 
   /// Codice del glossario per il "?" (null = niente).
   final String? help;
 
   /// Testi SRD del privilegio e dell'opzione scelta (solo per le scelte di classe con opzioni).
   List<String> _texts(String lang) {
-    final text = view.cls?.textIn(lang);
-    if (choice.kind != ChoiceKind.option || text == null || !choice.id.startsWith('class.')) return const [];
+    final text = view.textEntry(choice)?.textIn(lang);
+    if (choice.kind != ChoiceKind.option || text == null) return const [];
     final parts = splitClassText(text);
     String? body(List<TextSection> l, String? title) => l.where((s) => s.title == title).firstOrNull?.bodyOf(text);
     return [
@@ -181,7 +185,7 @@ class CreationChoiceFold extends StatelessWidget {
         id: choice.id,
         // Se le voci non bastano la riga resta aperta: l'avviso si deve vedere.
         done: view.choiceDone(choice) && !view.short(choice),
-        title: names.title(choice),
+        title: title ?? names.title(choice),
         badge: cramped ? null : count,
         preview: picks.isEmpty ? context.l10n.creationToFinish : [for (final x in picks) names.option(choice, x)].join(', '),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -192,7 +196,7 @@ class CreationChoiceFold extends StatelessWidget {
               if (cramped) count,
             ]),
           if (cramped) const SizedBox(height: AtlasSpacing.sm),
-          CreationChoiceOptions(view: view, choice: choice, onChange: onChange),
+          child ?? CreationChoiceOptions(view: view, choice: choice, onChange: onChange),
           for (final t in texts.skip(1)) Padding(padding: const EdgeInsets.only(top: AtlasSpacing.sm), child: EntryText(t)),
         ]),
       ),

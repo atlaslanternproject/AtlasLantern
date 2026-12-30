@@ -5,7 +5,6 @@
 // sottoclasse, voce non visibile) si dice con una frase. Elenchi: domain/sheet/sheet_features.dart.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../../compendium/domain/class_text.dart';
 import '../../../../../compendium/domain/compendium_entry.dart';
 import '../../../../../compendium/domain/trait_text.dart';
 import '../../../../../compendium/presentation/species_facts.dart';
@@ -24,6 +23,7 @@ import '../../../providers/sheet_providers.dart';
 import '../sheet_card.dart';
 import '../sheet_frame.dart';
 import 'feature_row.dart';
+import 'sheet_feature_row.dart';
 
 class FeaturesTab extends ConsumerWidget {
   const FeaturesTab({super.key, required this.character});
@@ -75,34 +75,13 @@ class FeaturesTab extends ConsumerWidget {
       );
 
   String _text(CompendiumEntry e, String lang) => e.textIn(lang) ?? e.textIn('en') ?? '';
-  String _local(Map<String, String> n, String lang) => n[lang] ?? n['it'] ?? n['en'] ?? '';
 
   Widget? _group(BuildContext context, CreationNames names, SheetFeatureGroup g) {
     final e = names.catalog.byId[g.entryId];
     if (e == null) return null;
     final l10n = context.l10n, lang = names.lang;
-    final parts = splitClassText(_text(e, lang));
-    Widget row(SheetFeature f) {
-      final name = _local(f.feature.name, lang);
-      final section = featureSection(parts, name, f.feature.level);
-      final options = [for (final c in f.choices) for (final o in c.choice.options) if (c.picks.contains(o.code)) _local(o.name, lang)];
-      final picked = [
-        for (final c in f.choices)
-          for (final code in c.picks) c.choice.options.where((o) => o.code == code).map((o) => _local(o.name, lang)).firstOrNull ?? names.entry(code),
-      ];
-      return FeatureRow(
-        key: Key('feature-${g.entryId}-${f.feature.code}-${f.feature.level}'),
-        entry: e,
-        title: name,
-        preview: picked.isEmpty ? l10n.sheetSpellLevel(f.feature.level) : picked.join(', '),
-        chosen: picked.isEmpty ? null : l10n.sheetChosen(picked.join(', ')),
-        text: section?.bodyOf(parts.text) ?? '',
-        parts: [for (final s in parts.options) if (options.contains(s.title)) (s.title, s.bodyOf(parts.text))],
-      );
-    }
-
     return _titled(context, g.subclass ? e.displayName(lang) : l10n.creationClassLevel(e.displayName(lang), g.level), [
-      for (final f in g.features) row(f),
+      for (final f in g.features) ?sheetFeatureRow(context, names, g.entryId, f),
       if (g.subclassMissing) AtlasErrorBox(key: const Key('features-no-subclass'), message: l10n.sheetNoSubclass, info: true),
     ]);
   }

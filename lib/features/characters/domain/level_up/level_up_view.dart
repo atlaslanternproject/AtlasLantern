@@ -4,6 +4,7 @@
 // il personaggio che ne esce: level_up_result.dart. Solo Dart puro.
 import '../../../../compendium/domain/compendium_entry.dart';
 import '../../../../rules/rules.dart';
+import '../../../creation/domain/creation_catalog.dart';
 import '../../../creation/domain/creation_choice.dart';
 import '../../../creation/domain/creation_draft.dart';
 import '../../../creation/domain/creation_grants.dart';
@@ -19,9 +20,20 @@ import 'level_up_slots.dart';
 const String _magicalSecrets = 'magicalSecrets';
 const List<String> _secretLists = ['cleric', 'druid', 'wizard'];
 
-/// Si può salire: una classe visibile e sotto il 20º livello.
-bool canLevelUp(CharacterBase base) => base.build.classes.length == 1 && base.build.level < maxLevelOfCharacter;
 const int maxLevelOfCharacter = 20;
+
+/// Si può salire: una classe e sotto il 20º livello.
+bool canLevelUp(CharacterBase base) => base.build.classes.length == 1 && base.build.level < maxLevelOfCharacter;
+
+/// Perché non si può salire (codice di levelBlocked nei testi); null = si può.
+String? levelUpBlock(Character c, CreationCatalog catalog, {required bool editable}) {
+  final classes = c.base.build.classes;
+  if (!editable) return 'readonly';
+  if (classes.isEmpty) return 'none';
+  if (classes.length > 1) return 'many';
+  if (c.base.build.level >= maxLevelOfCharacter) return 'max';
+  return catalog.entry(classes.single.id, 'class') == null || catalog.classData(classes.single.id) == null ? 'hidden' : null;
+}
 
 class LevelUpView extends CreationView {
   LevelUpView(super.draft, super.catalog, this.base, {this.index = 0});
@@ -71,6 +83,13 @@ class LevelUpView extends CreationView {
   }
 
   @override
+  CompendiumEntry? textEntry(CreationChoice c) {
+    final slot = c.id.startsWith('in.') ? c.id.substring(3) : c.id;
+    if (slot.startsWith('sub.')) return catalog.byId[subclassId];
+    return slot.startsWith('class.') ? cls : null;
+  }
+
+  @override
   Set<String> get skills => _skills.trained;
 
   late final List<CreationChoice> _choices = levelUpChoices(this, trained: _skills.trained, expert: _skills.expert);
@@ -84,8 +103,9 @@ class LevelUpView extends CreationView {
   @override
   List<CreationGrant> get grants => _grants;
 
+  late final Map<String, int> _scores = {for (final MapEntry(:key, :value) in finalAbilities(result(this)).entries) key.code: value};
   @override
-  Map<String, int> get scores => {for (final MapEntry(:key, :value) in finalAbilities(result(this)).entries) key.code: value};
+  Map<String, int> get scores => _scores;
 
   /// Il modo di aumentare i punteggi del talento scelto.
   AbilityIncrease? get increase =>

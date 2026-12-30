@@ -6927,4 +6927,323 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sheetSpeciesAndFeats => 'Species and feats';
+
+  @override
+  String levelUpTitle(String name, int level) {
+    return '$name reaches level $level';
+  }
+
+  @override
+  String get levelUpOpen => 'Level up';
+
+  @override
+  String levelStepName(String step) {
+    String _temp0 = intl.Intl.selectLogic(
+      step,
+      {
+        'classe': 'Class',
+        'hp': 'Hit Points',
+        'news': 'New',
+        'other': 'Confirm',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelStepNumbered(int n, String name) {
+    return '$n. $name';
+  }
+
+  @override
+  String levelStepSpoken(int n, String name) {
+    return 'Step $n of 4: $name';
+  }
+
+  @override
+  String get levelWhichClass => 'Which class?';
+
+  @override
+  String levelMoreSpells(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more spells',
+      one: '1 more spell',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelMoreCantrips(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more cantrips',
+      one: '1 more cantrip',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelMoreBook(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n new spells in the book',
+      one: '1 new spell in the book',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get levelMoreHp => 'Hit Points';
+
+  @override
+  String levelSpellsFromTo(String what, int from, int to) {
+    String _temp0 = intl.Intl.selectLogic(
+      what,
+      {
+        'cantrips': 'From $from to $to cantrips.',
+        'book': 'From $from to $to in the book.',
+        'other': 'From $from to $to prepared.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelSpellMax(int level) {
+    return 'Up to level $level.';
+  }
+
+  @override
+  String levelHpAverage(int n) {
+    return 'Average: $n';
+  }
+
+  @override
+  String levelHpRoll(int sides) {
+    return 'Roll 1d$sides';
+  }
+
+  @override
+  String levelHpGain(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '+$n Hit Points',
+      one: '+1 Hit Point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelHpFromAverage(int n) {
+    return '$n average';
+  }
+
+  @override
+  String levelHpFromDie(int n) {
+    return '$n from the die';
+  }
+
+  @override
+  String levelHpFromCon(String n) {
+    return '$n Constitution';
+  }
+
+  @override
+  String levelHpFromOther(String n) {
+    return '$n from species, class and feats';
+  }
+
+  @override
+  String get levelHpMinimum => 'You always gain at least 1 Hit Point.';
+
+  @override
+  String levelHpFromTo(int from, int to) {
+    return 'From $from to $to';
+  }
+
+  @override
+  String get levelHpRollHint => 'Roll the Hit Die: the result becomes part of your Hit Points.';
+
+  @override
+  String levelHpRollReal(int sides) {
+    return 'Enter your d$sides result';
+  }
+
+  @override
+  String get levelHpChoose => 'Average or die: decide together at the table.';
+
+  @override
+  String get levelNewFeatures => 'New features';
+
+  @override
+  String get levelNothingNew => 'No new features at this level.';
+
+  @override
+  String get levelChoices => 'To choose';
+
+  @override
+  String get levelSubclass => 'Subclass';
+
+  @override
+  String levelIncreaseTitle(String name) {
+    return '$name: scores';
+  }
+
+  @override
+  String get levelIncreaseTwo => '+2 to one';
+
+  @override
+  String get levelIncreaseOneOne => '+1 to two';
+
+  @override
+  String levelScoreFromTo(int from, int to) {
+    return 'from $from to $to';
+  }
+
+  @override
+  String get levelScoreMax => 'already at the maximum';
+
+  @override
+  String levelSpellsTitle(String name) {
+    return '$name: spells';
+  }
+
+  @override
+  String get levelSwapTitle => 'Want to change something?';
+
+  @override
+  String levelSwap(String what) {
+    String _temp0 = intl.Intl.selectLogic(
+      what,
+      {
+        'cantrips': 'Replace a cantrip',
+        'other': 'Replace a spell',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelSwapFeature(String name) {
+    return 'Replace: $name';
+  }
+
+  @override
+  String get levelOptional => 'Optional';
+
+  @override
+  String get levelSwapOut => 'Which one do you give up?';
+
+  @override
+  String get levelSwapIn => 'Which one do you take instead?';
+
+  @override
+  String levelSwapDone(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String levelSwapHalf(String from) {
+    return 'You give up $from: choose what to take instead.';
+  }
+
+  @override
+  String levelMissing(String what) {
+    return 'To complete: $what.';
+  }
+
+  @override
+  String get levelTableWhat => 'What changes';
+
+  @override
+  String get levelTableBefore => 'Before';
+
+  @override
+  String get levelTableAfter => 'After';
+
+  @override
+  String levelRow(String row) {
+    String _temp0 = intl.Intl.selectLogic(
+      row,
+      {
+        'level': 'Level',
+        'hp': 'Hit Points',
+        'hitDice': 'Hit Dice',
+        'cantrips': 'Cantrips',
+        'prepared': 'Prepared spells',
+        'book': 'Spells in the book',
+        'pact': 'Pact slots',
+        'slots': 'Spell slots',
+        'proficiency': 'Proficiency',
+        'dc': 'Spell save DC',
+        'ac': 'Armor Class',
+        'initiative': 'Initiative',
+        'speed': 'Speed',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelSlotsOf(int count, int level) {
+    return '$count of level $level';
+  }
+
+  @override
+  String get levelYourChoices => 'Your choices';
+
+  @override
+  String get levelUndoHint => 'After confirming you can still undo from the next page. Once you go back to the sheet, the level stays.';
+
+  @override
+  String levelDoneTitle(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String levelDoneLine(String name) {
+    return '$name\'s lantern shines brighter.';
+  }
+
+  @override
+  String levelDoneHp(String n) {
+    return '$n HP';
+  }
+
+  @override
+  String get levelBackToSheet => 'Back to the sheet';
+
+  @override
+  String get levelUndo => 'Undo the level up';
+
+  @override
+  String get levelUndone => 'Level up undone: the character is back to the previous level.';
+
+  @override
+  String levelBlocked(String why) {
+    String _temp0 = intl.Intl.selectLogic(
+      why,
+      {
+        'max': 'This character is already at level 20, the maximum.',
+        'none': 'Leveling up needs a class: this character has none saved.',
+        'many': 'For now you can only level up with a single class.',
+        'readonly': 'This character was saved by a newer version: update the app to level up.',
+        'invalid': 'The leveled-up character exceeds an app limit: check your choices.',
+        'other': 'This character\'s class is not in your Library: without its data I cannot work out the new level.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get faqQ86 => 'How do I level up my character?';
+
+  @override
+  String get faqA86 => 'Open the sheet and tap the arrow at the top. In four steps the app lets you choose Hit Points (average or die), features, feats and new spells, then shows what changes before you confirm. If you made a mistake, tap \"Undo the level up\" on the final page: once you go back to the sheet it can no longer be undone. For now it works with a single class.';
 }

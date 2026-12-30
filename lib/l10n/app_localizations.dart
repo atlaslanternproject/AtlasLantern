@@ -10078,6 +10078,360 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Species and feats'**
   String get sheetSpeciesAndFeats;
+
+  /// No description provided for @levelUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} reaches level {level}'**
+  String levelUpTitle(String name, int level);
+
+  /// No description provided for @levelUpOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up'**
+  String get levelUpOpen;
+
+  /// No description provided for @levelStepName.
+  ///
+  /// In en, this message translates to:
+  /// **'{step, select, classe{Class} hp{Hit Points} news{New} other{Confirm}}'**
+  String levelStepName(String step);
+
+  /// No description provided for @levelStepNumbered.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}. {name}'**
+  String levelStepNumbered(int n, String name);
+
+  /// No description provided for @levelStepSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of 4: {name}'**
+  String levelStepSpoken(int n, String name);
+
+  /// No description provided for @levelWhichClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Which class?'**
+  String get levelWhichClass;
+
+  /// No description provided for @levelMoreSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 more spell} other{{n} more spells}}'**
+  String levelMoreSpells(int n);
+
+  /// No description provided for @levelMoreCantrips.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 more cantrip} other{{n} more cantrips}}'**
+  String levelMoreCantrips(int n);
+
+  /// No description provided for @levelMoreBook.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 new spell in the book} other{{n} new spells in the book}}'**
+  String levelMoreBook(int n);
+
+  /// No description provided for @levelMoreHp.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit Points'**
+  String get levelMoreHp;
+
+  /// No description provided for @levelSpellsFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{what, select, cantrips{From {from} to {to} cantrips.} book{From {from} to {to} in the book.} other{From {from} to {to} prepared.}}'**
+  String levelSpellsFromTo(String what, int from, int to);
+
+  /// No description provided for @levelSpellMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to level {level}.'**
+  String levelSpellMax(int level);
+
+  /// No description provided for @levelHpAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average: {n}'**
+  String levelHpAverage(int n);
+
+  /// No description provided for @levelHpRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll 1d{sides}'**
+  String levelHpRoll(int sides);
+
+  /// No description provided for @levelHpGain.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{+1 Hit Point} other{+{n} Hit Points}}'**
+  String levelHpGain(int n);
+
+  /// No description provided for @levelHpFromAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} average'**
+  String levelHpFromAverage(int n);
+
+  /// No description provided for @levelHpFromDie.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} from the die'**
+  String levelHpFromDie(int n);
+
+  /// No description provided for @levelHpFromCon.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Constitution'**
+  String levelHpFromCon(String n);
+
+  /// No description provided for @levelHpFromOther.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} from species, class and feats'**
+  String levelHpFromOther(String n);
+
+  /// No description provided for @levelHpMinimum.
+  ///
+  /// In en, this message translates to:
+  /// **'You always gain at least 1 Hit Point.'**
+  String get levelHpMinimum;
+
+  /// No description provided for @levelHpFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from} to {to}'**
+  String levelHpFromTo(int from, int to);
+
+  /// No description provided for @levelHpRollHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll the Hit Die: the result becomes part of your Hit Points.'**
+  String get levelHpRollHint;
+
+  /// No description provided for @levelHpRollReal.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your d{sides} result'**
+  String levelHpRollReal(int sides);
+
+  /// No description provided for @levelHpChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Average or die: decide together at the table.'**
+  String get levelHpChoose;
+
+  /// No description provided for @levelNewFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'New features'**
+  String get levelNewFeatures;
+
+  /// No description provided for @levelNothingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'No new features at this level.'**
+  String get levelNothingNew;
+
+  /// No description provided for @levelChoices.
+  ///
+  /// In en, this message translates to:
+  /// **'To choose'**
+  String get levelChoices;
+
+  /// No description provided for @levelSubclass.
+  ///
+  /// In en, this message translates to:
+  /// **'Subclass'**
+  String get levelSubclass;
+
+  /// No description provided for @levelIncreaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: scores'**
+  String levelIncreaseTitle(String name);
+
+  /// No description provided for @levelIncreaseTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'+2 to one'**
+  String get levelIncreaseTwo;
+
+  /// No description provided for @levelIncreaseOneOne.
+  ///
+  /// In en, this message translates to:
+  /// **'+1 to two'**
+  String get levelIncreaseOneOne;
+
+  /// No description provided for @levelScoreFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'from {from} to {to}'**
+  String levelScoreFromTo(int from, int to);
+
+  /// No description provided for @levelScoreMax.
+  ///
+  /// In en, this message translates to:
+  /// **'already at the maximum'**
+  String get levelScoreMax;
+
+  /// No description provided for @levelSpellsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: spells'**
+  String levelSpellsTitle(String name);
+
+  /// No description provided for @levelSwapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to change something?'**
+  String get levelSwapTitle;
+
+  /// No description provided for @levelSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'{what, select, cantrips{Replace a cantrip} other{Replace a spell}}'**
+  String levelSwap(String what);
+
+  /// No description provided for @levelSwapFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace: {name}'**
+  String levelSwapFeature(String name);
+
+  /// No description provided for @levelOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get levelOptional;
+
+  /// No description provided for @levelSwapOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one do you give up?'**
+  String get levelSwapOut;
+
+  /// No description provided for @levelSwapIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one do you take instead?'**
+  String get levelSwapIn;
+
+  /// No description provided for @levelSwapDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} → {to}'**
+  String levelSwapDone(String from, String to);
+
+  /// No description provided for @levelSwapHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'You give up {from}: choose what to take instead.'**
+  String levelSwapHalf(String from);
+
+  /// No description provided for @levelMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete: {what}.'**
+  String levelMissing(String what);
+
+  /// No description provided for @levelTableWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What changes'**
+  String get levelTableWhat;
+
+  /// No description provided for @levelTableBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get levelTableBefore;
+
+  /// No description provided for @levelTableAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get levelTableAfter;
+
+  /// No description provided for @levelRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{row, select, level{Level} hp{Hit Points} hitDice{Hit Dice} cantrips{Cantrips} prepared{Prepared spells} book{Spells in the book} pact{Pact slots} slots{Spell slots} proficiency{Proficiency} dc{Spell save DC} ac{Armor Class} initiative{Initiative} speed{Speed} other{}}'**
+  String levelRow(String row);
+
+  /// No description provided for @levelSlotsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of level {level}'**
+  String levelSlotsOf(int count, int level);
+
+  /// No description provided for @levelYourChoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choices'**
+  String get levelYourChoices;
+
+  /// No description provided for @levelUndoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'After confirming you can still undo from the next page. Once you go back to the sheet, the level stays.'**
+  String get levelUndoHint;
+
+  /// No description provided for @levelDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String levelDoneTitle(int level);
+
+  /// No description provided for @levelDoneLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s lantern shines brighter.'**
+  String levelDoneLine(String name);
+
+  /// No description provided for @levelDoneHp.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} HP'**
+  String levelDoneHp(String n);
+
+  /// No description provided for @levelBackToSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the sheet'**
+  String get levelBackToSheet;
+
+  /// No description provided for @levelUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo the level up'**
+  String get levelUndo;
+
+  /// No description provided for @levelUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up undone: the character is back to the previous level.'**
+  String get levelUndone;
+
+  /// No description provided for @levelBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{why, select, max{This character is already at level 20, the maximum.} none{Leveling up needs a class: this character has none saved.} many{For now you can only level up with a single class.} readonly{This character was saved by a newer version: update the app to level up.} invalid{The leveled-up character exceeds an app limit: check your choices.} other{This character\'s class is not in your Library: without its data I cannot work out the new level.}}'**
+  String levelBlocked(String why);
+
+  /// No description provided for @faqQ86.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I level up my character?'**
+  String get faqQ86;
+
+  /// No description provided for @faqA86.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the sheet and tap the arrow at the top. In four steps the app lets you choose Hit Points (average or die), features, feats and new spells, then shows what changes before you confirm. If you made a mistake, tap \"Undo the level up\" on the final page: once you go back to the sheet it can no longer be undone. For now it works with a single class.'**
+  String get faqA86;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

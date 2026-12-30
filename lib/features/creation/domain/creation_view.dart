@@ -43,6 +43,9 @@ class CreationView {
   /// Tutto ciò che il personaggio ha già, con la provenienza.
   late final List<CreationGrant> grants = [..._fixed, ...chosenGrants(draft, choices)];
 
+  /// La voce che ha il testo della scelta [c] (la classe; salendo di livello anche la sottoclasse).
+  CompendiumEntry? textEntry(CreationChoice c) => c.id.startsWith('class.') ? cls : null;
+
   List<CreationChoice> choicesOf(CreationStep s) => [for (final c in choices) if (c.step == s) c];
   CreationChoice? choice(String id) => choices.where((c) => c.id == id).firstOrNull;
 

@@ -6937,4 +6937,323 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sheetSpeciesAndFeats => 'Specie e talenti';
+
+  @override
+  String levelUpTitle(String name, int level) {
+    return '$name sale al $levelº livello';
+  }
+
+  @override
+  String get levelUpOpen => 'Sali di livello';
+
+  @override
+  String levelStepName(String step) {
+    String _temp0 = intl.Intl.selectLogic(
+      step,
+      {
+        'classe': 'Classe',
+        'hp': 'Punti ferita',
+        'news': 'Novità',
+        'other': 'Conferma',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelStepNumbered(int n, String name) {
+    return '$n. $name';
+  }
+
+  @override
+  String levelStepSpoken(int n, String name) {
+    return 'Passo $n di 4: $name';
+  }
+
+  @override
+  String get levelWhichClass => 'In quale classe?';
+
+  @override
+  String levelMoreSpells(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n incantesimi in più',
+      one: '1 incantesimo in più',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelMoreCantrips(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n trucchetti in più',
+      one: '1 trucchetto in più',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelMoreBook(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n incantesimi nuovi nel libro',
+      one: '1 incantesimo nuovo nel libro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get levelMoreHp => 'Punti ferita';
+
+  @override
+  String levelSpellsFromTo(String what, int from, int to) {
+    String _temp0 = intl.Intl.selectLogic(
+      what,
+      {
+        'cantrips': 'Da $from a $to trucchetti.',
+        'book': 'Da $from a $to nel libro.',
+        'other': 'Da $from a $to preparati.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelSpellMax(int level) {
+    return 'Fino al $levelº livello.';
+  }
+
+  @override
+  String levelHpAverage(int n) {
+    return 'Media: $n';
+  }
+
+  @override
+  String levelHpRoll(int sides) {
+    return 'Tira 1d$sides';
+  }
+
+  @override
+  String levelHpGain(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '+$n punti ferita',
+      one: '+1 punto ferita',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelHpFromAverage(int n) {
+    return '$n di media';
+  }
+
+  @override
+  String levelHpFromDie(int n) {
+    return '$n dal dado';
+  }
+
+  @override
+  String levelHpFromCon(String n) {
+    return '$n di Costituzione';
+  }
+
+  @override
+  String levelHpFromOther(String n) {
+    return '$n da specie, classe e talenti';
+  }
+
+  @override
+  String get levelHpMinimum => 'Si guadagna sempre almeno 1 punto ferita.';
+
+  @override
+  String levelHpFromTo(int from, int to) {
+    return 'Da $from a $to';
+  }
+
+  @override
+  String get levelHpRollHint => 'Tira il Dado Vita: il risultato diventa parte dei punti ferita.';
+
+  @override
+  String levelHpRollReal(int sides) {
+    return 'Scrivi il risultato del tuo d$sides';
+  }
+
+  @override
+  String get levelHpChoose => 'Media o dado: decidetelo insieme al tavolo.';
+
+  @override
+  String get levelNewFeatures => 'Nuovi privilegi';
+
+  @override
+  String get levelNothingNew => 'Nessun privilegio nuovo a questo livello.';
+
+  @override
+  String get levelChoices => 'Da scegliere';
+
+  @override
+  String get levelSubclass => 'Sottoclasse';
+
+  @override
+  String levelIncreaseTitle(String name) {
+    return '$name: punteggi';
+  }
+
+  @override
+  String get levelIncreaseTwo => '+2 a una';
+
+  @override
+  String get levelIncreaseOneOne => '+1 a due';
+
+  @override
+  String levelScoreFromTo(int from, int to) {
+    return 'da $from a $to';
+  }
+
+  @override
+  String get levelScoreMax => 'già al massimo';
+
+  @override
+  String levelSpellsTitle(String name) {
+    return '$name: incantesimi';
+  }
+
+  @override
+  String get levelSwapTitle => 'Vuoi cambiare qualcosa?';
+
+  @override
+  String levelSwap(String what) {
+    String _temp0 = intl.Intl.selectLogic(
+      what,
+      {
+        'cantrips': 'Sostituisci un trucchetto',
+        'other': 'Sostituisci un incantesimo',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelSwapFeature(String name) {
+    return 'Sostituisci: $name';
+  }
+
+  @override
+  String get levelOptional => 'Facoltativo';
+
+  @override
+  String get levelSwapOut => 'Quale lasci?';
+
+  @override
+  String get levelSwapIn => 'Quale prendi al suo posto?';
+
+  @override
+  String levelSwapDone(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String levelSwapHalf(String from) {
+    return 'Lasci $from: scegli cosa prendere al suo posto.';
+  }
+
+  @override
+  String levelMissing(String what) {
+    return 'Da completare: $what.';
+  }
+
+  @override
+  String get levelTableWhat => 'Cosa cambia';
+
+  @override
+  String get levelTableBefore => 'Prima';
+
+  @override
+  String get levelTableAfter => 'Dopo';
+
+  @override
+  String levelRow(String row) {
+    String _temp0 = intl.Intl.selectLogic(
+      row,
+      {
+        'level': 'Livello',
+        'hp': 'Punti ferita',
+        'hitDice': 'Dadi Vita',
+        'cantrips': 'Trucchetti',
+        'prepared': 'Incantesimi preparati',
+        'book': 'Incantesimi nel libro',
+        'pact': 'Slot del patto',
+        'slots': 'Slot incantesimo',
+        'proficiency': 'Competenza',
+        'dc': 'CD degli incantesimi',
+        'ac': 'Classe Armatura',
+        'initiative': 'Iniziativa',
+        'speed': 'Velocità',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelSlotsOf(int count, int level) {
+    return '$count di $levelº';
+  }
+
+  @override
+  String get levelYourChoices => 'Le tue scelte';
+
+  @override
+  String get levelUndoHint => 'Dopo la conferma puoi ancora annullare dalla pagina seguente. Quando torni alla scheda, il livello resta.';
+
+  @override
+  String levelDoneTitle(int level) {
+    return 'Livello $level';
+  }
+
+  @override
+  String levelDoneLine(String name) {
+    return 'La lanterna di $name brilla più forte.';
+  }
+
+  @override
+  String levelDoneHp(String n) {
+    return '$n PF';
+  }
+
+  @override
+  String get levelBackToSheet => 'Torna alla scheda';
+
+  @override
+  String get levelUndo => 'Annulla la salita';
+
+  @override
+  String get levelUndone => 'Salita annullata: il personaggio è tornato al livello di prima.';
+
+  @override
+  String levelBlocked(String why) {
+    String _temp0 = intl.Intl.selectLogic(
+      why,
+      {
+        'max': 'Questo personaggio è già al 20º livello, il massimo.',
+        'none': 'Per salire di livello serve una classe: questo personaggio non ne ha una salvata.',
+        'many': 'Per ora si può salire di livello solo con una classe sola.',
+        'readonly': 'Questo personaggio è stato salvato da una versione più nuova: aggiorna l\'\'app per farlo salire di livello.',
+        'invalid': 'Il personaggio salito supera un limite dell\'\'app: controlla le scelte.',
+        'other': 'La classe di questo personaggio non è nella tua Biblioteca: senza i suoi dati non posso calcolare il livello nuovo.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get faqQ86 => 'Come faccio salire di livello il mio personaggio?';
+
+  @override
+  String get faqA86 => 'Apri la sua scheda e tocca la freccia in alto. In quattro passi l\'app ti fa scegliere punti ferita (media o dado), privilegi, talenti e incantesimi nuovi, poi ti mostra cosa cambia prima della conferma. Se hai sbagliato, tocca \"Annulla la salita\" nella pagina finale: dopo il ritorno alla scheda non si può più annullare. Per ora funziona con una classe sola.';
 }

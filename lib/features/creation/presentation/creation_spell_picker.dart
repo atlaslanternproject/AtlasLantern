@@ -13,6 +13,7 @@ import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
+import '../domain/creation_catalog.dart';
 import '../domain/creation_choice.dart';
 import '../domain/creation_spells.dart';
 import '../domain/creation_view.dart';
@@ -68,12 +69,16 @@ class _CreationSpellPickerState extends State<CreationSpellPicker> {
     final prefix = creationKeyPrefix(choice.id);
     final all = [for (final id in choice.from) view.catalog.byId[id]!]
       ..sort((a, b) => a.displayName(names.lang).compareTo(b.displayName(names.lang)));
+    // Incantesimi di più livelli (Sali di livello): prima i più alti, e ogni casella dice il suo.
+    final mixed = {for (final e in all) CreationCatalog.spellLevel(e)}.length > 1;
+    if (mixed) all.sort((a, b) => switch (CreationCatalog.spellLevel(b).compareTo(CreationCatalog.spellLevel(a))) { 0 => a.displayName(names.lang).compareTo(b.displayName(names.lang)), final n => n });
     final schools = {for (final e in all) if (e.data['school'] is String) e.data['school'] as String}.toList()
       ..sort((a, b) => l10n.compSchoolName(a).compareTo(l10n.compSchoolName(b)));
     final q = _query.text.trim();
     final found = q.isEmpty ? all : SearchIndex(all).search(q, limit: all.length);
     final picks = view.draft.picks(choice.id);
-    final recommended = recommendedSpells(view.classData, choice.id, choice.from);
+    // "Per iniziare" vale solo per i primi incantesimi.
+    final recommended = mixed ? const <String>[] : recommendedSpells(view.classData, choice.id, choice.from);
     final short = !_all && all.length >= _searchFrom && AtlasLayout.isPhone(context);
     final first = [
       for (final e in all) if (recommended.contains(e.id)) e,
@@ -146,6 +151,7 @@ class _CreationSpellPickerState extends State<CreationSpellPicker> {
         entries: shown,
         selected: picks.toSet(),
         notes: {for (final e in shown) if (view.takenBy(choice, e.id) case final g?) e.id: names.from(g)},
+        tags: {if (mixed) for (final e in shown) e.id: l10n.sheetSpellLevel(CreationCatalog.spellLevel(e))},
         onPick: (e) => _toggle(e.id),
         detailId: widget.onShown == null ? _last : null,
         detail: view.catalog.byId[_last] == null ? null : CreationSpellCard(entry: view.catalog.byId[_last]!),

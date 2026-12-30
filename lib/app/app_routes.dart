@@ -21,6 +21,7 @@ class AppRoutes {
   // Personaggi (F5.3): l'elenco è una scheda della Home (Taverna); la scheda è una pagina.
   static const String characters = '/characters';
   static String character(String id) => '$characters/$id';
+  static String characterLevelUp(String id) => '$characters/$id/level-up';
 
   /// Creazione del personaggio (29/12/2026): i quattro modi e "Ti guido io".
   static const String creation = '/create';

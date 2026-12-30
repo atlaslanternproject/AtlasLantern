@@ -8,7 +8,12 @@ import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_spacing.dart';
 
 class CreationButtons extends StatelessWidget {
-  const CreationButtons({super.key, required this.nextLabel, required this.onNext, this.onBack, this.busy = false});
+  const CreationButtons({super.key, required this.nextLabel, required this.onNext, this.onBack, this.busy = false, this.color, this.stretch = false});
+
+  /// Colore del pulsante principale (null = oro) e metà larghezza anche su tablet e computer
+  /// (Sali di livello, 30/12/2026).
+  final Color? color;
+  final bool stretch;
 
   final VoidCallback? onBack;
   final String nextLabel;
@@ -31,7 +36,7 @@ class CreationButtons extends StatelessWidget {
           );
     final next = FilledButton(
       key: const Key('creation-next'),
-      style: FilledButton.styleFrom(minimumSize: size, backgroundColor: p.gold, foregroundColor: p.readableOn(p.gold)),
+      style: FilledButton.styleFrom(minimumSize: size, backgroundColor: color ?? p.gold, foregroundColor: p.readableOn(color ?? p.gold)),
       onPressed: busy ? null : onNext,
       child: busy ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)) : Text(nextLabel, textAlign: TextAlign.center),
     );
@@ -40,7 +45,7 @@ class CreationButtons extends StatelessWidget {
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [next, if (back != null) ...[const SizedBox(height: AtlasSpacing.sm), back]]);
       }
       final phone = AtlasLayout.formFactor(MediaQuery.sizeOf(context).width) == AtlasFormFactor.phone;
-      Widget wrap(Widget w) => phone ? Expanded(child: w) : w;
+      Widget wrap(Widget w) => phone || stretch ? Expanded(child: w) : w;
       return Row(mainAxisAlignment: MainAxisAlignment.end, children: [
         if (back != null) ...[wrap(back), const SizedBox(width: AtlasSpacing.sm)],
         wrap(next),

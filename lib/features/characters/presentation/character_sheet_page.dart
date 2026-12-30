@@ -20,6 +20,7 @@ import '../../mascot/presentation/guide/guide_steps.dart';
 import '../../mascot/presentation/guide/page_guide_gate.dart';
 import '../../mascot/provider/guide_session_provider.dart';
 import '../domain/character.dart';
+import '../domain/level_up/level_up_view.dart';
 import '../providers/character_providers.dart';
 import '../providers/last_character_provider.dart';
 import '../providers/portrait_providers.dart';
@@ -119,6 +120,8 @@ class _CharacterSheetPageState extends ConsumerState<CharacterSheetPage> {
       );
     }
     final who = c == null ? '' : characterWho(context, ref.watch(sheetCatalogProvider), c.base);
+    // La freccia "Sali di livello" c'è solo quando si può davvero salire.
+    final levelUp = c != null && editable && ref.watch(sheetReadyProvider) && levelUpBlock(c, ref.watch(sheetCatalogProvider), editable: editable) == null;
     final page = AtlasFixedHeaderPage(
       title: c?.base.name ?? l10n.navCharactersPage,
       subtitle: who.isEmpty ? null : who,
@@ -127,12 +130,21 @@ class _CharacterSheetPageState extends ConsumerState<CharacterSheetPage> {
       onBack: _back,
       trailing: c == null
           ? null
-          : (context, width) => IconButton(
-                key: const Key('character-menu'),
-                tooltip: l10n.sheetMenu,
-                icon: const AtlasIcon(AtlasIcons.navSettings),
-                onPressed: () => _menu(c, editable),
-              ),
+          : (context, width) => Row(mainAxisSize: MainAxisSize.min, children: [
+                if (levelUp)
+                  IconButton(
+                    key: const Key('character-level-up'),
+                    tooltip: l10n.levelUpOpen,
+                    icon: const AtlasIcon(AtlasIcons.setLevelUp),
+                    onPressed: () => context.push(AppRoutes.characterLevelUp(c.id)),
+                  ),
+                IconButton(
+                  key: const Key('character-menu'),
+                  tooltip: l10n.sheetMenu,
+                  icon: const AtlasIcon(AtlasIcons.navSettings),
+                  onPressed: () => _menu(c, editable),
+                ),
+              ]),
       body: SaveIssueWatcher(child: body),
     );
     if (c == null) return page;

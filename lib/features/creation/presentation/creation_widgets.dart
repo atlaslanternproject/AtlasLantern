@@ -36,6 +36,7 @@ class CreationPickGrid extends StatelessWidget {
     this.maxColumns = 4,
     this.keyPrefix = 'pick',
     this.notes = const {},
+    this.tags = const {},
     this.detailId,
     this.detail,
   });
@@ -48,6 +49,8 @@ class CreationPickGrid extends StatelessWidget {
 
   /// Voci già ottenute: codice → da dove ("dal background").
   final Map<String, String> notes;
+  /// Scritta piccola sopra l'icona: codice → testo (il livello dell'incantesimo).
+  final Map<String, String> tags;
   final String? detailId;
   final Widget? detail;
 
@@ -107,19 +110,21 @@ class CreationPickGrid extends StatelessWidget {
         entry: e,
         selected: selected.contains(e.id),
         note: notes[e.id],
+        tag: tags[e.id],
         nameSize: nameSize,
         onTap: () => onPick(e),
       );
 }
 
 class _Tile extends StatelessWidget {
-  const _Tile({super.key, required this.entry, required this.selected, required this.onTap, required this.nameSize, this.note});
+  const _Tile({super.key, required this.entry, required this.selected, required this.onTap, required this.nameSize, this.note, this.tag});
 
   final CompendiumEntry entry;
   final double nameSize;
   final bool selected;
   final VoidCallback onTap;
   final String? note;
+  final String? tag;
 
   @override
   Widget build(BuildContext context) {
@@ -132,7 +137,7 @@ class _Tile extends StatelessWidget {
       button: true,
       selected: selected,
       enabled: usable,
-      label: [name, if (!complete) context.l10n.creationMissingData, ?note].join('. '),
+      label: [name, ?tag, if (!complete) context.l10n.creationMissingData, ?note].join('. '),
       excludeSemantics: true,
       child: Material(
         color: Colors.transparent,
@@ -145,6 +150,7 @@ class _Tile extends StatelessWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget),
               child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
+                if (tag != null) Text(tag!, style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
                 Opacity(opacity: usable ? 1 : .5, child: EntryIcon(entry: entry, size: 36)),
                 const SizedBox(height: AtlasSpacing.xs),
                 Text(
