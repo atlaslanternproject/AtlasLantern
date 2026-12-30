@@ -2976,7 +2976,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get characterSheetGuide1 => 'This is the character sheet. The tabs at the top split sheet, magic, bag, features and story. The gear opens the menu: \"Edit character\", this guide and \"Delete\", which always asks first.';
+  String get characterSheetGuide1 => 'This is the character sheet. The tabs split sheet, magic, bag, features and story. At the top, the arrow levels your character up; the gear opens the menu: \"Edit character\" (the portrait is there too), this guide and \"Delete\", which always asks first.';
 
   @override
   String get faqQ41 => 'How do I create a character?';
@@ -3530,10 +3530,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqA52 => 'In the Library, under Items, with the Category filter (Tool, Weapon, Armor); weapon properties and masteries are under Rules. They are approved SRD 5.2.1 content: visible even without signing in and offline.';
 
   @override
-  String get faqQ53 => 'Why doesn\'t the sheet work out AC and attack rolls yet?';
+  String get faqQ53 => 'How does the sheet work out Armor Class and rolls?';
 
   @override
-  String get faqA53 => 'For now a character has only a name, Strength and size. The rules are ready and tested (Library > Rules, REG038–REG050) and will reach the sheet together with classes and proficiencies. The DM always has the last word.';
+  String get faqA53 => 'Tap a number on the sheet: \"Why this number?\" shows the sum step by step. Armor Class counts the armor and shield you carry on you; magic items and spells are not counted. Weapon attack rolls are not there yet: add them up yourself. The DM always has the last word.';
 
   @override
   String get faqQ54 => 'Why is the blowgun\'s range 7.5 m and not 7 m?';
@@ -3684,10 +3684,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get faqQ57 => 'Can I already choose feats and backgrounds for my character?';
+  String get faqQ57 => 'How do I choose feats and a background for my character?';
 
   @override
-  String get faqA57 => 'Not yet. Feats and backgrounds are in the Library and the app can already check their rules: prerequisites, ability score increases, equipment. The link to the character sheet will come in a later version. Meanwhile you can read them and note them on your paper sheet.';
+  String get faqA57 => 'You choose the background when you create the character, with its ability score increases and its feat. Other feats come when you level up: the app shows the ones whose prerequisites you meet.';
 
   @override
   String get faqQ58 => 'When does Lucien\'s guide appear?';
@@ -4142,10 +4142,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compSpeciesDiceGrow => 'grows at levels 5, 11 and 17';
 
   @override
-  String get faqQ61 => 'When can I choose my character\'s species?';
+  String get faqQ61 => 'Where do I choose my character\'s species?';
 
   @override
-  String get faqA61 => 'The 9 SRD species are already in the compendium, but they await approval: until then, the Library shows \"Species: Coming soon\". After approval you will see them in the Library; linking them to the character sheet will come together with classes.';
+  String get faqA61 => 'When you create the character, from Tavern > New character. Species are also in the Library, to read at your own pace. Their traits appear on the sheet, in the \"Features\" tab.';
 
   @override
   String get faqQ62 => 'A table doesn\'t fit on my phone screen: how do I read it?';
@@ -6819,11 +6819,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String sheetUncounted(String list) {
-    return 'Not counted yet, add them yourself: $list.';
-  }
-
-  @override
   String get sheetFeaturesIncomplete => 'This character has no class or species saved yet: only the features that can be worked out appear here.';
 
   @override
@@ -7257,4 +7252,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get portraitNow => 'The portrait changes right away, even without tapping \"Save\".';
+
+  @override
+  String imageOpenLarge(String name) {
+    return '$name: open full size';
+  }
+
+  @override
+  String get imageClose => 'Close the image';
+
+  @override
+  String get faqQ87 => 'Can I see a portrait larger?';
+
+  @override
+  String get faqA87 => 'Yes: tap the portrait on the character sheet or in Edit, or your photo in Tower (Settings) > Profile. Zoom with two fingers, the mouse wheel or a double tap. To close, tap the X or outside the image.';
 }

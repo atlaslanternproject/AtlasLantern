@@ -43,7 +43,7 @@ class NumbersSection {
       onTap: value == null
           ? null
           : () => why.open(id,
-              name: l10n.creationNumberName(id), value: value, note: why.note(l10n.sheetNumberNote(id), id), plainFirst: !sign, show: speed ? feet : null),
+              name: l10n.creationNumberName(id), value: value, note: l10n.sheetNumberNote(id), plainFirst: !sign, show: speed ? feet : null),
     );
   }
 
@@ -99,7 +99,7 @@ class NumbersSection {
                 name: name,
                 value: abilityExplained(character.base, a),
                 plainFirst: true,
-                note: why.note(l10n.sheetAbilityNote(scores[a]!, mod), 'ability'),
+                note: l10n.sheetAbilityNote(scores[a]!, mod),
               ),
             );
           }(),

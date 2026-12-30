@@ -88,6 +88,13 @@ CharacterBase result(LevelUpView v, {int? die}) {
     }
   }
   final data = v.classData;
+  // Aumenti fissi del 20º livello (Campione primordiale, Corpo e mente): si salvano nella classe.
+  for (final f in data == null ? const <ClassFeature>[] : classFeaturesAt(data, v.level)) {
+    final bonus = featureBonuses[f.code];
+    if (bonus == null || bonus.abilities.isEmpty) continue;
+    choices[classIncreaseKey] = [for (final e in bonus.abilities.entries) ...List.filled(e.value, e.key.code)];
+    choices[classIncreaseMaxKey] = ['${bonus.abilityMax}'];
+  }
   final fixed = data == null ? 1 : fixedHitPointsPerLevel(data.hitDie);
   return v.base.copyWith(
     build: _with(

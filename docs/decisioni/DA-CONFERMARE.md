@@ -807,7 +807,7 @@ Fatte come chiesto. Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la s
 Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice da annullare.
 1. **Codici**: CLS001–012 in ordine alfabetico italiano (come le icone che esistono già); sottoclassi con il prefisso **SCL**.
 2. **Nomi di privilegi, colonne e opzioni** stanno nei dati della voce (testo delle tabelle SRD IT/EN), non nei file di traduzione: sono testo SRD come i nomi delle voci. Le etichette della scheda (Dado Vita, Competenza nelle armi…) sono nei file di traduzione, con le parole dell'SRD italiano.
-3. **Due celle della tabella italiana diverse dal titolo del privilegio**: Chierico 20° "Intervento divino" (titolo: "Intervento divino superiore"), Ladro 20° "Pietra della buona fortuna" (titolo: "Colpo di fortuna"). Nella tabella ho lasciato la cella com'è; il testo resta com'è.
+3. **Due celle della tabella italiana diverse dal titolo del privilegio**: Chierico 20° "Intervento divino" (titolo: "Intervento divino superiore"), Ladro 20° "Pietra della buona fortuna" (titolo: "Colpo di fortuna"). Nella tabella avevo lasciato la cella com'è; **dalla v0.130.0 la tabella usa il nome del titolo per tutti e due** (ok di Yato alle correzioni, 30/12/2026).
 4. **Libro degli incantesimi** (equipaggiamento del Mago) non è una voce del compendio: è scritto per nome IT/EN nei dati, senza codice.
 5. **Bastone ferrato come focus** (Druido, Mago): è l'arma WPN002 con l'indicazione "focus druidico/arcano", nessuna voce nuova.
 6. **Lista degli incantesimi della classe**: non copiata; viene dai dati degli incantesimi (classi di ogni incantesimo).
@@ -1046,7 +1046,7 @@ Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (
 
 ## 71. Numeri della scheda (30/12/2026, v0.128.0) — DA CONFERMARE
 1. **CA e armatura**: l'inventario non dice che cosa è indossato. La scheda conta l'armatura e lo scudo che si hanno addosso (non dentro un contenitore), con l'addestramento della classe, e sceglie la combinazione con la CA più alta: come nella creazione. Il "Perché questo numero?" lo dice. Si risolve con "indossato" (PROPOSTA-STATO-DI-GIOCO.md).
-2. **Non contati**: oggetti magici, incantesimi e i privilegi dei livelli alti che cambiano un numero (Resilienza draconica, Movimento veloce, Movimento senza armatura, Girovago, Esperto di sopravvivenza disciplinato, Mente sfuggente, Aura di protezione, Factotum, Campione primordiale, Corpo e mente). Se il personaggio ne ha uno, il "Perché?" lo nomina. Da aggiungere con "Sali di livello".
+2. **Non contati**: oggetti magici, incantesimi e i privilegi dei livelli alti che cambiano un numero (Resilienza draconica, Movimento veloce, Movimento senza armatura, Girovago, Esperto di sopravvivenza disciplinato, Mente sfuggente, Aura di protezione, Factotum, Campione primordiale, Corpo e mente). **Dalla v0.130.0 questi privilegi sono contati**; restano fuori oggetti magici e incantesimi.
 3. **PF dei livelli dopo il primo**: i valori salvati; se mancano, il valore fisso dell'SRD, con la sua riga nel "Perché?".
 4. **Due classi**: competenze nelle armature e nei tiri salvezza solo dalla prima classe (REG127); quelle in più della seconda arriveranno con "Sali di livello".
 5. **Personaggi del modulo breve**: senza classe o specie PF, CA e velocità restano "—", con una frase che dice cosa manca.
@@ -1059,3 +1059,11 @@ Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (
 4. **Storia**: si salva da sola circa un secondo e mezzo dopo l'ultima lettera, e quando si cambia linguetta o si lascia l'app.
 5. **Righe segnaposto** ("Privilegio della sottoclasse") tolte dai Privilegi: al loro posto ci sono i privilegi veri della sottoclasse.
 6. **Testi nuovi**: chiavi `sheet…`, `bag…` e `inventory…` in `lib/l10n/app_it.arb` e `app_en.arb`, FAQ 85 e le tre frasi della guida.
+
+## 73. Sali di livello e ritratto (30/12/2026, v0.130.0) — DA CONFERMARE
+1. **Stregone, incantesimi preparati**: il testo italiano dice che se ne cambia uno a ogni riposo lungo, l'inglese (p. 66) a ogni livello da stregone. Seguo l'inglese.
+2. **Annullare una salita**: si può solo nella pagina finale. Dopo il ritorno alla scheda il livello resta, perché le scelte di prima non sono più salvate.
+3. **Minimo 1 punto ferita per livello**, anche con Costituzione negativa (REG065).
+4. **Privilegi contati nei numeri**: Movimento veloce, Girovago e Movimento senza armatura valgono con l'armatura usata per la CA mostrata. L'Aura di protezione è sommata ai propri tiri salvezza: non vale se si è incapacitati. Factotum si somma alle abilità senza competenza.
+5. **+4 del 20º livello** (Barbaro e Monaco, massimo 25): si applicano salendo al 20º.
+6. **Testi nuovi**: chiavi `level…` e `portrait…` in `lib/l10n/app_it.arb` e `app_en.arb`, FAQ 53, 57, 61, 83, 86.

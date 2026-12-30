@@ -7,21 +7,25 @@
 //   Difesa senza armatura dai dati della classe; i talenti con armorClassBonus (Stile Difesa).
 //   Fra le combinazioni possibili si mostra la più alta;
 // - Iniziativa: prova di Destrezza (REG083), più il bonus di competenza con Allerta;
+// - Privilegi che cambiano un numero (Movimento veloce, Resilienza draconica…): REG066;
 // - Velocità: REG060 (con l'opzione della specie), meno REG047 se l'armatura chiede più Forza.
 // NON coperti: gli incantesimi che cambiano la CA (es. Armatura magica) e i bonus temporanei.
 // Codici dei passaggi: hitDie, laterDice, laterFixed, ability e abilityLevels (AST), entry (voce),
-// base, proficiency (talento), heavyArmor (armatura). Solo Dart puro.
+// base, proficiency (talento), heavyArmor (armatura), feature (codice del privilegio). Solo Dart puro.
 import '../../../../compendium/domain/compendium_entry.dart';
 import '../../../../rules/rules.dart';
 
 /// Una classe per i calcoli: dati, livello, punti ferita salvati (il primo è il Dado Vita al
 /// massimo) e ciò che danno privilegi e opzioni già ottenuti.
 class NumberClass {
-  const NumberClass(this.data, {this.level = 1, this.hp = const [], this.grants = const []});
+  const NumberClass(this.data, {this.level = 1, this.hp = const [], this.grants = const [], this.bonuses = const {}});
   final ClassData data;
   final int level;
   final List<int> hp;
   final List<ClassGrant> grants;
+
+  /// Privilegi che cambiano un numero (REG066): codice → bonus.
+  final Map<String, FeatureBonus> bonuses;
 }
 
 /// Tutto ciò che serve ai calcoli, da qualunque parte arrivi.
@@ -72,8 +76,24 @@ CharacterNumbers characterNumbers(NumberFacts f) {
             ExplainStep('entry', speciesSpeed(species, option: f.speciesOption), detail: f.speciesId),
             if (armor?.worn case final a? when armorSpeedPenalty(strScore: scores![Ast.str]!, strengthMin: _int(a, 'strengthMin')) > 0)
               ExplainStep('heavyArmor', -armorSpeedPenaltyFt, detail: a.id),
+            for (final c in f.classes)
+              for (final MapEntry(:key, value: b) in c.bonuses.entries)
+                if (_speed(c, b, armor) case final n when n != 0) ExplainStep('feature', n, detail: key),
           ]),
   );
+}
+
+/// Piedi in più di un privilegio, se l'armatura mostrata lo permette.
+int _speed(NumberClass c, FeatureBonus b, _Armor? armor) {
+  final heavy = armor?.worn?.data['armorCategory'] == 'heavy';
+  final blocked = switch (b.speedLimit) {
+    SpeedLimit.heavyArmor => heavy,
+    SpeedLimit.anyArmorOrShield => armor?.worn != null || (armor?.shield ?? false),
+    null => false,
+  };
+  if (blocked) return 0;
+  final column = b.speedColumn == null ? null : c.data.column(b.speedColumn!)?.values[c.level.clamp(1, 20) - 1];
+  return column is num ? column.toInt() : b.speed;
 }
 
 ExplainStep _ability(Map<Ast, int> scores, Ast a, {int? value}) => ExplainStep('ability', value ?? abilityModifier(scores[a]!), detail: a.code);
@@ -102,13 +122,16 @@ Explained<int> _hp(NumberFacts f, Map<Ast, int> scores) {
     if (fixed != 0) ExplainStep('laterFixed', fixed),
     ExplainStep(f.level > 1 ? 'abilityLevels' : 'ability', total - first.data.hitDie - dice - fixed, detail: Ast.con.code),
     if (f.species case final s? when speciesHpBonus(s, f.level) != 0) ExplainStep('entry', speciesHpBonus(s, f.level), detail: f.speciesId),
+    for (final c in f.classes)
+      for (final MapEntry(:key, value: b) in c.bonuses.entries)
+        if (b.hpPerClassLevel != 0) ExplainStep('feature', b.hpPerClassLevel * c.level, detail: key),
     for (final x in f.feats)
       for (final e in _effects(x))
         if (e['hpPerLevel'] case final num n) ExplainStep('entry', n.toInt() * f.level, detail: x.id),
   ]);
 }
 
-typedef _Armor = ({List<ExplainStep> steps, CompendiumEntry? worn});
+typedef _Armor = ({List<ExplainStep> steps, CompendiumEntry? worn, bool shield});
 
 /// La combinazione con la CA più alta fra armature e scudi posseduti e difesa senza armatura.
 _Armor _bestArmor(NumberFacts f, Map<Ast, int> scores) {
@@ -123,6 +146,7 @@ _Armor _bestArmor(NumberFacts f, Map<Ast, int> scores) {
     final base = armorClass(dexMod: dex, armor: ac, shieldBonus: hand == null ? null : _int(hand, 'acBonus'));
     return (
       worn: worn,
+      shield: hand != null,
       steps: [
         for (final s in base.steps)
           switch (s.code) {
@@ -144,6 +168,9 @@ _Armor _bestArmor(NumberFacts f, Map<Ast, int> scores) {
     build(null),
     for (final g in grants)
       if (g.unarmoredDefense case final u?) build(null, extra: u.ability, shieldOk: u.shield),
+    for (final c in f.classes)
+      for (final b in c.bonuses.values)
+        if (b.unarmoredAbility case final a?) build(null, extra: a.code),
     for (final e in f.armor)
       if (trained.contains(e.data['armorCategory']) && e.data['acBase'] is num) build(e),
   ];

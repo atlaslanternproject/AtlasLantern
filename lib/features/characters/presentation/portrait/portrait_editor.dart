@@ -5,6 +5,7 @@
 // scheda (head_section.dart). Si vede solo con FeatureFlags.characterPortraitsEnabled.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../core/widgets/media/atlas_image_viewer.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_layout.dart';
 import '../../../../core/theme/atlas_palette.dart';
@@ -43,11 +44,7 @@ class PortraitEditor extends ConsumerWidget {
       if (ok) await send.put(id, null);
     }
 
-    final frame = Semantics(
-      image: portrait != null,
-      label: portrait == null ? null : l10n.profilePhoto,
-      child: CreationOrnateFrame(cls: cls, portrait: portrait),
-    );
+    final frame = AtlasZoomableImage(image: portrait, label: l10n.profilePhoto, child: CreationOrnateFrame(cls: cls, portrait: portrait));
     final buttons = PortraitButtons(present: portrait != null, onPick: pick, onRemove: remove);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       LayoutBuilder(builder: (context, c) {

@@ -61,7 +61,7 @@ void main() {
         // Punti ferita: valore fisso + Costituzione per ogni livello, più specie e talenti.
         final con = abilityModifier(finalAbilities(b)[Ast.con]!);
         final species = speciesHpBonus(_srd.speciesData(build.species!.id)!, level);
-        expect(sheetNumbers(Character(id: 'a', base: b), _srd).hp!.value, fixedMaxHitPoints(data.hitDie, con, level) + species, reason: why);
+        expect(sheetNumbers(Character(id: 'a', base: b), _srd).hp!.value, fixedMaxHitPoints(data.hitDie, con, level) + species + (r.id == 'CLS011' && level >= 3 ? level : 0), reason: why);
         // Niente di ciò che c'era sparisce.
         expect(build.feats.length, greaterThanOrEqualTo(before.build.feats.length), reason: why);
         expect(sheetFeatureGroups(b, _srd).expand((g) => g.features).length, greaterThanOrEqualTo(sheetFeatureGroups(before, _srd).expand((g) => g.features).length), reason: why);
@@ -91,6 +91,16 @@ void main() {
     final after = result(v);
     expect(finalAbilities(after)[Ast.con], finalAbilities(b)[Ast.con]! + 2);
     expect(after.build.feats.last.level, 4);
+  });
+
+  test('Barbaro e Monaco al 20º: +4 a due punteggi', () {
+    for (final (cls, up) in [('CLS001', [Ast.str, Ast.con]), ('CLS008', [Ast.dex, Ast.wis])]) {
+      final before = _at(cls, 19), after = levelUp(before, _srd);
+      for (final a in Ast.values) {
+        final was = finalAbilities(before)[a]!;
+        expect(finalAbilities(after)[a], up.contains(a) ? (was + 4).clamp(was, 25) : was, reason: '$cls ${a.code}');
+      }
+    }
   });
 
   test('dono epico: il punteggio può passare 20', () {

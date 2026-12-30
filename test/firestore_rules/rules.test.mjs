@@ -431,6 +431,22 @@ await check('135. ST limite di Firestore: passaggio 1 -> 2 al massimo di tutto',
   await setDoc(pg2r('u1', 'st7'), newPg());
   return updateDoc(pg2r('u1', 'st7'), { schema: 2, base: maxAll().base, 'play.purse': { MON001: 1, MON002: 2, MON003: 3, MON004: 4, MON005: 5 }, updatedAt: serverTimestamp() });
 });
+// --- Sali di livello (30/12/2026): l'app riscrive la classe e aggiunge talenti e incantesimi, in una
+// scrittura sola. Una classe: le regole non cambiano. Stessi campi di level_up_result.dart.
+const warlock = (level, more = {}) => [{ id: 'CLS012', level, skills: ['ABL003', 'ABL007'], hp: [8, ...Array(level - 1).fill(5)], ...more }];
+await check('136. LV dal 3º al 4º livello: classe, talento e incantesimi insieme', true, async () => {
+  await setDoc(pg2r('u1', 'up1'), pg2({ base: { classes: warlock(3, { subclass: 'SCL012' }), spells: { cantrips: ['CAN010', 'CAN020'], prepared: ['SPL001'] } } }));
+  return put('up1', { 'base.classes': warlock(4, { subclass: 'SCL012' }), 'base.spells.cantrips': ['CAN010', 'CAN020', 'CAN005'],
+    'base.spells.prepared': ['SPL001', 'SPL002'], 'base.feats': [{ id: 'TLN009', source: 'class', level: 4, choices: { abilities: ['AST006', 'AST006'] } }] })();
+});
+await check('137. LV annullo la salita: torna il 3º livello', true, put('up1', {
+  'base.classes': warlock(3, { subclass: 'SCL012' }), 'base.spells.cantrips': ['CAN010', 'CAN020'], 'base.spells.prepared': ['SPL001'], 'base.feats': deleteField() }));
+await check('138. LV 20º livello con dono epico e aumenti della classe (massimi 30 e 25)', true, put('up1', {
+  'base.classes': warlock(20, { choices: { classAbilities: Array(4).fill('AST001').concat(Array(4).fill('AST003')), classAbilityMax: ['25'] } }),
+  'base.feats': [{ id: 'TLN060', source: 'class', level: 19, choices: { abilities: ['AST006'], abilityMax: ['30'] } }] }));
+await check('139. LV più punti ferita che livelli', false, put('up1', { 'base.classes': [{ id: 'CLS012', level: 5, hp: Array(6).fill(5) }] }));
+await check('140. LV un altro utente non fa salire il mio personaggio', false,
+  () => updateDoc(pc('u2', 'u1', 'up1'), { 'base.classes': warlock(5), updatedAt: serverTimestamp() }));
 await env.cleanup();
 
 // --- Risultato ---

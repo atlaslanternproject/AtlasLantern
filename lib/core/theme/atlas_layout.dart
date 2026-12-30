@@ -142,6 +142,9 @@ class AtlasLayout {
   static const double creationFrameLarge = 150;
   static const double creationFrameAlone = 200;
 
+  /// Lato più lungo di un'immagine caricata vista in grande (salvata a 512 px: oltre si sgrana).
+  static const double imageViewerMax = 640;
+
   /// Larghezza del contenuto della creazione: come la Biblioteca.
   static double creationContentWidth(double available, {required double screenWidth}) =>
       searchContentWidth(available, screenWidth: screenWidth);

@@ -2,9 +2,10 @@
 // - abilità: competenze di background, classe, specie, privilegi e talenti; Maestria (REG130);
 //   Taumaturgo e Mago del Druido aggiungono la Saggezza (minimo +1) a due abilità (SRD 5.2);
 // - tiri salvezza (REG010): quelli della PRIMA classe (REG127);
+// - i privilegi che li cambiano (Factotum, Aura di protezione, Mente sfuggente…): REG066;
 // - Percezione passiva (REG012): 10 + il bonus di Percezione;
 // - senza una classe il livello non c'è: resta il solo modificatore, senza competenza.
-// Codici dei passaggi, tradotti in sheet_why.dart: ability, proficiencyBonus, expertise,
+// Codici dei passaggi, tradotti in sheet_why.dart: feature, ability, proficiencyBonus, expertise,
 // thaumaturge, magician, passiveBase. Solo Dart puro.
 import '../../../../rules/rules.dart';
 import '../../../creation/domain/creation_catalog.dart';
@@ -52,6 +53,9 @@ SheetSkills sheetSkills(CharacterBase base, CreationCatalog catalog) {
   final helps = {for (final c in classes) for (final o in c.options) if (_wisdomHelps.containsKey(o.code)) o.code};
   final wis = abilityModifier(scores[Ast.wis]!);
 
+  final bonuses = {for (final c in classes) ...c.bonuses};
+  final half = [for (final e in bonuses.entries) if (e.value.halfSkills) e.key].firstOrNull;
+
   Explained<int> check(Ast a, {required bool proficient, bool expertise = false, List<ExplainStep> more = const []}) => Explained.sum([
         ExplainStep('ability', abilityModifier(scores[a]!), detail: a.code),
         if (proficient && level != null) ExplainStep('proficiencyBonus', pb),
@@ -65,17 +69,23 @@ SheetSkills sheetSkills(CharacterBase base, CreationCatalog catalog) {
         s,
         check(s.ast, proficient: trained.contains(s.code), expertise: expert.contains(s.code), more: [
           for (final h in helps) if (_wisdomHelps[h]!.contains(s)) ExplainStep(h, wis < 1 ? 1 : wis),
+          if (half != null && !trained.contains(s.code) && pb ~/ 2 > 0) ExplainStep('feature', pb ~/ 2, detail: half),
         ]),
         proficient: trained.contains(s.code),
         expertise: trained.contains(s.code) && expert.contains(s.code),
       ),
   ];
   final first = b.classes.firstOrNull;
-  final saves = {for (final x in (catalog.entry(first?.id, 'class')?.data['saves'] as List?) ?? const []) '$x'};
+  final saves = {for (final x in (catalog.entry(first?.id, 'class')?.data['saves'] as List?) ?? const []) '$x', for (final b in bonuses.values) for (final a in b.saves) a.code};
+  final auras = [
+    for (final MapEntry(:key, :value) in bonuses.entries)
+      if (value.saveAura case final a?)
+        if (abilityModifier(scores[a]!) case final mod) ExplainStep('feature', mod < 1 ? 1 : mod, detail: key),
+  ];
   final perception = skills.firstWhere((s) => s.of == Abl.perception).bonus;
   return SheetSkills(
     skills: skills,
-    saves: [for (final a in Ast.values) SheetCheck(a, check(a, proficient: saves.contains(a.code)), proficient: saves.contains(a.code))],
+    saves: [for (final a in Ast.values) SheetCheck(a, check(a, proficient: saves.contains(a.code), more: auras), proficient: saves.contains(a.code))],
     passivePerception: Explained.sum([const ExplainStep('passiveBase', 10), ...perception.steps]),
   );
 }

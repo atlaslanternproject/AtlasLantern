@@ -520,6 +520,7 @@
    "file": "origini/reg053_aumento_caratteristica",
    "used": true,
    "usedNames": [
+    "AbilityIncrease",
     "isValidIncrease"
    ]
   },

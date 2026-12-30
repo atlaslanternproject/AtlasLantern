@@ -4,7 +4,8 @@
 // si sommano, in quest'ordine:
 // 1. gli aumenti del background (REG054);
 // 2. gli aumenti dei talenti (choices "abilities": ogni codice vale +1, REG053);
-// 3. le correzioni a mano (overrides "abilities.AST001"), che vincono su tutto: decide il DM.
+// 3. gli aumenti di un privilegio di classe (Campione primordiale: scelte [classIncreaseKey]);
+// 4. le correzioni a mano (overrides "abilities.AST001"), che vincono su tutto: decide il DM.
 // Un aumento non porta oltre 20; per i doni epici il talento salva il suo massimo (30) nella
 // scelta [abilityMaxKey] (level_up_result.dart).
 // Un personaggio senza costruzione ha gli stessi numeri di partenza. Solo Dart puro.
@@ -13,6 +14,15 @@ import 'character.dart';
 
 /// Scelta di un talento con il massimo dei suoi aumenti (es. ["30"]); assente = 20.
 const String abilityMaxKey = 'abilityMax';
+
+/// Aumento salvato con un privilegio di classe del 20º livello: codici ripetuti, e il suo massimo.
+const String classIncreaseKey = 'classAbilities';
+const String classIncreaseMaxKey = 'classAbilityMax';
+
+({List<String> codes, int max})? classIncrease(ClassPick c) => switch (c.choices[classIncreaseKey]) {
+      final codes? => (codes: codes, max: int.tryParse(c.choices[classIncreaseMaxKey]?.firstOrNull ?? '') ?? backgroundIncreaseMax),
+      null => null,
+    };
 
 /// Percorso della correzione a mano di un punteggio.
 String abilityOverridePath(Ast a) => 'abilities.${a.code}';
@@ -32,6 +42,13 @@ Map<Ast, int> finalAbilities(CharacterBase base) {
     final max = int.tryParse(f.choices[abilityMaxKey]?.firstOrNull ?? '') ?? backgroundIncreaseMax;
     for (final code in f.choices['abilities'] ?? const <String>[]) {
       raise(code, 1, max);
+    }
+  }
+  for (final c in base.build.classes) {
+    if (classIncrease(c) case final inc?) {
+      for (final code in inc.codes) {
+        raise(code, 1, inc.max);
+      }
     }
   }
   for (final a in Ast.values) {

@@ -6,6 +6,7 @@
 // Il ritratto si vede solo con FeatureFlags.characterPortraitsEnabled.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../../core/widgets/media/atlas_image_viewer.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_layout.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
@@ -28,11 +29,7 @@ class HeadSection extends ConsumerWidget {
     if (!ref.watch(portraitsEnabledProvider)) return hitPoints;
     final portrait = ref.watch(characterPortraitProvider(character.id));
     final cls = ref.watch(catalogLookupProvider)(character.base.build.classes.firstOrNull?.id ?? '');
-    final frame = Semantics(
-      image: portrait != null,
-      label: portrait == null ? null : context.l10n.profilePhoto,
-      child: CreationOrnateFrame(cls: cls, portrait: portrait),
-    );
+    final frame = AtlasZoomableImage(image: portrait, label: context.l10n.profilePhoto, child: CreationOrnateFrame(cls: cls, portrait: portrait));
     return LayoutBuilder(builder: (context, c) {
       // Con il testo molto grande su un telefono stretto il ritratto sta sopra.
       final stacked = AtlasLayout.isCramped(c.maxWidth, MediaQuery.textScalerOf(context).scale(1)) && MediaQuery.textScalerOf(context).scale(1) > 1;

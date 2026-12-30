@@ -2482,22 +2482,30 @@ Restano diversi dai disegni, perché il dato non esiste: Battaglia, PF attuali e
 
 **Pubblicato il 30/12/2026 (ok di Yato delle 22:16Z): solo il sito, v0.127.0** (commit `ce416fa`, costruito in una cartella separata). Ricontrollati 25 file online (versione, codice, pacchetti, Novità): identici alla copia locale, solo voci SRD. Non unito in `main`.
 
-## Sali di livello (30/12/2026, ramo `tappa-sali-di-livello`, da `eb97860`) — IN CORSO, NON COMPLETO
+## Sali di livello (30/12/2026, ramo `tappa-sali-di-livello`, da `eb97860`, v0.130.0)
 **Ordine concordato della tappa**: 1. Sali di livello con una classe; 2. "Aggiungi al personaggio" nella Biblioteca; 3. profilo sulla Mappa; 4. stato di gioco, con regole Firestore provate SOLO sull'emulatore; 5. multiclasse per ultima; 6. poi il caso Lucien (solo prove con dati finti, niente nel suo account).
 
 **v0.129.0 pubblicata il 30/12/2026 (ok di Yato delle 22:27Z, "Pubblica la v0.129.0"): solo il sito** (commit `eb97860`, v0.128.0 compresa, costruita in una cartella separata). Ricontrollati 26 file online (versione, codice, pacchetti, Novità): identici alla copia locale, solo voci SRD. Non unita in `main`. Il nome corretto del Ladro (qui sotto) non c'è ancora online.
 
-Fatto:
-- Ladro, 20º livello: nome italiano del privilegio "Colpo di fortuna" al posto di "Pietra della buona fortuna". Fonte: SRD 5.2.1 italiano p. 57 (titolo del privilegio; la tabella di p. 56 ha il nome sbagliato), inglese p. 63 "Stroke of Luck". Pacchetto rigenerato.
-- Lettura di disegni, dati e regole. **Codice di "Sali di livello": non ancora scritto.**
-
 Valutazione:
-- Esiste già? Le regole sì (REG023, 024, 051, 053, 065, 066, 067, 069, 147), le scelte della creazione solo per il 1º livello. Mancano pagina, calcolo della salita e salvataggio.
-- Come? `LevelUpView` che riusa `CreationView` e i suoi selettori; da estrarre in un modulo condiviso le voci ammesse per una scelta di classe (oggi in `creation_choices.dart`). Nuovi: `characters/domain/level_up/`, `characters/presentation/level_up/`, rotta `/characters/<id>/level-up`, freccia in alto nella scheda.
-- Tocca: scheda, creazione (stessi risultati), dati delle classi. Test da fare: le 12 classi dal 1º al 20º livello, limiti di salvataggio, disegni a 320/390 px e computer, regole Firestore sull'emulatore (una classe sola, livello fino a 20: dalla lettura bastano quelle di oggi).
+- Esiste già? Le regole sì (REG023, 024, 051, 053, 065, 066, 067, 069, 147), le scelte della creazione solo per il 1º livello → **riusate** (`LevelUpView` si appoggia a `CreationView`); le voci ammesse per una scelta di classe sono ora un modulo unico (`class_choice_options.dart`).
+- Nuovi: `characters/domain/level_up/` (calcolo, Dart puro), `characters/presentation/level_up/` (pagine), `class_number_bonuses.dart` (privilegi che cambiano un numero), `portrait_editor.dart` (ritratto dentro Modifica).
+- Tocca: scheda, creazione (stessi risultati), dati delle classi, FAQ 53, 57, 61, 83, 86 e guida. Test: `test/characters/level_up/` (12 classi dal 1º al 20º), `class_number_bonuses_test.dart`, regole Firestore 136–140.
 
-Da ricordare:
-- Sostituzioni salendo di livello (SRD inglese): trucchetto per Bardo, Chierico, Druido, Stregone, Warlock; incantesimo preparato per Bardo, Stregone, Warlock. Per lo Stregone il testo italiano dice "riposo lungo", l'inglese (p. 66) "Sorcerer level": da mettere in DA-CONFERMARE. Serve un campo nei dati della classe.
-- Casi speciali: Segreti magici del Bardo (10º), Invocatore sapiente del Mago (libro), Guerriero benedetto e druidico, Forme selvatiche, doni epici (punteggi fino a 30: oggi `finalAbilities` si ferma a 20), lista di terra del Circolo della Terra.
-- "Annulla" dopo la conferma con `characterActions.undo`; niente riferimenti al DM o a "Versioni precedenti" finché non esistono.
-- Altro nome da decidere (non cambiato): Chierico, 20º livello, "Intervento divino" nella tabella (IT p. 42), "Intervento divino superiore" nel titolo (IT p. 43).
+Fatto:
+- **Sali di livello** (freccia in alto nella scheda): classe, punti ferita (media o dado, come in Torre > Gameplay), novità e scelte, prima/dopo, conferma. "Annulla la salita" solo nella pagina finale: dopo il ritorno alla scheda non si annulla, e il testo lo dice prima della conferma.
+- **Numeri giusti fino al 20º**: contati i dieci privilegi che prima erano solo nominati (DA-CONFERMARE 71.2). I +4 del 20º di Barbaro e Monaco si salvano nella classe (`classAbilities`, `classAbilityMax`).
+- **Ritratto dentro ingranaggio > Modifica**, con conferma prima di toglierlo; nella scheda i PF massimi stanno accanto al ritratto.
+- **Immagini in grande** (richiesta di Yato, 30/12 22:55Z): componente unico `core/widgets/media/atlas_image_viewer.dart` per le immagini caricate: ritratto nella scheda, in Modifica e nella creazione, foto nel Profilo. Elenco dei personaggi e Mappa non cambiano: lì il tocco apre già altro.
+- Nomi dei privilegi di 20º livello corretti dal titolo dell'SRD italiano: Ladro "Colpo di fortuna" (p. 57), Chierico "Intervento divino superiore" (p. 43). Altri nomi di tabella diversi dal titolo: nessuno.
+- **Emulatore**: 228 salite vere (12 classi, dal 2º al 20º) accettate con le regole di oggi. Regole Firestore **non cambiate**.
+
+Prove da fare (dopo la pubblicazione, che aspetta l'ok):
+1. Scheda > freccia in alto: si apre "sale al 2º livello".
+2. Punti ferita: prova Media e poi il dado; il totale "Da… a…" cambia.
+3. Novità: senza una scelta obbligatoria il pulsante dice cosa manca.
+4. Conferma: controlla la tabella prima/dopo.
+5. "Annulla la salita" nella pagina finale: torna il livello di prima.
+6. Risali e torna alla scheda: PF, slot, incantesimi e privilegi sono quelli nuovi.
+7. Ingranaggio > Modifica: cambia il ritratto; "Togli" chiede conferma.
+8. Tocca il ritratto nella scheda: si apre in grande; doppio tocco, due dita, chiudi con X, fuori e tasto indietro.

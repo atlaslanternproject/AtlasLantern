@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../../../compendium/domain/class_text.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../creation/presentation/creation_names.dart';
+import '../../../domain/sheet/sheet_build.dart';
 import '../../../domain/sheet/sheet_features.dart';
 import 'feature_row.dart';
 
@@ -18,7 +19,7 @@ Widget? sheetFeatureRow(BuildContext context, CreationNames names, String entryI
   final parts = splitClassText(e.textIn(lang) ?? e.textIn('en') ?? '');
   final name = localName(f.feature.name, lang);
   final section = featureSection(parts, name, f.feature.level);
-  final choices = showChoices ? f.choices : const [];
+  final choices = showChoices ? f.choices : const <SheetChoice>[];
   final options = [for (final c in choices) for (final o in c.choice.options) if (c.picks.contains(o.code)) localName(o.name, lang)];
   final picked = [
     for (final c in choices)

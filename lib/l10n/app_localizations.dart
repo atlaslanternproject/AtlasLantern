@@ -5144,7 +5144,7 @@ abstract class AppLocalizations {
   /// No description provided for @characterSheetGuide1.
   ///
   /// In en, this message translates to:
-  /// **'This is the character sheet. The tabs at the top split sheet, magic, bag, features and story. The gear opens the menu: \"Edit character\", this guide and \"Delete\", which always asks first.'**
+  /// **'This is the character sheet. The tabs split sheet, magic, bag, features and story. At the top, the arrow levels your character up; the gear opens the menu: \"Edit character\" (the portrait is there too), this guide and \"Delete\", which always asks first.'**
   String get characterSheetGuide1;
 
   /// No description provided for @faqQ41.
@@ -6002,13 +6002,13 @@ abstract class AppLocalizations {
   /// No description provided for @faqQ53.
   ///
   /// In en, this message translates to:
-  /// **'Why doesn\'t the sheet work out AC and attack rolls yet?'**
+  /// **'How does the sheet work out Armor Class and rolls?'**
   String get faqQ53;
 
   /// No description provided for @faqA53.
   ///
   /// In en, this message translates to:
-  /// **'For now a character has only a name, Strength and size. The rules are ready and tested (Library > Rules, REG038–REG050) and will reach the sheet together with classes and proficiencies. The DM always has the last word.'**
+  /// **'Tap a number on the sheet: \"Why this number?\" shows the sum step by step. Armor Class counts the armor and shield you carry on you; magic items and spells are not counted. Weapon attack rolls are not there yet: add them up yourself. The DM always has the last word.'**
   String get faqA53;
 
   /// No description provided for @faqQ54.
@@ -6206,13 +6206,13 @@ abstract class AppLocalizations {
   /// No description provided for @faqQ57.
   ///
   /// In en, this message translates to:
-  /// **'Can I already choose feats and backgrounds for my character?'**
+  /// **'How do I choose feats and a background for my character?'**
   String get faqQ57;
 
   /// No description provided for @faqA57.
   ///
   /// In en, this message translates to:
-  /// **'Not yet. Feats and backgrounds are in the Library and the app can already check their rules: prerequisites, ability score increases, equipment. The link to the character sheet will come in a later version. Meanwhile you can read them and note them on your paper sheet.'**
+  /// **'You choose the background when you create the character, with its ability score increases and its feat. Other feats come when you level up: the app shows the ones whose prerequisites you meet.'**
   String get faqA57;
 
   /// No description provided for @faqQ58.
@@ -6728,13 +6728,13 @@ abstract class AppLocalizations {
   /// No description provided for @faqQ61.
   ///
   /// In en, this message translates to:
-  /// **'When can I choose my character\'s species?'**
+  /// **'Where do I choose my character\'s species?'**
   String get faqQ61;
 
   /// No description provided for @faqA61.
   ///
   /// In en, this message translates to:
-  /// **'The 9 SRD species are already in the compendium, but they await approval: until then, the Library shows \"Species: Coming soon\". After approval you will see them in the Library; linking them to the character sheet will come together with classes.'**
+  /// **'When you create the character, from Tavern > New character. Species are also in the Library, to read at your own pace. Their traits appear on the sheet, in the \"Features\" tab.'**
   String get faqA61;
 
   /// No description provided for @faqQ62.
@@ -9929,12 +9929,6 @@ abstract class AppLocalizations {
   /// **'Level {level}'**
   String sheetWhyLevel(String level);
 
-  /// No description provided for @sheetUncounted.
-  ///
-  /// In en, this message translates to:
-  /// **'Not counted yet, add them yourself: {list}.'**
-  String sheetUncounted(String list);
-
   /// No description provided for @sheetFeaturesIncomplete.
   ///
   /// In en, this message translates to:
@@ -10450,6 +10444,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The portrait changes right away, even without tapping \"Save\".'**
   String get portraitNow;
+
+  /// No description provided for @imageOpenLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: open full size'**
+  String imageOpenLarge(String name);
+
+  /// No description provided for @imageClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the image'**
+  String get imageClose;
+
+  /// No description provided for @faqQ87.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I see a portrait larger?'**
+  String get faqQ87;
+
+  /// No description provided for @faqA87.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes: tap the portrait on the character sheet or in Edit, or your photo in Tower (Settings) > Profile. Zoom with two fingers, the mouse wheel or a double tap. To close, tap the X or outside the image.'**
+  String get faqA87;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

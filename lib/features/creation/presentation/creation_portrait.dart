@@ -6,6 +6,7 @@
 // [CreationHeroIcon]: la stessa immagine, tonda, nel Riepilogo. Nessuna immagine creata con l'AI.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/widgets/media/atlas_image_viewer.dart';
 import '../../../compendium/domain/compendium_entry.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_layout.dart';
@@ -49,9 +50,9 @@ class CreationPortrait extends ConsumerWidget {
     return CreationCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Center(
-          child: Semantics(
-            image: jpeg != null,
-            label: jpeg == null ? null : l10n.profilePhoto,
+          child: AtlasZoomableImage(
+            image: jpeg == null ? null : MemoryImage(jpeg),
+            label: l10n.profilePhoto,
             child: CreationOrnateFrame(
               cls: cls,
               portrait: jpeg == null ? null : MemoryImage(jpeg),

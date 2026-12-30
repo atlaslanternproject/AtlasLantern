@@ -50,7 +50,7 @@ class ChecksSection {
           key: Key('sheet-skill-${s.of.code}'),
           name: name,
           check: s,
-          onTap: () => why.open('skill', name: name, value: s.bonus, note: why.note(context.l10n.sheetSkillNote, 'skill')),
+          onTap: () => why.open('skill', name: name, value: s.bonus, note: context.l10n.sheetSkillNote),
         ),
     ];
   }
@@ -62,7 +62,7 @@ class ChecksSection {
             name: context.l10n.ruleAbilityName(s.of.code),
             check: s,
             onTap: () => why.open('save',
-                name: context.l10n.sheetSaveName(context.l10n.ruleAbilityName(s.of.code)), value: s.bonus, note: why.note(context.l10n.sheetSaveNote, 'save')),
+                name: context.l10n.sheetSaveName(context.l10n.ruleAbilityName(s.of.code)), value: s.bonus, note: context.l10n.sheetSaveNote),
           ),
       ];
 

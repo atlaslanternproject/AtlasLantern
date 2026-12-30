@@ -31,6 +31,8 @@ void main() {
     await pumpCharacterApp(t, repo, overrides: _shortForm);
     await t.tap(find.byKey(const Key('character-new')));
     await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const Key('character-form-save')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('character-form-save')));
     await t.pumpAndSettle();
     expect(find.text('Scrivi un nome.'), findsOneWidget);
@@ -41,6 +43,8 @@ void main() {
     await t.tap(find.byTooltip('Aumenta la Forza'));
     await t.pump();
     await t.tap(find.byKey(const Key('character-size-small')));
+    await t.ensureVisible(find.byKey(const Key('character-form-save')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('character-form-save')));
     await t.pumpAndSettle();
     final saved = decodeCharacter('char0', repo.docs['char0']!);
@@ -88,6 +92,8 @@ void main() {
     await t.pumpAndSettle();
     await openSheetMenu(t, 'character-edit');
     await t.enterText(find.byKey(const Key('character-name')), 'Zed il Grande');
+    await t.ensureVisible(find.byKey(const Key('character-form-save')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('character-form-save')));
     await t.pumpAndSettle();
     expect(decodeCharacter('b', repo.docs['b']!).base.name, 'Zed il Grande');
@@ -128,6 +134,8 @@ void main() {
     repo.failNext = 'permission-denied';
     await openSheetMenu(t, 'character-edit');
     await t.enterText(find.byKey(const Key('character-name')), 'Bram II');
+    await t.ensureVisible(find.byKey(const Key('character-form-save')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('character-form-save')));
     await t.pumpAndSettle();
     expect(find.text('Modifica non salvata'), findsOneWidget);
@@ -144,6 +152,8 @@ void main() {
     await t.tap(find.byKey(const Key('character-new')));
     await t.pumpAndSettle();
     await t.enterText(find.byKey(const Key('character-name')), 'Nuovo');
+    await t.ensureVisible(find.byKey(const Key('character-form-save')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('character-form-save')));
     await t.pumpAndSettle();
     expect(find.text('Modifica non salvata'), findsOneWidget);

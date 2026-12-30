@@ -4,6 +4,7 @@
 // si salva un JPEG quadrato 512 px qualità 85, meno di 1 MB (profile_photo_repository.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../../core/widgets/media/atlas_image_viewer.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../../../core/media/pick_image_flow.dart';
@@ -73,7 +74,12 @@ class _ProfilePhotoSectionState extends ConsumerState<ProfilePhotoSection> {
     final url = ref.watch(profilePhotoUrlProvider).value;
     return Column(
       children: [
-        ProfileAvatar(url: url, size: 96),
+        AtlasZoomableImage(
+          image: url == null || url.isEmpty ? null : NetworkImage(url),
+          label: l10n.profilePhoto,
+          circle: true,
+          child: ProfileAvatar(url: url, size: 96),
+        ),
         if (_error != null) ...[
           const SizedBox(height: AtlasSpacing.sm),
           AtlasErrorBox(message: _error!),

@@ -20,6 +20,7 @@ export 'carico/reg031_carico.dart';
 export 'carico/reg032_contenitori.dart';
 export 'classi/class_data.dart';
 export 'classi/subclass_data.dart';
+export 'classi/class_number_bonuses.dart';
 export 'classi/reg066_privilegi_livello.dart';
 export 'classi/reg067_incantesimi_classe.dart';
 export 'classi/reg069_libro_incantesimi.dart';

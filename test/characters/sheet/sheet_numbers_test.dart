@@ -124,9 +124,40 @@ void main() {
     expect(sheetSkills(const CharacterBase(name: 'Bram'), _srd).skills.every((s) => !s.proficient && s.bonus.value == 0), isTrue);
   });
 
-  test('i privilegi non ancora contati si dicono per nome', () {
-    final base = _c(const CharacterBuild(classes: [ClassPick('CLS001', level: 5)])).base;
-    expect(uncountedFeatures(base, _srd, 'speed').single['it'], isNotEmpty);
-    expect(uncountedFeatures(base, _srd, 'hp'), isEmpty);
+  test('privilegi che cambiano un numero (REG066), con i passaggi', () {
+    Character k(String id, int level, {String? sub, Map<Ast, int>? scores, Map<String, InventoryItem> items = const {}}) =>
+        _c(CharacterBuild(species: const SpeciesPick('SPC006'), classes: [ClassPick(id, level: level, subclass: sub)]), scores: scores, items: items);
+    int speed(Character c) => sheetNumbers(c, _srd).speed!.value;
+    final base = speed(k('CLS001', 4));
+    expect(speed(k('CLS001', 5)), base + 10);
+    expect(speed(k('CLS001', 5, items: {'a': _item(_armor('heavy', 14))})), base + 10, reason: 'il Barbaro non è addestrato: la CA mostrata è senza');
+    expect(speed(k('CLS010', 6)), base + 10);
+    expect([for (final l in [1, 2, 6, 10, 14, 18]) speed(k('CLS008', l))], [for (final n in [0, 10, 15, 20, 25, 30]) base + n]);
+    // Stregone draconico: PF + livello, CA 10 + Destrezza + Carisma.
+    final plain = sheetNumbers(k('CLS011', 5), _srd), dragon = sheetNumbers(k('CLS011', 5, sub: 'SCL011'), _srd);
+    expect(dragon.hp!.value, plain.hp!.value + 5);
+    expect((plain.ac!.value, dragon.ac!.value), (12, 14));
+    expect(_sum(dragon.hp!), dragon.hp!.value);
+    // Factotum: metà competenza solo dove manca.
+    final bard = sheetSkills(k('CLS002', 5).base, _srd);
+    expect(_skill(bard, Abl.arcana).bonus.value, 1 + 1);
+    expect(_skill(sheetSkills(k('CLS002', 1).base, _srd), Abl.arcana).bonus.value, 1);
+    // Tiri salvezza.
+    final monk = sheetSkills(k('CLS008', 14).base, _srd), thief = sheetSkills(k('CLS006', 15).base, _srd);
+    expect(monk.saves.every((s) => s.proficient), isTrue);
+    expect({for (final s in thief.saves) if (s.proficient) s.of}, {Ast.dex, Ast.int_, Ast.wis, Ast.cha});
+    final pal = sheetSkills(k('CLS009', 6).base, _srd);
+    expect(_save(pal, Ast.str).bonus.value, 0 + 2);
+    expect(_save(sheetSkills(k('CLS009', 6, scores: {..._scores, Ast.cha: 8}).base, _srd), Ast.str).bonus.value, 1, reason: 'minimo +1');
+  });
+
+  test('aumenti del 20º livello: +4 fino a 25, spiegati', () {
+    const b = CharacterBuild(classes: [ClassPick('CLS001', level: 20, choices: {classIncreaseKey: ['AST001', 'AST001', 'AST001', 'AST001'], classIncreaseMaxKey: ['25']})]);
+    for (final (from, to) in [(18, 22), (20, 24), (23, 25)]) {
+      final base = _c(b, scores: {..._scores, Ast.str: from}).base;
+      expect(finalAbilities(base)[Ast.str], to);
+      final e = abilityExplained(base, Ast.str);
+      expect((e.value, _sum(e)), (to, to));
+    }
   });
 }

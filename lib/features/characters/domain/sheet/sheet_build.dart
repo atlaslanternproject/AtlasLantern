@@ -30,6 +30,9 @@ class SheetClass {
   /// Opzioni scelte (es. Ordine divino: Protettore).
   Iterable<ClassOption> get options => [...choices, ...subclassChoices].expand((c) => c.choice.options.where((o) => c.picks.contains(o.code)));
 
+  /// Privilegi già ottenuti che cambiano un numero (REG066): codice → bonus.
+  late final Map<String, FeatureBonus> bonuses = {for (final f in [...features, ...subclassFeatures]) f.code: ?featureBonuses[f.code]};
+
   List<ClassGrant> get grants => [for (final g in data.grants) if (g.level <= level) g, for (final o in options) o.grants];
 }
 

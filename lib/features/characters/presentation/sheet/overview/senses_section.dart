@@ -57,7 +57,7 @@ class SensesSection extends StatelessWidget {
       line(const Icon(Icons.visibility_outlined), l10n.sheetPassivePerception,
           value: '${passive.value}',
           key: const Key('sheet-passive'),
-          onTap: () => why.open('passive', name: l10n.sheetPassivePerception, value: passive, note: why.note(l10n.sheetPassiveNote, 'skill'), plainFirst: true)),
+          onTap: () => why.open('passive', name: l10n.sheetPassivePerception, value: passive, note: l10n.sheetPassiveNote, plainFirst: true)),
       for (final (id, v) in ranges) line(const Icon(Icons.bedtime_outlined), l10n.sheetSense(id), value: v, key: Key('sheet-sense-$id')),
     ];
     final others = [

@@ -3,8 +3,6 @@
 // (domain/numbers/character_numbers.dart), e la somma di ogni punteggio di caratteristica.
 // - Armatura: l'inventario non dice cosa è indossato. Conta ciò che si ha ADDOSSO (non dentro un
 //   contenitore) e dà la CA più alta, e il "Perché?" lo dice (DA-CONFERMARE 71).
-// - [uncountedFeatures]: privilegi che cambierebbero un numero ma non sono ancora nei calcoli; la
-//   scheda li nomina invece di tacere. Quando un calcolo li copre: toglierli da qui.
 // Solo Dart puro.
 import '../../../../rules/rules.dart';
 import '../../../creation/domain/creation_catalog.dart';
@@ -19,7 +17,7 @@ CharacterNumbers sheetNumbers(Character c, CreationCatalog catalog) {
   // Se una classe non è visibile i PF e la CA sarebbero sbagliati: meglio nessun numero.
   final all = classes.length == b.classes.length;
   return characterNumbers(NumberFacts(
-    classes: [if (all) for (final k in classes) NumberClass(k.data, level: k.level, hp: k.pick.hp, grants: k.grants)],
+    classes: [if (all) for (final k in classes) NumberClass(k.data, level: k.level, hp: k.pick.hp, grants: k.grants, bonuses: k.bonuses)],
     level: sheetLevel(c.base) ?? 1,
     species: b.species == null ? null : catalog.speciesData(b.species!.id),
     speciesId: b.species?.id,
@@ -41,6 +39,9 @@ Explained<int> abilityExplained(CharacterBase base, Ast a) {
   final steps = [
     ExplainStep('scoreStart', base.abilities[a]!),
     if (b.background case final bg? when (bg.increase[a.code] ?? 0) != 0) ExplainStep('entry', bg.increase[a.code]!, detail: bg.id),
+    for (final c in b.classes)
+      if (classIncrease(c) case final inc?)
+        if (inc.codes.where((x) => x == a.code).length case final n when n > 0) ExplainStep('entry', n, detail: c.id),
     for (final f in b.feats)
       if ((f.choices['abilities'] ?? const <String>[]).where((x) => x == a.code).length case final n when n > 0) ExplainStep('entry', n, detail: f.id),
   ];
@@ -48,24 +49,3 @@ Explained<int> abilityExplained(CharacterBase base, Ast a) {
   final fixed = b.overrides.any((o) => o.path == abilityOverridePath(a));
   return Explained(total, [...steps, if (rest != 0) ExplainStep(fixed ? 'scoreFixed' : 'scoreMax', rest)]);
 }
-
-/// Privilegio → numeri che cambierebbe.
-const Map<String, Set<String>> _uncounted = {
-  'draconicResilience': {'hp', 'ac'},
-  'fastMovement': {'speed'},
-  'unarmoredMovement': {'speed'},
-  'roving': {'speed'},
-  'disciplinedSurvivor': {'save'},
-  'slipperyMind': {'save'},
-  'auraOfProtection': {'save'},
-  'jackOfAllTrades': {'skill'},
-  'primalChampion': {'hp', 'ac', 'ability', 'save', 'skill'},
-  'bodyAndMind': {'ac', 'ability', 'save', 'skill', 'initiative'},
-};
-
-/// Nomi (per lingua) dei privilegi ottenuti che il numero [id] non conta ancora.
-List<Map<String, String>> uncountedFeatures(CharacterBase base, CreationCatalog catalog, String id) => [
-      for (final c in sheetClasses(base, catalog))
-        for (final f in [...c.features, ...c.subclassFeatures])
-          if (_uncounted[f.code]?.contains(id) ?? false) f.name,
-    ];

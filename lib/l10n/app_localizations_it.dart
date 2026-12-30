@@ -2976,7 +2976,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get characterSheetGuide1 => 'Questa è la scheda del personaggio. Le linguette in alto dividono scheda, magia, borsa, privilegi e storia. L\'ingranaggio apre il menu: \"Modifica personaggio\", questa guida ed \"Elimina\", che chiede sempre conferma.';
+  String get characterSheetGuide1 => 'Questa è la scheda del personaggio. Le linguette dividono scheda, magia, borsa, privilegi e storia. In alto, la freccia fa salire di livello; l\'ingranaggio apre il menu: \"Modifica personaggio\" (qui c\'è anche il ritratto), questa guida ed \"Elimina\", che chiede sempre conferma.';
 
   @override
   String get faqQ41 => 'Come creo un personaggio?';
@@ -3530,10 +3530,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA52 => 'Nella Biblioteca, dentro Oggetti, con il filtro Categoria (Strumento, Arma, Armatura); proprietà e padronanze delle armi stanno in Regole. Sono contenuti SRD 5.2.1 approvati: si vedono anche senza accesso e senza connessione.';
 
   @override
-  String get faqQ53 => 'Perché la scheda non calcola ancora CA e tiri per colpire?';
+  String get faqQ53 => 'Come fa la scheda a calcolare Classe Armatura e tiri?';
 
   @override
-  String get faqA53 => 'Per ora il personaggio ha solo nome, Forza e taglia. Le regole sono già pronte e provate (Biblioteca > Regole, REG038–REG050) e arriveranno sulla scheda insieme a classi e competenze. Il DM ha sempre l\'ultima parola.';
+  String get faqA53 => 'Tocca un numero della scheda: \"Perché questo numero?\" mostra la somma passo per passo. La Classe Armatura conta l\'armatura e lo scudo che hai addosso; oggetti magici e incantesimi non sono contati. I tiri per colpire con le armi non ci sono ancora: li sommi tu. Il DM ha sempre l\'ultima parola.';
 
   @override
   String get faqQ54 => 'Perché la gittata della cerbottana è 7,5 m e non 7 m?';
@@ -3684,10 +3684,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get faqQ57 => 'Posso già scegliere talenti e background per il mio personaggio?';
+  String get faqQ57 => 'Come scelgo talenti e background del mio personaggio?';
 
   @override
-  String get faqA57 => 'Non ancora. Talenti e background sono nella Biblioteca e l\'app sa già controllare le loro regole: prerequisiti, aumenti dei punteggi, equipaggiamento. Il collegamento alla scheda del personaggio arriverà in una prossima versione. Intanto puoi leggerli e segnarli sulla tua scheda di carta.';
+  String get faqA57 => 'Il background lo scegli quando crei il personaggio, con i suoi aumenti ai punteggi e il suo talento. Gli altri talenti arrivano salendo di livello: l\'app mostra quelli di cui hai i prerequisiti.';
 
   @override
   String get faqQ58 => 'Quando compare la guida di Lucien?';
@@ -4142,10 +4142,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get compSpeciesDiceGrow => 'cresce al 5º, 11º e 17º livello';
 
   @override
-  String get faqQ61 => 'Quando potrò scegliere la specie del mio personaggio?';
+  String get faqQ61 => 'Dove scelgo la specie del mio personaggio?';
 
   @override
-  String get faqA61 => 'Le 9 specie dell\'SRD sono già nel compendio, ma sono da approvare: finché non lo sono, la Biblioteca mostra \"Specie: In arrivo\". Dopo l\'approvazione le vedrai in Biblioteca; il collegamento alla scheda del personaggio arriverà insieme alle classi.';
+  String get faqA61 => 'Quando lo crei, da Taverna > Nuovo personaggio. Le specie sono anche in Biblioteca, da leggere con calma. I loro tratti compaiono nella scheda, linguetta \"Privilegi\".';
 
   @override
   String get faqQ62 => 'Una tabella non sta nello schermo del telefono: come la leggo?';
@@ -6829,11 +6829,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String sheetUncounted(String list) {
-    return 'Non ancora contati, aggiungili tu: $list.';
-  }
-
-  @override
   String get sheetFeaturesIncomplete => 'Questo personaggio non ha ancora classe o specie salvate: qui compaiono solo i privilegi che si possono ricavare.';
 
   @override
@@ -7267,4 +7262,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get portraitNow => 'Il ritratto cambia subito, anche senza toccare \"Salva\".';
+
+  @override
+  String imageOpenLarge(String name) {
+    return '$name: apri in grande';
+  }
+
+  @override
+  String get imageClose => 'Chiudi l\'immagine';
+
+  @override
+  String get faqQ87 => 'Posso vedere un ritratto più grande?';
+
+  @override
+  String get faqA87 => 'Sì: tocca il ritratto nella scheda del personaggio o in Modifica, oppure la tua foto in Torre (Impostazioni) > Profilo. Ingrandisci con due dita, con la rotella o con un doppio tocco. Per chiudere tocca la X o fuori dall\'immagine.';
 }
