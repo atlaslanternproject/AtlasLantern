@@ -2485,7 +2485,7 @@ Restano diversi dai disegni, perché il dato non esiste: Battaglia, PF attuali e
 ## Sali di livello (30/12/2026, ramo `tappa-sali-di-livello`, da `eb97860`) — IN CORSO, NON COMPLETO
 **Ordine concordato della tappa**: 1. Sali di livello con una classe; 2. "Aggiungi al personaggio" nella Biblioteca; 3. profilo sulla Mappa; 4. stato di gioco, con regole Firestore provate SOLO sull'emulatore; 5. multiclasse per ultima; 6. poi il caso Lucien (solo prove con dati finti, niente nel suo account).
 
-**v0.129.0**: finita e provata, NON pubblicata (online c'è la v0.127.0): serve un messaggio di Yato con l'ok. Commit `eb97860`. Pacchetto già costruito in `C:/Users/UTENTE/AppData/Local/Temp/claude/s/247168890759/scratchpad/pub129/build/web` (cartella temporanea: se non c'è più, si ricostruisce da quel commit con `flutter clean` e `flutter build web --no-web-resources-cdn`).
+**v0.129.0 pubblicata il 30/12/2026 (ok di Yato delle 22:27Z, "Pubblica la v0.129.0"): solo il sito** (commit `eb97860`, v0.128.0 compresa, costruita in una cartella separata). Ricontrollati 26 file online (versione, codice, pacchetti, Novità): identici alla copia locale, solo voci SRD. Non unita in `main`. Il nome corretto del Ladro (qui sotto) non c'è ancora online.
 
 Fatto:
 - Ladro, 20º livello: nome italiano del privilegio "Colpo di fortuna" al posto di "Pietra della buona fortuna". Fonte: SRD 5.2.1 italiano p. 57 (titolo del privilegio; la tabella di p. 56 ha il nome sbagliato), inglese p. 63 "Stroke of Luck". Pacchetto rigenerato.
