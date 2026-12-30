@@ -86,13 +86,17 @@ class EntryCard extends StatelessWidget {
                               height: 1.2,
                             ),
                           ),
-                          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                            Flexible(child: Text(labels.components, maxLines: 1, overflow: TextOverflow.ellipsis, style: small)),
-                            if (labels.outsideSrd) ...[
-                              if (labels.components.isNotEmpty) const SizedBox(width: AtlasSpacing.xs),
-                              const Flexible(child: AtlasNewBadge.outsideSrd()),
+                          // Se non stanno sulla stessa riga l'etichetta va sotto: l'icona cede il posto.
+                          Wrap(
+                            alignment: WrapAlignment.center,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: AtlasSpacing.xs,
+                            children: [
+                              if (labels.components.isNotEmpty || !labels.outsideSrd)
+                                Text(labels.components, maxLines: 1, overflow: TextOverflow.ellipsis, style: small),
+                              if (labels.outsideSrd) const AtlasNewBadge.outsideSrd(small: true),
                             ],
-                          ]),
+                          ),
                         ],
                       ),
                       if (favorite)

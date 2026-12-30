@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.123.2",
+      "date": "2026-12-30",
+      "it": ["Sul telefono la scheda delle creature si legge meglio: niente parole spezzate in Classe Armatura, Punti Ferita e Velocità; i valori lunghi hanno una riga tutta per loro.", "Nelle carte della Biblioteca l'etichetta \"Fuori dall'SRD\" si legge intera."],
+      "en": ["Creature sheets read better on phones: no more words split in half in Armor Class, Hit Points and Speed; long values get a full row of their own.", "The \"Outside the SRD\" label is no longer cut off on Library cards."]
+    },
+    {
       "version": "0.123.1",
       "date": "2026-12-30",
       "it": ["Tre incantesimi corretti sull'SRD: Gabbia di forza richiede concentrazione (fino a 1 ora), Glifo di interdizione no, Scrigno segreto dura finché non viene dissolto."],

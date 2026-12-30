@@ -2397,7 +2397,7 @@ Prompt: `..\risorse\prompt_creazione_personaggio_100_2026-12-30.md` (parti 0–9
 
 **Tre incantesimi (v0.123.1)**: SPL149, SPL213 e SPL307 allineati all'SRD nelle sorgenti (`tool/compendium/source/spells.json`), pacchetto rigenerato, voci ancora approvate, test su valori e filtro Concentrazione. Confrontate concentrazione e durata di tutti i 339 incantesimi con l'SRD inglese.
 
-**Pubblicazioni: IN ATTESA del sì di Yato.** Pronto: copia delle regole online in `..\risorse\backup_regole_2026-12-30\` (unica differenza: `story`), emulatore 182/182 e 17/17. Ordine: regole Firestore, ricontrollo, sito, `version.json`, visita da ospite. Online c'è ancora la v0.121.0.
+**Pubblicazioni: FATTE il 30/12/2026 (ok di Yato delle 15:52Z).** Regole Firestore (unica differenza: `story`; copie di prima e dopo in `..\risorse\backup_regole_2026-12-30\`) e sito v0.123.1, ricontrollati; visita da ospite ok. `guidedCreationForAll` resta spento. Da verificare su un telefono: uso senza rete (nel browser di prova il service worker non si è registrato, il file online è giusto).
 
 **Prove col telefono (dopo la pubblicazione, Modalità sviluppatore)**
 1. Taverna > "Creazione guidata": Lucien spiega la pagina solo la prima volta.
@@ -2410,3 +2410,10 @@ Prompt: `..\risorse\prompt_creazione_personaggio_100_2026-12-30.md` (parti 0–9
 8. Con la Modalità sviluppatore spenta "Nuovo personaggio" apre ancora il modulo breve.
 
 **Per i file privati:** nome delle opzioni di specie in `name: {it, en}`; competenze dei talenti come `{"code":"proficiencies","count":N,"kinds":["artisan"|"instrument"|"gaming"|"tool"|"skill"]}`.
+
+## Scheda delle creature sul telefono (30/12/2026) — branch `tappa-creazione-100` (v0.123.2, NON pubblicata: va online con il prossimo ok)
+Valutazione: 1) esiste già? sì, tre riquadri in `monster_view.dart`; 2) estratti in un modulo condiviso `core/widgets/cards/atlas_stat_tiles.dart`; 3) tocca la scheda delle creature e le carte della Biblioteca, test a 320/360/390 px.
+- **Riquadri**: si misura il testo; chi non sta in due righe senza spezzare parole va a tutta larghezza (etichetta sopra). Riquadri della fila alti uguali, margini più piccoli sul telefono.
+- **"Fuori dall'SRD"** nelle carte: testo più piccolo, su due righe o sotto i componenti; la carta non si allunga.
+- Riquadri affiancati così stretti non ci sono in altre schede (armi, armature, specie, classi): nessun'altra modifica.
+- Test: `test/stat_tiles_test.dart` (102 creature pubbliche, IT/EN, 100% e 200%); le 12 private provate fuori dal repository. Foto in `..\risorse\verifica_mostri_2026-12-30\`.

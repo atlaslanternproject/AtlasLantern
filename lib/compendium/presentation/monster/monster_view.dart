@@ -1,6 +1,6 @@
 // COMPENDIO — scheda di un MOSTRO o di una CREATURA (29/12/2026, Parte 4, disegno
 // "03_biblioteca/mostro"): sottotitolo (tipo, taglia, allineamento) e grado di sfida; tre
-// riquadri CA, PF, Velocità (+ Iniziativa); tabella delle caratteristiche con valore,
+// riquadri CA, PF, Velocità (atlas_stat_tiles.dart: i valori lunghi vanno a tutta larghezza); tabella delle caratteristiche con valore,
 // modificatore e tiro salvezza (componente comune AtlasTable); abilità, difese, sensi e lingue;
 // Tratti, Azioni (con Tira dove c'è un attacco o un danno), Azioni bonus, Reazioni; "Usi nel
 // gioco" (Forma selvatica, famiglio…). Testi nella lingua scelta (data.en per l'inglese, se c'è).
@@ -12,6 +12,7 @@ import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
 import '../../../core/widgets/cards/atlas_card.dart';
+import '../../../core/widgets/cards/atlas_stat_tiles.dart';
 import '../../../core/widgets/tables/atlas_table.dart';
 import '../../domain/compendium_entry.dart';
 import '../../domain/monster.dart';
@@ -55,12 +56,10 @@ class MonsterView extends StatelessWidget {
       if (f('descrizione') case final s?)
         Text(s, key: const Key('monster-type'), style: accent),
       const SizedBox(height: AtlasSpacing.md),
-      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Expanded(child: _Tile('${d['ca'] ?? '—'}', l10n.monsterAc)),
-        const SizedBox(width: AtlasSpacing.sm),
-        Expanded(child: _Tile(hp, l10n.monsterHp)),
-        const SizedBox(width: AtlasSpacing.sm),
-        Expanded(child: _Tile(f('velocita') ?? '—', l10n.monsterSpeed)),
+      AtlasStatTiles(tiles: [
+        (value: '${d['ca'] ?? '—'}', label: l10n.monsterAc),
+        (value: hp, label: l10n.monsterHp),
+        (value: f('velocita') ?? '—', label: l10n.monsterSpeed),
       ]),
       const SizedBox(height: AtlasSpacing.md),
       AtlasCard(
@@ -92,20 +91,4 @@ class MonsterView extends StatelessWidget {
       MonsterSections(entry: e),
     ]);
   }
-}
-
-/// Riquadro con un numero grande e la sua etichetta (CA, PF, Velocità).
-class _Tile extends StatelessWidget {
-  const _Tile(this.value, this.label);
-
-  final String value;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) => AtlasCard(
-        child: Column(children: [
-          Text(value, textAlign: TextAlign.center, style: AtlasText.sectionTitle.copyWith(color: context.atlas.textPrimary)),
-          Text(label, textAlign: TextAlign.center, style: AtlasText.body.copyWith(color: context.atlas.textMuted)),
-        ]),
-      );
 }

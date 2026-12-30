@@ -13,12 +13,14 @@ import '../../theme/atlas_spacing.dart';
 import '../../theme/atlas_typography.dart';
 
 class AtlasNewBadge extends StatelessWidget {
-  const AtlasNewBadge({super.key}) : _outsideSrd = false;
+  const AtlasNewBadge({super.key}) : _outsideSrd = false, small = false;
 
   /// "Fuori dall'SRD": voce con fonte privata (solo testo, niente icone nuove).
-  const AtlasNewBadge.outsideSrd({super.key}) : _outsideSrd = true;
+  /// [small] = nelle carte strette: testo più piccolo, su due righe se serve, mai tagliato.
+  const AtlasNewBadge.outsideSrd({super.key, this.small = false}) : _outsideSrd = true;
 
   final bool _outsideSrd;
+  final bool small;
 
   @override
   Widget build(BuildContext context) {
@@ -33,9 +35,11 @@ class AtlasNewBadge extends StatelessWidget {
         ),
         child: Text(
           context.l10n.compOutsideSrd,
-          maxLines: 1,
+          maxLines: small ? 2 : 1,
+          textAlign: TextAlign.center,
+          textWidthBasis: TextWidthBasis.longestLine,
           overflow: TextOverflow.ellipsis,
-          style: AtlasText.subtitle.copyWith(color: p.textSecondary, fontWeight: FontWeight.bold),
+          style: (small ? AtlasText.caption : AtlasText.subtitle).copyWith(color: p.textSecondary, fontWeight: FontWeight.bold),
         ),
       );
     }
