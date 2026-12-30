@@ -1,0 +1,16 @@
+{
+ "id": "SAZ126",
+ "slug": "spell_action.confusion",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL185",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL185"
+ ]
+}

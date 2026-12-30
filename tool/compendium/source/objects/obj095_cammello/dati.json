@@ -1,0 +1,25 @@
+{
+ "id": "OBJ095",
+ "slug": "item.camel",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "mount",
+  "priceCp": 5000,
+  "weightLb": 0,
+  "carryLb": 450,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG001",
+  "creature": "CRE012"
+ },
+ "links": [
+  "CRE012",
+  "OBJ103",
+  "OBJ104",
+  "OBJ105",
+  "OBJ106",
+  "OBJ111",
+  "REG031"
+ ]
+}

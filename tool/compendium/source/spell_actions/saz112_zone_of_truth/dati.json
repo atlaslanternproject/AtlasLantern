@@ -1,0 +1,16 @@
+{
+ "id": "SAZ112",
+ "slug": "spell_action.zone_of_truth",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL127",
+  "batch": 4,
+  "save": "AST006",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL127"
+ ]
+}

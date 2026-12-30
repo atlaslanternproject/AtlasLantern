@@ -40,6 +40,8 @@ Map<String, String> _settingsNames(AppLocalizations l) => {
       l.navCompendium,
     );
   }
+  // Ricerca ovunque (28/12/2026): si apre dalla Mappa.
+  if (location == AppRoutes.search) return (l.searchTitle, l.navHome);
   return (_settingsNames(l)[location] ?? l.navSettings, l.navSettings);
 }
 

@@ -1,0 +1,22 @@
+{
+ "id": "SAZ168",
+ "slug": "spell_action.weird",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL343",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "half",
+  "rolls": [
+   {
+    "dice": "10d10",
+    "kind": "damage",
+    "damage": "DMG010"
+   }
+  ]
+ },
+ "links": [
+  "SPL343"
+ ]
+}

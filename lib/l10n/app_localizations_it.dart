@@ -789,7 +789,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get dataWhatWeStoreSubtitle => 'In parole semplici';
 
   @override
-  String get dataWhatWeStoreBody => 'Sul server (Google Firebase, nell\'Unione Europea):\n• email e modo di accesso (password, Google o Discord);\n• username, data di creazione del profilo e ritratto, se lo carichi;\n• le tue preferenze: lingua, aspetto, accessibilità, gameplay, avvisi e modalità dei dadi (così le ritrovi su ogni dispositivo).\n\nSolo su questo dispositivo:\n• navigazione, vibrazione e suoni;\n• storico dei tiri, immagini in memoria e \"Rimani connesso\".\n\nNiente pubblicità, niente vendita dei dati, niente intelligenza artificiale.';
+  String get dataWhatWeStoreBody => 'Sul server (Google Firebase, nell\'Unione Europea):\n• email e modo di accesso (password, Google o Discord);\n• username, data di creazione del profilo e ritratto, se lo carichi;\n• i tuoi personaggi, con i testi che scrivi e i loro ritratti, se li carichi (li vedi solo tu);\n• le tue preferenze: lingua, aspetto, accessibilità, gameplay, avvisi e modalità dei dadi (così le ritrovi su ogni dispositivo).\n\nSolo su questo dispositivo:\n• la bozza del personaggio che stai creando;\n• navigazione, vibrazione e suoni;\n• storico dei tiri, immagini in memoria e \"Rimani connesso\".\n\nNiente pubblicità, niente vendita dei dati, niente intelligenza artificiale.';
 
   @override
   String get dataExport => 'Esporta i miei dati';
@@ -1444,6 +1444,10 @@ class AppLocalizationsIt extends AppLocalizations {
         'species': 'Specie',
         'class': 'Classe',
         'subclass': 'Sottoclasse',
+        'glossary': 'Termine del glossario',
+        'equipment_table': 'Tabella dell\'equipaggiamento',
+        'monster': 'Mostro',
+        'plane': 'Piano',
         'other': '$type',
       },
     );
@@ -1518,6 +1522,9 @@ class AppLocalizationsIt extends AppLocalizations {
         'utility': 'Attrezzatura',
         'camp': 'Vestiti e campo',
         'pack': 'Dotazione',
+        'mount': 'Cavalcatura',
+        'vehicle': 'Finimenti e veicoli',
+        'ship': 'Nave',
         'tool': 'Strumento',
         'weapon': 'Arma',
         'armor': 'Armatura',
@@ -1787,8 +1794,10 @@ class AppLocalizationsIt extends AppLocalizations {
         'species': 'Specie',
         'backgrounds': 'Background',
         'feats': 'Talenti',
-        'monsters': 'Mostri',
+        'monsters': 'Mostri e creature',
         'rules': 'Regole',
+        'glossary': 'Glossario',
+        'multiverse': 'Multiverso',
         'other': '$category',
       },
     );
@@ -2069,7 +2078,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ9 => 'Come elimino il mio account?';
 
   @override
-  String get faqA9 => 'Torre (Impostazioni) > Account > Elimina account. Profilo, username e ritratto vengono cancellati.';
+  String get faqA9 => 'Torre (Impostazioni) > Account > Elimina account. Profilo, username, ritratto e personaggi, con i loro ritratti, vengono cancellati.';
 
   @override
   String get faqQ10 => 'Come segnalo un problema?';
@@ -2481,7 +2490,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get newsSkip => 'Salta';
 
   @override
-  String get privacyPolicyBody => 'Informativa privacy di AtlasLantern (aggiornata il 7 dicembre 2026)\n\nChi siamo\nAtlasLantern è un\'app gratuita per gruppi di gioco, gestita da Tommaso Dal Santo (AtlasLantern), titolare del trattamento. Contatto: atlaslanternproject@gmail.com.\n\nQuali dati raccogliamo\n• Il tuo indirizzo email e come accedi (email e password, Google o Discord). Se usi Discord salviamo solo il collegamento tra il tuo identificativo Discord e il tuo account.\n• Il tuo username e la data di creazione del profilo.\n• Il ritratto che scegli di caricare, se lo carichi (ridotto dall\'app, al massimo 1 MB).\n• Le tue preferenze dell\'app (lingua, aspetto, accessibilità, gameplay, avvisi, modalità dei dadi), per ritrovarle su ogni dispositivo.\nSolo sul tuo dispositivo: navigazione, vibrazione, suoni, storico dei tiri, \"Rimani connesso\" e l\'ultima versione di cui hai visto le novità.\n\nCosa non facciamo mai\nNiente pubblicità, niente profilazione, niente vendita dei dati, niente intelligenza artificiale.\n\nDove stanno i dati\nSui servizi Google Firebase (Authentication, Firestore, Storage, Hosting e funzioni del server in europe-west1, Belgio). Sul sito usiamo Google reCAPTCHA Enterprise (Firebase App Check) per bloccare le richieste automatiche: Google riceve dati tecnici del browser e del dispositivo, senza nessun \"non sono un robot\". Google può conservare registri tecnici (per esempio l\'indirizzo IP) per far funzionare il servizio. Zona dei dati: Unione Europea — profilo e username nella zona Firestore eur3 (Europa), ritratti nella zona Cloud Storage europe-west1 (Belgio).\n\nPerché li usiamo\nPer farti accedere, per proteggere il servizio dagli abusi e per mostrare il tuo username agli altri giocatori. Base giuridica: fornirti il servizio che chiedi.\n\nChi li vede\nGli altri giocatori vedono il tuo username. Email e profilo li vedi solo tu (e il titolare, quando chiedi assistenza).\n\nPer quanto li teniamo\nFinché hai l\'account. Puoi eliminarlo da Impostazioni > Account: profilo, username, preferenze, ritratto e collegamento Discord vengono cancellati.\n\nI tuoi diritti\nPuoi chiedere di vedere, correggere, cancellare o ricevere una copia dei tuoi dati, e opporti al loro uso, scrivendo all\'indirizzo di contatto. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.\n\nEmail all\'assistenza\nSe ci scrivi, riceviamo il tuo indirizzo email e quello che scrivi; l\'app aggiunge solo versione, lingua e piattaforma.';
+  String get privacyPolicyBody => 'Informativa privacy di AtlasLantern (aggiornata il 30 dicembre 2026)\n\nChi siamo\nAtlasLantern è un\'app gratuita per gruppi di gioco, gestita da Tommaso Dal Santo (AtlasLantern), titolare del trattamento. Contatto: atlaslanternproject@gmail.com.\n\nQuali dati raccogliamo\n• Il tuo indirizzo email e come accedi (email e password, Google o Discord). Se usi Discord salviamo solo il collegamento tra il tuo identificativo Discord e il tuo account.\n• Il tuo username e la data di creazione del profilo.\n• Il ritratto che scegli di caricare, se lo carichi (ridotto dall\'app, al massimo 1 MB).\n• Se crei un personaggio, anche i testi che scrivi tu (nome, aspetto, carattere e storia). Li puoi esportare e si cancellano con il personaggio o con l\'account.\n• I ritratti dei tuoi personaggi, se li carichi: un\'immagine per personaggio, che vedi solo tu. Si cancellano quando togli il ritratto, elimini il personaggio o elimini l\'account.\n• Le tue preferenze dell\'app (lingua, aspetto, accessibilità, gameplay, avvisi, modalità dei dadi), per ritrovarle su ogni dispositivo.\nSolo sul tuo dispositivo: navigazione, vibrazione, suoni, storico dei tiri, \"Rimani connesso\" e l\'ultima versione di cui hai visto le novità.\n\nCosa non facciamo mai\nNiente pubblicità, niente profilazione, niente vendita dei dati, niente intelligenza artificiale.\n\nDove stanno i dati\nSui servizi Google Firebase (Authentication, Firestore, Storage, Hosting e funzioni del server in europe-west1, Belgio). Sul sito usiamo Google reCAPTCHA Enterprise (Firebase App Check) per bloccare le richieste automatiche: Google riceve dati tecnici del browser e del dispositivo, senza nessun \"non sono un robot\". Google può conservare registri tecnici (per esempio l\'indirizzo IP) per far funzionare il servizio. Zona dei dati: Unione Europea — profilo e username nella zona Firestore eur3 (Europa), ritratti nella zona Cloud Storage europe-west1 (Belgio).\n\nPerché li usiamo\nPer farti accedere, per proteggere il servizio dagli abusi e per mostrare il tuo username agli altri giocatori. Base giuridica: fornirti il servizio che chiedi.\n\nChi li vede\nGli altri giocatori vedono il tuo username. Email e profilo li vedi solo tu (e il titolare, quando chiedi assistenza).\n\nPer quanto li teniamo\nFinché hai l\'account. Puoi eliminarlo da Impostazioni > Account: profilo, username, preferenze, ritratto, personaggi con i loro ritratti e collegamento Discord vengono cancellati.\n\nI tuoi diritti\nPuoi chiedere di vedere, correggere, cancellare o ricevere una copia dei tuoi dati, e opporti al loro uso, scrivendo all\'indirizzo di contatto. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.\n\nEmail all\'assistenza\nSe ci scrivi, riceviamo il tuo indirizzo email e quello che scrivi; l\'app aggiunge solo versione, lingua e piattaforma.';
 
   @override
   String get commonContinue => 'Continua';
@@ -2861,7 +2870,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get characterEmptyTitle => 'La Taverna è ancora vuota';
 
   @override
-  String get characterEmptyBody => 'Crea il tuo primo personaggio. Per ora ha nome, Forza, taglia, borsa e inventario: il resto della scheda arriverà con le prossime tappe.';
+  String get characterEmptyBody => 'Crea il tuo primo personaggio: ti accompagno passo per passo, oppure ne scegli uno già pronto.';
 
   @override
   String characterSummary(int strength, String size) {
@@ -2939,7 +2948,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get characterLoadError => 'Non riesco a leggere i personaggi. Controlla la connessione e riapri la pagina.';
 
   @override
-  String get characterSheetSoon => 'Per ora la scheda ha nome, Forza, taglia, borsa e inventario. Classi, punti ferita e livello arriveranno con le prossime tappe.';
+  String get characterSheetSoon => 'Per ora la scheda mostra nome, le 6 caratteristiche, taglia, borsa e inventario. Classe, punti ferita e livello arriveranno con le prossime tappe.';
 
   @override
   String get characterMoreActions => 'Altre azioni';
@@ -3851,7 +3860,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ60 => 'Perché alcuni incantesimi non hanno i pulsanti di tiro?';
 
   @override
-  String get faqA60 => 'I pulsanti ci sono solo per gli incantesimi con danni, cure o punti ferita temporanei da tirare, e solo dopo che i loro dati sono stati controllati e approvati. Gli incantesimi con effetti che cambiano secondo i casi (per esempio un tipo di danno a scelta) restano solo testo: decide il DM leggendo la descrizione.';
+  String get faqA60 => 'I pulsanti ci sono solo per gli incantesimi con danni, cure o punti ferita temporanei da tirare, e solo dopo che i loro dati sono stati controllati e approvati. Gli incantesimi con effetti che cambiano secondo i casi restano solo testo: decide il DM leggendo la descrizione.';
 
   @override
   String get spellRollCritRays => 'Colpo critico, raggio per raggio: tocca quelli che hanno fatto critico';
@@ -4327,7 +4336,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ63 => 'Dove trovo le classi e le sottoclassi?';
 
   @override
-  String get faqA63 => 'In Biblioteca > Classi: le 12 classi e le 12 sottoclassi dell\'SRD 5.2.1, approvate, visibili a tutti, anche agli ospiti e senza rete. Ogni sottoclasse ha la sua icona; la scheda di una classe ha la tabella dei livelli dal 1° al 20°.';
+  String get faqA63 => 'In Biblioteca > Classi ci sono le 12 classi dell\'SRD 5.2.1, visibili a tutti, anche agli ospiti e senza rete. Le sottoclassi si aprono dalla loro classe, nella linguetta Sottoclassi; la Ricerca ovunque le trova lo stesso e dice di quale classe sono. La scheda di una classe è a linguette: Tabella dei livelli dal 1° al 20°, Privilegi (righe chiuse da aprire al tocco), Suppliche o Metamagia se la classe le ha, Sottoclassi e Incantesimi.';
 
   @override
   String compClassFeatChoice(String category) {
@@ -4448,4 +4457,1969 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA64 => 'Ogni scelta di una classe dice quando si può cambiare, come scritto nell\'SRD: \"permanente\" non si cambia più; altre si cambiano quando sali di livello o dopo un riposo. Quelle \"a ogni uso\" (es. Colpo brutale) non si fissano: le scegli al tavolo ogni volta, e la scheda dice quanti effetti puoi usare insieme. Il DM ha l\'ultima parola.';
+
+  @override
+  String get characterAbilityCol => 'Caratteristica';
+
+  @override
+  String get characterScoreCol => 'Punteggio';
+
+  @override
+  String get characterModCol => 'Modificatore';
+
+  @override
+  String characterAbilityRow(String name, String abbr) {
+    return '$name ($abbr)';
+  }
+
+  @override
+  String characterSizeLine(String size) {
+    return 'Taglia: $size';
+  }
+
+  @override
+  String get faqQ65 => 'Perché le caratteristiche del mio personaggio, tranne la Forza, sono tutte 10?';
+
+  @override
+  String get faqA65 => 'Fino a ora il personaggio salvava solo la Forza. Le altre 5 caratteristiche partono da 10 e si sceglieranno con la creazione guidata (serie standard, acquisto a punti o i dadi tirati al tavolo). Forza, taglia, borsa e inventario restano quelli che avevi.';
+
+  @override
+  String get homeSearch => 'Cerca ovunque';
+
+  @override
+  String get searchTitle => 'Ricerca ovunque';
+
+  @override
+  String get searchSubtitle => 'In italiano e inglese, anche con errori';
+
+  @override
+  String searchCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count risultati',
+      one: '1 risultato',
+      zero: 'Nessun risultato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchHint => 'Cerca una voce, una regola, una parola';
+
+  @override
+  String get searchModeNames => 'Solo nei nomi';
+
+  @override
+  String get searchModeText => 'Anche nel testo';
+
+  @override
+  String get searchAll => 'Tutto';
+
+  @override
+  String searchOnly(String name) {
+    return 'Solo $name';
+  }
+
+  @override
+  String get searchMoreFilters => 'Altri filtri';
+
+  @override
+  String get searchScopeTitle => 'Cerca solo in';
+
+  @override
+  String get searchScopeClass => 'Classe';
+
+  @override
+  String get searchScopeType => 'Tipo';
+
+  @override
+  String get searchAllClasses => 'Tutte';
+
+  @override
+  String searchGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'library': 'Biblioteca',
+        'rules': 'Regole',
+        'inName': 'Nel nome',
+        'inText': 'Nel testo',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchAlsoInText => 'Anche nel testo:';
+
+  @override
+  String searchSectionLevel(String name, int level) {
+    return '$name ($level° livello)';
+  }
+
+  @override
+  String get searchRecent => 'Ricerche recenti';
+
+  @override
+  String get searchRecentClear => 'Cancella';
+
+  @override
+  String get searchRecentNote => 'Salvate solo su questo dispositivo.';
+
+  @override
+  String searchTextMin(int count) {
+    return 'Per cercare dentro i testi scrivi almeno $count lettere.';
+  }
+
+  @override
+  String get faqQ66 => 'Come cerco una parola dentro le descrizioni?';
+
+  @override
+  String get faqA66 => 'Tocca la lente in alto nella Mappa e scegli \"Anche nel testo\". Prima arrivano le voci con quel nome, poi le frasi trovate nei testi, con la parola evidenziata. Con \"Altri filtri\" cerchi solo in una classe o in un tipo di voce. Servono almeno 3 lettere; funziona anche senza rete.';
+
+  @override
+  String get classTabTable => 'Tabella';
+
+  @override
+  String get classTabFeatures => 'Privilegi';
+
+  @override
+  String get classTabSubclasses => 'Sottoclassi';
+
+  @override
+  String get classTabSpells => 'Incantesimi';
+
+  @override
+  String get classIntroTitle => 'Primo livello e multiclasse';
+
+  @override
+  String classSubclassChosenAt(int level) {
+    return 'Si sceglie al $level° livello.';
+  }
+
+  @override
+  String get classNoSubclasses => 'Nessuna sottoclasse da mostrare.';
+
+  @override
+  String get classCantrips => 'Trucchetti';
+
+  @override
+  String classSpellLevel(int level) {
+    return '$level° livello';
+  }
+
+  @override
+  String classSpellCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count incantesimi',
+      one: '1 incantesimo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String diceTestEnterTotal(String dice) {
+    return 'Scrivi il totale di $dice';
+  }
+
+  @override
+  String diceTestRangeTotal(int min, int max) {
+    return '$min - $max';
+  }
+
+  @override
+  String diceTestOutOfRangeTotal(String dice, int min, int max) {
+    return 'Il totale di $dice va da $min a $max';
+  }
+
+  @override
+  String spellRollRealDice(int total, String dice) {
+    return '$total ($dice, dadi veri)';
+  }
+
+  @override
+  String get faqQ67 => 'Ho scelto Manuale: come tiro i danni di un incantesimo?';
+
+  @override
+  String get faqA67 => 'Tira i tuoi dadi veri al tavolo. Atlas ti chiede il totale di ogni gruppo di dadi (es. \"Scrivi il totale di 8d6\", da 8 a 48) e aggiunge da solo numeri fissi e modificatore. Vale per ogni pulsante \"Tira\" dell\'app; per farli tirare ad Atlas scegli Automatico in Torre > Gameplay.';
+
+  @override
+  String get classDataTitle => 'Dati della classe';
+
+  @override
+  String classDataPreview(int die) {
+    return 'Dado Vita d$die, competenze, equipaggiamento';
+  }
+
+  @override
+  String classChoiceSeeTab(String count, String tab) {
+    return '$count; vedi $tab';
+  }
+
+  @override
+  String searchOptionKind(String cls) {
+    String _temp0 = intl.Intl.selectLogic(
+      cls,
+      {
+        'warlock': 'Supplica',
+        'sorcerer': 'Metamagia',
+        'other': 'Opzione',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationTitle => 'Crea personaggio';
+
+  @override
+  String get creationTryTitle => 'Creazione guidata (in prova)';
+
+  @override
+  String get creationTryHint => 'In prova, solo in modalità sviluppatore';
+
+  @override
+  String get creationMethodLucien => 'Prima volta? Scegli \"Ti guido io\": dieci passi, e ti spiego ogni parola strana.';
+
+  @override
+  String get creationMethodGuided => 'Ti guido io';
+
+  @override
+  String get creationMethodGuidedHint => 'Dieci passi con spiegazioni e scelte dal compendio';
+
+  @override
+  String get creationMethodQuick => 'Scheda veloce';
+
+  @override
+  String get creationMethodQuickHint => 'Tutto in una pagina, per chi conosce le regole';
+
+  @override
+  String get creationMethodRandom => 'Personaggio casuale';
+
+  @override
+  String get creationMethodRandomHint => 'Segue le regole, ma decide la sorte';
+
+  @override
+  String get creationMethodReady => 'Personaggi pronti';
+
+  @override
+  String get creationMethodReadyHint => 'Scegli un eroe già fatto e gioca subito';
+
+  @override
+  String creationStepName(String step) {
+    String _temp0 = intl.Intl.selectLogic(
+      step,
+      {
+        'classe': 'Classe',
+        'background': 'Background',
+        'specie': 'Specie',
+        'lingue': 'Lingue',
+        'caratteristiche': 'Caratteristiche',
+        'equipaggiamento': 'Equipaggiamento',
+        'incantesimi': 'Incantesimi',
+        'aspetto': 'Aspetto',
+        'dettagli': 'Dettagli',
+        'riepilogo': 'Riepilogo',
+        'other': 'Passo',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationStepHint(String step) {
+    String _temp0 = intl.Intl.selectLogic(
+      step,
+      {
+        'classe': 'Scegli la classe del tuo personaggio.',
+        'background': 'Scegli cosa faceva prima dell\'avventura.',
+        'specie': 'Scegli la tua specie.',
+        'lingue': 'Conosci il Comune e altre due lingue a scelta.',
+        'caratteristiche': 'Assegna i numeri alle sei caratteristiche.',
+        'equipaggiamento': 'Scegli il tuo equipaggiamento iniziale.',
+        'incantesimi': 'Scegli i trucchetti e gli incantesimi.',
+        'aspetto': 'Come nella seconda pagina della scheda 2014.',
+        'dettagli': 'Il nome, il carattere e la storia.',
+        'riepilogo': 'Controlla tutto prima di confermare.',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationStepLabel(int n, String name) {
+    return 'Passo $n: $name';
+  }
+
+  @override
+  String get creationDraftNote => 'Bozza salvata automaticamente, solo su questo dispositivo: si perde cancellando i dati del browser o dell\'app.';
+
+  @override
+  String get creationBack => 'Indietro';
+
+  @override
+  String get creationNext => 'Avanti';
+
+  @override
+  String get creationMore => 'Scopri di più';
+
+  @override
+  String get creationTextComing => 'Testo in arrivo';
+
+  @override
+  String get creationMissingData => 'Mancano dei dati per i calcoli: si potrà scegliere quando la voce sarà completa.';
+
+  @override
+  String creationCount(int n, int of) {
+    return '$n di $of';
+  }
+
+  @override
+  String creationHitDie(int die) {
+    return 'Dado Vita d$die';
+  }
+
+  @override
+  String creationSubclasses(int level) {
+    return 'Sottoclassi (si sceglie al $level° livello)';
+  }
+
+  @override
+  String get creationClassSkills => 'Abilità della classe';
+
+  @override
+  String creationFeat(String name) {
+    return 'Talento: $name';
+  }
+
+  @override
+  String get creationTool => 'Strumento a scelta';
+
+  @override
+  String creationIncreases(String list) {
+    return 'Aumenta $list';
+  }
+
+  @override
+  String get creationIncreaseTitle => 'Come aumenti i punteggi';
+
+  @override
+  String get creationIncreaseTwo => '+2 e +1';
+
+  @override
+  String get creationIncreaseThree => '+1, +1, +1';
+
+  @override
+  String creationSpeed(String value) {
+    return 'Velocità $value';
+  }
+
+  @override
+  String get creationSpeciesOption => 'Discendenza, lignaggio o retaggio';
+
+  @override
+  String get creationSpeciesSkill => 'Abilità della specie';
+
+  @override
+  String get creationLanguagesStandard => 'Lingue standard';
+
+  @override
+  String creationLanguageAlways(String name) {
+    return '$name (sempre)';
+  }
+
+  @override
+  String get creationLanguagesDm => 'Se giochi in una campagna, chiedi al DM quali lingue possono servire. Le lingue rare arrivano solo da privilegi o dal DM.';
+
+  @override
+  String creationStandardHint(String values) {
+    return 'Serie standard: $values. Tocca una carta per scegliere il numero, oppure tieni premuto e trascina. In campagna il metodo per i punteggi lo sceglie il DM.';
+  }
+
+  @override
+  String get creationStarHint => 'La stella indica la caratteristica più importante per la tua classe.';
+
+  @override
+  String creationModifier(String value) {
+    return 'mod. $value';
+  }
+
+  @override
+  String get creationTapToAssign => 'Tocca per assegnare';
+
+  @override
+  String creationScoreFrom(int base, int bonus) {
+    return '$base + $bonus dal background';
+  }
+
+  @override
+  String get creationEquipmentClass => 'Equipaggiamento della classe';
+
+  @override
+  String get creationEquipmentBackground => 'Equipaggiamento del background';
+
+  @override
+  String creationEquipmentGp(int gp) {
+    return '$gp mo';
+  }
+
+  @override
+  String get creationEquipmentPickOne => 'uno a scelta';
+
+  @override
+  String get creationEquipmentSameTool => 'lo strumento scelto prima';
+
+  @override
+  String get creationEquipmentChoose => 'Da scegliere';
+
+  @override
+  String get creationEquipmentNote => 'Le monete si possono spendere subito in altro equipaggiamento, d\'accordo con il DM. Gli oggetti entrano nell\'inventario quando salvi il personaggio nel Riepilogo.';
+
+  @override
+  String creationNeedsStep(String step) {
+    return 'Prima scegli: $step.';
+  }
+
+  @override
+  String get creationCantrips => 'Trucchetti';
+
+  @override
+  String get creationPreparedSpells => 'Incantesimi preparati';
+
+  @override
+  String get creationSpellbook => 'Libro degli incantesimi';
+
+  @override
+  String get creationPreparedFromBook => 'Gli incantesimi preparati si scelgono fra quelli del libro.';
+
+  @override
+  String get creationNoSpells => 'La tua classe non lancia incantesimi al 1º livello: puoi andare avanti.';
+
+  @override
+  String creationSpellsShort(int count, int needed) {
+    return 'Nella Biblioteca ci sono $count voci per questa scelta, ne servono $needed: chiedi al DM come completarla.';
+  }
+
+  @override
+  String get creationSpellHint => 'Tocca un incantesimo per sceglierlo o toglierlo: la sua scheda breve compare lì sotto.';
+
+  @override
+  String get faqQ68 => 'Cos\'è \"Ti guido io\" e dove trovo il personaggio che sto creando?';
+
+  @override
+  String get faqA68 => 'È la creazione guidata: la trovi nella Taverna, con \"Nuovo personaggio\". Ti accompagna in dieci passi, dalla classe al Riepilogo, usando solo le voci che vedi in Biblioteca. La bozza resta solo su questo dispositivo: se cancelli i dati del browser si perde. Con \"Conferma\" il personaggio si salva sul tuo account e lo ritrovi nella Taverna.';
+
+  @override
+  String get compRuleTextOnly => 'Senza calcolo';
+
+  @override
+  String get faqQ69 => 'Cosa vuol dire \"Senza calcolo\" in una regola?';
+
+  @override
+  String get faqA69 => 'Alcune regole spiegano solo cosa succede al tavolo (per esempio Allineamento o Teletrasporto): non c\'è un numero da calcolare, quindi l\'app mostra il testo e il motivo. Le regole con un numero (CD, danni, distanze) hanno invece un calcolo provato che l\'app userà nella scheda e nei tiri. Il DM ha sempre l\'ultima parola.';
+
+  @override
+  String glossaryHelpLabel(String name) {
+    return 'Che cos\'è: $name?';
+  }
+
+  @override
+  String glossaryOpenEntry(String name) {
+    return 'Apri la voce: $name';
+  }
+
+  @override
+  String get faqQ70 => 'A cosa serve il \"?\" accanto ad alcune parole?';
+
+  @override
+  String get faqA70 => 'Spiega il termine di regola con la definizione del glossario (per esempio Tiro salvezza o Concentrazione). Se il termine ha una voce completa in Biblioteca, puoi aprirla da lì. Funziona anche senza rete. Tutti i termini sono anche in Biblioteca > Glossario.';
+
+  @override
+  String get compItemCarry => 'Capacità di trasporto';
+
+  @override
+  String get compShipSpeed => 'Velocità';
+
+  @override
+  String get compShipCrew => 'Equipaggio';
+
+  @override
+  String get compShipPassengers => 'Passeggeri';
+
+  @override
+  String get compShipCargo => 'Carico (tonnellate)';
+
+  @override
+  String get compShipAc => 'Classe Armatura';
+
+  @override
+  String get compShipHp => 'Punti ferita';
+
+  @override
+  String get compShipThreshold => 'Soglia di danno';
+
+  @override
+  String compRollTable(String dice) {
+    return 'Tira sulla tabella ($dice)';
+  }
+
+  @override
+  String compRollTableResult(int n) {
+    return 'Risultato: $n';
+  }
+
+  @override
+  String compRollTableMissing(int n) {
+    return 'Nella tabella non c\'è la riga $n: segnalalo, è un errore dei dati.';
+  }
+
+  @override
+  String get faqQ71 => 'Come scopro quanto costa vivere in città o creare un oggetto?';
+
+  @override
+  String get faqA71 => 'Apri Biblioteca > Oggetti e cerca la tabella che ti serve: Spese dello stile di vita, Vitto e alloggio, Gregari, Incantesimi a pagamento, Creare oggetti non magici, Pozioni di guarigione o Pergamene magiche. I prezzi sono quelli dell\'SRD 5.2.1; il DM ha sempre l\'ultima parola su cosa si trova e a che prezzo.';
+
+  @override
+  String get monsterAc => 'Classe Armatura';
+
+  @override
+  String get monsterHp => 'Punti ferita';
+
+  @override
+  String get monsterSpeed => 'Velocità';
+
+  @override
+  String get monsterInitiative => 'Iniziativa';
+
+  @override
+  String get monsterAbilities => 'Caratteristiche';
+
+  @override
+  String get monsterScore => 'Valore';
+
+  @override
+  String get monsterSave => 'Tiro salvezza';
+
+  @override
+  String get monsterSkills => 'Abilità';
+
+  @override
+  String get monsterResistances => 'Resistenze';
+
+  @override
+  String get monsterImmunities => 'Immunità';
+
+  @override
+  String get monsterVulnerabilities => 'Vulnerabilità';
+
+  @override
+  String get monsterGear => 'Attrezzatura';
+
+  @override
+  String get monsterSenses => 'Sensi';
+
+  @override
+  String get monsterLanguages => 'Lingue';
+
+  @override
+  String get monsterCr => 'Grado di sfida';
+
+  @override
+  String monsterCrValue(String cr, String xp, String pb) {
+    return '$cr (PE $xp; BC $pb)';
+  }
+
+  @override
+  String get monsterTraits => 'Tratti';
+
+  @override
+  String get monsterActions => 'Azioni';
+
+  @override
+  String get monsterBonusActions => 'Azioni bonus';
+
+  @override
+  String get monsterReactions => 'Reazioni';
+
+  @override
+  String get monsterUses => 'Usi nel gioco';
+
+  @override
+  String monsterWildShape(int level) {
+    return 'Forma selvatica dal $levelº livello da druido';
+  }
+
+  @override
+  String get monsterFamiliar => 'Forma di Trova famiglio';
+
+  @override
+  String get monsterPolymorph => 'Forma di Metamorfosi';
+
+  @override
+  String get monsterChain => 'Famiglio del Patto della catena';
+
+  @override
+  String get monsterAnimate => 'Si crea con Animare morti';
+
+  @override
+  String get monsterRoll => 'Tira';
+
+  @override
+  String monsterRollLabel(String name) {
+    return 'Tira: $name';
+  }
+
+  @override
+  String monsterRollHit(String formula, int total) {
+    return 'Per colpire: $formula = $total';
+  }
+
+  @override
+  String get monsterRollCritical => 'Colpo critico: i dadi di danno si tirano due volte.';
+
+  @override
+  String get monsterRollAlternative => 'Il testo ha anche un altro danno: guarda quando vale e decidi con il DM.';
+
+  @override
+  String get monsterRollFixed => 'Danni fissi: leggili nel testo dell\'azione.';
+
+  @override
+  String monsterSizeName(String size) {
+    String _temp0 = intl.Intl.selectLogic(
+      size,
+      {
+        'tiny': 'Minuscola',
+        'small': 'Piccola',
+        'medium': 'Media',
+        'large': 'Grande',
+        'huge': 'Enorme',
+        'gargantuan': 'Mastodontica',
+        'other': '$size',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monsterKindName(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'aberration': 'Aberrazione',
+        'beast': 'Bestia',
+        'celestial': 'Celestiale',
+        'construct': 'Costrutto',
+        'dragon': 'Drago',
+        'elemental': 'Elementale',
+        'fey': 'Folletto',
+        'fiend': 'Immondo',
+        'giant': 'Gigante',
+        'humanoid': 'Umanoide',
+        'monstrosity': 'Mostruosità',
+        'ooze': 'Melma',
+        'plant': 'Vegetale',
+        'undead': 'Non morto',
+        'other': '$kind',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monsterMoveName(String move) {
+    String _temp0 = intl.Intl.selectLogic(
+      move,
+      {
+        'fly': 'Volo',
+        'swim': 'Nuoto',
+        'climb': 'Scalata',
+        'burrow': 'Scavo',
+        'other': '$move',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monsterFilterSize => 'Taglia';
+
+  @override
+  String get monsterFilterKind => 'Tipo';
+
+  @override
+  String get monsterFilterMove => 'Movimento';
+
+  @override
+  String get monsterFilterWildShape => 'Forma selvatica';
+
+  @override
+  String monsterWildShapeAt(int level) {
+    return 'Druido di $levelº livello';
+  }
+
+  @override
+  String get monsterFilterFamiliar => 'Famiglio';
+
+  @override
+  String get monsterCrShort => 'GS';
+
+  @override
+  String get faqQ72 => 'Come trovo le forme della Forma selvatica o di Trova famiglio?';
+
+  @override
+  String get faqA72 => 'Apri Biblioteca > Mostri e creature e usa il filtro \"Forma selvatica\" (scegli il livello del tuo druido) oppure \"Famiglio\". Ogni scheda dice anche, in fondo, a cosa serve nel gioco, con il collegamento alla classe o all\'incantesimo. Il DM ha sempre l\'ultima parola.';
+
+  @override
+  String get monsterLinked => 'Creature collegate';
+
+  @override
+  String get monsterCalledBy => 'Si usa con';
+
+  @override
+  String get planeViewInner => 'Piani interni';
+
+  @override
+  String get planeViewOuter => 'Piani esterni';
+
+  @override
+  String get planeViewGates => 'Città portale';
+
+  @override
+  String get planeMapLabel => 'Mappa del Multiverso: tocca un simbolo per sapere cos\'è';
+
+  @override
+  String planeAlignment(String value) {
+    return 'Allineamento: $value';
+  }
+
+  @override
+  String planeGateTown(String name) {
+    return 'Città portale: $name';
+  }
+
+  @override
+  String planeLeadsTo(String name) {
+    return 'Conduce a: $name';
+  }
+
+  @override
+  String get planeOpenEntry => 'Apri la voce';
+
+  @override
+  String get planeGroupLabel => 'Gruppo';
+
+  @override
+  String planeGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(
+      group,
+      {
+        'overview': 'Panoramica',
+        'material': 'Piano Materiale e riflessi',
+        'transitive': 'Piani di transizione',
+        'inner': 'Piani interni',
+        'paraElemental': 'Piani paraelementali',
+        'outer': 'Piani esterni',
+        'other': '$group',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planeAlignmentsLabel => 'Allineamento';
+
+  @override
+  String get planeGateTownLabel => 'Città portale';
+
+  @override
+  String get planeBetweenLabel => 'Tra';
+
+  @override
+  String compFeatArmorTraining(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'light': 'addestramento nelle armature leggere',
+        'medium': 'addestramento nelle armature medie',
+        'heavy': 'addestramento nelle armature pesanti',
+        'shields': 'addestramento negli scudi',
+        'other': 'addestramento: $kind',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compFeatIncreaseNoSave => '(solo una caratteristica senza competenza nei tiri salvezza)';
+
+  @override
+  String compSpeciesForms(int count) {
+    return 'una forma a scelta tra $count';
+  }
+
+  @override
+  String get compSubclassCasting => 'Incantesimi';
+
+  @override
+  String compSubclassCastingKind(String kind, String ability) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'third': 'un terzo di incantatore, con $ability',
+        'other': 'con $ability',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get faqQ73 => 'Perché non vedo la categoria Multiverso?';
+
+  @override
+  String get faqA73 => 'Questa categoria usa solo contenuti del pacchetto privato del gruppo, quindi compare solo a chi ha fatto l\'accesso ed è nella lista del gruppo, dopo che il pacchetto è stato scaricato (serve la connessione la prima volta). Per gli ospiti e per gli altri account la categoria non c\'è.';
+
+  @override
+  String spellKindDamageChoice(String types) {
+    return 'del tipo scelto ($types)';
+  }
+
+  @override
+  String get spellKindDamageChoiceShort => 'Danni del tipo scelto';
+
+  @override
+  String get spellKindBonus => 'da sommare al tiro';
+
+  @override
+  String get spellKindPenalty => 'da sottrarre al tiro';
+
+  @override
+  String get spellRollBonus => 'Tira il dado';
+
+  @override
+  String get spellRollNoDice => 'Niente dadi da tirare: il bersaglio fa il suo tiro, il DM decide.';
+
+  @override
+  String get faqQ74 => 'Perché un incantesimo dice \"Niente dadi da tirare\"?';
+
+  @override
+  String get faqA74 => 'Quell\'incantesimo chiede solo un tiro salvezza o un tiro per colpire, senza danni né cure: la carta dice quale tiro serve, il bersaglio lo fa e il DM decide l\'effetto leggendo la descrizione. I pulsanti compaiono solo quando c\'è davvero qualcosa da tirare.';
+
+  @override
+  String get unitFoot => 'piede';
+
+  @override
+  String get unitFeet => 'piedi';
+
+  @override
+  String get unitMile => 'miglio';
+
+  @override
+  String get unitMiles => 'miglia';
+
+  @override
+  String get unitInch => 'pollice';
+
+  @override
+  String get unitInches => 'pollici';
+
+  @override
+  String get unitPound => 'libbra';
+
+  @override
+  String get unitPounds => 'libbre';
+
+  @override
+  String unitSquareFeet(String n) {
+    return '$n piedi quadrati';
+  }
+
+  @override
+  String unitSquareSide(String n) {
+    return 'un quadrato di $n piedi di lato';
+  }
+
+  @override
+  String unitRange(String a, String b) {
+    return 'da $a a $b';
+  }
+
+  @override
+  String compLinkHint(String name) {
+    return 'Apri $name';
+  }
+
+  @override
+  String get faqQ75 => 'Perché alcune parole nei testi sono sottolineate?';
+
+  @override
+  String get faqA75 => 'Sono nomi di altre voci del compendio (incantesimi, condizioni, regole, oggetti, talenti, creature): toccali per aprire la loro carta. Le parole comuni, come \"luce\" o \"scudo\" usate nel senso di tutti i giorni, non si collegano.';
+
+  @override
+  String get compFilterDamage => 'Tipo di danno';
+
+  @override
+  String get compFilterSave => 'Tiro salvezza';
+
+  @override
+  String get compFavoritesTitle => 'Preferiti';
+
+  @override
+  String get compFavoritesSubtitle => 'Le voci con la stella, di ogni categoria';
+
+  @override
+  String get compFavoritesOpen => 'Preferiti';
+
+  @override
+  String get compCompare => 'Confronta';
+
+  @override
+  String get compCompareIcon => 'Icona';
+
+  @override
+  String compCompareWith(String name) {
+    return 'Confronta $name con…';
+  }
+
+  @override
+  String get compCompareSearch => 'Cerca una voce dello stesso tipo';
+
+  @override
+  String get compCompareMissing => 'Una delle due voci non c\'è (o non è dello stesso tipo). Torna indietro e scegline un\'altra.';
+
+  @override
+  String get faqQ76 => 'Come confronto due incantesimi, armi o altre voci?';
+
+  @override
+  String get faqA76 => 'Apri una voce e tocca \"Confronta\" sotto la carta: scegli un\'altra voce dello stesso tipo dall\'elenco (puoi cercarla per nome). Si apre una tabella con i dati delle due voci uno accanto all\'altro; dove una voce non ha un dato c\'è \"—\". L\'app non dice quale sia meglio: decidete voi al tavolo.';
+
+  @override
+  String get devMissing => 'Cosa manca';
+
+  @override
+  String get devMissingSubtitle => 'Le sei condizioni del 100%, capitolo per capitolo';
+
+  @override
+  String devMissingTotal(int done, int total) {
+    return '$done voci complete su $total';
+  }
+
+  @override
+  String devMissingChapter(int done, int total) {
+    return '$done su $total';
+  }
+
+  @override
+  String get devMissingNone => 'Niente: capitolo completo.';
+
+  @override
+  String devMissingLacks(String list) {
+    return 'manca: $list';
+  }
+
+  @override
+  String get devNeedText => 'Testo italiano';
+
+  @override
+  String get devNeedData => 'Dati nei campi';
+
+  @override
+  String get devNeedIcon => 'Icona';
+
+  @override
+  String get devNeedLinks => 'Collegamenti';
+
+  @override
+  String get devNeedSearch => 'Ricerca e filtri';
+
+  @override
+  String get devNeedApproved => 'Approvazione';
+
+  @override
+  String get devChapterSubclasses => 'Sottoclassi';
+
+  @override
+  String get devChapterSpellRolls => 'Tira dalla carta';
+
+  @override
+  String get devChapterOther => 'Altro';
+
+  @override
+  String get devRulesUnused => 'Regole che nessuna schermata usa ancora';
+
+  @override
+  String devRulesUnusedHint(int n, int total) {
+    return '$n su $total. Si collegano con la scheda del personaggio, non ora.';
+  }
+
+  @override
+  String get devRulesNoEnglish => 'Regole senza testo inglese';
+
+  @override
+  String devRulesNoEnglishHint(int n) {
+    return '$n: contate a parte, non bloccano il 100% (per ora l\'app è in italiano).';
+  }
+
+  @override
+  String get faqQ77 => 'Come faccio a sapere se il compendio è completo?';
+
+  @override
+  String get faqA77 => 'Con la Modalità sviluppatore attiva, apri Impostazioni > Sviluppatore > Cosa manca. Per ogni capitolo vedi quante voci sono complete e, aprendo la tendina, quali voci mancano di testo, dati, icona, collegamenti, ricerca o approvazione. La pagina conta da sola e non cambia niente.';
+
+  @override
+  String spellRollLabel(String label) {
+    String _temp0 = intl.Intl.selectLogic(
+      label,
+      {
+        'damage_taken': 'da sottrarre ai danni subiti',
+        'max_hp': 'punti ferita massimi e attuali in più',
+        'other': 'tiro',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String spellRollNote(String note) {
+    String _temp0 = intl.Intl.selectLogic(
+      note,
+      {
+        'explosion': 'Esplosione, a segno o mancato: il bersaglio e le creature vicine.',
+        'next_turn_failed_save': 'Alla fine del suo turno successivo, solo se il tiro salvezza è fallito.',
+        'start_of_turn': 'All\'inizio del turno, senza tiro salvezza.',
+        'end_of_turn': 'Alla fine del turno.',
+        'half_on_miss': 'Metà se il colpo manca.',
+        'nearby_creatures': 'Le creature vicine al bersaglio.',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spellRollApart => 'A parte, fuori dal totale';
+
+  @override
+  String get spellRollSaveNone => 'Se il bersaglio riesce il tiro salvezza: nessun danno.';
+
+  @override
+  String get spellFactNoCrit => 'il critico non lo raddoppia';
+
+  @override
+  String get spellFactNoSave => 'il tiro salvezza non lo riguarda';
+
+  @override
+  String get spellFactApart => 'a parte, fuori dal totale';
+
+  @override
+  String get compRangeUnlimited => 'Illimitata';
+
+  @override
+  String get compRangeSight => 'Vista';
+
+  @override
+  String get faqQ78 => 'Perché alcuni tiri compaiono \"a parte, fuori dal totale\"?';
+
+  @override
+  String get faqA78 => 'Perché nella regola sono danni diversi: per esempio l\'esplosione di Coltello di ghiaccio colpisce anche le creature vicine e ha il suo tiro salvezza, oppure dei danni arrivano solo al turno dopo. L\'app li tira e li mostra sotto il totale, ognuno con la sua frase, così non si sommano per sbaglio. Il DM decide come sempre.';
+
+  @override
+  String get privateStatusTitle => 'Contenuti privati su questo dispositivo';
+
+  @override
+  String privateOutcome(String outcome, int n) {
+    String _temp0 = intl.Intl.selectLogic(
+      outcome,
+      {
+        'success': 'Ultimo controllo riuscito: $n voci private sul dispositivo.',
+        'notMember': 'Questo account non è nella Lista del gruppo: niente contenuti privati. Si ricontrolla a ogni apertura dell\'app.',
+        'permissionDenied': 'Il server ha negato il permesso: controlla di aver fatto l\'accesso e di essere nella Lista del gruppo.',
+        'network': 'Rete assente o interrotta: resta quello che c\'era, si riprova alla prossima apertura.',
+        'badHash': 'Un file è arrivato rovinato (impronta sbagliata): resta quello che c\'era, si riprova alla prossima apertura.',
+        'invalid': 'Un pacchetto non ha superato i controlli: resta quello che c\'era.',
+        'storageFull': 'Memoria del dispositivo piena: i pacchetti nuovi non si sono salvati, resta quello che c\'era.',
+        'other': 'Nessun controllo ancora su questo dispositivo.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String privateStatusWhen(String when) {
+    return 'Ultimo controllo: $when';
+  }
+
+  @override
+  String privateStatusPack(String type, int n) {
+    return '$type: $n voci';
+  }
+
+  @override
+  String get privateStatusNoPacks => 'Nessuna voce privata caricata.';
+
+  @override
+  String get privateStatusCheckNow => 'Controlla ora';
+
+  @override
+  String get privateStatusChecking => 'Controllo in corso…';
+
+  @override
+  String get devMissingReal => 'Che cosa manca davvero';
+
+  @override
+  String get devMissingLater => 'Da fare più avanti (non bloccano il 100%)';
+
+  @override
+  String get compOutsideSrd => 'Fuori dall\'SRD';
+
+  @override
+  String get faqQ79 => 'Le voci del gruppo non compaiono: che cosa faccio?';
+
+  @override
+  String get faqA79 => 'Apri Impostazioni > Sviluppatore > Lista del gruppo (o chiedi a chi la gestisce) e tocca \"Controlla ora\": la scheda dice com\'è andato l\'ultimo controllo e perché, per esempio niente connessione o account non nella lista. Le voci fuori dall\'SRD hanno l\'etichetta \"Fuori dall\'SRD\".';
+
+  @override
+  String get creationStepDone => 'completo';
+
+  @override
+  String get creationStepProblem => 'qualcosa da sistemare';
+
+  @override
+  String get creationGo => 'Vai';
+
+  @override
+  String get creationAnd => ' e ';
+
+  @override
+  String creationMoreAbout(String name) {
+    return 'Scopri di più: $name';
+  }
+
+  @override
+  String creationFrom(String source) {
+    String _temp0 = intl.Intl.selectLogic(
+      source,
+      {
+        'classe': 'dalla classe',
+        'background': 'dal background',
+        'specie': 'dalla specie',
+        'talento': 'da un talento',
+        'privilegio': 'da un privilegio della classe',
+        'lingue': 'dal passo Lingue',
+        'tutti': 'la conoscono tutti',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationChoiceWhat(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'skill': 'abilità',
+        'tool': 'strumento',
+        'skillOrTool': 'abilità o strumenti',
+        'language': 'lingua',
+        'expertise': 'abilità con Maestria',
+        'spellList': 'lista di incantesimi',
+        'ability': 'caratteristica per lanciare',
+        'cantrip': 'trucchetti',
+        'spell': 'incantesimi di 1º livello',
+        'other': 'scelta',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationChoiceTitle(String name, String what) {
+    return '$name: $what';
+  }
+
+  @override
+  String get creationClassTools => 'Strumenti della classe';
+
+  @override
+  String get creationSpeciesFeat => 'Talento Origini della specie';
+
+  @override
+  String creationProblemTwice(String name, String from) {
+    return '$name arriva già $from';
+  }
+
+  @override
+  String creationProblemGone(String name) {
+    return '$name non è più ammessa';
+  }
+
+  @override
+  String creationProblemFix(String choice, String step) {
+    return 'Scegli un\'altra voce in \"$choice\" (passo $step).';
+  }
+
+  @override
+  String creationFixedTwice(String name, String a, String b) {
+    return '$name arriva due volte: $a e $b';
+  }
+
+  @override
+  String get creationFixedTwiceHint => 'Le regole 2024 pubbliche non dicono come sostituirla. Puoi andare avanti: se al tavolo la cambiate, decide il DM.';
+
+  @override
+  String creationSuits(String cls, String list) {
+    return 'Adatto a un $cls: alza $list';
+  }
+
+  @override
+  String creationTheAbility(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'AST001': 'la Forza',
+        'AST002': 'la Destrezza',
+        'AST003': 'la Costituzione',
+        'AST004': 'l\'Intelligenza',
+        'AST005': 'la Saggezza',
+        'AST006': 'il Carisma',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationIncreaseTap => 'Tocca prima quella da +2, poi quella da +1.';
+
+  @override
+  String get creationLanguagesRoll => 'Vuoi affidarti alla sorte? Puoi tirare un d12 sulla tabella delle lingue standard.';
+
+  @override
+  String get creationLanguagesRollButton => 'Tira un d12';
+
+  @override
+  String creationRolledLanguage(int n, String name) {
+    return 'È uscito $n: $name.';
+  }
+
+  @override
+  String creationRolledAgain(int n, String name) {
+    return 'È uscito $n: $name, che hai già. Tira di nuovo.';
+  }
+
+  @override
+  String get creationStarLabel => 'importante per la tua classe';
+
+  @override
+  String get creationEquipmentPack => 'Pacchetto';
+
+  @override
+  String creationEquipmentPackN(String letter) {
+    return 'Pacchetto $letter';
+  }
+
+  @override
+  String get creationEquipmentGold => 'Monete d\'oro';
+
+  @override
+  String creationEquipmentItems(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n voci',
+      one: '1 voce',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationEquipmentContent => 'Contenuto del pacchetto';
+
+  @override
+  String creationRecommended(String list) {
+    return 'Consigliati per iniziare: $list';
+  }
+
+  @override
+  String get creationSearchSpell => 'Cerca per nome';
+
+  @override
+  String get creationSearchClear => 'Cancella la ricerca';
+
+  @override
+  String get creationSearchNone => 'Nessun incantesimo con questo nome o in questa scuola.';
+
+  @override
+  String get creationAllSchools => 'Tutte le scuole';
+
+  @override
+  String creationRemove(String name) {
+    return 'Togli $name';
+  }
+
+  @override
+  String get creationOtherSources => 'Da altre fonti, già pronti';
+
+  @override
+  String get creationOtherSourcesHint => 'Non contano nei numeri della tua classe.';
+
+  @override
+  String get creationSpellHelpTitle => 'Libro, preparato o conosciuto?';
+
+  @override
+  String get creationSpellHelpButton => 'Cosa vuol dire?';
+
+  @override
+  String creationCharsLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Restano $n caratteri',
+      one: 'Resta 1 carattere',
+      zero: 'Hai raggiunto il limite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationPortrait => 'Carica un ritratto';
+
+  @override
+  String get creationSprite => 'Componi lo sprite a pezzi';
+
+  @override
+  String get creationSpriteHint => 'Sono pezzi già disegnati che scegli tu: nessuna immagine creata con l\'AI.';
+
+  @override
+  String creationSoonLabel(String name) {
+    return '$name (in arrivo)';
+  }
+
+  @override
+  String get creationNoName => 'Senza nome';
+
+  @override
+  String get creationAllOptional => 'Tutto facoltativo: puoi completarlo quando vuoi.';
+
+  @override
+  String get creationOptional => 'Facoltativo';
+
+  @override
+  String get creationNameLabel => 'Nome del personaggio';
+
+  @override
+  String get creationDetailsNote => 'Facoltativi: danno carattere e non cambiano i numeri. Li vedi tu e, in campagna, il DM.';
+
+  @override
+  String creationStoryLabel(String field) {
+    String _temp0 = intl.Intl.selectLogic(
+      field,
+      {
+        'age': 'Età',
+        'height': 'Altezza',
+        'weight': 'Peso',
+        'eyes': 'Occhi',
+        'skin': 'Carnagione',
+        'hair': 'Capelli',
+        'appearance': 'Aspetto del personaggio',
+        'personality': 'Tratti caratteriali',
+        'ideals': 'Ideali',
+        'bonds': 'Legami',
+        'flaws': 'Difetti',
+        'backstory': 'Storia del personaggio',
+        'allies': 'Alleati e organizzazioni',
+        'alignment': 'Allineamento',
+        'other': '$field',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationClassLevel(String name, int level) {
+    return '$name $level';
+  }
+
+  @override
+  String get creationAllSet => 'Tutto a posto';
+
+  @override
+  String get creationToFinish => 'Da completare';
+
+  @override
+  String get creationNoSpellsShort => 'Nessuno al 1º livello';
+
+  @override
+  String get creationSummaryTitle => 'Riepilogo del personaggio';
+
+  @override
+  String get creationLooksAndDetails => 'Aspetto e dettagli';
+
+  @override
+  String get creationConfirm => 'Conferma';
+
+  @override
+  String creationMissingWhat(String what) {
+    String _temp0 = intl.Intl.selectLogic(
+      what,
+      {
+        'classe': 'Manca la classe',
+        'background': 'Manca il background',
+        'specie': 'Manca la specie',
+        'increase': 'Mancano gli aumenti dei punteggi del background',
+        'scores': 'Mancano dei punteggi nelle caratteristiche',
+        'equipment': 'Manca una scelta nell\'equipaggiamento',
+        'name': 'Manca il nome del personaggio',
+        'other': 'Manca una scelta',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationMissingChoice(String id, int n, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Mancano $n incantesimi nel libro',
+      one: 'Manca un incantesimo nel libro',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Mancano $n incantesimi preparati',
+      one: 'Manca un incantesimo preparato',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Mancano $n trucchetti',
+      one: 'Manca un trucchetto',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Mancano $n lingue',
+      one: 'Manca una lingua',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Mancano $n abilità della classe',
+      one: 'Manca un\'abilità della classe',
+    );
+    String _temp5 = intl.Intl.selectLogic(
+      id,
+      {
+        'book': '$_temp0',
+        'prepared': '$_temp1',
+        'cantrips': '$_temp2',
+        'languages': '$_temp3',
+        'classSkills': '$_temp4',
+        'other': 'Da completare: $name',
+      },
+    );
+    return '$_temp5';
+  }
+
+  @override
+  String creationMissingHave(String id, int have, int need) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'languages': 'Ne hai scelte $have su $need',
+        'classSkills': 'Ne hai scelte $have su $need',
+        'other': 'Ne hai scelti $have su $need',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationNumber(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'hp': 'PF',
+        'ac': 'CA',
+        'initiative': 'Iniz.',
+        'speed': 'Velocità',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationNumberName(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'hp': 'Punti ferita',
+        'ac': 'Classe Armatura',
+        'initiative': 'Iniziativa',
+        'speed': 'Velocità',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationWhyTitle => 'Perché questo numero?';
+
+  @override
+  String creationWhyCase(String name, String value) {
+    return '$name, nel tuo caso: $value';
+  }
+
+  @override
+  String get creationWhyFrom => 'Da dove viene';
+
+  @override
+  String get creationWhyValue => 'Valore';
+
+  @override
+  String creationWhyAbility(String name, int score) {
+    return '$name $score';
+  }
+
+  @override
+  String creationWhyProficiency(String name) {
+    return 'Bonus di competenza ($name)';
+  }
+
+  @override
+  String creationWhyHeavyArmor(String name) {
+    return '$name: chiede più Forza';
+  }
+
+  @override
+  String creationWhyStep(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'hitDie': 'Dado Vita al massimo',
+        'base': 'Base senza armatura',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationWhyNote(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'hp': 'Sono i punti ferita massimi al 1º livello.',
+        'ac': 'Con l\'armatura e lo scudo dei tuoi pacchetti, se li indossi. Può cambiare con incantesimi, oggetti o copertura.',
+        'initiative': 'Si somma al d20 quando inizia un combattimento.',
+        'speed': 'Quanto ti muovi in un turno. Può cambiare con incantesimi e condizioni.',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationSaveProblem(String reason) {
+    String _temp0 = intl.Intl.selectLogic(
+      reason,
+      {
+        'account': 'Per salvare il personaggio serve un account: accedi o registrati, la bozza resta qui.',
+        'loading': 'Non riesco ancora a leggere i tuoi personaggi. Controlla la connessione e riprova tra poco: la bozza resta qui.',
+        'invalid': 'Il personaggio ha un dato che non si può salvare. Ricontrolla i passi e riprova: la bozza resta qui.',
+        'denied': 'Il server non ha accettato il personaggio. Aggiorna l\'app o ricarica la pagina, poi riprova: la bozza resta qui.',
+        'other': 'Non sono riuscito a salvare il personaggio. Riprova tra poco: la bozza resta qui.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get characterFormBuilt => 'Questo personaggio è nato con la creazione guidata: punteggi e taglia vengono dalle tue scelte. Da qui per ora puoi cambiare il nome.';
+
+  @override
+  String creationHeroName(String species, String cls) {
+    return '$species $cls';
+  }
+
+  @override
+  String get creationReplaceTitle => 'Sostituire la bozza?';
+
+  @override
+  String get creationReplaceBody => 'Hai già una bozza iniziata, e se ne può tenere una sola. Se continui, quella di prima si perde.';
+
+  @override
+  String get creationReplaceConfirm => 'Sostituisci';
+
+  @override
+  String get creationMethodResume => 'Riprendi la bozza che hai iniziato';
+
+  @override
+  String get creationRestart => 'Butta la bozza e ricomincia';
+
+  @override
+  String get creationNameAsk => 'Come si chiama?';
+
+  @override
+  String get creationReadySubtitle => 'Dodici eroi di 1º livello, uno per ogni classe';
+
+  @override
+  String creationReadyFilter(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'all': 'Tutti',
+        'easy': 'Facili',
+        'fight': 'Combattono',
+        'magic': 'Lanciano magie',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationReadyDifficulty(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'easy': 'Facile',
+        'medium': 'Media',
+        'hard': 'Alta',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationReadyDifficultyLabel(String level) {
+    return 'difficoltà: $level';
+  }
+
+  @override
+  String creationReadyLine(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'CLS001': 'Colpisce forte, incassa meglio',
+        'CLS002': 'Aiuta tutti e sa parlare',
+        'CLS003': 'Cura e resiste',
+        'CLS004': 'Parla con la natura',
+        'CLS005': 'Il più semplice da giocare',
+        'CLS006': 'Silenzioso e preciso',
+        'CLS007': 'Tante magie, pochi PF',
+        'CLS008': 'Veloce, combatte a mani nude',
+        'CLS009': 'Protegge e punisce',
+        'CLS010': 'Arco ed esplorazione',
+        'CLS011': 'Magia che nasce da dentro',
+        'CLS012': 'Pochi slot, tanto carattere',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationReadyMove(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'CLS001_1': 'Vai in ira prima di colpire',
+        'CLS001_2': 'Avvicinati e colpisci con l\'ascia bipenne',
+        'CLS001_3': 'Resta davanti: sopporti più colpi dei compagni',
+        'CLS002_1': 'Dai Ispirazione bardica a un compagno',
+        'CLS002_2': 'Usa Sussurri dissonanti contro il nemico più pericoloso',
+        'CLS002_3': 'Se un compagno cade, usa Parola guaritrice',
+        'CLS003_1': 'Apri con Benedizione su chi attacca di più',
+        'CLS003_2': 'Da lontano usa Fiamma sacra, da vicino la mazza',
+        'CLS003_3': 'Tieni uno slot per Cura ferite',
+        'CLS004_1': 'Illumina i nemici con Luminescenza: i compagni li colpiscono meglio',
+        'CLS004_2': 'Attacca da lontano con Produrre fiamma',
+        'CLS004_3': 'Se ti circondano, usa Onda tonante',
+        'CLS005_1': 'Avvicinati e colpisci con lo spadone',
+        'CLS005_2': 'Quando sei ferito, usa Recuperare energie',
+        'CLS005_3': 'Resta vicino a chi ha pochi punti ferita',
+        'CLS006_1': 'Nasconditi, poi attacca con l\'arco corto',
+        'CLS006_2': 'Colpisci un nemico già impegnato con un compagno: fai Attacco furtivo',
+        'CLS006_3': 'Se ti raggiungono, allontanati e nasconditi di nuovo',
+        'CLS007_1': 'A inizio giornata lancia Armatura magica su di te',
+        'CLS007_2': 'Resta lontano e usa Dardo di fuoco',
+        'CLS007_3': 'Usa Sonno su un gruppo di nemici, Scudo se ti colpiscono',
+        'CLS008_1': 'Attacca con la lancia, poi con un colpo senz\'armi',
+        'CLS008_2': 'Agisci presto: Allerta ti aiuta nell\'iniziativa',
+        'CLS008_3': 'Non indossare armature: la tua difesa viene da Destrezza e Saggezza',
+        'CLS009_1': 'Stai in prima linea con spada e scudo',
+        'CLS009_2': 'Usa Imposizione delle mani su chi sta per cadere',
+        'CLS009_3': 'Contro più nemici vicini usa il Soffio',
+        'CLS010_1': 'Segna un nemico con Marchio del cacciatore',
+        'CLS010_2': 'Tira con l\'arco lungo da lontano',
+        'CLS010_3': 'Da vicino usa spada corta e scimitarra',
+        'CLS011_1': 'Attiva Stregoneria innata prima degli incantesimi importanti',
+        'CLS011_2': 'Attacca da lontano con Stregoneria esplosiva',
+        'CLS011_3': 'Se i nemici sono vicini e in gruppo, usa Mani brucianti',
+        'CLS012_1': 'Lancia Armatura magica su di te con la supplica',
+        'CLS012_2': 'Metti Sortilegio sul nemico più forte',
+        'CLS012_3': 'Colpiscilo da lontano con Deflagrazione occulta',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationReadyError => 'Non riesco a leggere i personaggi pronti. Ricarica la pagina o riavvia l\'app; intanto puoi usare \"Ti guido io\".';
+
+  @override
+  String get creationReadyCopyTitle => 'Ne ricevi una copia';
+
+  @override
+  String get creationReadyCopyBody => 'Li prepariamo a mano con le regole 2024 e li controlliamo uno per uno. Puoi cambiare la tua copia come vuoi.';
+
+  @override
+  String creationReadyLevel(String background) {
+    return '1º livello, background $background';
+  }
+
+  @override
+  String get creationMovesTitle => 'Come si gioca, in tre mosse';
+
+  @override
+  String get creationGearTitle => 'Cosa porta con sé';
+
+  @override
+  String creationMoveLine(String name, String numbers) {
+    return '$name: $numbers';
+  }
+
+  @override
+  String creationMoveHit(String bonus) {
+    return '$bonus per colpire';
+  }
+
+  @override
+  String creationMoveDc(int dc, String ability) {
+    return 'CD $dc su $ability';
+  }
+
+  @override
+  String creationMoveDamage(String dice) {
+    return '$dice danni';
+  }
+
+  @override
+  String creationMoveDamageType(String dice, String type) {
+    return '$dice danni ($type)';
+  }
+
+  @override
+  String creationMoveHeal(String dice) {
+    return 'cura $dice';
+  }
+
+  @override
+  String get creationReadyPlay => 'Gioca subito così';
+
+  @override
+  String get creationReadyLooks => 'Cambia nome e aspetto';
+
+  @override
+  String get creationReadyAll => 'Cambia tutto il resto';
+
+  @override
+  String get creationReadyNote => 'È una copia tua: l\'originale resta uguale per tutti.';
+
+  @override
+  String get creationRandomRules => 'Prima scegli le regole del gioco';
+
+  @override
+  String get creationRandomResult => 'Blocca quello che ti piace, rigenera il resto';
+
+  @override
+  String creationRandomMode(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'balanced': 'Equilibrato',
+        'wild': 'Tutto a caso',
+        'choose': 'Una parte la scelgo io',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationRandomModeHint(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'balanced': 'Consigliato. La sorte sceglie la classe, poi background, punteggi ed equipaggiamento adatti',
+        'wild': 'Qualsiasi combinazione permessa dalle regole, anche la più strana',
+        'choose': 'Fissi classe, specie o background. Il resto lo decide la sorte',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationRandomFix(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'class': 'Classe',
+        'species': 'Specie',
+        'background': 'Background',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationRandomFate => 'Decide la sorte';
+
+  @override
+  String get creationRandomHow => 'Come funziona';
+
+  @override
+  String creationRandomHowTitle(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'rules': 'Rispetta sempre le regole 2024',
+        'scores': 'Punteggi con la serie standard',
+        'gear': 'Equipaggiamento già pronto',
+        'story': 'Non decide la storia',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationRandomHowBody(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'rules': 'Se due scelte non vanno insieme, ne tira un\'altra',
+        'scores': '15, 14, 13, 12, 10, 8. In Equilibrato il più alto va alla caratteristica della classe',
+        'gear': 'Il pacchetto della classe e del background',
+        'story': 'Nome, aspetto, carattere e legami li scrivi tu',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationRandomRoll => 'Tira la sorte';
+
+  @override
+  String creationRandomRow(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'classe': 'Classe',
+        'specie': 'Specie',
+        'background': 'Background',
+        'punteggi': 'Punteggi',
+        'abilita': 'Abilità',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationRandomLock(String state) {
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'on': 'Bloccato',
+        'other': 'Blocca',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationRandomMore(String names, int n) {
+    return '$names e altre $n';
+  }
+
+  @override
+  String get creationRandomLockNote => 'I punteggi dipendono dal background e le abilità da classe, specie e background: bloccandoli si bloccano anche quelli.';
+
+  @override
+  String get creationRandomLucien => 'Il caso ha buon gusto, ogni tanto.';
+
+  @override
+  String get creationRandomKeep => 'Tieni questo personaggio';
+
+  @override
+  String get creationRandomAgain => 'Rigenera il resto';
+
+  @override
+  String get creationRandomNote => 'Prima di salvare passi dal Riepilogo: lì scrivi il nome e puoi ancora cambiare ogni cosa.';
+
+  @override
+  String get creationGuide1 => '\"Ti guido io\" sono dieci passi. Ogni scelta è spiegata, e ti dico cosa manca prima di salvare.';
+
+  @override
+  String get creationGuide2 => 'Conosci già le regole? Scheda veloce. Vuoi tentare la sorte? Casuale. Hai fretta? Prendi un personaggio pronto.';
+
+  @override
+  String get creationGuide3 => 'La bozza è una sola e resta su questo dispositivo. Puoi fermarti quando vuoi e riprenderla da qui.';
+
+  @override
+  String get faqQ80 => 'Come si crea un personaggio?';
+
+  @override
+  String get faqA80 => 'Quattro strade, con le stesse regole 2024 al 1º livello: \"Ti guido io\" in dieci passi, \"Scheda veloce\" in una pagina, \"Personaggio casuale\" e \"Personaggi pronti\". Tutte finiscono con \"Conferma\", che salva il personaggio e apre la sua scheda. Si apre dalla Taverna con \"Nuovo personaggio\"; serve un account.';
+
+  @override
+  String get faqQ81 => 'Dove resta la bozza del personaggio?';
+
+  @override
+  String get faqA81 => 'Solo sul dispositivo che stai usando, salvata da sola a ogni scelta. Non passa sugli altri tuoi dispositivi e si perde se cancelli i dati del browser o dell\'app. Ce n\'è una sola: prima di sostituirla l\'app chiede. Dopo \"Conferma\" il personaggio è salvato sul tuo account e la bozza sparisce.';
+
+  @override
+  String get faqQ82 => 'Perché per i punteggi c\'è solo la serie standard?';
+
+  @override
+  String get faqA82 => 'Per ora l\'app usa solo la serie standard del manuale 2024 (15, 14, 13, 12, 10, 8): è uguale per tutti e non serve controllare tiri o acquisti. Il background aggiunge poi +2 e +1, oppure +1 a tre caratteristiche. I tiri di dado e l\'acquisto a punti sono nelle regole, ma non ancora nell\'app.';
+
+  @override
+  String get portraitChange => 'Cambia';
+
+  @override
+  String get portraitRemove => 'Togli';
+
+  @override
+  String get portraitLocalNote => 'L\'immagine resta su questo dispositivo finché non premi Conferma.';
+
+  @override
+  String get portraitDeviceFull => 'Su questo dispositivo non c\'è abbastanza spazio per tenere l\'immagine. Libera un po\' di spazio, o aggiungi il ritratto dalla scheda dopo aver creato il personaggio.';
+
+  @override
+  String get portraitNotSent => 'Il personaggio è salvo, ma il cambio del ritratto non è arrivato online. Per ora resta su questo dispositivo: controlla la connessione e riprova.';
+
+  @override
+  String get portraitWaiting => 'Ritratto in arrivo online: per ora lo vedi solo su questo dispositivo.';
+
+  @override
+  String get faqQ83 => 'Come metto un ritratto al mio personaggio?';
+
+  @override
+  String get faqA83 => 'Mentre lo crei, nel passo Aspetto, o dopo dalla sua scheda: tocca \"Carica un ritratto\", scegli l\'immagine e ritagliala nella cornice. Con \"Cambia\" e \"Togli\" la modifichi quando vuoi. Durante la creazione l\'immagine resta sul dispositivo e va online solo dopo \"Conferma\". La vedi solo tu e si cancella con il personaggio. L\'app non crea immagini: usa quelle che hai già.';
 }

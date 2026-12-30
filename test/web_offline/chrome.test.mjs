@@ -168,8 +168,9 @@ try {
   ok('senza rete: Biblioteca SRD da ospite (339 incantesimi, 182 oggetti, 146 regole, 17 talenti, 4 background)', t.includes('339') && t.includes('182') && t.includes('146') && t.includes('17') && t.includes('Sei ospite'), t.slice(0, 300));
   // Specie: approvate il 24/12/2026 (v0.92.1) → l'ospite le vede anche senza rete.
   ok('ospite: Specie con le voci (9 voci)', t.includes('Specie, 9 voci'), t.slice(0, 300));
-  // Classi: approvate il 26/12/2026 (v0.98.0) → l'ospite le vede anche senza rete (12 classi + 12 sottoclassi).
-  ok('ospite: Classi con le voci (24 voci)', t.includes('Classi, 24 voci'), t.slice(0, 300));
+  // Classi: approvate il 26/12/2026 (v0.98.0) → l'ospite le vede anche senza rete. Dal 28/12/2026
+  // (mockup) la categoria ha solo le 12 classi: le sottoclassi si aprono dalla loro classe.
+  ok('ospite: Classi con le voci (12 voci)', t.includes('Classi, 12 voci'), t.slice(0, 300));
   await shot(page, '1_biblioteca_senza_rete');
   t = await open(page, '/#/compendium/items');
   ok('senza rete: categoria Oggetti con le sue voci', t.includes('Ampolla') || t.includes('Barile'));
@@ -246,7 +247,7 @@ try {
   // Classi e sottoclassi senza rete (26/12/2026): elenco, icone SCL scure e chiare e icona
   // di riserva (scura e chiara) nella copia.
   t = await open(page, '/#/compendium/classes');
-  ok('senza rete: Classi con le voci (Barbaro, 24 voci)', t.includes('Barbaro') && t.includes('24 voci'), t.slice(0, 200));
+  ok('senza rete: Classi con le voci (Barbaro, 12 voci)', t.includes('Barbaro') && t.includes('12 voci'), t.slice(0, 200));
   await shot(page, '3_classi_senza_rete');
   const cls = await page.evaluate(async () => {
     const j = await fetch('assets/assets/compendium/classes_srd.json').then((r) => r.json());

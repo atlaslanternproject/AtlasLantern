@@ -1,7 +1,7 @@
 {
  "pack": "conditions",
  "source": "srd52",
- "version": 2,
+ "version": 5,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -153,7 +153,7 @@
    "type": "condition",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 5,
    "name": {
     "it": "Incapacitato",
     "en": "Incapacitated"
@@ -174,7 +174,7 @@
     ]
    },
    "text": {
-    "it": "Quando il tuo personaggio ha la condizione \"paralizzato\", subisce i seguenti effetti:\n\n**Inattività.** Il personaggio non è in grado di effettuare azioni, azioni bonus o reazioni.\n\n**Nessuna concentrazione.** La concentrazione del personaggio è interrotta.\n\n**Senza parole.** Il personaggio non è in grado di parlare.\n\n**Sorpresa.** Se il personaggio è incapacitato quando tira per l'iniziativa, subisce svantaggio al tiro.",
+    "it": "Quando il tuo personaggio ha la condizione \"incapacitato\", subisce i seguenti effetti:\n\n**Inattività.** Il personaggio non è in grado di effettuare azioni, azioni bonus o reazioni.\n\n**Nessuna concentrazione.** La concentrazione del personaggio è interrotta.\n\n**Senza parole.** Il personaggio non è in grado di parlare.\n\n**Sorpresa.** Se il personaggio è incapacitato quando tira per l'iniziativa, subisce svantaggio al tiro.",
     "en": "While you have the Incapacitated condition, you experience the following effects.\n\n**Inactive.** You can’t take any action, Bonus Action, or Reaction.\n\n**No Concentration.** Your Concentration is broken.\n\n**Speechless.** You can’t speak.\n\n**Surprised.** If you’re Incapacitated when you roll Initiative, you have Disadvantage on the roll."
    },
    "links": []
@@ -185,7 +185,7 @@
    "type": "condition",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Indebolimento",
     "en": "Exhaustion"
@@ -208,7 +208,10 @@
     "it": "Quando il tuo personaggio ha la condizione \"indebolimento\", subisce i seguenti effetti:\n\n**Livelli di indebolimento.** Questa condizione è cumulativa. Ogni volta che il personaggio la riceve, ottiene 1 livello di indebolimento. Il personaggio muore se il suo livello di indebolimento è pari a 6.\n\n**Influenza sulle prove con d20.** Quando effettui una prova con d20, il risultato ottenuto è ridotto del doppio del livello di indebolimento del personaggio.\n\n**Velocità ridotta.** La velocità del personaggio è ridotta di una quantità di metri pari a 1,5 × il suo livello di indebolimento.\n\n**Rimozione dei livelli di indebolimento.** Terminando un riposo lungo, il personaggio perde 1 livello di indebolimento. Quando l'indebolimento raggiunge il livello 0, la condizione termina.",
     "en": "While you have the Exhaustion condition, you experience the following effects.\n\n**Exhaustion Levels.** This condition is cumulative. Each time you receive it, you gain 1 Exhaustion level. You die if your Exhaustion level is 6.\n\n**D20 Tests Affected.** When you make a D20 Test, the roll is reduced by 2 times your Exhaustion level.\n\n**Speed Reduced.** Your Speed is reduced by a number of feet equal to 5 times your Exhaustion level.\n\n**Removing Exhaustion Levels.** Finishing a Long Rest removes 1 of your Exhaustion levels. When your Exhaustion level reaches 0, the condition ends."
    },
-   "links": []
+   "links": [
+    "REG016",
+    "REG022"
+   ]
   },
   {
    "id": "CND008",
@@ -280,7 +283,7 @@
    "type": "condition",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Pietrificato",
     "en": "Petrified"
@@ -308,7 +311,8 @@
     "en": "While you have the Petrified condition, you experience the following effects.\n\n**Turned to Inanimate Substance.** You are transformed, along with any nonmagical objects you are wearing and carrying, into a solid inanimate substance (usually stone). Your weight increases by a factor of ten, and you cease aging.\n\n**Incapacitated.** You have the Incapacitated condition.\n\n**Speed 0.** Your Speed is 0 and can’t increase.\n\n**Attacks Affected.** Attack rolls against you have Advantage.\n\n**Saving Throws Affected.** You automatically fail Strength and Dexterity saving throws.\n\n**Resist Damage.** You have Resistance to all damage.\n\n**Poison Immunity.** You have Immunity to the Poisoned condition."
    },
    "links": [
-    "CND006"
+    "CND006",
+    "CND005"
    ]
   },
   {

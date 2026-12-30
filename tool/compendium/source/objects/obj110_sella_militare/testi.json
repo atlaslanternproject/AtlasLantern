@@ -1,0 +1,16 @@
+{
+ "name": {
+  "it": "Sella militare",
+  "en": "Military Saddle"
+ },
+ "aliases": {
+  "it": [],
+  "en": [
+   "Saddle, Military"
+  ]
+ },
+ "text": {
+  "it": "Una sella include un morso, una briglia, delle redini e qualunque altra attrezzatura necessaria per il suo utilizzo. Una sella militare conferisce vantaggio a qualsiasi prova di caratteristica effettuata per non farsi disarcionare.",
+  "en": "A saddle comes with a bit, a bridle, reins, and any other equipment needed to use the saddle. A Military Saddle gives Advantage on any ability check you make to remain mounted."
+ }
+}

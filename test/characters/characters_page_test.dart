@@ -7,6 +7,7 @@ import 'package:atlaslantern_flutter/features/characters/domain/character.dart';
 import 'package:atlaslantern_flutter/features/characters/domain/character_codec.dart';
 import 'package:atlaslantern_flutter/features/characters/data/save_issue_store.dart';
 import 'package:atlaslantern_flutter/rules/rules.dart';
+import 'package:atlaslantern_flutter/features/creation/data/creation_open_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -14,6 +15,9 @@ import 'page_harness.dart';
 
 Character _c(String id, String name, {int strength = 10}) =>
     Character(id: id, base: CharacterBase(name: name, strength: strength));
+
+// Il modulo breve si apre da "Nuovo personaggio" solo con la creazione guidata spenta.
+final _shortForm = [guidedCreationProvider.overrideWithValue(false)];
 
 void main() {
   testWidgets('Taverna vuota: Lucien e "0 di 20 personaggi"', (t) async {
@@ -24,7 +28,7 @@ void main() {
 
   testWidgets('Nuovo personaggio: nome obbligatorio, Forza e taglia, poi la scheda', (t) async {
     final repo = FakeCharacterRepository();
-    await pumpCharacterApp(t, repo);
+    await pumpCharacterApp(t, repo, overrides: _shortForm);
     await t.tap(find.byKey(const Key('character-new')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('character-form-save')));
@@ -44,12 +48,16 @@ void main() {
     expect(saved.base.strength, 12);
     expect(saved.base.size, CreatureSize.small);
     // Si apre la scheda del personaggio nuovo.
-    expect(find.text('Forza 12 · Piccola'), findsOneWidget);
+    // Scheda (26/12/2026, schema 2): taglia e le 6 caratteristiche con il modificatore.
+    expect(find.text('Taglia: Piccola'), findsOneWidget);
+    expect(find.byKey(const Key('character-abilities')), findsOneWidget);
+    expect(find.textContaining('Forza (FOR)', findRichText: true), findsWidgets);
+    expect(find.textContaining('+1', findRichText: true), findsWidgets); // Forza 12 → +1 (REG002)
     expect(find.text('Dati del personaggio'), findsOneWidget);
   });
 
   testWidgets('Forza scritta a mano: fuori da 1–30 non si conferma', (t) async {
-    await pumpCharacterApp(t, FakeCharacterRepository());
+    await pumpCharacterApp(t, FakeCharacterRepository(), overrides: _shortForm);
     await t.tap(find.byKey(const Key('character-new')));
     await t.pumpAndSettle();
     await t.tap(find.text('10'));
@@ -132,7 +140,7 @@ void main() {
 
   testWidgets('creazione rifiutata: avviso, Riprova lo crea', (t) async {
     final repo = FakeCharacterRepository()..failNext = 'unavailable';
-    final container = await pumpCharacterApp(t, repo);
+    final container = await pumpCharacterApp(t, repo, overrides: _shortForm);
     await t.tap(find.byKey(const Key('character-new')));
     await t.pumpAndSettle();
     await t.enterText(find.byKey(const Key('character-name')), 'Nuovo');

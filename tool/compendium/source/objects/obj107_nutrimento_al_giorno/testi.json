@@ -1,0 +1,16 @@
+{
+ "name": {
+  "it": "Nutrimento (al giorno)",
+  "en": "Feed (per day)"
+ },
+ "aliases": {
+  "it": [],
+  "en": [
+   "Feed per day"
+  ]
+ },
+ "text": {
+  "it": "Cibo per una cavalcatura o un animale da soma per un giorno.",
+  "en": "Food for a mount or a pack animal for one day."
+ }
+}

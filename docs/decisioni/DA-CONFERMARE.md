@@ -835,3 +835,174 @@ Fatte come chiesto; nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la s
 8. **Codice**: le scelte sono passate da `class_data.dart` a un file loro, `class_choice.dart` (class_data.dart avrebbe superato le 200 righe); nessuna funzione cambiata. In italiano "dall'8°" e "dall'11°" invece di "dal 8°/11°".
 9. **FAQ 63** ("Perché le Classi sono In arrivo?") non era più vera: ora dice dove trovare classi e sottoclassi. FAQ 64 nuova sulle scelte.
 10. **Icone**: ogni sottoclasse usa la sua icona SCL; icona di riserva in `ThemedPictureIcon` (chiara → scura → riserva). Oggi nessuna voce dei pacchetti pubblici la usa.
+
+### 51. Personaggio schema 2 (26/12/2026, branch `tappa-personaggio`, v0.99.0, NON pubblicato) — DA CONFERMARE
+Nel dubbio ho seguito l'SRD 5.2.1 alla lettera e scelto la strada più semplice da annullare. Schema: `docs/decisioni/SCHEMA-PERSONAGGIO-2.md`.
+1. **Aumenti dei punteggi salendo di livello**: nel 2024 sono il talento "Aumento dei punteggi di caratteristica" (TLN009); si salvano come talento con le sue scelte (`{"abilities": ["AST006", "AST006"]}` = +2), non come campo a parte.
+2. **Maestrie, padronanze delle armi, lingue delle classi**: stanno nelle scelte della classe (chiave privilegio_livello…), non in campi separati; le lingue delle origini in `languages`.
+3. **Taglia**: resta in `base.size` (taglia effettiva, come oggi); la specie salva solo l'opzione scelta.
+4. **Due dispositivi durante il passaggio**: se un dispositivo senza rete ha ancora il personaggio in schema 1 e lo modifica, al ritorno della rete riscrive tutto `base` (Forza + le altre a 10) e può annullare punteggi cambiati nel frattempo sull'altro dispositivo. Caso raro (oggi gli altri punteggi non si cambiano ancora dall'app); nessun dato dell'inventario si perde.
+5. **Limite di Firestore (1000 espressioni per richiesta)**: per starci dentro, in una modifica le regole ricontrollano solo le parti cambiate; alla creazione controllano tutto. Il personaggio "al massimo di tutto" (20° livello, 30 talenti, 300 righe d'inventario) passa con un margine stimato di 100–300 espressioni. Ogni campo nuovo futuro va controllato allo stesso modo.
+6. **Cosa le regole non controllano** (lo fa l'app prima di salvare): i codici dentro le liste (talenti, lingue, incantesimi…), un codice vuoto, una lista scritta come testo breve. Le regole controllano chiavi, tipi principali, lunghezze massime, punteggi 1–30, livello 1–20, aumenti +1/+2.
+7. **Scheda**: le 6 caratteristiche sono i punteggi di partenza; i bonus di background e talenti si sommeranno quando arriva la creazione guidata. Dal pulsante "Modifica" si cambia ancora solo la Forza (modulo approvato, non toccato).
+8. **Test vecchio aggiornato**: "le specie non sono collegate ai personaggi" ora dice "sono nel personaggio solo come dati"; tre test della scheda ora scorrono fino al carico e ai riposi, che stanno più in basso.
+9. **FAQ 65** nuova (perché le altre caratteristiche sono 10).
+
+### 52. Compendio al 100%, Parte 1: regole nuove REG071–REG140 (29/12/2026, branch `tappa-compendio-100`) — DA CONFERMARE
+Testi scritti dall'SRD 5.2.1 (inglese) con l'italiano del glossario SRD; misure in metri in italiano, in piedi in inglese.
+1. **Regole senza calcolo** (`calc: false` + motivo, niente file né test): 071, 073–075, 078–082, 084, 089, 102, 104, 109–112, 122, 124, 128, 129, 131–133, 135, 139. Il controllo del pacchetto chiede il motivo in IT ed EN.
+2. **Trovate fuori dall'elenco, restano "da approvare"**: REG106 Velocità speciali (p. 188), REG124 Combinare gli effetti degli incantesimi (p. 106), REG137 Interagire con gli oggetti (p. 11), REG138 Attaccanti e bersagli non visti (p. 14), REG139 Al giorno (p. 186), REG140 Identificare un incantesimo in corso (p. 106).
+3. **REG127 Multiclasse resta "da approvare"**: l'SRD 5.2.1 conta solo incantatori pieni (Bardo, Chierico, Druido, Mago, Stregone) e mezzi (Paladino, Ranger). Le sottoclassi a un terzo (private) non sono contate: serve una tua decisione.
+4. **REG133 Interazioni sociali**: solo testo; il calcolo della prova resta nell'azione Influenza (REG077), per non avere due regole uguali. Il testo dice che l'app non suggerisce mai cosa dire.
+5. **REG126**: il testo riporta anche gli oggetti magici della tabella "Starting Equipment at Higher Levels" (guida del DM); gli oggetti magici non sono nel compendio.
+6. **REG136 temperature**: 0 °F e 100 °F scritti come −18 °C e 38 °C (arrotondati); 10.000 piedi = 3.000 m; ghiaccio sottile "3d10 × 4,5 kg circa".
+7. **Differenze dal 2014** notate (solo dove sicuro): un solo slot per turno (prima: regola dell'azione bonus), Influenza con CD minima 15 o Intelligenza, Nascondersi CD 15 fissa, Sanguinante come termine di regola, Colpo senz'armi con afferrare/spingere.
+
+### 53. Compendio al 100%, Parte 2: glossario e "?" (29/12/2026, v0.112.0) — DA CONFERMARE
+1. **154 termini** (i 155 del glossario SRD 5.2.1; "Save" è un altro nome di "Saving Throw"): 116 richiamano una voce che c'è già (regola o condizione) e mostrano il suo testo (per le regole solo la parte "Regola."); 38 hanno un testo breve preso dal glossario SRD italiano/inglese, con DM al posto di GM.
+2. **Restano "da approvare"**: GLO042 "Test d20" (l'SRD italiano dice "Prova con D20"; ho usato il nome di REG007 già approvato, "Prova con d20" è un altro nome cercabile) e GLO135 "Blocco delle statistiche" (l'SRD italiano dice "Scheda delle statistiche", che si confonde con la scheda del personaggio; quello SRD è un altro nome cercabile).
+3. **Velocità**: non richiama REG106 (ancora da approvare), ha il suo testo, preso dal glossario SRD. **Al giorno**: stessa cosa con REG139.
+4. **Differenza dal disegno**: il pop-up non ha la riga "Per Lucien: 1d20 + 2 su Destrezza" (in Biblioteca non c'è un personaggio scelto); al suo posto, se il termine ha una voce, "Apri la voce".
+5. **Dove c'è il "?"**: dati delle carte (Concentrazione, Rituale, Classe Armatura, Sintonia, Dado Vita, Tiri salvezza, Armature, Tipo di creatura, Velocità, Abilità, CD), scheda (Taglia, Caratteristiche), creazione guidata (Abilità della classe, Taglia, Caratteristiche).
+
+### 54. Compendio al 100%, Parte 3: equipaggiamento (29/12/2026, v0.113.0) — DA CONFERMARE
+1. **34 voci nuove dall'SRD 5.2.1** (pp. 100–103; italiano pp. 113–117): 24 oggetti (8 cavalcature, 9 finimenti e veicoli da tiro, 7 navi, OBJ095–118) e 10 tabelle (EQT001–010) con l'icona del loro gruppo (EQG001–010). Lo **stallaggio** è solo una riga della tabella (non si possiede); pane, formaggio, birra e vino sono solo righe di Vitto e alloggio (l'SRD non dà il peso).
+2. **REG141 resta "da approvare"**: "materie prime pari alla metà del costo, arrotondato per difetto". Ho arrotondato nella moneta del prezzo (25 mo → 12 mo; 5 ma → 2 ma). Se preferisci al rame (25 mo → 12 mo e 5 ma), si cambia una riga in `reg141_creare_oggetti.dart`.
+3. **Monili, riga 83**: l'SRD inglese dice "cap" (berretto), quello italiano "mantello". Ho tenuto i due testi SRD come sono.
+4. **Nutrimento (al giorno)**: l'SRD non ha un testo per questa voce; ho scritto una frase breve ("Cibo per una cavalcatura o un animale da soma per un giorno").
+5. **Cavalcature → Mostri**: il collegamento alla scheda della creatura arriva con la Parte 4 (CRE).
+6. **Navi**: la velocità si mostra in km/h (1 miglio = 1,5 km, come nell'SRD italiano) o in mph secondo Torre > Lingua.
+
+### 55. Compendio al 100%, Parte 4: mostri e creature (29/12/2026, v0.114.0) — DA CONFERMARE
+1. **102 creature SRD** (CRE001–102) dal file `risorse/animali_srd/animali_srd.json` (italiano, già confrontato da Yato con il manuale); i testi inglesi presi dall'SRD 5.2.1 inglese (pp. 254–365). Confronto fatto da uno script: per tutte le 102 coincidono CA, PF, le sei caratteristiche, il GS e il numero di tratti e azioni; i bonus per colpire coincidono in italiano e in inglese (test). Approvate tutte.
+2. **Sciami** (Banco di piranha, Colonie, Sciami, Stormo di corvi): nessuna Forma selvatica né Metamorfosi segnata, come nel file di Yato. Regola da confermare.
+3. **Correzioni del file di Yato** già nei dati (CRE024 dadi scambiati, CRE039 impaginazione, CRE067 Percezione passiva 13, CRE095 spazio): il campo `correzioni` non va nel pacchetto.
+4. **Differenza dal disegno**: niente "Aggiungi a un incontro" (gli incontri sono esclusi da questa tappa) e niente riga "Solo il DM vede questa scheda durante la partita" (in Biblioteca la scheda la vedono tutti).
+5. **Tira**: tira per colpire (d20 + bonus) e poi i dadi del colpo; con il 20 naturale i dadi si raddoppiano (REG017). Se il colpo ha un'alternativa ("…, o 6 (1d4 + 4) se…") si tira solo la prima e il pop-up lo dice. Danni fissi (es. "1 danno perforante"): niente dadi.
+6. **Cavalcature** (OBJ095–102) ora collegate alla loro scheda (CRE).
+
+### 56. Compendio al 100%, Parte 5: pacchetto privato con immagini e Multiverso (29/12/2026, v0.115.0) — DA CONFERMARE
+Nel repository solo funzioni generiche e voci finte nei test; voci, nomi, mappe e icone vere solo in `risorse/compendio_privato/` e nel pacchetto privato.
+1. **Spazio sul web**: i file privati (icone e mappe, ~2,2 MB, ~2,9 MB salvati) stanno insieme ai pacchetti nella memoria del browser (localStorage, ~5 MB in tutto). Oggi ci stanno; se le mappe crescono, proposta: passare a IndexedDB. Limite di un file: 2 MB (`private_files.dart`).
+2. **Colori delle scritte della mappa**: presi dai dati della mappa approvata (scuro/chiaro), non dai token del tema, perché fanno parte del disegno. Eccezione anche nel test dei caratteri (`lib/core/widgets/maps/`: misure del disegno).
+3. **Nomi ed allineamenti inglesi dei piani**: restano "da approvare" (LEGGIMI della mappa); nella scheda in inglese si usano quelli dei dati.
+4. **Etichette dei gruppi di piani** (Panoramica, Piani interni, esterni, di transizione, paraelementali, Piano Materiale e riflessi): scritte nel file di traduzione come etichette generiche dell'interfaccia. Da confermare le parole.
+5. **Incantesimi privati**: in italiano la scheda usa l'intestazione già tradotta (`headerIt`) e i materiali (`materialIt`); in inglese i campi di sempre.
+6. **Talenti, specie, sottoclassi private**: aggiunte le righe "addestramento nelle armature", "solo una caratteristica senza competenza nei tiri salvezza", resistenze in elenco, "una forma a scelta tra N", "un terzo di incantatore". La tabella dentro gli effetti di un talento si legge dal testo: nessuna riga in più.
+7. **Dati di tiro (SAZ501+) dei 52 incantesimi privati**: rimandati alla Parte 6, insieme agli altri incantesimi; arrivano con il pacchetto della pubblicazione D.
+8. **Note già presenti** (prima di questa tappa): il nome della specie SPC001 compare in `docs/audit/ICONE.md`, in questo file e in un commento di `pack_validator.dart`. Non toccati: da decidere se toglierlo.
+
+### 57. Compendio al 100%, Parte 6: incantesimi che si tirano (29/12/2026, v0.116.0) — DA CONFERMARE
+Conto: **339 su 339** (171 incantesimi con dati di tiro SAZ001–171, 168 con il motivo in `assets/compendium/checks/spell_roll_reasons.json`: noRoll 150, table 5, weapon 3, creature 3, flat 3, special 3, choice 1). Privati: **52 su 52** (SAZ501–533 e 19 motivi, solo nel pacchetto privato; tutti **da approvare**, i dubbi sono in `risorse/compendio_privato/spell_roll_reasons_privati.json`).
+1. **Schema esteso** senza cambiare gli 80 già approvati: tiri "bonus"/"penalty" (dado da sommare o sottrarre: Benedizione, Anatema, Guida, Resistenza, Raggio di indebolimento); `damageOptions` (tipo di danno a scelta); `rolls` vuoto se c'è il tiro per colpire o il tiro salvezza (es. Blocca persone: la carta dice il tiro salvezza e "niente dadi da tirare").
+2. **74 dati nuovi approvati** dopo il confronto con il testo SRD (lotto 4). **17 da approvare**, perché il pulsante non copre tutto il testo:
+   - SAZ082 (CAN024): Resistenza: 1d4 da togliere ai danni subiti, segnato come "da sottrarre al tiro".
+   - SAZ088 (SPL013): Coltello di ghiaccio: con un critico l'app raddoppia anche i 2d6 da freddo (che invece vengono dal tiro salvezza di Destrezza).
+   - SAZ105 (SPL086): Freccia acida: i 2d4 arrivano alla fine del turno dopo; con un critico l'app raddoppia anche quelli.
+   - SAZ107 (SPL089): Ingrandire/Ridurre: il +1d4 / −1d4 ai danni delle armi non ha un pulsante (si aggiunge al tiro dell'arma).
+   - SAZ118 (SPL154): Invocare il fulmine: con la tempesta già in corso i danni aumentano di 1d10 (nel testo, non nel pulsante).
+   - SAZ126 (SPL185): Confusione: la tabella 1d10 del comportamento resta nel testo.
+   - SAZ131 (SPL194): Guardiano della fede: 20 danni radiosi fissi (niente dadi): il pulsante non c'è.
+   - SAZ134 (SPL216): Sfera vetriolica: i 5d4 della fine del turno dopo valgono solo con il tiro salvezza fallito; l'app li tira insieme.
+   - SAZ137 (SPL231): Contattare un altro piano: il tiro salvezza è di chi lancia, con CD 15 fissa.
+   - SAZ140 (SPL237): Evoca elementale: 8d8 al primo tiro fallito, 4d8 nei turni dopo (nel testo); con il testo italiano corretto "superiore al 5º".
+   - SAZ142 (SPL244): Mano arcana: solo il Pugno serrato ha il pulsante; la Mano stritolatrice (4d6 + modificatore) resta nel testo.
+   - SAZ148 (SPL271): Banchetto degli eroi: 2d10 aumentano anche i punti ferita massimi; l'app lo chiama "cura".
+   - SAZ153 (SPL290): Muro di ghiaccio: i 5d6 dell'aria gelida (Costituzione) restano nel testo.
+   - SAZ154 (SPL291): Muro di spine: i 7d8 taglienti di chi entra nel muro restano nel testo.
+   - SAZ160 (SPL311): Palla di fuoco ritardata: +1d6 per ogni turno di attesa (nel testo).
+   - SAZ166 (SPL339): Terremoto: i 12d6 contundenti dei crolli restano nel testo.
+   - SAZ171 (SPL356): Tempesta di vendetta: solo il primo round ha il pulsante; gli altri round restano nel testo.
+3. **SPL237 Evoca elementale**: corretto "superiore al 4º" → "superiore al 5º" negli slot superiori (correzione approvata da Yato; la voce resta approvata).
+4. **Errata italiana** (Comprensione dei linguaggi, Confusione, Crescita di spine, Evoca elementale, Evoca elementali minori, Evoca folletto, Carne in pietra, Parola del potere stordire): confronto automatico con l'SRD 5.2.1 inglese: **dadi uguali in tutti e 8**, numeri uguali a parte la conversione piedi → metri. Il confronto parola per parola con l'errata richiede il testo dell'errata, che non è nel repository: **DA VERIFICARE** da Yato. Nessun testo cambiato.
+5. **Critico**: con un tiro per colpire l'app raddoppia i dadi di tutti i tiri di danno dell'incantesimo (anche quelli che non vengono dal colpo: Coltello di ghiaccio, Freccia acida). Da decidere se separarli.
+6. **FAQ 60** dice che un incantesimo con "un tipo di danno a scelta" resta solo testo: da oggi non è più così. Non l'ho cambiata (testo approvato); proposta: togliere l'esempio.
+
+### 58. Compendio al 100%, Parte 7: nomi che si toccano e misure (29/12/2026, v0.117.0) — DA CONFERMARE
+1. **Collegamenti riempiti con uno strumento** (`tool/fill_links.dart`, stesso confronto della schermata: `lib/compendium/domain/text_links.dart`): 429 voci pubbliche, 1.097 collegamenti nuovi. Testi, dati e approvazioni invariati: cambia solo `links`. Si collegano incantesimi, condizioni, regole, oggetti, armi, armature, strumenti, talenti e creature.
+2. **Parole comuni mai collegate da sole** (elenco `commonWords` nello strumento), per esempio: tiro, lancia, luce, scudo, resistenza, guida, messaggio, comando, paura, sonno, silenzio, portale, volare, salto, oscurità, simbolo, acido, fulmine, lottatore, allerta (e in inglese light, shield, command, fear, sleep, wish, grappler…). Se una voce le deve collegare, si mettono a mano nei suoi `links`. Da ricontrollare l'elenco.
+3. **Errore in un testo approvato**: CND006 Incapacitato, testo italiano: "Quando il tuo personaggio ha la condizione \"paralizzato\"…" (dovrebbe dire "incapacitato"). Non cambiato; tolto il collegamento a Paralizzato che ne veniva (`excludedLinks` nello strumento).
+4. **Nei titoli in grassetto** non c'è nessun collegamento; un collegamento per voce in ogni paragrafo; colore azzurro **e** sottolineatura.
+5. **Area toccabile**: i nomi dentro il testo sono alti quanto la riga (meno di 48 px): eccezione alla regola delle aree toccabili, come in ogni testo con collegamenti. Da confermare.
+6. **Misure**: con piedi/libbre in Torre > Lingua, metri, centimetri, chilometri, metri quadrati e chili dei testi italiani si convertono a schermo (`lib/core/format/text_units.dart`, un test per forma). I testi inglesi sono già in piedi e non cambiano. Restano in metri, per ora, le 8 voci dove il numero cambia significato (SPL244, SPL306, CND007, WPP006, SCL043, SCL047, SPL139, SPL293): la versione in piedi scritta a mano dall'SRD inglese è **in arrivo**.
+7. **Aggiornamento online dei pacchetti** (solo app Android): scartava in silenzio un pacchetto con collegamenti verso un altro pacchetto pubblico; corretto (`pack_updater.dart`, `knownIds`).
+
+### 59. Compendio al 100%, Parte 8: Biblioteca come nei disegni (29/12/2026, v0.118.0) — DA CONFERMARE
+Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (privilegi, sottoclassi, suppliche), Preferiti per categoria (linguetta "Miei"), aperti di recente nella Biblioteca e segno NEW fino alla prima apertura (`CompendiumHistory.isNew`) **c'erano già**: non toccati.
+1. **Preferiti** (nuovo, `browse/favorites_page.dart`): una pagina con le voci con la stella di **tutte** le categorie e, sotto, gli aperti di recente, con le stesse carte della Biblioteca. Si apre dal pulsante "Preferiti" sotto i riquadri della Biblioteca (non per gli ospiti). Come nel disegno "preferiti": un'unica griglia, in ordine di nome; gli aperti di recente sotto (nel disegno non ci sono, li chiede il prompt). Da confermare.
+2. **Confronta** (nuovo, `compare/`): pulsante sotto la carta aperta → pop-up con le voci **dello stesso tipo** (con ricerca) → pagina come il disegno "confronto": nomi in alto, riga "Icona", una riga per ogni dato (gli stessi del riquadro DATI), "—" dove un dato manca. Le righe del disegno per le classi (es. "Slot al 5º livello", "Quando tornano") non ci sono: escono solo i dati che la carta ha già. Nessun giudizio su quale sia "meglio". C'è anche per gli ospiti (non salva niente).
+3. **Filtri degli incantesimi** "Tipo di danno" e "Tiro salvezza": i valori vengono **solo dai dati di tiro** (SAZ). Un incantesimo che fa danni ma ha solo il motivo "niente da tirare" non compare. Il filtro non si salva tra un avvio e l'altro (gli altri sì).
+4. **"Cambiato rispetto al 2014"**: la riga esiste già nella carta (`data.changed2014`), ma **nessuna voce** la ha. Non ne ho aggiunte: il testo del 2014 non è nel repository, quindi nessuna differenza è "sicura". DA VERIFICARE con Yato quali voci (es. condizioni e incantesimi cambiati nel 2024).
+5. **Note personali**: solo la proposta (`docs/decisioni/PROPOSTA-NOTE-PERSONALI.md`), servono regole Firestore nuove.
+6. **Dati degli incantesimi in inglese**: nel riquadro DATI (e quindi anche nel Confronto) la Durata e i materiali delle Componenti degli incantesimi pubblici escono in inglese ("Instantaneous", "a ball of bat guano and sulfur"). Era già così nella carta: non l'ho cambiato. Proposta: usare l'intestazione italiana anche per le voci pubbliche, come per le private (`headerIt`, `materialIt`).
+
+### 60. Compendio al 100%, Parte 9: pagina "Cosa manca" (29/12/2026, v0.119.0) — DA CONFERMARE
+1. **Pagina** in Impostazioni > Sviluppatore > Cosa manca: per ogni capitolo (riquadri della Biblioteca + Sottoclassi + Tira dalla carta) il numero di voci complete, quante mancano per ciascuna delle sei condizioni e l'elenco delle voci. Sotto: regole che nessuna schermata usa e, a parte, le regole senza inglese.
+2. **Come conta** (`lib/compendium/domain/completeness.dart`), scelte da confermare:
+   - *Testo*: armi, armature, mostri e dati di tiro sono schede fatte solo di dati (niente paragrafo); un termine del glossario con il rimando (`data.ref`) usa il testo della voce richiamata.
+   - *Dati*: almeno un campo oltre all'icona; i termini del glossario non ne hanno bisogno (sono definizioni).
+   - *Icona*: file scuro **e** chiaro (o immagine privata), mai la riserva.
+   - *Collegamenti*: ogni nome che il testo cita, con lo stesso calcolo dello strumento (`link_words.dart`, spostato senza cambiarlo); una voce pubblica conta solo i nomi pubblici.
+   - *Ricerca e filtri*: nome italiano e una categoria della Biblioteca (le sottoclassi si trovano con la ricerca).
+3. **Regole senza schermata**: `tool/rules_usage.dart` legge i nomi pubblici di ogni file `regNNN_*.dart` e li cerca nel resto di `lib/` (fuori da regole e traduzioni, senza i commenti); file `assets/compendium/checks/rules_usage.json`, controllato da un test. Oggi **84 su 118** non hanno ancora una schermata: si collegano con la scheda, non ora.
+4. **Privato** (fuori dal repository): con lo stesso strumento (`fill_links.dart --private`) aggiunti **158 collegamenti a 87 voci private** (solo il campo `links`, copia dei sorgenti in `risorse/backup_sorgenti_privati_2026-12-29/`); collegate le icone di gruppo CRT alle **12 creature private** dalla `mappa_icone.json`. Pacchetto privato ricostruito e provato (474 aperture senza errori).
+5. **Numeri di oggi** (pubblico + privato): testo, dati, icone, collegamenti e ricerca al 100% in ogni capitolo. Restano solo le approvazioni: 11 regole, 2 termini del glossario, 17 dati di tiro pubblici e 33 privati (motivi nei punti 52, 53, 57).
+
+### 61. Correzioni del compendio (30/12/2026, v0.120.0) — approvate da Yato con il prompt, tranne i dubbi in fondo
+1. **Metà dei danni**: SAZ127 e le private SAZ508, SAZ528, SAZ529 ora hanno `onSave: "half"`. Controllo automatico in `lib/compendium/domain/half_save_check.dart` (avvisi di `tool/build_compendium.dart`, test per il pubblico): oggi **0 avvisi** pubblici e privati. Eccezioni con il motivo in `tool/compendium/half_save_exceptions.json` (SAZ171); per il privato lo stesso nome accanto alle sorgenti.
+2. **Campi nuovi dei tiri** (`spell_action.dart`): `noCrit`, `noSave`, `apart`, `label`, `note`. Usati da SAZ082 (da sottrarre ai danni subiti), SAZ088 (tiro salvezza su Destrezza; esplosione a parte, senza critico), SAZ134 (5d4 a parte, solo con tiro salvezza fallito), SAZ148 (punti ferita massimi e attuali in più) e dalle private SAZ520, SAZ521. Per SAZ521 anche il secondo tiro (le creature vicine) è a parte e senza critico, perché riguarda altre creature: **da confermare**.
+3. **Decisioni** (prompt del 30/12/2026): REG127 vale come nell'SRD (le sottoclassi con un terzo del livello si contano nel Multiclasse della scheda, nel pacchetto privato); REG141 arrotonda nella moneta del prezzo, com'è oggi; SAZ105 Freccia acida: il critico raddoppia anche i 2d4 successivi (l'SRD raddoppia tutti i dadi di danno dell'attacco); le parti che il pulsante non copre restano nel testo dell'incantesimo.
+4. **Schede degli incantesimi in italiano**: durata, tempo di lancio lungo, materiali e condizione della reazione presi dall'SRD italiano (339 intestazioni lette dal PDF; `headerIt`, `materialIt`, `castingTriggerIt`); campi inglesi invariati. "Capanna" (SRD) è la nostra "Piccolo rifugio" (SPL133), "Salto" è "Saltare" (SPL052): nomi già approvati, non cambiati. Gittate in miglia: i km dell'SRD italiano (SPL308: **800 km** per 500 miglia; con la regola 1 miglio = 1,5 km sarebbero 750). Tolto " o rituale" dal tempo di lancio (c'è la riga Rituale), lettere a capo con il trattino unite ("caval- letta").
+5. **Differenze tra i nostri dati e l'SRD** (SRD italiano e inglese uguali, dati già approvati non cambiati):
+   - SPL149 Glifo di interdizione: nei dati concentrazione = sì; l'SRD non la indica.
+   - SPL213 Scrigno segreto: nei dati inglesi durata "Instantaneous"; l'SRD dice "Until dispelled" (in italiano mostriamo "finché non viene dissolto").
+   - SPL307 Gabbia di forza: nei dati concentrazione = no e durata "1 hour"; l'SRD dice "Concentration, up to 1 hour". In italiano la durata resta "concentrazione, fino a 1 ora" finché la riga Concentrazione dice "No".
+   - **Corretti il 30/12/2026 (v0.123.1)** con l'approvazione di Yato riportata nel prompt: valori come nell'SRD, voci ancora approvate, test `srd_three_spells_test.dart`.
+6. **Refusi dell'SRD italiano corretti**: CND006 Incapacitato diceva "ha la condizione "paralizzato"" → "incapacitato" (l'inglese dice Incapacitated). Altri: REG105 passo veloce 45 km al giorno (era 48), REG112 esempio con una creatura telepatica generica, FAQ 60 senza l'esempio del tipo di danno a scelta.
+7. **Approvate**: REG068–070, 106, 124, 127, 137–141; GLO042, GLO135; i 17 dati di tiro del punto 57; i 33 privati SAZ501–533.
+8. **Private non toccate**: le intestazioni italiane delle 52 private hanno ancora "concentrazione, " nella durata e la gittata scritta (`headerIt.range`); ora le misure seguono Torre > Lingua anche lì. Se vuoi, tolgo "concentrazione, " anche alle private.
+
+### 62. Contenuti privati che compaiono solo dopo più ricariche (30/12/2026, v0.121.0) — DA CONFERMARE
+1. **Controllo dei contenuti privati** (`lib/compendium/data/private_pack.dart`): la data dell'ultimo controllo si salva solo se è arrivato tutto (pacchetti e file); un pacchetto rovinato o non valido non si scrive (nessuno, finché non passano tutti); se lo spazio del dispositivo finisce si torna ai pacchetti di prima. Chi esce dalla lista perde i pacchetti privati subito. L'esito dell'ultimo controllo si salva sul dispositivo (`status.privato`: esito, ora, numeri; niente uid, nomi o email).
+2. **Card "Contenuti privati su questo dispositivo"** in Sviluppatore > Lista del gruppo, con "Controlla ora" (salta il limite di un giorno). Quando Yato aggiunge o toglie **sé stesso** dalla lista, il controllo parte da solo.
+3. **Omonimi nei collegamenti** (`text_links.dart`, ordine fisso uguale su telefono e sito): a parità di nome vince condizione > regola > incantesimo > mostro > talento > oggetto > arma > armatura > strumento; nelle voci di equipaggiamento l'oggetto viene prima. Scelte da confermare: EQT001 (cavalcature) collega gli oggetti e non le creature; CLS004 (Druido) e SPL122 collegano le creature. "Cosa manca" non conta più come mancante un nome già collegato al suo omonimo.
+4. **Inglese delle regole REG001–REG067**: aggiunto il testo dall'SRD 5.2 inglese (prima c'era solo l'italiano). Da rileggere quando capita: REG001–REG067.
+5. **"Fuori dall'SRD"**: piccola etichetta (stessa forma di NEW, colori neutri del tema) sulle voci con fonte privata: carte, righe, ricerca, voce aperta, scheda del Multiverso. Lo dice anche la frase per i lettori di schermo.
+6. **Prova nel browser**: `flutter test --platform chrome` su questo PC non parte ("Connection closed before test suite loaded"). Ho provato l'ordine dei collegamenti compilando in JavaScript (`dart compile js`) con le voci in ordine diverso: stesso risultato del telefono.
+
+### 63. Creazione al 100%, scelte e doppioni (30/12/2026, v0.122.0) — APPROVATO il 30/12/2026
+1. **Due competenze uguali che arrivano da sole**: l'SRD 5.2.1 non dice come sostituirle. Caso reale: Ladro + Criminale, arnesi da scasso. L'app avvisa e non blocca; un doppione fra una scelta e una competenza fissa invece va cambiato.
+2. **Regole nuove da approvare**: REG145, REG146, REG147.
+3. **Allineamenti**: i nove nomi sono ora anche nei dati di REG128 (`data.alignments`), per la griglia del passo Dettagli. Il testo della regola non è cambiato.
+4. **Libro degli incantesimi**: peso 3 libbre nei dati del Mago (SRD); entra nell'inventario come oggetto personale, perché non ha una voce sua, e nei pacchetti ha l'icona di riserva.
+5. **CA mostrata**: la più alta fra armatura e scudo dei pacchetti e difesa senza armatura. Non conta gli incantesimi (es. Armatura magica).
+
+### 64. Creazione al 100%, testi del giocatore e salvataggio (30/12/2026, v0.122.0) — APPROVATO il 30/12/2026
+1. **Campo `story`** (aspetto, carattere, storia, allineamento): regole pronte e provate, dettagli in `PROPOSTA-STORY.md`. Le regole controllano la lunghezza **totale** (15240 caratteri), l'app quella di ogni campo.
+2. **Privacy**: l'informativa di oggi non nomina i personaggi né i testi liberi. Non l'ho cambiata. Frase proposta: "Se crei un personaggio salviamo anche i testi che scrivi tu (nome, aspetto, carattere e storia). Li puoi esportare e si cancellano con il personaggio o con l'account."
+3. **"Modifica personaggio"** su un personaggio nato con la guida cambia solo il nome: Forza e taglia vengono dalle scelte fatte. Il resto si potrà cambiare dalla scheda nuova.
+4. **Punteggi finali** (serie + background + talenti, massimo 20): ora li usano la tabella, il carico, gli avvisi dell'inventario e l'elenco. I personaggi fatti con il modulo breve hanno gli stessi numeri di prima.
+5. **Allineamenti in italiano** e i testi dei passi 8–10: da rileggere.
+
+## 65. Pronti, Casuale e Scheda veloce (30/12/2026) — APPROVATO il 30/12/2026
+1. **Mosse dei dodici personaggi pronti** e frasi brevi: testi fissi IT/EN **da approvare** (`creationReadyMove`, `creationReadyLine`).
+2. **Monaco pronto**: risolto con la v0.124.0 (REG148, vedi n. 66): lancia e colpo senz'armi mostrano +5 per colpire e 1d6 + 3.
+3. **Casuale, blocchi**: bloccare i Punteggi blocca anche il background, bloccare le Abilità blocca classe, specie e background, perché dipendono da quelli. La pagina lo dice.
+4. **Scheda veloce**: non c'era un disegno; riusa le righe e i passi già fatti.
+5. **Interruttore** `guidedCreationForAll`: spento. Per aprire la creazione a tutti serve il tuo ok.
+
+## 66. Arti marziali del Monaco (30/12/2026) — APPROVATO il 30/12/2026
+1. **REG148 da approvare** (testo IT/EN in Biblioteca), dall'SRD 5.2.1 p. 50.
+2. **Scelta proposta dall'app**: tra Forza e Destrezza, e tra dado dell'arma e dado di Arti marziali, mostra il valore più alto. Al tavolo si può usare l'altro.
+3. **Nella creazione** i benefici valgono se la CA mostrata non usa armatura né scudo; un Monaco con un'armatura addosso torna ai numeri normali.
+4. **2014 → 2024**: il dado parte da 1d6 (era 1d4) e il colpo bonus non richiede più di aver attaccato prima.
+
+## 67. Ritratto dei personaggi (30/12/2026) — APPROVATO il 30/12/2026
+1. **Regole Storage nuove**: un blocco in più, `users/{uid}/characters/{characterId}`. Legge, scrive e cancella solo il proprietario; meno di 1 MB; JPEG, PNG o WebP. Niente altro cambia. **Da pubblicare solo con il tuo ok**, poi `FeatureFlags.characterPortraitsEnabled = true`.
+2. **Informativa privacy, frase da approvare** (si aggiunge quando si accende l'interruttore). IT: «I ritratti dei tuoi personaggi, se li carichi: un'immagine per personaggio, che vedi solo tu. Si cancellano quando togli il ritratto, elimini il personaggio o elimini l'account.» EN: «Your characters' portraits, if you upload them: one image per character, visible only to you. They are deleted when you remove the portrait, delete the character or delete your account.»
+3. Insieme all'interruttore vanno aggiornati anche "Cosa salviamo" (`dataWhatWeStoreBody`) e la risposta su "Elimina account" (`faqA9`), più una FAQ nuova sul ritratto.
+4. **Solo tu vedi i ritratti**: quando ci saranno le campagne servirà una regola nuova per mostrarli al gruppo e al DM.
+5. **Senza rete** un ritratto già online può non vedersi: al suo posto c'è l'icona. Quello appena scelto si vede sempre.
+6. **Esportazione dei dati**: il ritratto non c'è, come quello del profilo.
+7. **Senza ritratto** l'elenco dei personaggi mostra l'icona di oggi (quella dei personaggi, non della classe): non l'ho cambiata. La scheda mostra l'icona della classe nella cornice.
+8. **Sprite a pezzi**: resta "in arrivo".

@@ -2148,3 +2148,294 @@ Roleplay: la creazione guidata fa **solo** scelte di regole. Nessun testo su sto
 6. Apri il Monaco con le unità in metri: Movimento senza armatura "+3 m" dal 2° livello; in piedi "+10 ft".
 7. Apri lo Stregone: tabella "Creazione degli slot incantesimo" vera; riga Metamagia "2 dal 2° livello, 4 dal 10°, 6 dal 17°".
 8. Apri il Circolo della Terra: righe "Terra arida", "Terra polare"… con i nomi degli incantesimi; nel testo le 4 tabelle e "Interdizione della Natura".
+
+## Classi approvate e scelte (v0.98.0+138) — branch `tappa-classi` — PUBBLICATA e UNITA in main (26/12/2026)
+Valutazione: esistevano già dati delle scelte (`choices`), testo della scheda e icone; **esteso** il modulo delle scelte (nuovo file `class_choice.dart`, estratto da `class_data.dart` per stare sotto le 200 righe), nessuna funzione cambiata. Test: `class_choice_test.dart`, `class_view_test.dart`, `themed_icons_test.dart`.
+- 27 voci approvate (CLS001–012, SCL001–012, REG065–067), nessuna cambiata dopo la v0.97.0.
+- Ogni scelta dice quando si cambia (`change`); Colpo brutale/astuto, Signore delle tattiche, Tecnica della mano aperta: a ogni uso, con gli effetti insieme (2 dal 17° / dall'11°). Campione 7°: secondo Stile di combattimento. Scelte nuove come dati: vedi DA-CONFERMARE 50.
+- Icone proprie delle 12 sottoclassi (scure e chiare); icona di riserva in `ThemedPictureIcon`; oggi nessuna voce pubblica la usa.
+- Chrome senza rete 33/33; sito vero da ospite 31 OK, 0 NO (v0.98.0+138, "Classi, 24 voci", icone SCL e di riserva). Unione in main: `cfbb756`, senza conflitti (main identico a tappa-classi).
+
+## Personaggio schema 2 (v0.99.0+139) — branch `tappa-personaggio` — NON pubblicato (né app né regole)
+Valutazione: esistevano già il modello (`character.dart`), la lettura tollerante (`character_codec.dart`), i campi cambiati (`character_changes.dart`), i controlli (`character_validation.dart`), le regole F5.2 e le prove sull'emulatore. **Esteso** tutto questo (nessun modulo rifatto); file nuovi piccoli per la costruzione (`character_build*.dart`) e per la tabella delle caratteristiche (`abilities_table.dart`, che usa AtlasTable). Test: `schema2_test.dart`, `abilities_table_test.dart`, emulatore 131/131.
+- Schema completo: `docs/decisioni/SCHEMA-PERSONAGGIO-2.md` (scelte 1A, 2 come consigliato, 3A, 4A, 5A).
+- Passo 1: un personaggio schema 1 si converte solo in memoria; alla prima modifica si scrivono `schema: 2` e tutto `base` insieme.
+- Passo 2: regole Firestore nuove in `firestore.rules`, provate **solo sull'emulatore**: 131/131 come atteso (le 94 di prima + 37 nuove "S2"), Storage 17/17.
+- Passo 3: scheda con le 6 caratteristiche e il modificatore. 902 test, prova Lucien compresa.
+
+### Ordine di pubblicazione (quando dai l'ok) — PRIMA le regole, POI l'app
+1. **Regole** (`firebase deploy --only firestore:rules`): accettano sia lo schema 1 (app di oggi) sia lo schema 2. L'app pubblicata oggi (v0.98) continua a funzionare uguale: i suoi personaggi restano schema 1.
+2. Controllo: con l'app di oggi aggiungi un oggetto a un personaggio (deve salvarsi).
+3. **App** (build web + `firebase deploy --only hosting`, poi Android): da qui la prima modifica di ogni personaggio lo porta allo schema 2.
+- Se si pubblica l'app PRIMA delle regole: ogni modifica dei personaggi viene rifiutata dal server (avviso "non salvato"), nessun dato perso, ma non si salva niente finché non arrivano le regole.
+
+### Come tornare indietro
+- **Solo l'app** (rimettere la v0.98): i personaggi già in schema 2 si vedono ma in **sola lettura** (la v0.98 riconosce lo schema più nuovo); quelli ancora in schema 1 funzionano come oggi. Nessun dato perso. Le regole nuove possono restare.
+- **Le regole** (rimettere quelle di oggi): da fare solo se nessun personaggio è già passato allo schema 2. Se qualcuno è già passato, con le regole vecchie ogni sua modifica (anche l'inventario) verrebbe rifiutata: dati salvi ma bloccati. Prima si rimette l'app, le regole restano.
+
+### Cosa succede ai personaggi che esistono
+- Si aprono subito, uguali: nome, Forza, taglia, borsa e inventario identici; le altre 5 caratteristiche si vedono a 10.
+- Sul server non cambia niente finché non li modifichi. Alla prima modifica diventano schema 2 (stessa Forza in `abilities.AST001`).
+- Un telefono con l'app vecchia: li vede in sola lettura; una sua modifica fatta senza rete e arrivata dopo il passaggio passa se tocca solo inventario o monete, viene rifiutata (con avviso) se tocca la Forza. Il personaggio resta intatto.
+- Caso raro (DA-CONFERMARE 51.4): due dispositivi, uno senza rete durante il passaggio.
+
+## Prove da fare (v0.98.0 sul sito; v0.99.0 solo dopo la pubblicazione delle regole)
+1. Biblioteca da ospite, anche senza rete: "Classi, 24 voci"; ogni sottoclasse con la sua icona (Cacciatore, Campione…), tema scuro e chiaro.
+2. Apri il Barbaro: "Colpo brutale (9° livello)": "Si sceglie a ogni uso… Effetti insieme: 1 dal 9° livello, 2 dal 17° livello".
+3. Apri il Ladro: "Colpo astuto" con "2 dall'11° livello"; "Colpi infidi" "insieme agli effetti di Colpo astuto"; "Maestria" "2 dal 1° livello, 4 dal 6° livello…; permanente".
+4. Apri il Ranger, il Campione e il Circolo della Terra: scelte con "si può cambiare…" o "permanente"; Campione 7° "un Talento Stile di combattimento a scelta; permanente".
+5. Revisione: tipo "Sottoclasse" con le 12 icone proprie, tutte Approvate.
+6. Impostazioni > Domande frequenti: la 63 dice dove trovare classi e sottoclassi; la 64 spiega "permanente" e "a ogni uso".
+7. (dopo le regole e la v0.99) Apri un personaggio che hai già: Forza, taglia, borsa e inventario uguali; tabella con le 6 caratteristiche (le altre a 10) e i modificatori.
+8. (dopo le regole e la v0.99) Aggiungi una moneta a quel personaggio: si salva senza avvisi; riaprendo la pagina resta tutto uguale.
+
+## Tappa mockup 1 (28/12/2026) — branch `tappa-mockup-1` (da `tappa-personaggio`) — NON pubblicata
+Riferimento: mockup del 28/12/2026 (fuori dal repository, `risorse/mockup_2026-12-28/`), regole in `docs/decisioni/MOCKUP-2026-12-28.md`.
+
+**Passo 0: stato trovato (29/12/2026)**
+- Branch `tappa-personaggio`, nessuna modifica non salvata, v0.99.0+139.
+- Sito: v0.98.0+138 (letto da `version.json` del sito), quindi la v0.99.0 **non è pubblicata**. Regole Firestore dello schema 2: **DA VERIFICARE** dalla console (nel lavoro del 26/12 non erano state pubblicate e non risultano altre pubblicazioni).
+- Scheda Warlock (`risorse/prompt_scheda_warlock_2026-12-26.md`): **mai partita** (nessun branch `tappa-scheda-warlock`). **Da rivedere**: la scheda ha un disegno nuovo nei mockup; la parte "Classi e sottoclassi" è sostituita dal passo 2 qui sotto.
+
+**Passo 1: ricerca ovunque dalla Mappa (v0.100.0+140)**
+Valutazione: esisteva la ricerca sui nomi (`search_index.dart`, IT/EN/alias/ID/errori) usata da Biblioteca e Revisione; **riusata identica** (i suoi risultati vengono prima e non cambiano). Moduli nuovi piccoli: `text_search.dart` (dentro i testi), `class_text.dart` (parti del testo di una classe), `class_keys.dart` (a quale classe appartiene una voce), `global_search.dart` (gruppi e filtri); pagina in `features/search/`. Test: `test/search/global_search_test.dart`, `global_search_page_test.dart`.
+- Lente accanto alla campanella (nessun numero sulla campanella). Scelta "Solo nei nomi" / "Anche nel testo" (almeno 3 lettere), filtri classe e tipo, gruppi solo se hanno risultati, ricerche recenti solo sul dispositivo con "Cancella".
+- L'indice dei testi si prepara solo la prima volta che si sceglie "Anche nel testo"; tutto in memoria, anche senza rete. L'ospite non ha la Mappa; comunque le voci sono quelle di `visibleCompendiumProvider` (ospite = solo SRD approvate): test apposta.
+
+**Passo 2: sottoclassi dentro la classe, scheda della classe a linguette (v0.101.0+141)**
+Valutazione: esistevano scheda unica (`entry_view.dart`), dati (`class_facts.dart`), tabella 1–20 (`class_level_table.dart`), righe della Biblioteca (`entry_row.dart`). **Riusati identici**; il riquadro dei dati è stato **estratto** in `entry_facts_card.dart` (nessun cambiamento) per usarlo nella linguetta Tabella. Nuovi: `class_view.dart` (linguette), `class_links.dart` (sottoclassi e incantesimi), componente comune `atlas_fold_row.dart` (riga chiusa che si apre). Test: `class_tabs_test.dart`, `library_counts_test.dart` (Classi 12), prova in Chrome aggiornata (Classi, 12 voci).
+- Categoria "Classi" = solo `class` (12). Sottoclassi: stesse schede, ID e approvazioni; in elenchi e ricerca "Sottoclasse · Warlock".
+- Linguette: Tabella (dati + livelli), Privilegi ("Primo livello e multiclasse" + una riga per privilegio), Suppliche occulte / Metamagia (solo Warlock e Stregone), Sottoclassi, Incantesimi (solo incantatori, gruppi chiusi per livello). Testi identici: il test rimette insieme le parti e ottiene il testo originale.
+- FAQ 63 aggiornata (dove sono le sottoclassi). Anche la Revisione mostra la classe a linguette (scheda unica).
+
+**Passo 3: il dado si spezza a metà (v0.102.0+142)**
+Valutazione: l'effetto del fallimento era in `dice_roll_effects.dart` (scossa), usato dall'unico riquadro del risultato (`dice_roll_result_view.dart`) in tutta l'app, prototipo 3D compreso. **Modificato lì** (un solo punto), con un modulo nuovo `dice_break.dart`; il critico non cambia. Test: `test/core/dice_break_test.dart`.
+- Il contorno del dado (d4…d20) è disegnato a linee e diviso lungo una crepa: il modello 3D non si può tagliare a metà, quindi il dado spezzato è un disegno 2D leggero (2 disegni + 6 schegge).
+- Un tocco salta l'animazione; "Riduci animazioni" = dado già spezzato e fermo.
+- Correzione: la scritta "Fallimento critico"/"Critico!" va a capo con il testo grande (prima usciva dal riquadro a 320 px).
+
+**Passo 4: "Tira" segue sempre Torre > Gameplay (v0.103.0+143)**
+Valutazione: esisteva già il tiro unico `rollDice` (dice_roll_action.dart) con Automatico/Manuale; **esteso lì** con `rollsWithRealDice` (UNICO punto che decide) e `askRealDiceTotals` (più dadi: si scrive il totale). Regola estesa senza cambiare il comportamento di prima: `spell_roll.dart` (`spellDiceGroups`, `manualTotals`). Test: `test/dice_roll_source_test.dart` (legge tutto `lib/` e fallisce se un pulsante nuovo tira da solo), `spell_roll_ui_test.dart` (Manuale con 8d6).
+Pulsanti controllati:
+- Torre > Gameplay > Prova dei dadi ("Lancia d20"…): seguiva già le impostazioni (rollDice). Nessuna modifica.
+- Carta di un incantesimo: "Tira danni", "Tira cura", "Tira PF temporanei": **CORRETTI** (prima tiravano sempre con i dadi dell'app). Su Manuale si scrive il totale di ogni gruppo (es. 8d6, da 8 a 48), il risultato dice "dadi veri".
+- Modalità sviluppatore, prototipo dei dadi 3D ("Lancia d6/d20"): **CORRETTO** (ora passa da rollDice; su Manuale si scrive il numero, poi l'animazione).
+- Modalità sviluppatore, "Prova critico/fallimento": non tirano (mostrano un risultato fisso per provare gli effetti). Scelta dei dadi: sceglie e basta.
+- Non esistono ancora altri pulsanti di tiro (scheda personaggio, campagne).
+
+**Passo 5: PROPOSTA per la creazione guidata del personaggio (solo testo, nessun codice)**
+Mockup: `04_taverna\crea-metodo` (approvato), `crea-classe` … `crea-riepilogo`, `crea-4d6`, `crea-4d6-manuale`, `casuale-regole`, `casuale`, `pronti`, `pronto`.
+
+*Cosa esiste già e si riusa (identico)*
+- Dati: schema 2 del personaggio (`character_build.dart`: specie con opzione e taglia, background con aumenti, classe con abilità/PF/scelte, talenti, lingue, incantesimi, equipaggiamento A/B), lettura/scrittura e controlli (`character_build_codec.dart`, `character_build_check.dart`, `character_validation.dart`), regole Firestore schema 2 già provate sull'emulatore (non ancora pubblicate).
+- Regole: REG026 serie standard, REG027 4d6, REG028 acquisto a punti, REG053/054 aumenti, REG055 equipaggiamento del background, REG060 taglia e velocità, REG051 prerequisiti dei talenti, REG065 punti ferita, REG066 scelte per livello (`class_choice.dart`, con "quando si cambia"), REG067 trucchetti e preparati, REG046 Classe Armatura.
+- Interfaccia: righe chiuse (`atlas_fold_row.dart`), tabelle (`AtlasTable`), tabella delle caratteristiche (`abilities_table.dart`), carta aperta per "Scopri di più" (`entry_viewer.dart`, scheda della classe a linguette), tiro unico `rollDice` per il 4d6 (Automatico o Manuale, regola 4), inventario (aggiunta di oggetti, monete), pop-up e Lucien con testi fissi.
+- Compendio SRD: 12 classi, 12 sottoclassi, 9 specie, 4 background, 17 talenti, 19 lingue, 339 incantesimi, armi, armature, strumenti, oggetti e dotazioni.
+
+*Passi piccoli, in ordine (uno per versione, ognuno con test e prove a 320 px)*
+1. "Crea personaggio" con le 4 strade del mockup approvato (Ti guido io, Scheda veloce, Casuale, Pronti: le ultime 3 "in arrivo"), barra dei 10 passi e **bozza salvata solo sul dispositivo** (niente Firestore finché non si conferma).
+2. Passo 1 Classe: griglia delle 12 classi, riquadro con dati veri (caratteristica primaria, Dado Vita, armature) e "Scopri di più" = scheda della classe. Abilità della classe (scelta).
+3. Passo 2 Background: i 4 SRD; aumenti +2/+1 o +1/+1/+1 (REG054), talento d'origine, strumento, equipaggiamento A/B.
+4. Passo 3 Specie: le 9 SRD, con opzione (es. retaggio del Tiefling, lignaggio dell'Elfo) e taglia (REG060).
+5. Passo 4 Lingue: Comune + le lingue da scegliere (regola nuova da scrivere, vedi sotto).
+6. Passo 5 Caratteristiche: serie standard, acquisto a punti, 4d6 (Automatico o dado vero, mai chiesto ogni volta); poi gli aumenti del background, con "Perché questo numero?".
+7. Passo 6 Equipaggiamento: A/B della classe e del background messi nell'inventario (REG055), oro nella borsa.
+8. Passo 7 Incantesimi: trucchetti e preparati dal REG067 (libro del Mago compreso); solo per gli incantatori.
+9. Passi 8–9 Aspetto e Dettagli: **campi liberi scritti dal giocatore** (mai testi proposti dall'app: regola del roleplay), allineamento da elenco.
+10. Passo 10 Riepilogo con i controlli (es. "Manca un incantesimo nel libro" con "Vai"), PF (REG065), CA (REG046), Iniziativa e Velocità; "Conferma" = il personaggio si crea su Firestore.
+11. Dopo: Personaggio casuale (solo regole, "non decide la storia"), Personaggi pronti, Scheda veloce.
+
+*Cosa cambia nelle regole Firestore e perché*
+- **Aspetto e dettagli**: oggi `base` accetta solo i campi dello schema 2 (ogni campo sconosciuto viene rifiutato). Serve un campo nuovo (es. `base.story`: aspetto, personalità, ideali, legami, difetti, storia, allineamento) con limiti di lunghezza, aggiunto a `validCharacter` e `validCharacterChange`; poi prove sull'emulatore, compreso il personaggio "al massimo di tutto" (il margine sul limite di 1000 controlli è di circa 100–300: i campi di testo costano poco, ma va misurato).
+- Bozza solo sul dispositivo: **nessuna regola nuova**. Creare direttamente in schema 2 è già permesso dalle regole provate.
+- Ordine: prima vanno pubblicate le regole dello schema 2 (in attesa del tuo ok), poi quelle con `story`.
+
+*Cosa manca nei dati*
+- Background: nell'SRD solo **4** (Accolito, Criminale, Sapiente, Soldato). Gli altri solo nel pacchetto privato, mai nel repository.
+- Regole da scrivere (prima verificate sul testo SRD 5.2): lingue di partenza (Comune + 2 a scelta), Iniziativa (modificatore di Destrezza), competenze dalla classe e dal background messe insieme, equipaggiamento della classe nell'inventario (simile a REG055). DA VERIFICARE sul testo prima del codice.
+- Frasi brevi delle classi del mockup ("Studia la magia sui libri…", "Impegno alto"): non sono testo SRD; servono testi scritti a mano o si mostrano solo i dati.
+- Personaggi pronti: 12 schede da preparare a mano (solo scelte di regole SRD).
+- Allineamento: elenco dei 9 allineamenti nei testi IT/EN.
+
+*Scelte per te (con il mio consiglio)*
+1. **Bozza**: (A) solo sul dispositivo finché non confermi; (B) su Firestore come bozza. **Consiglio A**: niente regole nuove e niente personaggi a metà sul server.
+2. **Livello di partenza**: (A) solo il 1° finché non c'è "Sali di livello"; (B) dal 1° al 20° subito. **Consiglio A**.
+3. **Frasi delle classi e "Impegno"** del passo 1: (A) le scrivi tu a mano; (B) solo dati SRD (caratteristica, Dado Vita, armature). **Consiglio B** per ora, A quando vuoi.
+4. **Aspetto e dettagli**: campo nuovo `story` nelle regole Firestore. **Consiglio sì**, con limiti di lunghezza e solo testo del giocatore.
+5. **Tiro 4d6**: (A) una sola serie di 6 tiri, niente ritiri; (B) ritiri permessi. **Consiglio A**: il DM decide le eccezioni (REG026, "metodi permessi dal DM").
+6. **Personaggio casuale**: (A) solo "Equilibrato" e "Una parte la scelgo io" all'inizio; (B) anche "Tutto a caso". **Consiglio A**: le combinazioni strane si aggiungono dopo. Mai storia o nome scelti dall'app.
+7. **Personaggi pronti**: (A) solo scelte di regole, nome e storia li scrive il giocatore; (B) con nome e storia già scritti. **Consiglio A** (regola del roleplay: l'app non scrive storie al posto dei giocatori).
+8. **Scheda veloce**: (A) dopo la guidata, con gli stessi controlli; (B) prima. **Consiglio A**.
+
+*Decisioni di Yato (29/12/2026, prompt_pubblica_0103)*
+- Caratteristiche: **solo la serie standard** 15, 14, 13, 12, 10, 8 (REG026) più gli aumenti del background; nessuna scelta del metodo a schermo, una frase dice che in campagna il metodo lo sceglie il DM. **Niente** schermate crea-4d6 / crea-4d6-manuale; REG027, REG028 e `abilityMethod` restano come sono (qui `standard`).
+- Bozza solo sul dispositivo, con la frase che si perde cancellando i dati del browser. Partenza dal 1° livello. Del passo Classe solo i dati del compendio (niente frasi inventate).
+- Tutto dalle voci che si vedono in Biblioteca (`visibleCompendiumProvider`): niente elenchi, numeri o ID scritti a mano nelle schermate.
+- Casuale, Pronti e Scheda veloce dopo la guidata. Passi 8–10 (Aspetto, Dettagli, Riepilogo) non ancora: prima la proposta del campo `story` (`docs/decisioni/PROPOSTA-STORY.md`).
+
+*Tappe che consiglio dopo (una riga ciascuna)*
+- Scheda personaggio nuova (Esplorazione, Battaglia, Abilità, "Perché questo numero?", Magia con provenienza, Privilegi): dopo la creazione guidata, riusa le linguette e le righe chiuse di questa tappa.
+- PDF: dopo la scheda nuova; incantesimi in tabella con V/S/M, slot dei 9 livelli da aggiornare a matita (regola 11).
+- Sprite a pezzi (figura intera e busto = ritratto): dopo il PDF; mai testi che facciano pensare a immagini generate con l'AI (regola 12).
+- Campagne: dopo che i personaggi sono completi; regole Firestore nuove (membri, DM), il DM ha l'ultima parola, niente chat (regola 13).
+
+**Fine tappa mockup 1 (29/12/2026)**: v0.100.0 → v0.103.0, 938 test superati, analyze pulito. Niente pubblicato, niente unione in `main`.
+Foto: `..\risorse\verifica_mockup_1\` (tel/pc, scuro/chiaro: mappa con lente, ricerca, ricerca nel testo con Solo Warlock, Biblioteca con Classi 12, Warlock Tabella/Privilegi/Suppliche/Sottoclassi, dado spezzato).
+
+*Prove da fare (dopo la pubblicazione, sul telefono)*
+1. Mappa: tocca la lente accanto alla campanella → si apre "Ricerca ovunque".
+2. Cerca "oscurità" con "Anche nel testo" e il filtro Warlock → la frase trovata è evidenziata e apre la riga giusta della classe.
+3. Senza internet: la ricerca funziona lo stesso. Le ricerche recenti si cancellano con "Cancella".
+4. Biblioteca → Classi: 12 voci. Dal Warlock → Sottoclassi → apri il Patrono Immondo.
+5. Scheda del Warlock: le linguette Tabella, Privilegi, Suppliche occulte, Sottoclassi, Incantesimi. Le righe si aprono con un tocco.
+6. Tira un d20 fino a un 1 naturale: il dado si spezza; un tocco salta l'effetto; con "Riduci animazioni" il dado è già spezzato.
+7. Torre > Gameplay su Manuale: "Tira" di una carta incantesimo (es. Palla di fuoco) chiede il totale dei dadi veri e aggiunge i modificatori.
+8. Leggi la proposta del Passo 5 e rispondi alle 8 scelte.
+
+## Pubblicazione v0.103 (29/12/2026) — branch `tappa-mockup-1`
+- Parte 1, ritocchi, **v0.103.1+144** (commit `e303645`): nella linguetta Tabella prima la tabella dei livelli, poi la riga chiusa "Dati della classe" (suppliche e metamagia solo contate, "vedi Suppliche occulte"); linguette in una riga che scorre; ricerca sul telefono: il pannello si chiude dopo un filtro; "Supplica · Warlock". 940 test, analyze pulito.
+- Foto dall'app vera (build web locale, da ospite, in italiano) in `..\risorse\verifica_mockup_2\`: nessun codice (AST/ABL…) e nomi in italiano. I codici delle foto di prima venivano dallo strumento delle foto, che non passava i nomi delle voci: l'app invece li passa (`entry_viewer_page.dart`).
+- Parte 2:
+  1. Copia delle regole online in `..\risorse\regole_backup_2026-12-29\`: uguali a `main`, come atteso.
+  2. Emulatore: 131/131 e Storage 17/17.
+  3. **Regole Firestore dello schema 2 pubblicate** alle 09:49 UTC (ricontrollate: online = `firestore.rules`).
+  4. **FERMO**: per provare con un personaggio di prova sul sito v0.98 serve un account; Claude non ne ha uno → lo chiede a Yato.
+  4. Risposta di Yato: "ok, l'oggetto resta" (prova sul sito v0.98 superata).
+  5. Prova fissa Lucien 8/8, **sito pubblicato** (solo Hosting): `version.json` = 0.103.1+144; controllo da ospite: Classi 12 voci, Warlock presente, nessun errore.
+  6. **DA FARE (Yato)**: sul sito nuovo, personaggio di prova → aggiungi una moneta → riapri: deve essere ancora lì.
+
+## Creazione guidata, passi 1–7 (29/12/2026) — branch `tappa-creazione-guidata` (NON pubblicato)
+Valutazione: esistevano schema 2, regole REG026/053/054/055/060/065–067 e i componenti comuni → nuova cartella `lib/features/creation/` (bozza, scelte dai dati, un file per passo) che riusa tutto identico; regole nuove solo dove mancavano, verificate sull'SRD 5.2.1.
+- v0.103.2: pacchetto privato, 3 difetti corretti con un test ciascuno (`validatePack` con i codici noti; `build_compendium --private` conosce i codici SRD; `versions` solo dei pacchetti pubblici).
+- v0.104.0 "Crea personaggio" (4 modi, solo in modalità sviluppatore) e passo Classe · v0.105.0 Background · v0.106.0 Specie · v0.107.0 Lingue (regola nuova **REG068**, SRD p. 20) e **REG069** libro degli incantesimi (p. 78) · v0.108.0 Caratteristiche (solo serie standard) · v0.109.0 Equipaggiamento (regola nuova **REG070**, p. 20) · v0.110.0 Incantesimi + FAQ 68 · v0.110.1 nomi delle caselle interi e barra dei passi che segue il passo aperto.
+- Prove con un finto pacchetto privato (classe, sottoclasse, background, specie, incantesimo): si vedono solo nel gruppo. 988 test, analyze pulito.
+- Foto: `..\risorse\verifica_mockup_2\crea_*.png` (telefono e computer, scuro e chiaro, i 7 passi; fatte con lo strumento di prova, perché da ospite la creazione non si apre).
+- Rimandati: scelte interne dei talenti (Iniziato alla magia, talento dell'Umano), scelte dei privilegi del 1° livello, strumenti della classe (Bardo, Monaco: lo strumento del Monaco oggi si sceglie solo nell'equipaggiamento), tiro d12 delle lingue, libro degli incantesimi per classi private (REG069 vale solo per la lista del Mago), nomi delle opzioni di specie private (testo generico).
+
+*Prove da fare (Yato, con la modalità sviluppatore, quando il branch sarà pubblicato)*
+1. Personaggi → "Crea personaggio" → "Ti guido io": barra dei 10 passi, 8–10 "in arrivo".
+2. Classe Mago → riquadro con dati, sottoclassi e "Scopri di più"; scegli 2 abilità → Avanti si accende.
+3. Background Soldato: scegli il gioco, poi "+2 e +1".
+4. Specie Elfo: lignaggio, caratteristica degli incantesimi, abilità.
+5. Lingue: Comune già segnato + 2.
+6. Caratteristiche: tocca e assegna, un numero già usato si scambia; vedi "15 + 2 dal background".
+7. Equipaggiamento: Chierico A → scegli il simbolo sacro.
+8. Incantesimi del Mago: 3 trucchetti, 6 nel libro, 4 preparati dal libro. Chiudi e riapri: la bozza c'è ancora.
+
+## Compendio al 100% (29/12/2026) — branch `tappa-compendio-100` (da `tappa-creazione-guidata` v0.110.1) — IN CORSO
+Istruzioni: `..\risorse\prompt_compendio_100_2026-12-29.md` (parti 0–9, modalità notte). Per riprendere: "continua".
+Valutazione: le regole esistono come voci `rule` + file in `lib/rules/` → stesso schema (un file per regola, catalogo, test); nuovo solo il caso "regola senza calcolo" (`calc: false` + `reason`, controllato da `pack_validator.dart`); icone per argomento (RGT001–011) in `data.icon`.
+- Parte 0: fatta (file presenti, branch creato).
+- Parte 1 (regole): fatte Azioni REG071–082, Combattimento REG083–096, Movimento REG097–106. Restano: Vista e sensi 107–112, Pericoli 113–117, Incantesimi 118–124, Personaggio 125–132, Mondo 133–136, extra 137–140. Icone copiate da `..\risorse\icone_compendio\` (+ chiare).
+- Parte 1 **fatta** (v0.111.0, commit `0286e04`): REG071–140, 63 approvate, 7 "da approvare" (DA-CONFERMARE 52).
+- Parte 2 **fatta** (v0.112.0): glossario (pacchetto `glossary`, GLO001–154, `tool/compendium/source/glossary.json`), categoria Glossario in Biblioteca, "?" unico (`compendium/presentation/glossary/glossary_help.dart`) nelle carte, nella scheda e nella creazione; test `test/compendium/glossary_test.dart` (DA-CONFERMARE 53).
+- Parte 3 **fatta** (v0.113.0): equipaggiamento dall'SRD pp. 100–103. Valutazione: gli oggetti esistono già (pacchetto `objects`, una cartella per voce) → stesse cartelle, tipo `item` per ciò che si possiede (OBJ095–118: categorie `mount`, `vehicle`, `ship`, dati in `vehicle_facts.dart`) e tipo nuovo `equipment_table` (EQT001–010) per le tabelle; icona del gruppo da `data.icon` (`entry_icon.dart`); Tira sui Monili in `presentation/equipment/roll_table_section.dart` (passa da `rollDice`), righe da `domain/roll_table.dart`; regole REG141–144 (`lib/rules/equipaggiamento/`), REG141 da approvare (DA-CONFERMARE 54). Test `test/compendium/equipment/equipment_tables_test.dart`.
+- Prossimo: Pubblicazione A (sito), poi Parte 4 (mostri CRE001–102).
+- Pubblicazione A **fatta** (sito v0.113.0, solo Hosting): controllo del repository e di `build/web` senza frasi né immagini private; visita da ospite: Oggetti 216, Regole 212, Glossario 152, icone ok, nessun errore.
+- Parte 4 **fatta** (v0.114.0): 102 creature SRD (pacchetto `monsters`, `tool/compendium/source/monsters.json`, CRE001–102) dal file di Yato + testi inglesi dell'SRD; categoria "Mostri e creature" (CAT001); scheda `presentation/monster/` (disegno "mostro", senza "Aggiungi a un incontro"); filtri in `domain/monster_filters.dart` + `browse/monster_filter_buttons.dart`; Tira in `monster/monster_roll.dart` (rollDice + REG017); cavalcature ↔ creature. Test `test/compendium/monsters_test.dart`, `monster_attack_test.dart` (DA-CONFERMARE 55).
+- Pubblicazione B **fatta** (sito v0.114.0, solo Hosting): controlli puliti; da ospite Mostri e creature 102 voci, nessun errore.
+- Parte 5 **fatta nel codice** (v0.115.0). Valutazione: il pacchetto privato esiste (`private_pack.dart`) → stesso scaricamento, esteso ai file (`data/private_files.dart`: impronta, copia sul dispositivo, cancellazione all'uscita); immagini in memoria in `core/widgets/icons/private_pictures.dart`, lette da `ThemedPictureIcon` (unico posto delle icone); mappa a zone GENERICA `core/widgets/maps/zone_map.dart` + `compendium/presentation/plane/` (dati dalla mappa privata, nessun nome nel codice); categoria Multiverso nascosta se vuota; creature collegate (`monster/linked_creatures.dart`); campi delle voci private (headerIt, armorTraining, forme, terzo incantatore). Test con voci finte: `private_files_test`, `multiverse_map_test`, `private_parts_test`; prova con il pacchetto vero: `private_pack_smoke_test` (solo con `ATLAS_PRIVATE_PACKS`, 204 voci aperte IT/EN senza errori). Pacchetto privato costruito in `..\risorse\compendio_privato\pacchetti\` (7 pacchetti, 73 file). DA-CONFERMARE 56.
+- Prossimo: Pubblicazione C (regole Storage, funzioni, caricamento, interruttore), poi Parte 6.
+- Pubblicazione C (29/12/2026): copia delle regole attive in `..\risorse\backup_regole_2026-12-29\` (Firestore attive = repository, con `groupMembers`); `storage.rules` diverso solo nel blocco `compendium/privato/`; emulatore S12–S17 ok; pubblicate SOLO le funzioni `groupMembers` (nuova) e `cleanupDeletedUser`, poi SOLO le regole Storage; dato a Storage il permesso di leggere Firestore (ruolo `firebaserules.firestoreServiceAgent` al suo account di servizio, come chiede la console); caricati 81 file in `compendium/privato/` (manifest per ultimo); senza accesso 403; regole attive provate con il servizio di prova delle regole (non in lista / senza accesso → no; in lista → sì). `groupListPublished` acceso (v0.115.1), sito pubblicato.
+- Parte 6 **fatta** (v0.116.0). Valutazione: i dati di tiro esistono (pacchetto `spell_actions`, `lib/rules/incantesimi/spell_action.dart`) → stesse voci, schema esteso (bonus/penalty, `damageOptions`, solo tiro salvezza o per colpire) senza toccare gli 80 approvati; motivi degli altri in `assets/compendium/checks/spell_roll_reasons.json` (`compendium/domain/spell_roll_reasons.dart`). 339/339 (test `spell_roll_coverage_test`); 74 nuovi approvati, 17 da approvare; privati 52/52 (SAZ501–533 solo nel pacchetto privato, da approvare). SPL237 corretto. DA-CONFERMARE 57.
+- Parte 7 **fatta** (v0.117.0). Valutazione: i `links` esistono in ogni voce → li riempie `tool/fill_links.dart` con lo stesso modulo della schermata (`domain/text_links.dart`); il testo resta unico in `presentation/entry_text.dart` (ora sa la sua voce da `entry_text_scope.dart`); misure in `core/format/text_units.dart`. Test: `text_links_test`, `test/core/text_units_test`. Corretto l'aggiornamento online dei pacchetti (`knownIds`). DA-CONFERMARE 58.
+- Parte 8 **fatta** (v0.118.0). Valutazione: Biblioteca, classi, scheda della classe (privilegi, sottoclassi, suppliche), Preferiti per categoria, aperti di recente e NEW c'erano già → non toccati. Nuovi: pagina Preferiti di tutte le categorie (`browse/favorites_page.dart`, stesse carte), Confronta (`presentation/compare/`, pop-up comune + tabella con i dati di `entry_facts.dart`; sotto i 480 px etichetta sopra i valori), filtri Tipo di danno e Tiro salvezza dai dati di tiro (`domain/spell_roll_filters.dart`, `browse/spell_roll_filter_buttons.dart`). "Cambiato rispetto al 2014": nessuna voce ne ha una sicura. Note personali: solo la proposta (`docs/decisioni/PROPOSTA-NOTE-PERSONALI.md`). Test: `spell_roll_filters_test`, `favorites_compare_test`. Foto in `..\risorse\verifica_compendio_100\`. DA-CONFERMARE 59.
+- Prossimo: Parte 9 (pagina "Cosa manca" in Modalità sviluppatore), poi Pubblicazione D.
+- Parte 9 **fatta** (v0.119.0). Valutazione: nessun controllo del "100%" esisteva → nuovo modulo `domain/completeness.dart` (riusa il calcolo dei collegamenti, spostato da `tool/fill_links.dart` in `domain/link_words.dart`, e la scelta dell'icona, estratta da `entry_icon.dart` in `domain/entry_icon_ref.dart`, senza cambiarli); pagina `review/missing_page.dart` (Sviluppatore > Cosa manca); regole senza schermata da `tool/rules_usage.dart` → `assets/compendium/checks/rules_usage.json`. Test `completeness_test`. Privato: collegamenti e icone delle creature completati fuori dal repository. DA-CONFERMARE 60.
+- Prossimo: Pubblicazione D (sito + pacchetto privato), poi resoconto finale.
+- Pubblicazione D **fatta** (29/12/2026): analisi e 1.149 test superati, commit e push; `flutter clean` + build; controllo di `build/web` e del repository: nessuna frase né immagine privata (l'unico nome trovato, "Carica", è dentro la parola "Caricamento"). Solo Hosting: online **v0.119.0+163** (`version.json` ok). Pacchetto privato ricostruito (collegamenti, icone delle creature, dati di tiro privati da approvare) e caricato in `compendium/privato/`: 82 file, manifest per ultimo, uguale a quello locale; senza accesso 403. Da ospite: niente Multiverso, 0 richieste al privato, 0 chiavi private sul dispositivo, Confronta funziona, 339 incantesimi, 0 errori.
+- **Prompt "Compendio al 100%" completato** (parti 0–9 + pubblicazioni A–D). Non unito in `main` (serve l'ok di Yato).
+
+*Prove da fare (Yato)*
+1. Biblioteca → pulsante "Preferiti": le voci con la stella di tutte le categorie e, sotto, gli aperti di recente.
+2. Apri Palla di fuoco → "Confronta" → scegli Globo cromatico: tabella dei dati (sul telefono l'etichetta sta sopra i due valori).
+3. Incantesimi → Filtri → "Tipo di danno" Fuoco, poi "Tiro salvezza" Destrezza: l'elenco si restringe.
+4. Apri una voce con un nome sottolineato nel testo e toccalo; poi Torre > Lingua in piedi e libbre: le misure del testo cambiano.
+5. Modalità sviluppatore → Sviluppatore → "Cosa manca": con il tuo account nella lista del gruppo 1.448 voci complete su 1.511; aprendo un capitolo vedi le voci da approvare.
+6. Sviluppatore → Lista del gruppo: c'è il tuo account? Se sì, compare il Multiverso e le 12 creature private hanno la loro icona.
+7. In Modalità sviluppatore apri un incantesimo privato: c'è "Tira dalla carta" (dati di tiro privati, da approvare).
+8. Esci e apri il sito da ospite: niente Multiverso, Confronta funziona.
+
+## Correzioni del compendio (30/12/2026) — branch `tappa-compendio-100` (v0.120.0)
+- Valutazione: dati di tiro, schede e testi esistono → stesse voci; schema dei tiri esteso con campi facoltativi (`noCrit`, `noSave`, `apart`, `label`, `note`) senza cambiare chi non li usa; controllo "metà dei danni" nuovo (`domain/half_save_check.dart`, avvisi di `tool/build_compendium.dart`); schede in italiano con i campi che la carta leggeva già per le private (`headerIt`, `materialIt`, `castingTriggerIt`), misure con il modulo condiviso `presentation/unit_words.dart`. Test: `spell_roll_fields_test`, `spell_roll_apart_ui_test`, `half_save_check_test`, `spell_facts_it_test`.
+- Fatto: SAZ127/508/528/529 metà; SAZ088/134/082/148/520/521 tiri separati ed etichette; 339 intestazioni dall'SRD italiano; gittate in miglia; CND006, REG105, REG112, FAQ 60 corretti; approvate le 63 voci. "Cosa manca" (pubblico + privato): **1.511 su 1.511**, 0 mancanti, 0 da approvare. DA-CONFERMARE 61.
+
+*Prove da fare (Yato)*
+1. Apri Coltello di ghiaccio → Tira danni: il colpo nel totale, l'esplosione "a parte" con il tiro salvezza su Destrezza.
+2. Apri Sfera al vetriolo → Tira danni: la metà riguarda solo i 10d4; i 5d4 stanno a parte.
+3. Apri Scrigno segreto: durata e materiali in italiano; poi Torre > Lingua in piedi: "3 × 2 × 2 piedi".
+4. Apri Chiaroveggenza: gittata "1,5 km" (in piedi: "1 mi").
+5. Sviluppatore → Cosa manca: 1.511 su 1.511.
+
+## Contenuti privati e "Fuori dall'SRD" (30/12/2026) — branch `tappa-compendio-100` (v0.121.0)
+- Valutazione: controllo privato esistente (`private_pack.dart`) corretto senza nuove funzioni Firebase; esito salvato in un modulo nuovo (`private_sync_status.dart`); card nuova (`group/private_status_card.dart`); etichetta "Fuori dall'SRD" come variante di `AtlasNewBadge` (nessuna etichetta nuova); ordine fisso dei collegamenti in `text_links.dart`. Test: `private_sync_test`, `private_status_card_test`, `link_order_test`, `link_order_real_test`, `outside_srd_badge_test`.
+- Fatto: controllo affidabile (data salvata solo se arriva tutto, niente pacchetti a metà); card con "Controlla ora"; omonimi nei collegamenti (19 sostituiti, 10 aggiunti nel pubblico); inglese di REG001–067; "Cosa manca" con "Che cosa manca davvero" e "Da fare più avanti"; etichetta "Fuori dall'SRD". Cosa manca: **1.511 su 1.511**. DA-CONFERMARE 62.
+
+*Prove da fare (Yato)*
+1. Sviluppatore > Lista del gruppo > Controlla ora: che cosa dice?
+2. Biblioteca > Incantesimi: le voci private hanno "Fuori dall'SRD" in basso, quelle SRD no.
+3. Esci dall'account e apri la Biblioteca da ospite: nessuna etichetta "Fuori dall'SRD".
+4. Sviluppatore > Cosa manca: 1.511 su 1.511 e i due titoli nuovi.
+
+## Creazione al 100% (30/12/2026) — IN CORSO, ramo `tappa-creazione-100`
+
+Prompt: `..\risorse\prompt_creazione_personaggio_100_2026-12-30.md` (parti 0–9 e Pubblicazioni). Sito ancora alla v0.121.0: niente è stato pubblicato.
+
+**Parti 1–6 (v0.122.0)**
+- Valutazione: passi 1–7, bozza, salvataggio dei personaggi e regole REG026–070 esistono → si modificano. Moduli unici nuovi: `creation_view.dart` (scelte e doppioni), `creation_result.dart` (bozza → personaggio per tutte le strade), `creation_save.dart` (Conferma), `character_scores.dart` (punteggi finali). Tocca `lib/features/creation`, i personaggi (campo `story`, punteggi finali), i dati di classi e REG128, le regole Firestore (non pubblicate). Test in `test/creation`, `test/characters`, `test/rules`, `test/firestore_rules`.
+- Fatto 1–3: punto unico di scelte e doppioni, scelte del 1º livello dai dati, REG145–147 (da approvare), d12 delle lingue, schermate dei passi 1–7 rifatte sui disegni.
+- Fatto 4: campo `base.story` (14 campi fissi, limite unico 15240). Emulatore Firestore 182/182, Storage 17/17. Limite di 1000 espressioni, margine nel caso peggiore: creazione da circa 126 a 52, passaggio schema 1→2 circa 24, modifica di tutto circa 77.
+- Fatto 5–6: Aspetto, Dettagli, Riepilogo con i quattro numeri spiegati, mancanze con "Vai", Conferma (un solo salvataggio; la bozza si cancella solo quando il server accetta; senza rete aspetta). "Modifica personaggio" su un personaggio della guida cambia solo il nome.
+- Dubbi: DA-CONFERMARE 63–64.
+
+**Parti 7–8 e prove della 9 (v0.123.0)**
+- Valutazione: bozza, passi, Riepilogo e salvataggio esistono → riusati identici; estratti in moduli unici la cornice ornata (`creation_ornate_frame.dart`), l'elenco dell'equipaggiamento (`creation_equipment_list.dart`), la pagina (`creation_shell.dart`), la domanda prima di sostituire la bozza (`creation_replace.dart`) e il salvataggio con errore (`CreationSaving` in `creation_confirm.dart`). Tocca Taverna (interruttore), guide di Lucien, FAQ. Test: `ways_test`, `random_test`, `end_to_end_test`, `access_test`.
+- Fatto 7: Personaggi pronti (`assets/creation/ready.json`, dodici, numeri delle mosse calcolati in `creation_attacks.dart`), Personaggio casuale (REG145, 2.400 generati nei test), Scheda veloce.
+- Fatto 8: `FeatureFlags.guidedCreationForAll` **spento** (lo legge `creation_open_provider.dart`; un test controlla che resti spento), guida di Lucien della pagina "Crea personaggio", FAQ 80–82. Quando si accende: aggiornare la FAQ 80 (dice "in prova").
+- Fatto 9 (prove): 12 classi e casi scelti da bozza a rilettura, uscita dal gruppo, 320 px e 200%, Warlock chiaro e scuro, 48 px, tastiera, lettore. Corretto: i campi delle cornici erano alti 40 px.
+- Controlli: analisi pulita, 1296 test superati (7 saltati).
+
+**Tre incantesimi (v0.123.1)**: SPL149, SPL213 e SPL307 allineati all'SRD nelle sorgenti (`tool/compendium/source/spells.json`), pacchetto rigenerato, voci ancora approvate, test su valori e filtro Concentrazione. Confrontate concentrazione e durata di tutti i 339 incantesimi con l'SRD inglese.
+
+**Pubblicazioni: FATTE il 30/12/2026 (ok di Yato delle 15:52Z).** Regole Firestore (unica differenza: `story`; copie di prima e dopo in `..\risorse\backup_regole_2026-12-30\`) e sito v0.123.1, ricontrollati; visita da ospite ok. `guidedCreationForAll` resta spento. Da verificare su un telefono: uso senza rete (nel browser di prova il service worker non si è registrato, il file online è giusto).
+
+**Prove col telefono (dopo la pubblicazione, Modalità sviluppatore)**
+1. Taverna > "Creazione guidata": Lucien spiega la pagina solo la prima volta.
+2. "Ti guido io": Mago con Sapiente; Arcano e Storia risultano già ottenute.
+3. Chiudi l'app a metà e riaprila: la bozza c'è ancora.
+4. Riepilogo: "Vai" apre il passo che manca; "Conferma" apre la scheda e il personaggio è nella Taverna.
+5. "Personaggi pronti" > Guerriero > "Gioca subito così": chiede solo il nome.
+6. "Personaggio casuale": blocca la classe e rigenera; la classe resta.
+7. "Scheda veloce": apri e chiudi le righe, poi Conferma.
+8. Con la Modalità sviluppatore spenta "Nuovo personaggio" apre ancora il modulo breve.
+
+**Per i file privati:** nome delle opzioni di specie in `name: {it, en}`; competenze dei talenti come `{"code":"proficiencies","count":N,"kinds":["artisan"|"instrument"|"gaming"|"tool"|"skill"]}`.
+
+## Scheda delle creature sul telefono (30/12/2026) — branch `tappa-creazione-100` (v0.123.2, NON pubblicata: va online con il prossimo ok)
+Valutazione: 1) esiste già? sì, tre riquadri in `monster_view.dart`; 2) estratti in un modulo condiviso `core/widgets/cards/atlas_stat_tiles.dart`; 3) tocca la scheda delle creature e le carte della Biblioteca, test a 320/360/390 px.
+- **Riquadri**: si misura il testo; chi non sta in due righe senza spezzare parole va a tutta larghezza (etichetta sopra). Riquadri della fila alti uguali, margini più piccoli sul telefono.
+- **"Fuori dall'SRD"** nelle carte: testo più piccolo, su due righe o sotto i componenti; la carta non si allunga.
+- Riquadri affiancati così stretti non ci sono in altre schede (armi, armature, specie, classi): nessun'altra modifica.
+- Test: `test/stat_tiles_test.dart` (102 creature pubbliche, IT/EN, 100% e 200%); le 12 private provate fuori dal repository. Foto in `..\risorse\verifica_mostri_2026-12-30\`.
+
+## Arti marziali del Monaco (30/12/2026) — branch `tappa-creazione-100` (v0.124.0, NON pubblicata)
+Valutazione: 1) esistono REG039, REG040, REG087 e REG146 → riusate; 2) regola nuova in un solo file `lib/rules/classi/reg148_arti_marziali.dart`, dado dalla colonna `martialArts` dei dati; 3) tocca `creation_attacks.dart` e le mosse dei Personaggi pronti, test `reg148_arti_marziali_test` e `ways_test`.
+- Tolta l'eccezione "nessun numero per il Monaco"; sotto la lancia compare anche il colpo senz'armi. Nessuna classe citata nel codice.
+- Da approvare: REG148 (DA-CONFERMARE 66).
+
+## Ritratto dei personaggi (30/12/2026) — branch `tappa-creazione-100` (v0.125.0, NON pubblicata, interruttore spento)
+Valutazione: 1) scelta, ritaglio e riduzione a 512 px esistono (`pick_image_flow.dart`) → riusati identici; 2) moduli unici nuovi: `portrait_repository.dart` (Storage), `portrait_outbox.dart` (ciò che aspetta di andare online), `ornate_portrait.dart` (come si vede), `creation_portrait_provider.dart` (ritratto della bozza); 3) tocca passo 8, Riepilogo, elenco, scheda, eliminazione di personaggio e account, avviso all'uscita, `storage.rules`. Test: `portrait_test`, emulatore.
+- Prima di Conferma l'immagine resta sul dispositivo; parte solo dopo il sì del server; se fallisce il personaggio è salvo e la scheda dice "Riprova".
+- Nessuna modifica alle regole Firestore. Emulatore: Firestore 182/182, Storage 35/35 (18 prove nuove).
+- Accensione: ok del proprietario → `firebase deploy --only storage` → interruttore a true, testi di DA-CONFERMARE 67 → controlli → sito.
+
+**Pubblicato il 30/12/2026 (ok di Yato delle 16:33Z): solo il sito, v0.125.0**, con ritratto e creazione per tutti ancora spenti. Ricontrollati `version.json` e codice online, solo voci SRD. In attesa di conferma diretta: regole Storage e ritratto acceso, creazione aperta a tutti, unione in `main`, approvazione di REG145–148 e dei testi (DA-CONFERMARE 63–67).
+
+## v0.126.0 (30/12/2026): creazione e ritratto aperti a tutti
+Ok di Yato delle 16:34Z ("Approvo tutto anche il PG. Porta su main e rendi pubblico tutto").
+- **Esiste già?** Sì: due interruttori (`guidedCreationForAll`, `characterPortraitsEnabled`), ora accesi. **Come?** Nessun modulo nuovo; il modulo breve resta per Modifica. **Tocca:** testi privacy, "Cosa salviamo", FAQ 9/68/80/83, revisioni e prove.
+- **Regole Storage** pubblicate e rilette (uguali al repository; dopo è cambiato solo un commento): solo il blocco dei ritratti in più. Copie prima/dopo in `risorse/backup_regole_2026-12-30`.
+- **Approvate**: REG145–148 e DA-CONFERMARE 63–67. Nessuna voce SRD in bozza.
+- **Da provare con il telefono**: ritaglio con una foto vera, creazione completa con l'account, un personaggio vecchio.
+
+**Pubblicato il 30/12/2026: sito v0.126.0** (ricontrollati versione, codice online, pagina privacy, solo voci SRD) e unito in `main`; prima, etichetta `prima-di-v0.126.0` sul main precedente (v0.98.0).

@@ -15,6 +15,7 @@
 // Solo Dart puro.
 import 'compendium_entry.dart';
 import 'compendium_pack.dart';
+import 'roll_table.dart';
 import 'text_blocks.dart';
 import '../../rules/incantesimi/spell_action.dart';
 import '../../rules/classi/class_data.dart';
@@ -58,6 +59,14 @@ const Map<String, List<String>> idPrefixes = {
   // rules/classi/class_data.dart.
   'class': ['CLS'],
   'subclass': ['SCL'],
+  // Glossario (29/12/2026): pacchetto "glossary", termini SRD con ref a una voce o testo breve.
+  'glossary': ['GLO'],
+  // Tabelle dell'equipaggiamento (29/12/2026): pacchetto "objects", stile di vita, monili…
+  'equipment_table': ['EQT'],
+  // Mostri e creature (29/12/2026): pacchetto "monsters", CRE001–102 SRD, CRE501+ privati.
+  'monster': ['CRE'],
+  // Piani del Multiverso (29/12/2026): solo nel pacchetto privato.
+  'plane': ['PNI'],
 };
 
 /// Campi obbligatori in `data` per tipo.
@@ -68,7 +77,8 @@ const Map<String, List<String>> requiredData = {
   'skill': ['code', 'ability'],
   'damage_type': ['code'],
   'coin': ['code', 'valueCp'],
-  'rule': ['folder', 'file', 'page', 'test'],
+  // Regole: con un calcolo anche file e test (controllo sotto); senza calcolo calc: false + reason.
+  'rule': ['folder', 'page', 'icon'],
   'item': ['category', 'priceCp', 'weightLb'],
   'tool': ['category', 'toolKind', 'ability', 'utilizeDc', 'priceCp', 'weightLb'],
   'weapon': ['category', 'weaponCategory', 'attackKind', 'damage', 'properties', 'mastery', 'priceCp', 'weightLb'],
@@ -82,6 +92,10 @@ const Map<String, List<String>> requiredData = {
   'species': ['creatureType', 'sizes', 'speed', 'traits'],
   'class': ['hitDie', 'primary', 'saves', 'skills', 'weapons', 'armor', 'equipment', 'subclassLevel', 'features'],
   'subclass': ['class', 'features'],
+  'glossary': ['icon'],
+  'equipment_table': ['icon'],
+  'monster': ['ca'],
+  'plane': ['group'],
 };
 
 /// Nomi propri fuori dall'SRD (product identity): vietati nei pacchetti pubblici.
@@ -133,6 +147,23 @@ List<String> validatePack(CompendiumPack p, {required bool public, Set<String> k
     for (final f in requiredData[e.type]!) {
       if (!e.data.containsKey(f)) problems.add(bad('manca data.$f'));
     }
+    // Glossario: o richiama una voce (ref, anche in links) o ha il suo testo in IT ed EN.
+    if (e.type == 'glossary' && e.data['ref'] == null && ((e.text['it'] ?? '') == '' || (e.text['en'] ?? '') == '')) {
+      problems.add(bad('termine del glossario senza ref né testo IT/EN'));
+    }
+    if (e.type == 'glossary' && e.data['ref'] != null && !e.links.contains(e.data['ref'])) {
+      problems.add(bad('ref del glossario non in links'));
+    }
+    if (e.type == 'rule') {
+      if (e.data['calc'] == false) {
+        final r = e.data['reason'];
+        if (r is! Map || (r['it'] ?? '') == '' || (r['en'] ?? '') == '') problems.add(bad('regola senza calcolo: manca reason {it, en}'));
+      } else {
+        for (final f in const ['file', 'test']) {
+          if (!e.data.containsKey(f)) problems.add(bad('manca data.$f'));
+        }
+      }
+    }
     if (e.type == spellActionType) {
       for (final why in spellActionProblems(e.data)) {
         problems.add(bad(why));
@@ -143,6 +174,14 @@ List<String> validatePack(CompendiumPack p, {required bool public, Set<String> k
       if (strayHeaders.hasMatch(t)) problems.add(bad('riga d\'intestazione nel testo ("${strayHeaders.firstMatch(t)![0]}"): toglierla, il dato sta nei campi'));
       for (final why in tableProblems(t)) {
         problems.add(bad('$why: ricomporre la tabella (formato in text_blocks.dart)'));
+      }
+    }
+    // Tabelle da tirare (Monili): ogni risultato del dado ha la sua riga, in ogni lingua.
+    if (rollTableFaces(e) case final faces?) {
+      for (final t in e.text.values) {
+        for (final why in rollTableProblems(t, faces)) {
+          problems.add(bad(why));
+        }
       }
     }
     if (e.type == classType || e.type == subclassType) {

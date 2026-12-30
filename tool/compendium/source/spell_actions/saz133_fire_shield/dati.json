@@ -1,0 +1,23 @@
+{
+ "id": "SAZ133",
+ "slug": "spell_action.fire_shield",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL214",
+  "batch": 4,
+  "rolls": [
+   {
+    "dice": "2d8",
+    "kind": "damage",
+    "damageOptions": [
+     "DMG004",
+     "DMG003"
+    ]
+   }
+  ]
+ },
+ "links": [
+  "SPL214"
+ ]
+}

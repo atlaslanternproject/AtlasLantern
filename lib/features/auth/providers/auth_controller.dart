@@ -5,6 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import '../../../core/firebase/firestore_offline.dart';
+import '../../characters/data/portrait_outbox.dart';
 import '../../characters/data/save_issue_store.dart';
 import '../data/deletion_marker.dart';
 import 'deletion_pending_provider.dart';
@@ -36,6 +37,7 @@ final authControllerProvider = Provider<AuthController>((ref) {
     // F5.2: modifiche non ancora online o rifiutate dal server → avviso all'uscita.
     hasUnsynced: () async =>
         (await ref.read(saveIssuesProvider.notifier).loaded()).isNotEmpty ||
+        await hasPendingPortraits() ||
         await FirestoreLocalCache(FirebaseFirestore.instance).hasUnsyncedWrites(),
     // Eliminazione interrotta tra profilo e account: segno sul dispositivo (22/12/2026).
     deletionMarker: ref.watch(deletionMarkerProvider),

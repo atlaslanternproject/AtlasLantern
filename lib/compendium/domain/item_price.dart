@@ -20,7 +20,11 @@ bool isInventoryItem(CompendiumEntry e) => inventoryTypes.contains(e.type);
 /// Categorie nel filtro e nell'ordine: quelle degli oggetti, poi dotazioni (24/12/2026),
 /// strumenti, armi, armature (data.category = 'pack', 'tool', 'weapon', 'armor'; senza
 /// colore di cornice).
-const List<String> itemFilterCategories = [...itemCategoryCodes, packCategory, 'tool', 'weapon', 'armor'];
+const List<String> itemFilterCategories = [...itemCategoryCodes, packCategory, ...vehicleCategoryCodes, 'tool', 'weapon', 'armor'];
+
+/// Cavalcature, finimenti e veicoli da tiro, navi (29/12/2026, SRD p. 100–101): oggetti che si
+/// possiedono come gli altri (vanno nella borsa), senza colore di cornice.
+const List<String> vehicleCategoryCodes = ['mount', 'vehicle', 'ship'];
 
 /// Categoria delle dotazioni (OBJ029–035): data.contents = [{id, count}], il primo è il
 /// contenitore in cui va tutto il resto ("Aggiungi all'inventario").

@@ -364,7 +364,8 @@
     "countColumn": "weaponMastery",
     "change": "longRest",
     "pick": "weaponMastery",
-    "options": []
+    "options": [],
+    "attackKind": "melee"
    },
    {
     "feature": "primalKnowledge",
@@ -429,6 +430,24 @@
      }
     ]
    }
+  ],
+  "standardArray": {
+   "AST001": 15,
+   "AST002": 13,
+   "AST003": 14,
+   "AST004": 10,
+   "AST005": 12,
+   "AST006": 8
+  },
+  "grants": [
+   {
+    "feature": "unarmoredDefense",
+    "level": 1,
+    "unarmoredDefense": {
+     "ability": "AST003",
+     "shield": true
+    }
+   }
   ]
  },
  "links": [
@@ -442,6 +461,14 @@
   "ABL017",
   "WPN016",
   "WPN001",
-  "OBJ031"
+  "OBJ031",
+  "CND006",
+  "CND011",
+  "REG022",
+  "REG045",
+  "REG085",
+  "TLN009",
+  "TLN034",
+  "REG146"
  ]
 }

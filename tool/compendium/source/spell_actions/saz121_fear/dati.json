@@ -1,0 +1,16 @@
+{
+ "id": "SAZ121",
+ "slug": "spell_action.fear",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL166",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL166"
+ ]
+}

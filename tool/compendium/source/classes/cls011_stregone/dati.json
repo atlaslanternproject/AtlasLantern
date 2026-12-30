@@ -587,7 +587,27 @@
      }
     ]
    }
-  ]
+  ],
+  "standardArray": {
+   "AST001": 10,
+   "AST002": 13,
+   "AST003": 14,
+   "AST004": 8,
+   "AST005": 12,
+   "AST006": 15
+  },
+  "recommended": {
+   "cantrips": [
+    "CAN014",
+    "CAN020",
+    "CAN032",
+    "CAN031"
+   ],
+   "prepared": [
+    "SPL035",
+    "SPL030"
+   ]
+  }
  },
  "links": [
   "AST006",
@@ -601,6 +621,18 @@
   "WPN005",
   "WPN008",
   "OBJ041",
-  "OBJ029"
+  "OBJ029",
+  "CAN020",
+  "CAN031",
+  "CAN032",
+  "REG022",
+  "REG057",
+  "REG127",
+  "SPL011",
+  "SPL030",
+  "SPL035",
+  "TLN009",
+  "TLN032",
+  "CAN014"
  ]
 }

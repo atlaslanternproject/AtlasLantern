@@ -1,0 +1,16 @@
+{
+ "id": "SAZ169",
+ "slug": "spell_action.imprisonment",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL346",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL346"
+ ]
+}

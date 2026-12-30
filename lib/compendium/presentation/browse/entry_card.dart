@@ -2,6 +2,7 @@
 // cornice del colore della voce (entry_color.dart: scuola, tipo di danno, rarità o
 // categoria dell'oggetto; le altre voci hanno il bordo del tema), livello o "Trucchetto" e sotto il nome della scuola (sempre scritto),
 // icona al centro, nome, componenti in basso; ★ se preferito, NEW finché non si apre.
+// Fuori dall'SRD (30/12/2026): sulla riga dei componenti in basso, la carta non si allunga.
 // Al tocco si rimpicciolisce appena (come il mockup), fermo con "Riduci animazioni".
 // Misure: se la carta è troppo stretta o alta cambiare entryCardExtent/entryCardHeight.
 import 'package:flutter/material.dart';
@@ -85,7 +86,17 @@ class EntryCard extends StatelessWidget {
                               height: 1.2,
                             ),
                           ),
-                          Text(labels.components, textAlign: TextAlign.center, style: small),
+                          // Se non stanno sulla stessa riga l'etichetta va sotto: l'icona cede il posto.
+                          Wrap(
+                            alignment: WrapAlignment.center,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: AtlasSpacing.xs,
+                            children: [
+                              if (labels.components.isNotEmpty || !labels.outsideSrd)
+                                Text(labels.components, maxLines: 1, overflow: TextOverflow.ellipsis, style: small),
+                              if (labels.outsideSrd) const AtlasNewBadge.outsideSrd(small: true),
+                            ],
+                          ),
                         ],
                       ),
                       if (favorite)

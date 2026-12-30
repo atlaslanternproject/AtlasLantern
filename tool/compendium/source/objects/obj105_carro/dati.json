@@ -1,0 +1,21 @@
+{
+ "id": "OBJ105",
+ "slug": "item.wagon",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "vehicle",
+  "priceCp": 3500,
+  "weightLb": 400,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG002"
+ },
+ "links": [
+  "OBJ103",
+  "OBJ104",
+  "OBJ106",
+  "OBJ111",
+  "REG031"
+ ]
+}

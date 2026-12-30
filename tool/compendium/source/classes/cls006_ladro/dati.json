@@ -415,6 +415,23 @@
      }
     ]
    }
+  ],
+  "standardArray": {
+   "AST001": 12,
+   "AST002": 15,
+   "AST003": 13,
+   "AST004": 14,
+   "AST005": 10,
+   "AST006": 8
+  },
+  "grants": [
+   {
+    "feature": "thievesCant",
+    "level": 1,
+    "languages": [
+     "LNG015"
+    ]
+   }
   ]
  },
  "links": [
@@ -437,6 +454,21 @@
   "WPN011",
   "OBJ058",
   "OBJ036",
-  "OBJ034"
+  "OBJ034",
+  "CND001",
+  "CND005",
+  "CND006",
+  "CND011",
+  "CND012",
+  "REG003",
+  "REG022",
+  "REG045",
+  "REG085",
+  "REG130",
+  "SPL185",
+  "TLN009",
+  "TLN040",
+  "TLS025",
+  "LNG015"
  ]
 }

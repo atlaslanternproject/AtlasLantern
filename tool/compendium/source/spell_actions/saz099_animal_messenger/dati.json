@@ -1,0 +1,16 @@
+{
+ "id": "SAZ099",
+ "slug": "spell_action.animal_messenger",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL069",
+  "batch": 4,
+  "save": "AST006",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL069"
+ ]
+}

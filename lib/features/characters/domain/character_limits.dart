@@ -24,3 +24,44 @@ const int itemIdLength = 10;
 
 /// Peso massimo di un pezzo di un "Oggetto personale", in libbre (F5.5b).
 const double maxPersonalWeightLb = 10000;
+
+// Schema 2 (26/12/2026, docs/decisioni/SCHEMA-PERSONAGGIO-2.md): stessi numeri in firestore.rules.
+
+/// Lunghezza di un codice del compendio (SPC009, ABL013, TLN048…).
+const int maxCodeLength = 10;
+
+/// Lunghezza dell'opzione della specie (discendenza, lignaggio, retaggio).
+const int maxOptionLength = 30;
+
+/// Lingue delle origini.
+const int maxLanguages = 10;
+
+/// Classi (1 nella v1: il multiclasse arriva dopo).
+const int maxClasses = 1;
+
+/// Competenze di una classe.
+const int maxClassSkills = 4;
+
+/// Livelli (uno per punti ferita presi a ogni livello).
+const int maxLevel = 20;
+
+/// Scelte di una classe (chiavi) e codici per scelta.
+const int maxClassChoices = 40;
+const int maxCodesPerChoice = 30;
+
+/// Lunghezza della chiave di una scelta (privilegio_livello_pick_livello).
+const int maxChoiceKeyLength = 40;
+
+/// Talenti, e scelte di un talento (chiavi × codici).
+const int maxFeats = 30;
+const int maxFeatChoices = 10;
+const int maxCodesPerFeatChoice = 10;
+
+/// Trucchetti, incantesimi preparati, libro degli incantesimi.
+const int maxCantrips = 12;
+const int maxPreparedSpells = 40;
+const int maxSpellbook = 100;
+
+/// Correzioni a mano e lunghezza del loro percorso.
+const int maxOverrides = 40;
+const int maxOverridePathLength = 60;

@@ -1,7 +1,7 @@
 {
  "pack": "classes",
  "source": "srd52",
- "version": 7,
+ "version": 13,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -10,7 +10,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 6,
    "name": {
     "it": "Barbaro",
     "en": "Barbarian"
@@ -380,7 +380,8 @@
       "countColumn": "weaponMastery",
       "change": "longRest",
       "pick": "weaponMastery",
-      "options": []
+      "options": [],
+      "attackKind": "melee"
      },
      {
       "feature": "primalKnowledge",
@@ -445,6 +446,24 @@
        }
       ]
      }
+    ],
+    "standardArray": {
+     "AST001": 15,
+     "AST002": 13,
+     "AST003": 14,
+     "AST004": 10,
+     "AST005": 12,
+     "AST006": 8
+    },
+    "grants": [
+     {
+      "feature": "unarmoredDefense",
+      "level": 1,
+      "unarmoredDefense": {
+       "ability": "AST003",
+       "shield": true
+      }
+     }
     ]
    },
    "text": {
@@ -462,7 +481,15 @@
     "ABL017",
     "WPN016",
     "WPN001",
-    "OBJ031"
+    "OBJ031",
+    "CND006",
+    "CND011",
+    "REG022",
+    "REG045",
+    "REG085",
+    "TLN009",
+    "TLN034",
+    "REG146"
    ]
   },
   {
@@ -471,7 +498,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 4,
    "name": {
     "it": "Bardo",
     "en": "Bard"
@@ -992,7 +1019,27 @@
       "pick": "expertise",
       "options": []
      }
-    ]
+    ],
+    "standardArray": {
+     "AST001": 8,
+     "AST002": 14,
+     "AST003": 12,
+     "AST004": 13,
+     "AST005": 10,
+     "AST006": 15
+    },
+    "recommended": {
+     "cantrips": [
+      "CAN016",
+      "CAN003"
+     ],
+     "prepared": [
+      "SPL011",
+      "SPL060",
+      "SPL061",
+      "SPL040"
+     ]
+    }
    },
    "text": {
     "it": "Diventare un bardo...\n\n**Come personaggio di 1º livello**\n\n• Ottiene tutte le caratteristiche della tabella Tratti del bardo.\n\n• Ottiene i privilegi di 1º livello da bardo, elencati nella tabella Privilegi del bardo.\n\n**Come personaggio multiclasse**\n\n• Ottiene i seguenti tratti della tabella Tratti del bardo: Dado Vita, competenza in un'abilità a scelta, competenza in uno strumento musicale a scelta e competenza nelle armature leggere.\n\n• Ottiene i privilegi di 1º livello da bardo, elencati nella tabella Privilegi del bardo. Per determinare il numero di slot incantesimo disponibili, vedi le regole multiclasse nel capitolo \"Creazione del personaggio\".\n\nIl bardo ottiene i seguenti privilegi di classe quando raggiunge i livelli specificati. Tali privilegi sono elencati nella tabella Privilegi del bardo.\n\n**Livello 1: Ispirazione bardica**\n\nUn bardo può ispirare gli altri in maniera soprannaturale tramite le parole, la musica o la danza. Questa ispirazione è rappresentata dal dado di Ispirazione bardica, un d6.\n\n**Utilizzare l'Ispirazione bardica.** Come azione bonus, il bardo può ispirare un'altra creatura entro 18 metri da sé che può vederlo o sentirlo. Quella creatura ottiene uno dei suoi dadi di Ispirazione bardica. Una creatura può possedere un solo dado di Ispirazione bardica alla volta.\n\nUna volta entro l'ora successiva, quando fallisce una prova con d20, la creatura può tirare il dado di Ispirazione bardica e aggiungere il risultato al d20, trasformando potenzialmente il fallimento in un successo. Un dado di Ispirazione bardica viene speso quando viene tirato.\n\n**Numero di utilizzi.** Il bardo può conferire un dado di Ispirazione bardica un numero di volte pari al valore del suo modificatore di Carisma (minimo di una volta) e recuperare tutti gli utilizzi spesi quando completa un riposo lungo.\n\n**Ai livelli superiori.** Il dado di Ispirazione bardica cambia quando si raggiungono determinati livelli da bardo, come indicato nella colonna Dado bardico della tabella Privilegi del bardo. Il dado diventa un d8 al 5º livello, un d10 al 10º livello e un d12 al 15º livello.\n\n**Livello 1: Incantesimi**\n\nIl bardo impara a lanciare incantesimi attraverso le arti bardiche. Consulta il capitolo \"Incantesimi\" per le regole relative al lancio degli incantesimi. Le informazioni sottostanti spiegano come applicare tali regole agli incantesimi da bardo, elencati nella relativa lista degli incantesimi più avanti nella descrizione della classe.\n\n**Trucchetti.** Un bardo conosce due trucchetti a scelta tratti dalla lista degli incantesimi da bardo. Sono consigliati beffa crudele e luci danzanti.\n\nOgni volta che il personaggio ottiene un livello da bardo, può sostituire uno dei suoi trucchetti con un altro trucchetto a scelta dalla lista degli incantesimi da bardo.\n\nQuando il personaggio raggiunge il 4º e il 10º livello da bardo, impara un altro trucchetto a scelta dalla lista degli incantesimi da bardo, come indicato nella colonna Trucchetti della tabella ­Privilegi del bardo.\n\n**Slot incantesimo.** La tabella Privilegi del bardo mostra gli slot incantesimo disponibili per i propri incantesimi di 1º livello o superiore. Tutti gli slot incantesimo consumati vengono ripristinati una volta completato un riposo lungo.\n\nIncantesimi preparati di 1º livello o superiore. Con questo privilegio, il personaggio prepara una lista di incantesimi di 1º livello o superiore che può lanciare. Per iniziare, sceglie quattro incantesimi di 1º livello dalla lista degli incantesimi da bardo. Sono consigliati charme su persone, spruzzo colorato, sussurri dissonanti e parola guaritrice.\n\nIl numero di incantesimi nella lista aumenta man mano che si ottengono livelli da bardo, come mostrato nella colonna Incantesimi preparati della tabella Privilegi del bardo. Ogni volta che il numero cresce, il bardo deve scegliere altri incantesimi dalla lista degli incantesimi da bardo finché il numero di incantesimi sulla sua lista non combacia con quello mostrato nella tabella. Gli incantesimi scelti devono essere di un livello di cui possiede degli slot incantesimo. Per esempio, nel caso di un bardo di 3º livello, la sua lista di incantesimi preparati può includere sei incantesimi di 1º e 2º livello in qualsiasi combinazione.\n\nSe un altro privilegio del bardo gli fornisce incantesimi che sono sempre preparati, questi non contano ai fini del numero di incantesimi preparabili con questo privilegio. Tuttavia, valgono comunque come incantesimi da bardo.\n\n**Cambiare gli incantesimi preparati.** Quando ottiene un livello da bardo, il personaggio può sostituire un incantesimo sulla propria lista con un altro incantesimo da bardo di cui possiede degli slot.\n\n**Caratteristica da incantatore.** Carisma è la caratteristica da incantatore per gli incantesimi da bardo.\n\n**Focus da incantatore.** Un bardo può usare uno strumento musicale come focus da incantatore per i suoi incantesimi da bardo.\n\n**Livello 2: Maestria**\n\nIl bardo ottiene Maestria (vedi \"Glossario delle regole\") in due abilità a scelta in cui ha competenza. Sono consigliate Intrattenere e Persuasione se il personaggio ha competenza in queste due.\n\nAl livello 9, il bardo ottiene Maestria in altre due abilità a scelta in cui ha competenza.\n\n**Livello 2: Factotum**\n\nIl bardo può aggiungere metà del suo bonus di competenza (arrotondato per difetto) a qualsiasi prova di caratteristica effettuata che utilizzi competenza in un'abilità che non ha ancora appreso e che non utilizzi il suo bonus di competenza.\n\nPer esempio, se effettua una prova di Forza (Atletica) ed è privo di competenza in Atletica, può aggiungere metà del suo bonus di competenza alla prova.\n\n**Livello 3: Sottoclasse del bardo**\n\nIl personaggio ottiene una sottoclasse del bardo a scelta. La descrizione della sottoclasse Collegio della Sapienza segue quella di questa classe. Una sottoclasse è una specializzazione che conferisce dei privilegi a determinati livelli da bardo. Per il resto della sua carriera, il personaggio ottiene tutti i privilegi della sottoclasse pari al suo livello da bardo attuale o a quelli inferiori.\n\n**Livello 4: Aumento dei punteggi di caratteristica**\n\nIl personaggio ottiene l'aumento dei punteggi di caratteristica (vedi capitolo \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. Questo privilegio si ottiene nuovamente all'8º, al 12º e al 16º livello da bardo.\n\n**Livello 5: Fonte di ispirazione**\n\nIl bardo recupera tutti i suoi utilizzi spesi di Ispirazione bardica quando completa un riposo breve o lungo.\n\nInoltre, può spendere uno slot incantesimo (nessuna azione richiesta) per recuperare un utilizzo speso di Ispirazione bardica.\n\n**Livello 7: Controfascino**\n\nIl bardo ottiene la capacità di usare note musicali o parole del potere per interferire negli effetti di influenza mentale. Se il bardo o una creatura entro 9 metri da lui fallisce un tiro salvezza contro un effetto che applica la condizione affascinato o spaventato, il bardo può usare una reazione per far sì che il tiro salvezza venga ripetuto e che il nuovo tiro disponga di vantaggio.\n\n**Livello 10: Segreti magici**\n\nIl bardo ha attinto ai segreti provenienti da una vasta gamma di tradizioni magiche. Ogni volta che il personaggio raggiunge un livello da bardo (incluso il livello attuale) e il numero di incantesimi preparati nella tabella Privilegi del bardo aumenta, il personaggio può scegliere un nuovo incantesimo preparato qualsiasi dalle liste degli incantesimi da bardo, chierico, druido e mago. Per il personaggio, gli incantesimi scelti contano come incantesimi da bardo (vedi la sezione di ciascuna classe per i rispettivi incantesimi). Inoltre, ogni volta che sostituisce un incantesimo preparato per la propria classe, può farlo con un incantesimo di queste liste.\n\n**Livello 18: Ispirazione superiore**\n\nQuando il bardo tira per l'iniziativa, se ha meno di due utilizzi di Ispirazione bardica, li recupera finché non ne ha due.\n\n**Livello 19: Dono epico**\n\nIl personaggio ottiene un Dono epico (vedi \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. È consigliato il Dono del richiamo degli incantesimi.\n\n**Livello 20: Parole della creazione**\n\nIl bardo padroneggia due Parole della creazione: le parole della vita e della morte. Pertanto, gli incantesimi parola del potere guarire e parola del potere uccidere sono sempre considerati preparati. Quando lancia uno dei due incantesimi, il bardo può bersagliare una seconda creatura se questa si trova entro 3 metri dal primo bersaglio.",
@@ -1003,7 +1050,23 @@
     "AST002",
     "ARM002",
     "WPN008",
-    "OBJ032"
+    "OBJ032",
+    "CAN003",
+    "CAN016",
+    "CND002",
+    "CND013",
+    "REG003",
+    "REG022",
+    "REG127",
+    "REG130",
+    "SPL011",
+    "SPL040",
+    "SPL060",
+    "SPL061",
+    "SPL349",
+    "SPL350",
+    "TLN009",
+    "TLN031"
    ]
   },
   {
@@ -1012,7 +1075,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 5,
    "name": {
     "it": "Chierico",
     "en": "Cleric"
@@ -1529,6 +1592,14 @@
         "name": {
          "it": "Protettore",
          "en": "Protector"
+        },
+        "grants": {
+         "weapons": [
+          "martial"
+         ],
+         "armor": [
+          "heavy"
+         ]
         }
        },
        {
@@ -1536,6 +1607,12 @@
         "name": {
          "it": "Taumaturgo",
          "en": "Thaumaturge"
+        },
+        "grants": {
+         "cantrips": {
+          "count": 1,
+          "list": "cleric"
+         }
         }
        }
       ]
@@ -1562,7 +1639,28 @@
        }
       ]
      }
-    ]
+    ],
+    "standardArray": {
+     "AST001": 14,
+     "AST002": 8,
+     "AST003": 13,
+     "AST004": 10,
+     "AST005": 15,
+     "AST006": 12
+    },
+    "recommended": {
+     "cantrips": [
+      "CAN011",
+      "CAN008",
+      "CAN033"
+     ],
+     "prepared": [
+      "SPL007",
+      "SPL017",
+      "SPL020",
+      "SPL056"
+     ]
+    }
    },
    "text": {
     "it": "Diventare un chierico...\n\n**Come personaggio di 1º livello**\n\n• Ottiene tutte le caratteristiche della tabella Tratti del chierico.\n\n• Ottiene i privilegi di 1º livello da chierico, ­elencati nella tabella Privilegi del chierico.\n\n**Come personaggio multiclasse**\n\n• Ottiene i seguenti tratti della tabella Tratti del chierico: Dado Vita, competenza nelle armature leggere, medie e negli scudi.\n\n• Ottiene i privilegi di 1º livello da chierico, elencati nella tabella Privilegi del chierico. Per determinare il numero di slot incantesimo disponibili, vedi le regole multiclasse nel capitolo \"Creazione del personaggio\".\n\nIl chierico ottiene i seguenti privilegi di classe quando raggiunge i livelli specificati. Tali privilegi sono elencati nella tabella Privilegi del chierico.\n\n**Livello 1: Incantesimi**\n\nIl chierico impara a lanciare incantesimi attraverso la preghiera e la meditazione. Consulta il capitolo \"Incantesimi\" per le regole relative al lancio degli incantesimi. Le informazioni sottostanti spiegano come applicarle agli incantesimi del chierico, elencati nella relativa lista degli incantesimi più avanti nella descrizione della classe.\n\n**Trucchetti.** Il chierico conosce tre trucchetti a scelta tratti dalla lista degli incantesimi da chierico. Sono consigliati guida, fiamma sacra e taumaturgia.\n\nOgni volta che il personaggio ottiene un livello da chierico, può sostituire uno dei suoi trucchetti con un altro trucchetto a scelta dalla lista degli incantesimi da chierico.\n\nQuando il personaggio raggiunge il 4º e il 10º livello da chierico, impara un altro trucchetto a scelta dalla lista degli incantesimi da chierico, come indicato nella colonna Trucchetti della tabella Privilegi del chierico.\n\n**Slot incantesimo.** La tabella Privilegi del chierico mostra gli slot incantesimo disponibili per i propri incantesimi di 1º livello o superiore. Tutti gli slot incantesimo consumati vengono ripristinati una volta completato un riposo lungo.\n\nIncantesimi preparati di 1º livello o superiore. Con questo privilegio, il personaggio prepara una lista di incantesimi di 1º livello o superiore che può lanciare. Per iniziare, sceglie quattro incantesimi di 1º livello dalla lista degli incantesimi da chierico. Sono consigliati benedizione, cura ferite, dardo tracciante e scudo della fede.\n\nIl numero di incantesimi nella lista aumenta man mano che il personaggio ottiene livelli da chierico, come mostrato nella colonna Incantesimi preparati della tabella Privilegi del chierico. Ogni volta che il numero cresce, il chierico deve scegliere altri incantesimi dalla lista degli incantesimi da chierico finché il numero di incantesimi sulla sua lista non combacia con quello mostrato nella tabella. Gli incantesimi scelti devono essere di un livello di cui possiede degli slot incantesimo. Per esempio, nel caso di un chierico di 3º livello, la sua lista di incantesimi preparati può includere sei incantesimi di 1º e 2º livello in qualsiasi combinazione.\n\nSe un altro privilegio del chierico gli fornisce incantesimi che sono sempre preparati, questi non contano ai fini del numero di incantesimi preparabili con questo privilegio. Tuttavia, valgono comunque come incantesimi da chierico.\n\n**Cambiare gli incantesimi preparati.** Quando il chierico completa un riposo lungo, può modificare la sua lista di incantesimi preparati, sostituendo quelli che preferisce con altri incantesimi da chierico di cui possiede degli slot incantesimo.\n\n**Caratteristica da incantatore.** Saggezza è la caratteristica da incantatore usata per gli incantesimi da chierico.\n\n**Focus da incantatore.** Il chierico può usare un simbolo sacro come focus da incantatore per i suoi incantesimi da chierico.\n\n**Livello 1: Ordine divino**\n\nIl chierico si dedica a uno dei seguenti ruoli sacri a scelta.\n\n**Protettore.** Addestrato a combattere, il chierico ha acquisito competenza con le armi da guerra e con le armature pesanti.\n\n**Taumaturgo.** Il chierico conosce un trucchetto extra dalla lista degli incantesimi da chierico. Inoltre, la connessione mistica con il divino gli conferisce un bonus alle prove di Intelligenza (Arcano o Religione). Il bonus è pari al suo modificatore di Saggezza (minimo di +1).\n\n**Livello 2: Incanalare divinità**\n\nIl chierico può incanalare l'energia divina direttamente dai Piani Esterni, usandola per alimentare gli effetti magici. Un chierico parte con due effetti: scintilla divina e scacciare non morti, ciascuno descritto di seguito. Ogni volta che il personaggio usa Incanalare divinità di questa classe, è possibile scegliere l'effetto desiderato della classe. Con livelli superiori da chierico si ottengono opzioni di effetto aggiuntive.\n\nIl chierico può usare Incanalare divinità due volte. Per quanto riguarda gli utilizzi consumati, ne recupera uno dopo aver completato un riposo breve e li recupera tutti dopo un riposo lungo. Quando il personaggio raggiunge determinati livelli da chierico, ottiene degli usi aggiuntivi, come mostrato nella colonna Incanalare divinità della tabella Privilegi del chierico.\n\nSe un effetto di Incanalare divinità richiede un tiro salvezza, la CD equivale alla CD del tiro salvezza sull'incantesimo del privilegio Incantesimi di questa classe.\n\n**Scintilla divina.** Come azione di Magia, il chierico punta il simbolo sacro verso una creatura entro 9 metri e che si trova nel suo campo visivo e concentra l'energia divina su di essa. Poi, tira 1d8 e aggiunge il suo modificatore di Saggezza. Ripristina i punti ferita della creatura di un numero pari a quello del totale o costringe la creatura a effettuare un tiro salvezza su Costituzione. Se lo fallisce, la creatura subisce danni necrotici o radiosi (a scelta) pari al risultato del tiro. Se invece lo supera, subisce la metà di quei danni (arrotondati per difetto).\n\nIl personaggio tira un d8 aggiuntivo quando raggiunge il 7º (2d8), il 13º (3d8) e il 18º (4d8) livello da chierico.\n\n**Scacciare non morti.** Come azione di Magia, il chierico brandisce il simbolo sacro e condanna le creature non morte. Ogni non morto a scelta entro 9 metri dal chierico deve effettuare un tiro salvezza su Saggezza. Se la creatura fallisce il tiro salvezza, è spaventata e incapacitata per 1 minuto. Per tutta la durata, la creatura cerca di allontanarsi il più possibile dal chierico durante i suoi turni. ­L'effetto termina anticipatamente se la creatura subisce danni, o se il chierico è incapacitato o morto.\n\n**Livello 3: Sottoclasse del chierico**\n\nIl personaggio ottiene una sottoclasse del chierico a scelta. La descrizione della sottoclasse Dominio della Vita segue quella di questa classe. Una sottoclasse è una specializzazione che conferisce dei privilegi a determinati livelli da chierico. Per il resto della sua carriera, il personaggio ottiene tutti i privilegi della sottoclasse pari al suo livello da chierico attuale o a quelli inferiori.\n\n**Livello 4: Aumento dei punteggi di caratteristica**\n\nIl personaggio ottiene l'aumento dei punteggi di caratteristica (vedi capitolo \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. Questo privilegio si ottiene nuovamente all'8º, al 12º e al 16º livello da chierico.\n\n**Livello 5: Bruciare i non morti**\n\nOgni volta che il chierico usa scacciare non morti, può tirare un numero di d8 pari al modificatore di Saggezza (minimo di 1d8) e sommarli. Ogni non morto che fallisce il tiro salvezza contro quell'utilizzo di scacciare non morti subisce danni radiosi pari alla somma dei tiri. I danni non interrompono l'effetto di Scacciare non morti.\n\n**Livello 7: Colpi benedetti**\n\nIn battaglia, il chierico è permeato di potere divino e ottiene una delle seguenti opzioni a scelta (se ottiene entrambe le opzioni da una sottoclasse del chierico di un manuale più vecchio, usa solo ­l'opzione scelta per questo privilegio).\n\n**Colpo divino.** Una volta per ogni suo turno, quando il chierico colpisce una creatura con un tiro per colpire usando un'arma, può far sì che il bersaglio subisca 1d8 danni necrotici o radiosi extra (a scelta).\n\n**Incantesimi potenti.** Il personaggio aggiunge il suo modificatore di Saggezza al danno che infligge con qualsiasi trucchetto da chierico.\n\n**Livello 10: Intervento divino**\n\nIl chierico può invocare una divinità o un pantheon affinché intervenga a suo favore. Come azione di Magia, sceglie un incantesimo da chierico qualsiasi di 5º livello o inferiore che non richieda una reazione per essere lanciato. Come parte della stessa azione, il chierico lancia quell'incantesimo senza spendere uno slot incantesimo o senza avere bisogno di componenti materiali. Non può riutilizzare questo privilegio prima di aver completato un riposo lungo.\n\n**Livello 14: Colpi benedetti migliorati**\n\nL'opzione scelta per i Colpi benedetti diventa più potente.\n\n**Colpo divino.** I danni extra del Colpo divino aumentano a 2d8.\n\n**Incantesimi potenti.** Quando lancia un trucchetto da chierico infliggendo danni a una creatura, il chierico può infondere vitalità in se stesso o in un'altra creatura entro 18 metri da sé, concedendo un numero di punti ferita temporanei pari al doppio del suo modificatore di Saggezza.\n\n**Livello 19: Dono epico**\n\nIl personaggio ottiene un Dono epico (vedi \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. È consigliato il Dono del fato.\n\n**Livello 20: Intervento divino superiore**\n\nIl chierico può invocare un intervento divino ancora più potente. Quando usa il privilegio Intervento divino, può scegliere desiderio tra gli incantesimi. Se lo fa, non può usare di nuovo Intervento divino finché non completa 2d4 riposi lunghi.",
@@ -1582,7 +1680,21 @@
     "OBJ082",
     "OBJ083",
     "OBJ084",
-    "OBJ033"
+    "OBJ033",
+    "CAN008",
+    "CAN033",
+    "CND006",
+    "CND013",
+    "REG022",
+    "REG057",
+    "REG127",
+    "SPL007",
+    "SPL017",
+    "SPL020",
+    "SPL056",
+    "TLN009",
+    "TLN029",
+    "CAN011"
    ]
   },
   {
@@ -1591,7 +1703,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 6,
    "name": {
     "it": "Druido",
     "en": "Druid"
@@ -2140,6 +2252,12 @@
         "name": {
          "it": "Mago",
          "en": "Magician"
+        },
+        "grants": {
+         "cantrips": {
+          "count": 1,
+          "list": "druid"
+         }
         }
        },
        {
@@ -2147,6 +2265,14 @@
         "name": {
          "it": "Custode",
          "en": "Warden"
+        },
+        "grants": {
+         "weapons": [
+          "martial"
+         ],
+         "armor": [
+          "medium"
+         ]
         }
        }
       ]
@@ -2185,6 +2311,38 @@
        }
       ]
      }
+    ],
+    "standardArray": {
+     "AST001": 8,
+     "AST002": 12,
+     "AST003": 14,
+     "AST004": 13,
+     "AST005": 15,
+     "AST006": 10
+    },
+    "recommended": {
+     "cantrips": [
+      "CAN002",
+      "CAN021"
+     ],
+     "prepared": [
+      "SPL002",
+      "SPL017",
+      "SPL034",
+      "SPL038"
+     ]
+    },
+    "grants": [
+     {
+      "feature": "druidic",
+      "level": 1,
+      "languages": [
+       "LNG013"
+      ],
+      "spells": [
+       "SPL039"
+      ]
+     }
     ]
    },
    "text": {
@@ -2207,7 +2365,27 @@
     "ARM013",
     "WPN003",
     "WPN002",
-    "OBJ031"
+    "OBJ031",
+    "CAN002",
+    "CAN021",
+    "CND006",
+    "CRE046",
+    "CRE065",
+    "CRE092",
+    "REG003",
+    "REG022",
+    "REG127",
+    "SPL002",
+    "SPL017",
+    "SPL034",
+    "SPL038",
+    "SPL039",
+    "SPL062",
+    "SPL332",
+    "TLN009",
+    "TLN032",
+    "CRE015",
+    "LNG013"
    ]
   },
   {
@@ -2216,7 +2394,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 5,
    "name": {
     "it": "Guerriero",
     "en": "Fighter"
@@ -2634,7 +2812,15 @@
       ],
       "options": []
      }
-    ]
+    ],
+    "standardArray": {
+     "AST001": 15,
+     "AST002": 14,
+     "AST003": 13,
+     "AST004": 8,
+     "AST005": 10,
+     "AST006": 12
+    }
    },
    "text": {
     "it": "Diventare un guerriero...\n\n**Come personaggio di 1º livello**\n\n• Ottiene tutte le caratteristiche della tabella Tratti del guerriero.\n\n• Ottiene i privilegi di 1º livello da guerriero, elencati nella tabella Privilegi del guerriero.\n\n**Come personaggio multiclasse**\n\n• Ottiene i seguenti tratti della tabella Tratti del guerriero: Dado Vita, competenza nelle armi da guerra, nelle armature leggere, medie e negli scudi.\n\n• Ottiene i privilegi di 1º livello da guerriero, elencati nella tabella Privilegi del guerriero.\n\nIl guerriero ottiene i seguenti privilegi di classe quando raggiunge i livelli specificati. Questi privilegi sono elencati nella tabella Privilegi del guerriero.\n\n**Livello 1: Stile di combattimento**\n\nIl guerriero ha affinato le sue doti marziali e ottiene un talento Stile di combattimento a scelta (vedi capitolo \"Talenti\"). È consigliata la Difesa.\n\nOgni volta che il personaggio ottiene un livello da guerriero, può sostituire il talento scelto con un altro talento Stile di combattimento.\n\n**Livello 1: Recuperare energie**\n\nUn guerriero possiede una riserva limitata di resistenza fisica e mentale a cui può attingere. Come azione bonus, può usarla per recuperare punti ferita pari a 1d10 più il suo livello da guerriero.\n\nPuò utilizzare questo privilegio due volte. Per quanto riguarda gli utilizzi consumati, ne recupera uno dopo aver completato un riposo breve e li recupera tutti dopo un riposo lungo.\n\nQuando il personaggio raggiunge determinati livelli da guerriero, ottiene più utilizzi di questo privilegio, come indicato nella colonna Recuperare energie della tabella Privilegi del guerriero.\n\n**Livello 1: Padronanza d'armi**\n\nIl guerriero è addestrato nell'uso delle armi, e per questo può avvalersi della proprietà di padronanza per tre tipi di armi semplici o da guerra a sua scelta. Ogni volta che termina un riposo lungo, può esercitarsi con le armi e cambiare una delle armi scelte.\n\nQuando si raggiungono determinati livelli da guerriero, si ottiene la capacità di utilizzare le proprietà di padronanza di più tipi di armi, come indicato nella colonna Padronanza d'armi della tabella Privilegi del guerriero.\n\n**Livello 2: Azione impetuosa**\n\nIl guerriero può spingersi oltre i suoi normali limiti per un istante. Nel suo turno, può effettuare un'azione aggiuntiva, fatta eccezione per l'azione di Magia.\n\nDopo aver usato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo breve o lungo. A partire dal 17º livello, il guerriero può utilizzare questo privilegio due volte prima di un riposo, ma soltanto una volta nello stesso turno.\n\n**Livello 2: Mente tattica**\n\nIl guerriero possiede una mente tattica sia sul campo di battaglia che fuori. Quando fallisce una prova di caratteristica, può spendere un utilizzo di Recuperare energie per spingersi verso il successo. Invece di recuperare punti ferita, il guerriero tira 1d10 e aggiunge il risultato alla prova di caratteristica, trasformandola potenzialmente in un successo. Se la prova fallisce di nuovo, questo utilizzo di Recuperare energie non viene speso.\n\n**Livello 3: Sottoclasse del guerriero**\n\nIl personaggio ottiene una sottoclasse del guerriero a scelta. La descrizione della sottoclasse Campione segue quella di questa classe. Una sottoclasse è una specializzazione che conferisce dei privilegi a determinati livelli da guerriero. Per il resto della sua carriera, il personaggio ottiene tutti i privilegi della sottoclasse pari al suo livello da guerriero attuale o a quelli inferiori.\n\n**Livello 4: Aumento dei punteggi di caratteristica**\n\nIl personaggio ottiene l'aumento dei punteggi di caratteristica (vedi capitolo \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. Questo privilegio si ottiene nuovamente al 6º, all'8º, al 12º, al 14º e al 16º livello da guerriero.\n\n**Livello 5: Attacco extra**\n\nQuando effettua l'azione di Attacco nel proprio turno, il guerriero può attaccare due volte anziché una.\n\n**Livello 5: Spostamento tattico**\n\nOgni volta che il guerriero attiva Recuperare energie con un'azione bonus, può muoversi fino a metà della sua velocità senza provocare attacchi di opportunità.\n\n**Livello 9: Indomabile**\n\nSe il personaggio fallisce un tiro salvezza, può ripetere il tiro con un bonus pari al suo livello da guerriero. Deve usare il nuovo risultato e non può riutilizzare questo privilegio prima di aver completato un riposo lungo.\n\nPrima di un riposo lungo, il personaggio può utilizzare questo privilegio due volte a partire dal 13º livello e tre volte a partire dal 17º livello.\n\n**Livello 9: Signore delle tattiche**\n\nQuando il guerriero attacca con un'arma di cui può utilizzare la proprietà di padronanza, per quell'attacco può sostituirla con le proprietà spinta, fiaccare o lentezza.\n\n**Livello 11: Due attacchi extra**\n\nQuando effettua l'azione di attacco nel proprio turno, il guerriero può attaccare tre volte anziché una.\n\n**Livello 13: Attacchi studiati**\n\nIl guerriero studia gli avversari e apprende da ogni attacco che effettua. Se effettua un tiro per colpire contro una creatura e manca il bersaglio, dispone di vantaggio sul tiro per colpire successivo che effettua contro quella creatura prima della fine del suo turno successivo.\n\n**Livello 19: Dono epico**\n\nIl personaggio ottiene un Dono epico (vedi \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. È consigliato il Dono delle abilità di combattimento.\n\n**Livello 20: Tre attacchi extra**\n\nQuando effettua l'azione di attacco nel proprio turno, il guerriero può attaccare quattro volte anziché una.",
@@ -2666,7 +2852,14 @@
     "OBJ036",
     "WPM004",
     "WPM005",
-    "WPM006"
+    "WPM006",
+    "REG022",
+    "REG045",
+    "REG085",
+    "SPL155",
+    "TLN009",
+    "TLN039",
+    "REG146"
    ]
   },
   {
@@ -2675,7 +2868,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 4,
    "name": {
     "it": "Ladro",
     "en": "Rogue"
@@ -3096,6 +3289,23 @@
        }
       ]
      }
+    ],
+    "standardArray": {
+     "AST001": 12,
+     "AST002": 15,
+     "AST003": 13,
+     "AST004": 14,
+     "AST005": 10,
+     "AST006": 8
+    },
+    "grants": [
+     {
+      "feature": "thievesCant",
+      "level": 1,
+      "languages": [
+       "LNG015"
+      ]
+     }
     ]
    },
    "text": {
@@ -3122,7 +3332,22 @@
     "WPN011",
     "OBJ058",
     "OBJ036",
-    "OBJ034"
+    "OBJ034",
+    "CND001",
+    "CND005",
+    "CND006",
+    "CND011",
+    "CND012",
+    "REG003",
+    "REG022",
+    "REG045",
+    "REG085",
+    "REG130",
+    "SPL185",
+    "TLN009",
+    "TLN040",
+    "TLS025",
+    "LNG015"
    ]
   },
   {
@@ -3131,7 +3356,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 5,
    "name": {
     "it": "Mago",
     "en": "Wizard"
@@ -3188,6 +3413,7 @@
          "it": "Libro degli incantesimi",
          "en": "Spellbook"
         },
+        "weightLb": 3,
         "count": 1
        },
        {
@@ -3602,7 +3828,11 @@
        1,
        1
       ]
-     ]
+     ],
+     "spellbook": {
+      "start": 6,
+      "perLevel": 2
+     }
     },
     "choices": [
      {
@@ -3657,7 +3887,30 @@
       "spellLevel": 3,
       "options": []
      }
-    ]
+    ],
+    "standardArray": {
+     "AST001": 8,
+     "AST002": 12,
+     "AST003": 13,
+     "AST004": 15,
+     "AST005": 14,
+     "AST006": 10
+    },
+    "recommended": {
+     "cantrips": [
+      "CAN014",
+      "CAN017",
+      "CAN022"
+     ],
+     "book": [
+      "SPL030",
+      "SPL009",
+      "SPL005",
+      "SPL018",
+      "SPL058",
+      "SPL038"
+     ]
+    }
    },
    "text": {
     "it": "Diventare un mago...\n\n**Come personaggio di 1º livello**\n\n• Ottiene tutte le caratteristiche nella tabella Tratti del mago.\n\n• Ottiene i privilegi di 1º livello da mago, elencati nella tabella Privilegi del mago.\n\n**Come personaggio multiclasse**\n\n• Ottiene il Dado Vita dalla tabella Tratti del mago.\n• Ottiene i privilegi di 1º livello da mago, elencati nella tabella Privilegi del mago. Per determinare il numero di slot incantesimo disponibili, vedi le regole multiclasse nel capitolo \"Creazione del personaggio\".\n\nIl mago ottiene i seguenti privilegi di classe quando raggiunge i livelli specificati. Tali privilegi sono elencati nella tabella Privilegi del mago.\n\n**Livello 1: Incantesimi**\n\nIn quanto studioso della magia arcana, il mago ha imparato a lanciare incantesimi. Consulta il capitolo \"Incantesimi\" per le regole relative al lancio degli incantesimi. Le informazioni sottostanti spiegano come applicare tali regole agli incantesimi del mago, elencati nella relativa lista degli incantesimi più avanti nella descrizione della classe.\n\n**Trucchetti.** Il mago conosce tre trucchetti a scelta. Sono consigliati luce, mano magica e raggio di gelo. Ogni volta che il personaggio completa un riposo lungo, puoi sostituire uno dei suoi trucchetti di questo privilegio con un altro trucchetto a scelta.\n\nDopo aver raggiunto il 4º e il 10º livello da mago, il personaggio apprende un altro trucchetto a scelta, come mostrato nella colonna Trucchetti della tabella Privilegi del mago.\n\n**Libro degli incantesimi.** Lo studio delle arti arcane da parte del mago ha raggiunto il suo apice con la creazione di un particolare tomo: il suo libro degli incantesimi. Si tratta di un oggetto minuscolo che pesa 1,5 chilogrammi, conta 100 pagine e può essere letto solo dal personaggio o da qualcuno che lanci identificare. L'aspetto e i materiali che compongono il libro sono a tua discrezione: potrebbe essere un tomo dal dorso dorato o una raccolta di pergamene tenute insieme con della corda.\n\nIl libro contiene gli incantesimi di 1º livello o superiore noti al personaggio. Inizia con sei incantesimi da mago di 1º livello a scelta. Sono consigliati individuazione del magico, caduta morbida, armatura magica, dardo incantato, sonno e onda tonante.\n\nOgni volta che il personaggio acquisisce un livello da mago dopo il 1º, puoi aggiungere due incantesimi da mago a scelta al libro degli incantesimi. Ognuno di essi deve essere di un livello di cui il mago possiede degli slot incantesimo, come indicato nella tabella Privilegi del mago. Gli incantesimi rappresentano il culmine delle ricerche arcane svolte regolarmente dal personaggio.\n\n**Slot incantesimo.** La tabella Privilegi del mago mostra gli slot incantesimo disponibili per i propri incantesimi di 1º livello o superiore. Tutti gli slot incantesimo consumati vengono ripristinati una volta completato un riposo lungo.\n\nIncantesimi preparati di 1º livello o superiore. Con questo privilegio, il personaggio prepara una lista di incantesimi di 1º livello o superiore che può lanciare. Per farlo, devi scegliere quattro incantesimi dal suo libro degli incantesimi. Gli incantesimi scelti devono essere di un livello di cui possiede degli slot incantesimo.\n\nIl numero di incantesimi nella lista aumenta man mano che il personaggio ottiene livelli da mago, come mostrato nella colonna Incantesimi preparati della tabella Privilegi del mago. Ogni volta che il numero cresce, il mago deve scegliere altri incantesimi finché il numero sulla lista non combacia con quello mostrato nella tabella Privilegi del mago. Gli incantesimi scelti devono essere di un livello di cui possiede degli slot incantesimo. Per esempio, nel caso di un mago di 3º livello, la sua lista di incantesimi preparati può includere sei incantesimi di 1º e 2º livello in qualsiasi combinazione presi dal suo libro degli incantesimi.\n\nSe un altro privilegio del mago gli fornisce incantesimi che sono sempre preparati, questi non contano ai fini del numero di incantesimi preparabili con questo privilegio. Tuttavia, valgono comunque come incantesimi da mago.\n\n**Cambiare gli incantesimi preparati.** Quando il mago completa un riposo lungo, può modificare la sua lista di incantesimi preparati, sostituendo quelli che preferisce con altri incantesimi inclusi nel suo libro.\n\n**Caratteristica da incantatore.** Intelligenza è la caratteristica da incantatore per gli incantesimi da mago.\n\n**Focus da incantatore.** Il mago può usare un focus arcano o il suo libro degli incantesimi come focus da incantatore per i propri incantesimi da mago.\n\n**Livello 1: Adepto dei rituali**\n\nIl mago può lanciare qualsiasi incantesimo come rituale se quell'incantesimo possiede il descrittore rituale ed è presente nel suo libro degli incantesimi. Non è necessario che sia preparato, ma per poterlo lanciare in questo modo è necessario leggere il libro.\n\n**Livello 1: Recupero arcano**\n\nIl mago può recuperare parte della sua energia magica studiando il libro degli incantesimi. Quando completa un riposo breve, sceglie quali slot incantesimo spesi desidera recuperare. Gli slot incantesimo possono avere un livello totale pari o inferiore alla metà del livello da mago (arrotondato per eccesso) e nessuno slot può essere di livello pari o superiore al 6º. Per esempio, se il mago è di 4º livello, può recuperare un massimo di due livelli di slot incantesimo, ripristinando o uno slot incantesimo di 2º livello o due di 1º livello.\n\nDopo aver usato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo.\n\n**Livello 2: Studioso**\n\nDurante il suo studio della magia, il mago si è specializzato anche in un'altra disciplina. Scegli una delle seguenti abilità in cui il personaggio ha competenza: Arcano, Indagare, Medicina, Natura, Religione o Storia. Il mago possiederà maestria nell'abilità selezionata.\n\n**Livello 3: Sottoclasse del mago**\n\nIl personaggio ottiene una sottoclasse del mago a scelta. La descrizione della sottoclasse Invocatore segue quella di questa classe. Una sottoclasse è una specializzazione che conferisce dei privilegi a determinati livelli da mago. Per il resto della sua carriera, il personaggio ottiene tutti i privilegi della sottoclasse pari al suo livello da mago attuale o a quelli inferiori.\n\n**Livello 4: Aumento dei punteggi di caratteristica**\n\nIl personaggio ottiene l'aumento dei punteggi di caratteristica (vedi capitolo \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. Questo privilegio si ottiene nuovamente all'8º, al 12º e al 16º livello da mago.\n\n**Livello 5: Memorizzare incantesimi**\n\nQuando il mago completa un riposo breve, può studiare il proprio libro degli incantesimi e sostituire uno degli incantesimi da mago preparati di 1º livello o superiore con un altro di 1º livello o superiore dal libro.\n\n**Ampliare e sostituire un libro degli incantesimi**\n\nGli incantesimi che il mago aggiunge al proprio libro sono un riflesso degli studi magici che conduce. Tuttavia, durante le sue avventure potrebbe trovarne degli altri da aggiungere al suo repertorio. Per esempio, il personaggio potrebbe scoprirne uno su una pergamena magica e copiarlo nel proprio libro.\n\n**Copiare un incantesimo nel libro.** Quando il personaggio trova un incantesimo da mago di 1º livello o superiore, può aggiungerlo al proprio libro degli incantesimi se è di un livello che ne consente la preparazione e se c'è abbastanza tempo per copiarlo. Per ogni livello dell'incantesimo, la trascrizione richiede 2 ore e costa 50 mo. Dopodiché, il mago può preparare l'incantesimo come tutti gli altri già presenti nel proprio libro.\n\n**Copiare il libro.** Il mago può copiare un incantesimo dal proprio libro in un altro. Questo procedimento è simile alla copia di un nuovo incantesimo nel suo libro, ma è più rapido, dal momento che sa già come lanciarlo. Infatti, dovrà impiegare solo 1 ora e spendere 10 mo per ogni livello dell'incantesimo copiato.\n\nSe il mago perde il suo libro degli incantesimi, può usare la stessa procedura per trascrivere gli incantesimi che ha preparato in un nuovo libro degli incantesimi. Tuttavia, per completarlo dovrà trovarne di nuovi. Ecco perché molti maghi conservano sempre una copia di sicurezza del proprio libro degli incantesimi.\n\n**Livello 18: Maestria negli incantesimi**\n\nIl mago raggiunge una tale padronanza nell'uso di certi incantesimi da poterli lanciare a volontà. Dal suo libro degli incantesimi, sceglie un incantesimo di 1º livello e uno di 2º livello con il tempo di lancio di un'azione. Tali incantesimi sono sempre considerati come preparati. Inoltre, il mago può lanciarli al loro livello più basso senza spendere slot incantesimo. Per lanciarli a un livello superiore, deve invece spendere uno slot incantesimo.\n\nOgni volta che il mago completa un riposo lungo, può studiare il proprio libro e sostituire uno di quegli incantesimi con un altro pertinente dello stesso livello (preso dal libro).\n\n**Livello 19: Dono epico**\n\nIl personaggio ottiene un Dono epico (vedi \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. È consigliato il Dono del richiamo degli incantesimi.\n\n**Livello 20: Incantesimi personali**\n\nIl mago sceglie due incantesimi di 3º livello contenuti nel suo libro degli incantesimi come suoi incantesimi personali. Tali incantesimi sono sempre considerati come preparati. Inoltre, il mago può lanciarli una volta ciascuno al 3º livello senza spendere slot incantesimo. Quando lo fa, non può lanciarli di nuovo in questo modo finché non completa un riposo breve o lungo. Per lanciarli a un livello superiore, deve invece spendere uno slot incantesimo.",
@@ -3677,7 +3930,23 @@
     "WPN002",
     "OBJ092",
     "OBJ035",
-    "CLS007"
+    "CLS007",
+    "CAN017",
+    "CAN022",
+    "OBJ025",
+    "REG022",
+    "REG069",
+    "REG127",
+    "REG130",
+    "SPL005",
+    "SPL009",
+    "SPL018",
+    "SPL030",
+    "SPL038",
+    "TLN009",
+    "TLN031",
+    "CAN014",
+    "SPL058"
    ]
   },
   {
@@ -3686,7 +3955,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 4,
    "name": {
     "it": "Monaco",
     "en": "Monk"
@@ -4077,6 +4346,24 @@
        30
       ]
      }
+    ],
+    "standardArray": {
+     "AST001": 12,
+     "AST002": 15,
+     "AST003": 13,
+     "AST004": 10,
+     "AST005": 14,
+     "AST006": 8
+    },
+    "grants": [
+     {
+      "feature": "unarmoredDefense",
+      "level": 1,
+      "unarmoredDefense": {
+       "ability": "AST005",
+       "shield": false
+      }
+     }
     ]
    },
    "text": {
@@ -4095,7 +4382,21 @@
     "ABL005",
     "WPN005",
     "WPN008",
-    "OBJ031"
+    "OBJ031",
+    "CND002",
+    "CND005",
+    "CND006",
+    "CND007",
+    "CND013",
+    "CND014",
+    "REG003",
+    "REG022",
+    "REG085",
+    "REG086",
+    "REG113",
+    "TLN009",
+    "TLN034",
+    "REG148"
    ]
   },
   {
@@ -4104,7 +4405,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 5,
    "name": {
     "it": "Paladino",
     "en": "Paladin"
@@ -4596,7 +4897,21 @@
        }
       ]
      }
-    ]
+    ],
+    "standardArray": {
+     "AST001": 15,
+     "AST002": 10,
+     "AST003": 13,
+     "AST004": 8,
+     "AST005": 12,
+     "AST006": 14
+    },
+    "recommended": {
+     "prepared": [
+      "SPL023",
+      "SPL045"
+     ]
+    }
    },
    "text": {
     "it": "Diventare un paladino...\n\n**Come personaggio di 1º livello**\n\n• Ottiene tutti i tratti nella tabella Tratti del paladino.\n\n• Ottiene i privilegi di 1º livello da paladino, elencati nella tabella Privilegi del paladino.\n\n**Come personaggio multiclasse**\n\n• Ottiene i seguenti tratti dalla tabella Tratti del paladino: Dado Vita, competenza nelle armi da guerra, nelle armature leggere, medie e negli scudi.\n\n• Ottiene i privilegi di 1º livello da paladino, elencati nella tabella Privilegi del paladino. Per determinare il numero di slot incantesimo disponibili, vedi le regole multiclasse nel capitolo \"Creazione del personaggio\".\n\nIl paladino ottiene i seguenti privilegi di classe quando raggiunge i livelli specificati. Tali privilegi sono elencati nella tabella Privilegi del paladino.\n\n**Livello 1: Imposizione delle mani**\n\nIl tocco benedetto di un paladino è in grado di guarire le ferite. Un paladino possiede una riserva di poteri curativi che si ricostituisce quando completa un riposo lungo. Questa gli consente di ripristinare un numero totale di punti ferita pari a cinque volte il proprio livello da paladino.\n\nCome azione bonus, il paladino può toccare una creatura (anche se stesso) e attingere al potere della sua riserva per ripristinare un certo numero di punti ferita in quella creatura, fino all'ammontare massimo in essa disponibile.\n\nInoltre, può consumare 5 punti ferita della riserva per curare l'avvelenamento. In questo caso, i punti ferita impiegati non vanno a ripristinare quelli della creatura interessata.\n\n**Livello 1: Incantesimi**\n\nIl paladino impara a lanciare incantesimi attraverso la preghiera e la meditazione. Consulta il capitolo \"Incantesimi\" per le regole relative al lancio degli incantesimi. Le informazioni sottostanti spiegano come applicare tali regole agli incantesimi da paladino, elencati nella relativa lista degli incantesimi più avanti nella descrizione della classe.\n\n**Slot incantesimo.** La tabella Privilegi del paladino mostra gli slot incantesimo disponibili per i propri incantesimi di 1º livello o superiore. Tutti gli slot incantesimo consumati vengono ripristinati una volta completato un riposo lungo.\n\nIncantesimi preparati di 1º livello o superiore. Con questo privilegio, il personaggio prepara una lista di incantesimi di 1º livello o superiore che può lanciare. Per iniziare, sceglie due incantesimi da paladino di 1º livello. Sono consigliati eroismo e punizione incandescente.\n\nIl numero di incantesimi nella lista aumenta man mano che il personaggio ottiene livelli da paladino, come mostrato nella colonna Incantesimi preparati della tabella Privilegi del paladino. Ogni volta che il numero cresce, il paladino deve scegliere altri incantesimi finché il numero sulla lista non combacia con quello mostrato nella tabella Privilegi del paladino. Gli incantesimi scelti devono essere di un livello di cui possiede degli slot incantesimo. Per esempio, nel caso di un paladino di 5º livello, la sua lista di incantesimi preparati può includere sei incantesimi da paladino di 1º e 2º livello in qualsiasi combinazione.\n\nSe un altro privilegio del paladino gli fornisce incantesimi che sono sempre preparati, questi non contano ai fini del numero di incantesimi preparabili con questo privilegio. Tuttavia, valgono comunque come incantesimi da paladino.\n\n**Cambiare gli incantesimi preparati.** Quando completa un riposo lungo, il paladino può sostituire un incantesimo sulla propria lista con un altro incantesimo di cui possiede degli slot.\n\n**Caratteristica da incantatore.** Carisma è la caratteristica da incantatore per gli incantesimi da paladino.\n\n**Focus da incantatore.** Il paladino può usare un simbolo sacro come focus da incantatore per i suoi incantesimi da paladino.\n\n**Livello 1: Padronanza d'armi**\n\nIl paladino è addestrato nell'uso delle armi, e per questo può avvalersi della proprietà di padronanza per due tipi di armi a sua scelta in cui ha competenza, come le spade lunghe e i giavellotti.\n\nOgni volta che completa un riposo lungo, può cambiare il tipo di arma utilizzato. Per esempio, è possibile passare alle proprietà di padronanza per alabarde e mazzafrusti.\n\n**Livello 2: Stile di combattimento**\n\nIl paladino ottiene un talento Stile di combattimento a sua scelta (vedi capitolo \"Talenti\" per i talenti). Tuttavia, invece di sceglierne uno tra quelli proposti, è possibile avvalersi dell'opzione sottostante.\n\n**Guerriero benedetto.** Il paladino impara due trucchetti da chierico a scelta (consulta la sezione della classe del chierico per una lista dei suoi incantesimi). Sono consigliati guida e fiamma sacra. I trucchetti scelti valgono come incantesimi da paladino e la caratteristica da incantatore per usarli è Carisma. Ogni volta che il personaggio ottiene un livello da paladino, puoi sostituire uno dei trucchetti con un altro trucchetto da chierico.\n\n**Livello 2: Punizione del paladino**\n\nL'incantesimo punizione divina è sempre considerato preparato. Inoltre, il paladino può lanciarlo senza consumare alcuno slot incantesimo, ma deve completare un riposo lungo prima di poterlo lanciare nuovamente in questo modo.\n\n**Giuramenti infranti**\n\nUn paladino si sforza sempre di mantenere una condotta impeccabile, ma anche il più virtuoso può fallire, violando il proprio giuramento.\n\nUn paladino che ha infranto il suo giuramento solitamente va in cerca di redenzione, trascorrendo un'intera notte in preghiera o facendo un digiuno. Dopo un rito di perdono, viene di nuovo considerato senza macchia.\n\nSe invece il personaggio viola il giuramento senza pentirsene, parlane con il GM. Forse dovresti scegliere una sottoclasse più adatta o persino abbandonare la classe del paladino in favore di un'altra.\n\n**Livello 3: Incanalare divinità**\n\nIl paladino può incanalare l'energia divina direttamente dai Piani Esterni, usandola per alimentare effetti magici. Inizia con uno di questi effetti: Percezione del Divino, descritto di seguito. Gli altri privilegi del paladino gli conferiscono ulteriori effetti di Incanalare Divinità. Ogni volta che il personaggio usa Incanalare Divinità di questa classe, è possibile scegliere l'effetto desiderato della classe.\n\nIl paladino può usare Incanalare divinità due volte. Per quanto riguarda gli utilizzi consumati, ne recupera uno dopo aver completato un riposo breve e li recupera tutti dopo un riposo lungo. Ottiene un uso aggiuntivo una volta raggiunto il livello 11.\n\nSe un effetto di Incanalare divinità richiede un tiro salvezza, la CD equivale alla CD del tiro salvezza sull'incantesimo del privilegio Incantesimi di questa classe.\n\n**Percezione del divino.** Come azione bonus, il paladino può amplificare i propri sensi per individuare celestiali, immondi e non morti. Per i prossimi 10 minuti o finché non è incapacitato, conosce la posizione di ogni creatura summenzionata in un raggio di 18 metri da sé e può distinguerne la tipologia. Entro lo stesso raggio, il paladino individua anche la presenza di qualsiasi luogo o oggetto sacro o sacrilego, con gli stessi effetti dell'incantesimo santificare.\n\n**Livello 3: Sottoclasse del paladino**\n\nIl personaggio ottiene una sottoclasse del paladino a scelta. La descrizione della sottoclasse Giuramento di Devozione segue quella di questa classe. Una sottoclasse è una specializzazione che conferisce dei privilegi a determinati livelli da paladino. Per il resto della sua carriera, il personaggio ottiene tutti i privilegi della sottoclasse pari al suo livello da paladino attuale o a quelli inferiori.\n\n**Livello 4: Aumento dei punteggi di caratteristica**\n\nIl personaggio ottiene l'aumento dei punteggi di caratteristica (vedi capitolo \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. Questo privilegio si ottiene nuovamente all'8º, al 12º e al 16º livello da paladino.\n\n**Livello 5: Attacco extra**\n\nQuando effettua l'azione di Attacco nel proprio turno, il paladino può attaccare due volte anziché una.\n\n**Livello 5: Fido destriero**\n\nIl paladino può richiedere l'aiuto di una cavalcatura ultraterrena e l'incantesimo trova cavalcatura è sempre considerato preparato.\n\nPuò lanciarlo una volta senza consumare uno slot incantesimo e ne recupera l'utilizzo dopo aver completato un riposo lungo.\n\n**Livello 6: Aura di protezione**\n\nIl paladino sprigiona un'aura protettiva invisibile in una emanazione di 3 metri che ha origine da sé. L'aura diventa inattiva quando è incapacitato.\n\nL'aura conferisce al personaggio e ai suoi alleati un bonus ai tiri salvezza pari al suo modificatore di Carisma (fino a un bonus minimo di +1).\n\nSe è presente un altro paladino, le creature possono usufruire di una sola Aura di protezione per volta: spetta alla creatura interessata scegliere quale.\n\n**Livello 9: Abiurare nemici**\n\nCome azione di Magia, il paladino può consumare uno degli usi di Incanalare divinità per sopraffare gli avversari. Dopo aver estratto il suo simbolo sacro o l'arma, può prendere di mira un numero di creature corrispondente al proprio modificatore di Carisma (minimo una creatura) che egli può vedere in un raggio di 18 metri da sé. Ogni bersaglio deve superare un tiro salvezza su Saggezza, altrimenti sarà spaventato per 1 minuto o finché non subirà dei danni. Mentre è in questa condizione, nel proprio turno può svolgere solo una delle seguenti azioni: muoversi, effettuare un'azione o un'azione bonus.\n\n**Livello 10: Aura di coraggio**\n\nIl paladino e i suoi alleati sono immuni alla paura finché si trovano all'interno dell'Aura di protezione. Se un alleato spaventato entra nel suo raggio ­d'influenza, non subirà più l'effetto della paura finché sarà al suo interno.\n\n**Livello 11: Colpi radiosi**\n\nI colpi del paladino ora possiedono poteri soprannaturali. Quando colpisce un bersaglio con un tiro per colpire utilizzando un'arma da mischia o un colpo senz'armi, questo subisce 1d8 danni radiosi aggiuntivi.\n\n**Livello 14: Tocco rigenerante**\n\nQuando il paladino usa Imposizione delle mani su una creatura, può anche liberarla da una delle seguenti condizioni: accecato, affascinato, assordato, paralizzato, spaventato o stordito. Per farlo, è necessario attingere a 5 punti ferita della riserva curativa di Imposizione delle mani per ognuna delle condizioni rimosse. Tuttavia, i punti consumati non ripristinano i punti ferita della creatura.\n\n**Livello 18: Ampliamento dell'aura**\n\nL'Aura di protezione del paladino è ora un'emanazione di 9 metri.\n\n**Livello 19: Dono epico**\n\nIl personaggio ottiene un Dono epico (vedi \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. È consigliato il Dono della vista pura.",
@@ -4619,7 +4934,29 @@
     "OBJ082",
     "OBJ083",
     "OBJ084",
-    "OBJ033"
+    "OBJ033",
+    "CAN008",
+    "CND001",
+    "CND002",
+    "CND004",
+    "CND005",
+    "CND006",
+    "CND008",
+    "CND009",
+    "CND013",
+    "CND014",
+    "REG022",
+    "REG045",
+    "REG057",
+    "REG127",
+    "SPL023",
+    "SPL044",
+    "SPL045",
+    "SPL122",
+    "SPL260",
+    "TLN009",
+    "TLN038",
+    "REG146"
    ]
   },
   {
@@ -4628,7 +4965,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 5,
    "name": {
     "it": "Ranger",
     "en": "Ranger"
@@ -5149,6 +5486,29 @@
       "pick": "expertise",
       "options": []
      }
+    ],
+    "standardArray": {
+     "AST001": 12,
+     "AST002": 15,
+     "AST003": 13,
+     "AST004": 8,
+     "AST005": 14,
+     "AST006": 10
+    },
+    "recommended": {
+     "prepared": [
+      "SPL017",
+      "SPL012"
+     ]
+    },
+    "grants": [
+     {
+      "feature": "favoredEnemy",
+      "level": 1,
+      "spells": [
+       "SPL036"
+      ]
+     }
     ]
    },
    "text": {
@@ -5174,7 +5534,22 @@
     "OBJ058",
     "OBJ036",
     "OBJ046",
-    "OBJ031"
+    "OBJ031",
+    "CAN015",
+    "CND007",
+    "CND008",
+    "REG022",
+    "REG045",
+    "REG109",
+    "REG127",
+    "REG130",
+    "SPL012",
+    "SPL017",
+    "SPL036",
+    "SPL090",
+    "TLN009",
+    "TLN032",
+    "REG146"
    ]
   },
   {
@@ -5183,7 +5558,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 4,
    "name": {
     "it": "Stregone",
     "en": "Sorcerer"
@@ -5776,7 +6151,27 @@
        }
       ]
      }
-    ]
+    ],
+    "standardArray": {
+     "AST001": 10,
+     "AST002": 13,
+     "AST003": 14,
+     "AST004": 8,
+     "AST005": 12,
+     "AST006": 15
+    },
+    "recommended": {
+     "cantrips": [
+      "CAN014",
+      "CAN020",
+      "CAN032",
+      "CAN031"
+     ],
+     "prepared": [
+      "SPL035",
+      "SPL030"
+     ]
+    }
    },
    "text": {
     "it": "Diventare uno stregone...\n\n**Come personaggio di 1º livello**\n\n• Ottiene tutti i tratti nella tabella Tratti dello stregone.\n\n• Ottiene i privilegi di 1º livello da stregone, elencati nella tabella Privilegi dello stregone.\n\n**Come personaggio multiclasse**\n\n• Ottiene il Dado Vita dalla tabella Tratti dello stregone.\n\n• Ottiene i privilegi di 1º livello da stregone, elencati nella tabella Privilegi dello stregone. Per determinare il numero di slot incantesimo disponibili, vedi le regole multiclasse nel capitolo \"Creazione del personaggio\".\n\nLo stregone ottiene i seguenti privilegi di classe quando raggiunge i livelli specificati. Tali privilegi sono elencati nella tabella Privilegi dello stregone.\n\n**Livello 1: Incantesimi**\n\nAttingendo alla propria magia innata, lo stregone è in grado di lanciare incantesimi. Consulta il capitolo \"Incantesimi\" per le regole relative al lancio degli incantesimi. Le informazioni sottostanti spiegano come applicare tali regole agli incantesimi da stregone, elencati nella relativa lista degli incantesimi più avanti nella descrizione della classe.\n\n**Trucchetti.** Il personaggio conosce quattro trucchetti da stregone a scelta. Sono consigliati luce, prestidigitazione, stretta folgorante e stregoneria esplosiva. Ogni volta che il personaggio ottiene un livello da stregone, può sostituire uno dei trucchetti di questo privilegio con un altro trucchetto a scelta.\n\nDopo aver raggiunto il 4º e il 10º livello da stregone, il personaggio apprende un altro trucchetto a scelta, come mostrato nella colonna Trucchetti della tabella Privilegi dello stregone.\n\n**Slot incantesimo.** La tabella Privilegi dello stregone mostra gli slot incantesimo disponibili per i propri incantesimi di 1º livello o superiore. Tutti gli slot incantesimo consumati vengono ripristinati una volta completato un riposo lungo.\n\nIncantesimi preparati di 1º livello o superiore. Con questo privilegio, il personaggio prepara una lista di incantesimi di 1º livello o superiore che può lanciare. Per iniziare, sceglie due incantesimi da stregone di 1º livello. Sono consigliati mani brucianti e individuazione del magico.\n\nIl numero di incantesimi nella lista aumenta man mano che il personaggio ottiene livelli da stregone, come mostrato nella colonna Incantesimi preparati della tabella Privilegi dello stregone. Ogni volta che il numero cresce, lo stregone deve scegliere altri incantesimi finché il numero sulla lista non combacia con quello mostrato nella tabella Privilegi dello stregone. Gli incantesimi scelti devono essere di un livello di cui possiede degli slot incantesimo. Per esempio, nel caso di uno stregone di 3º livello, la sua lista di incantesimi preparati può includere sei incantesimi da stregone di 1º e 2º livello in qualsiasi combinazione.\n\nSe un altro privilegio dello stregone gli fornisce incantesimi che sono sempre preparati, questi non contano ai fini del numero di incantesimi preparabili con questo privilegio. Tuttavia, valgono comunque come incantesimi da stregone.\n\n**Cambiare gli incantesimi preparati.** Quando completa un riposo lungo, lo stregone può sostituire un incantesimo sulla propria lista con un altro incantesimo da stregone di cui possiede degli slot.\n\n**Caratteristica da incantatore.** Carisma è la caratteristica da incantatore per gli incantesimi da stregone.\n\n**Focus da incantatore.** Uno stregone può usare un focus arcano come focus da incantatore per i suoi incantesimi da stregone.\n\n**Livello 1: Stregoneria innata**\n\nLo stregone è stato segnato in maniera indelebile da un evento del suo passato, che gli ha conferito un potere magico dormiente. Come azione bonus, può scatenarlo per 1 minuto e ottenere i seguenti benefici per la sua durata:\n\n• La CD del tiro salvezza sull'incantesimo degli incantesimi da stregone aumenta di 1.\n\n• Lo stregone ha vantaggio ai tiri per colpire degli incantesimi lanciati.\n\nIl personaggio può utilizzare questo privilegio per due volte e recuperare tutti gli utilizzi spesi quando completa un riposo lungo.\n\n**Livello 2: Fonte di magia**\n\nLo stregone può attingere alla fonte del potere magico dentro di sé. Essa è rappresentata dai punti stregoneria, che gli consentono di creare una vasta gamma di effetti magici.\n\nUno stregone parte con 2 punti stregoneria e ne ottiene altri ai livelli superiori, come indicato nella colonna Punti stregoneria nella tabella Privilegi dello stregone. Non può avere un numero di punti stregoneria superiore al numero indicato nella tabella per il suo livello. Il personaggio recupera tutti i punti stregoneria spesi quando completa un riposo lungo.\n\nÈ possibile sfruttare i punti stregoneria per alimentare le opzioni sottostanti, oltre che altri privilegi che ne fanno uso come Metamagia.\n\n**Convertire gli slot incantesimo in punti stregoneria.** Lo stregone può consumare uno slot incantesimo per ottenere un numero di punti stregoneria pari al livello dello slot (nessuna azione richiesta).\n\n**Creare slot incantesimo.** Come azione bonus, lo stregone può trasformare i punti stregoneria non spesi in uno slot incantesimo. La tabella Creazione degli slot incantesimo indica il costo di creazione di uno slot di un determinato livello, oltre che il livello da stregone minimo necessario per creare uno slot. Non è possibile creare slot incantesimo di livello superiore al 5º.\n\nOgni slot incantesimo creato tramite questo privilegio svanisce quando lo stregone completa un riposo lungo.\n\n**Creazione degli slot incantesimo**\n\n| **Livello slot incantesimo** | **Costo punti stregoneria** | **Liv. stregone minimo** |\n| --- | --- | --- |\n| 1 | 2 | 2 |\n| 2 | 3 | 3 |\n| 3 | 5 | 5 |\n| 4 | 6 | 7 |\n| 5 | 7 | 9 |\n\n**Livello 2: Metamagia**\n\nPoiché la magia è un'abilità innata dello stregone, quest'ultimo può alterare i suoi incantesimi secondo necessità, per questo ottiene due opzioni di Metamagia dalla sezione Opzioni di metamagia, che si trova più avanti nella descrizione della classe. Le opzioni selezionate possono essere utilizzate per modificare temporaneamente gli incantesimi lanciati. Per fare uso di un'opzione, è necessario consumare il costo corrispondente in punti stregoneria.\n\nLo stregone può usare soltanto un'opzione di Metamagia su un incantesimo quando lo lancia, a meno che non sia specificato diversamente.\n\nOgni volta che il personaggio ottiene un livello da stregone, è possibile sostituire una delle opzioni di Metamagia con una che ancora non conosce. Lo stregone ottiene due ulteriori opzioni al 10º livello e altre due al 17º livello.\n\n**Livello 3: Sottoclasse dello stregone**\n\nIl personaggio ottiene una sottoclasse dello stregone a scelta. La descrizione della sottoclasse Stregoneria draconica segue quella di questa classe. Una sottoclasse è una specializzazione che conferisce dei privilegi a determinati livelli da stregone. Per il resto della sua carriera, il personaggio ottiene tutti i privilegi della sottoclasse pari al suo livello da stregone attuale o a quelli inferiori.\n\n**Livello 4: Aumento dei punteggi di caratteristica**\n\nIl personaggio ottiene l'aumento dei punteggi di caratteristica (vedi capitolo \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. Questo privilegio si ottiene nuovamente all'8º, al 12º e al 16º livello da stregone.\n\n**Livello 5: Ripristino stregonesco**\n\nQuando lo stregone completa un riposo breve, può recuperare i punti stregoneria consumati, ma non più di un numero pari a metà del proprio livello da stregone (arrotondato per difetto). Dopo aver usato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo.\n\n**Livello 7: Stregoneria incarnata**\n\nSe ha consumato tutti i suoi utilizzi di Stregoneria innata, come azione bonus può spendere 2 punti stregoneria per attivarla.\n\nInoltre, mentre il privilegio Stregoneria innata è attivo, lo stregone può usare fino a due delle sue opzioni di Metamagia su ogni incantesimo lanciato.\n\n**Livello 19: Dono epico**\n\nIl personaggio ottiene un Dono epico (vedi \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. È consigliato il Dono del viaggio dimensionale.\n\n**Livello 20: Apoteosi arcana**\n\nQuando il privilegio Stregoneria innata è attivo, lo stregone può usare un'opzione di Metamagia a ogni turno senza dover consumare punti stregoneria.\n\n**Opzioni di metamagia**\n\nPer il privilegio di Metamagia dello stregone sono disponibili le seguenti opzioni, elencate in ordine alfabetico.\n\n**Incantesimo celato**\n\n**Costo: 1 punto stregoneria**\n\nQuando lo stregone lancia un incantesimo, può spendere 1 punto stregoneria per farlo senza utilizzare componenti verbali, somatiche o materiali, fatta eccezione per le componenti materiali consumate dall'incantesimo o il cui costo è specificato nella sua descrizione.\n\n**Incantesimo distante**\n\n**Costo: 1 punto stregoneria**\n\nQuando lo stregone lancia un incantesimo che ha una gittata pari o superiore a 1,5 metri, può spendere 1 punto stregoneria per raddoppiarla. Se invece lancia un incantesimo che ha una gittata a contatto, può spendere 1 punto stregoneria per aumentarla a 9 metri.\n\n**Incantesimo esteso**\n\n**Costo: 1 punto stregoneria**\n\nQuando lo stregone lancia un incantesimo di durata pari o superiore a 1 minuto, può spendere 1 punto stregoneria per raddoppiarla fino a un massimo di 24 ore.\n\nSe l'incantesimo interessato richiede concentrazione, il personaggio dispone di vantaggio a ogni tiro salvezza effettuato per mantenere la concentrazione.\n\n**Incantesimo intensificato**\n\n**Costo: 2 punti stregoneria**\n\nQuando lo stregone lancia un incantesimo che obbliga una creatura a effettuare un tiro salvezza, può spendere 2 punti stregoneria per infliggere svantaggio a un bersaglio dell'incantesimo sui tiri salvezza contro di esso.\n\n**Incantesimo mirato**\n\n**Costo: 1 punto stregoneria**\n\nSe lo stregone effettua un tiro per colpire per un incantesimo e fallisce, può spendere 1 punto stregoneria per tirare nuovamente il d20 e deve usare il nuovo risultato.\n\nLo stregone può utilizzare Incantesimo mirato anche se ha già utilizzato un'opzione diversa di Metamagia durante il lancio dell'incantesimo.\n\n**Incantesimo potenziato**\n\n**Costo: 1 punto stregoneria**\n\nQuando lo stregone tira per i danni di un incantesimo, può spendere 1 punto stregoneria per ripetere il tiro di un numero massimo di dadi pari al suo modificatore di Carisma (minimo di uno), e deve usare i nuovi risultati.\n\nLo stregone può utilizzare Incantesimo potenziato anche se ha già utilizzato un'opzione diversa di Metamagia durante il lancio dell'incantesimo.\n\n**Incantesimo preciso**\n\n**Costo: 1 punto stregoneria**\n\nQuando lo stregone lancia un incantesimo che obbliga altre creature a effettuare un tiro salvezza, può proteggere alcune di esse dalla piena forza dell'incantesimo. Per farlo, spende 1 punto stregoneria e sceglie un numero massimo di creature pari al suo modificatore di Carisma (minimo una creatura). Le creature scelte superano automaticamente i loro tiri salvezza contro l'incantesimo e non subiscono alcun danno se normalmente subirebbero la metà dei danni in caso di tiro salvezza superato.\n\n**Incantesimo raddoppiato**\n\n**Costo: 1 punto stregoneria**\n\nQuando lo stregone produce un incantesimo lanciabile consumando uno slot di livello superiore per colpire un bersaglio aggiuntivo, come charme su persone, può spendere 1 punto stregoneria per aumentarne il livello effettivo di 1.\n\n**Incantesimo rapido**\n\n**Costo: 2 punti stregoneria**\n\nQuando lo stregone lancia un incantesimo che ha un tempo di lancio di 1 azione, può spendere 2 punti stregoneria per cambiarlo a 1 azione bonus per quel lancio. Non è possibile eseguire questa modifica se il personaggio ha già lanciato un incantesimo di 1º livello o superiore nel turno attuale, così come non si può lanciare un incantesimo di 1º livello o superiore in questo turno dopo aver modificato l'incantesimo come indicato sopra.\n\n**Incantesimo trasmutato**\n\n**Costo: 1 punto stregoneria**\n\nQuando lo stregone lancia un incantesimo che infligge un tipo di danno presente nella lista seguente, può spendere 1 punto stregoneria per cambiare il tipo di danno in un altro della lista: acido, freddo, fulmine, fuoco, tuono, veleno.",
@@ -5794,7 +6189,19 @@
     "WPN005",
     "WPN008",
     "OBJ041",
-    "OBJ029"
+    "OBJ029",
+    "CAN020",
+    "CAN031",
+    "CAN032",
+    "REG022",
+    "REG057",
+    "REG127",
+    "SPL011",
+    "SPL030",
+    "SPL035",
+    "TLN009",
+    "TLN032",
+    "CAN014"
    ]
   },
   {
@@ -5803,7 +6210,7 @@
    "type": "class",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 4,
    "name": {
     "it": "Warlock",
     "en": "Warlock"
@@ -6369,6 +6776,11 @@
         "name": {
          "it": "Patto della catena",
          "en": "Pact of the Chain"
+        },
+        "grants": {
+         "spells": [
+          "SPL062"
+         ]
         }
        },
        {
@@ -6376,6 +6788,16 @@
         "name": {
          "it": "Patto del tomo",
          "en": "Pact of the Tome"
+        },
+        "grants": {
+         "cantrips": {
+          "count": 3
+         },
+         "spellPicks": {
+          "count": 2,
+          "level": 1,
+          "ritual": true
+         }
         }
        },
        {
@@ -6481,7 +6903,25 @@
       "spellLevel": 9,
       "options": []
      }
-    ]
+    ],
+    "standardArray": {
+     "AST001": 8,
+     "AST002": 14,
+     "AST003": 13,
+     "AST004": 12,
+     "AST005": 10,
+     "AST006": 15
+    },
+    "recommended": {
+     "cantrips": [
+      "CAN006",
+      "CAN020"
+     ],
+     "prepared": [
+      "SPL011",
+      "SPL059"
+     ]
+    }
    },
    "text": {
     "it": "Diventare un warlock...\n\n**Come personaggio di 1º livello**\n\n• Ottiene tutte le caratteristiche nella tabella Tratti del warlock.\n\n• Ottiene i privilegi di 1º livello da warlock, elencati nella tabella Privilegi del warlock.\n\n**Come personaggio multiclasse**\n\n• Ottiene i seguenti tratti dalla tabella Tratti del warlock: Dado Vita e competenza nelle armature leggere.\n\n• Ottiene i privilegi di 1º livello da warlock, elencati nella tabella Privilegi del warlock. Per determinare il numero di slot incantesimo disponibili, vedi le regole multiclasse nel capitolo \"Creazione del personaggio\".\n\nIl warlock ottiene i seguenti privilegi di classe quando raggiunge i livelli specificati. Tali privilegi sono elencati nella tabella Privilegi del warlock.\n\n**Livello 1: Suppliche occulte**\n\nIl warlock ha scoperto le Suppliche occulte, ovvero frammenti di conoscenze proibite che gli conferiscono persistenti doti magiche o altre verità nascoste, tra cui la capacità di effettuare una supplica a scelta, come il Patto del Tomo. Per ulteriori dettagli sulle suppliche, consulta la sezione Opzioni di suppliche occulte dopo la descrizione di questa classe.\n\n**Prerequisiti.** Se una supplica ha un prerequisito, questo deve essere soddisfatto affinché venga appresa con successo. Per esempio, se la supplica richiede un warlock di 5º livello o superiore, è possibile farne uso solo una volta raggiunto il livello indicato.\n\n**Sostituire e ottenere suppliche.** Ogni volta che il personaggio ottiene un livello da warlock, può sostituire una delle sue suppliche con un'altra di cui possiede i prerequisiti. Non è possibile sostituire una supplica che sia un prerequisito per un'altra supplica già in possesso del personaggio.\n\nQuando il warlock raggiunge livelli superiori, ottiene ulteriori suppliche a scelta, come indicato nella colonna Suppliche nella tabella Privilegi del warlock.\n\nNon è possibile scegliere una supplica più di una volta, salvo diversamente indicato.\n\n**Livello 1: Magia del patto**\n\nAttraverso una cerimonia occulta, il warlock ha stretto un patto con un'entità misteriosa al fine di ottenere dei poteri magici. Nonostante sia poco più di una voce nelle tenebre dall'identità sconosciuta, il suo dono è alquanto concreto: la capacità di lanciare incantesimi. Consulta il capitolo \"Incantesimi\" per le regole relative al lancio degli incantesimi. Le informazioni sottostanti spiegano come applicare tali regole agli incantesimi da warlock, elencati nella relativa lista degli incantesimi più avanti nella descrizione della classe.\n\n**Trucchetti.** Il warlock conosce due trucchetti a scelta. Sono consigliati deflagrazione occulta e prestidigitazione. Ogni volta che il personaggio ottiene un livello da warlock, può sostituire uno dei trucchetti di questo privilegio con un altro trucchetto a scelta.\n\nDopo aver raggiunto il 4º e il 10º livello da warlock, il personaggio apprende un altro trucchetto a scelta, come mostrato nella colonna Trucchetti della tabella Privilegi del warlock.\n\n**Slot incantesimo.** La tabella Privilegi del warlock mostra quanti slot incantesimo sono a disposizione del personaggio per lanciare incantesimi da warlock dal 1º al 5º livello. La tabella mostra anche il livello di tali slot (tutti dello stesso livello). Il warlock recupera tutti gli slot incantesimo della Magia del patto spesi quando completa un riposo breve o lungo.\n\nPer esempio, se il warlock è di 5º livello, possiede due slot incantesimo di 3º livello. Per lanciare l'incantesimo di 1º livello charme su persone, deve consumare uno di questi slot e lanciarlo come un incantesimo di 3º livello.\n\nIncantesimi preparati di 1º livello o superiore. Con questo privilegio, il personaggio prepara una lista di incantesimi di 1º livello o superiore che può lanciare. Per iniziare, sceglie due incantesimi da warlock di 1º livello. Sono consigliati charme su persone e sortilegio.\n\nIl numero di incantesimi nella lista aumenta man mano che il personaggio ottiene livelli da warlock, come mostrato nella colonna Incantesimi preparati della tabella Privilegi del warlock. Ogni volta che il numero cresce, il warlock deve scegliere altri incantesimi finché il numero sulla lista non combacia con quello mostrato nella tabella Privilegi del warlock. Ognuno di questi incantesimi deve appartenere a un livello pari o inferiore al livello dello slot relativo al livello attuale del personaggio e indicato nella sua tabella. Per esempio, quando il warlock raggiunge il 6º livello, ottiene un nuovo incantesimo di un livello dal 1º al 3º.\n\nSe un altro privilegio del warlock gli fornisce incantesimi che sono sempre preparati, questi non contano ai fini del numero di incantesimi preparabili con questo privilegio. Tuttavia, valgono comunque come incantesimi da warlock.\n\n**Cambiare gli incantesimi preparati.** Ogni volta che il personaggio ottiene un livello da warlock, può sostituire un incantesimo della lista con un altro incantesimo da warlock di livello adeguato.\n\n**Caratteristica da incantatore.** La caratteristica da incantatore per gli incantesimi da warlock è il Carisma.\n\n**Focus da incantatore.** Un warlock può usare un focus arcano come focus da incantatore per i suoi incantesimi da warlock.\n\n**Livello 2: Scaltrezza magica**\n\nIl warlock può eseguire un rito esoterico per 1 minuto. Dopo che lo ha portato a termine, recupera gli slot incantesimo spesi di Magia del patto, ma non più di un numero pari a metà del loro massimo (arrotondando per eccesso). Dopo aver usato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo.\n\n**Livello 3: Sottoclasse del warlock**\n\nIl personaggio ottiene una sottoclasse del warlock a scelta. La descrizione della sottoclasse Patrono immondo segue quella di questa classe. Una sottoclasse è una specializzazione che conferisce dei privilegi a determinati livelli da warlock. Per il resto della sua carriera, il personaggio ottiene tutti i privilegi della sottoclasse pari al suo livello da warlock attuale o a quelli inferiori.\n\n**Livello 4: Aumento dei punteggi di caratteristica**\n\nIl personaggio ottiene l'aumento dei punteggi di caratteristica (vedi capitolo \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. Questo privilegio si ottiene nuovamente all'8º, al 12º e al 16º livello da warlock.\n\n**Livello 9: Contatta patrono**\n\nIn passato, il warlock contattava il proprio patrono attraverso degli intermediari. Invece, ora è in grado di farlo in maniera diretta e ha l'incantesimo contattare altri piani sempre preparato. Con questo privilegio, il warlock può lanciare l'incantesimo senza consumare uno slot, in modo da contattare il patrono. Inoltre, supera automaticamente il relativo tiro salvezza.\n\nDopo aver lanciato l'incantesimo in questo modo, non può farlo di nuovo prima di aver completato un riposo lungo.\n\n**Livello 11: Arcanum mistico**\n\nIl patrono del warlock gli rivela un segreto magico noto come arcanum. Tale arcanum è rappresentato da un incantesimo da warlock di 6º livello a scelta.\n\nIl warlock può lanciare l'arcanum una volta senza spendere alcuno slot incantesimo, ma deve completare un riposo lungo prima di poterlo lanciare nuovamente in questo modo.\n\nCome mostrato nella tabella Privilegi del warlock, il personaggio ottiene un altro incantesimo da warlock a scelta da lanciare in questo modo una volta raggiunti i livelli 13 (incantesimo di 7º livello), 15 (incantesimo di 8º livello) e 17 (incantesimo di 9º livello). Recupera tutti gli utilizzi del suo Arcanum mistico quando completa un riposo lungo.\n\nOgni volta che il personaggio ottiene un livello da warlock, è possibile sostituire uno degli incantesimi arcanum con un altro incantesimo da warlock dello stesso livello.\n\n**Livello 19: Dono epico**\n\nIl personaggio ottiene un Dono epico (vedi \"Talenti\") o un altro talento a scelta di cui possiede i prerequisiti. È consigliato il Dono del fato.\n\n**Livello 20: Maestro dell'occulto**\n\nQuando il warlock usa il suo privilegio Scaltrezza magica, recupera tutti gli slot incantesimo spesi di Magia del patto.\n\n**Opzioni di suppliche occulte**\n\nLe opzioni di Suppliche occulte sono elencate in ordine alfabetico.\n\n**Armatura delle ombre**\n\nIl warlock può lanciare armatura magica su se stesso senza spendere uno slot incantesimo.\n\n**Balzo ultraterreno**\n\n**Prerequisito: warlock di 2º livello o superiore**\n\nIl warlock può lanciare saltare su se stesso senza spendere uno slot incantesimo.\n\n**Conoscenze degli Antichi**\n\n**Prerequisito: warlock di 2º livello o superiore**\n\nUn'antica entità ha conferito dei frammenti di conoscenza al warlock, consentendogli di ottenere un talento della categoria Origini a scelta (vedi capitolo \"Talenti\").\n\n**Ripetibile.** Questa supplica è ottenibile più di una volta. A ogni utilizzo, è necessario selezionare un talento diverso della categoria Origini.\n\n**Deflagrazione agonizzante**\n\n**Prerequisito: warlock di 2º livello o superiore, un trucchetto da warlock che infligge danni**\n\nIl warlock sceglie uno dei suoi trucchetti che infligge danni e aggiunge il proprio modificatore di Carisma al tiro per i danni.\n\n**Ripetibile.** Questa supplica è ottenibile più di una volta. A ogni utilizzo, è necessario selezionare un trucchetto diverso che ne soddisfi i prerequisiti.\n\n**Deflagrazione respingente**\n\n**Prerequisito: warlock di 2º livello o superiore, un trucchetto da warlock che infligge danni con un tiro per colpire**\n\nIl warlock sceglie uno dei suoi trucchetti conosciuti che infligge danni e richiede un tiro per colpire. Quando colpisce una creatura di taglia Grande o inferiore con quel trucchetto, può spingerla via di un massimo di 3 metri lontano da sé.\n\n**Ripetibile.** Questa supplica è ottenibile più di una volta. A ogni utilizzo, è necessario selezionare un trucchetto diverso che ne soddisfi i prerequisiti.\n\n**Dono degli abissi**\n\n**Prerequisito: warlock di 5º livello o superiore**\n\nIl warlock può respirare sott'acqua e ottenere una velocità di nuoto pari alla sua velocità.\n\nInoltre, può lanciare respirare sott'acqua senza consumare uno slot incantesimo. Per riutilizzare tale abilità in questo modo è necessario completare un riposo lungo.\n\n**Dono del protettore**\n\n**Prerequisito: warlock di 9º livello o superiore, supplica del Patto del tomo**\n\nQuando il warlock evoca il Libro delle Ombre, al suo interno appare una nuova pagina. Con il suo permesso, una creatura può usare un'azione per scrivere il proprio nome su tale pagina, che può contenere tanti nomi quanto il modificatore di Carisma del warlock (minimo un nome).\n\nQuando una qualsiasi creatura il cui nome è sulla pagina si ritrova con 0 punti ferita, ma ancora in vita, questa passa magicamente a 1 punto ferita invece di 0. Una volta innescata la magia, ­nessun'altra creatura può trarne beneficio finché il warlock non completa un riposo lungo.\n\nCome azione di Magia, il warlock può cancellare magicamente un nome dalla pagina toccandolo.\n\n**Investitura del Signore delle Catene**\n\n**Prerequisito: Warlock di 5º livello o superiore, supplica del Patto della catena**\n\nQuando il warlock lancia trova famiglio, infonde il famiglio evocato con parte del proprio potere occulto, conferendo alla creatura i seguenti benefici.\n\n**Volo o nuoto.** Il famiglio ottiene una velocità di volo o una velocità di nuoto (a scelta del warlock) di 12 metri.\n\n**Attacco rapido.** Come azione bonus, il warlock può ordinare al famiglio di effettuare l'azione di Attacco.\n\n**Danni necrotici o radiosi.** Quando il famiglio infligge danni contundenti, perforanti o taglienti, è possibile trasformarli in danni necrotici o radiosi.\n\n**CD tiro salvezza dell'incantesimo del warlock.** Se il famiglio costringe una creatura a effettuare un tiro salvezza, questo usa la CD del tiro salvezza dell'incantesimo del warlock.\n\n**Resistenza.** Quando il famiglio subisce danni, il warlock può usare la sua reazione per conferirgli resistenza contro quel danno.\n\n**Lama assetata**\n\n**Prerequisito: warlock di 5º livello o superiore, supplica del Patto della lama**\n\nIl warlock ottiene il privilegio Attacco extra solo per l'arma del patto. Questo consente all'incantatore di attaccare due volte invece di una quando usa quell'arma ed effettua l'azione di Attacco nel proprio turno.\n\n**Lama divoratrice**\n\n**Prerequisito: warlock di 12º livello o superiore, supplica Lama assetata**\n\nL'Attacco extra della supplica Lama assetata consente di eseguire due attacchi aggiuntivi anziché uno.\n\n**Lancia occulta**\n\n**Prerequisito: warlock di 2º livello o superiore, un trucchetto da warlock che infligge danni**\n\nIl warlock sceglie uno dei suoi trucchetti che infligge danni e ha una gittata di 3 metri o superiore. Quando l'incantesimo viene lanciato, la sua gittata aumenta di 9 metri per ogni livello da warlock.\n\n**Ripetibile.** Questa supplica è ottenibile più di una volta. A ogni utilizzo, è necessario selezionare un trucchetto diverso che ne soddisfi i prerequisiti.\n\n**Maestro di mille forme**\n\n**Prerequisito: warlock di 5º livello o superiore**\n\nIl warlock può lanciare alterare se stesso senza spendere uno slot incantesimo.\n\n**Maschera dei molti volti**\n\n**Prerequisito: warlock di 2º livello o superiore**\n\nIl warlock può lanciare camuffare se stesso senza spendere uno slot incantesimo.\n\n**Mente occulta**\n\nIl warlock dispone di vantaggio ai tiri salvezza su Costituzione per mantenere la concentrazione.\n\n**Passo ascendente**\n\n**Prerequisito: warlock di 5º livello o superiore**\n\nIl warlock può lanciare levitazione su se stesso senza spendere uno slot incantesimo.\n\n**Patto della catena**\n\nIl warlock impara l'incantesimo trova famiglio e può lanciarlo come azione di Magia senza spendere uno slot incantesimo.\n\nQuando il warlock lancia l'incantesimo, può scegliere per il suo famiglio una delle forme normali o una di quelle speciali seguenti: imp, pseudodrago, quasit, scheletro, sfinge della meraviglia, spiritello o serpente velenoso (vedi l'appendice \"Mostri\" per la scheda delle statistiche del famiglio).\n\nInoltre, quando effettua l'azione di Attacco, il warlock può rinunciare a uno dei suoi attacchi per consentire al famiglio di effettuare un attacco individuale con la sua reazione.\n\n**Patto della lama**\n\nCome azione bonus, il warlock può evocare un'arma del patto nella propria mano: un'arma da mischia semplice o da guerra a scelta con cui ha un legame. In alternativa, può crearne uno con un'arma magica che tocca. Non è possibile stabilire un legame con un'arma magica con cui qualcun altro è in sintonia o già legata a un altro warlock. Fino al termine del legame, il personaggio ha competenza nell'arma e può usarla come focus da incantatore.\n\nOgni volta che attacca con l'arma con cui ha un legame, al posto di Forza o Destrezza il warlock può usare il suo modificatore di Carisma per i tiri per colpire e per i danni. Inoltre, può far sì che infligga danni necrotici, psichici, radiosi o normali (a seconda della tipologia dell'arma).\n\nIl legame termina una volta riutilizzato il privilegio come azione bonus, quando l'arma è a più di 1,5 metri da sé per più di un minuto o se il personaggio muore. Un'arma evocata sparisce all'interruzione del legame.\n\n**Patto del tomo**\n\nMettendo insieme dei brandelli di tenebra, il warlock è in grado di evocare un libro nelle proprie mani dopo aver completato un riposo breve o lungo. Questo Libro delle Ombre (di cui puoi scegliere l'aspetto) contiene magia occulta accessibile solo al warlock e conferisce i benefici sottostanti. Se questo privilegio viene usato per evocare un altro libro o se il warlock muore, il libro sparisce.\n\n**Trucchetti e rituali.** Quando il libro appare, il warlock sceglie tre trucchetti e due incantesimi di 1º livello con il descrittore rituale. Gli incantesimi possono provenire dalla relativa lista di qualunque classe e devono essere incantesimi che il personaggio non ha già preparato. Finché il libro rimarrà con il warlock, gli incantesimi scelti sono considerati come preparati e valgono come incantesimi da warlock.\n\n**Focus da incantatore.** Il warlock può usare il libro come focus da incantatore.\n\n**Punizione occulta**\n\n**Prerequisito: warlock di 5º livello o superiore, supplica del Patto della lama**\n\nUna volta per turno, quando il warlock colpisce una creatura con l'arma del patto, può spendere uno slot incantesimo della Magia del patto per infliggere 1d8 danni da forza extra al bersaglio, più 1d8 aggiuntivo per ogni livello dello slot. Inoltre, se l'avversario è di taglia Enorme o inferiore, diventa prono.\n\n**Sguardo delle due menti**\n\n**Prerequisito: warlock di 5º livello o superiore**\n\nCome azione bonus, il warlock può toccare una creatura consenziente e percepire il mondo attraverso i suoi sensi fino alla fine del proprio turno successivo. Finché la creatura si trova sullo stesso piano di esistenza del warlock, quest'ultimo può usare un'azione bonus nei turni successivi per mantenere il legame, estendendone la durata fino alla fine del suo turno successivo. In caso contrario, il legame si interrompe.\n\nMentre il warlock utilizza i sensi dell'altra creatura per percepire ciò che lo circonda, può anche trarre beneficio da qualsiasi senso speciale che possiede. Inoltre, se si trova entro 18 metri da tale creatura, può lanciare incantesimi come se si trovasse nel proprio spazio o in quello della creatura.\n\n**Succhiavita**\n\n**Prerequisito: Warlock di 9º livello o superiore, supplica del Patto della lama**\n\nUna volta per turno, quando il warlock colpisce una creatura con l'arma del patto, può infliggerle 1d6 danni extra di tipo necrotico, psichico o radioso (a scelta). Inoltre, può consumare uno dei suoi Dadi Vita per tirarlo e recuperare un numero di punti ferita pari al risultato ottenuto, più il modificatore di Costituzione (minimo 1 punto ferita).\n\n**Sussurri dalla tomba**\n\n**Prerequisito: warlock di 7º livello o superiore**\n\nIl warlock può lanciare parlare con i morti senza spendere uno slot incantesimo.\n\n**Tutt'uno con le ombre**\n\n**Prerequisito: warlock di 5º livello o superiore**\n\nMentre il warlock è in un'area di oscurità o luce fioca, può lanciare invisibilità su di sé senza spendere uno slot incantesimo.\n\n**Vigore immondo**\n\n**Prerequisito: warlock di 2º livello o superiore**\n\nIl warlock può lanciare vita falsata su se stesso senza spendere uno slot incantesimo. Quando ­l'incantesimo viene lanciato con questo privilegio, non è necessario effettuare il tiro per i punti ferita temporanei, poiché si ottiene in automatico il numero massimo possibile.\n\n**Visione dei Reami Lontani**\n\n**Prerequisito: warlock di 9º livello o superiore**\n\nIl warlock può lanciare occhio arcano senza spendere uno slot incantesimo.\n\n**Visioni velate**\n\n**Prerequisito: warlock di 2º livello o superiore**\n\nIl warlock può lanciare immagine silenziosa senza spendere uno slot incantesimo.\n\n**Vista del diavolo**\n\n**Prerequisito: warlock di 2º livello o superiore**\n\nIl warlock può vedere normalmente con luce fioca e oscurità (sia di natura magica che non magica) entro 36 metri da sé.\n\n**Vista stregata**\n\n**Prerequisito: warlock di 15º livello o superiore**\n\nIl warlock ottiene vista pura con un raggio di 9 metri.",
@@ -6503,7 +6943,38 @@
     "OBJ042",
     "OBJ055",
     "OBJ035",
-    "CLS012"
+    "CLS012",
+    "CAN006",
+    "CAN020",
+    "CND012",
+    "CRE080",
+    "CRE096",
+    "CRE097",
+    "CRE098",
+    "CRE099",
+    "CRE100",
+    "CRE101",
+    "REG022",
+    "REG057",
+    "REG110",
+    "REG127",
+    "SPL005",
+    "SPL010",
+    "SPL011",
+    "SPL027",
+    "SPL059",
+    "SPL062",
+    "SPL064",
+    "SPL068",
+    "SPL070",
+    "SPL090",
+    "SPL092",
+    "SPL163",
+    "SPL169",
+    "SPL203",
+    "SPL231",
+    "TLN009",
+    "TLN029"
    ]
   },
   {
@@ -6512,7 +6983,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Cammino del berserker",
     "en": "Path of the Berserker"
@@ -6563,7 +7034,11 @@
     "en": "**Channel Rage into Violent Fury**\n\nBarbarians who walk the Path of the Berserker direct their Rage primarily toward violence. Their path is one of untrammeled fury, and they thrill in the chaos of battle as they allow their Rage to seize and empower them.\n\n**Level 3: Frenzy**\n\nIf you use Reckless Attack while your Rage is active, you deal extra damage to the first target you hit on your turn with a Strength-based attack. To determine the extra damage, roll a number of d6s equal to your Rage Damage bonus, and add them together. The damage has the same type as the weapon or Unarmed Strike used for the attack.\n\n**Level 6: Mindless Rage**\n\nYou have Immunity to the Charmed and Frightened conditions while your Rage is active. If you’re Charmed or Frightened when you enter your Rage, the condition ends on you.\n\n**Level 10: Retaliation**\n\nWhen you take damage from a creature that is within 5 feet of you, you can take a Reaction to make one melee attack against that creature, using a weapon or an Unarmed Strike.\n\n**Level 14: Intimidating Presence**\n\nAs a Bonus Action, you can strike terror into others with your menacing presence and primal power. When you do so, each creature of your choice in a 30-foot Emanation originating from you must make a Wisdom saving throw (DC 8 plus your Strength modifier and Proficiency Bonus). On a failed save, a creature has the Frightened condition for 1 minute. At the end of each of the Frightened creature’s turns, the creature repeats the save, ending the effect on itself on a success.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you expend a use of your Rage (no action required) to restore your use of it."
    },
    "links": [
-    "CLS001"
+    "CLS001",
+    "CND002",
+    "CND013",
+    "REG003",
+    "REG022"
    ]
   },
   {
@@ -6658,7 +7133,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Dominio della Vita",
     "en": "Life Domain"
@@ -6747,7 +7222,8 @@
     "SPL182",
     "SPL197",
     "SPL258",
-    "SPL234"
+    "SPL234",
+    "REG095"
    ]
   },
   {
@@ -6756,7 +7232,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Circolo della Terra",
     "en": "Circle of the Land"
@@ -6971,7 +7447,12 @@
     "SPL108",
     "SPL161",
     "SPL201",
-    "SPL251"
+    "SPL251",
+    "CND005",
+    "CND006",
+    "REG022",
+    "REG057",
+    "REG086"
    ]
   },
   {
@@ -6980,7 +7461,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Campione",
     "en": "Champion"
@@ -7057,7 +7538,11 @@
     "en": "**Pursue Physical Excellence in Combat**\n\nA Champion focuses on the development of martial prowess in a relentless pursuit of victory. Champions combine rigorous training with physical excellence to deal devastating blows, withstand peril, and garner glory. Whether in athletic contests or bloody battle, Champions strive for the crown of the victor.\n\n**Level 3: Improved Critical**\n\nYour attack rolls with weapons and Unarmed Strikes can score a Critical Hit on a roll of 19 or 20 on the d20.\n\n**Level 3: Remarkable Athlete**\n\nThanks to your athleticism, you have Advantage on Initiative rolls and Strength (Athletics) checks.\n\nIn addition, immediately after you score a Critical Hit, you can move up to half your Speed without provoking Opportunity Attacks.\n\n**Level 7: Additional Fighting Style**\n\nYou gain another Fighting Style feat of your choice.\n\n**Level 10: Heroic Warrior**\n\nThe thrill of battle drives you toward victory. During combat, you can give yourself Heroic Inspiration whenever you start your turn without it.\n\n**Level 15: Superior Critical**\n\nYour attack rolls with weapons and Unarmed Strikes can now score a Critical Hit on a roll of 18–20 on the d20.\n\n**Level 18: Survivor**\n\nYou attain the pinnacle of resilience in battle, giving you these benefits.\n\n**Defy Death.** You have Advantage on Death Saving Throws. Moreover, when you roll 18–20 on a Death Saving Throw, you gain the benefit of rolling a 20 on it.\n\n**Heroic Rally.** At the start of each of your turns, you regain Hit Points equal to 5 plus your Constitution modifier if you are Bloodied and have at least 1 Hit Point."
    },
    "links": [
-    "CLS005"
+    "CLS005",
+    "REG006",
+    "REG020",
+    "REG085",
+    "REG095"
    ]
   },
   {
@@ -7066,7 +7551,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Furfante",
     "en": "Thief"
@@ -7125,7 +7610,12 @@
     "en": "**Hunt for Treasure as a Classic Adventurer**\n\nA mix of burglar, treasure hunter, and explorer, you are the epitome of an adventurer. In addition to improving your agility and stealth, you gain abilities useful for delving into ruins and getting maximum benefit from the magic items you find there.\n\n**Level 3: Fast Hands**\n\nAs a Bonus Action, you can do one of the following.\n\n**Sleight of Hand.** Make a Dexterity (Sleight of Hand) check to pick a lock or disarm a trap with Thieves’ Tools or to pick a pocket.\n\n**Use an Object.** Take the Utilize action, or take the Magic action to use a magic item that requires that action.\n\n**Level 3: Second-Story Work**\n\nYou’ve trained to get into especially hard-to-reach places, granting you these benefits.\n\n**Climber.** You gain a Climb Speed equal to your Speed.\n\n**Jumper.** You can determine your jump distance using your Dexterity rather than your Strength.\n\n**Level 9: Supreme Sneak**\n\nYou gain the following Cunning Strike option.\n\nStealth Attack (Cost: 1d6). If you have the Hide action’s Invisible condition, this attack doesn’t end that condition on you if you end the turn behind Three-Quarters Cover or Total Cover.\n\n**Level 13: Use Magic Device**\n\nYou’ve learned how to maximize use of magic items, granting you the following benefits.\n\n**Attunement.** You can attune to up to four magic items at once.\n\n**Charges.** Whenever you use a magic item property that expends charges, roll 1d6. On a roll of 6, you use the property without expending the charges.\n\n**Scrolls.** You can use any Spell Scroll, using Intelligence as your spellcasting ability for the spell. If the spell is a cantrip or a level 1 spell, you can cast it reliably. If the scroll contains a higher-level spell, you must first succeed on an Intelligence (Arcana) check (DC 10 plus the spell’s level). On a successful check, you cast the spell from the scroll. On a failed check, the scroll disintegrates.\n\n**Level 17: Thief’s Reflexes**\n\nYou are adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal Initiative and your second turn at your Initiative minus 10."
    },
    "links": [
-    "CLS006"
+    "CLS006",
+    "CND008",
+    "OBJ080",
+    "REG086",
+    "SPL113",
+    "TLS019"
    ]
   },
   {
@@ -7134,7 +7624,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Invocatore",
     "en": "Evoker"
@@ -7193,7 +7683,10 @@
     "en": "**Create Explosive Elemental Effects**\n\nYour studies focus on magic that creates powerful elemental effects such as bitter cold, searing flame, rolling thunder, crackling lightning, and burning acid. Some Evokers find employment in military forces, serving as artillery to blast armies from afar. Others use their power to protect others, while some seek their own gain.\n\n**Level 3: Evocation Savant**\n\nChoose two Wizard spells from the Evocation school, each of which must be no higher than level 2, and add them to your spellbook for free.\n\nIn addition, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Evocation school to your spellbook for free. The chosen spell must be of a level for which you have spell slots.\n\n**Level 3: Potent Cantrip**\n\nYour damaging cantrips affect even creatures that avoid the brunt of the effect. When you cast a cantrip at a creature and you miss with the attack roll or the target succeeds on a saving throw against the cantrip, the target takes half the cantrip’s damage (if any) but suffers no additional effect from the cantrip.\n\n**Level 6: Sculpt Spells**\n\nYou can create pockets of relative safety within the effects of your evocations. When you cast an Evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 plus the spell’s level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save.\n\n**Level 10: Empowered Evocation**\n\nWhenever you cast a Wizard spell from the Evocation school, you can add your Intelligence modifier to one damage roll of that spell.\n\n**Level 14: Overchannel**\n\nYou can increase the power of your spells. When you cast a Wizard spell with a spell slot of levels 1–5 that deals damage, you can deal maximum damage with that spell on the turn you cast it.\n\nThe first time you do so, you suffer no adverse effect. If you use this feature again before you finish a Long Rest, you take 2d12 Necrotic damage for each level of the spell slot immediately after you cast it. This damage ignores Resistance and Immunity.\n\nEach time you use this feature again before finishing a Long Rest, the Necrotic damage per spell level increases by 1d12."
    },
    "links": [
-    "CLS007"
+    "CLS007",
+    "REG022",
+    "REG069",
+    "REG114"
    ]
   },
   {
@@ -7202,7 +7695,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 4,
    "name": {
     "it": "Guerriero della Mano Aperta",
     "en": "Warrior of the Open Hand"
@@ -7284,7 +7777,11 @@
     "en": "**Master Unarmed Combat Techniques**\n\nWarriors of the Open Hand are masters of unarmed combat. They learn techniques to push and trip their opponents and manipulate their own energy to protect themselves from harm.\n\n**Level 3: Open Hand Technique**\n\nWhenever you hit a creature with an attack granted by your Flurry of Blows, you can impose one of the following effects on that target.\n\n**Addle.** The target can’t make Opportunity Attacks until the start of its next turn.\n\n**Push.** The target must succeed on a Strength saving throw or be pushed up to 15 feet away from you.\n\n**Topple.** The target must succeed on a Dexterity saving throw or have the Prone condition.\n\n**Level 6: Wholeness of Body**\n\nYou gain the ability to heal yourself. As a Bonus Action, you can roll your Martial Arts die. You regain a number of Hit Points equal to the number rolled plus your Wisdom modifier (minimum of 1 Hit Point regained).\n\nYou can use this feature a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest.\n\n**Level 11: Fleet Step**\n\nWhen you take a Bonus Action other than Step of the Wind, you can also use Step of the Wind immediately after that Bonus Action.\n\n**Level 17: Quivering Palm**\n\nYou gain the ability to set up lethal vibrations in someone’s body. When you hit a creature with an Unarmed Strike, you can expend 4 Focus Points to start these imperceptible vibrations, which last for a number of days equal to your Monk level. The vibrations are harmless unless you take an action to end them. Alternatively, when you take the Attack action on your turn, you can forgo one of the attacks to end the vibrations. To end them, you and the target must be on the same plane of existence. When you end them, the target must make a Constitution saving throw, taking 10d12 Force damage on a failed save or half as much damage on a successful one.\n\nYou can have only one creature under the effect of this feature at a time. You can end the vibrations harmlessly (no action required)."
    },
    "links": [
-    "CLS008"
+    "CLS008",
+    "CND012",
+    "REG022",
+    "REG085",
+    "REG148"
    ]
   },
   {
@@ -7293,7 +7790,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Giuramento di devozione",
     "en": "Oath of Devotion"
@@ -7384,7 +7881,12 @@
     "SPL199",
     "SPL194",
     "SPL226",
-    "SPL225"
+    "SPL225",
+    "CND002",
+    "REG003",
+    "REG022",
+    "REG086",
+    "SPL044"
    ]
   },
   {
@@ -7393,7 +7895,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Cacciatore",
     "en": "Hunter"
@@ -7498,7 +8000,10 @@
     "en": "**Protect Nature and People from Destruction**\n\nYou stalk prey in the wilds and elsewhere, using your abilities as a Hunter to protect nature and people everywhere from forces that would destroy them.\n\n**Level 3: Hunter’s Lore**\n\nYou can call on the forces of nature to reveal certain strengths and weaknesses of your prey. While a creature is marked by your Hunter’s Mark, you know whether that creature has any Immunities, Resistances, or Vulnerabilities, and if the creature has any, you know what they are.\n\n**Level 3: Hunter’s Prey**\n\nYou gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n**Colossus Slayer.** Your tenacity can wear down even the most resilient foes. When you hit a creature with a weapon, the weapon deals an extra 1d8 damage to the target if it’s missing any of its Hit Points. You can deal this extra damage only once per turn.\n\n**Horde Breaker.** Once on each of your turns when you make an attack with a weapon, you can make another attack with the same weapon against a different creature that is within 5 feet of the original target, that is within the weapon’s range, and that you haven’t attacked this turn.\n\n**Level 7: Defensive Tactics**\n\nYou gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n**Escape the Horde.** Opportunity Attacks have Disadvantage against you.\n\n**Multiattack Defense.** When a creature hits you with an attack roll, that creature has Disadvantage on all other attack rolls against you this turn.\n\n**Level 11: Superior Hunter’s Prey**\n\nOnce per turn when you deal damage to a creature marked by your Hunter’s Mark, you can also deal that spell’s extra damage to a different creature that you can see within 30 feet of the first creature.\n\n**Level 15: Superior Hunter’s Defense**\n\nWhen you take damage, you can take a Reaction to give yourself Resistance to that damage and any other damage of the same type until the end of the current turn."
    },
    "links": [
-    "CLS010"
+    "CLS010",
+    "REG022",
+    "REG085",
+    "SPL036"
    ]
   },
   {
@@ -7507,7 +8012,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Stregoneria draconica",
     "en": "Draconic Sorcery"
@@ -7618,7 +8123,8 @@
     "DMG003",
     "DMG004",
     "DMG006",
-    "DMG009"
+    "DMG009",
+    "REG022"
    ]
   },
   {
@@ -7627,7 +8133,7 @@
    "type": "subclass",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Patrono immondo",
     "en": "Fiend Patron"
@@ -7752,7 +8258,10 @@
     "DMG010",
     "DMG011",
     "DMG012",
-    "DMG013"
+    "DMG013",
+    "CND006",
+    "REG022",
+    "REG057"
    ]
   }
  ]

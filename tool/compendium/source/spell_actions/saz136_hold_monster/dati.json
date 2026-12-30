@@ -1,0 +1,16 @@
+{
+ "id": "SAZ136",
+ "slug": "spell_action.hold_monster",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL222",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL222"
+ ]
+}

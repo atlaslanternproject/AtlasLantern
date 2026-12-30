@@ -32,7 +32,9 @@ List<(String, String)> speciesFacts(AppLocalizations l10n, CompendiumEntry e, At
         if (d['ability'] != null) l10n.compSpeciesPlusMod(names([d['ability']])),
         if (d['save'] != null && d['dcAbility'] != null) l10n.compSpeciesSaveDc(names([d['save']]), names([d['dcAbility']])),
         if (d['dice'] != null && d['save'] != null) l10n.compSpeciesDiceGrow,
-        if (d['resist'] == 'choice') l10n.compSpeciesResistChoice else if (d['resist'] != null) l10n.compSpeciesResist(names([d['resist']])),
+        if (d['resist'] == 'choice') l10n.compSpeciesResistChoice else if (d['resist'] != null) l10n.compSpeciesResist(names(d['resist'] is List ? d['resist'] as List : [d['resist']])),
+        // 29/12/2026: un tratto con più forme a scelta (i dettagli restano nel testo della voce).
+        if (d['forms'] case final List f when f.isNotEmpty) l10n.compSpeciesForms(f.length),
         if (d['range'] != null) feet(d['range']),
         if (d['tremorsense'] != null) l10n.compSpeciesTremorsense(feet(d['tremorsense'])),
         if (d['size'] != null) l10n.compSpeciesSizeTo(l10n.characterSize('${d['size']}')),

@@ -77,7 +77,7 @@ void main() {
     final guest = await guestIds();
     expect(guest.where((id) => id.startsWith('LNG')).length, 19);
     expect(guest.containsAll(packs.map((e) => e.id)), isTrue);
-    expect(guest.where((id) => id.startsWith('OBJ')).length, 94);
+    expect(guest.where((id) => id.startsWith('OBJ')).length, 118); // + 24 cavalcature, veicoli e navi (29/12/2026)
   });
 
   test('scheda: contenuto della dotazione e d12 della lingua', () async {

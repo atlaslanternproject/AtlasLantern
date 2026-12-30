@@ -16,6 +16,7 @@ import '../../../../../core/config/feature_flags.dart';
 import '../../../../auth/domain/account_deletion.dart';
 import '../../../../auth/providers/auth_controller.dart';
 import '../../../../characters/providers/character_providers.dart';
+import '../../../../characters/providers/portrait_providers.dart';
 import '../../../../profile/providers/profile_photo_provider.dart';
 import '../../../domain/account_access.dart';
 import '../../../provider/settings_reset.dart';
@@ -60,6 +61,7 @@ class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
     });
     // Preso PRIMA: dopo l'eliminazione la pagina può chiudersi (router → login).
     final container = ProviderScope.containerOf(context, listen: false);
+    final portraits = ref.read(deleteMyPortraitsProvider), photo = ref.read(profilePhotoRepositoryProvider);
     try {
       await ref.read(authControllerProvider).deleteAccount(
             password: widget.hasPassword ? _password.text : null,
@@ -68,9 +70,11 @@ class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
                 ? ref.read(deleteMyCharactersProvider)
                 : null,
             // Con il ritratto attivo si cancella anche la foto su Storage.
-            deleteExtraData: FeatureFlags.profilePhotoEnabled
-                ? ref.read(profilePhotoRepositoryProvider).deletePhoto
-                : null,
+            // e i ritratti dei personaggi (se l'interruttore è acceso).
+            deleteExtraData: () async {
+              await portraits();
+              if (FeatureFlags.profilePhotoEnabled) await photo.deletePhoto();
+            },
           );
       // Anche le preferenze e lo storico sul dispositivo (scelta del 04/12/2026).
       await clearDeviceDataAfterDeletion(container);

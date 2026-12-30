@@ -1,0 +1,31 @@
+{
+ "id": "SAZ154",
+ "slug": "spell_action.wall_of_thorns",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL291",
+  "batch": 4,
+  "save": "AST002",
+  "onSave": "half",
+  "upcast": {
+   "from": 6,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "7d8",
+    "kind": "damage",
+    "damage": "DMG008"
+   }
+  ]
+ },
+ "links": [
+  "SPL291"
+ ]
+}

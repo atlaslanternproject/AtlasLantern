@@ -14,7 +14,8 @@ void main() {
       final a = Abl.byCode(e.id)!;
       expect(a.name, e.data['code'], reason: e.id);
       expect(a.ast.code, e.data['ability'], reason: e.id);
-      expect(e.links, [a.ast.code], reason: e.id);
+      // 29/12/2026 (Parte 7): prima la caratteristica, poi i nomi trovati nel testo.
+      expect(e.links.first, a.ast.code, reason: e.id);
     }
   });
 

@@ -1,0 +1,14 @@
+{
+ "name": {
+  "it": "Carretto",
+  "en": "Cart"
+ },
+ "aliases": {
+  "it": [],
+  "en": []
+ },
+ "text": {
+  "it": "Un animale che tira una biga, un carretto, un carro, una carrozza o una slitta può spostare un peso pari a cinque volte la sua capacità di trasporto, incluso il peso del veicolo. Se più animali tirano lo stesso veicolo, le loro capacità di trasporto si sommano.",
+  "en": "An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together."
+ }
+}

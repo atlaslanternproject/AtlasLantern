@@ -7,9 +7,11 @@
 // danni si tirano solo in un caso preciso, una frase lo dice accanto ai pulsanti. Il risultato si
 // spiega in un pop-up e non si applica a nessuno. Funziona senza rete (tutto locale).
 // Dadi: quelli dell'app (core/dice/dice_service.dart). Calcolo: rules/incantesimi/spell_roll.dart.
+// 28/12/2026: seguono Torre > Gameplay come ogni "Tira" (rollsWithRealDice, dice_roll_action.dart):
+// su Manuale si scrive il totale di ogni gruppo di dadi veri e Atlas somma numeri fissi e modificatore.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../core/dice/dice_service.dart';
+import '../../../core/dice/dice_provider.dart';
 import '../../../core/dice/dice_type.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_layout.dart';
@@ -18,6 +20,7 @@ import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
 import '../../../core/widgets/cards/atlas_card.dart';
 import '../../../core/widgets/feedback/atlas_popup.dart';
+import '../../../features/settings/presentation/widgets/gameplay/dice_roll_action.dart';
 import '../../../rules/incantesimi/spell_action.dart';
 import '../../../rules/incantesimi/spell_roll.dart';
 import '../../domain/compendium_entry.dart';
@@ -39,7 +42,6 @@ class _SpellRollSectionState extends ConsumerState<SpellRollSection> {
   /// Dardi/raggi con il critico (da 0). Con un solo bersaglio si usa solo lo 0.
   final Set<int> _crits = {};
   final _mod = TextEditingController();
-  final _dice = DiceService();
 
   @override
   void dispose() {
@@ -47,7 +49,7 @@ class _SpellRollSectionState extends ConsumerState<SpellRollSection> {
     super.dispose();
   }
 
-  int _die(int sides) => _dice.roll(DiceType.values.firstWhere((t) => t.sides == sides)).naturalRoll;
+  int _die(int sides) => ref.read(diceServiceProvider).roll(DiceType.values.firstWhere((t) => t.sides == sides)).naturalRoll;
 
   /// Modificatore scritto (accetta anche il meno tipografico); null se vuoto o non valido.
   int? get _modValue => int.tryParse(_mod.text.trim().replaceAll('−', '-').replaceAll('+', ''));
@@ -61,7 +63,13 @@ class _SpellRollSectionState extends ConsumerState<SpellRollSection> {
       return;
     }
     final crits = _crits.where((i) => i < instances).toSet();
-    final result = rollSpell(a, planSpellRoll(a, level), kinds: kinds, die: _die, mod: mod, critical: crits);
+    final plan = planSpellRoll(a, level);
+    List<int>? real;
+    if (rollsWithRealDice(ref)) {
+      real = await askRealDiceTotals(context, spellDiceGroups(a, plan, kinds: kinds, critical: crits));
+      if (real == null || !mounted) return;
+    }
+    final result = rollSpell(a, plan, kinds: kinds, die: _die, mod: mod, critical: crits, manualTotals: real);
     if (mounted) await showSpellRollResult(context, ref, a, result);
   }
 
@@ -77,6 +85,8 @@ class _SpellRollSectionState extends ConsumerState<SpellRollSection> {
     final level = options.contains(_level) ? _level! : options.first;
     final instances = planSpellRoll(a, level).instances;
     final muted = AtlasText.body.copyWith(color: context.atlas.textMuted);
+    final body = AtlasText.body.copyWith(color: context.atlas.textPrimary);
+    final lang = Localizations.localeOf(context).languageCode;
     const tall = Size(0, AtlasLayout.minTouchTarget);
     return Padding(
       padding: const EdgeInsets.only(top: AtlasSpacing.md),
@@ -84,6 +94,13 @@ class _SpellRollSectionState extends ConsumerState<SpellRollSection> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(l10n.spellRollTitle, style: AtlasText.sectionTitle.copyWith(color: context.atlas.textPrimary)),
           if (!view.entry.isApproved) Text(l10n.spellRollDraft, style: muted.copyWith(color: context.atlas.warning)),
+          // 29/12/2026: solo tiro per colpire o tiro salvezza, niente dadi (es. Blocca persone).
+          if (a.rolls.isEmpty) ...[
+            const SizedBox(height: AtlasSpacing.sm),
+            if (a.attack != null) Text(l10n.spellFactAttack(a.attack!.name), key: const Key('spell-roll-attack-only'), style: body),
+            if (a.save != null) Text(l10n.spellFactSave(codeName(ref, a.save!.code, lang)), key: const Key('spell-roll-save-only'), style: body),
+            Text(l10n.spellRollNoDice, style: muted),
+          ] else ...[
           const SizedBox(height: AtlasSpacing.sm),
           Text(cantrip ? l10n.spellRollCharLevel : l10n.spellRollSlot, style: muted),
           DropdownButton<int>(
@@ -151,7 +168,16 @@ class _SpellRollSectionState extends ConsumerState<SpellRollSection> {
                 onPressed: () => _roll(a, level, {SpellRollKind.tempHp}, instances),
                 child: Text(l10n.spellRollTempHp),
               ),
+            // 29/12/2026: dado da sommare o sottrarre (Benedizione, Anatema, Guida).
+            if (a.has(SpellRollKind.bonus) || a.has(SpellRollKind.penalty))
+              FilledButton(
+                key: const Key('spell-roll-bonus'),
+                style: FilledButton.styleFrom(minimumSize: tall),
+                onPressed: () => _roll(a, level, {SpellRollKind.bonus, SpellRollKind.penalty}, instances),
+                child: Text(l10n.spellRollBonus),
+              ),
           ]),
+          ],
         ]),
       ),
     );

@@ -7,6 +7,7 @@
 // lunghi si accorciano. Se i riquadri sono troppo bassi: cambiare _height.
 // Eccezione (DA-CONFERMARE n. 40, 23/12/2026): se nome e numero non ci stanno (telefono
 // stretto, testo grande) meno colonne e riquadri più alti (library_tile_layout.dart).
+// 29/12/2026 (Parte 8): pulsante "Preferiti" sotto i riquadri (favorites_page.dart), non per gli ospiti.
 // [embedded]: dentro una pagina che scorre già tutta (compendium_home_page.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,7 +19,9 @@ import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
 import '../../../core/widgets/cards/atlas_card.dart';
+import '../../../core/widgets/icons/atlas_icon.dart';
 import '../../../core/widgets/layout/atlas_page_inset.dart';
+import '../../../features/auth/providers/guest_provider.dart';
 import '../../domain/compendium_browse.dart';
 import '../../domain/compendium_category.dart';
 import '../../domain/compendium_entry.dart';
@@ -36,6 +39,11 @@ const double libraryGap = AtlasSpacing.sm2;
 /// Larghezza del contenuto della Biblioteca per AtlasFixedHeaderPage.contentWidth.
 double libraryContentWidth(BuildContext context, double available) =>
     AtlasLayout.libraryGrid(available, screenWidth: MediaQuery.sizeOf(context).width, gap: libraryGap).width;
+
+/// Riquadri da mostrare: tutti, tranne quelli nascosti quando sono vuoti (Multiverso, 29/12/2026:
+/// solo contenuti privati, quindi c'è solo per chi li vede).
+List<CompendiumCategory> libraryCategories(Map<CompendiumCategory, int> counts) =>
+    [for (final c in CompendiumCategory.values) if (!c.hiddenWhenEmpty || (counts[c] ?? 0) > 0) c];
 
 class LibraryGrid extends ConsumerWidget {
   const LibraryGrid({super.key, required this.visible, this.embedded = false});
@@ -58,6 +66,8 @@ class LibraryGrid extends ConsumerWidget {
     final screen = MediaQuery.sizeOf(context).width;
     final phone = AtlasLayout.formFactor(screen) == AtlasFormFactor.phone;
     final counts = countByCategory(visible);
+    // Multiverso (29/12/2026): solo contenuti privati, quindi il riquadro c'è solo per chi li vede.
+    final shown = libraryCategories(counts);
     final byId = {for (final e in visible) e.id: e};
     final recent = [for (final id in history.recent) ?byId[id]];
     return LayoutBuilder(
@@ -69,7 +79,7 @@ class LibraryGrid extends ConsumerWidget {
           normalHeight: _height(context, grid.tile, phone),
           gap: libraryGap,
           labels: [
-            for (final c in CompendiumCategory.values)
+            for (final c in shown)
               (l10n.compCategoryName(c.name), counts[c]! > 0 ? '${counts[c]}' : l10n.commonComingSoonShort),
           ],
         );
@@ -91,7 +101,7 @@ class LibraryGrid extends ConsumerWidget {
                   mainAxisExtent: tiles.height,
                 ),
                 children: [
-                  for (final c in CompendiumCategory.values)
+                  for (final c in shown)
                     CategoryTile(
                       category: c,
                       count: counts[c]!,
@@ -102,6 +112,23 @@ class LibraryGrid extends ConsumerWidget {
                 ],
               ),
             ),
+            if (!ref.watch(isGuestProvider)) ...[
+              const SizedBox(height: AtlasSpacing.md),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton.icon(
+                  key: const Key('library-favorites'),
+                  onPressed: () => context.push(AppRoutes.compendiumFavorites),
+                  icon: AtlasIcon(AtlasIcons.setFavorites, color: p.gold, size: 24),
+                  label: Text(l10n.compFavoritesOpen),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(AtlasLayout.minTouchTarget, AtlasLayout.minTouchTarget),
+                    foregroundColor: p.textPrimary,
+                    side: BorderSide(color: p.gold),
+                  ),
+                ),
+              ),
+            ],
             if (recent.isNotEmpty) ...[
               const SizedBox(height: AtlasSpacing.md),
               AtlasCard(

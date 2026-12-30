@@ -560,6 +560,11 @@
       "name": {
        "it": "Patto della catena",
        "en": "Pact of the Chain"
+      },
+      "grants": {
+       "spells": [
+        "SPL062"
+       ]
       }
      },
      {
@@ -567,6 +572,16 @@
       "name": {
        "it": "Patto del tomo",
        "en": "Pact of the Tome"
+      },
+      "grants": {
+       "cantrips": {
+        "count": 3
+       },
+       "spellPicks": {
+        "count": 2,
+        "level": 1,
+        "ritual": true
+       }
       }
      },
      {
@@ -672,7 +687,25 @@
     "spellLevel": 9,
     "options": []
    }
-  ]
+  ],
+  "standardArray": {
+   "AST001": 8,
+   "AST002": 14,
+   "AST003": 13,
+   "AST004": 12,
+   "AST005": 10,
+   "AST006": 15
+  },
+  "recommended": {
+   "cantrips": [
+    "CAN006",
+    "CAN020"
+   ],
+   "prepared": [
+    "SPL011",
+    "SPL059"
+   ]
+  }
  },
  "links": [
   "AST006",
@@ -690,6 +723,37 @@
   "OBJ042",
   "OBJ055",
   "OBJ035",
-  "CLS012"
+  "CLS012",
+  "CAN006",
+  "CAN020",
+  "CND012",
+  "CRE080",
+  "CRE096",
+  "CRE097",
+  "CRE098",
+  "CRE099",
+  "CRE100",
+  "CRE101",
+  "REG022",
+  "REG057",
+  "REG110",
+  "REG127",
+  "SPL005",
+  "SPL010",
+  "SPL011",
+  "SPL027",
+  "SPL059",
+  "SPL062",
+  "SPL064",
+  "SPL068",
+  "SPL070",
+  "SPL090",
+  "SPL092",
+  "SPL163",
+  "SPL169",
+  "SPL203",
+  "SPL231",
+  "TLN009",
+  "TLN029"
  ]
 }

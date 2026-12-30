@@ -24,9 +24,13 @@ typedef FetchBytes = Future<List<int>> Function(Uri url);
 enum UpdateResult { skippedRecently, upToDate, updated, failed }
 
 class PackUpdater {
-  PackUpdater({required this.store, required this.fetch, this.base = compendiumUpdateBase});
+  PackUpdater({required this.store, required this.fetch, this.base = compendiumUpdateBase, this.knownIds = const {}});
 
   final PackStore store;
+
+  /// ID delle voci pubbliche già presenti (29/12/2026): un pacchetto che collega voci di un altro
+  /// pacchetto pubblico è valido (prima veniva scartato in silenzio, come il privato).
+  final Set<String> knownIds;
   final FetchBytes fetch;
   final String base;
 
@@ -48,7 +52,7 @@ class PackUpdater {
         if (sha256.convert(bytes).toString() != info['sha256']) continue; // impronta diversa: scartato
         final text = utf8.decode(bytes);
         final pack = CompendiumPack.fromJson(jsonDecode(text) as Map<String, Object?>);
-        if (pack.version != version || validatePack(pack, public: true).isNotEmpty) continue;
+        if (pack.version != version || validatePack(pack, public: true, knownIds: knownIds).isNotEmpty) continue;
         await store.write(key as String, text);
         updated = true;
       }

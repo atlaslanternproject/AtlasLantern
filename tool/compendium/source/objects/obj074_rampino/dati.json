@@ -10,5 +10,7 @@
   "consumable": false,
   "attunement": false
  },
- "links": []
+ "links": [
+  "OBJ025"
+ ]
 }

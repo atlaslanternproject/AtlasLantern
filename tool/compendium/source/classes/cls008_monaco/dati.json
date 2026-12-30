@@ -385,6 +385,24 @@
      30
     ]
    }
+  ],
+  "standardArray": {
+   "AST001": 12,
+   "AST002": 15,
+   "AST003": 13,
+   "AST004": 10,
+   "AST005": 14,
+   "AST006": 8
+  },
+  "grants": [
+   {
+    "feature": "unarmoredDefense",
+    "level": 1,
+    "unarmoredDefense": {
+     "ability": "AST005",
+     "shield": false
+    }
+   }
   ]
  },
  "links": [
@@ -399,6 +417,20 @@
   "ABL005",
   "WPN005",
   "WPN008",
-  "OBJ031"
+  "OBJ031",
+  "CND002",
+  "CND005",
+  "CND006",
+  "CND007",
+  "CND013",
+  "CND014",
+  "REG003",
+  "REG022",
+  "REG085",
+  "REG086",
+  "REG113",
+  "TLN009",
+  "TLN034",
+  "REG148"
  ]
 }

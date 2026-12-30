@@ -64,7 +64,12 @@ class EntryRow extends StatelessWidget {
                                 labels.name,
                                 style: AtlasText.body.copyWith(color: p.textPrimary, fontWeight: FontWeight.bold),
                               ),
-                              Text(labels.subtitle, style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
+                              // Fuori dall'SRD (30/12/2026): accanto alla riga sotto il nome (a capo se non sta),
+                              // mai accanto al nome, a NEW o alla ★.
+                              Wrap(spacing: AtlasSpacing.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                                Text(labels.subtitle, style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
+                                if (labels.outsideSrd) const AtlasNewBadge.outsideSrd(),
+                              ]),
                             ],
                           ),
                         ),

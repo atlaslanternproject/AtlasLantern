@@ -21,6 +21,17 @@ service firebase.storage {
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
 
+    // Ritratto di un personaggio (pubblicato il 30/12/2026 con l'ok del proprietario):
+    // un solo file per personaggio, lo vede, scrive e cancella SOLO il proprietario.
+    match /users/{uid}/characters/{characterId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      // Stessi limiti del ritratto del profilo: immagine, meno di 1 MB.
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.size < 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
     // PACCHETTO PRIVATO del compendio (Questionario 9, 08/12/2026 — DA PUBBLICARE solo
     // con l'ok del proprietario): contenuti fuori SRD, li scarica SOLO chi è nella
     // lista del gruppo (documento groupMembers/{uid} in Firestore, scritto solo dal

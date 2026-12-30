@@ -511,6 +511,14 @@
       "name": {
        "it": "Protettore",
        "en": "Protector"
+      },
+      "grants": {
+       "weapons": [
+        "martial"
+       ],
+       "armor": [
+        "heavy"
+       ]
       }
      },
      {
@@ -518,6 +526,12 @@
       "name": {
        "it": "Taumaturgo",
        "en": "Thaumaturge"
+      },
+      "grants": {
+       "cantrips": {
+        "count": 1,
+        "list": "cleric"
+       }
       }
      }
     ]
@@ -544,7 +558,28 @@
      }
     ]
    }
-  ]
+  ],
+  "standardArray": {
+   "AST001": 14,
+   "AST002": 8,
+   "AST003": 13,
+   "AST004": 10,
+   "AST005": 15,
+   "AST006": 12
+  },
+  "recommended": {
+   "cantrips": [
+    "CAN011",
+    "CAN008",
+    "CAN033"
+   ],
+   "prepared": [
+    "SPL007",
+    "SPL017",
+    "SPL020",
+    "SPL056"
+   ]
+  }
  },
  "links": [
   "AST005",
@@ -560,6 +595,20 @@
   "OBJ082",
   "OBJ083",
   "OBJ084",
-  "OBJ033"
+  "OBJ033",
+  "CAN008",
+  "CAN033",
+  "CND006",
+  "CND013",
+  "REG022",
+  "REG057",
+  "REG127",
+  "SPL007",
+  "SPL017",
+  "SPL020",
+  "SPL056",
+  "TLN009",
+  "TLN029",
+  "CAN011"
  ]
 }

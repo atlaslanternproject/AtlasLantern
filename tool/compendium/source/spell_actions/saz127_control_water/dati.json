@@ -1,0 +1,23 @@
+{
+ "id": "SAZ127",
+ "slug": "spell_action.control_water",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL186",
+  "batch": 4,
+  "save": "AST001",
+  "onSave": "half",
+  "rolls": [
+   {
+    "dice": "2d8",
+    "kind": "damage",
+    "damage": "DMG002",
+    "perTurn": true
+   }
+  ]
+ },
+ "links": [
+  "SPL186"
+ ]
+}

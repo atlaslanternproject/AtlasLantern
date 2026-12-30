@@ -1,0 +1,20 @@
+{
+ "id": "SAZ082",
+ "slug": "spell_action.resistance",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "CAN024",
+  "batch": 4,
+  "rolls": [
+   {
+    "dice": "1d4",
+    "kind": "penalty",
+    "label": "damage_taken"
+   }
+  ]
+ },
+ "links": [
+  "CAN024"
+ ]
+}

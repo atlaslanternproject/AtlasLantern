@@ -1,0 +1,26 @@
+{
+ "id": "OBJ116",
+ "slug": "item.sailing_ship",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "ship",
+  "priceCp": 1000000,
+  "weightLb": 0,
+  "speedMph": 2,
+  "crew": 20,
+  "ac": 15,
+  "hp": 300,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG002",
+  "passengers": 20,
+  "cargoTons": 100,
+  "damageThreshold": 15
+ },
+ "links": [
+  "GLO045",
+  "OBJ112",
+  "OBJ113"
+ ]
+}

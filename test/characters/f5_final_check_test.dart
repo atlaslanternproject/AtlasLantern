@@ -90,7 +90,12 @@ void main() {
         await t.pumpAndSettle();
         await t.tap(find.text('Aurelia della Torre Spezzata'));
         await t.pumpAndSettle();
+        // Dal 26/12/2026 la scheda ha anche le 6 caratteristiche: il carico può stare più giù.
+        final scrollable = find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first;
+        await t.scrollUntilVisible(find.byKey(const Key('load-over')), 300, scrollable: scrollable);
         expect(find.byKey(const Key('load-over')), findsOneWidget);
+        _page(t).jumpTo(0);
+        await t.pumpAndSettle();
         await _checkWholePage(t);
         expect(find.byKey(const Key('rest-only-items')), findsOneWidget); // arrivati in fondo
         semantics.dispose();

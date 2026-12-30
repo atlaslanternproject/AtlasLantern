@@ -1,0 +1,16 @@
+{
+ "id": "SAZ100",
+ "slug": "spell_action.hold_person",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL074",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL074"
+ ]
+}

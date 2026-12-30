@@ -1,0 +1,16 @@
+{
+ "id": "SAZ135",
+ "slug": "spell_action.resilient_sphere",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL217",
+  "batch": 4,
+  "save": "AST002",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL217"
+ ]
+}

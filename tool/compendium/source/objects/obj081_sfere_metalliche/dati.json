@@ -10,5 +10,9 @@
   "consumable": false,
   "attunement": false
  },
- "links": []
+ "links": [
+  "CND012",
+  "OBJ014",
+  "REG086"
+ ]
 }

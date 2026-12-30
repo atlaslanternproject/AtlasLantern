@@ -18,6 +18,7 @@ import 'package:atlaslantern_flutter/compendium/providers/compendium_providers.d
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
 import 'package:atlaslantern_flutter/features/settings/provider/dev_mode_provider.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
+import 'package:atlaslantern_flutter/features/settings/data/account_preferences_sync.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -84,6 +85,8 @@ void main() {
     final c = ProviderContainer(overrides: [
       compendiumProvider.overrideWith((ref) async => data),
       shippedReviewsProvider.overrideWith((ref) async => const {}),
+      // Accesso finto: i filtri degli incantesimi (Parte 8) leggono i dati di tiro, che lo chiedono.
+      preferencesUidProvider.overrideWithValue('prova'),
     ]);
     addTearDown(c.dispose);
     c.read(devModeProvider.notifier).enable();
@@ -99,7 +102,7 @@ void main() {
       ),
     ));
     await tester.pumpAndSettle();
-    // Le REG sono approvate (10/12/2026; REG038-050 il 23/12/2026; REG051-064 il 24/12/2026; REG065-067 il 26/12/2026):
+    // Le REG sono approvate (10/12/2026; REG038-050 il 23/12/2026; REG051-064 il 24/12/2026; REG065-067 il 26/12/2026; REG071-140 tranne 7 il 29/12/2026):
     // si guardano tra le Approvate.
     await tester.tap(find.text('Approvate'));
     await tester.pumpAndSettle();
@@ -108,6 +111,6 @@ void main() {
     expect(find.textContaining('REG001', findRichText: true), findsOneWidget);
     expect(find.textContaining('REG050', findRichText: true), findsOneWidget);
     expect(find.textContaining('AST001', findRichText: true), findsNothing);
-    expect(find.textContaining('67 voci'), findsOneWidget);
+    expect(find.textContaining('148 voci'), findsOneWidget); // + REG142-144 (29/12/2026, Parte 3); + le ultime 11 e REG145-148 (30/12/2026)
   });
 }

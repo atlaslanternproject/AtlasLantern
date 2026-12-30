@@ -12,5 +12,8 @@
   "charges": 10,
   "use": "charge"
  },
- "links": []
+ "links": [
+  "CND011",
+  "OBJ014"
+ ]
 }

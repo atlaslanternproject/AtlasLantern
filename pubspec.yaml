@@ -17,7 +17,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
 # Regola delle versioni in CLAUDE.md (MAGGIORE.MINORE.CORREZIONE+BUILD). Unica fonte della versione.
-version: 0.98.0+138
+version: 0.126.0+172
 
 environment:
   sdk: ^3.12.2
@@ -84,8 +84,12 @@ flutter:
   assets:
     # Novità per versione (IT/EN): si aggiunge una voce a ogni sotto-passo completato.
     - assets/changelog/
+    # Personaggi pronti (30/12/2026): dodici, solo codici SRD.
+    - assets/creation/
     # Compendio pubblico SRD 5.2 (generato da tool/build_compendium.dart, mai a mano)
     - assets/compendium/
+    # Dati di controllo scritti a mano (29/12/2026): perché un incantesimo non ha dati di tiro.
+    - assets/compendium/checks/
     - assets/icons/
     # Icone dell'interfaccia del proprietario (bianche, colorate dal tema: AtlasIcon).
     - assets/icons/ui/

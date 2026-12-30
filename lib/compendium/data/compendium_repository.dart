@@ -13,7 +13,7 @@ import '../domain/compendium_pack.dart';
 import 'pack_store.dart';
 
 /// Pacchetti pubblici inclusi nell'app (se se ne aggiunge uno: scriverlo qui).
-const List<String> bundledPacks = ['armor', 'backgrounds', 'classes', 'conditions', 'feats', 'languages', 'objects', 'rules', 'species', 'spell_actions', 'spells', 'tools', 'weapons'];
+const List<String> bundledPacks = ['armor', 'backgrounds', 'classes', 'conditions', 'feats', 'glossary', 'languages', 'monsters', 'objects', 'rules', 'species', 'spell_actions', 'spells', 'tools', 'weapons'];
 
 /// Prefisso dei pacchetti privati salvati sul dispositivo ('privato.spells', …).
 const String privatePackPrefix = 'privato.';
@@ -42,8 +42,9 @@ class CompendiumData {
   final List<CompendiumPack> packs;
   final Map<String, CompendiumEntry> byId;
 
-  /// Versione in uso di ogni pacchetto (per gli aggiornamenti).
-  Map<String, int> get versions => {for (final p in packs) p.pack: p.version};
+  /// Versione in uso di ogni pacchetto PUBBLICO (per gli aggiornamenti del sito). I privati
+  /// hanno lo stesso nome ("feats") ma versioni loro: non devono prendere il posto dei pubblici.
+  Map<String, int> get versions => {for (final p in packs) if (p.source != EntrySource.privato) p.pack: p.version};
 
   /// Voci visibili: solo le approvate, oppure anche le bozze (modalità sviluppatore).
   List<CompendiumEntry> visible({required bool includeDrafts}) => [
@@ -83,7 +84,8 @@ class CompendiumRepository {
       if (best != null) packs.add(best);
     }
     for (final name in includePrivate ? await store.names() : const <String>[]) {
-      if (!name.startsWith(privatePackPrefix)) continue;
+      // I file privati (immagini, dati della mappa, 29/12/2026) non sono pacchetti.
+      if (!name.startsWith(privatePackPrefix) || name.startsWith('${privatePackPrefix}file.')) continue;
       final priv = await _parse(() async => (await store.read(name)) ?? '');
       if (priv != null && priv.source == EntrySource.privato) packs.add(priv);
     }

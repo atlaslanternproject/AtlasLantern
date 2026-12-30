@@ -17,5 +17,15 @@
   "consumable": false,
   "attunement": false
  },
- "links": []
+ "links": [
+  "TLS027",
+  "TLS028",
+  "TLS029",
+  "TLS030",
+  "TLS032",
+  "TLS033",
+  "TLS034",
+  "TLS035",
+  "TLS036"
+ ]
 }

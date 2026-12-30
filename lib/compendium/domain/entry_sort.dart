@@ -4,11 +4,13 @@
 // restano raggruppate per tipo: caratteristiche, abilità, tipi di danno, monete; gli
 // oggetti (F4) per categoria (contenitori, luce e fuoco, consumabili…); i talenti (24/12/2026)
 // per categoria nell'ordine dell'SRD (Origini, Generale, Stile di combattimento, Dono epico).
+// Mostri (29/12/2026): per grado di sfida.
 // Solo Dart puro.
 import 'compendium_category.dart';
 import 'compendium_entry.dart';
 import 'feat_categories.dart';
 import 'item_price.dart';
+import 'monster.dart';
 import 'search_index.dart' show normalize;
 
 enum EntrySort { name, level, school, recent, favoritesFirst }
@@ -22,7 +24,8 @@ List<CompendiumEntry> sortEntries(
 }) {
   final names = {for (final e in entries) e.id: normalize(e.displayName(lang))};
   int byName(CompendiumEntry a, CompendiumEntry b) => names[a.id]!.compareTo(names[b.id]!);
-  int level(CompendiumEntry e) => (e.data['level'] as num?)?.toInt() ?? 0;
+  // Mostri (29/12/2026): il grado di sfida fa da livello (1/8 prima di 1/4…).
+  double level(CompendiumEntry e) => e.type == monsterType ? (monsterCr(e) ?? 0) : ((e.data['level'] as num?)?.toDouble() ?? 0);
   int byLevel(CompendiumEntry a, CompendiumEntry b) {
     final c = level(a).compareTo(level(b));
     if (c != 0) return c;

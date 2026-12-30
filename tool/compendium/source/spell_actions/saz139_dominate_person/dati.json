@@ -1,0 +1,16 @@
+{
+ "id": "SAZ139",
+ "slug": "spell_action.dominate_person",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL236",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL236"
+ ]
+}

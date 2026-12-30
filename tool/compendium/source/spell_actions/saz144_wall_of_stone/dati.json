@@ -1,0 +1,16 @@
+{
+ "id": "SAZ144",
+ "slug": "spell_action.wall_of_stone",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL247",
+  "batch": 4,
+  "save": "AST002",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL247"
+ ]
+}

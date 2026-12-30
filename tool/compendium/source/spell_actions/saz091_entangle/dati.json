@@ -1,0 +1,16 @@
+{
+ "id": "SAZ091",
+ "slug": "spell_action.entangle",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL033",
+  "batch": 4,
+  "save": "AST001",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL033"
+ ]
+}

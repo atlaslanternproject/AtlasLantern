@@ -1,0 +1,24 @@
+{
+ "id": "OBJ114",
+ "slug": "item.airship",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "ship",
+  "priceCp": 4000000,
+  "weightLb": 0,
+  "speedMph": 8,
+  "crew": 10,
+  "ac": 13,
+  "hp": 300,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG002",
+  "passengers": 20,
+  "cargoTons": 1
+ },
+ "links": [
+  "OBJ112",
+  "OBJ113"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "id": "SAZ152",
+ "slug": "spell_action.magic_jar",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL285",
+  "batch": 4,
+  "save": "AST006",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL285"
+ ]
+}

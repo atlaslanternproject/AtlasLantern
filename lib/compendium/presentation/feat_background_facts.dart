@@ -23,6 +23,8 @@ String featPrerequisiteText(AppLocalizations l10n, Map<String, Object?>? p) {
     if (p['level'] case final num level) l10n.compFeatLevel(level.toInt()),
     if (any != null) l10n.compFeatAbilityMin(abilityNames(l10n, any['abilities'] as List), (any['min'] as num).toInt()),
     if (p['feature'] case final String f) l10n.compFeatFeature(f),
+    // 29/12/2026: addestramento nelle armature richiesto (codice o nome dato dalla voce).
+    if (p['armorTraining'] case final String a) l10n.compFeatArmorTraining(a),
   ].join(', ');
 }
 
@@ -34,7 +36,9 @@ String? featIncreaseText(AppLocalizations l10n, Map<String, Object?>? inc) {
   if (options.contains(2)) return l10n.compFeatIncreaseSplit(max); // +2 a una o +1 a due
   final abilities = inc['abilities'] as List;
   final who = abilities.length == 6 ? l10n.compFeatIncreaseAny : abilityNames(l10n, abilities);
-  return l10n.compFeatIncreaseOne(who, ((inc['options'] as List).first as List).first as int, max);
+  final text = l10n.compFeatIncreaseOne(who, ((inc['options'] as List).first as List).first as int, max);
+  // 29/12/2026: solo tra le caratteristiche senza competenza nei tiri salvezza.
+  return inc['onlyWithoutSaveProficiency'] == true ? '$text ${l10n.compFeatIncreaseNoSave}' : text;
 }
 
 List<(String, String)> featFacts(AppLocalizations l10n, CompendiumEntry e) {

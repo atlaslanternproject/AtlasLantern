@@ -41,11 +41,24 @@ class FeatureFlags {
   /// Lista del gruppo e pacchetto privato del compendio (Questionario 9, 08/12/2026):
   /// true SOLO dopo l'ok del proprietario e la pubblicazione di regole Firestore e
   /// Storage + funzione groupMembers (docs/decisioni/DA-CONFERMARE.md n. 10).
-  static const bool groupListPublished = false;
+  /// 29/12/2026 (Pubblicazione C): regole Storage e funzioni pubblicate, file caricati → acceso.
+  /// Se qualcosa di privato si vede da ospite: rimettere false e ripubblicare il sito.
+  static const bool groupListPublished = true;
 
   /// Personaggi (F5.2, 22/12/2026): regole Firestore di players/{uid}/characters.
   /// true SOLO dopo l'ok del proprietario E `firebase deploy --only firestore:rules`.
   /// Finché è false: l'esportazione e l'eliminazione dell'account non leggono i
   /// personaggi (con le regole vecchie verrebbero rifiutate e bloccherebbero tutto).
   static const bool characterRulesPublished = true; // regole F5.2 pubblicate il 22/12/2026 (emulatore 99/99)
+
+  /// Ritratto dei personaggi (30/12/2026): un'immagine per personaggio in users/{uid}/characters.
+  /// Vale solo con il blocco "Ritratto di un personaggio" di storage.rules pubblicato.
+  /// Con false: "Carica un ritratto" dice "in arrivo" e nessuno chiama Storage.
+  static const bool characterPortraitsEnabled = true; // ok del proprietario e regole Storage pubblicate il 30/12/2026
+
+  /// Creazione guidata per tutti (30/12/2026). Spento = "Nuovo personaggio" apre il modulo breve e
+  /// la guidata si vede solo in Modalità sviluppatore. Acceso = "Nuovo personaggio" apre "Crea
+  /// personaggio" per tutti e il modulo breve resta solo per "Modifica".
+  /// Lo legge creation_open_provider.dart.
+  static const bool guidedCreationForAll = true; // ok del proprietario del 30/12/2026
 }

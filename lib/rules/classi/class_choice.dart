@@ -11,10 +11,15 @@
 //   pick?    cosa si sceglie quando non c'è un elenco: expertise | skill | language | weaponMastery |
 //            spell | beastForm | damageType
 //   from?    codici tra cui scegliere (ABL, DMG, WPM; per gli incantesimi le liste di classe CLS)
+//   attackKind?  "melee" | "ranged"   solo armi di quel tipo (Padronanza del Barbaro: da mischia)
 //   spellLevel?  livello degli incantesimi da scegliere (Arcano mistico, Maestria negli incantesimi)
-//   options  [{code, name: {it, en}, prerequisite?, repeatable?}]   elenco (vuoto con featCategory o pick)
+//   options  [{code, name: {it, en}, prerequisite?, repeatable?, grants?}]   elenco (vuoto con featCategory o pick);
+//            grants = cosa dà l'opzione (class_grants.dart: trucchetto in più, armi, armature…)
+// Chiave con cui una scelta si salva sul personaggio: [choiceKey] (SCHEMA-PERSONAGGIO-2.md).
 // Fonte delle regole su quando si cambia: testo SRD 5.2.1 di ogni privilegio.
 // Test: test/rules/classi/class_choice_test.dart. Solo Dart puro.
+
+import 'class_grants.dart';
 
 /// Quando si può cambiare una scelta.
 enum ChoiceChange { never, levelUp, longRest, shortRest, perUse }
@@ -26,7 +31,7 @@ Map<String, String> _names(Object? n) => {for (final MapEntry(:key, :value) in (
 
 /// Un'opzione di una scelta (es. Protettore dell'Ordine divino).
 class ClassOption {
-  const ClassOption(this.code, this.name, {this.prerequisite, this.repeatable = false});
+  const ClassOption(this.code, this.name, {this.prerequisite, this.repeatable = false, this.grants = const ClassGrant()});
   final String code;
   final Map<String, String> name;
 
@@ -35,6 +40,9 @@ class ClassOption {
 
   /// Si può scegliere più volte (es. Deflagrazione agonizzante, ogni volta con un trucchetto diverso).
   final bool repeatable;
+
+  /// Cosa dà in più (armi, armature, trucchetti da scegliere…).
+  final ClassGrant grants;
 }
 
 /// Una scelta di un privilegio: [count] opzioni a scelta tra [options] dal livello [level].
@@ -47,7 +55,8 @@ class ClassChoice {
       this.pool,
       this.pick,
       this.from = const [],
-      this.spellLevel});
+      this.spellLevel,
+      this.attackKind});
   final String feature;
   final int level;
   final int count;
@@ -77,9 +86,21 @@ class ClassChoice {
   /// Livello degli incantesimi da scegliere, o null.
   final int? spellLevel;
 
+  /// Solo armi di questo tipo ('melee', 'ranged'), o null.
+  final String? attackKind;
+
   /// Si salva sul personaggio (la creazione guidata la chiede): tutte tranne quelle a ogni uso.
   bool get stored => change != ChoiceChange.perUse;
 }
+
+/// Chiave della scelta sul personaggio: privilegio_livello[_pick][_livelloIncantesimo]
+/// (es. "expertise_1", "thievesCant_1_language", "mysticArcanum_11_spell_6"). Il pick non si
+/// ripete se è uguale al nome del privilegio.
+String choiceKey(String feature, int level, {String? pick, int? spellLevel}) =>
+    [feature, '$level', if (pick != null && pick != feature) pick, if (spellLevel != null) '$spellLevel'].join('_');
+
+/// Chiave di una scelta della classe.
+String classChoiceKey(ClassChoice c) => choiceKey(c.feature, c.level, pick: c.pick, spellLevel: c.spellLevel);
 
 /// Scelte dai dati (classi e sottoclassi, già controllate).
 List<ClassChoice> classChoicesFrom(Object? choices) => [
@@ -91,7 +112,8 @@ List<ClassChoice> classChoicesFrom(Object? choices) => [
           [
             for (final o in (ch['options']! as List).cast<Map>())
               ClassOption('${o['code']}', _names(o['name']),
-                  prerequisite: (o['prerequisite'] as Map?)?.cast<String, Object?>(), repeatable: o['repeatable'] == true),
+                  prerequisite: (o['prerequisite'] as Map?)?.cast<String, Object?>(), repeatable: o['repeatable'] == true,
+                  grants: ClassGrant.fromData((o['grants'] as Map?) ?? const {})),
           ],
           featCategory: ch['featCategory'] as String?,
           countColumn: ch['countColumn'] as String?,
@@ -103,5 +125,6 @@ List<ClassChoice> classChoicesFrom(Object? choices) => [
           pick: ch['pick'] as String?,
           from: [for (final id in (ch['from'] as List?) ?? const []) '$id'],
           spellLevel: (ch['spellLevel'] as num?)?.toInt(),
+          attackKind: ch['attackKind'] as String?,
         ),
     ];

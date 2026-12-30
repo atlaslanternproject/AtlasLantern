@@ -24,7 +24,8 @@ void main() {
       expect(File('assets/models/items/${e.id}.png').existsSync(), isTrue, reason: e.id);
       expect(e.status, EntryStatus.approvata, reason: '${e.id}: approvata il 24/12/2026');
       expect(speciesProblems(e.data), isEmpty, reason: e.id);
-      expect(e.links.toSet(), speciesLinkedIds(e.data), reason: '${e.id}: collegamenti = voci citate');
+      // 29/12/2026 (Parte 7): le voci citate nei dati, più i nomi trovati nel testo.
+      expect(e.links.toSet(), containsAll(speciesLinkedIds(e.data)), reason: '${e.id}: collegamenti ⊇ voci citate');
     }
   });
 
@@ -71,10 +72,14 @@ void main() {
     expect(speciesProblems({...ok(), 'choice': {'trait': 'trance', 'options': []}}), contains('choice.trait non è un tratto della specie'));
   });
 
-  test('le specie non sono collegate ai personaggi (passo successivo)', () {
-    final hits = Directory('lib/features').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.dart')).where(
+  // Dal 26/12/2026 (schema 2) la specie è nel personaggio come CODICE (character_build*.dart);
+  // nessuna schermata la usa ancora (arriva con la creazione guidata).
+  // Le schermate delle specie sono arrivate con la creazione guidata (29/12/2026, lib/features/creation/).
+  test('le specie sono nel personaggio solo come dati, fuori dalla creazione guidata', () {
+    final hits = Directory('lib/features').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.dart'))
+        .where((f) => !f.uri.path.contains('features/creation/')).where(
           (f) => f.readAsStringSync().contains('species'),
         );
-    expect(hits.map((f) => f.path), isEmpty);
+    expect(hits.map((f) => f.uri.pathSegments.last).toSet(), {'character_build.dart', 'character_build_codec.dart', 'character_build_check.dart'});
   });
 }

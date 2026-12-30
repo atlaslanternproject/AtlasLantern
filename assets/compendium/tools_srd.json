@@ -1,7 +1,7 @@
 {
  "pack": "tools",
  "source": "srd52",
- "version": 4,
+ "version": 5,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -59,7 +59,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Scorte da birraio",
     "en": "Brewer’s Supplies"
@@ -89,7 +89,8 @@
     "en": "**Ability:** Intelligence\n\n**Utilize:** Detect poisoned drink (DC 15), or identify alcohol (DC 10)\n\n**Craft:** Antitoxin"
    },
    "links": [
-    "OBJ007"
+    "OBJ007",
+    "CND005"
    ]
   },
   {
@@ -276,7 +277,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Strumenti da fabbro",
     "en": "Smith’s Tools"
@@ -387,7 +388,12 @@
     "OBJ074",
     "OBJ067",
     "OBJ087",
-    "OBJ061"
+    "OBJ061",
+    "WPN002",
+    "WPN009",
+    "WPN010",
+    "WPN014",
+    "WPN019"
    ]
   },
   {
@@ -502,7 +508,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Strumenti da intagliatore",
     "en": "Woodcarver’s Tools"
@@ -573,7 +579,10 @@
     "OBJ045",
     "OBJ046",
     "OBJ066",
-    "OBJ062"
+    "OBJ062",
+    "WPN014",
+    "WPN037",
+    "WPN038"
    ]
   },
   {
@@ -875,7 +884,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Utensili da cuoco",
     "en": "Cook’s Utensils"
@@ -905,7 +914,8 @@
     "en": "**Ability:** Wisdom\n\n**Utilize:** Improve food’s flavor (DC 10), or detect spoiled or poisoned food (DC 15)\n\n**Craft:** Rations"
    },
    "links": [
-    "OBJ075"
+    "OBJ075",
+    "CND005"
    ]
   },
   {
@@ -948,7 +958,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Arnesi da scasso",
     "en": "Thieves’ Tools"
@@ -974,7 +984,10 @@
     "it": "**Caratteristica:** Destrezza\n\n**Utilizzo:** scassinare una serratura (CD 15) o disattivare una trappola (CD 15)",
     "en": "**Ability:** Dexterity\n\n**Utilize:** Pick a lock (DC 15), or disarm a trap (DC 15)"
    },
-   "links": []
+   "links": [
+    "OBJ080",
+    "SPL113"
+   ]
   },
   {
    "id": "TLS020",
@@ -1026,7 +1039,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Gioco, dadi",
     "en": "Gaming Set, Dice"
@@ -1057,7 +1070,11 @@
     "it": "**Caratteristica:** Saggezza\n\n**Utilizzo:** capire se qualcuno sta barando (CD 10) o vincere una partita (CD 20)\n\n**Varianti:** Dadi (1 ma), scacchi dei draghi (1 mo), carte da gioco (5 ma), Tre draghi al buio (1 mo)",
     "en": "**Ability:** Wisdom\n\n**Utilize:** Discern whether someone is cheating (DC 10), or win the game (DC 20)\n\n**Variants:** Dice (1 SP), dragonchess (1 GP), playing cards (5 SP), three-dragon ante (1 GP)"
    },
-   "links": []
+   "links": [
+    "TLS022",
+    "TLS023",
+    "TLS024"
+   ]
   },
   {
    "id": "TLS022",
@@ -1065,7 +1082,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Gioco, scacchi dei draghi",
     "en": "Gaming Set, Dragonchess"
@@ -1096,7 +1113,10 @@
     "it": "**Caratteristica:** Saggezza\n\n**Utilizzo:** capire se qualcuno sta barando (CD 10) o vincere una partita (CD 20)\n\n**Varianti:** Dadi (1 ma), scacchi dei draghi (1 mo), carte da gioco (5 ma), Tre draghi al buio (1 mo)",
     "en": "**Ability:** Wisdom\n\n**Utilize:** Discern whether someone is cheating (DC 10), or win the game (DC 20)\n\n**Variants:** Dice (1 SP), dragonchess (1 GP), playing cards (5 SP), three-dragon ante (1 GP)"
    },
-   "links": []
+   "links": [
+    "TLS023",
+    "TLS024"
+   ]
   },
   {
    "id": "TLS023",
@@ -1104,7 +1124,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Gioco, carte da gioco",
     "en": "Gaming Set, Playing Cards"
@@ -1135,7 +1155,10 @@
     "it": "**Caratteristica:** Saggezza\n\n**Utilizzo:** capire se qualcuno sta barando (CD 10) o vincere una partita (CD 20)\n\n**Varianti:** Dadi (1 ma), scacchi dei draghi (1 mo), carte da gioco (5 ma), Tre draghi al buio (1 mo)",
     "en": "**Ability:** Wisdom\n\n**Utilize:** Discern whether someone is cheating (DC 10), or win the game (DC 20)\n\n**Variants:** Dice (1 SP), dragonchess (1 GP), playing cards (5 SP), three-dragon ante (1 GP)"
    },
-   "links": []
+   "links": [
+    "TLS022",
+    "TLS024"
+   ]
   },
   {
    "id": "TLS024",
@@ -1143,7 +1166,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Gioco, Tre draghi al buio",
     "en": "Gaming Set, Three-Dragon Ante"
@@ -1174,7 +1197,10 @@
     "it": "**Caratteristica:** Saggezza\n\n**Utilizzo:** capire se qualcuno sta barando (CD 10) o vincere una partita (CD 20)\n\n**Varianti:** Dadi (1 ma), scacchi dei draghi (1 mo), carte da gioco (5 ma), Tre draghi al buio (1 mo)",
     "en": "**Ability:** Wisdom\n\n**Utilize:** Discern whether someone is cheating (DC 10), or win the game (DC 20)\n\n**Variants:** Dice (1 SP), dragonchess (1 GP), playing cards (5 SP), three-dragon ante (1 GP)"
    },
-   "links": []
+   "links": [
+    "TLS022",
+    "TLS023"
+   ]
   },
   {
    "id": "TLS025",
@@ -1182,7 +1208,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Sostanze da avvelenatore",
     "en": "Poisoner’s Kit"
@@ -1211,7 +1237,8 @@
     "en": "**Ability:** Intelligence\n\n**Utilize:** Detect a poisoned object (DC 10)\n\n**Craft:** Basic Poison"
    },
    "links": [
-    "OBJ093"
+    "OBJ093",
+    "CND005"
    ]
   },
   {
@@ -1254,7 +1281,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Strumento musicale, cornamusa",
     "en": "Musical Instrument, Bagpipes"
@@ -1285,7 +1312,16 @@
     "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
     "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
    },
-   "links": []
+   "links": [
+    "TLS028",
+    "TLS029",
+    "TLS030",
+    "TLS032",
+    "TLS033",
+    "TLS034",
+    "TLS035",
+    "TLS036"
+   ]
   },
   {
    "id": "TLS028",
@@ -1293,7 +1329,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Strumento musicale, tamburo",
     "en": "Musical Instrument, Drum"
@@ -1324,7 +1360,16 @@
     "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
     "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
    },
-   "links": []
+   "links": [
+    "TLS027",
+    "TLS029",
+    "TLS030",
+    "TLS032",
+    "TLS033",
+    "TLS034",
+    "TLS035",
+    "TLS036"
+   ]
   },
   {
    "id": "TLS029",
@@ -1332,7 +1377,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Strumento musicale, dulcimer",
     "en": "Musical Instrument, Dulcimer"
@@ -1363,7 +1408,16 @@
     "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
     "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
    },
-   "links": []
+   "links": [
+    "TLS027",
+    "TLS028",
+    "TLS030",
+    "TLS032",
+    "TLS033",
+    "TLS034",
+    "TLS035",
+    "TLS036"
+   ]
   },
   {
    "id": "TLS030",
@@ -1371,7 +1425,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Strumento musicale, flauto",
     "en": "Musical Instrument, Flute"
@@ -1402,7 +1456,16 @@
     "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
     "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
    },
-   "links": []
+   "links": [
+    "TLS027",
+    "TLS028",
+    "TLS029",
+    "TLS032",
+    "TLS033",
+    "TLS034",
+    "TLS035",
+    "TLS036"
+   ]
   },
   {
    "id": "TLS031",
@@ -1410,7 +1473,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Strumento musicale, corno",
     "en": "Musical Instrument, Horn"
@@ -1441,7 +1504,17 @@
     "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
     "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
    },
-   "links": []
+   "links": [
+    "TLS027",
+    "TLS028",
+    "TLS029",
+    "TLS030",
+    "TLS032",
+    "TLS033",
+    "TLS034",
+    "TLS035",
+    "TLS036"
+   ]
   },
   {
    "id": "TLS032",
@@ -1449,7 +1522,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Strumento musicale, liuto",
     "en": "Musical Instrument, Lute"
@@ -1480,7 +1553,16 @@
     "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
     "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
    },
-   "links": []
+   "links": [
+    "TLS027",
+    "TLS028",
+    "TLS029",
+    "TLS030",
+    "TLS033",
+    "TLS034",
+    "TLS035",
+    "TLS036"
+   ]
   },
   {
    "id": "TLS033",
@@ -1488,7 +1570,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Strumento musicale, lira",
     "en": "Musical Instrument, Lyre"
@@ -1519,7 +1601,16 @@
     "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
     "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
    },
-   "links": []
+   "links": [
+    "TLS027",
+    "TLS028",
+    "TLS029",
+    "TLS030",
+    "TLS032",
+    "TLS034",
+    "TLS035",
+    "TLS036"
+   ]
   },
   {
    "id": "TLS034",
@@ -1527,7 +1618,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Strumento musicale, flauto di pan",
     "en": "Musical Instrument, Pan Flute"
@@ -1558,7 +1649,16 @@
     "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
     "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
    },
-   "links": []
+   "links": [
+    "TLS027",
+    "TLS028",
+    "TLS029",
+    "TLS030",
+    "TLS032",
+    "TLS033",
+    "TLS035",
+    "TLS036"
+   ]
   },
   {
    "id": "TLS035",
@@ -1566,7 +1666,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Strumento musicale, ciaramella",
     "en": "Musical Instrument, Shawm"
@@ -1597,7 +1697,16 @@
     "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
     "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
    },
-   "links": []
+   "links": [
+    "TLS027",
+    "TLS028",
+    "TLS029",
+    "TLS030",
+    "TLS032",
+    "TLS033",
+    "TLS034",
+    "TLS036"
+   ]
   },
   {
    "id": "TLS036",
@@ -1605,7 +1714,7 @@
    "type": "tool",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Strumento musicale, viola",
     "en": "Musical Instrument, Viol"
@@ -1636,7 +1745,16 @@
     "it": "**Caratteristica:** Carisma\n\n**Utilizzo:** suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\n**Varianti:** Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)",
     "en": "**Ability:** Charisma\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
    },
-   "links": []
+   "links": [
+    "TLS027",
+    "TLS028",
+    "TLS029",
+    "TLS030",
+    "TLS032",
+    "TLS033",
+    "TLS034",
+    "TLS035"
+   ]
   },
   {
    "id": "TLS037",

@@ -18,10 +18,12 @@ const _packs = ['OBJ029', 'OBJ030', 'OBJ031', 'OBJ032', 'OBJ033', 'OBJ034', 'OBJ
 
 void main() {
   final items = packEntries('objects_srd.json', 'item');
+  // Tabelle dell'equipaggiamento (29/12/2026): stesse cartelle, tipo equipment_table.
+  final tables = packEntries('objects_srd.json', 'equipment_table');
 
   test('una cartella per oggetto con testi.json e dati.json, nome = id', () {
     final dirs = Directory(_src).listSync().whereType<Directory>().toList();
-    expect(dirs.length, items.length);
+    expect(dirs.length, items.length + tables.length);
     for (final d in dirs) {
       final name = d.uri.pathSegments.where((s) => s.isNotEmpty).last;
       final dati = jsonDecode(File('${d.path}/dati.json').readAsStringSync()) as Map;
@@ -36,8 +38,9 @@ void main() {
     expect(items, isNotEmpty);
     for (final e in items) {
       expect(e.source, EntrySource.srd52);
-      expect(_packs.contains(e.id) ? [packCategory] : itemCategoryCodes, contains(e.data['category']), reason: e.id);
-      expect(File('assets/models/items/${e.id}.png').existsSync(), isTrue, reason: e.id);
+      expect(_packs.contains(e.id) ? [packCategory] : [...itemCategoryCodes, ...vehicleCategoryCodes], contains(e.data['category']), reason: e.id);
+      // Cavalcature, veicoli e navi (29/12/2026): l'icona del loro gruppo (data.icon, EQG).
+      expect(File('assets/models/items/${e.data['icon'] ?? e.id}.png').existsSync(), isTrue, reason: e.id);
       expect(e.data['priceCp'], isA<int>(), reason: e.id);
       expect(e.data['weightLb'], isA<num>(), reason: e.id);
     }
@@ -130,14 +133,14 @@ void main() {
     expect(u['OBJ025']!.text['en'], contains('DC 20 Strength')); // corda
   });
 
-  test('vestiti e campo: 14 voci; in tutto 87 oggetti in 6 categorie più 7 dotazioni', () {
+  test('vestiti e campo: 14 voci; in tutto 87 oggetti in 6 categorie più 7 dotazioni e 24 cavalcature, veicoli e navi', () {
     expect(items.where((e) => e.data['category'] == 'camp').length, 14);
-    expect(items.length, 94);
+    expect(items.length, 118);
     final byCat = <String, int>{};
     for (final e in items) {
       byCat.update(e.data['category'] as String, (n) => n + 1, ifAbsent: () => 1);
     }
-    expect(byCat, {'container': 16, 'light': 7, 'consumable': 14, 'focus': 12, 'utility': 24, 'camp': 14, 'pack': 7});
+    expect(byCat, {'container': 16, 'light': 7, 'consumable': 14, 'focus': 12, 'utility': 24, 'camp': 14, 'pack': 7, 'mount': 8, 'vehicle': 9, 'ship': 7});
     final mapCase = items.firstWhere((e) => e.id == 'OBJ027'); // custodia per mappe o pergamene
     expect(mapCase.links, containsAll(['OBJ021', 'OBJ070'])); // carta e pergamena
   });

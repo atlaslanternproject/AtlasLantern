@@ -8,6 +8,8 @@
 // S13 (02/12/2026, pubblicate): cambio username ed eliminazione dell'account.
 // V2 (03/12/2026, pubblicate il 04/12/2026): bio, email allineata, impostazioni sull'account.
 // F5.2 (22/12/2026, DA PUBBLICARE solo con ok): personaggi in players/{uid}/characters.
+// Schema 2 del personaggio (26/12/2026, DA PUBBLICARE solo con ok, prima dell'app):
+// accettati schema 1 e schema 2, niente ritorno dal 2 all'1 (docs/decisioni/SCHEMA-PERSONAGGIO-2.md).
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -37,27 +39,156 @@ service cloud.firestore {
       return !(code in purse) || purse[code] is int;
     }
 
-    function validCharacter(d) {
+    // Schema 2 (26/12/2026). LIMITE DI FIRESTORE: al massimo 1000 espressioni valutate per
+    // richiesta (ogni nome, numero e confronto conta). Per restarci dentro:
+    // - alla CREAZIONE si controlla tutto (validCharacter);
+    // - in una MODIFICA si ricontrollano solo le parti cambiate (validCharacterChange): un
+    //   cambio d'inventario non ricontrolla specie e classi, già controllate quando sono state scritte.
+    // Prova: test/firestore_rules/rules.test.mjs ("S2", anche un personaggio al massimo di tutto).
+    function validTop(d) {
       return d.keys().hasOnly(['schema', 'base', 'play', 'createdAt', 'updatedAt'])
-        && d.keys().hasAll(['schema', 'base', 'play', 'createdAt', 'updatedAt'])
+        && d.size() == 5
         && d.updatedAt == request.time
-        && d.schema is int && d.schema >= 1
-        && d.base is map
-        && d.base.keys().hasOnly(['name', 'strength', 'size'])
-        && d.base.keys().hasAll(['name', 'strength', 'size'])
-        && d.base.name is string && d.base.name.size() <= 40
-        && d.base.strength is int && d.base.strength >= 1 && d.base.strength <= 30
-        && d.base.size in ['tiny', 'small', 'medium', 'large', 'huge', 'gargantuan']
-        && d.play is map
-        && d.play.keys().hasOnly(['countCoinWeight', 'purse', 'items'])
-        && d.play.keys().hasAll(['countCoinWeight', 'purse', 'items'])
-        && d.play.countCoinWeight is bool
-        && d.play.purse is map
-        && d.play.purse.keys().hasOnly(['MON001', 'MON002', 'MON003', 'MON004', 'MON005'])
-        && coinOk(d.play.purse, 'MON001') && coinOk(d.play.purse, 'MON002')
-        && coinOk(d.play.purse, 'MON003') && coinOk(d.play.purse, 'MON004')
-        && coinOk(d.play.purse, 'MON005')
-        && d.play.items is map && d.play.items.size() <= 300;
+        && d.schema in [1, 2];
+    }
+
+    function validCharacter(d) {
+      return validTop(d)
+        && (d.schema == 1 ? validBase1(d.base) : validBase2(d.base, d.base.keys()))
+        && validPlay(d.play);
+    }
+
+    // Modifica: [d] dopo, [old] prima. Niente ritorno dallo schema 2 all'1. Se il personaggio
+    // passa ora dallo schema 1 al 2 si controlla tutto "base".
+    function validCharacterChange(d, old) {
+      let top = d.diff(old).affectedKeys();
+      return validTop(d)
+        && d.createdAt == old.createdAt
+        && d.schema >= old.schema
+        && (!top.hasAny(['schema', 'base'])
+            || (d.schema == 1 ? validBase1(d.base)
+                : validBase2(d.base, old.schema == 1 ? d.base.keys() : d.base.diff(old.base).affectedKeys())))
+        && (!('play' in top) || validPlay(d.play));
+    }
+
+    function nameAndSize(b) {
+      return b.name is string && b.name.size() <= 40
+        && b.size in ['tiny', 'small', 'medium', 'large', 'huge', 'gargantuan'];
+    }
+
+    // Schema 1 (fino al 26/12/2026): nome, Forza, taglia.
+    function validBase1(b) {
+      return b.keys().hasOnly(['name', 'strength', 'size'])
+        && b.size() == 3
+        && nameAndSize(b)
+        && b.strength is int && b.strength >= 1 && b.strength <= 30;
+    }
+
+    // Schema 2: nome, taglia, i 6 punteggi (obbligatori) e la costruzione (facoltativa).
+    // [ch] = campi di "base" da controllare (tutti, o solo quelli cambiati). Stessi limiti di
+    // character_limits.dart e character_build_check.dart. Le liste si controllano solo nella
+    // lunghezza (le regole non sanno scorrerle): i codici dentro le liste li controlla l'app.
+    function validBase2(b, ch) {
+      return b.keys().hasOnly(['name', 'size', 'abilities', 'abilityMethod', 'species', 'background',
+                               'languages', 'classes', 'feats', 'spells', 'equipment', 'overrides', 'story'])
+        && b.keys().hasAll(['name', 'size', 'abilities'])
+        && (!ch.hasAny(['name', 'size']) || nameAndSize(b))
+        && (!('abilities' in ch) || validAbilities(b.abilities))
+        && (!('abilityMethod' in ch) || !('abilityMethod' in b) || b.abilityMethod in ['standard', 'pointBuy', 'rolled', 'manual'])
+        && (!('species' in ch) || !('species' in b) || validSpecies(b.species))
+        && (!('background' in ch) || !('background' in b) || validBackground(b.background))
+        && (!('languages' in ch) || !('languages' in b) || b.languages.size() <= 10)
+        && (!('classes' in ch) || !('classes' in b) || validClasses(b.classes))
+        && (!('feats' in ch) || !('feats' in b) || b.feats.size() <= 30)
+        && (!('spells' in ch) || !('spells' in b) || validSpells(b.spells))
+        && (!('equipment' in ch) || !('equipment' in b) || validEquipment(b.equipment))
+        && (!('overrides' in ch) || !('overrides' in b) || b.overrides.size() <= 40)
+        && (!('story' in ch) || !('story' in b) || validStory(b.story));
+    }
+
+    // Aspetto, carattere e storia (30/12/2026): solo testi scritti dal giocatore. Campi e limiti
+    // in storyLimits (character_story.dart). Per restare nelle 1000 espressioni:
+    // - i 14 campi ci sono sempre tutti ('' = non scritto): 14 in tutto e questi 14 letti sotto
+    //   (se ne manca uno è un errore) = nessun campo sconosciuto;
+    // - la lunghezza è UNICA per tutti i testi insieme (somma dei limiti: 15240 caratteri);
+    //   il limite di ogni campo lo controlla l'app;
+    // - '' + ... : sommare un valore che non è un testo è un errore, quindi viene rifiutato.
+    function validStory(s) {
+      return s.size() == 14
+        && s.alignment.matches('([LNC][GE]|LN|CN|N)?')
+        && ('' + s.age + s.height + s.weight + s.eyes + s.skin + s.hair + s.appearance + s.personality
+            + s.ideals + s.bonds + s.flaws + s.backstory + s.allies).size() <= 15240;
+    }
+
+    // Codice del compendio: testo di 1-10 caratteri.
+    function code(v) {
+      return v is string && v.size() <= 10;
+    }
+
+    // I 6 punteggi, interi da 1 a 30 (un solo controllo sui valori).
+    function validAbilities(a) {
+      return a.keys().hasOnly(['AST001', 'AST002', 'AST003', 'AST004', 'AST005', 'AST006'])
+        && a.size() == 6
+        && a.values().hasOnly([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+                               16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]);
+    }
+
+    function validSpecies(s) {
+      return s.keys().hasOnly(['id', 'option', 'spellAbility', 'skill'])
+        && code(s.id)
+        && (!('option' in s) || (s.option is string && s.option.size() <= 30))
+        && (!('spellAbility' in s) || code(s.spellAbility))
+        && (!('skill' in s) || code(s.skill));
+    }
+
+    // Aumenti del background (REG054): 2 o 3 caratteristiche, +1 o +2 ciascuna.
+    function validBackground(g) {
+      return g.keys().hasOnly(['id', 'increase', 'tool'])
+        && code(g.id)
+        && g.increase.keys().hasOnly(['AST001', 'AST002', 'AST003', 'AST004', 'AST005', 'AST006'])
+        && g.increase.size() >= 2 && g.increase.size() <= 3
+        && g.increase.values().hasOnly([1, 2])
+        && (!('tool' in g) || code(g.tool));
+    }
+
+    // Classi: una sola nella v1; livello 1-20, un numero di punti ferita per livello.
+    function validClasses(l) {
+      return l is list && l.size() <= 1 && (l.size() == 0 || validClass(l[0]));
+    }
+
+    function validClass(c) {
+      return c.keys().hasOnly(['id', 'level', 'subclass', 'skills', 'hp', 'choices'])
+        && code(c.id)
+        && c.level is int && c.level >= 1 && c.level <= 20
+        && (!('subclass' in c) || code(c.subclass))
+        && (!('skills' in c) || c.skills.size() <= 4)
+        && c.hp is list && c.hp.size() <= c.level
+        && (!('choices' in c) || (c.choices is map && c.choices.size() <= 40));
+    }
+
+    function validSpells(s) {
+      return s.keys().hasOnly(['cantrips', 'prepared', 'book'])
+        && (!('cantrips' in s) || s.cantrips.size() <= 12)
+        && (!('prepared' in s) || s.prepared.size() <= 40)
+        && (!('book' in s) || s.book.size() <= 100);
+    }
+
+    function validEquipment(e) {
+      return e.keys().hasOnly(['class', 'background'])
+        && (!('class' in e) || e['class'] in ['a', 'b', 'c'])
+        && (!('background' in e) || e.background in ['a', 'b']);
+    }
+
+    // Stato di gioco (uguale negli schemi 1 e 2).
+    function validPlay(p) {
+      return p.keys().hasOnly(['countCoinWeight', 'purse', 'items'])
+        && p.size() == 3
+        && p.countCoinWeight is bool
+        && p.purse.keys().hasOnly(['MON001', 'MON002', 'MON003', 'MON004', 'MON005'])
+        && coinOk(p.purse, 'MON001') && coinOk(p.purse, 'MON002')
+        && coinOk(p.purse, 'MON003') && coinOk(p.purse, 'MON004')
+        && coinOk(p.purse, 'MON005')
+        && p.items is map && p.items.size() <= 300;
     }
 
     // Profilo giocatore: lo legge solo il proprietario.
@@ -114,9 +245,9 @@ service cloud.firestore {
           && charId.size() <= 40
           && validCharacter(request.resource.data)
           && request.resource.data.createdAt == request.time;
+        // Schema 2 (26/12/2026): niente ritorno allo schema 1 (protegge dalle app vecchie).
         allow update: if signedIn() && request.auth.uid == uid
-          && validCharacter(request.resource.data)
-          && request.resource.data.createdAt == resource.data.createdAt;
+          && validCharacterChange(request.resource.data, resource.data);
       }
 
       // S13 - eliminazione dell'account: solo il proprietario, e il suo nome viene

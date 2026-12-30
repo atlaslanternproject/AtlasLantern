@@ -2,6 +2,422 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.126.0",
+      "date": "2026-12-30",
+      "it": ["La creazione del personaggio è aperta a tutti: \"Nuovo personaggio\" ti fa scegliere tra Ti guido io, Scheda veloce, Personaggio casuale e Personaggi pronti.", "Ritratto dei personaggi: scegli un'immagine dalla galleria, ritagliala nella cornice e la ritrovi nell'elenco e nella scheda. La vedi solo tu.", "Quattro regole nuove in Biblioteca: serie standard per classe, competenza nelle armi, prerequisiti delle suppliche occulte e Arti marziali.", "Informativa privacy aggiornata: parla anche dei personaggi e dei loro ritratti."],
+      "en": ["Character creation is open to everyone: \"New character\" lets you choose between Guide me, Quick sheet, Random character and Ready characters.", "Character portraits: pick an image from your gallery, crop it to the frame and find it in the list and on the sheet. Only you can see it.", "Four new rules in the Library: standard array by class, weapon proficiency, Eldritch Invocation prerequisites and Martial Arts.", "Updated privacy notice: it now covers characters and their portraits."]
+    },
+    {
+      "version": "0.125.0",
+      "date": "2026-12-30",
+      "it": ["Ritratto dei personaggi: tutto pronto per caricare un'immagine dalla galleria, ritagliarla nella cornice e vederla nell'elenco e nella scheda. Per ora la voce resta \"in arrivo\"."],
+      "en": ["Character portraits: everything is ready to upload an image from your gallery, crop it to the frame and see it in the list and on the sheet. For now it still says \"coming soon\"."]
+    },
+    {
+      "version": "0.124.0",
+      "date": "2026-12-30",
+      "it": ["Arti marziali del Monaco: l'app ora calcola colpi senz'armi e armi da monaco (Destrezza al posto della Forza, dado di Arti marziali, solo senza armatura e senza scudo). Il Monaco pronto mostra i suoi numeri.", "Regola nuova in Biblioteca: Arti marziali."],
+      "en": ["Monk Martial Arts: the app now works out Unarmed Strikes and Monk weapons (Dexterity instead of Strength, Martial Arts die, only without armor or a Shield). The ready-made Monk shows its numbers.", "New rule in the Library: Martial Arts."]
+    },
+    {
+      "version": "0.123.2",
+      "date": "2026-12-30",
+      "it": ["Sul telefono la scheda delle creature si legge meglio: niente parole spezzate in Classe Armatura, Punti Ferita e Velocità; i valori lunghi hanno una riga tutta per loro.", "Nelle carte della Biblioteca l'etichetta \"Fuori dall'SRD\" si legge intera."],
+      "en": ["Creature sheets read better on phones: no more words split in half in Armor Class, Hit Points and Speed; long values get a full row of their own.", "The \"Outside the SRD\" label is no longer cut off on Library cards."]
+    },
+    {
+      "version": "0.123.1",
+      "date": "2026-12-30",
+      "it": ["Tre incantesimi corretti sull'SRD: Gabbia di forza richiede concentrazione (fino a 1 ora), Glifo di interdizione no, Scrigno segreto dura finché non viene dissolto."],
+      "en": ["Three spells corrected against the SRD: Forcecage requires concentration (up to 1 hour), Glyph of Warding does not, Secret Chest lasts until dispelled."]
+    },
+    {
+      "version": "0.123.0",
+      "date": "2026-12-30",
+      "it": [
+        "Creazione del personaggio (in prova, solo in modalità sviluppatore): ora funzionano tutte e quattro le strade.",
+        "Personaggi pronti: dodici eroi di 1º livello, uno per classe, con \"Come si gioca, in tre mosse\" e i numeri calcolati dall'app. Ricevi sempre una copia, da giocare subito o da cambiare.",
+        "Personaggio casuale: Equilibrato, Tutto a caso o Una parte la scelgo io. Blocchi quello che ti piace e rigeneri il resto; nome e storia li scrivi tu.",
+        "Scheda veloce: tutti i passi in una pagina sola.",
+        "Lucien spiega \"Crea personaggio\" la prima volta che lo apri. Tre domande nuove nelle FAQ."
+      ],
+      "en": [
+        "Character creation (being tested, developer mode only): all four ways now work.",
+        "Ready characters: twelve level 1 heroes, one per class, with \"How to play it, in three moves\" and numbers worked out by the app. You always get a copy, to play right away or to change.",
+        "Random character: Balanced, Completely random or I choose a part. Lock what you like and reroll the rest; you write the name and the story.",
+        "Quick sheet: every step on a single page.",
+        "Lucien explains \"Create character\" the first time you open it. Three new questions in the FAQ."
+      ]
+    },
+    {
+      "version": "0.122.0",
+      "date": "2026-12-30",
+      "it": [
+        "Creazione guidata (in prova, solo in modalità sviluppatore): ci sono tutti e dieci i passi. Aspetto e Dettagli hanno le cornici della scheda; il Riepilogo dice cosa manca, con \"Vai\", e mostra PF, CA, Iniziativa e Velocità spiegati.",
+        "\"Conferma\" salva il personaggio una volta sola e apre la sua scheda. Se qualcosa va storto la bozza resta com'è, con il motivo.",
+        "Una competenza, una lingua o un incantesimo che hai già non si può scegliere due volte: l'app dice da dove arriva.",
+        "Le scelte del 1º livello di tutte le classi: Maestria, Padronanze, ordini di Chierico e Druido, suppliche del Warlock, strumenti e talenti.",
+        "I punteggi della scheda contano gli aumenti del background e dei talenti."
+      ],
+      "en": [
+        "Guided creation (being tested, developer mode only): all ten steps are here. Appearance and Details use the sheet frames; the Summary says what is missing, with \"Go\", and explains HP, AC, Initiative and Speed.",
+        "\"Confirm\" saves the character only once and opens its sheet. If something goes wrong the draft stays as it is, with the reason.",
+        "A proficiency, language or spell you already have can't be chosen twice: the app says where it comes from.",
+        "The level 1 choices of every class: Expertise, Weapon Mastery, Cleric and Druid orders, Warlock invocations, tools and feats.",
+        "The scores on the sheet count the increases from background and feats."
+      ]
+    },
+    {
+      "version": "0.121.0",
+      "date": "2026-12-30",
+      "it": [
+        "Contenuti privati più affidabili: l'app segna il controllo come fatto solo quando è arrivato tutto, non scrive mai un pacchetto a metà e, se non c'è spazio, tiene quello di prima. Così le voci private non compaiono più solo dopo più ricariche.",
+        "Sviluppatore > Lista del gruppo: nuova scheda \"Contenuti privati su questo dispositivo\" con l'esito dell'ultimo controllo, le voci per pacchetto e il pulsante \"Controlla ora\".",
+        "Le voci fuori dall'SRD hanno una piccola etichetta \"Fuori dall'SRD\" su carte, righe, ricerca e voce aperta.",
+        "Collegamenti nei testi: tra due voci con lo stesso nome la scelta è sempre la stessa, sul telefono e sul sito. Cosa manca non conta più collegamenti mancanti per sbaglio e separa ciò che manca davvero da ciò che si farà più avanti.",
+        "Le regole REG001–REG067 hanno ora anche il testo inglese."
+      ],
+      "en": [
+        "More reliable private content: the app marks the check as done only when everything has arrived, never writes a half pack and, if there is no space, keeps the previous one. Private entries no longer appear only after several reloads.",
+        "Developer > Group list: new card \"Private content on this device\" with the result of the last check, the entries per pack and the \"Check now\" button.",
+        "Entries outside the SRD have a small \"Not in the SRD\" label on cards, rows, search and the opened entry.",
+        "Links in texts: between two entries with the same name the choice is always the same, on the phone and on the site. What's missing no longer counts missing links by mistake and separates what is really missing from what will come later.",
+        "Rules REG001–REG067 now also have their English text."
+      ]
+    },
+    {
+      "version": "0.120.0",
+      "date": "2026-12-30",
+      "it": [
+        "Tira dalla carta: i tiri separati nella regola ora sono separati anche nel risultato. Coltello di ghiaccio mostra l'esplosione a parte con il tiro salvezza su Destrezza e il critico raddoppia solo il colpo; Sfera al vetriolo mostra a parte i danni del turno dopo; Resistenza e Banchetto degli eroi hanno l'etichetta giusta.",
+        "Controllare acqua: metà dei danni se il tiro salvezza riesce, come dice il testo. Un controllo automatico confronta ora il testo e i dati.",
+        "Schede degli incantesimi in italiano: durata, tempo di lancio, materiali e condizione della reazione presi dall'SRD italiano, con le misure in metri o piedi secondo Torre > Lingua. Le gittate in miglia ora si vedono (in km o miglia), e Inviare e Miraggio arcano dicono \"Illimitata\" e \"Vista\".",
+        "Testi corretti: Incapacitato, Passo di viaggio (45 km al giorno) e l'esempio della Telepatia.",
+        "Compendio approvato tutto: le ultime regole, i due termini del glossario e i dati di tiro rimasti."
+      ],
+      "en": [
+        "Roll from the card: rolls that the rule keeps separate are now separate in the result too. Ice Knife shows the explosion apart with its Dexterity saving throw and a critical hit doubles only the hit; Vitriolic Sphere shows the next-turn damage apart; Resistance and Heroes' Feast have the right label.",
+        "Control Water: half damage on a successful saving throw, as the text says. An automatic check now compares text and data.",
+        "Spell cards in Italian: duration, casting time, materials and reaction trigger from the Italian SRD, with measures in metres or feet as set in Tower > Language. Ranges in miles are now shown (in km or miles), and Sending and Mirage Arcane say \"Unlimited\" and \"Sight\".",
+        "Fixed texts: Incapacitated, Travel Pace (45 km a day) and the Telepathy example.",
+        "The whole compendium is approved: the last rules, the two glossary terms and the remaining roll data."
+      ]
+    },
+    {
+      "version": "0.119.0",
+      "date": "2026-12-29",
+      "it": [
+        "Modalità sviluppatore: nuova pagina \"Cosa manca\", che conta da sola per ogni capitolo del compendio testo, dati, icona, collegamenti, ricerca e approvazione, con l'elenco delle voci.",
+        "Nella stessa pagina: le regole che nessuna schermata usa ancora e, a parte, quelle senza testo inglese.",
+        "Biblioteca: icone approvate per Confronta, Preferiti e Aperti di recente."
+      ],
+      "en": [
+        "Developer mode: new \"What's missing\" page, which counts by itself for every compendium chapter text, data, icon, links, search and approval, with the list of entries.",
+        "On the same page: the rules no screen uses yet and, apart, those without English text.",
+        "Library: approved icons for Compare, Favourites and Recently opened."
+      ]
+    },
+    {
+      "version": "0.118.0",
+      "date": "2026-12-29",
+      "it": [
+        "Biblioteca: nuova pagina Preferiti, con le voci con la stella di tutte le categorie e gli aperti di recente (pulsante sotto i riquadri).",
+        "Confronta: sotto la carta aperta scegli un'altra voce dello stesso tipo e vedi i loro dati fianco a fianco.",
+        "Incantesimi: due filtri nuovi, Tipo di danno e Tiro salvezza, presi dai dati di tiro."
+      ],
+      "en": [
+        "Library: new Favourites page, with the starred entries of every category and the recently opened ones (button below the tiles).",
+        "Compare: below an open card, pick another entry of the same type and see their data side by side.",
+        "Spells: two new filters, Damage type and Saving throw, taken from the roll data."
+      ]
+    },
+    {
+      "version": "0.117.0",
+      "date": "2026-12-29",
+      "it": [
+        "Nei testi del compendio i nomi di incantesimi, condizioni, regole, oggetti, talenti e creature si toccano e aprono la loro carta (sottolineati). Solo le voci che puoi vedere, mai nei titoli.",
+        "Se in Torre > Lingua scegli piedi o libbre, anche le misure dentro i testi si mostrano in piedi, miglia, pollici e libbre (i testi salvati restano in metri)."
+      ],
+      "en": [
+        "In compendium texts, names of spells, conditions, rules, items, feats and creatures can be tapped to open their card (underlined). Only entries you can see, never in headings.",
+        "If you choose feet or pounds in Tower > Language, measurements inside the texts are shown in feet, miles, inches and pounds too (saved texts stay in metres)."
+      ]
+    },
+    {
+      "version": "0.116.0",
+      "date": "2026-12-29",
+      "it": [
+        "Incantesimi: altri 91 hanno i dati di tiro (in tutto 171). Ora la carta mostra anche il tiro salvezza o il tiro per colpire quando non ci sono dadi, il pulsante \"Tira il dado\" per i dadi da sommare o sottrarre (Benedizione, Anatema, Guida) e i danni di un tipo a scelta (Globo cromatico, Soffio del drago).",
+        "Ogni incantesimo senza dati di tiro ha il suo motivo (niente da tirare, tabella, arma, creatura…): il conto torna a 339 su 339.",
+        "Evoca elementale: corretto lo slot superiore (\"superiore al 5º\")."
+      ],
+      "en": [
+        "Spells: 91 more have roll data (171 in all). The card now also shows the saving throw or attack roll when there are no dice, a \"Roll the die\" button for dice to add or subtract (Bless, Bane, Guidance) and damage of a chosen type (Chromatic Orb, Dragon's Breath).",
+        "Every spell without roll data has its reason (nothing to roll, table, weapon, creature…): the count is 339 out of 339.",
+        "Conjure Elemental: fixed the higher-level slot (Italian text)."
+      ]
+    },
+    {
+      "version": "0.115.1",
+      "date": "2026-12-29",
+      "it": [
+        "Lista del gruppo attiva: il proprietario aggiunge le persone da Impostazioni > Sviluppatore > Lista del gruppo; chi è nella lista, dopo l'accesso, scarica il pacchetto privato con le sue immagini. Ospiti e altri account non vedono niente di privato."
+      ],
+      "en": [
+        "Group list active: the owner adds people from Settings > Developer > Group list; people on the list download the private pack with its pictures after signing in. Guests and other accounts see nothing private."
+      ]
+    },
+    {
+      "version": "0.115.0",
+      "date": "2026-12-29",
+      "it": [
+        "Per chi è nella lista del gruppo: il pacchetto privato porta anche le sue immagini (icone e mappe). Ogni file si controlla con la sua impronta prima di usarlo, resta sul dispositivo per giocare offline e si cancella quando si esce dalla lista.",
+        "Nuova categoria Multiverso in Biblioteca: si vede solo con il pacchetto privato. La sua voce generale ha una mappa con i luoghi da toccare (una mappa sul computer, tre viste sul telefono) e una scheda con allineamento, città portale e \"Apri la voce\".",
+        "Le creature che si evocano con un incantesimo o un privilegio compaiono sotto quella voce, in \"Creature collegate\"."
+      ],
+      "en": [
+        "For people on the group list: the private pack now also brings its pictures (icons and maps). Each file is checked against its fingerprint before use, stays on the device for offline play and is deleted when you leave the list.",
+        "New Multiverse category in the Library: it shows only with the private pack. Its overview entry has a map with places to tap (one map on a computer, three views on a phone) and a card with alignment, gate town and \"Open the entry\".",
+        "Creatures summoned by a spell or a feature appear under that entry, in \"Linked creatures\"."
+      ]
+    },
+    {
+      "version": "0.114.0",
+      "date": "2026-12-29",
+      "it": [
+        "Biblioteca > Mostri e creature: le 102 schede dell'SRD 5.2.1 (animali, famigli e le creature di Trova famiglio, Metamorfosi e Forma selvatica), con CA, PF, velocità, caratteristiche, sensi, lingue e grado di sfida.",
+        "Filtri per grado di sfida, taglia, tipo, movimento (volo, nuoto…), \"Forma selvatica al livello\" e \"Famiglio\".",
+        "Il pulsante Tira accanto agli attacchi tira per colpire e poi i danni, seguendo Torre > Gameplay. Le cavalcature in Oggetti aprono la loro scheda."
+      ],
+      "en": [
+        "Library > Monsters and creatures: the 102 SRD 5.2.1 stat blocks (animals, familiars and the creatures for Find Familiar, Polymorph and Wild Shape), with AC, HP, speed, abilities, senses, languages and challenge rating.",
+        "Filters for challenge rating, size, type, movement (fly, swim…), \"Wild Shape at level\" and \"Familiar\".",
+        "The Roll button next to attacks rolls to hit and then damage, following Tower > Gameplay. Mounts in Items open their stat block."
+      ]
+    },
+    {
+      "version": "0.113.0",
+      "date": "2026-12-29",
+      "it": [
+        "Biblioteca > Oggetti: cavalcature, finimenti, veicoli da tiro e navi dell'SRD 5.2.1, con prezzo, capacità di trasporto, velocità, equipaggio, CA e PF. Si aggiungono alla borsa come gli altri oggetti.",
+        "Dieci tabelle nuove: stile di vita, vitto e alloggio, gregari, incantesimi a pagamento, monili, creare oggetti, pozioni di guarigione e pergamene magiche. Sui Monili il pulsante \"Tira sulla tabella\" segue Torre > Gameplay.",
+        "Regole nuove con i calcoli: giorni e materie prime per creare un oggetto, costo delle pergamene, spese e peso tirato dalle cavalcature."
+      ],
+      "en": [
+        "Library > Items: mounts, tack, drawn vehicles and ships from SRD 5.2.1, with cost, carrying capacity, speed, crew, AC and HP. You add them to the bag like any other item.",
+        "Ten new tables: lifestyle, food and lodging, hirelings, spellcasting services, trinkets, crafting, potions of healing and spell scrolls. On Trinkets the \"Roll on the table\" button follows Tower > Gameplay.",
+        "New rules with calculations: days and raw materials to craft an item, scroll costs, expenses and the weight mounts can pull."
+      ]
+    },
+    {
+      "version": "0.112.0",
+      "date": "2026-12-29",
+      "it": [
+        "Biblioteca > Glossario: tutti i termini delle regole dell'SRD 5.2.1 in ordine alfabetico, con la ricerca. Se un termine ha già una sua voce, il glossario la richiama.",
+        "Il \"?\" accanto ai dati delle carte, nella scheda e nella creazione guidata spiega il termine in un riquadro, anche senza rete."
+      ],
+      "en": [
+        "Library > Glossary: every rules term from SRD 5.2.1 in alphabetical order, with search. If a term already has its own entry, the glossary points to it.",
+        "The \"?\" next to card data, on the sheet and in guided creation explains the term in a pop-up, even offline."
+      ]
+    },
+    {
+      "version": "0.111.0",
+      "date": "2026-12-29",
+      "it": [
+        "Biblioteca > Regole: 70 regole nuove dall'SRD 5.2.1 (azioni, combattimento, movimento, vista e sensi, pericoli, incantesimi, personaggio, mondo), ognuna con esempio e pagina. Quelle con un calcolo hanno la loro funzione provata; le altre sono segnate \"Senza calcolo\" con il motivo.",
+        "Ogni regola ha l'icona del suo argomento."
+      ],
+      "en": [
+        "Library > Rules: 70 new rules from SRD 5.2.1 (actions, combat, movement, vision and senses, hazards, spells, character, world), each with an example and page. Those with a calculation have their own tested function; the others are marked \"No calculation\" with the reason.",
+        "Each rule shows its topic's icon."
+      ]
+    },
+    {
+      "version": "0.110.1",
+      "date": "2026-12-29",
+      "it": [
+        "Creazione guidata (in prova): i nomi nelle caselle non si spezzano più a metà parola (se serve, meno colonne) e la barra dei passi mostra sempre il passo aperto sul telefono."
+      ],
+      "en": [
+        "Guided creation (preview): names in the tiles no longer break mid-word (fewer columns if needed) and the step bar always shows the open step on the phone."
+      ]
+    },
+    {
+      "version": "0.110.0",
+      "date": "2026-12-29",
+      "it": [
+        "Creazione guidata (in prova), passo 7 Incantesimi: trucchetti e incantesimi preparati del 1° livello dalla tabella della classe, scelti fra gli incantesimi della Biblioteca con la lista della classe; per il Mago prima il libro di sei incantesimi, poi i preparati fra quelli del libro."
+      ],
+      "en": [
+        "Guided creation (preview), step 7 Spells: level 1 cantrips and prepared spells from the class table, chosen among the Library spells of the class list; for the Wizard first the six-spell spellbook, then the prepared spells from the book."
+      ]
+    },
+    {
+      "version": "0.109.0",
+      "date": "2026-12-29",
+      "it": [
+        "Creazione guidata (in prova), passo 6 Equipaggiamento: i pacchetti della classe (A, B, a volte C) e del background (A o 50 mo) letti dalle voci della Biblioteca, con le voci a scelta (simbolo sacro, strumento musicale…). Regola nuova REG070 Equipaggiamento iniziale della classe (SRD p. 20)."
+      ],
+      "en": [
+        "Guided creation (preview), step 6 Equipment: the class packages (A, B, sometimes C) and the background packages (A or 50 GP) read from the Library entries, with the items to choose (holy symbol, musical instrument…). New rule REG070 Class Starting Equipment (SRD p. 20)."
+      ]
+    },
+    {
+      "version": "0.108.0",
+      "date": "2026-12-29",
+      "it": [
+        "Creazione guidata (in prova), passo 5 Caratteristiche: solo la serie standard 15, 14, 13, 12, 10, 8 (in campagna il metodo lo sceglie il DM); tocca una caratteristica per darle un numero, un numero già usato si scambia; il punteggio mostra l'aumento del background e il modificatore; la stella segna le caratteristiche della classe."
+      ],
+      "en": [
+        "Guided creation (preview), step 5 Ability Scores: only the standard array 15, 14, 13, 12, 10, 8 (in a campaign the DM chooses the method); tap an ability to give it a number, a number already used is swapped; the score shows the background increase and the modifier; the star marks the class abilities."
+      ]
+    },
+    {
+      "version": "0.107.0",
+      "date": "2026-12-29",
+      "it": [
+        "Creazione guidata (in prova), passo 4 Lingue: il Comune sempre, più due lingue standard a scelta dalla Biblioteca; in campagna il DM dice quali servono.",
+        "Regole nuove, da approvare in Revisione: REG068 Lingue iniziali (SRD p. 20) e REG069 Libro degli incantesimi del Mago (SRD p. 78)."
+      ],
+      "en": [
+        "Guided creation (preview), step 4 Languages: Common always, plus two standard languages of your choice from the Library; in a campaign the DM says which ones are useful.",
+        "New rules, to approve in Review: REG068 Starting Languages (SRD p. 20) and REG069 Wizard's Spellbook (SRD p. 78)."
+      ]
+    },
+    {
+      "version": "0.106.0",
+      "date": "2026-12-29",
+      "it": [
+        "Creazione guidata (in prova), passo 3 Specie: le specie della Biblioteca e solo le scelte che i loro dati chiedono: taglia, discendenza o lignaggio, caratteristica per i loro incantesimi e l'abilità di un tratto."
+      ],
+      "en": [
+        "Guided creation (preview), step 3 Species: the Library species and only the choices their data asks for: size, ancestry or lineage, ability for their spells and a trait's skill."
+      ]
+    },
+    {
+      "version": "0.105.0",
+      "date": "2026-12-29",
+      "it": [
+        "Creazione guidata (in prova), passo 2 Background: i background della Biblioteca con le caratteristiche che aumentano e il talento; abilità e strumento (a scelta per il Soldato); aumenti \"+2 e +1\" o \"+1, +1, +1\" controllati con la regola del background."
+      ],
+      "en": [
+        "Guided creation (preview), step 2 Background: the Library backgrounds with the abilities they increase and their feat; skills and tool (chosen for the Soldier); \"+2 and +1\" or \"+1, +1, +1\" increases checked with the background rule."
+      ]
+    },
+    {
+      "version": "0.104.0",
+      "date": "2026-12-29",
+      "it": [
+        "Creazione guidata del personaggio, in prova (solo in modalità sviluppatore, non salva ancora): \"Crea personaggio\" con i quattro modi e \"Ti guido io\" con la barra dei dieci passi.",
+        "Passo 1, Classe: le classi della Biblioteca (anche quelle del pacchetto del gruppo), il Dado Vita, le sottoclassi con il livello a cui si scelgono e le abilità della classe; \"Scopri di più\" apre la carta della Biblioteca.",
+        "La bozza si salva da sola solo su questo dispositivo."
+      ],
+      "en": [
+        "Guided character creation, preview (developer mode only, it doesn't save yet): \"Create character\" with the four ways and \"Guide me\" with the ten-step bar.",
+        "Step 1, Class: the classes in the Library (group pack ones too), Hit Die, the subclasses with the level they're chosen at and the class skills; \"Learn more\" opens the Library card.",
+        "The draft saves by itself, only on this device."
+      ]
+    },
+    {
+      "version": "0.103.2",
+      "date": "2026-12-29",
+      "it": [
+        "Pacchetto del gruppo (ancora spento): le voci private possono citare voci SRD e voci di un altro pacchetto privato senza essere scartate; la costruzione del pacchetto privato conosce le voci SRD; un pacchetto privato con lo stesso nome di uno pubblico non ne blocca più gli aggiornamenti."
+      ],
+      "en": [
+        "Group pack (still off): private entries can link SRD entries and entries of another private pack without being discarded; building the private pack knows the SRD entries; a private pack with the same name as a public one no longer blocks its updates."
+      ]
+    },
+    {
+      "version": "0.103.1",
+      "date": "2026-12-29",
+      "it": [
+        "Scheda della classe, linguetta Tabella: prima la tabella dei livelli 1–20, poi i dati (Dado Vita, competenze, equipaggiamento) in una riga chiusa \"Dati della classe\"; le suppliche e la metamagia lì sono solo contate, l'elenco è nella loro linguetta.",
+        "Le linguette della classe stanno in una riga sola, che sul telefono scorre di lato.",
+        "Ricerca sul telefono: scelto un filtro, il pannello si chiude da solo e il filtro resta in alto (es. \"Solo Warlock\"). Le suppliche trovate dicono \"Supplica · Warlock\"."
+      ],
+      "en": [
+        "Class sheet, Table tab: first the level 1–20 table, then the data (Hit Die, proficiencies, equipment) in a closed \"Class data\" row; invocations and metamagic are only counted there, the list is in their own tab.",
+        "The class tabs sit on a single row, which scrolls sideways on the phone.",
+        "Search on the phone: after picking a filter the panel closes by itself and the filter stays at the top (e.g. \"Only Warlock\"). Invocations found say \"Invocation · Warlock\"."
+      ]
+    },
+    {
+      "version": "0.103.0",
+      "date": "2026-12-29",
+      "it": [
+        "Ogni pulsante \"Tira\" segue Torre > Gameplay, senza chiederlo ogni volta: su Automatico tira Atlas, su Manuale scrivi il risultato del tuo dado vero e Atlas somma i modificatori.",
+        "La carta di un incantesimo (Tira danni, Tira cura, Tira PF temporanei) ora segue il Manuale: scrivi il totale di ogni gruppo di dadi (es. 8d6) e il risultato dice \"dadi veri\".",
+        "Anche il prototipo dei dadi 3D della modalità sviluppatore segue la stessa scelta."
+      ],
+      "en": [
+        "Every \"Roll\" button follows Tower > Gameplay, without asking each time: on Automatic Atlas rolls, on Manual you enter your real die and Atlas adds the modifiers.",
+        "A spell card (Roll damage, Roll healing, Roll temporary HP) now follows Manual: enter the total of each group of dice (e.g. 8d6) and the result says \"real dice\".",
+        "The developer-mode 3D dice prototype follows the same choice too."
+      ]
+    },
+    {
+      "version": "0.102.0",
+      "date": "2026-12-29",
+      "it": [
+        "Fallimento critico: con l'1 naturale il dado si spezza a metà e le due metà si allontanano, al posto della scossa. Vale per ogni dado e ogni modo di tiro.",
+        "Un tocco salta l'animazione; con \"Riduci animazioni\" il dado compare già spezzato e fermo. Il critico resta com'era.",
+        "Correzione: con il testo molto grande la scritta \"Fallimento critico\" o \"Critico!\" va a capo invece di uscire dal riquadro."
+      ],
+      "en": [
+        "Critical failure: on a natural 1 the die breaks in half and the two halves drift apart, instead of the shake. It works with every die and every roll mode.",
+        "A tap skips the animation; with \"Reduce motion\" the die appears already broken and still. Critical hits stay as they were.",
+        "Fix: with very large text, \"Critical failure\" or \"Critical!\" wraps instead of overflowing the box."
+      ]
+    },
+    {
+      "version": "0.101.0",
+      "date": "2026-12-29",
+      "it": [
+        "In Biblioteca la categoria Classi mostra le 12 classi; le sottoclassi si aprono dalla loro classe. Le schede delle sottoclassi non cambiano e la Ricerca ovunque le trova ancora, con scritto di quale classe sono (es. \"Sottoclasse · Warlock\").",
+        "La scheda di una classe è a linguette: Tabella (dati e livelli dal 1° al 20°), Privilegi, Suppliche o Metamagia se la classe le ha, Sottoclassi e Incantesimi.",
+        "Privilegi e suppliche sono righe chiuse con il livello: un tocco apre il testo, identico a prima. Gli incantesimi della classe sono divisi per livello.",
+        "Dalla Ricerca ovunque, una parola trovata in un privilegio o in una supplica apre la classe su quella riga, già aperta."
+      ],
+      "en": [
+        "In the Library the Classes category shows the 12 classes; subclasses open from their class. Subclass cards do not change and Search everywhere still finds them, saying which class they belong to (e.g. \"Subclass · Warlock\").",
+        "A class card has tabs: Table (traits and levels 1 to 20), Features, Invocations or Metamagic if the class has them, Subclasses and Spells.",
+        "Features and invocations are closed rows with their level: a tap opens the text, the same as before. The class spells are grouped by level.",
+        "From Search everywhere, a word found in a feature or invocation opens the class on that row, already open."
+      ]
+    },
+    {
+      "version": "0.100.0",
+      "date": "2026-12-29",
+      "it": [
+        "Nuova lente nella Mappa, accanto alla campanella: la Ricerca ovunque trova incantesimi, oggetti, classi, regole e tutto il resto del compendio, in italiano e inglese, anche con errori di battitura.",
+        "Con \"Anche nel testo\" cerca anche dentro le descrizioni e mostra la frase con la parola evidenziata; nelle classi dice in quale privilegio o supplica compare.",
+        "Filtri \"Cerca solo in\": una classe (per esempio solo Warlock) o un tipo di voce. Funziona anche senza rete.",
+        "Le ricerche recenti restano solo su questo dispositivo e si cancellano con un tocco."
+      ],
+      "en": [
+        "New magnifying glass on the Map, next to the bell: Search everywhere finds spells, items, classes, rules and the rest of the compendium, in English and Italian, even with typos.",
+        "With \"Also in the text\" it also searches inside descriptions and shows the sentence with the word highlighted; for classes it says which feature or invocation it is in.",
+        "\"Search only in\" filters: one class (for example only Warlock) or one type of entry. It works offline too.",
+        "Recent searches stay only on this device and can be cleared with one tap."
+      ]
+    },
+    {
+      "version": "0.99.0",
+      "date": "2026-12-26",
+      "it": [
+        "La scheda del personaggio mostra le 6 caratteristiche con punteggio e modificatore, non più solo la Forza.",
+        "Il personaggio è pronto per specie, background, classi, talenti, lingue e incantesimi (dati salvati per codice): arriveranno con la creazione guidata.",
+        "I personaggi che hai già si aprono come prima: Forza, taglia, borsa e inventario restano identici; le altre caratteristiche partono da 10."
+      ],
+      "en": [
+        "The character sheet shows the 6 abilities with score and modifier, not just Strength.",
+        "Characters are ready for species, background, classes, feats, languages and spells (saved by code): they will come with guided creation.",
+        "Your existing characters open as before: Strength, size, purse and inventory stay the same; the other abilities start at 10."
+      ]
+    },
+    {
       "version": "0.98.0",
       "date": "2026-12-26",
       "it": [

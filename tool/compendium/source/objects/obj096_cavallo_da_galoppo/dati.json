@@ -1,0 +1,25 @@
+{
+ "id": "OBJ096",
+ "slug": "item.riding_horse",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "mount",
+  "priceCp": 7500,
+  "weightLb": 0,
+  "carryLb": 480,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG001",
+  "creature": "CRE015"
+ },
+ "links": [
+  "CRE015",
+  "OBJ103",
+  "OBJ104",
+  "OBJ105",
+  "OBJ106",
+  "OBJ111",
+  "REG031"
+ ]
+}

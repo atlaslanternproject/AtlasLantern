@@ -1,0 +1,16 @@
+{
+ "id": "SAZ128",
+ "slug": "spell_action.dominate_beast",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL188",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL188"
+ ]
+}

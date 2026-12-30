@@ -1,0 +1,16 @@
+{
+ "name": {
+  "it": "Sella esotica",
+  "en": "Exotic Saddle"
+ },
+ "aliases": {
+  "it": [],
+  "en": [
+   "Saddle, Exotic"
+  ]
+ },
+ "text": {
+  "it": "Una sella include un morso, una briglia, delle redini e qualunque altra attrezzatura necessaria per il suo utilizzo. È necessaria una sella esotica per cavalcare una creatura acquatica o volante.",
+  "en": "A saddle comes with a bit, a bridle, reins, and any other equipment needed to use the saddle. An Exotic Saddle is required for riding an aquatic or a flying mount."
+ }
+}

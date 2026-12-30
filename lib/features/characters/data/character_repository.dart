@@ -36,6 +36,13 @@ class CharacterRepository {
         'updatedAt': FieldValue.serverTimestamp(),
       });
 
+  /// Il server ha davvero il personaggio [id]? Aspetta prima le scritture in attesa su questo
+  /// dispositivo (senza rete aspetta la rete). Serve alla bozza della creazione (creation_save.dart).
+  Future<bool> isOnServer(String uid, String id) async {
+    await _db.waitForPendingWrites();
+    return (await _col(uid).doc(id).get(const GetOptions(source: Source.server))).exists;
+  }
+
   /// Scrive solo i campi [fields] (da changedFields, undoPlan o repairFields).
   Future<void> writeFields(String uid, String id, Map<String, Object?> fields) =>
       _col(uid).doc(id).update({

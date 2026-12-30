@@ -1,0 +1,25 @@
+{
+ "id": "OBJ102",
+ "slug": "item.pony",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "mount",
+  "priceCp": 3000,
+  "weightLb": 0,
+  "carryLb": 225,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG001",
+  "creature": "CRE063"
+ },
+ "links": [
+  "CRE063",
+  "OBJ103",
+  "OBJ104",
+  "OBJ105",
+  "OBJ106",
+  "OBJ111",
+  "REG031"
+ ]
+}

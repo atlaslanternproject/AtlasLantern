@@ -18,6 +18,7 @@ class AtlasSettingsCard extends StatelessWidget {
     super.key,
     this.icon,
     this.iconAsset,
+    this.leading,
     required this.title,
     required this.subtitle,
     this.onTap,
@@ -30,6 +31,9 @@ class AtlasSettingsCard extends StatelessWidget {
 
   /// Al posto della freccia (es. un interruttore). Ignorato per le voci in arrivo.
   final Widget? trailing;
+
+  /// Al posto dell'icona (es. il ritratto di un personaggio); null = l'icona.
+  final Widget? leading;
 
   final IconData? icon;
 
@@ -72,9 +76,10 @@ class AtlasSettingsCard extends StatelessWidget {
                     padding: const EdgeInsets.all(AtlasSpacing.md),
                     child: Row(
                       children: [
-                        iconAsset != null
-                            ? AtlasIcon(iconAsset!, color: context.atlas.primary)
-                            : Icon(icon, color: context.atlas.primary),
+                        leading ??
+                            (iconAsset != null
+                                ? AtlasIcon(iconAsset!, color: context.atlas.primary)
+                                : Icon(icon, color: context.atlas.primary)),
                         const SizedBox(width: AtlasSpacing.md),
                         Expanded(
                           child: Column(

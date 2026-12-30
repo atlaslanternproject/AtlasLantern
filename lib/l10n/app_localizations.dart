@@ -1592,7 +1592,7 @@ abstract class AppLocalizations {
   /// No description provided for @dataWhatWeStoreBody.
   ///
   /// In en, this message translates to:
-  /// **'On the server (Google Firebase, in the European Union):\n• email and how you sign in (password, Google or Discord);\n• username, profile creation date and portrait, if you upload one;\n• your preferences: language, appearance, accessibility, gameplay, alerts and dice mode (so you find them on every device).\n\nOnly on this device:\n• navigation, vibration and sounds;\n• roll history, cached images and \"Stay signed in\".\n\nNo ads, no selling of data, no artificial intelligence.'**
+  /// **'On the server (Google Firebase, in the European Union):\n• email and how you sign in (password, Google or Discord);\n• username, profile creation date and portrait, if you upload one;\n• your characters, with the text you write and their portraits, if you upload them (only you can see them);\n• your preferences: language, appearance, accessibility, gameplay, alerts and dice mode (so you find them on every device).\n\nOnly on this device:\n• the draft of the character you are creating;\n• navigation, vibration and sounds;\n• roll history, cached images and \"Stay signed in\".\n\nNo ads, no selling of data, no artificial intelligence.'**
   String get dataWhatWeStoreBody;
 
   /// No description provided for @dataExport.
@@ -2738,7 +2738,7 @@ abstract class AppLocalizations {
   /// No description provided for @compTypeName.
   ///
   /// In en, this message translates to:
-  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} feat{Feat} background{Background} spell_action{Roll data} species{Species} class{Class} subclass{Subclass} other{{type}}}'**
+  /// **'{type, select, spell{Spell} condition{Condition} ability{Ability} skill{Skill} damage_type{Damage type} coin{Coin} rule{Rule} item{Item} tool{Tool} weapon{Weapon} weapon_property{Weapon property} weapon_mastery{Weapon mastery} armor{Armor} language{Language} feat{Feat} background{Background} spell_action{Roll data} species{Species} class{Class} subclass{Subclass} glossary{Glossary term} equipment_table{Equipment table} monster{Monster} plane{Plane} other{{type}}}'**
   String compTypeName(String type);
 
   /// No description provided for @ruleAbilityName.
@@ -2774,7 +2774,7 @@ abstract class AppLocalizations {
   /// No description provided for @compItemCategory.
   ///
   /// In en, this message translates to:
-  /// **'{category, select, container{Container} light{Light and fire} consumable{Consumable} focus{Spellcasting focus} utility{Gear} camp{Clothes and camp} pack{Equipment pack} tool{Tool} weapon{Weapon} armor{Armor} other{Item}}'**
+  /// **'{category, select, container{Container} light{Light and fire} consumable{Consumable} focus{Spellcasting focus} utility{Gear} camp{Clothes and camp} pack{Equipment pack} mount{Mount} vehicle{Tack and vehicles} ship{Ship} tool{Tool} weapon{Weapon} armor{Armor} other{Item}}'**
   String compItemCategory(String category);
 
   /// No description provided for @compItemRarity.
@@ -3104,7 +3104,7 @@ abstract class AppLocalizations {
   /// No description provided for @compCategoryName.
   ///
   /// In en, this message translates to:
-  /// **'{category, select, spells{Spells} items{Items} conditions{Conditions} classes{Classes} species{Species} backgrounds{Backgrounds} feats{Feats} monsters{Monsters} rules{Rules} other{{category}}}'**
+  /// **'{category, select, spells{Spells} items{Items} conditions{Conditions} classes{Classes} species{Species} backgrounds{Backgrounds} feats{Feats} monsters{Monsters and creatures} rules{Rules} glossary{Glossary} multiverse{Multiverse} other{{category}}}'**
   String compCategoryName(String category);
 
   /// No description provided for @compEntries.
@@ -3500,7 +3500,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA9.
   ///
   /// In en, this message translates to:
-  /// **'Tower (Settings) > Account > Delete account. Profile, username and portrait are deleted.'**
+  /// **'Tower (Settings) > Account > Delete account. Profile, username, portrait and characters, with their portraits, are deleted.'**
   String get faqA9;
 
   /// No description provided for @faqQ10.
@@ -4301,10 +4301,10 @@ abstract class AppLocalizations {
   /// **'Skip'**
   String get newsSkip;
 
-  /// Full privacy notice text. DRAFT to be approved by the owner.
+  /// No description provided for @privacyPolicyBody.
   ///
   /// In en, this message translates to:
-  /// **'AtlasLantern privacy notice (updated 7 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by Tommaso Dal Santo (AtlasLantern), the data controller. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, Google or Discord). If you use Discord we only keep the link between your Discord ID and your account.\n• Your username and the date your profile was created.\n• The portrait you choose to upload, if any (resized by the app, at most 1 MB).\n• Your app preferences (language, appearance, accessibility, gameplay, alerts, dice mode), so you find them on every device.\nOn your device only: navigation, vibration, sounds, roll history, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Storage, Hosting and server functions in europe-west1, Belgium). On the website we use Google reCAPTCHA Enterprise (Firebase App Check) to block automated requests: Google receives technical data about the browser and device, with no \"I\'m not a robot\" test. Google may keep technical logs (for example the IP address) to run the service. Data location: European Union — profile and username in Firestore region eur3 (Europe), portraits in Cloud Storage region europe-west1 (Belgium).\n\nWhy we use it\nTo let you sign in, to protect the service from abuse and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. You can delete it from Settings > Account: your profile, username, preferences, portrait and Discord link are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.'**
+  /// **'AtlasLantern privacy notice (updated 30 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by Tommaso Dal Santo (AtlasLantern), the data controller. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, Google or Discord). If you use Discord we only keep the link between your Discord ID and your account.\n• Your username and the date your profile was created.\n• The portrait you choose to upload, if any (resized by the app, at most 1 MB).\n• If you create a character, also the text you write (name, appearance, personality and story). You can export it, and it is deleted with the character or with your account.\n• Your characters\' portraits, if you upload them: one image per character, visible only to you. They are deleted when you remove the portrait, delete the character or delete your account.\n• Your app preferences (language, appearance, accessibility, gameplay, alerts, dice mode), so you find them on every device.\nOn your device only: navigation, vibration, sounds, roll history, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Storage, Hosting and server functions in europe-west1, Belgium). On the website we use Google reCAPTCHA Enterprise (Firebase App Check) to block automated requests: Google receives technical data about the browser and device, with no \"I\'m not a robot\" test. Google may keep technical logs (for example the IP address) to run the service. Data location: European Union — profile and username in Firestore region eur3 (Europe), portraits in Cloud Storage region europe-west1 (Belgium).\n\nWhy we use it\nTo let you sign in, to protect the service from abuse and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. You can delete it from Settings > Account: your profile, username, preferences, portrait, characters with their portraits and Discord link are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.'**
   String get privacyPolicyBody;
 
   /// No description provided for @commonContinue.
@@ -4988,7 +4988,7 @@ abstract class AppLocalizations {
   /// No description provided for @characterEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Create your first character. For now it has a name, Strength, size, purse and inventory: the rest of the sheet will come in the next stages.'**
+  /// **'Create your first character: I\'ll take you step by step, or you can pick a ready one.'**
   String get characterEmptyBody;
 
   /// No description provided for @characterSummary.
@@ -5108,7 +5108,7 @@ abstract class AppLocalizations {
   /// No description provided for @characterSheetSoon.
   ///
   /// In en, this message translates to:
-  /// **'For now the sheet has name, Strength, size, purse and inventory. Classes, hit points and level will come in the next stages.'**
+  /// **'For now the sheet shows name, the 6 abilities, size, purse and inventory. Class, hit points and level will come in the next steps.'**
   String get characterSheetSoon;
 
   /// No description provided for @characterMoreActions.
@@ -6476,7 +6476,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA60.
   ///
   /// In en, this message translates to:
-  /// **'Buttons are only there for spells with damage, healing or Temporary Hit Points to roll, and only after their data has been checked and approved. Spells whose effects change case by case (for example a damage type of your choice) stay text only: the GM decides by reading the description.'**
+  /// **'Buttons are only there for spells with damage, healing or Temporary Hit Points to roll, and only after their data has been checked and approved. Spells whose effects change case by case stay text only: the GM decides by reading the description.'**
   String get faqA60;
 
   /// No description provided for @spellRollCritRays.
@@ -6974,7 +6974,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA63.
   ///
   /// In en, this message translates to:
-  /// **'In Library > Classes: the 12 classes and 12 subclasses of SRD 5.2.1, approved and visible to everyone, guests and offline included. Each subclass has its own icon; a class card has the level table from 1 to 20.'**
+  /// **'Library > Classes holds the 12 classes of SRD 5.2.1, visible to everyone, guests and offline included. Subclasses open from their class, in the Subclasses tab; Search everywhere still finds them and says which class they belong to. A class card has tabs: the level Table from 1 to 20, Features (closed rows that open with a tap), Invocations or Metamagic if the class has them, Subclasses and Spells.'**
   String get faqA63;
 
   /// No description provided for @compClassFeatChoice.
@@ -7090,6 +7090,2460 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every class choice says when it can be changed, as written in the SRD: \"permanent\" never changes; others change when you gain a level or after a rest. Choices made \"at each use\" (e.g. Brutal Strike) are not fixed: you pick them at the table each time, and the card says how many effects you can use at once. The DM has the final say.'**
   String get faqA64;
+
+  /// No description provided for @characterAbilityCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability'**
+  String get characterAbilityCol;
+
+  /// No description provided for @characterScoreCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get characterScoreCol;
+
+  /// No description provided for @characterModCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Modifier'**
+  String get characterModCol;
+
+  /// No description provided for @characterAbilityRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({abbr})'**
+  String characterAbilityRow(String name, String abbr);
+
+  /// No description provided for @characterSizeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Size: {size}'**
+  String characterSizeLine(String size);
+
+  /// No description provided for @faqQ65.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are all my character\'s abilities except Strength 10?'**
+  String get faqQ65;
+
+  /// No description provided for @faqA65.
+  ///
+  /// In en, this message translates to:
+  /// **'Until now a character only saved Strength. The other 5 abilities start at 10 and will be chosen with guided creation (standard array, point buy or dice rolled at the table). Strength, size, purse and inventory stay as they were.'**
+  String get faqA65;
+
+  /// No description provided for @homeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search everywhere'**
+  String get homeSearch;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search everywhere'**
+  String get searchTitle;
+
+  /// No description provided for @searchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In English and Italian, even with typos'**
+  String get searchSubtitle;
+
+  /// No description provided for @searchCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No results} =1{1 result} other{{count} results}}'**
+  String searchCount(int count);
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search an entry, a rule, a word'**
+  String get searchHint;
+
+  /// No description provided for @searchModeNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Names only'**
+  String get searchModeNames;
+
+  /// No description provided for @searchModeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Also in the text'**
+  String get searchModeText;
+
+  /// No description provided for @searchAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get searchAll;
+
+  /// No description provided for @searchOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {name}'**
+  String searchOnly(String name);
+
+  /// No description provided for @searchMoreFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'More filters'**
+  String get searchMoreFilters;
+
+  /// No description provided for @searchScopeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search only in'**
+  String get searchScopeTitle;
+
+  /// No description provided for @searchScopeClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get searchScopeClass;
+
+  /// No description provided for @searchScopeType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get searchScopeType;
+
+  /// No description provided for @searchAllClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get searchAllClasses;
+
+  /// No description provided for @searchGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'{group, select, library{Library} rules{Rules} inName{In the name} inText{In the text} other{{group}}}'**
+  String searchGroup(String group);
+
+  /// No description provided for @searchAlsoInText.
+  ///
+  /// In en, this message translates to:
+  /// **'Also in the text:'**
+  String get searchAlsoInText;
+
+  /// No description provided for @searchSectionLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (level {level})'**
+  String searchSectionLevel(String name, int level);
+
+  /// No description provided for @searchRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent searches'**
+  String get searchRecent;
+
+  /// No description provided for @searchRecentClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get searchRecentClear;
+
+  /// No description provided for @searchRecentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved only on this device.'**
+  String get searchRecentNote;
+
+  /// No description provided for @searchTextMin.
+  ///
+  /// In en, this message translates to:
+  /// **'To search inside the texts, type at least {count} letters.'**
+  String searchTextMin(int count);
+
+  /// No description provided for @faqQ66.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I search for a word inside the descriptions?'**
+  String get faqQ66;
+
+  /// No description provided for @faqA66.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the magnifying glass at the top of the Map and choose \"Also in the text\". Entries with that name come first, then the sentences found in the texts, with the word highlighted. With \"More filters\" you search only one class or one type of entry. You need at least 3 letters; it works offline too.'**
+  String get faqA66;
+
+  /// No description provided for @classTabTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get classTabTable;
+
+  /// No description provided for @classTabFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Features'**
+  String get classTabFeatures;
+
+  /// No description provided for @classTabSubclasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Subclasses'**
+  String get classTabSubclasses;
+
+  /// No description provided for @classTabSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Spells'**
+  String get classTabSpells;
+
+  /// No description provided for @classIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 1 and multiclassing'**
+  String get classIntroTitle;
+
+  /// No description provided for @classSubclassChosenAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen at level {level}.'**
+  String classSubclassChosenAt(int level);
+
+  /// No description provided for @classNoSubclasses.
+  ///
+  /// In en, this message translates to:
+  /// **'No subclasses to show.'**
+  String get classNoSubclasses;
+
+  /// No description provided for @classCantrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrips'**
+  String get classCantrips;
+
+  /// No description provided for @classSpellLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String classSpellLevel(int level);
+
+  /// No description provided for @classSpellCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 spell} other{{count} spells}}'**
+  String classSpellCount(int count);
+
+  /// No description provided for @diceTestEnterTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the total of {dice}'**
+  String diceTestEnterTotal(String dice);
+
+  /// No description provided for @diceTestRangeTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} - {max}'**
+  String diceTestRangeTotal(int min, int max);
+
+  /// No description provided for @diceTestOutOfRangeTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'The total of {dice} goes from {min} to {max}'**
+  String diceTestOutOfRangeTotal(String dice, int min, int max);
+
+  /// No description provided for @spellRollRealDice.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} ({dice}, real dice)'**
+  String spellRollRealDice(int total, String dice);
+
+  /// No description provided for @faqQ67.
+  ///
+  /// In en, this message translates to:
+  /// **'I chose Manual: how do I roll a spell\'s damage?'**
+  String get faqQ67;
+
+  /// No description provided for @faqA67.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll your real dice at the table. Atlas asks for the total of each group of dice (e.g. \"Enter the total of 8d6\", from 8 to 48) and adds fixed numbers and the modifier by itself. It works for every \"Roll\" button in the app; to let Atlas roll, choose Automatic in Tower > Gameplay.'**
+  String get faqA67;
+
+  /// No description provided for @classDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class data'**
+  String get classDataTitle;
+
+  /// No description provided for @classDataPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit Die d{die}, proficiencies, equipment'**
+  String classDataPreview(int die);
+
+  /// No description provided for @classChoiceSeeTab.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}; see {tab}'**
+  String classChoiceSeeTab(String count, String tab);
+
+  /// No description provided for @searchOptionKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{cls, select, warlock{Invocation} sorcerer{Metamagic} other{Option}}'**
+  String searchOptionKind(String cls);
+
+  /// No description provided for @creationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create character'**
+  String get creationTitle;
+
+  /// No description provided for @creationTryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided creation (preview)'**
+  String get creationTryTitle;
+
+  /// No description provided for @creationTryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Being tested, developer mode only'**
+  String get creationTryHint;
+
+  /// No description provided for @creationMethodLucien.
+  ///
+  /// In en, this message translates to:
+  /// **'First time? Choose \"Guide me\": ten steps, and I\'ll explain every odd word.'**
+  String get creationMethodLucien;
+
+  /// No description provided for @creationMethodGuided.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide me'**
+  String get creationMethodGuided;
+
+  /// No description provided for @creationMethodGuidedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten steps with explanations and choices from the compendium'**
+  String get creationMethodGuidedHint;
+
+  /// No description provided for @creationMethodQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick sheet'**
+  String get creationMethodQuick;
+
+  /// No description provided for @creationMethodQuickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything on one page, for those who know the rules'**
+  String get creationMethodQuickHint;
+
+  /// No description provided for @creationMethodRandom.
+  ///
+  /// In en, this message translates to:
+  /// **'Random character'**
+  String get creationMethodRandom;
+
+  /// No description provided for @creationMethodRandomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows the rules, but fate decides'**
+  String get creationMethodRandomHint;
+
+  /// No description provided for @creationMethodReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready-made characters'**
+  String get creationMethodReady;
+
+  /// No description provided for @creationMethodReadyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a ready-made hero and play right away'**
+  String get creationMethodReadyHint;
+
+  /// No description provided for @creationStepName.
+  ///
+  /// In en, this message translates to:
+  /// **'{step, select, classe{Class} background{Background} specie{Species} lingue{Languages} caratteristiche{Ability Scores} equipaggiamento{Equipment} incantesimi{Spells} aspetto{Appearance} dettagli{Details} riepilogo{Summary} other{Step}}'**
+  String creationStepName(String step);
+
+  /// No description provided for @creationStepHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{step, select, classe{Choose your character\'s class.} background{Choose what they did before adventuring.} specie{Choose your species.} lingue{You know Common and two more languages of your choice.} caratteristiche{Assign the numbers to the six abilities.} equipaggiamento{Choose your starting equipment.} incantesimi{Choose your cantrips and spells.} aspetto{As on the second page of the 2014 sheet.} dettagli{Name, personality and story.} riepilogo{Check everything before confirming.} other{}}'**
+  String creationStepHint(String step);
+
+  /// No description provided for @creationStepLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n}: {name}'**
+  String creationStepLabel(int n, String name);
+
+  /// No description provided for @creationDraftNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved automatically, only on this device: it is lost if you clear the browser or app data.'**
+  String get creationDraftNote;
+
+  /// No description provided for @creationBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get creationBack;
+
+  /// No description provided for @creationNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get creationNext;
+
+  /// No description provided for @creationMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn more'**
+  String get creationMore;
+
+  /// No description provided for @creationTextComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Text coming soon'**
+  String get creationTextComing;
+
+  /// No description provided for @creationMissingData.
+  ///
+  /// In en, this message translates to:
+  /// **'Some data needed for the calculations is missing: it can be chosen once the entry is complete.'**
+  String get creationMissingData;
+
+  /// No description provided for @creationCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {of}'**
+  String creationCount(int n, int of);
+
+  /// No description provided for @creationHitDie.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit Die d{die}'**
+  String creationHitDie(int die);
+
+  /// No description provided for @creationSubclasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Subclasses (chosen at level {level})'**
+  String creationSubclasses(int level);
+
+  /// No description provided for @creationClassSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Class skills'**
+  String get creationClassSkills;
+
+  /// No description provided for @creationFeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Feat: {name}'**
+  String creationFeat(String name);
+
+  /// No description provided for @creationTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool of your choice'**
+  String get creationTool;
+
+  /// No description provided for @creationIncreases.
+  ///
+  /// In en, this message translates to:
+  /// **'Increases {list}'**
+  String creationIncreases(String list);
+
+  /// No description provided for @creationIncreaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How you increase your scores'**
+  String get creationIncreaseTitle;
+
+  /// No description provided for @creationIncreaseTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'+2 and +1'**
+  String get creationIncreaseTwo;
+
+  /// No description provided for @creationIncreaseThree.
+  ///
+  /// In en, this message translates to:
+  /// **'+1, +1, +1'**
+  String get creationIncreaseThree;
+
+  /// No description provided for @creationSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed {value}'**
+  String creationSpeed(String value);
+
+  /// No description provided for @creationSpeciesOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Ancestry, lineage or legacy'**
+  String get creationSpeciesOption;
+
+  /// No description provided for @creationSpeciesSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Species skill'**
+  String get creationSpeciesSkill;
+
+  /// No description provided for @creationLanguagesStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard languages'**
+  String get creationLanguagesStandard;
+
+  /// No description provided for @creationLanguageAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (always)'**
+  String creationLanguageAlways(String name);
+
+  /// No description provided for @creationLanguagesDm.
+  ///
+  /// In en, this message translates to:
+  /// **'If you play in a campaign, ask the DM which languages may be useful. Rare languages only come from features or from the DM.'**
+  String get creationLanguagesDm;
+
+  /// No description provided for @creationStandardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard array: {values}. Tap a card to pick its number, or press and drag. In a campaign the GM chooses the method for ability scores.'**
+  String creationStandardHint(String values);
+
+  /// No description provided for @creationStarHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The star marks the most important ability for your class.'**
+  String get creationStarHint;
+
+  /// No description provided for @creationModifier.
+  ///
+  /// In en, this message translates to:
+  /// **'mod. {value}'**
+  String creationModifier(String value);
+
+  /// No description provided for @creationTapToAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to assign'**
+  String get creationTapToAssign;
+
+  /// No description provided for @creationScoreFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{base} + {bonus} from background'**
+  String creationScoreFrom(int base, int bonus);
+
+  /// No description provided for @creationEquipmentClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class equipment'**
+  String get creationEquipmentClass;
+
+  /// No description provided for @creationEquipmentBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background equipment'**
+  String get creationEquipmentBackground;
+
+  /// No description provided for @creationEquipmentGp.
+  ///
+  /// In en, this message translates to:
+  /// **'{gp} GP'**
+  String creationEquipmentGp(int gp);
+
+  /// No description provided for @creationEquipmentPickOne.
+  ///
+  /// In en, this message translates to:
+  /// **'one of your choice'**
+  String get creationEquipmentPickOne;
+
+  /// No description provided for @creationEquipmentSameTool.
+  ///
+  /// In en, this message translates to:
+  /// **'the tool chosen before'**
+  String get creationEquipmentSameTool;
+
+  /// No description provided for @creationEquipmentChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'To choose'**
+  String get creationEquipmentChoose;
+
+  /// No description provided for @creationEquipmentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins can be spent right away on other equipment, together with the DM. Items go into the inventory when you save the character in the Summary.'**
+  String get creationEquipmentNote;
+
+  /// No description provided for @creationNeedsStep.
+  ///
+  /// In en, this message translates to:
+  /// **'First choose: {step}.'**
+  String creationNeedsStep(String step);
+
+  /// No description provided for @creationCantrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrips'**
+  String get creationCantrips;
+
+  /// No description provided for @creationPreparedSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared spells'**
+  String get creationPreparedSpells;
+
+  /// No description provided for @creationSpellbook.
+  ///
+  /// In en, this message translates to:
+  /// **'Spellbook'**
+  String get creationSpellbook;
+
+  /// No description provided for @creationPreparedFromBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared spells are chosen from those in the spellbook.'**
+  String get creationPreparedFromBook;
+
+  /// No description provided for @creationNoSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Your class doesn\'t cast spells at level 1: you can go on.'**
+  String get creationNoSpells;
+
+  /// No description provided for @creationSpellsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'The Library has {count} entries for this choice, {needed} are needed: ask the DM how to complete it.'**
+  String creationSpellsShort(int count, int needed);
+
+  /// No description provided for @creationSpellHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a spell to choose or remove it: its short card appears right below.'**
+  String get creationSpellHint;
+
+  /// No description provided for @faqQ68.
+  ///
+  /// In en, this message translates to:
+  /// **'What is \"Guide me\" and where is the character I\'m creating?'**
+  String get faqQ68;
+
+  /// No description provided for @faqA68.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s the guided creation: find it in the Tavern, under \"New character\". It takes you through ten steps, from class to Summary, using only the entries you see in the Library. The draft stays only on this device: clearing the browser data loses it. With \"Confirm\" the character is saved to your account and you\'ll find it in the Tavern.'**
+  String get faqA68;
+
+  /// No description provided for @compRuleTextOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'No calculation'**
+  String get compRuleTextOnly;
+
+  /// No description provided for @faqQ69.
+  ///
+  /// In en, this message translates to:
+  /// **'What does \"No calculation\" mean on a rule?'**
+  String get faqQ69;
+
+  /// No description provided for @faqA69.
+  ///
+  /// In en, this message translates to:
+  /// **'Some rules only explain what happens at the table (for example Alignment or Teleportation): there\'s no number to compute, so the app shows the text and the reason. Rules with a number (DCs, damage, distances) have a tested calculation the app will use on the sheet and in rolls. The GM always has the final word.'**
+  String get faqA69;
+
+  /// No description provided for @glossaryHelpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What is: {name}?'**
+  String glossaryHelpLabel(String name);
+
+  /// No description provided for @glossaryOpenEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the entry: {name}'**
+  String glossaryOpenEntry(String name);
+
+  /// No description provided for @faqQ70.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the \"?\" next to some words for?'**
+  String get faqQ70;
+
+  /// No description provided for @faqA70.
+  ///
+  /// In en, this message translates to:
+  /// **'It explains the rules term with the glossary definition (for example Saving Throw or Concentration). If the term has a full entry in the Library, you can open it from there. It works offline too. All terms are also in Library > Glossary.'**
+  String get faqA70;
+
+  /// No description provided for @compItemCarry.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrying capacity'**
+  String get compItemCarry;
+
+  /// No description provided for @compShipSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get compShipSpeed;
+
+  /// No description provided for @compShipCrew.
+  ///
+  /// In en, this message translates to:
+  /// **'Crew'**
+  String get compShipCrew;
+
+  /// No description provided for @compShipPassengers.
+  ///
+  /// In en, this message translates to:
+  /// **'Passengers'**
+  String get compShipPassengers;
+
+  /// No description provided for @compShipCargo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cargo (tons)'**
+  String get compShipCargo;
+
+  /// No description provided for @compShipAc.
+  ///
+  /// In en, this message translates to:
+  /// **'Armor Class'**
+  String get compShipAc;
+
+  /// No description provided for @compShipHp.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit Points'**
+  String get compShipHp;
+
+  /// No description provided for @compShipThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage threshold'**
+  String get compShipThreshold;
+
+  /// No description provided for @compRollTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll on the table ({dice})'**
+  String compRollTable(String dice);
+
+  /// No description provided for @compRollTableResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Result: {n}'**
+  String compRollTableResult(int n);
+
+  /// No description provided for @compRollTableMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The table has no row {n}: please report it, it\'s a data error.'**
+  String compRollTableMissing(int n);
+
+  /// No description provided for @faqQ71.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I find out what living in town or crafting an item costs?'**
+  String get faqQ71;
+
+  /// No description provided for @faqA71.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Library > Items and look for the table you need: Lifestyle Expenses, Food, Drink, and Lodging, Hirelings, Spellcasting Services, Crafting Nonmagical Items, Brewing Potions of Healing or Scribing Spell Scrolls. Prices come from SRD 5.2.1; the DM always has the last word on what is available and at what price.'**
+  String get faqA71;
+
+  /// No description provided for @monsterAc.
+  ///
+  /// In en, this message translates to:
+  /// **'Armor Class'**
+  String get monsterAc;
+
+  /// No description provided for @monsterHp.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit Points'**
+  String get monsterHp;
+
+  /// No description provided for @monsterSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get monsterSpeed;
+
+  /// No description provided for @monsterInitiative.
+  ///
+  /// In en, this message translates to:
+  /// **'Initiative'**
+  String get monsterInitiative;
+
+  /// No description provided for @monsterAbilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Abilities'**
+  String get monsterAbilities;
+
+  /// No description provided for @monsterScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get monsterScore;
+
+  /// No description provided for @monsterSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving throw'**
+  String get monsterSave;
+
+  /// No description provided for @monsterSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get monsterSkills;
+
+  /// No description provided for @monsterResistances.
+  ///
+  /// In en, this message translates to:
+  /// **'Resistances'**
+  String get monsterResistances;
+
+  /// No description provided for @monsterImmunities.
+  ///
+  /// In en, this message translates to:
+  /// **'Immunities'**
+  String get monsterImmunities;
+
+  /// No description provided for @monsterVulnerabilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Vulnerabilities'**
+  String get monsterVulnerabilities;
+
+  /// No description provided for @monsterGear.
+  ///
+  /// In en, this message translates to:
+  /// **'Gear'**
+  String get monsterGear;
+
+  /// No description provided for @monsterSenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Senses'**
+  String get monsterSenses;
+
+  /// No description provided for @monsterLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages'**
+  String get monsterLanguages;
+
+  /// No description provided for @monsterCr.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge rating'**
+  String get monsterCr;
+
+  /// No description provided for @monsterCrValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{cr} (XP {xp}; PB {pb})'**
+  String monsterCrValue(String cr, String xp, String pb);
+
+  /// No description provided for @monsterTraits.
+  ///
+  /// In en, this message translates to:
+  /// **'Traits'**
+  String get monsterTraits;
+
+  /// No description provided for @monsterActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get monsterActions;
+
+  /// No description provided for @monsterBonusActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus actions'**
+  String get monsterBonusActions;
+
+  /// No description provided for @monsterReactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactions'**
+  String get monsterReactions;
+
+  /// No description provided for @monsterUses.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses in play'**
+  String get monsterUses;
+
+  /// No description provided for @monsterWildShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Wild Shape from druid level {level}'**
+  String monsterWildShape(int level);
+
+  /// No description provided for @monsterFamiliar.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Familiar form'**
+  String get monsterFamiliar;
+
+  /// No description provided for @monsterPolymorph.
+  ///
+  /// In en, this message translates to:
+  /// **'Polymorph form'**
+  String get monsterPolymorph;
+
+  /// No description provided for @monsterChain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pact of the Chain familiar'**
+  String get monsterChain;
+
+  /// No description provided for @monsterAnimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Created with Animate Dead'**
+  String get monsterAnimate;
+
+  /// No description provided for @monsterRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll'**
+  String get monsterRoll;
+
+  /// No description provided for @monsterRollLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll: {name}'**
+  String monsterRollLabel(String name);
+
+  /// No description provided for @monsterRollHit.
+  ///
+  /// In en, this message translates to:
+  /// **'To hit: {formula} = {total}'**
+  String monsterRollHit(String formula, int total);
+
+  /// No description provided for @monsterRollCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical hit: damage dice are rolled twice.'**
+  String get monsterRollCritical;
+
+  /// No description provided for @monsterRollAlternative.
+  ///
+  /// In en, this message translates to:
+  /// **'The text also has another damage: check when it applies and decide with the DM.'**
+  String get monsterRollAlternative;
+
+  /// No description provided for @monsterRollFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed damage: read it in the action text.'**
+  String get monsterRollFixed;
+
+  /// No description provided for @monsterSizeName.
+  ///
+  /// In en, this message translates to:
+  /// **'{size, select, tiny{Tiny} small{Small} medium{Medium} large{Large} huge{Huge} gargantuan{Gargantuan} other{{size}}}'**
+  String monsterSizeName(String size);
+
+  /// No description provided for @monsterKindName.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, aberration{Aberration} beast{Beast} celestial{Celestial} construct{Construct} dragon{Dragon} elemental{Elemental} fey{Fey} fiend{Fiend} giant{Giant} humanoid{Humanoid} monstrosity{Monstrosity} ooze{Ooze} plant{Plant} undead{Undead} other{{kind}}}'**
+  String monsterKindName(String kind);
+
+  /// No description provided for @monsterMoveName.
+  ///
+  /// In en, this message translates to:
+  /// **'{move, select, fly{Fly} swim{Swim} climb{Climb} burrow{Burrow} other{{move}}}'**
+  String monsterMoveName(String move);
+
+  /// No description provided for @monsterFilterSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get monsterFilterSize;
+
+  /// No description provided for @monsterFilterKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get monsterFilterKind;
+
+  /// No description provided for @monsterFilterMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement'**
+  String get monsterFilterMove;
+
+  /// No description provided for @monsterFilterWildShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Wild Shape'**
+  String get monsterFilterWildShape;
+
+  /// No description provided for @monsterWildShapeAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} druid'**
+  String monsterWildShapeAt(int level);
+
+  /// No description provided for @monsterFilterFamiliar.
+  ///
+  /// In en, this message translates to:
+  /// **'Familiar'**
+  String get monsterFilterFamiliar;
+
+  /// No description provided for @monsterCrShort.
+  ///
+  /// In en, this message translates to:
+  /// **'CR'**
+  String get monsterCrShort;
+
+  /// No description provided for @faqQ72.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I find Wild Shape or Find Familiar forms?'**
+  String get faqQ72;
+
+  /// No description provided for @faqA72.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Library > Monsters and creatures and use the \"Wild Shape\" filter (pick your druid\'s level) or \"Familiar\". Each stat block also says at the bottom how it is used in play, with a link to the class or spell. The DM always has the last word.'**
+  String get faqA72;
+
+  /// No description provided for @monsterLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked creatures'**
+  String get monsterLinked;
+
+  /// No description provided for @monsterCalledBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Used with'**
+  String get monsterCalledBy;
+
+  /// No description provided for @planeViewInner.
+  ///
+  /// In en, this message translates to:
+  /// **'Inner Planes'**
+  String get planeViewInner;
+
+  /// No description provided for @planeViewOuter.
+  ///
+  /// In en, this message translates to:
+  /// **'Outer Planes'**
+  String get planeViewOuter;
+
+  /// No description provided for @planeViewGates.
+  ///
+  /// In en, this message translates to:
+  /// **'Gate towns'**
+  String get planeViewGates;
+
+  /// No description provided for @planeMapLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of the Multiverse: tap a symbol to see what it is'**
+  String get planeMapLabel;
+
+  /// No description provided for @planeAlignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Alignment: {value}'**
+  String planeAlignment(String value);
+
+  /// No description provided for @planeGateTown.
+  ///
+  /// In en, this message translates to:
+  /// **'Gate town: {name}'**
+  String planeGateTown(String name);
+
+  /// No description provided for @planeLeadsTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Leads to: {name}'**
+  String planeLeadsTo(String name);
+
+  /// No description provided for @planeOpenEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the entry'**
+  String get planeOpenEntry;
+
+  /// No description provided for @planeGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get planeGroupLabel;
+
+  /// No description provided for @planeGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'{group, select, overview{Overview} material{Material Plane and echoes} transitive{Transitive Planes} inner{Inner Planes} paraElemental{Para-elemental Planes} outer{Outer Planes} other{{group}}}'**
+  String planeGroup(String group);
+
+  /// No description provided for @planeAlignmentsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Alignment'**
+  String get planeAlignmentsLabel;
+
+  /// No description provided for @planeGateTownLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gate town'**
+  String get planeGateTownLabel;
+
+  /// No description provided for @planeBetweenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Between'**
+  String get planeBetweenLabel;
+
+  /// No description provided for @compFeatArmorTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, light{Light Armor training} medium{Medium Armor training} heavy{Heavy Armor training} shields{Shield training} other{training: {kind}}}'**
+  String compFeatArmorTraining(String kind);
+
+  /// No description provided for @compFeatIncreaseNoSave.
+  ///
+  /// In en, this message translates to:
+  /// **'(only an ability without saving throw proficiency)'**
+  String get compFeatIncreaseNoSave;
+
+  /// No description provided for @compSpeciesForms.
+  ///
+  /// In en, this message translates to:
+  /// **'one form of your choice among {count}'**
+  String compSpeciesForms(int count);
+
+  /// No description provided for @compSubclassCasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Spellcasting'**
+  String get compSubclassCasting;
+
+  /// No description provided for @compSubclassCastingKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, third{one-third caster, using {ability}} other{using {ability}}}'**
+  String compSubclassCastingKind(String kind, String ability);
+
+  /// No description provided for @faqQ73.
+  ///
+  /// In en, this message translates to:
+  /// **'Why can\'t I see the Multiverse category?'**
+  String get faqQ73;
+
+  /// No description provided for @faqA73.
+  ///
+  /// In en, this message translates to:
+  /// **'This category uses only content from the group\'s private pack, so it appears only to people who are signed in and on the group list, once the pack has been downloaded (you need a connection the first time). Guests and other accounts don\'t see the category.'**
+  String get faqA73;
+
+  /// No description provided for @spellKindDamageChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'of the chosen type ({types})'**
+  String spellKindDamageChoice(String types);
+
+  /// No description provided for @spellKindDamageChoiceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage of the chosen type'**
+  String get spellKindDamageChoiceShort;
+
+  /// No description provided for @spellKindBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'to add to the roll'**
+  String get spellKindBonus;
+
+  /// No description provided for @spellKindPenalty.
+  ///
+  /// In en, this message translates to:
+  /// **'to subtract from the roll'**
+  String get spellKindPenalty;
+
+  /// No description provided for @spellRollBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll the die'**
+  String get spellRollBonus;
+
+  /// No description provided for @spellRollNoDice.
+  ///
+  /// In en, this message translates to:
+  /// **'No dice to roll: the target makes its roll, the GM decides.'**
+  String get spellRollNoDice;
+
+  /// No description provided for @faqQ74.
+  ///
+  /// In en, this message translates to:
+  /// **'Why does a spell say \"No dice to roll\"?'**
+  String get faqQ74;
+
+  /// No description provided for @faqA74.
+  ///
+  /// In en, this message translates to:
+  /// **'That spell only calls for a saving throw or an attack roll, with no damage or healing: the card says which roll is needed, the target makes it and the GM decides the effect by reading the description. Buttons appear only when there is really something to roll.'**
+  String get faqA74;
+
+  /// No description provided for @unitFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'foot'**
+  String get unitFoot;
+
+  /// No description provided for @unitFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'feet'**
+  String get unitFeet;
+
+  /// No description provided for @unitMile.
+  ///
+  /// In en, this message translates to:
+  /// **'mile'**
+  String get unitMile;
+
+  /// No description provided for @unitMiles.
+  ///
+  /// In en, this message translates to:
+  /// **'miles'**
+  String get unitMiles;
+
+  /// No description provided for @unitInch.
+  ///
+  /// In en, this message translates to:
+  /// **'inch'**
+  String get unitInch;
+
+  /// No description provided for @unitInches.
+  ///
+  /// In en, this message translates to:
+  /// **'inches'**
+  String get unitInches;
+
+  /// No description provided for @unitPound.
+  ///
+  /// In en, this message translates to:
+  /// **'pound'**
+  String get unitPound;
+
+  /// No description provided for @unitPounds.
+  ///
+  /// In en, this message translates to:
+  /// **'pounds'**
+  String get unitPounds;
+
+  /// No description provided for @unitSquareFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} square feet'**
+  String unitSquareFeet(String n);
+
+  /// No description provided for @unitSquareSide.
+  ///
+  /// In en, this message translates to:
+  /// **'a {n}-foot square'**
+  String unitSquareSide(String n);
+
+  /// No description provided for @unitRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} to {b}'**
+  String unitRange(String a, String b);
+
+  /// No description provided for @compLinkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}'**
+  String compLinkHint(String name);
+
+  /// No description provided for @faqQ75.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are some words in the texts underlined?'**
+  String get faqQ75;
+
+  /// No description provided for @faqA75.
+  ///
+  /// In en, this message translates to:
+  /// **'They are names of other compendium entries (spells, conditions, rules, items, feats, creatures): tap them to open their card. Common words, like \"light\" or \"shield\" in their everyday sense, are not linked.'**
+  String get faqA75;
+
+  /// No description provided for @compFilterDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage type'**
+  String get compFilterDamage;
+
+  /// No description provided for @compFilterSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving throw'**
+  String get compFilterSave;
+
+  /// No description provided for @compFavoritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get compFavoritesTitle;
+
+  /// No description provided for @compFavoritesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Starred entries from every category'**
+  String get compFavoritesSubtitle;
+
+  /// No description provided for @compFavoritesOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get compFavoritesOpen;
+
+  /// No description provided for @compCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get compCompare;
+
+  /// No description provided for @compCompareIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get compCompareIcon;
+
+  /// No description provided for @compCompareWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare {name} with…'**
+  String compCompareWith(String name);
+
+  /// No description provided for @compCompareSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search an entry of the same type'**
+  String get compCompareSearch;
+
+  /// No description provided for @compCompareMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two entries is missing (or not the same type). Go back and pick another one.'**
+  String get compCompareMissing;
+
+  /// No description provided for @faqQ76.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I compare two spells, weapons or other entries?'**
+  String get faqQ76;
+
+  /// No description provided for @faqA76.
+  ///
+  /// In en, this message translates to:
+  /// **'Open an entry and tap \"Compare\" below the card: pick another entry of the same type from the list (you can search it by name). A table opens with the data of both entries side by side; where an entry has no value you see \"—\". The app doesn\'t say which is better: you decide at the table.'**
+  String get faqA76;
+
+  /// No description provided for @devMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s missing'**
+  String get devMissing;
+
+  /// No description provided for @devMissingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The six 100% conditions, chapter by chapter'**
+  String get devMissingSubtitle;
+
+  /// No description provided for @devMissingTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} complete entries out of {total}'**
+  String devMissingTotal(int done, int total);
+
+  /// No description provided for @devMissingChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String devMissingChapter(int done, int total);
+
+  /// No description provided for @devMissingNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing: chapter complete.'**
+  String get devMissingNone;
+
+  /// No description provided for @devMissingLacks.
+  ///
+  /// In en, this message translates to:
+  /// **'missing: {list}'**
+  String devMissingLacks(String list);
+
+  /// No description provided for @devNeedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Italian text'**
+  String get devNeedText;
+
+  /// No description provided for @devNeedData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data in fields'**
+  String get devNeedData;
+
+  /// No description provided for @devNeedIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get devNeedIcon;
+
+  /// No description provided for @devNeedLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Links'**
+  String get devNeedLinks;
+
+  /// No description provided for @devNeedSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search and filters'**
+  String get devNeedSearch;
+
+  /// No description provided for @devNeedApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval'**
+  String get devNeedApproved;
+
+  /// No description provided for @devChapterSubclasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Subclasses'**
+  String get devChapterSubclasses;
+
+  /// No description provided for @devChapterSpellRolls.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll from the card'**
+  String get devChapterSpellRolls;
+
+  /// No description provided for @devChapterOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get devChapterOther;
+
+  /// No description provided for @devRulesUnused.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules no screen uses yet'**
+  String get devRulesUnused;
+
+  /// No description provided for @devRulesUnusedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total}. They get connected with the character sheet, not now.'**
+  String devRulesUnusedHint(int n, int total);
+
+  /// No description provided for @devRulesNoEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules without English text'**
+  String get devRulesNoEnglish;
+
+  /// No description provided for @devRulesNoEnglishHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}: counted apart, they don\'t block 100% (for now the app is in Italian).'**
+  String devRulesNoEnglishHint(int n);
+
+  /// No description provided for @faqQ77.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I know whether the compendium is complete?'**
+  String get faqQ77;
+
+  /// No description provided for @faqA77.
+  ///
+  /// In en, this message translates to:
+  /// **'With Developer mode on, open Settings > Developer > What\'s missing. For every chapter you see how many entries are complete and, opening the row, which entries lack text, data, icon, links, search or approval. The page counts by itself and changes nothing.'**
+  String get faqA77;
+
+  /// No description provided for @spellRollLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{label, select, damage_taken{to subtract from the damage taken} max_hp{extra maximum and current Hit Points} other{roll}}'**
+  String spellRollLabel(String label);
+
+  /// No description provided for @spellRollNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{note, select, explosion{Explosion, hit or miss: the target and nearby creatures.} next_turn_failed_save{At the end of its next turn, only if the saving throw failed.} start_of_turn{At the start of the turn, no saving throw.} end_of_turn{At the end of the turn.} half_on_miss{Half if the attack misses.} nearby_creatures{The creatures near the target.} other{}}'**
+  String spellRollNote(String note);
+
+  /// No description provided for @spellRollApart.
+  ///
+  /// In en, this message translates to:
+  /// **'Separately, not in the total'**
+  String get spellRollApart;
+
+  /// No description provided for @spellRollSaveNone.
+  ///
+  /// In en, this message translates to:
+  /// **'If the target succeeds on the saving throw: no damage.'**
+  String get spellRollSaveNone;
+
+  /// No description provided for @spellFactNoCrit.
+  ///
+  /// In en, this message translates to:
+  /// **'not doubled on a critical hit'**
+  String get spellFactNoCrit;
+
+  /// No description provided for @spellFactNoSave.
+  ///
+  /// In en, this message translates to:
+  /// **'not affected by the saving throw'**
+  String get spellFactNoSave;
+
+  /// No description provided for @spellFactApart.
+  ///
+  /// In en, this message translates to:
+  /// **'separate, not in the total'**
+  String get spellFactApart;
+
+  /// No description provided for @compRangeUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get compRangeUnlimited;
+
+  /// No description provided for @compRangeSight.
+  ///
+  /// In en, this message translates to:
+  /// **'Sight'**
+  String get compRangeSight;
+
+  /// No description provided for @faqQ78.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do some rolls appear \"separately, not in the total\"?'**
+  String get faqQ78;
+
+  /// No description provided for @faqA78.
+  ///
+  /// In en, this message translates to:
+  /// **'Because in the rule they are separate damage: for example Ice Knife\'s explosion also hits nearby creatures and has its own saving throw, or some damage only comes on the next turn. The app rolls them and shows them under the total, each with its own sentence, so they aren\'t added by mistake. The GM decides, as always.'**
+  String get faqA78;
+
+  /// No description provided for @privateStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Private content on this device'**
+  String get privateStatusTitle;
+
+  /// No description provided for @privateOutcome.
+  ///
+  /// In en, this message translates to:
+  /// **'{outcome, select, success{Last check succeeded: {n} private entries on this device.} notMember{This account isn\'t on the Group list: no private content. It is checked again every time the app opens.} permissionDenied{The server denied permission: check that you are signed in and on the Group list.} network{No network or connection lost: what was there stays, it retries next time the app opens.} badHash{A file arrived damaged (wrong fingerprint): what was there stays, it retries next time the app opens.} invalid{A pack failed the checks: what was there stays.} storageFull{Device storage is full: the new packs weren\'t saved, what was there stays.} other{No check yet on this device.}}'**
+  String privateOutcome(String outcome, int n);
+
+  /// No description provided for @privateStatusWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last check: {when}'**
+  String privateStatusWhen(String when);
+
+  /// No description provided for @privateStatusPack.
+  ///
+  /// In en, this message translates to:
+  /// **'{type}: {n} entries'**
+  String privateStatusPack(String type, int n);
+
+  /// No description provided for @privateStatusNoPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'No private entries loaded.'**
+  String get privateStatusNoPacks;
+
+  /// No description provided for @privateStatusCheckNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Check now'**
+  String get privateStatusCheckNow;
+
+  /// No description provided for @privateStatusChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get privateStatusChecking;
+
+  /// No description provided for @devMissingReal.
+  ///
+  /// In en, this message translates to:
+  /// **'What is really missing'**
+  String get devMissingReal;
+
+  /// No description provided for @devMissingLater.
+  ///
+  /// In en, this message translates to:
+  /// **'To do later (they don\'t block 100%)'**
+  String get devMissingLater;
+
+  /// No description provided for @compOutsideSrd.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the SRD'**
+  String get compOutsideSrd;
+
+  /// No description provided for @faqQ79.
+  ///
+  /// In en, this message translates to:
+  /// **'The group\'s entries don\'t appear: what do I do?'**
+  String get faqQ79;
+
+  /// No description provided for @faqA79.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings > Developer > Group list (or ask whoever manages it) and tap \"Check now\": the card tells how the last check went and why, for example no connection or account not on the list. Entries outside the SRD have the \"Not in the SRD\" label.'**
+  String get faqA79;
+
+  /// No description provided for @creationStepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'complete'**
+  String get creationStepDone;
+
+  /// No description provided for @creationStepProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'something to fix'**
+  String get creationStepProblem;
+
+  /// No description provided for @creationGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get creationGo;
+
+  /// No description provided for @creationAnd.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get creationAnd;
+
+  /// No description provided for @creationMoreAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn more: {name}'**
+  String creationMoreAbout(String name);
+
+  /// No description provided for @creationFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{source, select, classe{from your class} background{from your background} specie{from your species} talento{from a feat} privilegio{from a class feature} lingue{from the Languages step} tutti{everyone knows it} other{}}'**
+  String creationFrom(String source);
+
+  /// No description provided for @creationChoiceWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, skill{skills} tool{tool} skillOrTool{skills or tools} language{language} expertise{skills with Expertise} spellList{spell list} ability{spellcasting ability} cantrip{cantrips} spell{level 1 spells} other{choice}}'**
+  String creationChoiceWhat(String kind);
+
+  /// No description provided for @creationChoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {what}'**
+  String creationChoiceTitle(String name, String what);
+
+  /// No description provided for @creationClassTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Class tools'**
+  String get creationClassTools;
+
+  /// No description provided for @creationSpeciesFeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Species Origin feat'**
+  String get creationSpeciesFeat;
+
+  /// No description provided for @creationProblemTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have {name} {from}'**
+  String creationProblemTwice(String name, String from);
+
+  /// No description provided for @creationProblemGone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer allowed'**
+  String creationProblemGone(String name);
+
+  /// No description provided for @creationProblemFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick something else in \"{choice}\" ({step} step).'**
+  String creationProblemFix(String choice, String step);
+
+  /// No description provided for @creationFixedTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'You get {name} twice: {a} and {b}'**
+  String creationFixedTwice(String name, String a, String b);
+
+  /// No description provided for @creationFixedTwiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The public 2024 rules don\'t say how to replace it. You can go on: if you swap it at the table, the GM decides.'**
+  String get creationFixedTwiceHint;
+
+  /// No description provided for @creationSuits.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for a {cls}: it raises {list}'**
+  String creationSuits(String cls, String list);
+
+  /// No description provided for @creationTheAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, AST001{Strength} AST002{Dexterity} AST003{Constitution} AST004{Intelligence} AST005{Wisdom} AST006{Charisma} other{{code}}}'**
+  String creationTheAbility(String code);
+
+  /// No description provided for @creationIncreaseTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the +2 one first, then the +1 one.'**
+  String get creationIncreaseTap;
+
+  /// No description provided for @creationLanguagesRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to leave it to fate? You can roll a d12 on the Standard Languages table.'**
+  String get creationLanguagesRoll;
+
+  /// No description provided for @creationLanguagesRollButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll a d12'**
+  String get creationLanguagesRollButton;
+
+  /// No description provided for @creationRolledLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'You rolled {n}: {name}.'**
+  String creationRolledLanguage(int n, String name);
+
+  /// No description provided for @creationRolledAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'You rolled {n}: {name}, which you already have. Roll again.'**
+  String creationRolledAgain(int n, String name);
+
+  /// No description provided for @creationStarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'important for your class'**
+  String get creationStarLabel;
+
+  /// No description provided for @creationEquipmentPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack'**
+  String get creationEquipmentPack;
+
+  /// No description provided for @creationEquipmentPackN.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack {letter}'**
+  String creationEquipmentPackN(String letter);
+
+  /// No description provided for @creationEquipmentGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold coins'**
+  String get creationEquipmentGold;
+
+  /// No description provided for @creationEquipmentItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 item} other{{n} items}}'**
+  String creationEquipmentItems(int n);
+
+  /// No description provided for @creationEquipmentContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack contents'**
+  String get creationEquipmentContent;
+
+  /// No description provided for @creationRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended to start: {list}'**
+  String creationRecommended(String list);
+
+  /// No description provided for @creationSearchSpell.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get creationSearchSpell;
+
+  /// No description provided for @creationSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get creationSearchClear;
+
+  /// No description provided for @creationSearchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No spell with this name or in this school.'**
+  String get creationSearchNone;
+
+  /// No description provided for @creationAllSchools.
+  ///
+  /// In en, this message translates to:
+  /// **'All schools'**
+  String get creationAllSchools;
+
+  /// No description provided for @creationRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String creationRemove(String name);
+
+  /// No description provided for @creationOtherSources.
+  ///
+  /// In en, this message translates to:
+  /// **'From other sources, always ready'**
+  String get creationOtherSources;
+
+  /// No description provided for @creationOtherSourcesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They don\'t count toward your class\'s numbers.'**
+  String get creationOtherSourcesHint;
+
+  /// No description provided for @creationSpellHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book, prepared or known?'**
+  String get creationSpellHelpTitle;
+
+  /// No description provided for @creationSpellHelpButton.
+  ///
+  /// In en, this message translates to:
+  /// **'What does it mean?'**
+  String get creationSpellHelpButton;
+
+  /// No description provided for @creationCharsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{You reached the limit} =1{1 character left} other{{n} characters left}}'**
+  String creationCharsLeft(int n);
+
+  /// No description provided for @creationPortrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a portrait'**
+  String get creationPortrait;
+
+  /// No description provided for @creationSprite.
+  ///
+  /// In en, this message translates to:
+  /// **'Build the sprite from pieces'**
+  String get creationSprite;
+
+  /// No description provided for @creationSpriteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They are ready-made pieces you choose: no AI-generated images.'**
+  String get creationSpriteHint;
+
+  /// No description provided for @creationSoonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (coming soon)'**
+  String creationSoonLabel(String name);
+
+  /// No description provided for @creationNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'No name yet'**
+  String get creationNoName;
+
+  /// No description provided for @creationAllOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'All optional: fill it in whenever you like.'**
+  String get creationAllOptional;
+
+  /// No description provided for @creationOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get creationOptional;
+
+  /// No description provided for @creationNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Character name'**
+  String get creationNameLabel;
+
+  /// No description provided for @creationDetailsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: they add personality and don\'t change the numbers. You see them and, in a campaign, so does the DM.'**
+  String get creationDetailsNote;
+
+  /// No description provided for @creationStoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{field, select, age{Age} height{Height} weight{Weight} eyes{Eyes} skin{Skin} hair{Hair} appearance{Character appearance} personality{Personality traits} ideals{Ideals} bonds{Bonds} flaws{Flaws} backstory{Character backstory} allies{Allies and organizations} alignment{Alignment} other{{field}}}'**
+  String creationStoryLabel(String field);
+
+  /// No description provided for @creationClassLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {level}'**
+  String creationClassLevel(String name, int level);
+
+  /// No description provided for @creationAllSet.
+  ///
+  /// In en, this message translates to:
+  /// **'All set'**
+  String get creationAllSet;
+
+  /// No description provided for @creationToFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'To be completed'**
+  String get creationToFinish;
+
+  /// No description provided for @creationNoSpellsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'None at level 1'**
+  String get creationNoSpellsShort;
+
+  /// No description provided for @creationSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Character summary'**
+  String get creationSummaryTitle;
+
+  /// No description provided for @creationLooksAndDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance and details'**
+  String get creationLooksAndDetails;
+
+  /// No description provided for @creationConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get creationConfirm;
+
+  /// No description provided for @creationMissingWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'{what, select, classe{The class is missing} background{The background is missing} specie{The species is missing} increase{The background score increases are missing} scores{Some ability scores are missing} equipment{An equipment choice is missing} name{The character name is missing} other{A choice is missing}}'**
+  String creationMissingWhat(String what);
+
+  /// No description provided for @creationMissingChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, book{{n, plural, =1{One spell is missing from the spellbook} other{{n} spells are missing from the spellbook}}} prepared{{n, plural, =1{One prepared spell is missing} other{{n} prepared spells are missing}}} cantrips{{n, plural, =1{One cantrip is missing} other{{n} cantrips are missing}}} languages{{n, plural, =1{One language is missing} other{{n} languages are missing}}} classSkills{{n, plural, =1{One class skill is missing} other{{n} class skills are missing}}} other{To complete: {name}}}'**
+  String creationMissingChoice(String id, int n, String name);
+
+  /// No description provided for @creationMissingHave.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, other{You chose {have} of {need}}}'**
+  String creationMissingHave(String id, int have, int need);
+
+  /// No description provided for @creationNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, hp{HP} ac{AC} initiative{Init.} speed{Speed} other{{id}}}'**
+  String creationNumber(String id);
+
+  /// No description provided for @creationNumberName.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, hp{Hit Points} ac{Armor Class} initiative{Initiative} speed{Speed} other{{id}}}'**
+  String creationNumberName(String id);
+
+  /// No description provided for @creationWhyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this number?'**
+  String get creationWhyTitle;
+
+  /// No description provided for @creationWhyCase.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, in your case: {value}'**
+  String creationWhyCase(String name, String value);
+
+  /// No description provided for @creationWhyFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it comes from'**
+  String get creationWhyFrom;
+
+  /// No description provided for @creationWhyValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get creationWhyValue;
+
+  /// No description provided for @creationWhyAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {score}'**
+  String creationWhyAbility(String name, int score);
+
+  /// No description provided for @creationWhyProficiency.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficiency Bonus ({name})'**
+  String creationWhyProficiency(String name);
+
+  /// No description provided for @creationWhyHeavyArmor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: needs more Strength'**
+  String creationWhyHeavyArmor(String name);
+
+  /// No description provided for @creationWhyStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, hitDie{Highest Hit Die roll} base{Base without armor} other{{code}}}'**
+  String creationWhyStep(String code);
+
+  /// No description provided for @creationWhyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, hp{Your Hit Point maximum at level 1.} ac{With the armor and shield in your packs, if you wear them. It can change with spells, items or cover.} initiative{Added to the d20 when combat starts.} speed{How far you move on a turn. It can change with spells and conditions.} other{}}'**
+  String creationWhyNote(String id);
+
+  /// No description provided for @creationSaveProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason, select, account{You need an account to save the character: sign in or register, the draft stays here.} loading{I can\'t read your characters yet. Check your connection and try again soon: the draft stays here.} invalid{The character has something that can\'t be saved. Check the steps and try again: the draft stays here.} denied{The server didn\'t accept the character. Update the app or reload the page, then try again: the draft stays here.} other{I couldn\'t save the character. Try again soon: the draft stays here.}}'**
+  String creationSaveProblem(String reason);
+
+  /// No description provided for @characterFormBuilt.
+  ///
+  /// In en, this message translates to:
+  /// **'This character was made with the guided creation: scores and size come from your choices. For now you can change the name here.'**
+  String get characterFormBuilt;
+
+  /// No description provided for @creationHeroName.
+  ///
+  /// In en, this message translates to:
+  /// **'{species} {cls}'**
+  String creationHeroName(String species, String cls);
+
+  /// No description provided for @creationReplaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the draft?'**
+  String get creationReplaceTitle;
+
+  /// No description provided for @creationReplaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a draft in progress, and only one can be kept. If you continue, the old one is lost.'**
+  String get creationReplaceBody;
+
+  /// No description provided for @creationReplaceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get creationReplaceConfirm;
+
+  /// No description provided for @creationMethodResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume the draft you started'**
+  String get creationMethodResume;
+
+  /// No description provided for @creationRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard the draft and start over'**
+  String get creationRestart;
+
+  /// No description provided for @creationNameAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'What is their name?'**
+  String get creationNameAsk;
+
+  /// No description provided for @creationReadySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Twelve level 1 heroes, one for each class'**
+  String get creationReadySubtitle;
+
+  /// No description provided for @creationReadyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, all{All} easy{Easy} fight{Fighters} magic{Spellcasters} other{{id}}}'**
+  String creationReadyFilter(String id);
+
+  /// No description provided for @creationReadyDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, easy{Easy} medium{Medium} hard{Hard} other{{id}}}'**
+  String creationReadyDifficulty(String id);
+
+  /// No description provided for @creationReadyDifficultyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'difficulty: {level}'**
+  String creationReadyDifficultyLabel(String level);
+
+  /// No description provided for @creationReadyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, CLS001{Hits hard, takes hits even better} CLS002{Helps everyone and knows how to talk} CLS003{Heals and endures} CLS004{Speaks with nature} CLS005{The easiest to play} CLS006{Silent and precise} CLS007{Many spells, few HP} CLS008{Fast, fights bare-handed} CLS009{Protects and punishes} CLS010{Bow and exploration} CLS011{Magic that comes from within} CLS012{Few slots, plenty of character} other{}}'**
+  String creationReadyLine(String id);
+
+  /// No description provided for @creationReadyMove.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, CLS001_1{Rage before you strike} CLS001_2{Move in and strike with the greataxe} CLS001_3{Stay in front: you can take more hits than your companions} CLS002_1{Give Bardic Inspiration to a companion} CLS002_2{Use Dissonant Whispers against the most dangerous enemy} CLS002_3{If a companion falls, use Healing Word} CLS003_1{Open with Bless on those who attack the most} CLS003_2{Use Sacred Flame from afar, the mace up close} CLS003_3{Keep a slot for Cure Wounds} CLS004_1{Light up enemies with Faerie Fire: your companions hit them more easily} CLS004_2{Attack from afar with Produce Flame} CLS004_3{If they surround you, use Thunderwave} CLS005_1{Move in and strike with the greatsword} CLS005_2{When you are hurt, use Second Wind} CLS005_3{Stay close to those with few Hit Points} CLS006_1{Hide, then attack with the shortbow} CLS006_2{Hit an enemy already fighting a companion: you deal Sneak Attack} CLS006_3{If they reach you, move away and hide again} CLS007_1{At the start of the day cast Mage Armor on yourself} CLS007_2{Stay back and use Fire Bolt} CLS007_3{Use Sleep on a group of enemies, Shield if they hit you} CLS008_1{Attack with the spear, then with an Unarmed Strike} CLS008_2{Act early: Alert helps your Initiative} CLS008_3{Wear no armor: your defense comes from Dexterity and Wisdom} CLS009_1{Hold the front line with sword and shield} CLS009_2{Use Lay On Hands on those about to fall} CLS009_3{Against several close enemies use your Breath Weapon} CLS010_1{Mark an enemy with Hunter\'s Mark} CLS010_2{Shoot the longbow from afar} CLS010_3{Up close use the shortsword and scimitar} CLS011_1{Activate Innate Sorcery before your important spells} CLS011_2{Attack from afar with Sorcerous Burst} CLS011_3{If enemies are close and grouped, use Burning Hands} CLS012_1{Cast Mage Armor on yourself with your invocation} CLS012_2{Put Hex on the strongest enemy} CLS012_3{Blast it from afar with Eldritch Blast} other{}}'**
+  String creationReadyMove(String id);
+
+  /// No description provided for @creationReadyError.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t read the ready characters. Reload the page or restart the app; meanwhile you can use \"Guide me\".'**
+  String get creationReadyError;
+
+  /// No description provided for @creationReadyCopyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You get a copy'**
+  String get creationReadyCopyTitle;
+
+  /// No description provided for @creationReadyCopyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We prepare them by hand with the 2024 rules and check them one by one. You can change your copy as you like.'**
+  String get creationReadyCopyBody;
+
+  /// No description provided for @creationReadyLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 1, {background} background'**
+  String creationReadyLevel(String background);
+
+  /// No description provided for @creationMovesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to play it, in three moves'**
+  String get creationMovesTitle;
+
+  /// No description provided for @creationGearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What they carry'**
+  String get creationGearTitle;
+
+  /// No description provided for @creationMoveLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {numbers}'**
+  String creationMoveLine(String name, String numbers);
+
+  /// No description provided for @creationMoveHit.
+  ///
+  /// In en, this message translates to:
+  /// **'{bonus} to hit'**
+  String creationMoveHit(String bonus);
+
+  /// No description provided for @creationMoveDc.
+  ///
+  /// In en, this message translates to:
+  /// **'DC {dc} {ability}'**
+  String creationMoveDc(int dc, String ability);
+
+  /// No description provided for @creationMoveDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'{dice} damage'**
+  String creationMoveDamage(String dice);
+
+  /// No description provided for @creationMoveDamageType.
+  ///
+  /// In en, this message translates to:
+  /// **'{dice} {type} damage'**
+  String creationMoveDamageType(String dice, String type);
+
+  /// No description provided for @creationMoveHeal.
+  ///
+  /// In en, this message translates to:
+  /// **'heals {dice}'**
+  String creationMoveHeal(String dice);
+
+  /// No description provided for @creationReadyPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play right away'**
+  String get creationReadyPlay;
+
+  /// No description provided for @creationReadyLooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Change name and appearance'**
+  String get creationReadyLooks;
+
+  /// No description provided for @creationReadyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Change everything else'**
+  String get creationReadyAll;
+
+  /// No description provided for @creationReadyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This copy is yours: the original stays the same for everyone.'**
+  String get creationReadyNote;
+
+  /// No description provided for @creationRandomRules.
+  ///
+  /// In en, this message translates to:
+  /// **'First choose the rules of the game'**
+  String get creationRandomRules;
+
+  /// No description provided for @creationRandomResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock what you like, reroll the rest'**
+  String get creationRandomResult;
+
+  /// No description provided for @creationRandomMode.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, balanced{Balanced} wild{Completely random} choose{I choose a part} other{{id}}}'**
+  String creationRandomMode(String id);
+
+  /// No description provided for @creationRandomModeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, balanced{Recommended. Fate picks the class, then a fitting background, scores and equipment} wild{Any combination the rules allow, even the strangest} choose{You set class, species or background. Fate decides the rest} other{}}'**
+  String creationRandomModeHint(String id);
+
+  /// No description provided for @creationRandomFix.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, class{Class} species{Species} background{Background} other{{id}}}'**
+  String creationRandomFix(String id);
+
+  /// No description provided for @creationRandomFate.
+  ///
+  /// In en, this message translates to:
+  /// **'Fate decides'**
+  String get creationRandomFate;
+
+  /// No description provided for @creationRandomHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get creationRandomHow;
+
+  /// No description provided for @creationRandomHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, rules{Always follows the 2024 rules} scores{Scores from the Standard Array} gear{Equipment already chosen} story{It doesn\'t decide the story} other{}}'**
+  String creationRandomHowTitle(String id);
+
+  /// No description provided for @creationRandomHowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, rules{If two choices don\'t fit together, it rolls another} scores{15, 14, 13, 12, 10, 8. In Balanced the highest goes to the class ability} gear{The class and background packs} story{You write name, appearance, personality and bonds} other{}}'**
+  String creationRandomHowBody(String id);
+
+  /// No description provided for @creationRandomRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll the dice'**
+  String get creationRandomRoll;
+
+  /// No description provided for @creationRandomRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, classe{Class} specie{Species} background{Background} punteggi{Scores} abilita{Skills} other{{id}}}'**
+  String creationRandomRow(String id);
+
+  /// No description provided for @creationRandomLock.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Locked} other{Lock}}'**
+  String creationRandomLock(String state);
+
+  /// No description provided for @creationRandomMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} and {n} more'**
+  String creationRandomMore(String names, int n);
+
+  /// No description provided for @creationRandomLockNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Scores depend on the background and skills on class, species and background: locking them locks those too.'**
+  String get creationRandomLockNote;
+
+  /// No description provided for @creationRandomLucien.
+  ///
+  /// In en, this message translates to:
+  /// **'Chance has good taste, now and then.'**
+  String get creationRandomLucien;
+
+  /// No description provided for @creationRandomKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this character'**
+  String get creationRandomKeep;
+
+  /// No description provided for @creationRandomAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Reroll the rest'**
+  String get creationRandomAgain;
+
+  /// No description provided for @creationRandomNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Before saving you go through the Summary: there you write the name and can still change anything.'**
+  String get creationRandomNote;
+
+  /// No description provided for @creationGuide1.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Guide me\" is ten steps. Every choice is explained, and I tell you what is missing before you save.'**
+  String get creationGuide1;
+
+  /// No description provided for @creationGuide2.
+  ///
+  /// In en, this message translates to:
+  /// **'Already know the rules? Quick sheet. Want to try your luck? Random. In a hurry? Take a ready character.'**
+  String get creationGuide2;
+
+  /// No description provided for @creationGuide3.
+  ///
+  /// In en, this message translates to:
+  /// **'There is only one draft and it stays on this device. You can stop whenever you want and pick it up from here.'**
+  String get creationGuide3;
+
+  /// No description provided for @faqQ80.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I create a character?'**
+  String get faqQ80;
+
+  /// No description provided for @faqA80.
+  ///
+  /// In en, this message translates to:
+  /// **'Four ways, all with the same 2024 rules at level 1: \"Guide me\" in ten steps, \"Quick sheet\" on one page, \"Random character\" and \"Ready characters\". They all end with \"Confirm\", which saves the character and opens its sheet. Open it from the Tavern with \"New character\"; you need an account.'**
+  String get faqA80;
+
+  /// No description provided for @faqQ81.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the character draft kept?'**
+  String get faqQ81;
+
+  /// No description provided for @faqA81.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on the device you are using, saved by itself at every choice. It doesn\'t move to your other devices and is lost if you clear the browser or app data. There is only one: the app asks before replacing it. After \"Confirm\" the character is saved to your account and the draft disappears.'**
+  String get faqA81;
+
+  /// No description provided for @faqQ82.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is only the Standard Array available for scores?'**
+  String get faqQ82;
+
+  /// No description provided for @faqA82.
+  ///
+  /// In en, this message translates to:
+  /// **'For now the app only uses the Standard Array of the 2024 rules (15, 14, 13, 12, 10, 8): it\'s the same for everyone and there are no rolls or purchases to check. The background then adds +2 and +1, or +1 to three abilities. Rolling dice and Point Buy are in the rules, but not in the app yet.'**
+  String get faqA82;
+
+  /// No description provided for @portraitChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get portraitChange;
+
+  /// No description provided for @portraitRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get portraitRemove;
+
+  /// No description provided for @portraitLocalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The image stays on this device until you press Confirm.'**
+  String get portraitLocalNote;
+
+  /// No description provided for @portraitDeviceFull.
+  ///
+  /// In en, this message translates to:
+  /// **'There isn\'t enough space on this device to keep the image. Free up some space, or add the portrait from the sheet after creating the character.'**
+  String get portraitDeviceFull;
+
+  /// No description provided for @portraitNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your character is safe, but the portrait change didn\'t get online. For now it stays on this device: check your connection and try again.'**
+  String get portraitNotSent;
+
+  /// No description provided for @portraitWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait on its way online: for now you only see it on this device.'**
+  String get portraitWaiting;
+
+  /// No description provided for @faqQ83.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I add a portrait to my character?'**
+  String get faqQ83;
+
+  /// No description provided for @faqA83.
+  ///
+  /// In en, this message translates to:
+  /// **'While creating it, in the Appearance step, or later from its sheet: tap \"Upload a portrait\", pick the image and crop it to the frame. Use \"Change\" and \"Remove\" whenever you like. During creation the image stays on your device and goes online only after \"Confirm\". Only you can see it, and it is deleted with the character. The app doesn\'t create images: it uses the ones you already have.'**
+  String get faqA83;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1,0 +1,37 @@
+{
+ "id": "SAZ110",
+ "slug": "spell_action.dragon_s_breath",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL120",
+  "batch": 4,
+  "save": "AST002",
+  "onSave": "half",
+  "upcast": {
+   "from": 2,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d6"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "3d6",
+    "kind": "damage",
+    "damageOptions": [
+     "DMG001",
+     "DMG003",
+     "DMG004",
+     "DMG006",
+     "DMG009"
+    ]
+   }
+  ]
+ },
+ "links": [
+  "SPL120"
+ ]
+}

@@ -14,21 +14,27 @@
   },
   "classes": {
    "file": "classes_srd.json",
-   "version": 7,
-   "sha256": "9ca802b99a38de265378f27eab77f15cdd80667c499301583f28ab89ae85315a",
+   "version": 13,
+   "sha256": "5b3de07bb65afab0bde0372b448ea5d15771fdb0bc81cb1bd35377c4cb034151",
    "entries": 24
   },
   "conditions": {
    "file": "conditions_srd.json",
-   "version": 2,
-   "sha256": "f7472fc6992c04ea9b3754ae380c832d491c0cfa492ccd9c26e54cf8d21c0b2c",
+   "version": 5,
+   "sha256": "c0e9e0cdbc2998884f62f4d23794d35910c37c3aa16813ddfc349a1a98b156b3",
    "entries": 15
   },
   "feats": {
    "file": "feats_srd.json",
-   "version": 2,
-   "sha256": "33882a0964301944878217d7db89fa9cb50c6493629b90fdd6094bb0aa2dfca8",
+   "version": 3,
+   "sha256": "b37d5d18fa8c67bbf02a663c45a95a38529e353b205b22e6aa6cb0c26731366b",
    "entries": 17
+  },
+  "glossary": {
+   "file": "glossary_srd.json",
+   "version": 4,
+   "sha256": "e3440243dbf4256aca52b05b99f6bbd86a57343c2e67d86fe092793778c05024",
+   "entries": 154
   },
   "languages": {
    "file": "languages_srd.json",
@@ -36,46 +42,52 @@
    "sha256": "aa23774d5d727dc2db4a5ebbe3ed60d6a5bdcc7d352e729b65b81a6710e208df",
    "entries": 19
   },
+  "monsters": {
+   "file": "monsters_srd.json",
+   "version": 2,
+   "sha256": "b1cc1b408035505c8654beff709c172926fa8a28d712ff34b0f9c44e3e7d7007",
+   "entries": 102
+  },
   "objects": {
    "file": "objects_srd.json",
-   "version": 10,
-   "sha256": "0fde5a53eb54a9180463a5b144dc74c7f2c30f4b67347a783351a219aa3bafa5",
-   "entries": 94
+   "version": 15,
+   "sha256": "60b01b75935c3703d937c2db0c83cdad1b4b885b3c50000794f78af88c017d64",
+   "entries": 128
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 16,
-   "sha256": "e5469d69bd497b644e26735092a0c201e5a12b9addf4b897388c339976ad2d21",
-   "entries": 109
+   "version": 35,
+   "sha256": "6e32a8f1d6282a5043103c9e5104eac00384d311947b1b010554733691a6b2a1",
+   "entries": 190
   },
   "species": {
    "file": "species_srd.json",
-   "version": 3,
-   "sha256": "3d50b4cf155c7d2b8e39bda3a216d64f875aa26297dfdd8532540b141e84b767",
+   "version": 5,
+   "sha256": "1066ac90721700ac923bcb3d1b3f6cedbc8d1465bf29a958f2eb5cb060b087ea",
    "entries": 9
   },
   "spell_actions": {
    "file": "spell_actions_srd.json",
-   "version": 6,
-   "sha256": "256f8f5b3f246153e0bfbffbb21aa3256126e9a5a0f7421e1dfb4d1d43095928",
-   "entries": 80
+   "version": 9,
+   "sha256": "c58eb48199acc7d3fe458a79aba865d40e807020df05f0b28c2310d4a4a9a53d",
+   "entries": 171
   },
   "spells": {
    "file": "spells_srd.json",
-   "version": 5,
-   "sha256": "59fa81d925cb8dee381dcd53077eef2c66340cc2e426598ae76c3b6bf0438a55",
+   "version": 10,
+   "sha256": "f5384dd78804d0c56cd2d15c57e66aeeccc955015612ac277c6e1e91f93379fc",
    "entries": 339
   },
   "tools": {
    "file": "tools_srd.json",
-   "version": 4,
-   "sha256": "181d24b34fe0b764567a48e7bf7624b45874e4a28562f101009547a281f8dc55",
+   "version": 5,
+   "sha256": "52f045130539668476ef06966a8a245cb621a3450fd59e4bcc1093e45d3e078b",
    "entries": 37
   },
   "weapons": {
    "file": "weapons_srd.json",
-   "version": 2,
-   "sha256": "bffd8bbf4de31720076907e053a23b5f057c37ce356908776557ca7b609679f1",
+   "version": 3,
+   "sha256": "bbfb91693bbb21fe122eac35309e1562d267a7bac15668dac3fbcb23b0e8e544",
    "entries": 56
   }
  }

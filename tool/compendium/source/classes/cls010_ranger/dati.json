@@ -515,6 +515,29 @@
     "pick": "expertise",
     "options": []
    }
+  ],
+  "standardArray": {
+   "AST001": 12,
+   "AST002": 15,
+   "AST003": 13,
+   "AST004": 8,
+   "AST005": 14,
+   "AST006": 10
+  },
+  "recommended": {
+   "prepared": [
+    "SPL017",
+    "SPL012"
+   ]
+  },
+  "grants": [
+   {
+    "feature": "favoredEnemy",
+    "level": 1,
+    "spells": [
+     "SPL036"
+    ]
+   }
   ]
  },
  "links": [
@@ -536,6 +559,21 @@
   "OBJ058",
   "OBJ036",
   "OBJ046",
-  "OBJ031"
+  "OBJ031",
+  "CAN015",
+  "CND007",
+  "CND008",
+  "REG022",
+  "REG045",
+  "REG109",
+  "REG127",
+  "REG130",
+  "SPL012",
+  "SPL017",
+  "SPL036",
+  "SPL090",
+  "TLN009",
+  "TLN032",
+  "REG146"
  ]
 }

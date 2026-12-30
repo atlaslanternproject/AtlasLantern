@@ -3,6 +3,8 @@
 // Riusato in Lingua (04/12/2026): [hintText] diverso e [padded] = false dentro le sottopagine.
 // Biblioteca (22/12/2026), facoltativi: [autofocus] e [onClose] = la "x" c'è sempre e, oltre a
 // svuotare, chiude la ricerca; [closeLabel] = suo nome per il lettore di schermo.
+// Ricerca ovunque (28/12/2026), facoltativi: [controller] (testo scritto dalla pagina, es. una
+// ricerca recente) e [onSubmitted] (Invio). Senza, il campo è identico a prima.
 import 'package:flutter/material.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
@@ -18,6 +20,8 @@ class SettingsSearchField extends StatefulWidget {
     this.autofocus = false,
     this.onClose,
     this.closeLabel,
+    this.controller,
+    this.onSubmitted,
   });
 
   final ValueChanged<String> onChanged;
@@ -31,17 +35,20 @@ class SettingsSearchField extends StatefulWidget {
   final bool autofocus;
   final VoidCallback? onClose;
   final String? closeLabel;
+  final TextEditingController? controller;
+  final ValueChanged<String>? onSubmitted;
 
   @override
   State<SettingsSearchField> createState() => _SettingsSearchFieldState();
 }
 
 class _SettingsSearchFieldState extends State<SettingsSearchField> {
-  final _controller = TextEditingController();
+  final _own = TextEditingController();
+  TextEditingController get _controller => widget.controller ?? _own;
 
   @override
   void dispose() {
-    _controller.dispose();
+    _own.dispose();
     super.dispose();
   }
 
@@ -64,6 +71,7 @@ class _SettingsSearchFieldState extends State<SettingsSearchField> {
       child: TextField(
         controller: _controller,
         autofocus: widget.autofocus,
+        onSubmitted: widget.onSubmitted,
         onChanged: (q) {
           widget.onChanged(q);
           setState(() {});

@@ -1,0 +1,16 @@
+{
+ "id": "SAZ096",
+ "slug": "spell_action.sleep",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL058",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL058"
+ ]
+}

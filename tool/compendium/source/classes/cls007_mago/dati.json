@@ -51,7 +51,7 @@
        "it": "Libro degli incantesimi",
        "en": "Spellbook"
       },
-      "count": 1
+      "weightLb": 3, "count": 1
      },
      {
       "id": "OBJ035",
@@ -465,7 +465,11 @@
      1,
      1
     ]
-   ]
+   ],
+   "spellbook": {
+    "start": 6,
+    "perLevel": 2
+   }
   },
   "choices": [
    {
@@ -520,7 +524,30 @@
     "spellLevel": 3,
     "options": []
    }
-  ]
+  ],
+  "standardArray": {
+   "AST001": 8,
+   "AST002": 12,
+   "AST003": 13,
+   "AST004": 15,
+   "AST005": 14,
+   "AST006": 10
+  },
+  "recommended": {
+   "cantrips": [
+    "CAN014",
+    "CAN017",
+    "CAN022"
+   ],
+   "book": [
+    "SPL030",
+    "SPL009",
+    "SPL005",
+    "SPL018",
+    "SPL058",
+    "SPL038"
+   ]
+  }
  },
  "links": [
   "AST004",
@@ -536,6 +563,22 @@
   "WPN002",
   "OBJ092",
   "OBJ035",
-  "CLS007"
+  "CLS007",
+  "CAN017",
+  "CAN022",
+  "OBJ025",
+  "REG022",
+  "REG069",
+  "REG127",
+  "REG130",
+  "SPL005",
+  "SPL009",
+  "SPL018",
+  "SPL030",
+  "SPL038",
+  "TLN009",
+  "TLN031",
+  "CAN014",
+  "SPL058"
  ]
 }

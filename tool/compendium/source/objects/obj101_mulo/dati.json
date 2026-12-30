@@ -1,0 +1,25 @@
+{
+ "id": "OBJ101",
+ "slug": "item.mule",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "mount",
+  "priceCp": 800,
+  "weightLb": 0,
+  "carryLb": 420,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG001",
+  "creature": "CRE051"
+ },
+ "links": [
+  "CRE051",
+  "OBJ103",
+  "OBJ104",
+  "OBJ105",
+  "OBJ106",
+  "OBJ111",
+  "REG031"
+ ]
+}

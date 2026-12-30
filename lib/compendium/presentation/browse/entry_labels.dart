@@ -7,16 +7,21 @@
 // Oggetti (F4): rarità (se magici) o categoria al posto del livello, prezzo al posto della scuola.
 // Strumenti, armi e armature (23/12/2026) come gli oggetti (isInventoryItem).
 // Talenti (24/12/2026): la categoria del talento ("Talento Origini") al posto del livello.
+// Sottoclassi (28/12/2026): "Sottoclasse · Warlock", la classe al posto della scuola.
+// Mostri (29/12/2026): il tipo ("Bestia") al posto del livello, "GS 1/4" al posto della scuola.
+// Fuori dall'SRD (30/12/2026): outsideSrd vale solo per la fonte privata; lo dice anche la frase.
 import 'package:flutter/widgets.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../domain/class_keys.dart';
 import '../../domain/compendium_category.dart';
 import '../../domain/compendium_entry.dart';
 import '../../domain/item_price.dart';
+import '../../domain/monster.dart';
 import '../item_facts.dart';
 
 class EntryLabels {
-  EntryLabels._(this._l10n, this.name, this.levelShort, this.levelLong, this.school, this.components);
+  EntryLabels._(this._l10n, this.name, this.levelShort, this.levelLong, this.school, this.components, this.outsideSrd);
 
   factory EntryLabels.of(BuildContext context, CompendiumEntry e) {
     final l10n = context.l10n;
@@ -25,9 +30,11 @@ class EntryLabels {
     final spell = e.type == 'spell';
     final level = (d['level'] as num?)?.toInt() ?? 0;
     final category = CompendiumCategory.of(e);
-    final typed = CompendiumCategory.rules.types.contains(e.type);
+    final typed = CompendiumCategory.rules.types.contains(e.type) || e.type == 'subclass';
     final kind = typed
         ? l10n.compTypeName(e.type)
+        : e.type == monsterType
+            ? (monsterKind(e) == null ? l10n.compCategoryName('monsters') : l10n.monsterKindName(monsterKind(e)!))
         : e.type == 'feat'
             ? l10n.compFeatCategory('${d['category']}')
         : isInventoryItem(e)
@@ -40,6 +47,9 @@ class EntryLabels {
       'skill' => l10n.ruleAbilityAbbr('${d['ability']}'),
       'coin' => l10n.ruleCoinAbbr(e.id),
       'rule' => e.id,
+      // Mostri (29/12/2026): il grado di sfida ("GS 1/4").
+      monsterType => '${l10n.monsterCrShort} ${d['gs'] ?? '—'}',
+      'subclass' => classKeysOf(e).map(l10n.compClassName).join(', '),
       'item' || 'tool' || 'weapon' || 'armor' => d['priceCp'] is num ? itemPriceText(l10n, (d['priceCp'] as num).toInt(), lang) : '',
       _ => d['school'] is String ? l10n.compSchoolName(d['school'] as String) : '',
     };
@@ -50,6 +60,7 @@ class EntryLabels {
       !spell ? kind : (level == 0 ? l10n.compCantrip : '${l10n.compLevel} $level'),
       detail,
       ((d['components'] as List?) ?? const []).map((c) => '$c'.toUpperCase()).join(', '),
+      e.source == EntrySource.privato,
     );
   }
 
@@ -60,6 +71,9 @@ class EntryLabels {
   final String school;
   final String components;
 
+  /// Voce del pacchetto privato: segno "Fuori dall'SRD" (AtlasNewBadge.outsideSrd).
+  final bool outsideSrd;
+
   /// Riga sotto il nome nell'elenco: "Liv. 3 · Invocazione".
   String get subtitle => school.isEmpty ? levelShort : '$levelShort · $school';
 
@@ -68,6 +82,7 @@ class EntryLabels {
     name,
     levelLong,
     if (school.isNotEmpty) school,
+    if (outsideSrd) _l10n.compOutsideSrd,
     if (favorite) _l10n.compFavoriteOn,
     if (isNew) _l10n.compNew,
   ].join(', ');

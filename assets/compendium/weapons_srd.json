@@ -1,7 +1,7 @@
 {
  "pack": "weapons",
  "source": "srd52",
- "version": 2,
+ "version": 3,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -10,7 +10,7 @@
    "type": "weapon_mastery",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Doppio fendente",
     "en": "Cleave"
@@ -26,7 +26,9 @@
     "it": "Se il personaggio colpisce una creatura con un tiro per colpire in mischia usando quest'arma, può effettuarne un altro con la stessa arma contro un altro bersaglio entro 1,5 metri dal primo che sia a portata. Se il colpo va a segno, la seconda creatura subisce i danni inferti dall'arma, ma non puoi aggiungere il modificatore di caratteristica del personaggio al danno a meno che questo non sia di valore negativo. L'attacco extra può essere eseguito solo una volta per turno.",
     "en": "If you hit a creature with a melee attack roll using this weapon, you can make a melee attack roll with the weapon against a second creature within 5 feet of the first that is also within your reach. On a hit, the second creature takes the weapon’s damage, but don’t add your ability modifier to that damage unless that modifier is negative. You can make this extra attack only once per turn."
    },
-   "links": []
+   "links": [
+    "REG002"
+   ]
   },
   {
    "id": "WPM002",
@@ -34,7 +36,7 @@
    "type": "weapon_mastery",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Colpo di striscio",
     "en": "Graze"
@@ -50,7 +52,9 @@
     "it": "Se il tiro per colpire con quest'arma non va a segno contro una creatura, il personaggio può infliggere una quantità di danni alla creatura pari al modificatore di caratteristica utilizzato per il tiro per colpire. Il danno è della stessa tipologia dell'arma e può essere aumentato solo incrementando il modificatore di caratteristica.",
     "en": "If your attack roll with this weapon misses a creature, you can deal damage to that creature equal to the ability modifier you used to make the attack roll. This damage is the same type dealt by the weapon, and the damage can be increased only by increasing the ability modifier."
    },
-   "links": []
+   "links": [
+    "REG002"
+   ]
   },
   {
    "id": "WPM003",
@@ -154,7 +158,7 @@
    "type": "weapon_mastery",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Rovesciamento",
     "en": "Topple"
@@ -170,7 +174,11 @@
     "it": "Se il personaggio colpisce una creatura con quest'arma, può costringerla a effettuare un tiro salvezza su Costituzione (CD 8 più il modificatore di caratteristica utilizzato per il tiro per colpire e il bonus di competenza del personaggio). Se lo fallisce, cade a terra prona.",
     "en": "If you hit a creature with this weapon, you can force the creature to make a Constitution saving throw (DC 8 plus the ability modifier used to make the attack roll and your Proficiency Bonus). On a failed save, the creature has the Prone condition."
    },
-   "links": []
+   "links": [
+    "CND012",
+    "REG002",
+    "REG003"
+   ]
   },
   {
    "id": "WPM008",
@@ -1915,7 +1923,7 @@
    "type": "weapon_property",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Pesante",
     "en": "Heavy"
@@ -1931,7 +1939,9 @@
     "it": "Il personaggio ha svantaggio ai tiri per colpire se utilizza un'arma pesante da mischia e il suo punteggio di Forza è inferiore a 13 o se usa un'arma pesante a distanza e il suo punteggio di Destrezza è inferiore a 13.",
     "en": "You have Disadvantage on attack rolls with a Heavy weapon if it’s a Melee weapon and your Strength score isn’t at least 13 or if it’s a Ranged weapon and your Dexterity score isn’t at least 13."
    },
-   "links": []
+   "links": [
+    "REG041"
+   ]
   },
   {
    "id": "WPP004",
@@ -1939,7 +1949,7 @@
    "type": "weapon_property",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Leggera",
     "en": "Light"
@@ -1955,7 +1965,11 @@
     "it": "Quando il personaggio utilizza un'azione di Attacco nel suo turno per attaccare con un'arma leggera, durante lo stesso turno può sferrare un attacco extra come azione bonus. Tuttavia, deve essere eseguito con un'arma leggera diversa e non puoi sommarci il modificatore di caratteristica del personaggio, a meno che non sia di valore negativo. Per esempio, il personaggio può attaccare con una spada corta in una mano e un pugnale in un'altra utilizzando l'azione di Attacco e l'azione bonus, ma non può aggiungere il suo modificatore di Forza o Destrezza al tiro per i danni dell'azione bonus, a meno che non sia di valore negativo.",
     "en": "When you take the Attack action on your turn and attack with a Light weapon, you can make one extra attack as a Bonus Action later on the same turn. That extra attack must be made with a different Light weapon, and you don’t add your ability modifier to the extra attack’s damage unless that modifier is negative. For example, you can attack with a Shortsword in one hand and a Dagger in the other using the Attack action and a Bonus Action, but you don’t add your Strength or Dexterity modifier to the damage roll of the Bonus Action unless that modifier is negative."
    },
-   "links": []
+   "links": [
+    "REG002",
+    "WPN008",
+    "WPN027"
+   ]
   },
   {
    "id": "WPP005",
@@ -1963,7 +1977,7 @@
    "type": "weapon_property",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Ricarica",
     "en": "Loading"
@@ -1979,7 +1993,9 @@
     "it": "Il personaggio può scagliare una sola munizione da un'arma con la proprietà ricarica quando usa un'azione, un'azione bonus o una reazione per fare fuoco, a prescindere dal numero di attacchi che potrebbe normalmente effettuare.",
     "en": "You can fire only one piece of ammunition from a Loading weapon when you use an action, a Bonus Action, or a Reaction to fire it, regardless of the number of attacks you can normally make."
    },
-   "links": []
+   "links": [
+    "REG044"
+   ]
   },
   {
    "id": "WPP006",
@@ -2011,7 +2027,7 @@
    "type": "weapon_property",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Portata",
     "en": "Reach"
@@ -2027,7 +2043,9 @@
     "it": "Aggiunge 1,5 metri alla portata del personaggio quando la usa per attaccare e per determinare la portata di possibili attacchi di opportunità.",
     "en": "A Reach weapon adds 5 feet to your reach when you attack with it, as well as when determining your reach for Opportunity Attacks with it."
    },
-   "links": []
+   "links": [
+    "REG085"
+   ]
   },
   {
    "id": "WPP008",
@@ -2035,7 +2053,7 @@
    "type": "weapon_property",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Lancio",
     "en": "Thrown"
@@ -2051,7 +2069,9 @@
     "it": "Se un'arma possiede la proprietà da lancio, il personaggio può lanciarla per effettuare un attacco a distanza ed estrarla come parte dell'attacco. Se è un'arma da mischia, il personaggio applica al tiro per colpire e al tiro per i danni lo stesso modificatore di caratteristica che userebbe per un attacco in mischia effettuato con quell'arma.",
     "en": "If a weapon has the Thrown property, you can throw the weapon to make a ranged attack, and you can draw that weapon as part of the attack. If the weapon is a Melee weapon, use the same ability modifier for the attack and damage rolls that you use for a melee attack with that weapon."
    },
-   "links": []
+   "links": [
+    "REG002"
+   ]
   },
   {
    "id": "WPP009",

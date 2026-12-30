@@ -6,5 +6,9 @@
  "data": {
   "code": "light"
  },
- "links": []
+ "links": [
+  "REG002",
+  "WPN008",
+  "WPN027"
+ ]
 }

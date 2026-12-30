@@ -515,13 +515,49 @@
     "pick": "expertise",
     "options": []
    }
-  ]
+  ],
+  "standardArray": {
+   "AST001": 8,
+   "AST002": 14,
+   "AST003": 12,
+   "AST004": 13,
+   "AST005": 10,
+   "AST006": 15
+  },
+  "recommended": {
+   "cantrips": [
+    "CAN016",
+    "CAN003"
+   ],
+   "prepared": [
+    "SPL011",
+    "SPL060",
+    "SPL061",
+    "SPL040"
+   ]
+  }
  },
  "links": [
   "AST006",
   "AST002",
   "ARM002",
   "WPN008",
-  "OBJ032"
+  "OBJ032",
+  "CAN003",
+  "CAN016",
+  "CND002",
+  "CND013",
+  "REG003",
+  "REG022",
+  "REG127",
+  "REG130",
+  "SPL011",
+  "SPL040",
+  "SPL060",
+  "SPL061",
+  "SPL349",
+  "SPL350",
+  "TLN009",
+  "TLN031"
  ]
 }

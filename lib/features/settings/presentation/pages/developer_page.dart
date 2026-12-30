@@ -21,11 +21,11 @@ import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/utils/app_info.dart';
 import '../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../core/widgets/icons/atlas_icon.dart';
-import '../../../../core/dice/dice_service.dart';
 import '../../../../core/dice/prototype/dice_roll_overlay.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/widgets/settings/atlas_settings_card.dart';
 import '../../provider/dev_mode_provider.dart';
+import '../widgets/gameplay/dice_roll_action.dart';
 import '../widgets/settings_subpage.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/app_routes.dart';
@@ -101,6 +101,13 @@ class DeveloperPage extends ConsumerWidget {
           subtitle: l10n.devCompendiumReviewSubtitle,
           onTap: () => context.push(AppRoutes.compendiumReview),
         ),
+        // Cosa manca (29/12/2026, Parte 9): le sei condizioni del 100% per capitolo.
+        AtlasSettingsCard(
+          iconAsset: AtlasIcons.devMissing,
+          title: l10n.devMissing,
+          subtitle: l10n.devMissingSubtitle,
+          onTap: () => context.push(AppRoutes.devMissing),
+        ),
         // Lista del gruppo (08/12/2026): spenta finché regole e funzione non sono pubblicate.
         AtlasSettingsCard(
           iconAsset: AtlasIcons.devGroup,
@@ -135,7 +142,8 @@ class DeveloperPage extends ConsumerWidget {
           onTap: () => showRoll(1),
         ),
         // Prototipo dadi 3D disegnati nel codice (07/12/2026): il tiro vero lo fa
-        // DiceService, il prototipo mostra solo l'animazione.
+        // DiceService, il prototipo mostra solo l'animazione. 28/12/2026: anche qui il tiro passa da
+        // rollDice e segue Torre > Gameplay (Manuale = si scrive il dado vero, poi l'animazione).
         AtlasSettingsCard(
           iconAsset: AtlasIcons.setDice,
           title: l10n.devDice3d,
@@ -148,7 +156,10 @@ class DeveloperPage extends ConsumerWidget {
                   style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
                   icon: AtlasIcon(AtlasIcons.setDice, color: context.atlas.primary, size: 20),
                   label: Text(l10n.diceTestRoll(type.name)),
-                  onPressed: () => showDicePrototypeRoll(context, DiceService().roll(type)),
+                  onPressed: () async {
+                    final entry = await rollDice(context, ref, type);
+                    if (entry != null && context.mounted) await showDicePrototypeRoll(context, entry.result);
+                  },
                 ),
             ]),
           ],

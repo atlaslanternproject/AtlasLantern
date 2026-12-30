@@ -1,0 +1,20 @@
+{
+ "id": "SAZ148",
+ "slug": "spell_action.heroes_feast",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL271",
+  "batch": 4,
+  "rolls": [
+   {
+    "dice": "2d10",
+    "kind": "heal",
+    "label": "max_hp"
+   }
+  ]
+ },
+ "links": [
+  "SPL271"
+ ]
+}

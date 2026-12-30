@@ -147,7 +147,7 @@ void main() {
       expect(find.text('5'), findsOneWidget);
       expect(
         find.text('In arrivo'),
-        findsNWidgets(CompendiumCategory.values.length - 1),
+        findsNWidgets(CompendiumCategory.values.where((c) => !c.hiddenWhenEmpty).length - 1),
       );
       await t.enterText(find.byType(TextField), 'fireball');
       await t.pumpAndSettle();

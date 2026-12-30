@@ -20,11 +20,13 @@ import '../../mascot/presentation/guide/page_guide_gate.dart';
 import '../domain/character.dart';
 import '../providers/character_providers.dart';
 import '../providers/last_character_provider.dart';
+import '../providers/portrait_providers.dart';
 import 'character_delete.dart';
 import 'save_issue_watcher.dart';
 import 'inventory/inventory_section.dart';
 import 'sheet/base_section.dart';
 import 'sheet/load_section.dart';
+import 'sheet/portrait_section.dart';
 import 'sheet/purse_section.dart';
 import 'sheet/rest_section.dart';
 
@@ -33,7 +35,8 @@ class CharacterSheetPage extends ConsumerWidget {
 
   final String characterId;
 
-  List<Widget> _sections(Character c, bool editable) => [
+  List<Widget> _sections(Character c, bool editable, bool portraits) => [
+        if (editable && portraits) PortraitSection(character: c),
         BaseSection(character: c, editable: editable),
         PurseSection(character: c, editable: editable), // F5.4
         LoadSection(character: c), // F5.4
@@ -62,7 +65,7 @@ class CharacterSheetPage extends ConsumerWidget {
       body = AtlasPageList(children: [
         const UnsavedChangesBanner(),
         if (!editable) AtlasErrorBox(message: l10n.characterNewerVersion, info: true),
-        ..._sections(c, editable),
+        ..._sections(c, editable, ref.watch(portraitsEnabledProvider)),
       ]);
     }
     final page = AtlasFixedHeaderPage(

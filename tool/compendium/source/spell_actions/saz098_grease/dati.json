@@ -1,0 +1,16 @@
+{
+ "id": "SAZ098",
+ "slug": "spell_action.grease",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL063",
+  "batch": 4,
+  "save": "AST002",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL063"
+ ]
+}

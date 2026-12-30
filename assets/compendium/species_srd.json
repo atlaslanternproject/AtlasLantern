@@ -1,7 +1,7 @@
 {
  "pack": "species",
  "source": "srd52",
- "version": 3,
+ "version": 5,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -10,7 +10,7 @@
    "type": "species",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 4,
    "name": {
     "it": "Dragonide",
     "en": "Dragonborn"
@@ -115,7 +115,10 @@
     "DMG006",
     "DMG004",
     "DMG009",
-    "DMG003"
+    "DMG003",
+    "REG003",
+    "REG022",
+    "REG108"
    ]
   },
   {
@@ -124,7 +127,7 @@
    "type": "species",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 3,
    "name": {
     "it": "Elfo",
     "en": "Elf"
@@ -243,7 +246,9 @@
     "SPL099",
     "CAN002",
     "SPL041",
-    "SPL098"
+    "SPL098",
+    "REG022",
+    "REG108"
    ]
   },
   {
@@ -252,7 +257,7 @@
    "type": "species",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 3,
    "name": {
     "it": "Gnomo",
     "en": "Gnome"
@@ -327,7 +332,10 @@
     "CAN012",
     "SPL039",
     "CAN026",
-    "CAN020"
+    "CAN020",
+    "REG003",
+    "REG022",
+    "REG108"
    ]
   },
   {
@@ -336,7 +344,7 @@
    "type": "species",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Goliath",
     "en": "Goliath"
@@ -422,7 +430,10 @@
     "DMG003",
     "CND012",
     "AST003",
-    "DMG013"
+    "DMG013",
+    "REG003",
+    "REG022",
+    "REG031"
    ]
   },
   {
@@ -478,7 +489,7 @@
    "type": "species",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 4,
    "name": {
     "it": "Nano",
     "en": "Dwarf"
@@ -524,7 +535,11 @@
    },
    "links": [
     "DMG009",
-    "CND005"
+    "CND005",
+    "REG003",
+    "REG022",
+    "REG111",
+    "REG108"
    ]
   },
   {
@@ -533,7 +548,7 @@
    "type": "species",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 3,
    "name": {
     "it": "Orco",
     "en": "Orc"
@@ -570,7 +585,11 @@
     "it": "**Tipo di creatura:** umanoide\n\n**Taglia:** Media (altezza di circa 180-210 centimetri)\n\n**Velocità:** 9 metri\n\nIn quanto orco, il personaggio ha i seguenti tratti speciali.\n\n**Resistenza implacabile.** Quando scende a 0 punti ferita ma non viene ucciso sul colpo, può decidere di rimanere a 1 punto ferita. Dopo averlo usato, non può riutilizzare questo tratto prima di aver completato un riposo lungo.\n\n**Scarica di adrenalina.** L'orco può utilizzare l'azione di Scatto come azione bonus. Ogni volta che lo fa, ottiene un numero di punti ferita temporanei pari al suo bonus di competenza.\n\nIl personaggio può usare questo tratto un numero di volte pari al valore del suo bonus di competenza e recupera tutti gli utilizzi spesi quando completa un riposo breve o lungo.\n\n**Scurovisione.** Ha scurovisione fino a un raggio di 36 metri.",
     "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 6–7 feet tall)\n\n**Speed:** 30 feet\n\nAs an Orc, you have these special traits.\n\n**Adrenaline Rush.** You can take the Dash action as a Bonus Action. When you do so, you gain a number of Temporary Hit Points equal to your Proficiency Bonus.\n\nYou can use this trait a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Short or Long Rest.\n\n**Darkvision.** You have Darkvision with a range of 120 feet.\n\n**Relentless Endurance.** When you are reduced to 0 Hit Points but not killed outright, you can drop to 1 Hit Point instead. Once you use this trait, you can’t do so again until you finish a Long Rest."
    },
-   "links": []
+   "links": [
+    "REG003",
+    "REG022",
+    "REG108"
+   ]
   },
   {
    "id": "SPC009",
@@ -578,7 +597,7 @@
    "type": "species",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 3,
    "name": {
     "it": "Tiefling",
     "en": "Tiefling"
@@ -689,7 +708,9 @@
     "DMG004",
     "CAN005",
     "SPL032",
-    "SPL097"
+    "SPL097",
+    "REG022",
+    "REG108"
    ]
   },
   {
@@ -698,7 +719,7 @@
    "type": "species",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Umano",
     "en": "Human"
@@ -738,7 +759,8 @@
    },
    "links": [
     "REG006",
-    "TLN001"
+    "TLN001",
+    "REG022"
    ]
   }
  ]

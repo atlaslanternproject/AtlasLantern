@@ -543,6 +543,12 @@
       "name": {
        "it": "Mago",
        "en": "Magician"
+      },
+      "grants": {
+       "cantrips": {
+        "count": 1,
+        "list": "druid"
+       }
       }
      },
      {
@@ -550,6 +556,14 @@
       "name": {
        "it": "Custode",
        "en": "Warden"
+      },
+      "grants": {
+       "weapons": [
+        "martial"
+       ],
+       "armor": [
+        "medium"
+       ]
       }
      }
     ]
@@ -588,6 +602,38 @@
      }
     ]
    }
+  ],
+  "standardArray": {
+   "AST001": 8,
+   "AST002": 12,
+   "AST003": 14,
+   "AST004": 13,
+   "AST005": 15,
+   "AST006": 10
+  },
+  "recommended": {
+   "cantrips": [
+    "CAN002",
+    "CAN021"
+   ],
+   "prepared": [
+    "SPL002",
+    "SPL017",
+    "SPL034",
+    "SPL038"
+   ]
+  },
+  "grants": [
+   {
+    "feature": "druidic",
+    "level": 1,
+    "languages": [
+     "LNG013"
+    ],
+    "spells": [
+     "SPL039"
+    ]
+   }
   ]
  },
  "links": [
@@ -606,6 +652,26 @@
   "ARM013",
   "WPN003",
   "WPN002",
-  "OBJ031"
+  "OBJ031",
+  "CAN002",
+  "CAN021",
+  "CND006",
+  "CRE046",
+  "CRE065",
+  "CRE092",
+  "REG003",
+  "REG022",
+  "REG127",
+  "SPL002",
+  "SPL017",
+  "SPL034",
+  "SPL038",
+  "SPL039",
+  "SPL062",
+  "SPL332",
+  "TLN009",
+  "TLN032",
+  "CRE015",
+  "LNG013"
  ]
 }

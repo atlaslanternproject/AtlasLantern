@@ -6,5 +6,9 @@
  "data": {
   "code": "topple"
  },
- "links": []
+ "links": [
+  "CND012",
+  "REG002",
+  "REG003"
+ ]
 }

@@ -1,0 +1,19 @@
+{
+ "id": "SAZ081",
+ "slug": "spell_action.guidance",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "CAN011",
+  "batch": 4,
+  "rolls": [
+   {
+    "dice": "1d4",
+    "kind": "bonus"
+   }
+  ]
+ },
+ "links": [
+  "CAN011"
+ ]
+}

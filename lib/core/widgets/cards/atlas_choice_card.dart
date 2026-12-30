@@ -3,6 +3,8 @@
 // scelta attiva ha il bordo dell'accento, un fondo tinto e (facoltativo) un alone.
 // Colori della scelta attiva da atlas_selection.dart: titolo e descrizione si leggono
 // (≥ 4,5) in ogni stile e tema. Usata da SettingsOptionTile e DiceModeTile.
+// [leading] (29/12/2026, creazione guidata): un disegno al posto dell'icona (es. l'icona di una
+// voce del compendio); [enabled] false = si vede ma non si sceglie (più chiara, niente tocco).
 // Se cambia l'aspetto delle scelte: cambiarlo qui, vale per tutte le pagine.
 import 'package:flutter/material.dart';
 import '../../theme/atlas_layout.dart';
@@ -21,7 +23,12 @@ class AtlasChoiceCard extends StatelessWidget {
     this.description,
     this.icon,
     this.glow = 0,
+    this.leading,
+    this.enabled = true,
   });
+
+  final Widget? leading;
+  final bool enabled;
 
   final String title;
   final String? description;
@@ -50,7 +57,7 @@ class AtlasChoiceCard extends StatelessWidget {
         child: Material(
           color: Colors.transparent,
           child: InkWell(
-            onTap: onTap,
+            onTap: enabled ? onTap : null,
             borderRadius: radius,
             child: Ink(
               padding: const EdgeInsets.all(AtlasSpacing.md),
@@ -67,7 +74,10 @@ class AtlasChoiceCard extends StatelessWidget {
                 constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget - 2 * AtlasSpacing.md),
                 child: Row(
                   children: [
-                    if (icon != null) ...[
+                    if (leading != null) ...[
+                      Opacity(opacity: enabled ? 1 : .5, child: leading),
+                      const SizedBox(width: AtlasSpacing.md),
+                    ] else if (icon != null) ...[
                       Icon(icon, color: titleColor, size: 30),
                       const SizedBox(width: AtlasSpacing.md),
                     ],
@@ -77,7 +87,7 @@ class AtlasChoiceCard extends StatelessWidget {
                         children: [
                           Text(
                             title,
-                            style: text.titleMedium?.copyWith(color: titleColor, fontWeight: FontWeight.bold),
+                            style: text.titleMedium?.copyWith(color: enabled ? titleColor : p.textMuted, fontWeight: FontWeight.bold),
                           ),
                           if (description != null) ...[
                             const SizedBox(height: AtlasSpacing.xs),

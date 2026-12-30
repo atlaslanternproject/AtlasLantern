@@ -1,0 +1,16 @@
+{
+ "id": "SAZ094",
+ "slug": "spell_action.hideous_laughter",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL050",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL050"
+ ]
+}

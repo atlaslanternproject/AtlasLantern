@@ -1,0 +1,3762 @@
+{
+ "pack": "glossary",
+ "source": "srd52",
+ "version": 4,
+ "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+ "entries": [
+  {
+   "id": "GLO001",
+   "slug": "glossary.ability_check",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Prova di caratteristica",
+    "en": "Ability Check"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG007",
+    "icon": "RGT009"
+   },
+   "text": {},
+   "links": [
+    "REG007"
+   ]
+  },
+  {
+   "id": "GLO002",
+   "slug": "glossary.ability_score_and_modifier",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Punteggio di caratteristica e modificatore",
+    "en": "Ability Score and Modifier"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG002",
+    "icon": "RGT009"
+   },
+   "text": {},
+   "links": [
+    "REG002"
+   ]
+  },
+  {
+   "id": "GLO003",
+   "slug": "glossary.action",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG084",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG084"
+   ]
+  },
+  {
+   "id": "GLO004",
+   "slug": "glossary.advantage",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Vantaggio",
+    "en": "Advantage"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG004",
+    "icon": "RGT009"
+   },
+   "text": {},
+   "links": [
+    "REG004"
+   ]
+  },
+  {
+   "id": "GLO005",
+   "slug": "glossary.adventure",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Avventura",
+    "en": "Adventure"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Un'avventura consiste in una serie di incontri: giocandoci, prende vita una storia.",
+    "en": "An adventure is a series of encounters. A story emerges through playing them."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO006",
+   "slug": "glossary.alignment",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Allineamento",
+    "en": "Alignment"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG128",
+    "icon": "RGT007"
+   },
+   "text": {},
+   "links": [
+    "REG128"
+   ]
+  },
+  {
+   "id": "GLO007",
+   "slug": "glossary.ally",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Alleato",
+    "en": "Ally"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Una creatura si definisce \"alleata\" se fa parte del gruppo di avventurieri del tuo personaggio, se gli è amica, se si schiera al suo fianco in combattimento o se si tratta di una creatura indicata come alleata dalle regole del gioco o dal DM.",
+    "en": "A creature is your ally if it is a member of your adventuring party, your friend, on your side in combat, or a creature that the rules or the DM designates as your ally."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO008",
+   "slug": "glossary.area_of_effect",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Area di effetto",
+    "en": "Area of Effect"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG121",
+    "icon": "RGT006"
+   },
+   "text": {},
+   "links": [
+    "REG121"
+   ]
+  },
+  {
+   "id": "GLO009",
+   "slug": "glossary.armor_class",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Classe Armatura",
+    "en": "Armor Class"
+   },
+   "aliases": {
+    "it": [
+     "CA"
+    ],
+    "en": [
+     "AC"
+    ]
+   },
+   "data": {
+    "ref": "REG046",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG046"
+   ]
+  },
+  {
+   "id": "GLO010",
+   "slug": "glossary.armor_training",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Competenza nelle armature",
+    "en": "Armor Training"
+   },
+   "aliases": {
+    "it": [
+     "Addestramento nelle armature"
+    ],
+    "en": []
+   },
+   "data": {
+    "ref": "REG049",
+    "icon": "RGT010"
+   },
+   "text": {},
+   "links": [
+    "REG049"
+   ]
+  },
+  {
+   "id": "GLO011",
+   "slug": "glossary.attack",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Attacco [azione]",
+    "en": "Attack [Action]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG071",
+    "icon": "RGT001"
+   },
+   "text": {},
+   "links": [
+    "REG071"
+   ]
+  },
+  {
+   "id": "GLO012",
+   "slug": "glossary.attack_roll",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Tiro per colpire",
+    "en": "Attack Roll"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Un tiro per colpire è un test d20 che rappresenta un attacco con un'arma, con un colpo senz'armi o con un incantesimo.",
+    "en": "An attack roll is a D20 Test that represents making an attack with a weapon, an Unarmed Strike, or a spell."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO013",
+   "slug": "glossary.attitude",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Atteggiamento",
+    "en": "Attitude"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG133",
+    "icon": "RGT008"
+   },
+   "text": {},
+   "links": [
+    "REG133"
+   ]
+  },
+  {
+   "id": "GLO014",
+   "slug": "glossary.attunement",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Sintonia",
+    "en": "Attunement"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG035",
+    "icon": "RGT010"
+   },
+   "text": {},
+   "links": [
+    "REG035"
+   ]
+  },
+  {
+   "id": "GLO015",
+   "slug": "glossary.blinded",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Accecato [condizione]",
+    "en": "Blinded [Condition]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "CND001",
+    "icon": "CND001"
+   },
+   "text": {},
+   "links": [
+    "CND001"
+   ]
+  },
+  {
+   "id": "GLO016",
+   "slug": "glossary.blindsight",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Vista cieca",
+    "en": "Blindsight"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG109",
+    "icon": "RGT004"
+   },
+   "text": {},
+   "links": [
+    "REG109"
+   ]
+  },
+  {
+   "id": "GLO017",
+   "slug": "glossary.bloodied",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Sanguinante",
+    "en": "Bloodied"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG095",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG095"
+   ]
+  },
+  {
+   "id": "GLO018",
+   "slug": "glossary.bonus_action",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Azione bonus",
+    "en": "Bonus Action"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG084",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG084"
+   ]
+  },
+  {
+   "id": "GLO019",
+   "slug": "glossary.breaking_objects",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Rompere gli oggetti",
+    "en": "Breaking Objects"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG094",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG094"
+   ]
+  },
+  {
+   "id": "GLO020",
+   "slug": "glossary.bright_light",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Luce intensa",
+    "en": "Bright Light"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG107",
+    "icon": "RGT004"
+   },
+   "text": {},
+   "links": [
+    "REG107"
+   ]
+  },
+  {
+   "id": "GLO021",
+   "slug": "glossary.burning",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "In fiamme [pericolo]",
+    "en": "Burning [Hazard]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG114",
+    "icon": "RGT005"
+   },
+   "text": {},
+   "links": [
+    "REG114"
+   ]
+  },
+  {
+   "id": "GLO022",
+   "slug": "glossary.burrow_speed",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Velocità di scavo",
+    "en": "Burrow Speed"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG102",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG102"
+   ]
+  },
+  {
+   "id": "GLO023",
+   "slug": "glossary.campaign",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Campagna",
+    "en": "Campaign"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Una campagna consiste in una serie di avventure.",
+    "en": "A campaign is a series of adventures."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO024",
+   "slug": "glossary.cantrip",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Trucchetto",
+    "en": "Cantrip"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG059",
+    "icon": "RGT006"
+   },
+   "text": {},
+   "links": [
+    "REG059"
+   ]
+  },
+  {
+   "id": "GLO025",
+   "slug": "glossary.carrying_capacity",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Capacità di trasporto",
+    "en": "Carrying Capacity"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG031",
+    "icon": "RGT010"
+   },
+   "text": {},
+   "links": [
+    "REG031"
+   ]
+  },
+  {
+   "id": "GLO026",
+   "slug": "glossary.challenge_rating",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Grado di sfida",
+    "en": "Challenge Rating"
+   },
+   "aliases": {
+    "it": [
+     "GS"
+    ],
+    "en": [
+     "CR"
+    ]
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Il grado di sfida (GS) indica quanto è grave la minaccia costituita da un mostro per un gruppo di quattro personaggi giocanti. Confronta il GS di un mostro con il livello dei personaggi. Se il GS è superiore, è probabile che il mostro costituisca un pericolo. Se il GS è inferiore, è probabile che il mostro non costituisca una seria minaccia. Tuttavia, le circostanze e il numero di personaggi giocanti possono alterare significativamente l'effettivo grado di minaccia di un mostro nel gioco. \"Strumenti di gioco\" (\"Incontri di combattimento\") fornisce una guida per il DM su come utilizzare i GS nel pianificare potenziali incontri di combattimento.",
+    "en": "Challenge Rating (CR) summarizes the threat a monster poses to a group of four player characters. Compare a monster's CR to the characters' level. If the CR is higher, the monster is likely a danger. If the CR is lower, the monster likely poses little threat. But circumstances and the number of player characters can significantly alter how threatening a monster is in actual play. \"Gameplay Toolbox\" (\"Combat Encounters\") provides guidance to the DM on using CR while planning potential combat encounters."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO027",
+   "slug": "glossary.character_sheet",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 2,
+   "name": {
+    "it": "Scheda del personaggio",
+    "en": "Character Sheet"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "La scheda del personaggio è una nota digitale o cartacea che usi per tenere traccia delle informazioni sul tuo personaggio.",
+    "en": "A character sheet is a paper or digital record that you use to track your character's information."
+   },
+   "links": [
+    "OBJ021"
+   ]
+  },
+  {
+   "id": "GLO028",
+   "slug": "glossary.charmed",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Affascinato [condizione]",
+    "en": "Charmed [Condition]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "CND002",
+    "icon": "CND002"
+   },
+   "text": {},
+   "links": [
+    "CND002"
+   ]
+  },
+  {
+   "id": "GLO029",
+   "slug": "glossary.climbing",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Scalare",
+    "en": "Climbing"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG099",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG099"
+   ]
+  },
+  {
+   "id": "GLO030",
+   "slug": "glossary.climb_speed",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Velocità di scalata",
+    "en": "Climb Speed"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG099",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG099"
+   ]
+  },
+  {
+   "id": "GLO031",
+   "slug": "glossary.concentration",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Concentrazione",
+    "en": "Concentration"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG058",
+    "icon": "RGT006"
+   },
+   "text": {},
+   "links": [
+    "REG058"
+   ]
+  },
+  {
+   "id": "GLO032",
+   "slug": "glossary.condition",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Condizione",
+    "en": "Condition"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG013",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG013"
+   ]
+  },
+  {
+   "id": "GLO033",
+   "slug": "glossary.cone",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Cono [area di effetto]",
+    "en": "Cone [Area of Effect]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG121",
+    "icon": "RGT006"
+   },
+   "text": {},
+   "links": [
+    "REG121"
+   ]
+  },
+  {
+   "id": "GLO034",
+   "slug": "glossary.cover",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Copertura",
+    "en": "Cover"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG086",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG086"
+   ]
+  },
+  {
+   "id": "GLO035",
+   "slug": "glossary.crawling",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Strisciare",
+    "en": "Crawling"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG098",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG098"
+   ]
+  },
+  {
+   "id": "GLO036",
+   "slug": "glossary.creature",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Creatura",
+    "en": "Creature"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Qualsiasi essere all'interno del gioco, incluso il personaggio di un giocatore, è una creatura.",
+    "en": "Any being in the game, including a player's character, is a creature."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO037",
+   "slug": "glossary.creature_type",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Tipo di creatura",
+    "en": "Creature Type"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG129",
+    "icon": "RGT007"
+   },
+   "text": {},
+   "links": [
+    "REG129"
+   ]
+  },
+  {
+   "id": "GLO038",
+   "slug": "glossary.critical_hit",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Colpo critico",
+    "en": "Critical Hit"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG017",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG017"
+   ]
+  },
+  {
+   "id": "GLO039",
+   "slug": "glossary.cube",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Cubo [area di effetto]",
+    "en": "Cube [Area of Effect]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG121",
+    "icon": "RGT006"
+   },
+   "text": {},
+   "links": [
+    "REG121"
+   ]
+  },
+  {
+   "id": "GLO040",
+   "slug": "glossary.curses",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Maledizioni",
+    "en": "Curses"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG135",
+    "icon": "RGT008"
+   },
+   "text": {},
+   "links": [
+    "REG135"
+   ]
+  },
+  {
+   "id": "GLO041",
+   "slug": "glossary.cylinder",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Cilindro [area di effetto]",
+    "en": "Cylinder [Area of Effect]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG121",
+    "icon": "RGT006"
+   },
+   "text": {},
+   "links": [
+    "REG121"
+   ]
+  },
+  {
+   "id": "GLO042",
+   "slug": "glossary.d20_test",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Test d20",
+    "en": "D20 Test"
+   },
+   "aliases": {
+    "it": [
+     "Prova con d20"
+    ],
+    "en": []
+   },
+   "data": {
+    "ref": "REG007",
+    "icon": "RGT009"
+   },
+   "text": {},
+   "links": [
+    "REG007"
+   ]
+  },
+  {
+   "id": "GLO043",
+   "slug": "glossary.damage",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Danni",
+    "en": "Damage"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG019",
+    "icon": "RGT011"
+   },
+   "text": {},
+   "links": [
+    "REG019"
+   ]
+  },
+  {
+   "id": "GLO044",
+   "slug": "glossary.damage_roll",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Tiro per i danni",
+    "en": "Damage Roll"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG017",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG017"
+   ]
+  },
+  {
+   "id": "GLO045",
+   "slug": "glossary.damage_threshold",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Soglia di danno",
+    "en": "Damage Threshold"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG094",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG094"
+   ]
+  },
+  {
+   "id": "GLO046",
+   "slug": "glossary.damage_types",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Tipi di danno",
+    "en": "Damage Types"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Gli attacchi e altri effetti dannosi infliggono vari tipi di danno. I tipi di danno non seguono regole particolari; tuttavia, altre regole, come quelle riguardanti la resistenza, possono farvi riferimento. La tabella \"Tipi di danno\" fornisce degli esempi per aiutare il DM ad assegnare un tipo di danno a un determinato effetto.",
+    "en": "Attacks and other harmful effects deal different types of damage. Damage types have no rules of their own, but other rules, such as Resistance, rely on the types. The Damage Types table offers examples to help a DM assign a type to a new effect."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO047",
+   "slug": "glossary.darkness",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Oscurità",
+    "en": "Darkness"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG107",
+    "icon": "RGT004"
+   },
+   "text": {},
+   "links": [
+    "REG107"
+   ]
+  },
+  {
+   "id": "GLO048",
+   "slug": "glossary.darkvision",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Scurovisione",
+    "en": "Darkvision"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG108",
+    "icon": "RGT004"
+   },
+   "text": {},
+   "links": [
+    "REG108"
+   ]
+  },
+  {
+   "id": "GLO049",
+   "slug": "glossary.dash",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Scatto [azione]",
+    "en": "Dash [Action]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG072",
+    "icon": "RGT001"
+   },
+   "text": {},
+   "links": [
+    "REG072"
+   ]
+  },
+  {
+   "id": "GLO050",
+   "slug": "glossary.dead",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 2,
+   "name": {
+    "it": "Morte",
+    "en": "Dead"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Una creatura morta non ha punti ferita e non può recuperarne, a meno che non venga prima riportata in vita dalla magia, come tramite gli incantesimi rianimare morti e rinascita. Quando un incantesimo di questo tipo viene lanciato, lo spirito riconosce l'incantatore che lo sta lanciando e può rifiutarlo. Lo spirito di una creatura morta ha lasciato il suo corpo e si è recato nei Piani Esterni: per riportare in vita la creatura è necessario richiamarne lo spirito. Se la creatura torna in vita, l'effetto di rinascita ne determina i punti ferita attuali. Salvo diversamente indicato, la creatura ritorna in vita con tutte le condizioni, i contagi magici o le maledizioni che la affliggevano al momento della morte, se la durata di tali effetti è ancora in corso. Se la creatura è morta mentre aveva uno o più livelli di indebolimento, ritorna in vita con 1 livello in meno. Se la creatura aveva sintonia con uno o più oggetti magici, perde la sintonia con ognuno di essi.",
+    "en": "A dead creature has no Hit Points and can't regain them unless it is first revived by magic such as the Raise Dead or Revivify spell. When such a spell is cast, the spirit knows who is casting it and can refuse. The spirit of a dead creature has left the body and departed for the Outer Planes, and reviving the creature requires calling the spirit back. If the creature returns to life, the revival effect determines the creature's current Hit Points. Unless otherwise stated, the creature returns to life with any conditions, magical contagions, or curses that were affecting it at death if the durations of those effects are still ongoing. If the creature died with any Exhaustion levels, it returns with 1 fewer level. If the creature had Attunement to one or more magic items, it is no longer attuned to them."
+   },
+   "links": [
+    "CND007",
+    "SPL173",
+    "SPL255"
+   ]
+  },
+  {
+   "id": "GLO051",
+   "slug": "glossary.deafened",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Assordato [condizione]",
+    "en": "Deafened [Condition]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "CND004",
+    "icon": "CND004"
+   },
+   "text": {},
+   "links": [
+    "CND004"
+   ]
+  },
+  {
+   "id": "GLO052",
+   "slug": "glossary.death_saving_throw",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Tiro salvezza contro la morte",
+    "en": "Death Saving Throw"
+   },
+   "aliases": {
+    "it": [
+     "Tiro salvezza contro morte"
+    ],
+    "en": []
+   },
+   "data": {
+    "ref": "REG020",
+    "icon": "RGT011"
+   },
+   "text": {},
+   "links": [
+    "REG020"
+   ]
+  },
+  {
+   "id": "GLO053",
+   "slug": "glossary.dehydration",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Disidratazione [pericolo]",
+    "en": "Dehydration [Hazard]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG116",
+    "icon": "RGT005"
+   },
+   "text": {},
+   "links": [
+    "REG116"
+   ]
+  },
+  {
+   "id": "GLO054",
+   "slug": "glossary.difficult_terrain",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Terreno difficile",
+    "en": "Difficult Terrain"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG097",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG097"
+   ]
+  },
+  {
+   "id": "GLO055",
+   "slug": "glossary.difficulty_class",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Classe Difficoltà",
+    "en": "Difficulty Class"
+   },
+   "aliases": {
+    "it": [
+     "CD"
+    ],
+    "en": [
+     "DC"
+    ]
+   },
+   "data": {
+    "ref": "REG009",
+    "icon": "RGT009"
+   },
+   "text": {},
+   "links": [
+    "REG009"
+   ]
+  },
+  {
+   "id": "GLO056",
+   "slug": "glossary.dim_light",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Luce fioca",
+    "en": "Dim Light"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG107",
+    "icon": "RGT004"
+   },
+   "text": {},
+   "links": [
+    "REG107"
+   ]
+  },
+  {
+   "id": "GLO057",
+   "slug": "glossary.disadvantage",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Svantaggio",
+    "en": "Disadvantage"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG004",
+    "icon": "RGT009"
+   },
+   "text": {},
+   "links": [
+    "REG004"
+   ]
+  },
+  {
+   "id": "GLO058",
+   "slug": "glossary.disengage",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Disimpegno [azione]",
+    "en": "Disengage [Action]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG073",
+    "icon": "RGT001"
+   },
+   "text": {},
+   "links": [
+    "REG073"
+   ]
+  },
+  {
+   "id": "GLO059",
+   "slug": "glossary.dodge",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Schivata [azione]",
+    "en": "Dodge [Action]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG074",
+    "icon": "RGT001"
+   },
+   "text": {},
+   "links": [
+    "REG074"
+   ]
+  },
+  {
+   "id": "GLO060",
+   "slug": "glossary.emanation",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Emanazione [area di effetto]",
+    "en": "Emanation [Area of Effect]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG121",
+    "icon": "RGT006"
+   },
+   "text": {},
+   "links": [
+    "REG121"
+   ]
+  },
+  {
+   "id": "GLO061",
+   "slug": "glossary.encounter",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Incontro",
+    "en": "Encounter"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Un incontro è una scena di un'avventura che fa parte di almeno uno dei tre pilastri del gioco: interazioni sociali, esplorazione o combattimento.",
+    "en": "An encounter is a scene in an adventure that is part of at least one of the game's three pillars: social interaction, exploration, or combat."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO062",
+   "slug": "glossary.enemy",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Nemico",
+    "en": "Enemy"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Una creatura si definisce \"nemica\" se combatte contro il personaggio in combattimento, se si adopera attivamente per danneggiarlo o se si tratta di una creatura indicata come nemica dalle regole del gioco o dal DM.",
+    "en": "A creature is your enemy if it fights against you in combat, actively works to harm you, or is designated as your enemy by the rules or DM."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO063",
+   "slug": "glossary.exhaustion",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Indebolimento [condizione]",
+    "en": "Exhaustion [Condition]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "CND007",
+    "icon": "CND007"
+   },
+   "text": {},
+   "links": [
+    "CND007"
+   ]
+  },
+  {
+   "id": "GLO064",
+   "slug": "glossary.experience_points",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Punti esperienza",
+    "en": "Experience Points"
+   },
+   "aliases": {
+    "it": [
+     "PE"
+    ],
+    "en": [
+     "XP"
+    ]
+   },
+   "data": {
+    "ref": "REG125",
+    "icon": "RGT007"
+   },
+   "text": {},
+   "links": [
+    "REG125"
+   ]
+  },
+  {
+   "id": "GLO065",
+   "slug": "glossary.expertise",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Maestria",
+    "en": "Expertise"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG130",
+    "icon": "RGT007"
+   },
+   "text": {},
+   "links": [
+    "REG130"
+   ]
+  },
+  {
+   "id": "GLO066",
+   "slug": "glossary.falling",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Caduta [pericolo]",
+    "en": "Falling [Hazard]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG113",
+    "icon": "RGT005"
+   },
+   "text": {},
+   "links": [
+    "REG113"
+   ]
+  },
+  {
+   "id": "GLO067",
+   "slug": "glossary.flying",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Volare",
+    "en": "Flying"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG101",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG101"
+   ]
+  },
+  {
+   "id": "GLO068",
+   "slug": "glossary.fly_speed",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Velocità di volo",
+    "en": "Fly Speed"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG101",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG101"
+   ]
+  },
+  {
+   "id": "GLO069",
+   "slug": "glossary.friendly",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Amichevole [atteggiamento]",
+    "en": "Friendly [Attitude]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Una creatura amichevole ha un'opinione positiva del personaggio, il quale dispone di vantaggio a una prova di caratteristica per influenzare una creatura amichevole.",
+    "en": "A Friendly creature views you favorably. You have Advantage on an ability check to influence a Friendly creature."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO070",
+   "slug": "glossary.frightened",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Spaventato [condizione]",
+    "en": "Frightened [Condition]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "CND013",
+    "icon": "CND013"
+   },
+   "text": {},
+   "links": [
+    "CND013"
+   ]
+  },
+  {
+   "id": "GLO071",
+   "slug": "glossary.grappled",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Afferrato [condizione]",
+    "en": "Grappled [Condition]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "CND003",
+    "icon": "CND003"
+   },
+   "text": {},
+   "links": [
+    "CND003"
+   ]
+  },
+  {
+   "id": "GLO072",
+   "slug": "glossary.grappling",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Afferrare",
+    "en": "Grappling"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG088",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG088"
+   ]
+  },
+  {
+   "id": "GLO073",
+   "slug": "glossary.hazard",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Pericolo",
+    "en": "Hazard"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Un pericolo è un rischio ambientale.",
+    "en": "A hazard is an environmental danger."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO074",
+   "slug": "glossary.healing",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Guarigione",
+    "en": "Healing"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG019",
+    "icon": "RGT011"
+   },
+   "text": {},
+   "links": [
+    "REG019"
+   ]
+  },
+  {
+   "id": "GLO075",
+   "slug": "glossary.heavily_obscured",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Pesantemente oscurata",
+    "en": "Heavily Obscured"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG107",
+    "icon": "RGT004"
+   },
+   "text": {},
+   "links": [
+    "REG107"
+   ]
+  },
+  {
+   "id": "GLO076",
+   "slug": "glossary.help",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Aiuto [azione]",
+    "en": "Help [Action]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG075",
+    "icon": "RGT001"
+   },
+   "text": {},
+   "links": [
+    "REG075"
+   ]
+  },
+  {
+   "id": "GLO077",
+   "slug": "glossary.heroic_inspiration",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Ispirazione eroica",
+    "en": "Heroic Inspiration"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG006",
+    "icon": "RGT009"
+   },
+   "text": {},
+   "links": [
+    "REG006"
+   ]
+  },
+  {
+   "id": "GLO078",
+   "slug": "glossary.hide",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Nascondersi [azione]",
+    "en": "Hide [Action]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG076",
+    "icon": "RGT001"
+   },
+   "text": {},
+   "links": [
+    "REG076"
+   ]
+  },
+  {
+   "id": "GLO079",
+   "slug": "glossary.high_jump",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Salto in alto",
+    "en": "High Jump"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG100",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG100"
+   ]
+  },
+  {
+   "id": "GLO080",
+   "slug": "glossary.hit_point_dice",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Dadi Vita",
+    "en": "Hit Point Dice"
+   },
+   "aliases": {
+    "it": [
+     "Dado Vita"
+    ],
+    "en": [
+     "Hit Dice"
+    ]
+   },
+   "data": {
+    "ref": "REG021",
+    "icon": "RGT011"
+   },
+   "text": {},
+   "links": [
+    "REG021"
+   ]
+  },
+  {
+   "id": "GLO081",
+   "slug": "glossary.hit_points",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Punti ferita",
+    "en": "Hit Points"
+   },
+   "aliases": {
+    "it": [
+     "PF"
+    ],
+    "en": [
+     "HP"
+    ]
+   },
+   "data": {
+    "ref": "REG019",
+    "icon": "RGT011"
+   },
+   "text": {},
+   "links": [
+    "REG019"
+   ]
+  },
+  {
+   "id": "GLO082",
+   "slug": "glossary.hostile",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Ostile [atteggiamento]",
+    "en": "Hostile [Attitude]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Una creatura ostile ha un'opinione negativa del personaggio, il quale subisce svantaggio a una prova di caratteristica per influenzare una creatura ostile.",
+    "en": "A Hostile creature views you unfavorably. You have Disadvantage on an ability check to influence a Hostile creature."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO083",
+   "slug": "glossary.hover",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Fluttuare",
+    "en": "Hover"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG101",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG101"
+   ]
+  },
+  {
+   "id": "GLO084",
+   "slug": "glossary.illusions",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Illusioni",
+    "en": "Illusions"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG122",
+    "icon": "RGT006"
+   },
+   "text": {},
+   "links": [
+    "REG122"
+   ]
+  },
+  {
+   "id": "GLO085",
+   "slug": "glossary.immunity",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Immunità",
+    "en": "Immunity"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG018",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG018"
+   ]
+  },
+  {
+   "id": "GLO086",
+   "slug": "glossary.improvised_weapons",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Armi improvvisate",
+    "en": "Improvised Weapons"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG091",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG091"
+   ]
+  },
+  {
+   "id": "GLO087",
+   "slug": "glossary.incapacitated",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Incapacitato [condizione]",
+    "en": "Incapacitated [Condition]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "CND006",
+    "icon": "CND006"
+   },
+   "text": {},
+   "links": [
+    "CND006"
+   ]
+  },
+  {
+   "id": "GLO088",
+   "slug": "glossary.indifferent",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Indifferente [atteggiamento]",
+    "en": "Indifferent [Attitude]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Una creatura indifferente non ha alcun desiderio di aiutare o ostacolare il personaggio. L'indifferenza è l'atteggiamento predefinito dei mostri.",
+    "en": "An Indifferent creature has no desire to help or hinder you. Indifferent is the default attitude of a monster."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO089",
+   "slug": "glossary.influence",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Influenza [azione]",
+    "en": "Influence [Action]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG077",
+    "icon": "RGT001"
+   },
+   "text": {},
+   "links": [
+    "REG077"
+   ]
+  },
+  {
+   "id": "GLO090",
+   "slug": "glossary.initiative",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Iniziativa",
+    "en": "Initiative"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG083",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG083"
+   ]
+  },
+  {
+   "id": "GLO091",
+   "slug": "glossary.invisible",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Invisibile [condizione]",
+    "en": "Invisible [Condition]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "CND008",
+    "icon": "CND008"
+   },
+   "text": {},
+   "links": [
+    "CND008"
+   ]
+  },
+  {
+   "id": "GLO092",
+   "slug": "glossary.jumping",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Saltare",
+    "en": "Jumping"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG100",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG100"
+   ]
+  },
+  {
+   "id": "GLO093",
+   "slug": "glossary.knocking_out_a_creature",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Tramortire una creatura",
+    "en": "Knocking Out a Creature"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG089",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG089"
+   ]
+  },
+  {
+   "id": "GLO094",
+   "slug": "glossary.lightly_obscured",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Leggermente oscurata",
+    "en": "Lightly Obscured"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG107",
+    "icon": "RGT004"
+   },
+   "text": {},
+   "links": [
+    "REG107"
+   ]
+  },
+  {
+   "id": "GLO095",
+   "slug": "glossary.line",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Linea [area di effetto]",
+    "en": "Line [Area of Effect]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG121",
+    "icon": "RGT006"
+   },
+   "text": {},
+   "links": [
+    "REG121"
+   ]
+  },
+  {
+   "id": "GLO096",
+   "slug": "glossary.long_jump",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Salto in lungo",
+    "en": "Long Jump"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG100",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG100"
+   ]
+  },
+  {
+   "id": "GLO097",
+   "slug": "glossary.long_rest",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Riposo lungo",
+    "en": "Long Rest"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG022",
+    "icon": "RGT011"
+   },
+   "text": {},
+   "links": [
+    "REG022"
+   ]
+  },
+  {
+   "id": "GLO098",
+   "slug": "glossary.magic",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Magia [azione]",
+    "en": "Magic [Action]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG078",
+    "icon": "RGT001"
+   },
+   "text": {},
+   "links": [
+    "REG078"
+   ]
+  },
+  {
+   "id": "GLO099",
+   "slug": "glossary.magical_effect",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Effetto magico",
+    "en": "Magical Effect"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Un effetto si definisce \"magico\" se viene creato da un incantesimo, da un oggetto magico o da un fenomeno che una regola definisce come \"magico\".",
+    "en": "An effect is magical if it is created by a spell, a magic item, or a phenomenon that a rule labels as magical."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO100",
+   "slug": "glossary.malnutrition",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Malnutrizione [pericolo]",
+    "en": "Malnutrition [Hazard]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG117",
+    "icon": "RGT005"
+   },
+   "text": {},
+   "links": [
+    "REG117"
+   ]
+  },
+  {
+   "id": "GLO101",
+   "slug": "glossary.monster",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Mostro",
+    "en": "Monster"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Una creatura controllata dal DM viene definita \"mostro\", anche se tale creatura è benevola.",
+    "en": "A monster is a creature controlled by the DM, even if the creature is benevolent."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO102",
+   "slug": "glossary.nonplayer_character",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Personaggio non giocante",
+    "en": "Nonplayer Character"
+   },
+   "aliases": {
+    "it": [
+     "PNG"
+    ],
+    "en": [
+     "NPC"
+    ]
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Un personaggio non giocante (PNG) è un mostro che ha un nome proprio e una personalità distinta.",
+    "en": "A nonplayer character (NPC) is a monster that has a personal name and a distinct personality."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO103",
+   "slug": "glossary.object",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Oggetto",
+    "en": "Object"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Un oggetto è una cosa ben distinta e non vivente. Cose dal carattere composito, come gli edifici, comprendono più di un oggetto.",
+    "en": "An object is a nonliving, distinct thing. Composite things, like buildings, comprise more than one object."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO104",
+   "slug": "glossary.occupied_space",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Spazio occupato",
+    "en": "Occupied Space"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG103",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG103"
+   ]
+  },
+  {
+   "id": "GLO105",
+   "slug": "glossary.opportunity_attacks",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Attacchi di opportunità",
+    "en": "Opportunity Attacks"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG085",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG085"
+   ]
+  },
+  {
+   "id": "GLO106",
+   "slug": "glossary.paralyzed",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Paralizzato [condizione]",
+    "en": "Paralyzed [Condition]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "CND009",
+    "icon": "CND009"
+   },
+   "text": {},
+   "links": [
+    "CND009"
+   ]
+  },
+  {
+   "id": "GLO107",
+   "slug": "glossary.passive_perception",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Percezione passiva",
+    "en": "Passive Perception"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG012",
+    "icon": "RGT009"
+   },
+   "text": {},
+   "links": [
+    "REG012"
+   ]
+  },
+  {
+   "id": "GLO108",
+   "slug": "glossary.per_day",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 2,
+   "name": {
+    "it": "Al giorno",
+    "en": "Per Day"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Se una regola dice che puoi usare qualcosa un certo numero di volte al giorno, quando hai esaurito gli usi devi completare un Riposo lungo per usarla di nuovo.",
+    "en": "If a rule says you can use something a certain number of times per day, that means you must finish a Long Rest to use it again after you run out of uses."
+   },
+   "links": [
+    "REG022"
+   ]
+  },
+  {
+   "id": "GLO109",
+   "slug": "glossary.petrified",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Pietrificato [condizione]",
+    "en": "Petrified [Condition]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "CND010",
+    "icon": "CND010"
+   },
+   "text": {},
+   "links": [
+    "CND010"
+   ]
+  },
+  {
+   "id": "GLO110",
+   "slug": "glossary.player_character",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Personaggio giocante",
+    "en": "Player Character"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Un personaggio giocante è un personaggio controllato da un giocatore.",
+    "en": "A player character is a character controlled by a player."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO111",
+   "slug": "glossary.poisoned",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Avvelenato [condizione]",
+    "en": "Poisoned [Condition]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "CND005",
+    "icon": "CND005"
+   },
+   "text": {},
+   "links": [
+    "CND005"
+   ]
+  },
+  {
+   "id": "GLO112",
+   "slug": "glossary.possession",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Possessione",
+    "en": "Possession"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG132",
+    "icon": "RGT007"
+   },
+   "text": {},
+   "links": [
+    "REG132"
+   ]
+  },
+  {
+   "id": "GLO113",
+   "slug": "glossary.proficiency",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Competenza",
+    "en": "Proficiency"
+   },
+   "aliases": {
+    "it": [
+     "Bonus di competenza"
+    ],
+    "en": [
+     "Proficiency Bonus"
+    ]
+   },
+   "data": {
+    "ref": "REG003",
+    "icon": "RGT009"
+   },
+   "text": {},
+   "links": [
+    "REG003"
+   ]
+  },
+  {
+   "id": "GLO114",
+   "slug": "glossary.prone",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Prono [condizione]",
+    "en": "Prone [Condition]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "CND012",
+    "icon": "CND012"
+   },
+   "text": {},
+   "links": [
+    "CND012"
+   ]
+  },
+  {
+   "id": "GLO115",
+   "slug": "glossary.reach",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Portata",
+    "en": "Reach"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG103",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG103"
+   ]
+  },
+  {
+   "id": "GLO116",
+   "slug": "glossary.reaction",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Reazione",
+    "en": "Reaction"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG084",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG084"
+   ]
+  },
+  {
+   "id": "GLO117",
+   "slug": "glossary.ready",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Prepararsi [azione]",
+    "en": "Ready [Action]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG079",
+    "icon": "RGT001"
+   },
+   "text": {},
+   "links": [
+    "REG079"
+   ]
+  },
+  {
+   "id": "GLO118",
+   "slug": "glossary.resistance",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Resistenza",
+    "en": "Resistance"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG018",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG018"
+   ]
+  },
+  {
+   "id": "GLO119",
+   "slug": "glossary.restrained",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Trattenuto [condizione]",
+    "en": "Restrained [Condition]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "CND015",
+    "icon": "CND015"
+   },
+   "text": {},
+   "links": [
+    "CND015"
+   ]
+  },
+  {
+   "id": "GLO120",
+   "slug": "glossary.ritual",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Rituale",
+    "en": "Ritual"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG119",
+    "icon": "RGT006"
+   },
+   "text": {},
+   "links": [
+    "REG119"
+   ]
+  },
+  {
+   "id": "GLO121",
+   "slug": "glossary.round_down",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Arrotondare per difetto",
+    "en": "Round Down"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG123",
+    "icon": "RGT006"
+   },
+   "text": {},
+   "links": [
+    "REG123"
+   ]
+  },
+  {
+   "id": "GLO122",
+   "slug": "glossary.saving_throw",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Tiro salvezza",
+    "en": "Saving Throw"
+   },
+   "aliases": {
+    "it": [
+     "TS"
+    ],
+    "en": [
+     "Save"
+    ]
+   },
+   "data": {
+    "ref": "REG010",
+    "icon": "RGT009"
+   },
+   "text": {},
+   "links": [
+    "REG010"
+   ]
+  },
+  {
+   "id": "GLO123",
+   "slug": "glossary.search",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Ricerca [azione]",
+    "en": "Search [Action]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG080",
+    "icon": "RGT001"
+   },
+   "text": {},
+   "links": [
+    "REG080"
+   ]
+  },
+  {
+   "id": "GLO124",
+   "slug": "glossary.shape_shifting",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Mutaforma",
+    "en": "Shape-Shifting"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG131",
+    "icon": "RGT007"
+   },
+   "text": {},
+   "links": [
+    "REG131"
+   ]
+  },
+  {
+   "id": "GLO125",
+   "slug": "glossary.short_rest",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Riposo breve",
+    "en": "Short Rest"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG021",
+    "icon": "RGT011"
+   },
+   "text": {},
+   "links": [
+    "REG021"
+   ]
+  },
+  {
+   "id": "GLO126",
+   "slug": "glossary.simultaneous_effects",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Effetti simultanei",
+    "en": "Simultaneous Effects"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG123",
+    "icon": "RGT006"
+   },
+   "text": {},
+   "links": [
+    "REG123"
+   ]
+  },
+  {
+   "id": "GLO127",
+   "slug": "glossary.size",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Taglia",
+    "en": "Size"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG103",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG103"
+   ]
+  },
+  {
+   "id": "GLO128",
+   "slug": "glossary.skill",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 2,
+   "name": {
+    "it": "Abilità",
+    "en": "Skill"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Un'abilità è un'area di specializzazione associata a una prova di caratteristica. Se il tuo personaggio ha competenza in un'abilità, può aggiungere il suo bonus di competenza al risultato di una prova di caratteristica associata a quella abilità.",
+    "en": "A skill is an area of specialization associated with an ability check. If you have proficiency in a skill, you can add your Proficiency Bonus when you make an ability check associated with that skill."
+   },
+   "links": [
+    "REG003"
+   ]
+  },
+  {
+   "id": "GLO129",
+   "slug": "glossary.speed",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 2,
+   "name": {
+    "it": "Velocità",
+    "en": "Speed"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Ogni creatura ha una velocità: la distanza in metri che può percorrere quando si muove nel suo turno. Alcune creature hanno anche velocità speciali (di nuoto, di scalata, di scavo, di volo). Con più velocità scegli quale usare e puoi cambiarla durante il movimento: sottrai la distanza già percorsa dalla nuova velocità; il risultato è quanto puoi ancora muoverti, e se è 0 o meno non puoi usarla. Se un effetto aumenta o riduce la tua velocità, le velocità speciali cambiano allo stesso modo.",
+    "en": "A creature has a Speed, which is the distance in feet the creature can cover when it moves on its turn. Some creatures also have special speeds (Burrow, Climb, Fly, Swim). With more than one speed, choose which one to use and switch during your move: subtract the distance already moved from the new speed; the result is how much farther you can move, and if it's 0 or less you can't use it. If an effect increases or decreases your Speed, your special speeds change by the same amount."
+   },
+   "links": [
+    "REG086"
+   ]
+  },
+  {
+   "id": "GLO130",
+   "slug": "glossary.spell",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Incantesimo",
+    "en": "Spell"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Un incantesimo è un effetto magico che ha le caratteristiche descritte in \"Incantesimi\".",
+    "en": "A spell is a magical effect that has the characteristics described in \"Spells.\""
+   },
+   "links": []
+  },
+  {
+   "id": "GLO131",
+   "slug": "glossary.spell_attack",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Attacco con incantesimo",
+    "en": "Spell Attack"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG056",
+    "icon": "RGT006"
+   },
+   "text": {},
+   "links": [
+    "REG056"
+   ]
+  },
+  {
+   "id": "GLO132",
+   "slug": "glossary.spellcasting_focus",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Focus da incantatore",
+    "en": "Spellcasting Focus"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG118",
+    "icon": "RGT006"
+   },
+   "text": {},
+   "links": [
+    "REG118"
+   ]
+  },
+  {
+   "id": "GLO133",
+   "slug": "glossary.sphere",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Sfera [area di effetto]",
+    "en": "Sphere [Area of Effect]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG121",
+    "icon": "RGT006"
+   },
+   "text": {},
+   "links": [
+    "REG121"
+   ]
+  },
+  {
+   "id": "GLO134",
+   "slug": "glossary.stable",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Stabile",
+    "en": "Stable"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG096",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG096"
+   ]
+  },
+  {
+   "id": "GLO135",
+   "slug": "glossary.stat_block",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 2,
+   "name": {
+    "it": "Blocco delle statistiche",
+    "en": "Stat Block"
+   },
+   "aliases": {
+    "it": [
+     "Scheda delle statistiche"
+    ],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Un blocco delle statistiche (scheda delle statistiche) contiene i dati di gioco di un mostro: taglia, tipo di creatura, allineamento, Classe Armatura, iniziativa, punti ferita, velocità, punteggi di caratteristica, abilità, sensi, lingue, grado di sfida, tratti e azioni.",
+    "en": "A stat block contains the game statistics of a monster: size, creature type, alignment, Armor Class, Initiative, Hit Points, Speed, ability scores, skills, senses, languages, Challenge Rating, traits and actions."
+   },
+   "links": [
+    "REG128"
+   ]
+  },
+  {
+   "id": "GLO136",
+   "slug": "glossary.study",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Studio [azione]",
+    "en": "Study [Action]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG081",
+    "icon": "RGT001"
+   },
+   "text": {},
+   "links": [
+    "REG081"
+   ]
+  },
+  {
+   "id": "GLO137",
+   "slug": "glossary.stunned",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Stordito [condizione]",
+    "en": "Stunned [Condition]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "CND014",
+    "icon": "CND014"
+   },
+   "text": {},
+   "links": [
+    "CND014"
+   ]
+  },
+  {
+   "id": "GLO138",
+   "slug": "glossary.suffocation",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Soffocamento [pericolo]",
+    "en": "Suffocation [Hazard]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG115",
+    "icon": "RGT005"
+   },
+   "text": {},
+   "links": [
+    "REG115"
+   ]
+  },
+  {
+   "id": "GLO139",
+   "slug": "glossary.surprise",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Sorpresa",
+    "en": "Surprise"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG083",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG083"
+   ]
+  },
+  {
+   "id": "GLO140",
+   "slug": "glossary.swimming",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Nuotare",
+    "en": "Swimming"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG099",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG099"
+   ]
+  },
+  {
+   "id": "GLO141",
+   "slug": "glossary.swim_speed",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Velocità di nuoto",
+    "en": "Swim Speed"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG099",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG099"
+   ]
+  },
+  {
+   "id": "GLO142",
+   "slug": "glossary.target",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Bersaglio",
+    "en": "Target"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Un bersaglio è la creatura o l'oggetto bersagliato da un tiro per colpire, costretto da un effetto a effettuare un tiro salvezza, o selezionato per ricevere gli effetti di un incantesimo o di un altro fenomeno.",
+    "en": "A target is the creature or object targeted by an attack roll, forced to make a saving throw by an effect, or selected to receive the effects of a spell or another phenomenon."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO143",
+   "slug": "glossary.telepathy",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Telepatia",
+    "en": "Telepathy"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG112",
+    "icon": "RGT004"
+   },
+   "text": {},
+   "links": [
+    "REG112"
+   ]
+  },
+  {
+   "id": "GLO144",
+   "slug": "glossary.teleportation",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Teletrasporto",
+    "en": "Teleportation"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG104",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG104"
+   ]
+  },
+  {
+   "id": "GLO145",
+   "slug": "glossary.temporary_hit_points",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Punti ferita temporanei",
+    "en": "Temporary Hit Points"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG019",
+    "icon": "RGT011"
+   },
+   "text": {},
+   "links": [
+    "REG019"
+   ]
+  },
+  {
+   "id": "GLO146",
+   "slug": "glossary.tremorsense",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Percezione tellurica",
+    "en": "Tremorsense"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG111",
+    "icon": "RGT004"
+   },
+   "text": {},
+   "links": [
+    "REG111"
+   ]
+  },
+  {
+   "id": "GLO147",
+   "slug": "glossary.truesight",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Vista pura",
+    "en": "Truesight"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG110",
+    "icon": "RGT004"
+   },
+   "text": {},
+   "links": [
+    "REG110"
+   ]
+  },
+  {
+   "id": "GLO148",
+   "slug": "glossary.unarmed_strike",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Colpo senz'armi",
+    "en": "Unarmed Strike"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG087",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG087"
+   ]
+  },
+  {
+   "id": "GLO149",
+   "slug": "glossary.unconscious",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Privo di sensi [condizione]",
+    "en": "Unconscious [Condition]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "CND011",
+    "icon": "CND011"
+   },
+   "text": {},
+   "links": [
+    "CND011"
+   ]
+  },
+  {
+   "id": "GLO150",
+   "slug": "glossary.unoccupied_space",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Spazio libero",
+    "en": "Unoccupied Space"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG103",
+    "icon": "RGT003"
+   },
+   "text": {},
+   "links": [
+    "REG103"
+   ]
+  },
+  {
+   "id": "GLO151",
+   "slug": "glossary.utilize",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Utilizzo [azione]",
+    "en": "Utilize [Action]"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG082",
+    "icon": "RGT001"
+   },
+   "text": {},
+   "links": [
+    "REG082"
+   ]
+  },
+  {
+   "id": "GLO152",
+   "slug": "glossary.vulnerability",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Vulnerabilità",
+    "en": "Vulnerability"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG018",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG018"
+   ]
+  },
+  {
+   "id": "GLO153",
+   "slug": "glossary.weapon",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Arma",
+    "en": "Weapon"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "icon": "CAT004"
+   },
+   "text": {
+    "it": "Un'arma è un oggetto che rientra nella categoria delle armi semplici o da guerra.",
+    "en": "A weapon is an object that is in the Simple or Martial weapon category."
+   },
+   "links": []
+  },
+  {
+   "id": "GLO154",
+   "slug": "glossary.weapon_attack",
+   "type": "glossary",
+   "source": "srd52",
+   "status": "approvata",
+   "version": 1,
+   "name": {
+    "it": "Attacco con arma",
+    "en": "Weapon Attack"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "ref": "REG011",
+    "icon": "RGT002"
+   },
+   "text": {},
+   "links": [
+    "REG011"
+   ]
+  }
+ ]
+}

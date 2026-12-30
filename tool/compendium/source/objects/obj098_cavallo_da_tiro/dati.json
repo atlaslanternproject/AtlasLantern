@@ -1,0 +1,25 @@
+{
+ "id": "OBJ098",
+ "slug": "item.draft_horse",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "mount",
+  "priceCp": 5000,
+  "weightLb": 0,
+  "carryLb": 540,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG001",
+  "creature": "CRE017"
+ },
+ "links": [
+  "CRE017",
+  "OBJ103",
+  "OBJ104",
+  "OBJ105",
+  "OBJ106",
+  "OBJ111",
+  "REG031"
+ ]
+}

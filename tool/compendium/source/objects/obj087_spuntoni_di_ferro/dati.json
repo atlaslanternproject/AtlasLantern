@@ -11,5 +11,9 @@
   "attunement": false,
   "quantity": 10
  },
- "links": []
+ "links": [
+  "OBJ022",
+  "OBJ025",
+  "WPN006"
+ ]
 }

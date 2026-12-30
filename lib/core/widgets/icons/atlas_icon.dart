@@ -117,6 +117,12 @@ class AtlasIcons {
   static const devCopy = '$_dir/dev_copia.png';
   static const devApprove = '$_dir/dev_approva.png';
   static const devUndo = '$_dir/dev_annulla.png';
+  // Compendio al 100% (29/12/2026): glossario, confronto, preferiti, recenti, Cosa manca.
+  static const setHelp = '$_dir/set_aiuto.png';
+  static const setCompare = '$_dir/set_confronta.png';
+  static const setFavorites = '$_dir/set_preferiti.png';
+  static const setRecent = '$_dir/set_recenti.png';
+  static const devMissing = '$_dir/dev_cosa_manca.png';
 
   /// Segno delle voci "in arrivo".
   static const comingSoon = '$_dir/set_in_arrivo.png';
@@ -142,6 +148,7 @@ class AtlasIcons {
     setMove, setCoinExchange, setMinus, setPlus, setSignIn,
     devLucien, devReview, devGroup, devCritical, devFumble,
     devTurnOff, devCopy, devApprove, devUndo,
+    setHelp, setCompare, setFavorites, setRecent, devMissing,
   ];
 }
 

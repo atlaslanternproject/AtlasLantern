@@ -11,5 +11,11 @@
   "attunement": false,
   "use": "consume"
  },
- "links": []
+ "links": [
+  "OBJ006",
+  "OBJ051",
+  "REG003",
+  "REG086",
+  "REG114"
+ ]
 }

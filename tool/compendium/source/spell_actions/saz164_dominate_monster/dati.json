@@ -1,0 +1,16 @@
+{
+ "id": "SAZ164",
+ "slug": "spell_action.dominate_monster",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL330",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL330"
+ ]
+}

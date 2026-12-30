@@ -29,7 +29,8 @@ void main() {
 
   group('ricerca', () {
     late SearchIndex idx;
-    setUpAll(() => idx = SearchIndex(data.visible(includeDrafts: true)));
+    // Come l'app (compendium_providers.dart): i dati di tiro (spell_action) non sono voci da cercare.
+    setUpAll(() => idx = SearchIndex(data.visible(includeDrafts: true).where((e) => e.type != 'spell_action')));
 
     test('italiano, inglese, ID, accenti', () {
       expect(idx.search('palla di fuoco').first.name['en'], 'Fireball');
@@ -67,8 +68,14 @@ void main() {
     // 24/12/2026: approvati anche 17 talenti, 4 background e REG051-055 → 691.
     // 24/12/2026 (v0.92.1): approvati anche 80 dati di tiro, 9 specie e REG056-064 → 789;
     // 26/12/2026 (v0.98): 12 classi, 12 sottoclassi e REG065-067 → 816.
+    // 29/12/2026 (v0.111): REG071-140 tranne 7 da confermare (63 regole) → 879.
+    // 29/12/2026 (v0.112): glossario, 152 termini su 154 → 1031.
     // Le voci nuove resteranno bozze finché non le approva nella revisione.
-    expect(data.visible(includeDrafts: false).length, 816);
+    // 29/12/2026 (v0.113): 24 oggetti, 10 tabelle, REG142-144 → 1068.
+    // 29/12/2026 (v0.114): 102 creature CRE → 1170.
+    // 29/12/2026 (v0.116): 74 dati di tiro nuovi approvati (SAZ081-171 tranne 17 da confermare) → 1244.
+    // 30/12/2026: approvate le ultime 11 regole, 2 termini e 17 dati di tiro → 1274; poi REG145-148 → 1278.
+    expect(data.visible(includeDrafts: false).length, 1278);
     expect(data.visible(includeDrafts: true).length, _allEntries());
     expect(_allEntries(), greaterThan(433));
   });
@@ -127,21 +134,25 @@ void main() {
 
     test('aggiornamento: solo se sha256 giusto e al massimo una volta al giorno', () async {
       final pack = jsonDecode(File('assets/compendium/conditions_srd.json').readAsStringSync()) as Map<String, Object?>;
-      final newer = CompendiumPack.fromJson({...pack, 'version': 2});
+      // Una versione più nuova di quella nell'app (29/12/2026: non più "2" fisso).
+      final next = (pack['version']! as int) + 1;
+      final newer = CompendiumPack.fromJson({...pack, 'version': next});
       final bytes = utf8.encode(jsonEncode(newer.toJson()));
       String sha = sha256.convert(bytes).toString();
       var calls = 0;
       Future<List<int>> fetch(Uri u) async {
         calls++;
         if (u.path.endsWith('manifest.json')) {
-          return utf8.encode(jsonEncode({'packs': {'conditions': {'file': 'c.json', 'version': 2, 'sha256': sha}}}));
+          return utf8.encode(jsonEncode({'packs': {'conditions': {'file': 'c.json', 'version': next, 'sha256': sha}}}));
         }
         return bytes;
       }
       final store = MemoryPackStore();
       final now = DateTime(2026, 12, 8, 10);
       sha = 'sbagliato';
-      final u = PackUpdater(store: store, fetch: fetch);
+      // Voci pubbliche già nell'app: i collegamenti verso altri pacchetti sono validi (29/12/2026).
+      final bundled = await CompendiumRepository(loadAsset: _asset, store: MemoryPackStore()).load();
+      final u = PackUpdater(store: store, fetch: fetch, knownIds: bundled.byId.keys.toSet());
       expect(await u.check({'conditions': 1}, now: now), UpdateResult.upToDate);
       expect(store.packs, isEmpty); // impronta sbagliata: scartato
       expect(await u.check({'conditions': 1}, now: now.add(const Duration(hours: 2))), UpdateResult.skippedRecently);
@@ -149,7 +160,7 @@ void main() {
       expect(await u.check({'conditions': 1}, now: now.add(const Duration(days: 1))), UpdateResult.updated);
       expect(calls, 4);
       final d = await CompendiumRepository(loadAsset: _asset, store: store).load();
-      expect(d.versions['conditions'], 2);
+      expect(d.versions['conditions'], next);
     });
 
     test('rete assente: resta il pacchetto di prima', () async {

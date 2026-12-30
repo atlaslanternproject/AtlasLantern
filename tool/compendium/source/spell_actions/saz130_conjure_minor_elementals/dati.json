@@ -1,0 +1,35 @@
+{
+ "id": "SAZ130",
+ "slug": "spell_action.conjure_minor_elementals",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL191",
+  "batch": 4,
+  "upcast": {
+   "from": 4,
+   "add": [
+    {
+     "roll": 0,
+     "dice": "1d8"
+    }
+   ]
+  },
+  "rolls": [
+   {
+    "dice": "2d8",
+    "kind": "damage",
+    "damageOptions": [
+     "DMG001",
+     "DMG003",
+     "DMG004",
+     "DMG006"
+    ],
+    "onHit": true
+   }
+  ]
+ },
+ "links": [
+  "SPL191"
+ ]
+}

@@ -5,6 +5,7 @@
 //   approvati, li vedono tutti (ospiti compresi);
 // - modificatore scritto a mano (avviso se manca), critico solo con tiro per colpire,
 //   risultato spiegato e "non si applica a nessuno"; 320 px, tema scuro e chiaro.
+// - 28/12/2026: i pulsanti seguono Torre > Gameplay; su Manuale si scrive il totale dei dadi veri.
 // Se fallisce: providers/spell_action_providers.dart, presentation/spell/.
 import 'dart:convert';
 import 'dart:io';
@@ -13,9 +14,11 @@ import 'package:atlaslantern_flutter/compendium/domain/compendium_entry.dart';
 import 'package:atlaslantern_flutter/compendium/domain/compendium_pack.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/entry_view.dart';
 import 'package:atlaslantern_flutter/compendium/providers/compendium_providers.dart';
+import 'package:atlaslantern_flutter/core/dice/dice_mode.dart';
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
 import 'package:atlaslantern_flutter/features/settings/data/account_preferences_sync.dart';
 import 'package:atlaslantern_flutter/features/settings/provider/dev_mode_provider.dart';
+import 'package:atlaslantern_flutter/features/settings/provider/settings_provider.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
 import 'package:atlaslantern_flutter/rules/incantesimi/spell_action.dart';
 import 'package:flutter/material.dart';
@@ -40,7 +43,7 @@ CompendiumData _data({bool draftActions = false}) {
 }
 
 Future<ProviderContainer> _pump(WidgetTester t, String spellId,
-    {String? uid = 'u1', bool dev = false, bool draft = false, bool light = false, double width = 412}) async {
+    {String? uid = 'u1', bool dev = false, bool draft = false, bool light = false, double width = 412, DiceMode mode = DiceMode.automatic}) async {
   SharedPreferences.setMockInitialValues({});
   t.view.physicalSize = Size(width, 1400);
   t.view.devicePixelRatio = 1;
@@ -52,6 +55,7 @@ Future<ProviderContainer> _pump(WidgetTester t, String spellId,
   ]);
   addTearDown(c.dispose);
   if (dev) c.read(devModeProvider.notifier).enable();
+  await c.read(settingsControllerProvider.notifier).setDiceMode(mode);
   await t.pumpWidget(UncontrolledProviderScope(
     container: c,
     child: MaterialApp(
@@ -114,6 +118,34 @@ void main() {
     expect(find.text(l.spellRollNotApplied), findsOneWidget);
   });
 
+  // 29/12/2026 (Parte 6): solo tiro salvezza (niente pulsanti), dado da sommare, tipo a scelta.
+  testWidgets('Blocca persone: solo il tiro salvezza, nessun pulsante', (t) async {
+    await _pump(t, 'SPL074');
+    expect(find.byKey(const Key('spell-roll-save-only')), findsOneWidget);
+    expect(find.text(l.spellRollNoDice), findsOneWidget);
+    expect(_damage, findsNothing);
+    expect(find.byKey(const Key('spell-roll-level')), findsNothing);
+  });
+
+  testWidgets('Benedizione: Tira il dado dà un 1d4 da sommare', (t) async {
+    await _pump(t, 'SPL007');
+    final b = find.byKey(const Key('spell-roll-bonus'));
+    expect(t.getSize(b).height, greaterThanOrEqualTo(48));
+    await t.ensureVisible(b);
+    await t.tap(b);
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('spell-roll-result')), findsOneWidget);
+    expect(find.textContaining(l.spellKindBonus), findsWidgets);
+  });
+
+  testWidgets('Globo cromatico: danni del tipo scelto', (t) async {
+    await _pump(t, 'SPL025');
+    await t.ensureVisible(_damage);
+    await t.tap(_damage);
+    await t.pumpAndSettle();
+    expect(find.textContaining('del tipo scelto'), findsWidgets);
+  });
+
   testWidgets('Cura ferite: senza modificatore avvisa e non tira', (t) async {
     await _pump(t, 'SPL017', dev: true);
     await t.ensureVisible(find.byKey(const Key('spell-roll-heal')));
@@ -154,6 +186,23 @@ void main() {
     await _pump(t, 'SPL350', dev: true, width: 320);
     expect(find.text(l.spellTrigger('hp_over_100')), findsOneWidget);
     expect(t.takeException(), isNull);
+  });
+  testWidgets('Manuale (Torre > Gameplay): si scrive il totale di 8d6 e Atlas fa il resto', (t) async {
+    await _pump(t, 'SPL162', mode: DiceMode.manual);
+    await t.ensureVisible(_damage);
+    await t.tap(_damage);
+    await t.pumpAndSettle();
+    expect(find.text('Scrivi il totale di 8d6'), findsOneWidget);
+    await t.enterText(find.byType(TextField).last, '49');
+    await t.tap(find.text(l.commonConfirm));
+    await t.pumpAndSettle();
+    expect(find.text('Il totale di 8d6 va da 8 a 48'), findsOneWidget);
+    await t.enterText(find.byType(TextField).last, '30');
+    await t.tap(find.text(l.commonConfirm));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('spell-roll-result')), findsOneWidget);
+    expect(find.textContaining('30 (8d6, dadi veri)'), findsOneWidget);
+    expect(find.text('Totale: 30'), findsOneWidget);
   });
 
   for (final light in [false, true]) {

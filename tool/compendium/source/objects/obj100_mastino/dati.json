@@ -1,0 +1,25 @@
+{
+ "id": "OBJ100",
+ "slug": "item.mastiff",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "mount",
+  "priceCp": 2500,
+  "weightLb": 0,
+  "carryLb": 195,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG001",
+  "creature": "CRE049"
+ },
+ "links": [
+  "CRE049",
+  "OBJ103",
+  "OBJ104",
+  "OBJ105",
+  "OBJ106",
+  "OBJ111",
+  "REG031"
+ ]
+}

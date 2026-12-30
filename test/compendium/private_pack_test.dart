@@ -6,10 +6,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:atlaslantern_flutter/compendium/data/compendium_repository.dart';
 import 'package:atlaslantern_flutter/compendium/data/pack_store.dart';
-import 'package:atlaslantern_flutter/compendium/data/pack_updater.dart';
 import 'package:atlaslantern_flutter/compendium/data/private_pack.dart';
 import 'package:atlaslantern_flutter/compendium/presentation/group/group_list_page.dart';
+import 'package:atlaslantern_flutter/compendium/providers/compendium_providers.dart';
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
+import 'package:atlaslantern_flutter/features/settings/data/account_preferences_sync.dart';
 import 'package:atlaslantern_flutter/features/auth/data/server_functions.dart';
 import 'package:atlaslantern_flutter/features/settings/provider/dev_mode_provider.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
@@ -66,15 +67,17 @@ class _Fns implements ServerFunctions {
 void main() {
   final day = DateTime(2026, 12, 8, 9);
 
-  test('membro: scarica, controlla l\'impronta, una volta al giorno; il pacchetto si carica', () async {
+  test('membro: scarica, controlla l\'impronta, una volta al giorno dopo un controllo riuscito', () async {
     final store = MemoryPackStore();
     final src = _Source(goodSha: false);
     final sync = PrivatePackSync(store: store, source: src);
-    expect(await sync.check('u1', now: day), UpdateResult.upToDate);
-    expect(await store.names(), isEmpty); // impronta sbagliata: scartato
-    expect(await sync.check('u1', now: day.add(const Duration(hours: 3))), UpdateResult.skippedRecently);
+    expect((await sync.check('u1', now: day)).outcome, PrivateOutcome.badHash);
+    expect(await store.names(), [privateStatusKey]); // impronta sbagliata: scartato
+    // 30/12/2026: un controllo non riuscito non blocca per un giorno: si riprova subito.
     src.goodSha = true;
-    expect(await sync.check('u1', now: day.add(const Duration(days: 1))), UpdateResult.updated);
+    final ok = await sync.check('u1', now: day.add(const Duration(hours: 3)));
+    expect([ok.outcome, ok.packsChanged, ok.entries], [PrivateOutcome.success, true, 1]);
+    expect((await sync.check('u1', now: day.add(const Duration(hours: 5)))).skipped, isTrue);
     final data = await CompendiumRepository(loadAsset: (p) => File(p).readAsString(), store: store).load();
     expect(data.byId['SPL900']?.name['it'], 'Prova');
   });
@@ -82,13 +85,17 @@ void main() {
   test('chi esce dalla lista perde anche la copia sul dispositivo', () async {
     final store = MemoryPackStore()..packs['privato.spells'] = _pack(1);
     final src = _Source(member: false);
-    expect(await PrivatePackSync(store: store, source: src).check('u1', now: day), UpdateResult.upToDate);
-    expect(store.packs, isEmpty);
+    final r = await PrivatePackSync(store: store, source: src).check('u1', now: day);
+    expect([r.outcome, r.packsChanged], [PrivateOutcome.notMember, true]);
+    expect(store.packs.keys, [privateStatusKey]);
     expect(src.downloads, 0);
   });
 
   testWidgets('Lista del gruppo: elenco e errore con perché e cosa fare', (tester) async {
-    final c = ProviderContainer();
+    final c = ProviderContainer(overrides: [
+      preferencesUidProvider.overrideWithValue(null),
+      compendiumProvider.overrideWith((ref) async => CompendiumData(const [])),
+    ]);
     addTearDown(c.dispose);
     c.read(devModeProvider.notifier).enable();
     await tester.pumpWidget(UncontrolledProviderScope(

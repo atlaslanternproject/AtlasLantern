@@ -2,6 +2,8 @@
 
 17 immagini inviate dal proprietario. SONO MOCKUP: solo riferimento visivo, non specifiche da copiare.
 
+> **28/12/2026: per l'aspetto valgono i mockup nuovi** (`MOCKUP-2026-12-28.md`); queste note restano come storia.
+
 ## Da prendere come riferimento
 - Atmosfera: blu notte, pannelli con bordo sottile, glow azzurro, logo ATLAS con lanterna, titoli serif.
 - Palette:

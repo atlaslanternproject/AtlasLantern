@@ -28,6 +28,7 @@ class EntryViewerPage extends ConsumerWidget {
     required this.onPage,
     required this.onPrev,
     required this.onNext,
+    this.focus,
   });
 
   final PageController pages;
@@ -36,6 +37,9 @@ class EntryViewerPage extends ConsumerWidget {
   final ValueChanged<int> onPage;
   final VoidCallback? onPrev;
   final VoidCallback? onNext;
+
+  /// Parte del testo da aprire subito nella carta [i] (ricerca ovunque), null = nessuna.
+  final String? Function(int i)? focus;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -85,7 +89,7 @@ class EntryViewerPage extends ConsumerWidget {
                           clipBehavior: Clip.antiAlias,
                           child: SingleChildScrollView(
                             padding: const EdgeInsets.all(AtlasSpacing.md),
-                            child: EntryView(entry: e, nameOf: nameOf),
+                            child: EntryView(entry: e, nameOf: nameOf, focus: focus?.call(i)),
                           ),
                         ),
                       );

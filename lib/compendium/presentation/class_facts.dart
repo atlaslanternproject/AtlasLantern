@@ -4,6 +4,8 @@
 // e tipo di incantatore), una riga per scelta di un privilegio (Ordine divino…). I privilegi livello per livello sono nella tabella
 // (class_level_table.dart). Solo lettura dei dati di tool/compendium/source/classes/;
 // nomi delle voci collegate da [nameOf] (se una voce non è visibile resta il codice).
+// [optionsFeature] (scheda a linguette, 29/12/2026): quella scelta dice solo quante opzioni e
+// "vedi [optionsTab]" invece dell'elenco completo, che ha già la sua linguetta.
 // Se una riga è sbagliata: guardare prima i dati della voce, poi class_check.dart.
 import '../../l10n/app_localizations.dart';
 import '../../rules/rules.dart';
@@ -14,7 +16,8 @@ import 'equipment_option_text.dart';
 /// Primo carattere in maiuscolo (le parti delle liste sono in minuscolo nei testi).
 String _cap(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 
-List<(String, String)> classFacts(AppLocalizations l10n, CompendiumEntry e, String lang, EntryName nameOf) {
+List<(String, String)> classFacts(AppLocalizations l10n, CompendiumEntry e, String lang, EntryName nameOf,
+    {String? optionsFeature, String? optionsTab}) {
   final d = e.data;
   final c = ClassData.fromData(d);
   if (c == null) return const [];
@@ -62,7 +65,9 @@ List<(String, String)> classFacts(AppLocalizations l10n, CompendiumEntry e, Stri
     for (final ch in c.choices)
       (
         l10n.compClassChoice(featureName(ch.feature, ch.level), ch.level),
-        classChoiceText(l10n, ch, optionName, lang, c: c, nameOf: nameOf, featureName: featureName),
+        ch.feature == optionsFeature && optionsTab != null
+            ? l10n.classChoiceSeeTab(choiceCountText(l10n, ch, c, lang), optionsTab)
+            : classChoiceText(l10n, ch, optionName, lang, c: c, nameOf: nameOf, featureName: featureName),
       ),
   ];
 }
@@ -75,13 +80,8 @@ String classChoiceText(AppLocalizations l10n, ClassChoice ch, String Function(Cl
     {ClassData? c, EntryName? nameOf, String Function(String code)? featureName}) {
   final fromNames = ch.from.map((id) => nameOf?.call(id) ?? id).join(', ');
   final list = ch.options.isNotEmpty ? ch.options.map(optionName).join(', ') : fromNames;
-  final col = ch.countColumn == null ? null : c?.column(ch.countColumn!);
-  final colName = col?.name[lang] ?? col?.name['en'] ?? ch.countColumn ?? '';
-  final counts = ch.countByLevel.isNotEmpty
-      ? [for (final k in (ch.countByLevel.keys.toList()..sort())) l10n.compClassCountAt(ch.countByLevel[k]!, '$k')].join(', ')
-      : ch.countColumn != null
-          ? l10n.compChoiceColumnCount(colName)
-          : '${ch.count}';
+  final colName = _columnName(ch, c, lang);
+  final counts = choiceCountText(l10n, ch, c, lang);
   if (ch.change == ChoiceChange.perUse) {
     return ch.pool != null
         ? l10n.compChoicePerUsePool(list, featureName?.call(ch.pool!) ?? ch.pool!)
@@ -89,6 +89,18 @@ String classChoiceText(AppLocalizations l10n, ClassChoice ch, String Function(Cl
   }
   return l10n.compChoiceWhen(_what(l10n, ch, optionName, list, fromNames, counts, colName), l10n.compChoiceChange(ch.change.name));
 }
+
+String _columnName(ClassChoice ch, ClassData? c, String lang) {
+  final col = ch.countColumn == null ? null : c?.column(ch.countColumn!);
+  return col?.name[lang] ?? col?.name['en'] ?? ch.countColumn ?? '';
+}
+
+/// Quante opzioni si scelgono: per livello, dalla colonna della tabella o un numero fisso.
+String choiceCountText(AppLocalizations l10n, ClassChoice ch, ClassData? c, String lang) => ch.countByLevel.isNotEmpty
+    ? [for (final k in (ch.countByLevel.keys.toList()..sort())) l10n.compClassCountAt(ch.countByLevel[k]!, '$k')].join(', ')
+    : ch.countColumn != null
+        ? l10n.compChoiceColumnCount(_columnName(ch, c, lang))
+        : '${ch.count}';
 
 String _what(AppLocalizations l10n, ClassChoice ch, String Function(ClassOption) optionName, String list, String fromNames, String counts, String colName) {
   if (ch.pick != null) {

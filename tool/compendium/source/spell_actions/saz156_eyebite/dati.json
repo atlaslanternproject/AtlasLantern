@@ -1,0 +1,16 @@
+{
+ "id": "SAZ156",
+ "slug": "spell_action.eyebite",
+ "type": "spell_action",
+ "source": "srd52",
+ "data": {
+  "spell": "SPL298",
+  "batch": 4,
+  "save": "AST005",
+  "onSave": "none",
+  "rolls": []
+ },
+ "links": [
+  "SPL298"
+ ]
+}

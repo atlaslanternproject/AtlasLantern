@@ -2,9 +2,12 @@
 // attivo con nome e livello e la campanella degli avvisi del DM. Finché non ci sono i
 // personaggi: foto del profilo, nome utente e "Nessun personaggio"; il tocco apre la
 // pagina Personaggi "in arrivo" con il ritratto che si allarga (character_preview_page.dart).
-// Avvisi del DM: "in arrivo" finché non ci sono le campagne.
+// Avvisi del DM: "in arrivo" finché non ci sono le campagne (niente numeri sulla campanella).
+// Lente (mockup 28/12/2026): accanto alla campanella, apre la ricerca ovunque (/search).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../../app/app_routes.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_palette.dart';
@@ -77,6 +80,20 @@ class HomeHeader extends ConsumerWidget {
                 ),
               ),
             ),
+          ),
+        ),
+        const SizedBox(width: AtlasSpacing.sm),
+        SizedBox.square(
+          dimension: AtlasLayout.minTouchTarget,
+          child: IconButton(
+            key: const Key('home-search'),
+            tooltip: l10n.homeSearch,
+            icon: Icon(Icons.search, color: p.textPrimary),
+            style: IconButton.styleFrom(
+              backgroundColor: p.raisedSurface,
+              side: BorderSide(color: p.border),
+            ),
+            onPressed: () => context.push(AppRoutes.search),
           ),
         ),
         const SizedBox(width: AtlasSpacing.sm),

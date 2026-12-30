@@ -51,9 +51,11 @@ class AtlasFormats {
   String dateTime(DateTime d) => formatDateTime(d, format: settings.dateFormat);
   String length(double feet) =>
       formatLength(feet, unit: settings.lengthUnit, locale: locale);
+  String miles(double miles, {double? km}) => formatMiles(miles, unit: settings.lengthUnit, locale: locale, km: km);
   String weight(double pounds) =>
       formatWeight(pounds, unit: settings.weightUnit, locale: locale);
   String number(double value) => formatNumber(value, locale: locale);
+  String travelSpeed(double mph) => formatTravelSpeed(mph, unit: settings.lengthUnit, locale: locale);
 }
 
 final atlasFormatsProvider = Provider<AtlasFormats>((ref) => AtlasFormats(

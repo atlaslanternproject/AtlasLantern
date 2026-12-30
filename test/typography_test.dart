@@ -24,6 +24,8 @@ void main() {
     const allowed = [
       'lib/core/theme/',
       'lib/l10n/',
+      // 29/12/2026: scritte DISEGNATE sulla mappa (misura del disegno, non testo dell'interfaccia).
+      'lib/core/widgets/maps/',
     ];
     final offenders = <String>[];
     for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {

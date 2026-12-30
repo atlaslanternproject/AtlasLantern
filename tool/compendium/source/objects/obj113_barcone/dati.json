@@ -1,0 +1,25 @@
+{
+ "id": "OBJ113",
+ "slug": "item.keelboat",
+ "type": "item",
+ "source": "srd52",
+ "data": {
+  "category": "ship",
+  "priceCp": 300000,
+  "weightLb": 0,
+  "speedMph": 1,
+  "crew": 1,
+  "ac": 15,
+  "hp": 100,
+  "consumable": false,
+  "attunement": false,
+  "icon": "EQG002",
+  "passengers": 6,
+  "cargoTons": 0.5,
+  "damageThreshold": 10
+ },
+ "links": [
+  "GLO045",
+  "OBJ112"
+ ]
+}

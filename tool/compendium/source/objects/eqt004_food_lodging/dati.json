@@ -1,0 +1,36 @@
+{
+ "id": "EQT004",
+ "slug": "equipment_table.food_lodging",
+ "type": "equipment_table",
+ "source": "srd52",
+ "data": {
+  "icon": "EQG004",
+  "prices": {
+   "ale": 4,
+   "bread": 2,
+   "cheese": 10,
+   "wineCommon": 20,
+   "wineFine": 1000
+  },
+  "innPerDay": {
+   "squalid": 7,
+   "poor": 10,
+   "modest": 50,
+   "comfortable": 80,
+   "wealthy": 200,
+   "aristocratic": 400
+  },
+  "meal": {
+   "squalid": 1,
+   "poor": 2,
+   "modest": 10,
+   "comfortable": 20,
+   "wealthy": 30,
+   "aristocratic": 60
+  }
+ },
+ "links": [
+  "EQT003",
+  "REG143"
+ ]
+}
