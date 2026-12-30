@@ -2481,3 +2481,23 @@ Valutazione:
 Restano diversi dai disegni, perché il dato non esiste: Battaglia, PF attuali e temporanei, slot e usi spesi, "Usa" nei privilegi, ispirazione, condizioni, "Equipaggiato" e "Missione", Compagni, Tesoro, Le mie note, "Sali di livello". Che cosa serve per lo stato di gioco: `docs/decisioni/PROPOSTA-STATO-DI-GIOCO.md`.
 
 **Pubblicato il 30/12/2026 (ok di Yato delle 22:16Z): solo il sito, v0.127.0** (commit `ce416fa`, costruito in una cartella separata). Ricontrollati 25 file online (versione, codice, pacchetti, Novità): identici alla copia locale, solo voci SRD. Non unito in `main`.
+
+## Sali di livello (30/12/2026, ramo `tappa-sali-di-livello`, da `eb97860`) — IN CORSO, NON COMPLETO
+**Ordine concordato della tappa**: 1. Sali di livello con una classe; 2. "Aggiungi al personaggio" nella Biblioteca; 3. profilo sulla Mappa; 4. stato di gioco, con regole Firestore provate SOLO sull'emulatore; 5. multiclasse per ultima; 6. poi il caso Lucien (solo prove con dati finti, niente nel suo account).
+
+**v0.129.0**: finita e provata, NON pubblicata (online c'è la v0.127.0): serve un messaggio di Yato con l'ok. Commit `eb97860`. Pacchetto già costruito in `C:/Users/UTENTE/AppData/Local/Temp/claude/s/247168890759/scratchpad/pub129/build/web` (cartella temporanea: se non c'è più, si ricostruisce da quel commit con `flutter clean` e `flutter build web --no-web-resources-cdn`).
+
+Fatto:
+- Ladro, 20º livello: nome italiano del privilegio "Colpo di fortuna" al posto di "Pietra della buona fortuna". Fonte: SRD 5.2.1 italiano p. 57 (titolo del privilegio; la tabella di p. 56 ha il nome sbagliato), inglese p. 63 "Stroke of Luck". Pacchetto rigenerato.
+- Lettura di disegni, dati e regole. **Codice di "Sali di livello": non ancora scritto.**
+
+Valutazione:
+- Esiste già? Le regole sì (REG023, 024, 051, 053, 065, 066, 067, 069, 147), le scelte della creazione solo per il 1º livello. Mancano pagina, calcolo della salita e salvataggio.
+- Come? `LevelUpView` che riusa `CreationView` e i suoi selettori; da estrarre in un modulo condiviso le voci ammesse per una scelta di classe (oggi in `creation_choices.dart`). Nuovi: `characters/domain/level_up/`, `characters/presentation/level_up/`, rotta `/characters/<id>/level-up`, freccia in alto nella scheda.
+- Tocca: scheda, creazione (stessi risultati), dati delle classi. Test da fare: le 12 classi dal 1º al 20º livello, limiti di salvataggio, disegni a 320/390 px e computer, regole Firestore sull'emulatore (una classe sola, livello fino a 20: dalla lettura bastano quelle di oggi).
+
+Da ricordare:
+- Sostituzioni salendo di livello (SRD inglese): trucchetto per Bardo, Chierico, Druido, Stregone, Warlock; incantesimo preparato per Bardo, Stregone, Warlock. Per lo Stregone il testo italiano dice "riposo lungo", l'inglese (p. 66) "Sorcerer level": da mettere in DA-CONFERMARE. Serve un campo nei dati della classe.
+- Casi speciali: Segreti magici del Bardo (10º), Invocatore sapiente del Mago (libro), Guerriero benedetto e druidico, Forme selvatiche, doni epici (punteggi fino a 30: oggi `finalAbilities` si ferma a 20), lista di terra del Circolo della Terra.
+- "Annulla" dopo la conferma con `characterActions.undo`; niente riferimenti al DM o a "Versioni precedenti" finché non esistono.
+- Altro nome da decidere (non cambiato): Chierico, 20º livello, "Intervento divino" nella tabella (IT p. 42), "Intervento divino superiore" nel titolo (IT p. 43).
