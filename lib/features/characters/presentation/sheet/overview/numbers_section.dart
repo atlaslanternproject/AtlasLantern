@@ -1,0 +1,116 @@
+// SCHEDA — i numeri in testa (disegno "scheda", 30/12/2026): punti ferita massimi, CA, Iniziativa,
+// Velocità, Competenza e le 6 caratteristiche in fila (la primaria della classe in oro). Il tocco
+// apre "Perché questo numero?". Calcoli in domain/sheet/sheet_numbers.dart, qui solo disposizione e
+// parole. "—" = manca qualcosa per calcolarlo (personaggio senza classe o specie).
+import 'package:flutter/material.dart';
+import '../../../../../core/l10n/l10n_extension.dart';
+import '../../../../../core/theme/atlas_spacing.dart';
+import '../../../../../rules/rules.dart';
+import '../../../domain/character.dart';
+import '../../../domain/character_scores.dart';
+import '../../../domain/numbers/character_numbers.dart';
+import '../../../domain/sheet/sheet_casting.dart';
+import '../../../domain/sheet/sheet_numbers.dart';
+import '../sheet_tile.dart';
+import '../sheet_why.dart';
+
+/// Larghezza minima di CA, Iniziativa… con il testo normale (sotto: due per riga).
+const double _numberMin = 64;
+
+class NumbersSection {
+  NumbersSection(this.context, this.character, this.why, {required this.feet}) : _numbers = sheetNumbers(character, why.catalog);
+
+  final BuildContext context;
+  final Character character;
+  final SheetWhy why;
+
+  /// Distanza nelle unità scelte (Torre > Lingua).
+  final String Function(int feet) feet;
+  final CharacterNumbers _numbers;
+
+  Widget _tile(String id, Explained<int>? value, {required bool wide, Widget? icon}) {
+    final l10n = context.l10n;
+    final speed = id == 'speed', sign = id == 'initiative';
+    final shown = value == null ? '—' : (speed ? feet(value.value) : (sign ? signed(value.value) : '${value.value}'));
+    return SheetTile(
+      key: Key('sheet-number-$id'),
+      value: shown,
+      label: id == 'hp' ? l10n.sheetHpMax : (wide ? l10n.creationNumberName(id) : l10n.creationNumber(id)),
+      spoken: '${l10n.creationNumberName(id)}: $shown',
+      icon: wide || id == 'hp' ? icon : null,
+      labelFirst: wide,
+      onTap: value == null
+          ? null
+          : () => why.open(id,
+              name: l10n.creationNumberName(id), value: value, note: why.note(l10n.sheetNumberNote(id), id), plainFirst: !sign, show: speed ? feet : null),
+    );
+  }
+
+  Widget get hitPoints => _tile('hp', _numbers.hp, wide: false, icon: const Icon(Icons.favorite_border));
+
+  /// CA, Iniziativa, Velocità e Competenza; sul computer ([wide]) la Competenza sta sotto.
+  Widget main({required bool wide}) {
+    final l10n = context.l10n;
+    final level = sheetLevel(character.base);
+    final pb = level == null ? null : proficiencyBonus(level);
+    final shown = pb == null ? '—' : signed(pb);
+    final tiles = [
+      _tile('ac', _numbers.ac, wide: wide, icon: const Icon(Icons.shield_outlined)),
+      _tile('initiative', _numbers.initiative, wide: wide, icon: const Icon(Icons.bolt)),
+      _tile('speed', _numbers.speed, wide: wide, icon: const Icon(Icons.arrow_upward)),
+    ];
+    final competence = SheetTile(
+      key: const Key('sheet-number-pb'),
+      value: shown,
+      label: wide ? l10n.sheetProficiency : l10n.sheetProficiencyShort,
+      spoken: '${l10n.sheetProficiency}: $shown',
+      gold: true,
+      onTap: pb == null
+          ? null
+          : () => why.open('pb', name: l10n.sheetProficiency, value: Explained(pb, [ExplainStep('levelBonus', pb, detail: '$level')]), note: l10n.sheetNumberNote('pb')),
+    );
+    if (!wide) return SheetTileRow(min: _numberMin, children: [...tiles, competence]);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [SheetTileRow(children: tiles), const SizedBox(height: AtlasSpacing.sm), competence]);
+  }
+
+  /// Le 6 caratteristiche: in una fila sul telefono, 3 × 2 sul computer.
+  Widget abilities({required bool wide}) {
+    final l10n = context.l10n;
+    final scores = finalAbilities(character.base);
+    final primary = _primary(scores);
+    return SheetTileRow(
+      key: const Key('character-abilities'),
+      columns: wide ? 3 : null,
+      children: [
+        for (final a in Ast.values)
+          () {
+            final mod = signed(abilityModifier(scores[a]!)), name = l10n.ruleAbilityName(a.code);
+            return SheetTile(
+              key: Key('sheet-ability-${a.code}'),
+              value: wide ? '${scores[a]}' : mod,
+              small: wide ? mod : '${scores[a]}',
+              label: l10n.ruleAbilityAbbr(a.code),
+              spoken: '$name: ${scores[a]}, $mod',
+              labelFirst: true,
+              gold: primary.contains(a),
+              onTap: () => why.open(
+                'ability',
+                name: name,
+                value: abilityExplained(character.base, a),
+                plainFirst: true,
+                note: why.note(l10n.sheetAbilityNote(scores[a]!, mod), 'ability'),
+              ),
+            );
+          }(),
+      ],
+    );
+  }
+
+  /// Caratteristica primaria della prima classe; se la classe ne ammette due, la più alta.
+  Set<Ast> _primary(Map<Ast, int> scores) {
+    final data = why.catalog.entry(character.base.build.classes.firstOrNull?.id, 'class')?.data['primary'];
+    List<Ast> of(String key) => [for (final x in ((data is Map ? data[key] : null) as List?) ?? const []) ?Ast.byCode('$x')];
+    final any = of('any');
+    return {...of('all'), if (any.isNotEmpty) any.reduce((a, b) => scores[b]! > scores[a]! ? b : a)};
+  }
+}

@@ -6,6 +6,7 @@ import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../rules/rules.dart';
 import '../../domain/character.dart';
 import '../../domain/character_scores.dart';
+import '../../domain/sheet/sheet_numbers.dart';
 import '../../../creation/domain/creation_catalog.dart';
 import '../why/why_popup.dart';
 
@@ -25,8 +26,17 @@ class SheetWhy {
       'entry' => _entry(s.detail!),
       'proficiency' => l10n.creationWhyProficiency(_entry(s.detail!)),
       'heavyArmor' => l10n.creationWhyHeavyArmor(_entry(s.detail!)),
+      'abilityLevels' => l10n.sheetWhyAbilityLevels(l10n.ruleAbilityName(s.detail!), finalAbilities(character.base)[Ast.byCode(s.detail)!]!, character.base.build.level),
+      'levelBonus' => l10n.sheetWhyLevel(s.detail!),
       final code => l10n.sheetWhyStep(code),
     };
+  }
+
+  /// La spiegazione [text] più i privilegi che il numero [id] non conta ancora, se ce ne sono.
+  String note(String text, String id) {
+    final lang = Localizations.localeOf(context).languageCode;
+    final missing = {for (final n in uncountedFeatures(character.base, catalog, id)) n[lang] ?? n['it'] ?? ''}..remove('');
+    return missing.isEmpty ? text : '$text\n\n${context.l10n.sheetUncounted(missing.join(', '))}';
   }
 
   /// [show] scrive un numero (di base con il segno, tranne il primo se [plainFirst]).

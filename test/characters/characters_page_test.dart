@@ -48,12 +48,16 @@ void main() {
     expect(saved.base.strength, 12);
     expect(saved.base.size, CreatureSize.small);
     // Si apre la scheda del personaggio nuovo.
-    // Scheda (26/12/2026, schema 2): taglia e le 6 caratteristiche con il modificatore.
-    expect(find.text('Taglia: Piccola'), findsOneWidget);
+    // Le 6 caratteristiche con il modificatore e la taglia (dal 30/12/2026 nella riga dei sensi).
     expect(find.byKey(const Key('character-abilities')), findsOneWidget);
-    expect(find.textContaining('Forza (FOR)', findRichText: true), findsWidgets);
-    expect(find.textContaining('+1', findRichText: true), findsWidgets); // Forza 12 → +1 (REG002)
-    expect(find.text('Dati del personaggio'), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('sheet-ability-AST001')), matching: find.text('+1')), findsOneWidget); // Forza 12 (REG002)
+    // Nato con il modulo breve: la scheda dice cosa manca, senza numeri inventati.
+    expect(find.byKey(const Key('sheet-incomplete')), findsOneWidget);
+    await t.ensureVisible(find.byKey(const Key('sheet-senses')));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Sensi, lingue e resistenze'));
+    await t.pumpAndSettle();
+    expect(find.text('Taglia: Piccola'), findsOneWidget);
   });
 
   testWidgets('Forza scritta a mano: fuori da 1–30 non si conferma', (t) async {

@@ -11,9 +11,12 @@ import '../../../../core/widgets/layout/atlas_page_list.dart';
 import 'sheet_tabs.dart';
 
 class SheetFrame extends StatelessWidget {
-  const SheetFrame({super.key, required this.tab, required this.onTab, required this.notices, required this.side, required this.content});
+  const SheetFrame({super.key, required this.tab, required this.page, required this.onTab, required this.notices, required this.side, required this.content});
 
   final SheetTab tab;
+
+  /// Nome della pagina aperta: quando cambia si riparte dall'inizio.
+  final String page;
   final ValueChanged<SheetTab> onTab;
 
   /// Avvisi sopra tutto (modifiche non salvate, versione più nuova).
@@ -32,7 +35,7 @@ class SheetFrame extends StatelessWidget {
     final inset = AtlasPageInset.of(context);
     final tabs = SheetTabs(selected: tab, onChanged: onTab);
     // La chiave riporta in cima quando si cambia linguetta.
-    final key = PageStorageKey('sheet-list-${tab.name}');
+    final key = PageStorageKey('sheet-list-$page');
     if (!isWide(context)) {
       if (AtlasLayout.isCramped(MediaQuery.sizeOf(context).width, MediaQuery.textScalerOf(context).scale(1))) {
         return AtlasPageList(key: key, children: [tabs, ...notices, ...content]);

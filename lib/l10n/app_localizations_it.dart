@@ -2948,9 +2948,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get characterLoadError => 'Non riesco a leggere i personaggi. Controlla la connessione e riapri la pagina.';
 
   @override
-  String get characterSheetSoon => 'Per ora la scheda mostra nome, le 6 caratteristiche, taglia, borsa e inventario. Classe, punti ferita e livello arriveranno con le prossime tappe.';
-
-  @override
   String get characterMoreActions => 'Altre azioni';
 
   @override
@@ -4457,20 +4454,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA64 => 'Ogni scelta di una classe dice quando si può cambiare, come scritto nell\'SRD: \"permanente\" non si cambia più; altre si cambiano quando sali di livello o dopo un riposo. Quelle \"a ogni uso\" (es. Colpo brutale) non si fissano: le scegli al tavolo ogni volta, e la scheda dice quanti effetti puoi usare insieme. Il DM ha l\'ultima parola.';
-
-  @override
-  String get characterAbilityCol => 'Caratteristica';
-
-  @override
-  String get characterScoreCol => 'Punteggio';
-
-  @override
-  String get characterModCol => 'Modificatore';
-
-  @override
-  String characterAbilityRow(String name, String abbr) {
-    return '$name ($abbr)';
-  }
 
   @override
   String characterSizeLine(String size) {
@@ -6651,6 +6634,15 @@ class AppLocalizationsIt extends AppLocalizations {
         'proficiencyBonus': 'Bonus di competenza',
         'base': 'Base senza armatura',
         'hitDie': 'Dado Vita al massimo',
+        'laterDice': 'Dadi Vita dei livelli dopo il primo',
+        'laterFixed': 'Valore fisso dei livelli senza tiro salvato',
+        'expertise': 'Maestria: competenza doppia',
+        'thaumaturge': 'Taumaturgo: Saggezza, almeno +1',
+        'magician': 'Mago (Ordine primordiale): Saggezza, almeno +1',
+        'passiveBase': 'Base di ogni prova passiva',
+        'scoreStart': 'Punteggio di partenza',
+        'scoreMax': 'Massimo 20',
+        'scoreFixed': 'Correzione a mano',
         'other': '$code',
       },
     );
@@ -6723,4 +6715,121 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA84 => 'Nella sua scheda, linguetta \"Magia\": trucchetti, preparati, sempre preparati e, per chi ha un libro degli incantesimi, quelli non preparati. L\'etichetta colorata dice da dove arriva ognuno (classe, specie, talento…); \"Cosa vuol dire?\" spiega le parole. Tocca un incantesimo per aprire la sua carta. Gli slot mostrati sono quelli totali: quelli già usati per ora si segnano al tavolo.';
+
+  @override
+  String get sheetHpMax => 'PF massimi';
+
+  @override
+  String get sheetProficiency => 'Bonus di competenza';
+
+  @override
+  String get sheetProficiencyShort => 'Compet.';
+
+  @override
+  String sheetNumberNote(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'hp': 'Sono i punti ferita massimi. Quelli che ti restano, per ora, segnali tu.',
+        'ac': 'L\'inventario non dice ancora che cosa indossi: contano l\'armatura e lo scudo che hai addosso e che danno la CA più alta. Gli oggetti magici e gli incantesimi non sono contati.',
+        'initiative': 'Si somma al d20 quando inizia un combattimento.',
+        'speed': 'Quanto ti muovi in un turno. Può cambiare con incantesimi e condizioni.',
+        'pb': 'Si somma alle prove, agli attacchi e ai tiri salvezza in cui hai competenza. Dipende dal livello del personaggio.',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sheetAbilityNote(int score, String mod) {
+    return 'Il punteggio $score dà il modificatore $mod: togli 10, dividi per 2 e arrotonda per difetto.';
+  }
+
+  @override
+  String get sheetSkills => 'Abilità';
+
+  @override
+  String get sheetSaves => 'Tiri salvezza';
+
+  @override
+  String sheetSaveName(String name) {
+    return 'Tiro salvezza: $name';
+  }
+
+  @override
+  String get sheetAllChecks => 'Tutte e tiri salvezza';
+
+  @override
+  String get sheetAllChecksWide => 'Tutte le abilità e i tiri salvezza';
+
+  @override
+  String get sheetChecksBack => 'Torna alla scheda';
+
+  @override
+  String get sheetChecksHint => 'La spunta indica la competenza, due spunte la Maestria. Tocca una riga per sapere da dove viene il numero.';
+
+  @override
+  String get sheetSkillNote => 'Si somma al d20 quando fai una prova con questa abilità.';
+
+  @override
+  String get sheetSaveNote => 'Si somma al d20 quando fai questo tiro salvezza. Gli oggetti magici non sono contati.';
+
+  @override
+  String get sheetPassivePerception => 'Percezione passiva';
+
+  @override
+  String get sheetPassiveNote => 'Il DM la usa per sapere se noti qualcosa senza tirare il dado.';
+
+  @override
+  String sheetSense(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'darkvision': 'Scurovisione',
+        'tremorsense': 'Percezione tellurica',
+        'truesight': 'Vista pura',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetSenses => 'Sensi';
+
+  @override
+  String get sheetSensesFold => 'Sensi, lingue e resistenze';
+
+  @override
+  String get sheetLanguagesResistances => 'Lingue e resistenze';
+
+  @override
+  String get sheetNoLanguages => 'Nessuna lingua salvata';
+
+  @override
+  String sheetResistances(String list) {
+    return 'Resistenza: $list';
+  }
+
+  @override
+  String get sheetIncomplete => 'A questo personaggio mancano la classe o la specie: è nato con il modulo breve. Qui vedi ciò che c\'è; dove manca qualcosa trovi un trattino.';
+
+  @override
+  String get sheetNumbersGone => 'La classe o la specie di questo personaggio adesso non è nella tua Biblioteca: alcuni numeri non si possono calcolare. I tuoi dati restano salvati.';
+
+  @override
+  String sheetWhyAbilityLevels(String name, int score, int level) {
+    return '$name $score, per $level livelli';
+  }
+
+  @override
+  String sheetWhyLevel(String level) {
+    return 'Livello $level';
+  }
+
+  @override
+  String sheetUncounted(String list) {
+    return 'Non ancora contati, aggiungili tu: $list.';
+  }
 }

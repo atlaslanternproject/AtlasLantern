@@ -5105,12 +5105,6 @@ abstract class AppLocalizations {
   /// **'I can\'t read your characters. Check your connection and reopen the page.'**
   String get characterLoadError;
 
-  /// No description provided for @characterSheetSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'For now the sheet shows name, the 6 abilities, size, purse and inventory. Class, hit points and level will come in the next steps.'**
-  String get characterSheetSoon;
-
   /// No description provided for @characterMoreActions.
   ///
   /// In en, this message translates to:
@@ -7090,30 +7084,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every class choice says when it can be changed, as written in the SRD: \"permanent\" never changes; others change when you gain a level or after a rest. Choices made \"at each use\" (e.g. Brutal Strike) are not fixed: you pick them at the table each time, and the card says how many effects you can use at once. The DM has the final say.'**
   String get faqA64;
-
-  /// No description provided for @characterAbilityCol.
-  ///
-  /// In en, this message translates to:
-  /// **'Ability'**
-  String get characterAbilityCol;
-
-  /// No description provided for @characterScoreCol.
-  ///
-  /// In en, this message translates to:
-  /// **'Score'**
-  String get characterScoreCol;
-
-  /// No description provided for @characterModCol.
-  ///
-  /// In en, this message translates to:
-  /// **'Modifier'**
-  String get characterModCol;
-
-  /// No description provided for @characterAbilityRow.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} ({abbr})'**
-  String characterAbilityRow(String name, String abbr);
 
   /// No description provided for @characterSizeLine.
   ///
@@ -9746,7 +9716,7 @@ abstract class AppLocalizations {
   /// No description provided for @sheetWhyStep.
   ///
   /// In en, this message translates to:
-  /// **'{code, select, spellBase{Base of every DC} proficiencyBonus{Proficiency Bonus} base{Base without armor} hitDie{Maximum Hit Point Die} other{{code}}}'**
+  /// **'{code, select, spellBase{Base of every DC} proficiencyBonus{Proficiency Bonus} base{Base without armor} hitDie{Hit Die at maximum} laterDice{Hit Dice of the levels after the first} laterFixed{Fixed value of levels without a saved roll} expertise{Expertise: double proficiency} thaumaturge{Thaumaturge: Wisdom, at least +1} magician{Magician: Wisdom, at least +1} passiveBase{Base of every passive check} scoreStart{Starting score} scoreMax{Maximum 20} scoreFixed{Manual correction} other{{code}}}'**
   String sheetWhyStep(String code);
 
   /// No description provided for @sheetMeaningTitle.
@@ -9802,6 +9772,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On its sheet, in the \"Magic\" tab: cantrips, prepared, always prepared and, for those with a spellbook, the ones not prepared. The coloured label tells where each comes from (class, species, feat…); \"What does it mean?\" explains the words. Tap a spell to open its card. The slots shown are the totals: for now, keep track of used ones at the table.'**
   String get faqA84;
+
+  /// No description provided for @sheetHpMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Max HP'**
+  String get sheetHpMax;
+
+  /// No description provided for @sheetProficiency.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficiency Bonus'**
+  String get sheetProficiency;
+
+  /// No description provided for @sheetProficiencyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Prof.'**
+  String get sheetProficiencyShort;
+
+  /// No description provided for @sheetNumberNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, hp{These are your maximum Hit Points. For now, keep track of the remaining ones yourself.} ac{The inventory does not say yet what you are wearing: the armor and shield you carry on you that give the highest AC are counted. Magic items and spells are not.} initiative{Added to the d20 when combat starts.} speed{How far you move in a turn. Spells and conditions can change it.} pb{Added to checks, attacks and saving throws you are proficient in. It depends on the character\'s level.} other{}}'**
+  String sheetNumberNote(String id);
+
+  /// No description provided for @sheetAbilityNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A score of {score} gives a modifier of {mod}: subtract 10, divide by 2 and round down.'**
+  String sheetAbilityNote(int score, String mod);
+
+  /// No description provided for @sheetSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get sheetSkills;
+
+  /// No description provided for @sheetSaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving Throws'**
+  String get sheetSaves;
+
+  /// No description provided for @sheetSaveName.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving Throw: {name}'**
+  String sheetSaveName(String name);
+
+  /// No description provided for @sheetAllChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'All and saving throws'**
+  String get sheetAllChecks;
+
+  /// No description provided for @sheetAllChecksWide.
+  ///
+  /// In en, this message translates to:
+  /// **'All skills and saving throws'**
+  String get sheetAllChecksWide;
+
+  /// No description provided for @sheetChecksBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the sheet'**
+  String get sheetChecksBack;
+
+  /// No description provided for @sheetChecksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A check mark means proficiency, two mean Expertise. Tap a row to see where the number comes from.'**
+  String get sheetChecksHint;
+
+  /// No description provided for @sheetSkillNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the d20 when you make a check with this skill.'**
+  String get sheetSkillNote;
+
+  /// No description provided for @sheetSaveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the d20 when you make this saving throw. Magic items are not counted.'**
+  String get sheetSaveNote;
+
+  /// No description provided for @sheetPassivePerception.
+  ///
+  /// In en, this message translates to:
+  /// **'Passive Perception'**
+  String get sheetPassivePerception;
+
+  /// No description provided for @sheetPassiveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The DM uses it to know whether you notice something without rolling.'**
+  String get sheetPassiveNote;
+
+  /// No description provided for @sheetSense.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, darkvision{Darkvision} tremorsense{Tremorsense} truesight{Truesight} other{{id}}}'**
+  String sheetSense(String id);
+
+  /// No description provided for @sheetSenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Senses'**
+  String get sheetSenses;
+
+  /// No description provided for @sheetSensesFold.
+  ///
+  /// In en, this message translates to:
+  /// **'Senses, languages and resistances'**
+  String get sheetSensesFold;
+
+  /// No description provided for @sheetLanguagesResistances.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages and resistances'**
+  String get sheetLanguagesResistances;
+
+  /// No description provided for @sheetNoLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved languages'**
+  String get sheetNoLanguages;
+
+  /// No description provided for @sheetResistances.
+  ///
+  /// In en, this message translates to:
+  /// **'Resistance: {list}'**
+  String sheetResistances(String list);
+
+  /// No description provided for @sheetIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'This character has no class or species: it was made with the short form. You see what is there; a dash marks what is missing.'**
+  String get sheetIncomplete;
+
+  /// No description provided for @sheetNumbersGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This character\'s class or species is not in your Library right now: some numbers cannot be calculated. Your data stays saved.'**
+  String get sheetNumbersGone;
+
+  /// No description provided for @sheetWhyAbilityLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {score}, for {level} levels'**
+  String sheetWhyAbilityLevels(String name, int score, int level);
+
+  /// No description provided for @sheetWhyLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String sheetWhyLevel(String level);
+
+  /// No description provided for @sheetUncounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted yet, add them yourself: {list}.'**
+  String sheetUncounted(String list);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

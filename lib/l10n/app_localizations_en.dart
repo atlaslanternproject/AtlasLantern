@@ -2948,9 +2948,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get characterLoadError => 'I can\'t read your characters. Check your connection and reopen the page.';
 
   @override
-  String get characterSheetSoon => 'For now the sheet shows name, the 6 abilities, size, purse and inventory. Class, hit points and level will come in the next steps.';
-
-  @override
   String get characterMoreActions => 'More actions';
 
   @override
@@ -4449,20 +4446,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA64 => 'Every class choice says when it can be changed, as written in the SRD: \"permanent\" never changes; others change when you gain a level or after a rest. Choices made \"at each use\" (e.g. Brutal Strike) are not fixed: you pick them at the table each time, and the card says how many effects you can use at once. The DM has the final say.';
-
-  @override
-  String get characterAbilityCol => 'Ability';
-
-  @override
-  String get characterScoreCol => 'Score';
-
-  @override
-  String get characterModCol => 'Modifier';
-
-  @override
-  String characterAbilityRow(String name, String abbr) {
-    return '$name ($abbr)';
-  }
 
   @override
   String characterSizeLine(String size) {
@@ -6640,7 +6623,16 @@ class AppLocalizationsEn extends AppLocalizations {
         'spellBase': 'Base of every DC',
         'proficiencyBonus': 'Proficiency Bonus',
         'base': 'Base without armor',
-        'hitDie': 'Maximum Hit Point Die',
+        'hitDie': 'Hit Die at maximum',
+        'laterDice': 'Hit Dice of the levels after the first',
+        'laterFixed': 'Fixed value of levels without a saved roll',
+        'expertise': 'Expertise: double proficiency',
+        'thaumaturge': 'Thaumaturge: Wisdom, at least +1',
+        'magician': 'Magician: Wisdom, at least +1',
+        'passiveBase': 'Base of every passive check',
+        'scoreStart': 'Starting score',
+        'scoreMax': 'Maximum 20',
+        'scoreFixed': 'Manual correction',
         'other': '$code',
       },
     );
@@ -6713,4 +6705,121 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA84 => 'On its sheet, in the \"Magic\" tab: cantrips, prepared, always prepared and, for those with a spellbook, the ones not prepared. The coloured label tells where each comes from (class, species, feat…); \"What does it mean?\" explains the words. Tap a spell to open its card. The slots shown are the totals: for now, keep track of used ones at the table.';
+
+  @override
+  String get sheetHpMax => 'Max HP';
+
+  @override
+  String get sheetProficiency => 'Proficiency Bonus';
+
+  @override
+  String get sheetProficiencyShort => 'Prof.';
+
+  @override
+  String sheetNumberNote(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'hp': 'These are your maximum Hit Points. For now, keep track of the remaining ones yourself.',
+        'ac': 'The inventory does not say yet what you are wearing: the armor and shield you carry on you that give the highest AC are counted. Magic items and spells are not.',
+        'initiative': 'Added to the d20 when combat starts.',
+        'speed': 'How far you move in a turn. Spells and conditions can change it.',
+        'pb': 'Added to checks, attacks and saving throws you are proficient in. It depends on the character\'s level.',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sheetAbilityNote(int score, String mod) {
+    return 'A score of $score gives a modifier of $mod: subtract 10, divide by 2 and round down.';
+  }
+
+  @override
+  String get sheetSkills => 'Skills';
+
+  @override
+  String get sheetSaves => 'Saving Throws';
+
+  @override
+  String sheetSaveName(String name) {
+    return 'Saving Throw: $name';
+  }
+
+  @override
+  String get sheetAllChecks => 'All and saving throws';
+
+  @override
+  String get sheetAllChecksWide => 'All skills and saving throws';
+
+  @override
+  String get sheetChecksBack => 'Back to the sheet';
+
+  @override
+  String get sheetChecksHint => 'A check mark means proficiency, two mean Expertise. Tap a row to see where the number comes from.';
+
+  @override
+  String get sheetSkillNote => 'Added to the d20 when you make a check with this skill.';
+
+  @override
+  String get sheetSaveNote => 'Added to the d20 when you make this saving throw. Magic items are not counted.';
+
+  @override
+  String get sheetPassivePerception => 'Passive Perception';
+
+  @override
+  String get sheetPassiveNote => 'The DM uses it to know whether you notice something without rolling.';
+
+  @override
+  String sheetSense(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'darkvision': 'Darkvision',
+        'tremorsense': 'Tremorsense',
+        'truesight': 'Truesight',
+        'other': '$id',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetSenses => 'Senses';
+
+  @override
+  String get sheetSensesFold => 'Senses, languages and resistances';
+
+  @override
+  String get sheetLanguagesResistances => 'Languages and resistances';
+
+  @override
+  String get sheetNoLanguages => 'No saved languages';
+
+  @override
+  String sheetResistances(String list) {
+    return 'Resistance: $list';
+  }
+
+  @override
+  String get sheetIncomplete => 'This character has no class or species: it was made with the short form. You see what is there; a dash marks what is missing.';
+
+  @override
+  String get sheetNumbersGone => 'This character\'s class or species is not in your Library right now: some numbers cannot be calculated. Your data stays saved.';
+
+  @override
+  String sheetWhyAbilityLevels(String name, int score, int level) {
+    return '$name $score, for $level levels';
+  }
+
+  @override
+  String sheetWhyLevel(String level) {
+    return 'Level $level';
+  }
+
+  @override
+  String sheetUncounted(String list) {
+    return 'Not counted yet, add them yourself: $list.';
+  }
 }

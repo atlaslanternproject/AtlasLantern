@@ -2,11 +2,11 @@
 // Tre pulsanti: "Riposo breve", "Riposo lungo", "È l'alba". Per ora ricaricano SOLO gli
 // oggetti con usi (REG033: il riposo lungo ricarica anche quelli "riposo breve"), e la
 // sezione lo dice chiaramente: punti ferita e Dadi Vita arriveranno con la scheda completa
-// (REG021–REG022 già scritte). Dopo: quanti oggetti sono tornati pieni, con "Annulla".
+// (REG021–REG022 già scritte). Dal 30/12/2026 i pulsanti sono in fila come nei disegni e la frase
+// sta sotto. Dopo: quanti oggetti sono tornati pieni, con "Annulla".
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
-import '../../../../core/theme/atlas_layout.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
@@ -18,7 +18,11 @@ import '../../domain/item_effects.dart';
 import '../../providers/character_actions.dart';
 import '../../providers/character_providers.dart';
 import 'sheet_edit.dart';
-import 'sheet_section.dart';
+import 'sheet_tile.dart';
+import 'overview/checks_section.dart' show sheetButton;
+
+/// Larghezza minima di un pulsante con il testo normale (sotto: uno per riga).
+const double _buttonMin = 130;
 
 class RestSection extends ConsumerWidget {
   const RestSection({super.key, required this.character});
@@ -58,26 +62,17 @@ class RestSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final p = context.atlas;
-    const tall = Size(AtlasLayout.minTouchTarget, AtlasLayout.minTouchTarget);
-    Widget button(Key key, IconData icon, String label, RechargeEvent event) => OutlinedButton.icon(
-          key: key,
-          style: OutlinedButton.styleFrom(minimumSize: tall),
-          onPressed: () => _rest(context, ref, event),
-          icon: Icon(icon),
-          label: Text(label),
-        );
-    return SheetSection(
-      icon: const Icon(Icons.bedtime_outlined),
-      title: l10n.restTitle,
-      children: [
-        Text(l10n.restOnlyItems, key: const Key('rest-only-items'), style: AtlasText.body.copyWith(color: p.textSecondary)),
-        const SizedBox(height: AtlasSpacing.sm),
-        Wrap(spacing: AtlasSpacing.sm, runSpacing: AtlasSpacing.sm, children: [
-          button(const Key('rest-short'), Icons.hourglass_bottom, l10n.restShort, RechargeEvent.shortRest),
-          button(const Key('rest-long'), Icons.bedtime_outlined, l10n.restLong, RechargeEvent.longRest),
-          button(const Key('rest-dawn'), Icons.wb_twilight, l10n.restDawn, RechargeEvent.dawn),
-        ]),
-      ],
-    );
+    Widget button(String id, IconData icon, String label, RechargeEvent event) =>
+        sheetButton(context, key: Key('rest-$id'), text: label, icon: Icon(icon), onPressed: () => _rest(context, ref, event));
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      SheetTileRow(min: _buttonMin, children: [
+        button('short', Icons.hourglass_bottom, l10n.restShort, RechargeEvent.shortRest),
+        button('long', Icons.bedtime_outlined, l10n.restLong, RechargeEvent.longRest),
+      ]),
+      const SizedBox(height: AtlasSpacing.sm),
+      button('dawn', Icons.wb_twilight, l10n.restDawn, RechargeEvent.dawn),
+      const SizedBox(height: AtlasSpacing.sm),
+      Text(l10n.restOnlyItems, key: const Key('rest-only-items'), style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
+    ]);
   }
 }

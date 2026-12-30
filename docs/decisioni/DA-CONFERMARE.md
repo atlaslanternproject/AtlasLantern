@@ -1043,3 +1043,11 @@ Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (
 2. **Slot**: si vede il totale del livello, non quelli già usati (non si possono salvare oggi). La Magia del patto ha la sua riga e torna anche con un riposo breve.
 3. **Lo stesso incantesimo da due parti** (es. classe e talento) è una riga sola con due etichette; se una delle due lo dà sempre preparato, sta fra i "sempre preparati".
 4. **CD e attacco**: una riga per ogni caratteristica usata (es. Carisma per il Warlock, Saggezza per Iniziato alla magia).
+
+## 71. Numeri della scheda (30/12/2026, v0.128.0) — DA CONFERMARE
+1. **CA e armatura**: l'inventario non dice che cosa è indossato. La scheda conta l'armatura e lo scudo che si hanno addosso (non dentro un contenitore), con l'addestramento della classe, e sceglie la combinazione con la CA più alta: come nella creazione. Il "Perché questo numero?" lo dice. Si risolve con "indossato" (PROPOSTA-STATO-DI-GIOCO.md).
+2. **Non contati**: oggetti magici, incantesimi e i privilegi dei livelli alti che cambiano un numero (Resilienza draconica, Movimento veloce, Movimento senza armatura, Girovago, Esperto di sopravvivenza disciplinato, Mente sfuggente, Aura di protezione, Factotum, Campione primordiale, Corpo e mente). Se il personaggio ne ha uno, il "Perché?" lo nomina. Da aggiungere con "Sali di livello".
+3. **PF dei livelli dopo il primo**: i valori salvati; se mancano, il valore fisso dell'SRD, con la sua riga nel "Perché?".
+4. **Due classi**: competenze nelle armature e nei tiri salvezza solo dalla prima classe (REG127); quelle in più della seconda arriveranno con "Sali di livello".
+5. **Personaggi del modulo breve**: senza classe o specie PF, CA e velocità restano "—", con una frase che dice cosa manca.
+6. **Caratteristica in oro**: la primaria della classe; se la classe ne ammette due a scelta (Guerriero), la più alta.

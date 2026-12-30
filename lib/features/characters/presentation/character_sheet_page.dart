@@ -28,11 +28,9 @@ import 'character_delete.dart';
 import 'character_labels.dart';
 import 'save_issue_watcher.dart';
 import 'inventory/inventory_section.dart';
-import 'sheet/base_section.dart';
 import 'sheet/load_section.dart';
-import 'sheet/portrait_section.dart';
+import 'sheet/overview/overview_tab.dart';
 import 'sheet/purse_section.dart';
-import 'sheet/rest_section.dart';
 import 'sheet/sheet_edit.dart';
 import 'sheet/sheet_frame.dart';
 import 'sheet/sheet_menu.dart';
@@ -51,20 +49,19 @@ class CharacterSheetPage extends ConsumerStatefulWidget {
 class _CharacterSheetPageState extends ConsumerState<CharacterSheetPage> {
   SheetTab _tab = SheetTab.scheda;
 
-  void _back() => context.canPop() ? context.pop() : context.go(AppRoutes.home);
+  /// Aperta la pagina "Tutte e tiri salvezza" dentro la linguetta Scheda.
+  bool _allChecks = false;
 
-  /// Sul computer sta nella colonna di sinistra, altrimenti nella linguetta Scheda.
-  List<Widget> _side(Character c, bool editable) => [
-        if (editable && ref.watch(portraitsEnabledProvider)) PortraitSection(character: c),
-        if (editable) RestSection(character: c), // F5.6
-      ];
+  bool get _inside => _tab == SheetTab.scheda && _allChecks;
 
-  List<Widget> _content(Character c, bool editable, bool wide) => switch (_tab) {
-        SheetTab.scheda => [
-            if (!wide) ..._side(c, editable).take(1),
-            BaseSection(character: c),
-            if (!wide) ..._side(c, editable).skip(1),
-          ],
+  /// La freccia torna prima dalla pagina delle abilità, poi dalla scheda.
+  void _back() {
+    if (_inside) return setState(() => _allChecks = false);
+    context.canPop() ? context.pop() : context.go(AppRoutes.home);
+  }
+
+  List<Widget> _content(Character c, bool editable) => switch (_tab) {
+        SheetTab.scheda => [OverviewTab(character: c, editable: editable, allChecks: _allChecks, onAllChecks: (v) => setState(() => _allChecks = v))],
         SheetTab.magia => [SpellsTab(character: c)],
         SheetTab.borsa => [
             PurseSection(character: c, editable: editable), // F5.4
@@ -110,13 +107,17 @@ class _CharacterSheetPageState extends ConsumerState<CharacterSheetPage> {
       final wide = SheetFrame.isWide(context);
       body = SheetFrame(
         tab: _tab,
-        onTab: (t) => setState(() => _tab = t),
+        page: _inside ? 'checks' : _tab.name,
+        onTab: (t) => setState(() {
+          _tab = t;
+          _allChecks = false;
+        }),
         notices: [
           const UnsavedChangesBanner(),
           if (!editable) AtlasErrorBox(message: l10n.characterNewerVersion, info: true),
         ],
-        side: wide ? _side(c, editable) : const [],
-        content: _content(c, editable, wide),
+        side: wide ? [OverviewSide(character: c, editable: editable)] : const [],
+        content: _content(c, editable),
       );
     }
     final who = c == null ? '' : characterWho(context, ref.watch(sheetCatalogProvider), c.base);
@@ -136,6 +137,14 @@ class _CharacterSheetPageState extends ConsumerState<CharacterSheetPage> {
               ),
       body: SaveIssueWatcher(child: body),
     );
-    return c == null ? page : PageGuideGate(page: PageGuides.characterSheet, child: page);
+    if (c == null) return page;
+    // Anche il tasto Indietro del telefono torna prima dalla pagina delle abilità.
+    return PopScope(
+      canPop: !_inside,
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped) setState(() => _allChecks = false);
+      },
+      child: PageGuideGate(page: PageGuides.characterSheet, child: page),
+    );
   }
 }

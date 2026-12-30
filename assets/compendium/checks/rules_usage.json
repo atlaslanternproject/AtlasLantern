@@ -87,7 +87,8 @@
    "usedNames": [
     "choiceCountAt",
     "classColumnAt",
-    "classFeaturesAt"
+    "classFeaturesAt",
+    "classFeaturesUpTo"
    ]
   },
   "REG067": {
@@ -590,8 +591,10 @@
   },
   "REG130": {
    "file": "personaggio/reg130_maestria",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "skillCheckBonus"
+   ]
   },
   "REG019": {
    "file": "punti_ferita/reg019_punti_ferita",
@@ -608,7 +611,8 @@
    "used": true,
    "usedNames": [
     "firstLevelHitPoints",
-    "fixedHitPointsPerLevel"
+    "fixedHitPointsPerLevel",
+    "levelUpHitPoints"
    ]
   },
   "REG021": {
@@ -655,6 +659,7 @@
    "file": "specie/reg060_taglia_velocita",
    "used": true,
    "usedNames": [
+    "speciesDarkvision",
     "speciesSize",
     "speciesSizeIsChoice",
     "speciesSpeed"
@@ -664,7 +669,8 @@
    "file": "specie/reg061_tratti_per_livello",
    "used": true,
    "usedNames": [
-    "speciesSpellsAt"
+    "speciesSpellsAt",
+    "speciesTraitsAt"
    ]
   },
   "REG062": {
@@ -674,8 +680,10 @@
   },
   "REG063": {
    "file": "specie/reg063_soffio",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "speciesResistances"
+   ]
   },
   "REG064": {
    "file": "specie/reg064_robustezza_nanica",

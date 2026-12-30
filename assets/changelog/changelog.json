@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.128.0",
+      "date": "2026-12-30",
+      "it": ["Scheda del personaggio completa: ritratto, punti ferita massimi, CA, iniziativa, velocità, competenza e le sei caratteristiche in fila.", "Tocca un numero per leggere \"Perché questo numero?\", con la somma spiegata passo per passo.", "Abilità con competenza in vista e una pagina con tutte le 18 abilità e i 6 tiri salvezza; sensi, lingue e resistenze in una riga che si apre."],
+      "en": ["Complete character sheet: portrait, maximum Hit Points, AC, initiative, speed, proficiency and the six abilities in a row.", "Tap a number to read \"Why this number?\", with the sum explained step by step.", "Proficient skills in view and a page with all 18 skills and 6 saving throws; senses, languages and resistances in a row you can open."]
+    },
+    {
       "version": "0.127.0",
       "date": "2026-12-30",
       "it": ["Scheda del personaggio con le linguette Scheda, Magia e Borsa: la riga sotto il nome dice specie, classe e livello, e la rotella in alto apre Modifica, guida ed Elimina.", "Nuova linguetta Magia: trucchetti, incantesimi preparati, sempre preparati e libro del Mago, con da dove viene ognuno, gli slot, la CD e il bonus di attacco. Tocca un incantesimo per aprire la sua carta."],

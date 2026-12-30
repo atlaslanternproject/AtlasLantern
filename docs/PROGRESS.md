@@ -2465,3 +2465,9 @@ Valutazione:
 - Tocca: pagina della scheda, testi IT/EN, FAQ 84. Test: `test/characters/sheet/` (12 classi dalla bozza alla scheda, provenienze, voce non visibile, modulo breve, 320/390 px, testo 200%, tema chiaro) e le prove vecchie della scheda, che ora aprono la linguetta giusta.
 
 Non cambiati: regole Firestore, forma dei dati, pacchetto privato. **Niente pubblicato, niente unito in `main`** (richiesta della tappa: anche il sito aspetta l'ok).
+
+## Scheda del personaggio come nei disegni, Passo 2: numeri e abilità (30/12/2026, v0.128.0)
+Valutazione:
+- Esiste già? I calcoli di PF, CA, Iniziativa e Velocità erano nella creazione, solo per il 1º livello → **estratti in un modulo unico** (`characters/domain/numbers/character_numbers.dart`), usato da creazione e scheda; i risultati della creazione non cambiano (stesse prove).
+- Nuovi: abilità, tiri salvezza, sensi (`domain/sheet/sheet_skills.dart`), la linguetta (`presentation/sheet/overview/`). Tolti perché sostituiti: tabella delle caratteristiche, sezione "Dati del personaggio", riquadro grande del ritratto (stessi pulsanti, ora accanto ai PF).
+- Tocca: scheda, riposi (solo disposizione). Test: 12 classi con gli stessi numeri della creazione, livelli dopo il primo, armatura addosso, Maestria, Taumaturgo, modulo breve, 320/360/390 px, testo 200%, stile Warlock chiaro.
