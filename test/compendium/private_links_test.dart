@@ -8,7 +8,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:atlaslantern_flutter/compendium/data/compendium_repository.dart';
 import 'package:atlaslantern_flutter/compendium/data/pack_store.dart';
-import 'package:atlaslantern_flutter/compendium/data/pack_updater.dart';
 import 'package:atlaslantern_flutter/compendium/data/private_pack.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -53,12 +52,15 @@ void main() {
       'more': _pack('more', [_spell('SPL902', [])]),
     });
     final sync = PrivatePackSync(store: store, source: src, knownIds: {'CND001'});
-    expect(await sync.check('u1', now: DateTime(2026, 12, 29)), UpdateResult.updated);
+    expect((await sync.check('u1', now: DateTime(2026, 12, 29))).packsChanged, isTrue);
     expect(await store.names(), containsAll(['privato.spells', 'privato.more']));
-    // Senza conoscere le voci SRD il pacchetto con il collegamento resta fuori (come prima).
+    // Senza conoscere le voci SRD il pacchetto con il collegamento non passa i controlli: dal
+    // 30/12/2026 il controllo non riesce e non si scrive nessun pacchetto (si riprova dopo).
     final store2 = MemoryPackStore();
-    await PrivatePackSync(store: store2, source: src).check('u1', now: DateTime(2026, 12, 29));
-    expect(await store2.names(), ['privato.more']);
+    final r = await PrivatePackSync(store: store2, source: src).check('u1', now: DateTime(2026, 12, 29));
+    expect(r.outcome, PrivateOutcome.invalid);
+    expect(await store2.names(), [privateStatusKey]);
+    expect(await store2.lastCheck(scope: 'privato'), isNull);
   });
 
   test('2. build_compendium --private: i collegamenti a voci SRD non fermano la costruzione', () async {

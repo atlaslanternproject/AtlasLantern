@@ -1,7 +1,7 @@
 {
  "pack": "objects",
  "source": "srd52",
- "version": 14,
+ "version": 15,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -10,7 +10,7 @@
    "type": "equipment_table",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Cavalcature e altri animali",
     "en": "Mounts and Other Animals"
@@ -46,11 +46,6 @@
     "OBJ101",
     "OBJ102",
     "REG144",
-    "CRE012",
-    "CRE016",
-    "CRE028",
-    "CRE051",
-    "CRE063",
     "OBJ103",
     "OBJ104",
     "OBJ105",

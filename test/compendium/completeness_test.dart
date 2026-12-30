@@ -51,9 +51,10 @@ void main() {
     expect(lost, isEmpty);
   });
 
-  test('regole senza testo inglese contate a parte (67, non bloccano il 100%)', () {
+  // 30/12/2026: scritto l'inglese di REG001–067 dall'SRD 5.2.1 → nessuna regola senza inglese.
+  test('regole senza testo inglese contate a parte (0, non bloccano il 100%)', () {
     final report = checkCompleteness(data.byId.values.toList(), hasIcon: _fileIcon);
-    expect(report.rulesWithoutEnglish.length, 67);
+    expect(report.rulesWithoutEnglish, isEmpty);
     final rules = report.chapters.firstWhere((c) => c.chapter == 'rules');
     expect(rules.gaps.where((g) => g.entry.type == 'rule' && g.missing.contains(Need.text)), isEmpty);
   });
@@ -96,7 +97,8 @@ void main() {
       await t.scrollUntilVisible(find.byKey(const Key('missing-rules-unused')), 300);
       expect(find.textContaining('1 su 2'), findsOneWidget);
       await t.scrollUntilVisible(find.byKey(const Key('missing-rules-english')), 300);
-      expect(find.textContaining('67:'), findsOneWidget);
+      expect(find.textContaining('0:'), findsOneWidget);
+      expect(find.byKey(const Key('missing-later')), findsOneWidget);
       expect(t.takeException(), isNull);
     });
   }

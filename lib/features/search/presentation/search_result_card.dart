@@ -15,6 +15,7 @@ import '../../../core/theme/atlas_radius.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
 import '../../../core/widgets/cards/atlas_card.dart';
+import '../../../core/widgets/feedback/atlas_new_badge.dart';
 
 /// Icona di ogni gruppo (se non piace: cambiare qui).
 IconData searchGroupIcon(SearchGroup g) => switch (g) {
@@ -102,6 +103,8 @@ class _ResultRow extends StatelessWidget {
                           : '${labels.name} · ${l10n.compTypeName(result.entry.type)}',
                   style: sub,
                 ),
+                // Fuori dall'SRD (30/12/2026): stessa etichetta delle carte della Biblioteca.
+                if (labels.outsideSrd) const AtlasNewBadge.outsideSrd(),
                 if (hit != null)
                   Text.rich(
                     TextSpan(style: sub, children: [

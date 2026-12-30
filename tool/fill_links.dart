@@ -9,6 +9,8 @@
 // presenti restano; i nomi che sono anche parole comuni ([commonWords], in
 // lib/compendium/domain/link_words.dart dal 29/12/2026) non si aggiungono mai da soli: si mettono
 // a mano nei `links` se servono. Poi: dart run tool/build_compendium.dart.
+// 30/12/2026: tra due voci con lo stesso nome (linkHomonyms) un collegamento verso quella sbagliata
+// si sostituisce con quella giusta (linkRank in text_links.dart: es. scurovisione → la regola).
 import 'dart:convert';
 import 'dart:io';
 import 'package:atlaslantern_flutter/compendium/domain/link_words.dart';
@@ -63,6 +65,7 @@ void main(List<String> args) {
   // Stesso calcolo della pagina "Cosa manca" e del test (link_words.dart).
   final found = expectedLinks<Map<String, Object?>>(all,
       id: (e) => '${e['id']}', type: (e) => '${e['type']}', names: namesOf, text: textOf);
+  final homonyms = linkHomonyms<Map<String, Object?>>(all, id: (e) => '${e['id']}', type: (e) => '${e['type']}', names: namesOf);
   final count = <String, int>{};
   if (stats) {
     final targets = {
@@ -98,15 +101,22 @@ void main(List<String> args) {
   }
   var changed = 0;
   var added = 0;
+  var swapped = 0;
   Map<String, Object?> withLinks(Map<String, Object?> e) {
-    final old = ((e['links'] as List?) ?? const []).map((x) => '$x').toList();
-    final extra = (found['${e['id']}'] ?? const {})
+    final want = found['${e['id']}'] ?? const <String>{};
+    final all0 = ((e['links'] as List?) ?? const []).map((x) => '$x').toList();
+    // Omonimo sbagliato: c'è la voce giusta tra quelle che il testo nomina.
+    final wrong = {for (final y in all0) if (!want.contains(y) && (homonyms[y]?.any(want.contains) ?? false)) y};
+    final old = [for (final y in all0) if (!wrong.contains(y)) y];
+    final extra = want
         .where((id) => !old.contains(id) && !(excludedLinks['${e['id']}'] ?? const {}).contains(id))
         .toList()
       ..sort();
-    if (extra.isEmpty) return e;
+    if (extra.isEmpty && wrong.isEmpty) return e;
+    if (wrong.isNotEmpty) stdout.writeln('${e['id']}: ${wrong.join(', ')} → omonimo giusto');
     changed++;
     added += extra.length;
+    swapped += wrong.length;
     return {
       ...e,
       'links': [...old, ...extra],
@@ -132,5 +142,5 @@ void main(List<String> args) {
     final dati = jsonDecode(File(path).readAsStringSync()) as Map<String, Object?>;
     File(path).writeAsStringSync(_enc({...dati, 'links': next['links']}));
   }
-  stdout.writeln('${check ? 'Da cambiare' : 'Cambiate'}: $changed voci, $added collegamenti nuovi.');
+  stdout.writeln('${check ? 'Da cambiare' : 'Cambiate'}: $changed voci, $added collegamenti nuovi, $swapped omonimi sostituiti.');
 }

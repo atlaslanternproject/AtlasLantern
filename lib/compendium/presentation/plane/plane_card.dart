@@ -9,7 +9,9 @@ import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
 import '../../../core/widgets/cards/atlas_card.dart';
+import '../../../core/widgets/feedback/atlas_new_badge.dart';
 import '../../../core/widgets/icons/item_icon.dart';
+import '../../domain/compendium_entry.dart';
 import '../../providers/compendium_providers.dart';
 import '../browse/entry_viewer.dart';
 import 'multiverse_map.dart';
@@ -51,6 +53,8 @@ class PlaneCard extends ConsumerWidget {
             if (align != null) Text(l10n.planeAlignment('$align'), style: muted),
             if (town != null) Text(l10n.planeGateTown(data.name(town, lang)), style: muted),
             if (leadsTo != null) Text(l10n.planeLeadsTo(nameOfCode(leadsTo) ?? leadsTo), style: muted),
+            // Fuori dall'SRD (30/12/2026): se la voce del luogo viene dal pacchetto privato.
+            if (index >= 0 && visible[index].source == EntrySource.privato) const AtlasNewBadge.outsideSrd(),
             if (index >= 0)
               Align(
                 alignment: Alignment.centerLeft,

@@ -8686,6 +8686,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Because in the rule they are separate damage: for example Ice Knife\'s explosion also hits nearby creatures and has its own saving throw, or some damage only comes on the next turn. The app rolls them and shows them under the total, each with its own sentence, so they aren\'t added by mistake. The GM decides, as always.'**
   String get faqA78;
+
+  /// No description provided for @privateStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Private content on this device'**
+  String get privateStatusTitle;
+
+  /// No description provided for @privateOutcome.
+  ///
+  /// In en, this message translates to:
+  /// **'{outcome, select, success{Last check succeeded: {n} private entries on this device.} notMember{This account isn\'t on the Group list: no private content. It is checked again every time the app opens.} permissionDenied{The server denied permission: check that you are signed in and on the Group list.} network{No network or connection lost: what was there stays, it retries next time the app opens.} badHash{A file arrived damaged (wrong fingerprint): what was there stays, it retries next time the app opens.} invalid{A pack failed the checks: what was there stays.} storageFull{Device storage is full: the new packs weren\'t saved, what was there stays.} other{No check yet on this device.}}'**
+  String privateOutcome(String outcome, int n);
+
+  /// No description provided for @privateStatusWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last check: {when}'**
+  String privateStatusWhen(String when);
+
+  /// No description provided for @privateStatusPack.
+  ///
+  /// In en, this message translates to:
+  /// **'{type}: {n} entries'**
+  String privateStatusPack(String type, int n);
+
+  /// No description provided for @privateStatusNoPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'No private entries loaded.'**
+  String get privateStatusNoPacks;
+
+  /// No description provided for @privateStatusCheckNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Check now'**
+  String get privateStatusCheckNow;
+
+  /// No description provided for @privateStatusChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get privateStatusChecking;
+
+  /// No description provided for @devMissingReal.
+  ///
+  /// In en, this message translates to:
+  /// **'What is really missing'**
+  String get devMissingReal;
+
+  /// No description provided for @devMissingLater.
+  ///
+  /// In en, this message translates to:
+  /// **'To do later (they don\'t block 100%)'**
+  String get devMissingLater;
+
+  /// No description provided for @compOutsideSrd.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the SRD'**
+  String get compOutsideSrd;
+
+  /// No description provided for @faqQ79.
+  ///
+  /// In en, this message translates to:
+  /// **'The group\'s entries don\'t appear: what do I do?'**
+  String get faqQ79;
+
+  /// No description provided for @faqA79.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings > Developer > Group list (or ask whoever manages it) and tap \"Check now\": the card tells how the last check went and why, for example no connection or account not on the list. Entries outside the SRD have the \"Not in the SRD\" label.'**
+  String get faqA79;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -14,8 +14,8 @@
   },
   "classes": {
    "file": "classes_srd.json",
-   "version": 8,
-   "sha256": "7fda659045659eb045e1308ce2ca5cfcd374945915a98ca68343fb2fe49a85d2",
+   "version": 9,
+   "sha256": "a3f2ea88b28c2225bb2979bd1bbdbe348e0977e887b412c5dfeb91faf543d9c2",
    "entries": 24
   },
   "conditions": {
@@ -50,20 +50,20 @@
   },
   "objects": {
    "file": "objects_srd.json",
-   "version": 14,
-   "sha256": "17753f95c57b187768989e0e9083ccbf6516077d85f479ecec4450e8a41cc171",
+   "version": 15,
+   "sha256": "60b01b75935c3703d937c2db0c83cdad1b4b885b3c50000794f78af88c017d64",
    "entries": 128
   },
   "rules": {
    "file": "rules_srd.json",
-   "version": 27,
-   "sha256": "0452acdf6f910715dd41267d5759873b1b5c8a87bbc24ea569c61157672963bc",
+   "version": 30,
+   "sha256": "9e0a53a65a33aebab040a7114f0ff1a94e428bc0b36977f035a1c8a1ac86f116",
    "entries": 186
   },
   "species": {
    "file": "species_srd.json",
-   "version": 4,
-   "sha256": "03caf6e19b8d3e9629d07be0e336f3e606a28c8420fd444822781eb20c589be8",
+   "version": 5,
+   "sha256": "1066ac90721700ac923bcb3d1b3f6cedbc8d1465bf29a958f2eb5cb060b087ea",
    "entries": 9
   },
   "spell_actions": {
@@ -74,8 +74,8 @@
   },
   "spells": {
    "file": "spells_srd.json",
-   "version": 8,
-   "sha256": "7baba1d4051b6ad7974c70502791465f253d715c127f3fd84b742c692a3ec6e1",
+   "version": 9,
+   "sha256": "6db9ea8946d59ca5368392a3622f01cd95d512ef0b2d5b9de84857564b1d013a",
    "entries": 339
   },
   "tools": {

@@ -2366,3 +2366,13 @@ Valutazione: le regole esistono come voci `rule` + file in `lib/rules/` → stes
 3. Apri Scrigno segreto: durata e materiali in italiano; poi Torre > Lingua in piedi: "3 × 2 × 2 piedi".
 4. Apri Chiaroveggenza: gittata "1,5 km" (in piedi: "1 mi").
 5. Sviluppatore → Cosa manca: 1.511 su 1.511.
+
+## Contenuti privati e "Fuori dall'SRD" (30/12/2026) — branch `tappa-compendio-100` (v0.121.0)
+- Valutazione: controllo privato esistente (`private_pack.dart`) corretto senza nuove funzioni Firebase; esito salvato in un modulo nuovo (`private_sync_status.dart`); card nuova (`group/private_status_card.dart`); etichetta "Fuori dall'SRD" come variante di `AtlasNewBadge` (nessuna etichetta nuova); ordine fisso dei collegamenti in `text_links.dart`. Test: `private_sync_test`, `private_status_card_test`, `link_order_test`, `link_order_real_test`, `outside_srd_badge_test`.
+- Fatto: controllo affidabile (data salvata solo se arriva tutto, niente pacchetti a metà); card con "Controlla ora"; omonimi nei collegamenti (19 sostituiti, 10 aggiunti nel pubblico); inglese di REG001–067; "Cosa manca" con "Che cosa manca davvero" e "Da fare più avanti"; etichetta "Fuori dall'SRD". Cosa manca: **1.511 su 1.511**. DA-CONFERMARE 62.
+
+*Prove da fare (Yato)*
+1. Sviluppatore > Lista del gruppo > Controlla ora: che cosa dice?
+2. Biblioteca > Incantesimi: le voci private hanno "Fuori dall'SRD" in basso, quelle SRD no.
+3. Esci dall'account e apri la Biblioteca da ospite: nessuna etichetta "Fuori dall'SRD".
+4. Sviluppatore > Cosa manca: 1.511 su 1.511 e i due titoli nuovi.

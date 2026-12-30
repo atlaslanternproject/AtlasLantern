@@ -5544,4 +5544,59 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA78 => 'Perché nella regola sono danni diversi: per esempio l\'esplosione di Coltello di ghiaccio colpisce anche le creature vicine e ha il suo tiro salvezza, oppure dei danni arrivano solo al turno dopo. L\'app li tira e li mostra sotto il totale, ognuno con la sua frase, così non si sommano per sbaglio. Il DM decide come sempre.';
+
+  @override
+  String get privateStatusTitle => 'Contenuti privati su questo dispositivo';
+
+  @override
+  String privateOutcome(String outcome, int n) {
+    String _temp0 = intl.Intl.selectLogic(
+      outcome,
+      {
+        'success': 'Ultimo controllo riuscito: $n voci private sul dispositivo.',
+        'notMember': 'Questo account non è nella Lista del gruppo: niente contenuti privati. Si ricontrolla a ogni apertura dell\'app.',
+        'permissionDenied': 'Il server ha negato il permesso: controlla di aver fatto l\'accesso e di essere nella Lista del gruppo.',
+        'network': 'Rete assente o interrotta: resta quello che c\'era, si riprova alla prossima apertura.',
+        'badHash': 'Un file è arrivato rovinato (impronta sbagliata): resta quello che c\'era, si riprova alla prossima apertura.',
+        'invalid': 'Un pacchetto non ha superato i controlli: resta quello che c\'era.',
+        'storageFull': 'Memoria del dispositivo piena: i pacchetti nuovi non si sono salvati, resta quello che c\'era.',
+        'other': 'Nessun controllo ancora su questo dispositivo.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String privateStatusWhen(String when) {
+    return 'Ultimo controllo: $when';
+  }
+
+  @override
+  String privateStatusPack(String type, int n) {
+    return '$type: $n voci';
+  }
+
+  @override
+  String get privateStatusNoPacks => 'Nessuna voce privata caricata.';
+
+  @override
+  String get privateStatusCheckNow => 'Controlla ora';
+
+  @override
+  String get privateStatusChecking => 'Controllo in corso…';
+
+  @override
+  String get devMissingReal => 'Che cosa manca davvero';
+
+  @override
+  String get devMissingLater => 'Da fare più avanti (non bloccano il 100%)';
+
+  @override
+  String get compOutsideSrd => 'Fuori dall\'SRD';
+
+  @override
+  String get faqQ79 => 'Le voci del gruppo non compaiono: che cosa faccio?';
+
+  @override
+  String get faqA79 => 'Apri Impostazioni > Sviluppatore > Lista del gruppo (o chiedi a chi la gestisce) e tocca \"Controlla ora\": la scheda dice com\'è andato l\'ultimo controllo e perché, per esempio niente connessione o account non nella lista. Le voci fuori dall\'SRD hanno l\'etichetta \"Fuori dall\'SRD\".';
 }

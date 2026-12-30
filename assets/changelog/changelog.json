@@ -2,6 +2,24 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.121.0",
+      "date": "2026-12-30",
+      "it": [
+        "Contenuti privati più affidabili: l'app segna il controllo come fatto solo quando è arrivato tutto, non scrive mai un pacchetto a metà e, se non c'è spazio, tiene quello di prima. Così le voci private non compaiono più solo dopo più ricariche.",
+        "Sviluppatore > Lista del gruppo: nuova scheda \"Contenuti privati su questo dispositivo\" con l'esito dell'ultimo controllo, le voci per pacchetto e il pulsante \"Controlla ora\".",
+        "Le voci fuori dall'SRD hanno una piccola etichetta \"Fuori dall'SRD\" su carte, righe, ricerca e voce aperta.",
+        "Collegamenti nei testi: tra due voci con lo stesso nome la scelta è sempre la stessa, sul telefono e sul sito. Cosa manca non conta più collegamenti mancanti per sbaglio e separa ciò che manca davvero da ciò che si farà più avanti.",
+        "Le regole REG001–REG067 hanno ora anche il testo inglese."
+      ],
+      "en": [
+        "More reliable private content: the app marks the check as done only when everything has arrived, never writes a half pack and, if there is no space, keeps the previous one. Private entries no longer appear only after several reloads.",
+        "Developer > Group list: new card \"Private content on this device\" with the result of the last check, the entries per pack and the \"Check now\" button.",
+        "Entries outside the SRD have a small \"Not in the SRD\" label on cards, rows, search and the opened entry.",
+        "Links in texts: between two entries with the same name the choice is always the same, on the phone and on the site. What's missing no longer counts missing links by mistake and separates what is really missing from what will come later.",
+        "Rules REG001–REG067 now also have their English text."
+      ]
+    },
+    {
       "version": "0.120.0",
       "date": "2026-12-30",
       "it": [

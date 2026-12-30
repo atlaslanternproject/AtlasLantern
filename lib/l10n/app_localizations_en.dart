@@ -5536,4 +5536,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA78 => 'Because in the rule they are separate damage: for example Ice Knife\'s explosion also hits nearby creatures and has its own saving throw, or some damage only comes on the next turn. The app rolls them and shows them under the total, each with its own sentence, so they aren\'t added by mistake. The GM decides, as always.';
+
+  @override
+  String get privateStatusTitle => 'Private content on this device';
+
+  @override
+  String privateOutcome(String outcome, int n) {
+    String _temp0 = intl.Intl.selectLogic(
+      outcome,
+      {
+        'success': 'Last check succeeded: $n private entries on this device.',
+        'notMember': 'This account isn\'t on the Group list: no private content. It is checked again every time the app opens.',
+        'permissionDenied': 'The server denied permission: check that you are signed in and on the Group list.',
+        'network': 'No network or connection lost: what was there stays, it retries next time the app opens.',
+        'badHash': 'A file arrived damaged (wrong fingerprint): what was there stays, it retries next time the app opens.',
+        'invalid': 'A pack failed the checks: what was there stays.',
+        'storageFull': 'Device storage is full: the new packs weren\'t saved, what was there stays.',
+        'other': 'No check yet on this device.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String privateStatusWhen(String when) {
+    return 'Last check: $when';
+  }
+
+  @override
+  String privateStatusPack(String type, int n) {
+    return '$type: $n entries';
+  }
+
+  @override
+  String get privateStatusNoPacks => 'No private entries loaded.';
+
+  @override
+  String get privateStatusCheckNow => 'Check now';
+
+  @override
+  String get privateStatusChecking => 'Checking…';
+
+  @override
+  String get devMissingReal => 'What is really missing';
+
+  @override
+  String get devMissingLater => 'To do later (they don\'t block 100%)';
+
+  @override
+  String get compOutsideSrd => 'Not in the SRD';
+
+  @override
+  String get faqQ79 => 'The group\'s entries don\'t appear: what do I do?';
+
+  @override
+  String get faqA79 => 'Open Settings > Developer > Group list (or ask whoever manages it) and tap \"Check now\": the card tells how the last check went and why, for example no connection or account not on the list. Entries outside the SRD have the \"Not in the SRD\" label.';
 }

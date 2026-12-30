@@ -29,6 +29,7 @@ import '../../core/theme/atlas_palette.dart';
 import '../../core/theme/atlas_spacing.dart';
 import '../../core/theme/atlas_typography.dart';
 import '../../core/widgets/cards/atlas_card.dart';
+import '../../core/widgets/feedback/atlas_new_badge.dart';
 import 'class_view.dart';
 import 'glossary/glossary_view.dart';
 import 'monster/linked_creatures.dart';
@@ -88,6 +89,8 @@ class EntryView extends ConsumerWidget {
               if (itName.isEmpty) Text(l10n.compItalianNameMissing, style: muted.copyWith(color: context.atlas.warning)),
               if (lang != 'en') Text(e.name['en'] ?? '', style: muted),
               Text(l10n.compVersion(e.id, e.version), style: muted),
+              // Fuori dall'SRD (30/12/2026): solo per la fonte privata, sotto codice e versione.
+              if (e.source == EntrySource.privato) const AtlasNewBadge.outsideSrd(),
             ]),
           ),
         ]),

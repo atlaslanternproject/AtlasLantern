@@ -90,8 +90,12 @@ CompletenessReport checkCompleteness(List<CompendiumEntry> all, {required bool F
   // i suoi collegamenti attesi si calcolano senza le private.
   final private = expectedLinksOf(all);
   final public = expectedLinksOf([for (final e in all) if (e.source != EntrySource.privato) e]);
-  Set<String> expectedFor(CompendiumEntry e) =>
-      (e.source == EntrySource.privato ? private : public)[e.id] ?? const {};
+  // 30/12/2026: un collegamento verso una voce con lo stesso nome conta come fatto.
+  final homonyms = linkHomonyms<CompendiumEntry>(all, id: (e) => e.id, type: (e) => e.type, names: (e, l) => [?e.name[l], ...?e.aliases[l]]);
+  Set<String> expectedFor(CompendiumEntry e) => {
+        for (final x in (e.source == EntrySource.privato ? private : public)[e.id] ?? const <String>{})
+          if (e.links.contains(x) || !(homonyms[x]?.any(e.links.contains) ?? false)) x,
+      };
   final byId = {for (final e in all) e.id: e};
   bool hasText(Object? id) => (byId[id]?.text['it'] ?? '').trim().isNotEmpty;
   final byChapter = <String, List<CompendiumEntry>>{};

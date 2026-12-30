@@ -1733,5 +1733,20 @@
   "compRangeUnlimited": "Unlimited",
   "compRangeSight": "Sight",
   "faqQ78": "Why do some rolls appear \"separately, not in the total\"?",
-  "faqA78": "Because in the rule they are separate damage: for example Ice Knife's explosion also hits nearby creatures and has its own saving throw, or some damage only comes on the next turn. The app rolls them and shows them under the total, each with its own sentence, so they aren't added by mistake. The GM decides, as always."
+  "faqA78": "Because in the rule they are separate damage: for example Ice Knife's explosion also hits nearby creatures and has its own saving throw, or some damage only comes on the next turn. The app rolls them and shows them under the total, each with its own sentence, so they aren't added by mistake. The GM decides, as always.",
+  "privateStatusTitle": "Private content on this device",
+  "privateOutcome": "{outcome, select, success{Last check succeeded: {n} private entries on this device.} notMember{This account isn't on the Group list: no private content. It is checked again every time the app opens.} permissionDenied{The server denied permission: check that you are signed in and on the Group list.} network{No network or connection lost: what was there stays, it retries next time the app opens.} badHash{A file arrived damaged (wrong fingerprint): what was there stays, it retries next time the app opens.} invalid{A pack failed the checks: what was there stays.} storageFull{Device storage is full: the new packs weren't saved, what was there stays.} other{No check yet on this device.}}",
+  "@privateOutcome": {"placeholders":{"outcome":{"type":"String"},"n":{"type":"int"}}},
+  "privateStatusWhen": "Last check: {when}",
+  "@privateStatusWhen": {"placeholders":{"when":{"type":"String"}}},
+  "privateStatusPack": "{type}: {n} entries",
+  "@privateStatusPack": {"placeholders":{"type":{"type":"String"},"n":{"type":"int"}}},
+  "privateStatusNoPacks": "No private entries loaded.",
+  "privateStatusCheckNow": "Check now",
+  "privateStatusChecking": "Checking…",
+  "devMissingReal": "What is really missing",
+  "devMissingLater": "To do later (they don't block 100%)",
+  "compOutsideSrd": "Not in the SRD",
+  "faqQ79": "The group's entries don't appear: what do I do?",
+  "faqA79": "Open Settings > Developer > Group list (or ask whoever manages it) and tap \"Check now\": the card tells how the last check went and why, for example no connection or account not on the list. Entries outside the SRD have the \"Not in the SRD\" label."
 }

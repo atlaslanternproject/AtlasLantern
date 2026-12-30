@@ -58,12 +58,15 @@ class MissingPage extends ConsumerWidget {
     Widget list(List<String> lines) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           for (final t in lines) Padding(padding: const EdgeInsets.only(bottom: AtlasSpacing.xs), child: Text(t, style: body)),
         ]);
+    final heading = AtlasText.sectionTitle.copyWith(color: context.atlas.textPrimary);
     List<Widget> content(CompletenessReport r) {
       final total = r.chapters.fold(0, (s, c) => s + c.total);
       final done = r.chapters.fold(0, (s, c) => s + c.complete);
       final unused = [for (final MapEntry(:key, :value) in usage.entries) if (!value) key]..sort();
       return [
         AtlasCard(child: Text(l10n.devMissingTotal(done, total), key: const Key('missing-total'), style: bold)),
+        // 30/12/2026: prima ciò che manca davvero, poi gli avvisi che non bloccano il 100%.
+        Text(l10n.devMissingReal, key: const Key('missing-real'), style: heading),
         for (final c in r.chapters)
           AtlasFoldRow(
             key: Key('missing-${c.chapter}'),
@@ -79,6 +82,7 @@ class MissingPage extends ConsumerWidget {
                       '${label(g.entry.id)} — ${l10n.devMissingLacks([for (final n in g.missing) needName(l10n, n)].join(', '))}',
                   ]),
           ),
+        Text(l10n.devMissingLater, key: const Key('missing-later'), style: heading),
         AtlasFoldRow(
           key: const Key('missing-rules-unused'),
           title: l10n.devRulesUnused,

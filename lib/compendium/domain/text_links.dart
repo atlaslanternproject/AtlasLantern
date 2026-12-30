@@ -5,11 +5,16 @@
 // - parole intere, nome più lungo per primo, maiuscole e minuscole uguali;
 // - condizioni: singolare, plurale e femminile ("avvelenato/a/i/e");
 // - un solo collegamento per voce in ogni paragrafo; niente collegamenti verso la voce stessa.
+// - 30/12/2026: ordine FISSO a parità di lunghezza (prima il tipo, [linkRank], poi il codice): prima
+//   dipendeva dal motore (browser e strumento sceglievano voci diverse tra due omonimi).
 // Solo Dart puro. Se un nome non si collega: guardare [linkForms] e [_isWordChar].
 class LinkTarget {
-  const LinkTarget(this.id, this.names);
+  const LinkTarget(this.id, this.names, {this.type});
 
   final String id;
+
+  /// Tipo della voce (spell, rule…): sceglie tra due voci con lo stesso nome ([linkRank]).
+  final String? type;
 
   /// Nomi da cercare (nome, alias, forme): già nella lingua del testo.
   final List<String> names;
@@ -38,18 +43,39 @@ List<String> linkForms(String name, {bool condition = false}) {
   return {n, for (final e in ends) '$stem$e$rest'}.toList();
 }
 
+/// Precedenza tra voci con lo stesso nome (30/12/2026): "scurovisione" porta alla regola e non
+/// all'incantesimo, "indebolimento" alla condizione; tra creatura e oggetto (cavalcature) vince
+/// l'oggetto nelle voci dell'equipaggiamento (prezzi), altrove la creatura. Più basso = prima.
+const List<String> _typeOrder = ['condition', 'rule', 'spell', 'monster', 'feat', 'item', 'weapon', 'armor', 'tool'];
+
+const Set<String> _equipment = {'item', 'weapon', 'armor', 'tool', 'equipment_table'};
+
+int linkRank(String? fromType, String? toType) {
+  if (toType == 'item' && _equipment.contains(fromType)) return -1;
+  final i = _typeOrder.indexOf(toType ?? '');
+  return i < 0 ? _typeOrder.length : i;
+}
+
 bool _isWordChar(int c) =>
     (c >= 0x30 && c <= 0x39) || (c >= 0x41 && c <= 0x5A) || (c >= 0x61 && c <= 0x7A) || c >= 0xC0 && c != 0xD7 && c != 0xF7 && c < 0x2000;
 
 /// Divide [text] in pezzi con i nomi di [targets] (tranne [selfId]). [used] = voci già collegate
 /// nello stesso paragrafo (si passa lo stesso insieme a tutti i pezzi di un paragrafo).
-List<LinkPiece> linkify(String text, List<LinkTarget> targets, {String? selfId, Set<String>? used}) {
-  final forms = <(String, String)>[
+/// [fromType] = tipo della voce che si legge (per la scelta tra omonimi).
+List<LinkPiece> linkify(String text, List<LinkTarget> targets, {String? selfId, Set<String>? used, String? fromType}) {
+  final forms = <(String, String, int)>[
     for (final t in targets)
       if (t.id != selfId)
         for (final n in t.names)
-          if (n.trim().length >= 3) (n.toLowerCase(), t.id),
-  ]..sort((a, b) => b.$1.length.compareTo(a.$1.length));
+          if (n.trim().length >= 3) (n.toLowerCase(), t.id, linkRank(fromType, t.type)),
+  ]..sort((a, b) {
+      // Più lungo prima; a parità: tipo, codice, nome (ordine uguale su ogni motore).
+      final byLength = b.$1.length.compareTo(a.$1.length);
+      if (byLength != 0) return byLength;
+      if (a.$3 != b.$3) return a.$3.compareTo(b.$3);
+      final byId = a.$2.compareTo(b.$2);
+      return byId != 0 ? byId : a.$1.compareTo(b.$1);
+    });
   if (forms.isEmpty) return [LinkPiece(text)];
   final low = text.toLowerCase();
   used ??= <String>{};
@@ -61,7 +87,7 @@ List<LinkPiece> linkify(String text, List<LinkTarget> targets, {String? selfId, 
       i++;
       continue;
     }
-    (String, String)? hit;
+    (String, String, int)? hit;
     for (final f in forms) {
       if (used.contains(f.$2) || !low.startsWith(f.$1, i)) continue;
       final end = i + f.$1.length;
@@ -84,5 +110,5 @@ List<LinkPiece> linkify(String text, List<LinkTarget> targets, {String? selfId, 
 }
 
 /// Codici di [targets] nominati in [text] (lo strumento che riempie i `links`).
-Set<String> linkedIds(String text, List<LinkTarget> targets, {String? selfId}) =>
-    {for (final p in linkify(text, targets, selfId: selfId)) if (p.id != null) p.id!};
+Set<String> linkedIds(String text, List<LinkTarget> targets, {String? selfId, String? fromType}) =>
+    {for (final p in linkify(text, targets, selfId: selfId, fromType: fromType)) if (p.id != null) p.id!};

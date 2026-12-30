@@ -1444,5 +1444,17 @@
   "compRangeUnlimited": "Illimitata",
   "compRangeSight": "Vista",
   "faqQ78": "Perché alcuni tiri compaiono \"a parte, fuori dal totale\"?",
-  "faqA78": "Perché nella regola sono danni diversi: per esempio l'esplosione di Coltello di ghiaccio colpisce anche le creature vicine e ha il suo tiro salvezza, oppure dei danni arrivano solo al turno dopo. L'app li tira e li mostra sotto il totale, ognuno con la sua frase, così non si sommano per sbaglio. Il DM decide come sempre."
+  "faqA78": "Perché nella regola sono danni diversi: per esempio l'esplosione di Coltello di ghiaccio colpisce anche le creature vicine e ha il suo tiro salvezza, oppure dei danni arrivano solo al turno dopo. L'app li tira e li mostra sotto il totale, ognuno con la sua frase, così non si sommano per sbaglio. Il DM decide come sempre.",
+  "privateStatusTitle": "Contenuti privati su questo dispositivo",
+  "privateOutcome": "{outcome, select, success{Ultimo controllo riuscito: {n} voci private sul dispositivo.} notMember{Questo account non è nella Lista del gruppo: niente contenuti privati. Si ricontrolla a ogni apertura dell'app.} permissionDenied{Il server ha negato il permesso: controlla di aver fatto l'accesso e di essere nella Lista del gruppo.} network{Rete assente o interrotta: resta quello che c'era, si riprova alla prossima apertura.} badHash{Un file è arrivato rovinato (impronta sbagliata): resta quello che c'era, si riprova alla prossima apertura.} invalid{Un pacchetto non ha superato i controlli: resta quello che c'era.} storageFull{Memoria del dispositivo piena: i pacchetti nuovi non si sono salvati, resta quello che c'era.} other{Nessun controllo ancora su questo dispositivo.}}",
+  "privateStatusWhen": "Ultimo controllo: {when}",
+  "privateStatusPack": "{type}: {n} voci",
+  "privateStatusNoPacks": "Nessuna voce privata caricata.",
+  "privateStatusCheckNow": "Controlla ora",
+  "privateStatusChecking": "Controllo in corso…",
+  "devMissingReal": "Che cosa manca davvero",
+  "devMissingLater": "Da fare più avanti (non bloccano il 100%)",
+  "compOutsideSrd": "Fuori dall'SRD",
+  "faqQ79": "Le voci del gruppo non compaiono: che cosa faccio?",
+  "faqA79": "Apri Impostazioni > Sviluppatore > Lista del gruppo (o chiedi a chi la gestisce) e tocca \"Controlla ora\": la scheda dice com'è andato l'ultimo controllo e perché, per esempio niente connessione o account non nella lista. Le voci fuori dall'SRD hanno l'etichetta \"Fuori dall'SRD\"."
 }

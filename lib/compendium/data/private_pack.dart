@@ -1,9 +1,17 @@
 // COMPENDIO — pacchetto PRIVATO (contenuti fuori SRD, Questionario 9, 08/12/2026).
 // - Solo dopo l'accesso e solo per chi è nella lista del gruppo (groupMembers/{uid},
 //   regole Firestore/Storage): mai negli asset, mai nel repository, mai su Hosting.
-// - Al massimo un controllo al giorno: 1 lettura Firestore (sono nella lista?) +
+// - Al massimo un controllo RIUSCITO al giorno: 1 lettura Firestore (sono nella lista?) +
 //   il manifest su Storage + i pacchetti davvero più nuovi (impronta sha256 e
 //   controlli come i pubblici). Se qualcosa va storto resta quello di prima.
+// - 30/12/2026 (contenuti che comparivano solo dopo più ricariche):
+//   · chi NON è in lista si ricontrolla a ogni apertura (una lettura Firestore per apertura);
+//   · l'ora del controllo si salva solo con i pacchetti scritti, controllati e completi: un
+//     pacchetto scartato (impronta, controlli, scrittura) = controllo non riuscito, si riprova;
+//     se uno non va, non se ne scrive nessuno (restano tutti quelli di prima);
+//   · i file (icone, mappe) che mancano si riprovano all'apertura dopo;
+//   · esito con il motivo, l'ora e le voci (private_sync_status.dart), mai nascosto;
+//   · [force] ("Controlla ora", lista del gruppo cambiata) salta il limite di un giorno.
 // - Chi esce dalla lista perde anche la copia sul dispositivo.
 // - Ospite (nessun accesso, 22/12/2026): forgetPrivatePacks cancella la copia rimasta
 //   (uscita interrotta, sessione scaduta) prima di caricare il compendio.
@@ -22,6 +30,9 @@ import 'compendium_repository.dart';
 import 'pack_store.dart';
 import 'pack_updater.dart';
 import 'private_files.dart';
+import 'private_sync_status.dart';
+
+export 'private_sync_status.dart';
 
 /// Cartella su Storage (uguale a storage.rules).
 const String privateStorageFolder = 'compendium/privato/';
@@ -57,6 +68,7 @@ Future<int> forgetPrivatePacks(PackStore store) async {
     removed++;
   }
   if (removed > 0) await store.setLastCheck(DateTime.fromMillisecondsSinceEpoch(0), scope: 'privato');
+  await store.remove(privateStatusKey);
   return removed;
 }
 
@@ -69,55 +81,105 @@ class PrivatePackSync {
   /// ID delle voci pubbliche (SRD) che le voci private possono citare.
   final Set<String> knownIds;
 
-  Future<UpdateResult> check(String uid, {DateTime? now}) async {
+  Future<PrivateSyncStatus> check(String uid, {DateTime? now, bool force = false}) async {
     final at = now ?? DateTime.now();
     final last = await store.lastCheck(scope: 'privato');
-    if (last != null && at.difference(last) < checkEvery) return UpdateResult.skippedRecently;
+    if (!force && last != null && last.millisecondsSinceEpoch > 0 && at.difference(last) < checkEvery) {
+      final saved = await readPrivateStatus(store);
+      return PrivateSyncStatus(saved.outcome, at: saved.at, entries: saved.entries, skipped: true);
+    }
+    final status = await _run(uid, at);
+    await savePrivateStatus(store, status);
+    return status;
+  }
+
+  Future<PrivateSyncStatus> _run(String uid, DateTime at) async {
     try {
       if (!await source.isMember(uid)) {
+        var removed = false;
         for (final n in await store.names()) {
-          if (n.startsWith(privatePackPrefix)) await store.remove(n);
+          if (n.startsWith(privatePackPrefix)) {
+            await store.remove(n);
+            removed = true;
+          }
         }
-        await store.setLastCheck(at, scope: 'privato');
-        return UpdateResult.upToDate;
+        // Niente ora salvata: chi viene aggiunto alla lista scarica alla prossima apertura.
+        return PrivateSyncStatus(PrivateOutcome.notMember, at: at, packsChanged: removed, filesChanged: removed);
       }
       final manifest = jsonDecode(utf8.decode(await source.download('manifest.json'))) as Map;
-      await store.setLastCheck(at, scope: 'privato');
       final fresh = <String, (String, CompendiumPack)>{};
       for (final MapEntry(:key, :value) in (manifest['packs'] as Map).entries) {
         final info = value as Map;
         final name = '$privatePackPrefix$key';
-        final saved = await store.read(name);
-        final current = saved == null ? 0 : (jsonDecode(saved) as Map)['version'] as int;
-        if ((info['version'] as int) <= current) continue;
+        if ((info['version'] as int) <= await _savedVersion(name)) continue;
         final bytes = await source.download('${info['file']}');
-        if (sha256.convert(bytes).toString() != info['sha256']) continue;
+        if (sha256.convert(bytes).toString() != info['sha256']) throw const PrivateSyncError(PrivateOutcome.badHash);
         final text = utf8.decode(bytes);
         final pack = CompendiumPack.fromJson(jsonDecode(text) as Map<String, Object?>);
-        if (pack.source == EntrySource.privato) fresh[name] = (text, pack);
+        if (pack.source != EntrySource.privato) throw const PrivateSyncError(PrivateOutcome.invalid);
+        fresh[name] = (text, pack);
       }
       // Tutte le voci che si possono citare: SRD + private nuove + private già salvate.
       final known = {...knownIds, for (final (_, p) in fresh.values) ...p.entries.map((e) => e.id)};
       for (final n in await store.names()) {
         if (!n.startsWith(privatePackPrefix) || isPrivateFileKey(n) || fresh.containsKey(n)) continue;
-        try {
-          final saved = CompendiumPack.fromJson(jsonDecode((await store.read(n)) ?? '') as Map<String, Object?>);
-          known.addAll(saved.entries.map((e) => e.id));
-        } catch (_) {} // copia rovinata: si ignora
+        final saved = await _savedPack(n);
+        if (saved != null) known.addAll(saved.entries.map((e) => e.id));
       }
-      var updated = false;
-      for (final MapEntry(key: name, value: (text, pack)) in fresh.entries) {
-        if (validatePack(pack, public: false, knownIds: known).isNotEmpty) continue;
-        await store.write(name, text);
-        updated = true;
+      for (final (_, pack) in fresh.values) {
+        if (validatePack(pack, public: false, knownIds: known).isNotEmpty) throw const PrivateSyncError(PrivateOutcome.invalid);
       }
+      await _writeAll({for (final MapEntry(:key, :value) in fresh.entries) key: value.$1});
       // File privati (29/12/2026): icone e mappe, con la loro impronta (private_files.dart).
+      var filesOk = true;
+      var filesChanged = false;
       if (manifest['files'] case final Map files) {
-        if (await syncPrivateFiles(store, files, source.download)) updated = true;
+        filesChanged = await syncPrivateFiles(store, files, source.download, onMissing: () => filesOk = false);
       }
-      return updated ? UpdateResult.updated : UpdateResult.upToDate;
-    } catch (_) {
-      return UpdateResult.failed; // rete o permessi: si riprova domani, resta il vecchio
+      // L'ora si salva solo adesso: pacchetti scritti, controllati e completi (e file tutti arrivati).
+      if (filesOk) await store.setLastCheck(at, scope: 'privato');
+      return PrivateSyncStatus(PrivateOutcome.success, at: at, entries: await _entries(), packsChanged: fresh.isNotEmpty, filesChanged: filesChanged);
+    } catch (e) {
+      // Resta quello di prima; senza ora salvata si riprova alla prossima apertura.
+      return PrivateSyncStatus(classifyPrivateError(e), at: at, entries: await _entries());
     }
+  }
+
+  Future<int> _savedVersion(String name) async => (await _savedPack(name))?.version ?? 0;
+
+  Future<CompendiumPack?> _savedPack(String name) async {
+    try {
+      final s = await store.read(name);
+      return s == null ? null : CompendiumPack.fromJson(jsonDecode(s) as Map<String, Object?>);
+    } catch (_) {
+      return null; // copia rovinata: si ignora (e si riscarica)
+    }
+  }
+
+  /// Scrive tutti i pacchetti o nessuno: se una scrittura fallisce rimette quelli di prima.
+  Future<void> _writeAll(Map<String, String> packs) async {
+    final before = {for (final n in packs.keys) n: await store.read(n)};
+    try {
+      for (final MapEntry(:key, :value) in packs.entries) {
+        await store.write(key, value);
+      }
+    } catch (_) {
+      for (final MapEntry(:key, :value) in before.entries) {
+        try {
+          value == null ? await store.remove(key) : await store.write(key, value);
+        } catch (_) {} // si fa il possibile: la copia rovinata si scarta alla lettura
+      }
+      throw const PrivateSyncError(PrivateOutcome.storageFull);
+    }
+  }
+
+  /// Voci private sul dispositivo (tutti i pacchetti salvati).
+  Future<int> _entries() async {
+    var n = 0;
+    for (final name in await store.names()) {
+      if (!name.startsWith(privatePackPrefix) || isPrivateFileKey(name)) continue;
+      n += (await _savedPack(name))?.entries.length ?? 0;
+    }
+    return n;
   }
 }

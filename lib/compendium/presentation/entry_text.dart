@@ -86,7 +86,7 @@ class _EntryTextState extends ConsumerState<EntryText> {
     };
     final targets = [
       for (final e in byId.values)
-        LinkTarget(e.id, [
+        LinkTarget(type: e.type, e.id, [
           for (final n in [e.displayName(lang), ...?e.aliases[lang]]) ...linkForms(n, condition: e.type == 'condition'),
         ]),
     ];
@@ -98,7 +98,7 @@ class _EntryTextState extends ConsumerState<EntryText> {
           if (i.isOdd)
             TextSpan(text: parts[i], style: bold)
           else
-            for (final p in linkify(parts[i], targets, selfId: entry?.id, used: used))
+            for (final p in linkify(parts[i], targets, selfId: entry?.id, used: used, fromType: entry?.type))
               if (p.id == null)
                 TextSpan(text: p.text)
               else

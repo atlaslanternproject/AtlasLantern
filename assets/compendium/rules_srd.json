@@ -1,7 +1,7 @@
 {
  "pack": "rules",
  "source": "srd52",
- "version": 27,
+ "version": 30,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -1130,7 +1130,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Limiti del punteggio di caratteristica",
     "en": "Ability score limits"
@@ -1147,7 +1147,8 @@
     "test": "test/rules/caratteristiche/reg001_limiti_punteggio_test.dart"
    },
    "text": {
-    "it": "**Regola.** Un punteggio va da 1 a 30 (di solito 1–20 per un avventuriero).\n\n**Esempio.** 10 è valido; 0 e 31 no."
+    "it": "**Regola.** Un punteggio va da 1 a 30 (di solito 1–20 per un avventuriero).\n\n**Esempio.** 10 è valido; 0 e 31 no.",
+    "en": "**Rule.** A score ranges from 1 to 30 (usually 1–20 for an adventurer).\n\n**Example.** 10 is valid; 0 and 31 aren't."
    },
    "links": []
   },
@@ -1157,7 +1158,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Modificatore di caratteristica",
     "en": "Ability modifier"
@@ -1174,7 +1175,8 @@
     "test": "test/rules/caratteristiche/reg002_modificatore_test.dart"
    },
    "text": {
-    "it": "**Regola.** Modificatore = (punteggio − 10) / 2, per difetto.\n\n**Esempio.** 8 → −1 · 10 → 0 · 15 → +2 · 20 → +5 · 30 → +10."
+    "it": "**Regola.** Modificatore = (punteggio − 10) / 2, per difetto.\n\n**Esempio.** 8 → −1 · 10 → 0 · 15 → +2 · 20 → +5 · 30 → +10.",
+    "en": "**Rule.** Modifier = (score − 10) / 2, rounded down.\n\n**Example.** 8 → −1 · 10 → 0 · 15 → +2 · 20 → +5 · 30 → +10."
    },
    "links": []
   },
@@ -1184,7 +1186,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Bonus di competenza",
     "en": "Proficiency bonus"
@@ -1201,7 +1203,8 @@
     "test": "test/rules/caratteristiche/reg003_bonus_competenza_test.dart"
    },
    "text": {
-    "it": "**Regola.** +2 ai livelli 1–4, poi +1 ogni 4 livelli fino a +6.\n\n**Esempio.** Livello 1 → +2 · 5 → +3 · 17 → +6."
+    "it": "**Regola.** +2 ai livelli 1–4, poi +1 ogni 4 livelli fino a +6.\n\n**Esempio.** Livello 1 → +2 · 5 → +3 · 17 → +6.",
+    "en": "**Rule.** +2 at levels 1–4, then +1 every 4 levels up to +6.\n\n**Example.** Level 1 → +2 · 5 → +3 · 17 → +6."
    },
    "links": []
   },
@@ -1211,7 +1214,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Vantaggio e svantaggio",
     "en": "Advantage and Disadvantage"
@@ -1228,7 +1231,8 @@
     "test": "test/rules/tiri/reg004_vantaggio_svantaggio_test.dart"
    },
    "text": {
-    "it": "**Regola.** Vantaggio = due d20, si tiene il più alto; svantaggio = il più basso; più fonti dello stesso tipo non si sommano; vantaggio e svantaggio insieme si annullano.\n\n**Esempio.** 3 fonti di vantaggio + 1 di svantaggio → tiro normale."
+    "it": "**Regola.** Vantaggio = due d20, si tiene il più alto; svantaggio = il più basso; più fonti dello stesso tipo non si sommano; vantaggio e svantaggio insieme si annullano.\n\n**Esempio.** 3 fonti di vantaggio + 1 di svantaggio → tiro normale.",
+    "en": "**Rule.** Advantage = roll two d20s and keep the higher; Disadvantage = keep the lower; several sources of the same kind don't add up; Advantage and Disadvantage together cancel out.\n\n**Example.** 3 sources of Advantage + 1 of Disadvantage → normal roll."
    },
    "links": []
   },
@@ -1238,7 +1242,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Dado tenuto con vantaggio o svantaggio",
     "en": "Kept die with Advantage or Disadvantage"
@@ -1255,7 +1259,8 @@
     "test": "test/rules/tiri/reg005_dado_tenuto_test.dart"
    },
    "text": {
-    "it": "**Regola.** Con vantaggio si tiene il d20 più alto, con svantaggio il più basso; tutti i dadi si mostrano.\n\n**Esempio.** Vantaggio [4, 17] → 17 · svantaggio [4, 17] → 4."
+    "it": "**Regola.** Con vantaggio si tiene il d20 più alto, con svantaggio il più basso; tutti i dadi si mostrano.\n\n**Esempio.** Vantaggio [4, 17] → 17 · svantaggio [4, 17] → 4.",
+    "en": "**Rule.** With Advantage you keep the higher d20, with Disadvantage the lower; all dice are shown.\n\n**Example.** Advantage [4, 17] → 17 · Disadvantage [4, 17] → 4."
    },
    "links": []
   },
@@ -1265,7 +1270,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Ispirazione eroica",
     "en": "Heroic Inspiration"
@@ -1282,7 +1287,8 @@
     "test": "test/rules/tiri/reg006_ispirazione_eroica_test.dart"
    },
    "text": {
-    "it": "**Regola.** Si ritira UN dado subito dopo il tiro e si usa il nuovo risultato, anche se peggiore; con vantaggio o svantaggio si ritira uno solo dei due.\n\n**Esempio.** [4, 17] ritirando il secondo con 2 → [4, 2]."
+    "it": "**Regola.** Si ritira UN dado subito dopo il tiro e si usa il nuovo risultato, anche se peggiore; con vantaggio o svantaggio si ritira uno solo dei due.\n\n**Esempio.** [4, 17] ritirando il secondo con 2 → [4, 2].",
+    "en": "**Rule.** You reroll ONE die right after the roll and use the new result, even if it's worse; with Advantage or Disadvantage you reroll only one of the two.\n\n**Example.** [4, 17] rerolling the second for a 2 → [4, 2]."
    },
    "links": []
   },
@@ -1292,7 +1298,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 5,
    "name": {
     "it": "Test d20 (prova, tiro salvezza, attacco)",
     "en": "D20 Test (check, save, attack)"
@@ -1309,10 +1315,12 @@
     "test": "test/rules/tiri/reg007_test_d20_test.dart"
    },
    "text": {
-    "it": "**Regola.** Totale = d20 tenuto + modificatore + competenza (se competente) + bonus − 2 × Indebolimento.\n\n**Esempio.** D20 14, mod. +3, competenza +2 → 19."
+    "it": "**Regola.** Totale = d20 tenuto + modificatore + competenza (se competente) + bonus − 2 × Indebolimento.\n\n**Esempio.** D20 14, mod. +3, competenza +2 → 19.",
+    "en": "**Rule.** Total = kept d20 + modifier + Proficiency Bonus (if proficient) + bonuses − 2 × Exhaustion level.\n\n**Example.** d20 14, modifier +3, proficiency +2 → 19."
    },
    "links": [
-    "CND007"
+    "CND007",
+    "REG003"
    ]
   },
   {
@@ -1321,7 +1329,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Esito: successo, fallimento, 20 e 1 naturali",
     "en": "Outcome: success, failure, natural 20 and 1"
@@ -1338,7 +1346,8 @@
     "test": "test/rules/tiri/reg008_esito_test.dart"
    },
    "text": {
-    "it": "**Regola.** Successo se totale ≥ CD (o CA); solo negli attacchi il 20 naturale colpisce sempre (critico) e l'1 naturale manca sempre. La CD la sceglie il DM, che può nasconderla e ha l'ultima parola.\n\n**Esempio.** Prova 15 contro CD 15 → successo · attacco con 20 naturale contro CA 30 → colpo critico."
+    "it": "**Regola.** Successo se totale ≥ CD (o CA); solo negli attacchi il 20 naturale colpisce sempre (critico) e l'1 naturale manca sempre. La CD la sceglie il DM, che può nasconderla e ha l'ultima parola.\n\n**Esempio.** Prova 15 contro CD 15 → successo · attacco con 20 naturale contro CA 30 → colpo critico.",
+    "en": "**Rule.** Success if the total ≥ DC (or AC); only on attack rolls a natural 20 always hits (Critical Hit) and a natural 1 always misses. The GM sets the DC, can keep it hidden and has the final say.\n\n**Example.** Check of 15 against DC 15 → success · attack with a natural 20 against AC 30 → Critical Hit."
    },
    "links": []
   },
@@ -1348,7 +1357,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Classi Difficoltà tipiche",
     "en": "Typical Difficulty Classes"
@@ -1365,7 +1374,8 @@
     "test": "test/rules/tiri/reg009_cd_tipiche_test.dart"
    },
    "text": {
-    "it": "**Regola.** Molto facile 5, facile 10, media 15, difficile 20, molto difficile 25, quasi impossibile 30 (solo un aiuto: la CD la sceglie il DM).\n\n**Esempio.** Media → 15."
+    "it": "**Regola.** Molto facile 5, facile 10, media 15, difficile 20, molto difficile 25, quasi impossibile 30 (solo un aiuto: la CD la sceglie il DM).\n\n**Esempio.** Media → 15.",
+    "en": "**Rule.** Very easy 5, easy 10, medium 15, hard 20, very hard 25, nearly impossible 30 (only a guide: the GM sets the DC).\n\n**Example.** Medium → 15."
    },
    "links": []
   },
@@ -1375,7 +1385,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 4,
    "name": {
     "it": "Bonus del tiro salvezza",
     "en": "Saving throw bonus"
@@ -1392,9 +1402,13 @@
     "test": "test/rules/tiri/reg010_bonus_tiro_salvezza_test.dart"
    },
    "text": {
-    "it": "**Regola.** Modificatore della caratteristica + competenza (se competente) + altri bonus (es. oggetti).\n\n**Esempio.** Destrezza 14 (AST002), competente, livello 5 → +2 + 3 = +5."
+    "it": "**Regola.** Modificatore della caratteristica + competenza (se competente) + altri bonus (es. oggetti).\n\n**Esempio.** Destrezza 14 (AST002), competente, livello 5 → +2 + 3 = +5.",
+    "en": "**Rule.** Ability modifier + Proficiency Bonus (if proficient) + other bonuses (e.g. magic items).\n\n**Example.** Dexterity 14 (AST002), proficient, level 5 → +2 + 3 = +5."
    },
-   "links": []
+   "links": [
+    "REG002",
+    "REG003"
+   ]
   },
   {
    "id": "REG011",
@@ -1402,7 +1416,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 4,
    "name": {
     "it": "Bonus di attacco con un'arma",
     "en": "Weapon attack bonus"
@@ -1419,9 +1433,12 @@
     "test": "test/rules/tiri/reg011_bonus_attacco_arma_test.dart"
    },
    "text": {
-    "it": "**Regola.** Modificatore (Forza in mischia, Destrezza a distanza o con arma accurata) + competenza se competente con l'arma.\n\n**Esempio.** Destrezza +2, competente, livello 1 → +4."
+    "it": "**Regola.** Modificatore (Forza in mischia, Destrezza a distanza o con arma accurata) + competenza se competente con l'arma.\n\n**Esempio.** Destrezza +2, competente, livello 1 → +4.",
+    "en": "**Rule.** Modifier (Strength for melee, Dexterity for ranged or Finesse weapons) + Proficiency Bonus if proficient with the weapon.\n\n**Example.** Dexterity +2, proficient, level 1 → +4."
    },
-   "links": []
+   "links": [
+    "REG003"
+   ]
   },
   {
    "id": "REG012",
@@ -1429,7 +1446,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Prove passive (Percezione passiva in evidenza)",
     "en": "Passive checks (Passive Perception)"
@@ -1446,7 +1463,8 @@
     "test": "test/rules/tiri/reg012_prove_passive_test.dart"
    },
    "text": {
-    "it": "**Regola.** 10 + bonus della prova (compresi gli oggetti); +5 con vantaggio, −5 con svantaggio. L'SRD 2024 la definisce solo per la Percezione: per le altre abilità è la stessa formula (prova passiva).\n\n**Esempio.** Saggezza 15, competente in Percezione, livello 1 → 10 + 2 + 2 = 14."
+    "it": "**Regola.** 10 + bonus della prova (compresi gli oggetti); +5 con vantaggio, −5 con svantaggio. L'SRD 2024 la definisce solo per la Percezione: per le altre abilità è la stessa formula (prova passiva).\n\n**Esempio.** Saggezza 15, competente in Percezione, livello 1 → 10 + 2 + 2 = 14.",
+    "en": "**Rule.** 10 + the check's bonus (items included); +5 with Advantage, −5 with Disadvantage. The 2024 SRD defines it only for Perception: other skills use the same formula (passive check).\n\n**Example.** Wisdom 15, proficient in Perception, level 1 → 10 + 2 + 2 = 14."
    },
    "links": []
   },
@@ -1456,7 +1474,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Effetti delle condizioni attive",
     "en": "Active condition effects"
@@ -1473,7 +1491,8 @@
     "test": "test/rules/condizioni/reg013_effetti_condizioni_test.dart"
    },
    "text": {
-    "it": "**Regola.** Ogni condizione è un elenco di effetti (codici nel compendio); gli effetti attivi sono l'unione, comprese le condizioni incluse (es. Privo di sensi → Incapacitato + Prono). Codici sconosciuti: si ignorano senza bloccare.\n\n**Esempio.** Privo di sensi → effetti di Privo di sensi + Incapacitato + Prono."
+    "it": "**Regola.** Ogni condizione è un elenco di effetti (codici nel compendio); gli effetti attivi sono l'unione, comprese le condizioni incluse (es. Privo di sensi → Incapacitato + Prono). Codici sconosciuti: si ignorano senza bloccare.\n\n**Esempio.** Privo di sensi → effetti di Privo di sensi + Incapacitato + Prono.",
+    "en": "**Rule.** Each condition is a list of effects (codes in the compendium); the active effects are their union, conditions included in others too (e.g. Unconscious → Incapacitated + Prone). Unknown codes are ignored without blocking anything.\n\n**Example.** Unconscious → effects of Unconscious + Incapacitated + Prone."
    },
    "links": [
     "CND006",
@@ -1487,7 +1506,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Condizioni sui tiri d20",
     "en": "Conditions on D20 Tests"
@@ -1504,7 +1523,8 @@
     "test": "test/rules/condizioni/reg014_condizioni_tiri_d20_test.dart"
    },
    "text": {
-    "it": "**Regola.** Gli effetti attivi danno vantaggio, svantaggio o fallimento automatico ai tiri di chi le ha, e vantaggio o svantaggio a chi lo attacca. Gli effetti \"a giudizio\" (fonte della paura visibile, entro 1,5 m) li indica chi usa l'app.\n\n**Esempio.** Avvelenato → svantaggio agli attacchi e alle prove; Paralizzato → fallisce i TS di Forza e Destrezza."
+    "it": "**Regola.** Gli effetti attivi danno vantaggio, svantaggio o fallimento automatico ai tiri di chi le ha, e vantaggio o svantaggio a chi lo attacca. Gli effetti \"a giudizio\" (fonte della paura visibile, entro 1,5 m) li indica chi usa l'app.\n\n**Esempio.** Avvelenato → svantaggio agli attacchi e alle prove; Paralizzato → fallisce i TS di Forza e Destrezza.",
+    "en": "**Rule.** Active effects give Advantage, Disadvantage or automatic failure to the rolls of whoever has them, and Advantage or Disadvantage to whoever attacks them. Effects that need judgment (source of fear in sight, within 5 feet) are set by the person using the app.\n\n**Example.** Poisoned → Disadvantage on attack rolls and ability checks; Paralyzed → fails Strength and Dexterity saving throws."
    },
    "links": [
     "CND005",
@@ -1517,7 +1537,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Velocità con le condizioni",
     "en": "Speed with conditions"
@@ -1534,7 +1554,8 @@
     "test": "test/rules/condizioni/reg015_velocita_condizioni_test.dart"
    },
    "text": {
-    "it": "**Regola.** Alcune condizioni portano la Velocità a 0; l'Indebolimento toglie 1,5 m (5 piedi) per livello; mai sotto 0.\n\n**Esempio.** 9 m (30 piedi) con Indebolimento 2 → 6 m (20 piedi)."
+    "it": "**Regola.** Alcune condizioni portano la Velocità a 0; l'Indebolimento toglie 1,5 m (5 piedi) per livello; mai sotto 0.\n\n**Esempio.** 9 m (30 piedi) con Indebolimento 2 → 6 m (20 piedi).",
+    "en": "**Rule.** Some conditions make Speed 0; Exhaustion reduces it by 5 feet per level; never below 0.\n\n**Example.** 30 feet with Exhaustion 2 → 20 feet."
    },
    "links": [
     "CND007"
@@ -1546,7 +1567,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Indebolimento",
     "en": "Exhaustion"
@@ -1563,7 +1584,8 @@
     "test": "test/rules/condizioni/reg016_indebolimento_test.dart"
    },
    "text": {
-    "it": "**Regola.** −2 per livello a ogni tiro d20; al livello 6 si muore; un riposo lungo toglie un livello.\n\n**Esempio.** Livello 3 → −6 ai d20."
+    "it": "**Regola.** −2 per livello a ogni tiro d20; al livello 6 si muore; un riposo lungo toglie un livello.\n\n**Esempio.** Livello 3 → −6 ai d20.",
+    "en": "**Rule.** −2 per level on every d20 Test; at level 6 you die; a Long Rest removes one level.\n\n**Example.** Level 3 → −6 on d20 Tests."
    },
    "links": [
     "REG022"
@@ -1575,7 +1597,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Dadi di danno e colpo critico",
     "en": "Damage dice and Critical Hits"
@@ -1592,7 +1614,8 @@
     "test": "test/rules/danni/reg017_dadi_danno_test.dart"
    },
    "text": {
-    "it": "**Regola.** Danno = dadi + modificatore, del suo tipo; con il critico si tirano due volte tutti i dadi, il modificatore una volta; mai sotto 0.\n\n**Esempio.** 2d6 + 3 con dadi 4 e 5 → 12; critico: 4 dadi + 3."
+    "it": "**Regola.** Danno = dadi + modificatore, del suo tipo; con il critico si tirano due volte tutti i dadi, il modificatore una volta; mai sotto 0.\n\n**Esempio.** 2d6 + 3 con dadi 4 e 5 → 12; critico: 4 dadi + 3.",
+    "en": "**Rule.** Damage = dice + modifier, of its type; on a Critical Hit you roll all the damage dice twice and add the modifier once; never below 0.\n\n**Example.** 2d6 + 3 rolling 4 and 5 → 12; Critical Hit: 4 dice + 3."
    },
    "links": []
   },
@@ -1602,7 +1625,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Resistenza, vulnerabilità, immunità",
     "en": "Resistance, Vulnerability, Immunity"
@@ -1619,7 +1642,8 @@
     "test": "test/rules/danni/reg018_resistenze_test.dart"
    },
    "text": {
-    "it": "**Regola.** Resistenza = metà per difetto; vulnerabilità = doppio; immunità = nessun danno; ciascuna una volta sola. Ordine: altre modifiche, poi resistenza, poi vulnerabilità.\n\n**Esempio.** 7 danni da fuoco con resistenza al fuoco → 3."
+    "it": "**Regola.** Resistenza = metà per difetto; vulnerabilità = doppio; immunità = nessun danno; ciascuna una volta sola. Ordine: altre modifiche, poi resistenza, poi vulnerabilità.\n\n**Esempio.** 7 danni da fuoco con resistenza al fuoco → 3.",
+    "en": "**Rule.** Resistance = half, rounded down; Vulnerability = double; Immunity = no damage; each applies only once. Order: other modifiers, then Resistance, then Vulnerability.\n\n**Example.** 7 Fire damage with Resistance to Fire → 3."
    },
    "links": []
   },
@@ -1629,7 +1653,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Punti ferita: danni, cure, PF temporanei",
     "en": "Hit Points: damage, healing, Temporary Hit Points"
@@ -1646,7 +1670,8 @@
     "test": "test/rules/punti_ferita/reg019_punti_ferita_test.dart"
    },
    "text": {
-    "it": "**Regola.** I danni tolgono prima i PF temporanei, poi i PF; morte istantanea se il danno rimasto dopo lo 0 è ≥ PF massimi; le cure non superano il massimo; i PF temporanei non si sommano (si tiene il valore più alto, o sceglie il giocatore).\n\n**Esempio.** PF 10/20 con 5 temporanei, 8 danni → 7/20, temporanei 0."
+    "it": "**Regola.** I danni tolgono prima i PF temporanei, poi i PF; morte istantanea se il danno rimasto dopo lo 0 è ≥ PF massimi; le cure non superano il massimo; i PF temporanei non si sommano (si tiene il valore più alto, o sceglie il giocatore).\n\n**Esempio.** PF 10/20 con 5 temporanei, 8 danni → 7/20, temporanei 0.",
+    "en": "**Rule.** Damage removes Temporary Hit Points first, then Hit Points; instant death if the damage left after 0 is ≥ the Hit Point maximum; healing can't exceed the maximum; Temporary Hit Points don't stack (keep the higher value, or the player chooses).\n\n**Example.** HP 10/20 with 5 temporary, 8 damage → 7/20, temporary 0."
    },
    "links": []
   },
@@ -1656,7 +1681,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Tiri salvezza contro la morte",
     "en": "Death Saving Throws"
@@ -1673,7 +1698,8 @@
     "test": "test/rules/punti_ferita/reg020_tiri_contro_morte_test.dart"
    },
    "text": {
-    "it": "**Regola.** A 0 PF: d20 senza modificatori, 10 o più = successo; 3 successi = stabile, 3 fallimenti = morte; 20 naturale = 1 PF; 1 naturale = due fallimenti; danno a 0 PF = un fallimento (due con il critico).\n\n**Esempio.** 1 successo e 1 fallimento, poi 1 naturale → 3 fallimenti: morte."
+    "it": "**Regola.** A 0 PF: d20 senza modificatori, 10 o più = successo; 3 successi = stabile, 3 fallimenti = morte; 20 naturale = 1 PF; 1 naturale = due fallimenti; danno a 0 PF = un fallimento (due con il critico).\n\n**Esempio.** 1 successo e 1 fallimento, poi 1 naturale → 3 fallimenti: morte.",
+    "en": "**Rule.** At 0 Hit Points: d20 with no modifiers, 10 or higher = success; 3 successes = Stable, 3 failures = death; natural 20 = regain 1 Hit Point; natural 1 = two failures; damage at 0 Hit Points = one failure (two on a Critical Hit).\n\n**Example.** 1 success and 1 failure, then a natural 1 → 3 failures: death."
    },
    "links": []
   },
@@ -1683,7 +1709,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Riposo breve (Dadi Vita)",
     "en": "Short Rest (Hit Point Dice)"
@@ -1700,7 +1726,8 @@
     "test": "test/rules/riposo/reg021_riposo_breve_test.dart"
    },
    "text": {
-    "it": "**Regola.** 1 ora, serve almeno 1 PF; ogni Dado Vita speso cura dado + modificatore di Costituzione, minimo 1. Il DM decide se il riposo è possibile.\n\n**Esempio.** Dado Vita 1 con Costituzione −1 → cura 1 (minimo)."
+    "it": "**Regola.** 1 ora, serve almeno 1 PF; ogni Dado Vita speso cura dado + modificatore di Costituzione, minimo 1. Il DM decide se il riposo è possibile.\n\n**Esempio.** Dado Vita 1 con Costituzione −1 → cura 1 (minimo).",
+    "en": "**Rule.** 1 hour, you need at least 1 Hit Point; each Hit Point Die spent heals the die + Constitution modifier, minimum 1. The GM decides whether the rest is possible.\n\n**Example.** Hit Point Die rolling 1 with Constitution −1 → heals 1 (minimum)."
    },
    "links": []
   },
@@ -1710,7 +1737,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Riposo lungo",
     "en": "Long Rest"
@@ -1727,7 +1754,8 @@
     "test": "test/rules/riposo/reg022_riposo_lungo_test.dart"
    },
    "text": {
-    "it": "**Regola.** Almeno 8 ore: tutti i PF e tutti i Dadi Vita, Indebolimento −1, i PF temporanei finiscono; poi almeno 16 ore prima del prossimo.\n\n**Esempio.** Finito alle 8:00 → il prossimo si può iniziare dalle 24:00."
+    "it": "**Regola.** Almeno 8 ore: tutti i PF e tutti i Dadi Vita, Indebolimento −1, i PF temporanei finiscono; poi almeno 16 ore prima del prossimo.\n\n**Esempio.** Finito alle 8:00 → il prossimo si può iniziare dalle 24:00.",
+    "en": "**Rule.** At least 8 hours: all Hit Points and all Hit Point Dice back, Exhaustion −1, Temporary Hit Points end; then at least 16 hours before the next one.\n\n**Example.** Finished at 8:00 → the next one can start from 24:00."
    },
    "links": [
     "CND007"
@@ -1739,7 +1767,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 4,
    "name": {
     "it": "Livelli dei talenti di classe",
     "en": "Class feat levels"
@@ -1756,9 +1784,12 @@
     "test": "test/rules/scheda/reg023_livelli_talenti_test.dart"
    },
    "text": {
-    "it": "**Regola.** Aumento dei punteggi o talento ai livelli di classe 4, 8, 12, 16 (al 19 il dono epico). Se sulla scheda ne mancano: solo un promemoria.\n\n**Esempio.** Livello 9 con 1 talento → promemoria \"2 secondo le regole\"."
+    "it": "**Regola.** Aumento dei punteggi o talento ai livelli di classe 4, 8, 12, 16 (al 19 il dono epico). Se sulla scheda ne mancano: solo un promemoria.\n\n**Esempio.** Livello 9 con 1 talento → promemoria \"2 secondo le regole\".",
+    "en": "**Rule.** Ability Score Improvement or a feat at class levels 4, 8, 12 and 16 (Epic Boon at 19). If the sheet has fewer: only a reminder.\n\n**Example.** Level 9 with 1 feat → reminder \"2 by the rules\"."
    },
-   "links": []
+   "links": [
+    "TLN009"
+   ]
   },
   {
    "id": "REG024",
@@ -1766,7 +1797,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Livello della sottoclasse",
     "en": "Subclass level"
@@ -1783,7 +1814,8 @@
     "test": "test/rules/scheda/reg024_livello_sottoclasse_test.dart"
    },
    "text": {
-    "it": "**Regola.** Tutte le classi 2024 scelgono la sottoclasse al 3° livello di classe.\n\n**Esempio.** Sottoclasse al livello 2 → avviso \"dal livello 3\"."
+    "it": "**Regola.** Tutte le classi 2024 scelgono la sottoclasse al 3° livello di classe.\n\n**Esempio.** Sottoclasse al livello 2 → avviso \"dal livello 3\".",
+    "en": "**Rule.** Every 2024 class chooses its subclass at class level 3.\n\n**Example.** Subclass at level 2 → warning \"from level 3\"."
    },
    "links": []
   },
@@ -1793,7 +1825,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Controlli della scheda",
     "en": "Character sheet checks"
@@ -1810,7 +1842,8 @@
     "test": "test/rules/scheda/reg025_controlli_scheda_test.dart"
    },
    "text": {
-    "it": "**Regola.** La scheda è del giocatore: Atlas non cambia mai un valore; se le regole danno un risultato diverso mostra un avviso con i due valori. \"Suggerimento\" = correzione sicura da confermare; \"scelta\" = promemoria.\n\n**Esempio.** Percezione passiva 13 sulla scheda, 14 per le regole → suggerimento (13 → 14)."
+    "it": "**Regola.** La scheda è del giocatore: Atlas non cambia mai un valore; se le regole danno un risultato diverso mostra un avviso con i due valori. \"Suggerimento\" = correzione sicura da confermare; \"scelta\" = promemoria.\n\n**Esempio.** Percezione passiva 13 sulla scheda, 14 per le regole → suggerimento (13 → 14).",
+    "en": "**Rule.** The sheet belongs to the player: Atlas never changes a value; if the rules give a different result it shows a warning with both values. \"Suggestion\" = safe fix to confirm; \"choice\" = reminder.\n\n**Example.** Passive Perception 13 on the sheet, 14 by the rules → suggestion (13 → 14)."
    },
    "links": []
   },
@@ -1820,7 +1853,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Serie standard (e metodi permessi dal DM)",
     "en": "Standard Array (and methods allowed by the GM)"
@@ -1837,7 +1870,8 @@
     "test": "test/rules/caratteristiche/reg026_serie_standard_test.dart"
    },
    "text": {
-    "it": "**Regola.** Si assegnano i sei valori 15, 14, 13, 12, 10, 8, uno per caratteristica. I metodi sono tre (serie standard, acquisto a punti, casuale): il DM sceglie quali permettere.\n\n**Esempio.** FOR 15, DES 14, COS 13, INT 12, SAG 10, CAR 8 → valida; due 15 → non valida."
+    "it": "**Regola.** Si assegnano i sei valori 15, 14, 13, 12, 10, 8, uno per caratteristica. I metodi sono tre (serie standard, acquisto a punti, casuale): il DM sceglie quali permettere.\n\n**Esempio.** FOR 15, DES 14, COS 13, INT 12, SAG 10, CAR 8 → valida; due 15 → non valida.",
+    "en": "**Rule.** You assign the six values 15, 14, 13, 12, 10 and 8, one per ability. There are three methods (Standard Array, Point Buy, random): the GM chooses which ones to allow.\n\n**Example.** STR 15, DEX 14, CON 13, INT 12, WIS 10, CHA 8 → valid; two 15s → not valid."
    },
    "links": [
     "REG028"
@@ -1849,7 +1883,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Tiro casuale: 4d6 tenendo i 3 più alti",
     "en": "Random generation: 4d6 drop the lowest"
@@ -1866,7 +1900,8 @@
     "test": "test/rules/caratteristiche/reg027_quattro_d6_test.dart"
    },
    "text": {
-    "it": "**Regola.** Si tirano quattro d6 e si sommano i tre più alti; sei volte, un valore per caratteristica.\n\n**Esempio.** Dadi 6, 3, 1, 5 → 6 + 5 + 3 = 14 (si scarta l'1)."
+    "it": "**Regola.** Si tirano quattro d6 e si sommano i tre più alti; sei volte, un valore per caratteristica.\n\n**Esempio.** Dadi 6, 3, 1, 5 → 6 + 5 + 3 = 14 (si scarta l'1).",
+    "en": "**Rule.** Roll four d6 and add the three highest; six times, one value per ability.\n\n**Example.** Dice 6, 3, 1, 5 → 6 + 5 + 3 = 14 (the 1 is dropped)."
    },
    "links": []
   },
@@ -1876,7 +1911,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Acquisto a punti",
     "en": "Point Cost"
@@ -1893,7 +1928,8 @@
     "test": "test/rules/caratteristiche/reg028_acquisto_punti_test.dart"
    },
    "text": {
-    "it": "**Regola.** 27 punti; ogni punteggio da 8 a 15 costa: 8→0, 9→1, 10→2, 11→3, 12→4, 13→5, 14→7, 15→9.\n\n**Esempio.** 15, 15, 15, 8, 8, 8 → 27 punti (validi); un 14 costa 7."
+    "it": "**Regola.** 27 punti; ogni punteggio da 8 a 15 costa: 8→0, 9→1, 10→2, 11→3, 12→4, 13→5, 14→7, 15→9.\n\n**Esempio.** 15, 15, 15, 8, 8, 8 → 27 punti (validi); un 14 costa 7.",
+    "en": "**Rule.** 27 points; each score from 8 to 15 costs: 8→0, 9→1, 10→2, 11→3, 12→4, 13→5, 14→7, 15→9.\n\n**Example.** 15, 15, 15, 8, 8, 8 → 27 points (valid); a 14 costs 7."
    },
    "links": []
   },
@@ -1903,7 +1939,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Cambio monete",
     "en": "Coin exchange"
@@ -1920,7 +1956,8 @@
     "test": "test/rules/monete/reg029_cambio_monete_test.dart"
    },
    "text": {
-    "it": "**Regola.** 1 mo = 100 mr = 10 ma = 2 me; 1 mp = 10 mo. La conversione si mostra sempre (es. \"= 12,5 mo\"); il cambio vero si fa solo su richiesta (\"Cambia in MO\", con conferma): tutto diventa mo, il resto in ma e mr.\n\n**Esempio.** 3 mp + 5 ma + 7 mr → 3.057 mr = 30,57 mo; cambiate: 30 mo, 5 ma, 7 mr."
+    "it": "**Regola.** 1 mo = 100 mr = 10 ma = 2 me; 1 mp = 10 mo. La conversione si mostra sempre (es. \"= 12,5 mo\"); il cambio vero si fa solo su richiesta (\"Cambia in MO\", con conferma): tutto diventa mo, il resto in ma e mr.\n\n**Esempio.** 3 mp + 5 ma + 7 mr → 3.057 mr = 30,57 mo; cambiate: 30 mo, 5 ma, 7 mr.",
+    "en": "**Rule.** 1 GP = 100 CP = 10 SP = 2 EP; 1 PP = 10 GP. The conversion is always shown (e.g. \"= 12.5 GP\"); actual exchange happens only on request (\"Change to GP\", with confirmation): everything becomes GP, the rest SP and CP.\n\n**Example.** 3 PP + 5 SP + 7 CP → 3,057 CP = 30.57 GP; changed: 30 GP, 5 SP, 7 CP."
    },
    "links": []
   },
@@ -1930,7 +1967,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Peso delle monete",
     "en": "Coin weight"
@@ -1947,7 +1984,8 @@
     "test": "test/rules/monete/reg030_peso_monete_test.dart"
    },
    "text": {
-    "it": "**Regola.** 50 monete pesano 1 libbra (0,5 kg). Il peso si calcola sempre, ma conta nel carico solo se il DM lo attiva nella campagna (spento di base).\n\n**Esempio.** 150 monete → 3 libbre (1,5 kg)."
+    "it": "**Regola.** 50 monete pesano 1 libbra (0,5 kg). Il peso si calcola sempre, ma conta nel carico solo se il DM lo attiva nella campagna (spento di base).\n\n**Esempio.** 150 monete → 3 libbre (1,5 kg).",
+    "en": "**Rule.** 50 coins weigh 1 pound. The weight is always computed, but it counts toward the load only if the GM turns it on in the campaign (off by default).\n\n**Example.** 150 coins → 3 pounds."
    },
    "links": []
   },
@@ -1957,7 +1995,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Carico (capacità di trasporto)",
     "en": "Carrying Capacity"
@@ -1974,7 +2012,8 @@
     "test": "test/rules/carico/reg031_carico_test.dart"
    },
    "text": {
-    "it": "**Regola.** Creature Piccole e Medie: Forza × 15 libbre (= Forza × 7,5 kg). Minuscola ×0,5, Grande ×2, Enorme ×4, Mastodontica ×8. Trascinare, sollevare o spingere: il doppio. Oltre il carico solo un avviso: puoi solo trascinare, sollevare o spingere fino al doppio, con Velocità al massimo 1,5 m.\n\n**Esempio.** Forza 10, Media → 150 libbre (75 kg); 160 libbre → avviso."
+    "it": "**Regola.** Creature Piccole e Medie: Forza × 15 libbre (= Forza × 7,5 kg). Minuscola ×0,5, Grande ×2, Enorme ×4, Mastodontica ×8. Trascinare, sollevare o spingere: il doppio. Oltre il carico solo un avviso: puoi solo trascinare, sollevare o spingere fino al doppio, con Velocità al massimo 1,5 m.\n\n**Esempio.** Forza 10, Media → 150 libbre (75 kg); 160 libbre → avviso.",
+    "en": "**Rule.** Small and Medium creatures: Strength × 15 pounds. Tiny ×0.5, Large ×2, Huge ×4, Gargantuan ×8. Drag, lift or push: double. Over the capacity only a warning: you can only drag, lift or push up to double, with a Speed of at most 5 feet.\n\n**Example.** Strength 10, Medium → 150 pounds; 160 pounds → warning."
    },
    "links": []
   },
@@ -1984,7 +2023,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Contenitori",
     "en": "Containers"
@@ -2001,7 +2040,8 @@
     "test": "test/rules/carico/reg032_contenitori_test.dart"
    },
    "text": {
-    "it": "**Regola.** Gli oggetti stanno dentro i contenitori; ognuno ha la sua capacità (dati SRD, es. Zaino 30 libbre). Se il contenuto la supera: avviso.\n\n**Esempio.** Zaino da 30 libbre con 32 libbre dentro → avviso."
+    "it": "**Regola.** Gli oggetti stanno dentro i contenitori; ognuno ha la sua capacità (dati SRD, es. Zaino 30 libbre). Se il contenuto la supera: avviso.\n\n**Esempio.** Zaino da 30 libbre con 32 libbre dentro → avviso.",
+    "en": "**Rule.** Items go inside containers; each has its own capacity (SRD data, e.g. Backpack 30 pounds). If the contents exceed it: warning.\n\n**Example.** 30-pound Backpack with 32 pounds inside → warning."
    },
    "links": [
     "OBJ094"
@@ -2013,7 +2053,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Usi e cariche",
     "en": "Uses and charges"
@@ -2030,7 +2070,8 @@
     "test": "test/rules/oggetti/reg033_usi_cariche_test.dart"
    },
    "text": {
-    "it": "**Regola.** Un uso scala una carica (con conferma nell'interfaccia); le cariche tornano al momento indicato dall'oggetto: riposo breve (anche con il lungo), riposo lungo, alba.\n\n**Esempio.** 3 cariche su 3, un uso → 2; all'alba tornano 3 se l'oggetto si ricarica all'alba."
+    "it": "**Regola.** Un uso scala una carica (con conferma nell'interfaccia); le cariche tornano al momento indicato dall'oggetto: riposo breve (anche con il lungo), riposo lungo, alba.\n\n**Esempio.** 3 cariche su 3, un uso → 2; all'alba tornano 3 se l'oggetto si ricarica all'alba.",
+    "en": "**Rule.** A use spends a charge (with confirmation in the interface); charges come back when the item says: Short Rest (also with a Long Rest), Long Rest, dawn.\n\n**Example.** 3 charges out of 3, one use → 2; at dawn back to 3 if the item recharges at dawn."
    },
    "links": [
     "REG022"
@@ -2042,7 +2083,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Consumabili",
     "en": "Consumables"
@@ -2059,7 +2100,8 @@
     "test": "test/rules/oggetti/reg034_consumabili_test.dart"
    },
    "text": {
-    "it": "**Regola.** Pozioni, frecce, razioni…: la quantità scende quando li usi (con conferma), e si può annullare l'ultimo uso.\n\n**Esempio.** 20 frecce, un colpo → 19; Annulla → 20."
+    "it": "**Regola.** Pozioni, frecce, razioni…: la quantità scende quando li usi (con conferma), e si può annullare l'ultimo uso.\n\n**Esempio.** 20 frecce, un colpo → 19; Annulla → 20.",
+    "en": "**Rule.** Potions, arrows, rations…: the quantity goes down when you use them (with confirmation), and the last use can be undone.\n\n**Example.** 20 arrows, one shot → 19; Undo → 20."
    },
    "links": [
     "OBJ058",
@@ -2072,7 +2114,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Sintonia (massimo 3 oggetti)",
     "en": "Attunement (three items max)"
@@ -2089,7 +2131,8 @@
     "test": "test/rules/oggetti/reg035_sintonia_test.dart"
    },
    "text": {
-    "it": "**Regola.** Al massimo 3 oggetti magici in sintonia. Oltre il limite parte un avviso al DM, che decide: nessun blocco automatico.\n\n**Esempio.** 4 oggetti in sintonia → avviso (4 su 3)."
+    "it": "**Regola.** Al massimo 3 oggetti magici in sintonia. Oltre il limite parte un avviso al DM, che decide: nessun blocco automatico.\n\n**Esempio.** 4 oggetti in sintonia → avviso (4 su 3).",
+    "en": "**Rule.** At most 3 magic items attuned at once. Over the limit the GM gets a warning and decides: nothing is blocked automatically.\n\n**Example.** 4 attuned items → warning (4 of 3)."
    },
    "links": []
   },
@@ -2099,7 +2142,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Oggetti non identificati",
     "en": "Unidentified items"
@@ -2116,7 +2159,8 @@
     "test": "test/rules/oggetti/reg036_non_identificati_test.dart"
    },
    "text": {
-    "it": "**Regola.** Il DM può nascondere nome e proprietà di un oggetto finché non viene identificato (riposo breve con l'oggetto o incantesimo Identificare). Il DM li vede sempre.\n\n**Esempio.** Pozione nascosta e non identificata: il giocatore vede \"Oggetto sconosciuto\", il DM il nome vero."
+    "it": "**Regola.** Il DM può nascondere nome e proprietà di un oggetto finché non viene identificato (riposo breve con l'oggetto o incantesimo Identificare). Il DM li vede sempre.\n\n**Esempio.** Pozione nascosta e non identificata: il giocatore vede \"Oggetto sconosciuto\", il DM il nome vero.",
+    "en": "**Rule.** The GM can hide an item's name and properties until it is identified (a Short Rest with the item or the Identify spell). The GM always sees them.\n\n**Example.** Hidden, unidentified potion: the player sees \"Unknown item\", the GM the real name."
    },
    "links": []
   },
@@ -2126,7 +2170,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Torce, lanterne e luci",
     "en": "Torches, lanterns and lights"
@@ -2143,7 +2187,8 @@
     "test": "test/rules/oggetti/reg037_luci_test.dart"
    },
    "text": {
-    "it": "**Regola.** Ogni luce ha la sua durata (dati SRD, es. Torcia 1 ora, Lampada 6 ore con un'ampolla d'olio); si scala a mano (niente orologio reale) e c'è un promemoria quando si sta per esaurire.\n\n**Esempio.** Torcia accesa (60 minuti), passano 55 minuti → promemoria; altri 10 → spenta."
+    "it": "**Regola.** Ogni luce ha la sua durata (dati SRD, es. Torcia 1 ora, Lampada 6 ore con un'ampolla d'olio); si scala a mano (niente orologio reale) e c'è un promemoria quando si sta per esaurire.\n\n**Esempio.** Torcia accesa (60 minuti), passano 55 minuti → promemoria; altri 10 → spenta.",
+    "en": "**Rule.** Each light has its duration (SRD data, e.g. Torch 1 hour, Lamp 6 hours on a flask of oil); time is counted down by hand (no real clock) and there's a reminder when it's about to run out.\n\n**Example.** Lit Torch (60 minutes), 55 minutes pass → reminder; 10 more → out."
    },
    "links": [
     "OBJ006",
@@ -2158,7 +2203,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Prova con uno strumento",
     "en": "Tool check"
@@ -2175,7 +2220,8 @@
     "test": "test/rules/equipaggiamento/reg038_prova_strumento_test.dart"
    },
    "text": {
-    "it": "**Regola.** Si usa la caratteristica dello strumento. Con la competenza nello strumento si aggiunge il bonus di competenza; se si è competenti anche nell'abilità usata nella stessa prova, si ha vantaggio. La CD è negli usi dello strumento (Utilizzo).\n\n**Esempio.** Destrezza +3, competente in Arnesi da scasso, livello 1 → +5; competente anche in Rapidità di mano → +5 con vantaggio."
+    "it": "**Regola.** Si usa la caratteristica dello strumento. Con la competenza nello strumento si aggiunge il bonus di competenza; se si è competenti anche nell'abilità usata nella stessa prova, si ha vantaggio. La CD è negli usi dello strumento (Utilizzo).\n\n**Esempio.** Destrezza +3, competente in Arnesi da scasso, livello 1 → +5; competente anche in Rapidità di mano → +5 con vantaggio.",
+    "en": "**Rule.** You use the tool's ability. With proficiency in the tool you add your Proficiency Bonus; if you're also proficient in the skill used in the same check, you have Advantage. The DC is in the tool's uses (Utilize).\n\n**Example.** Dexterity +3, proficient with Thieves' Tools, level 1 → +5; also proficient in Sleight of Hand → +5 with Advantage."
    },
    "links": [
     "REG003",
@@ -2188,7 +2234,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Caratteristica di un attacco con un'arma",
     "en": "Weapon attack ability"
@@ -2205,7 +2251,8 @@
     "test": "test/rules/equipaggiamento/reg039_caratteristica_arma_test.dart"
    },
    "text": {
-    "it": "**Regola.** Arma da mischia → Forza; arma a distanza → Destrezza; arma accurata → Forza o Destrezza a scelta, la stessa per tiro per colpire e danni; un'arma da mischia lanciata usa la caratteristica della mischia.\n\n**Esempio.** Pugnale con FOR +1 e DES +3 → Destrezza +3 (consigliata la più alta, chi gioca può scegliere l'altra)."
+    "it": "**Regola.** Arma da mischia → Forza; arma a distanza → Destrezza; arma accurata → Forza o Destrezza a scelta, la stessa per tiro per colpire e danni; un'arma da mischia lanciata usa la caratteristica della mischia.\n\n**Esempio.** Pugnale con FOR +1 e DES +3 → Destrezza +3 (consigliata la più alta, chi gioca può scegliere l'altra).",
+    "en": "**Rule.** Melee weapon → Strength; ranged weapon → Dexterity; Finesse weapon → Strength or Dexterity, your choice, the same for the attack and damage rolls; a thrown melee weapon uses the melee ability.\n\n**Example.** Dagger with STR +1 and DEX +3 → Dexterity +3 (the higher is suggested, the player can choose the other)."
    },
    "links": [
     "WPN008"
@@ -2217,7 +2264,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Danni di un'arma",
     "en": "Weapon damage"
@@ -2234,7 +2281,8 @@
     "test": "test/rules/equipaggiamento/reg040_danni_arma_test.dart"
    },
    "text": {
-    "it": "**Regola.** Dado dell'arma + modificatore usato per colpire. Arma versatile a due mani in mischia → dado tra parentesi. Attacco extra di un'arma leggera o di Doppio fendente → il modificatore non si somma, a meno che sia negativo.\n\n**Esempio.** Spada lunga a due mani, FOR +3 → 1d10 + 3; Pugnale come attacco extra, DES +3 → 1d4; con FOR −1 → 1d4 − 1."
+    "it": "**Regola.** Dado dell'arma + modificatore usato per colpire. Arma versatile a due mani in mischia → dado tra parentesi. Attacco extra di un'arma leggera o di Doppio fendente → il modificatore non si somma, a meno che sia negativo.\n\n**Esempio.** Spada lunga a due mani, FOR +3 → 1d10 + 3; Pugnale come attacco extra, DES +3 → 1d4; con FOR −1 → 1d4 − 1.",
+    "en": "**Rule.** Weapon die + the modifier used for the attack. Versatile weapon used with two hands in melee → the die in parentheses. Extra attack from a Light weapon or from Nick → the modifier isn't added, unless it's negative.\n\n**Example.** Longsword with two hands, STR +3 → 1d10 + 3; Dagger as the extra attack, DEX +3 → 1d4; with STR −1 → 1d4 − 1."
    },
    "links": [
     "WPN008",
@@ -2247,7 +2295,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Arma pesante",
     "en": "Heavy weapon"
@@ -2264,7 +2312,8 @@
     "test": "test/rules/equipaggiamento/reg041_arma_pesante_test.dart"
    },
    "text": {
-    "it": "**Regola.** Svantaggio ai tiri per colpire con un'arma pesante da mischia se la Forza è inferiore a 13, o a distanza se la Destrezza è inferiore a 13 (punteggi).\n\n**Esempio.** Spadone con Forza 12 → svantaggio; con Forza 13 → tiro normale."
+    "it": "**Regola.** Svantaggio ai tiri per colpire con un'arma pesante da mischia se la Forza è inferiore a 13, o a distanza se la Destrezza è inferiore a 13 (punteggi).\n\n**Esempio.** Spadone con Forza 12 → svantaggio; con Forza 13 → tiro normale.",
+    "en": "**Rule.** Disadvantage on attack rolls with a Heavy weapon if your Strength is below 13 for a melee weapon, or your Dexterity is below 13 for a ranged one (scores).\n\n**Example.** Greatsword with Strength 12 → Disadvantage; with Strength 13 → normal roll."
    },
    "links": [
     "WPN029"
@@ -2276,7 +2325,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Gittata di un'arma",
     "en": "Weapon range"
@@ -2293,7 +2342,8 @@
     "test": "test/rules/equipaggiamento/reg042_gittata_test.dart"
    },
    "text": {
-    "it": "**Regola.** Entro la gittata normale → tiro normale; tra normale e lunga → svantaggio; oltre la lunga → non si può attaccare.\n\n**Esempio.** Arco corto 24/96 m: bersaglio a 18 m → normale; a 30 m → svantaggio; a 120 m → no."
+    "it": "**Regola.** Entro la gittata normale → tiro normale; tra normale e lunga → svantaggio; oltre la lunga → non si può attaccare.\n\n**Esempio.** Arco corto 24/96 m: bersaglio a 18 m → normale; a 30 m → svantaggio; a 120 m → no.",
+    "en": "**Rule.** Within normal range → normal roll; between normal and long range → Disadvantage; beyond long range → you can't attack.\n\n**Example.** Shortbow 80/320 feet: target at 60 feet → normal; at 100 feet → Disadvantage; at 400 feet → no."
    },
    "links": [
     "WPN011"
@@ -2305,7 +2355,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Munizioni e recupero",
     "en": "Ammunition and recovery"
@@ -2322,7 +2372,8 @@
     "test": "test/rules/equipaggiamento/reg043_munizioni_test.dart"
    },
    "text": {
-    "it": "**Regola.** Ogni attacco consuma una munizione; senza munizioni non si tira. Dopo un combattimento, spendendo 1 minuto si recupera metà delle munizioni usate (per difetto); le altre sono perse.\n\n**Esempio.** 20 frecce, 7 tiri → 13; dopo 1 minuto se ne recuperano 3 → 16."
+    "it": "**Regola.** Ogni attacco consuma una munizione; senza munizioni non si tira. Dopo un combattimento, spendendo 1 minuto si recupera metà delle munizioni usate (per difetto); le altre sono perse.\n\n**Esempio.** 20 frecce, 7 tiri → 13; dopo 1 minuto se ne recuperano 3 → 16.",
+    "en": "**Rule.** Each attack uses one piece of ammunition; with none left you can't shoot. After a fight, spending 1 minute you recover half the ammunition used (rounded down); the rest is lost.\n\n**Example.** 20 arrows, 7 shots → 13; after 1 minute you recover 3 → 16."
    },
    "links": [
     "OBJ058"
@@ -2334,7 +2385,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Ricarica",
     "en": "Loading"
@@ -2351,7 +2402,8 @@
     "test": "test/rules/equipaggiamento/reg044_ricarica_test.dart"
    },
    "text": {
-    "it": "**Regola.** Con un'arma con la proprietà ricarica si scaglia una sola munizione per azione, azione bonus o reazione, qualunque sia il numero di attacchi.\n\n**Esempio.** Due attacchi con l'azione di Attacco e una Balestra leggera → un solo tiro."
+    "it": "**Regola.** Con un'arma con la proprietà ricarica si scaglia una sola munizione per azione, azione bonus o reazione, qualunque sia il numero di attacchi.\n\n**Esempio.** Due attacchi con l'azione di Attacco e una Balestra leggera → un solo tiro.",
+    "en": "**Rule.** With a Loading weapon you fire only one piece of ammunition per action, Bonus Action or Reaction, however many attacks you have.\n\n**Example.** Two attacks with the Attack action and a Light Crossbow → one shot only."
    },
    "links": [
     "WPN012"
@@ -2363,7 +2415,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 5,
    "name": {
     "it": "Proprietà di padronanza",
     "en": "Weapon mastery properties"
@@ -2380,11 +2432,13 @@
     "test": "test/rules/equipaggiamento/reg045_padronanze_test.dart"
    },
    "text": {
-    "it": "**Regola.** Solo con un privilegio come Padronanza d'armi. Colpo di striscio: se si manca, danni pari al modificatore usato (0 se non è positivo). Rovesciamento: TS Costituzione con CD 8 + modificatore + competenza, se fallito prono. Spinta: fino a 3 m, creature Grandi o più piccole. Lentezza: velocità −3 m, non si somma. Doppio fendente e Graffio: un solo attacco in più per turno.\n\n**Esempio.** Rovesciamento con FOR +3 e competenza +2 → CD 13."
+    "it": "**Regola.** Solo con un privilegio come Padronanza d'armi. Colpo di striscio: se si manca, danni pari al modificatore usato (0 se non è positivo). Rovesciamento: TS Costituzione con CD 8 + modificatore + competenza, se fallito prono. Spinta: fino a 3 m, creature Grandi o più piccole. Lentezza: velocità −3 m, non si somma. Doppio fendente e Graffio: un solo attacco in più per turno.\n\n**Esempio.** Rovesciamento con FOR +3 e competenza +2 → CD 13.",
+    "en": "**Rule.** Only with a feature such as Weapon Mastery. Graze: on a miss, damage equal to the modifier used (0 if not positive). Topple: Constitution saving throw with DC 8 + modifier + Proficiency Bonus, Prone on a failure. Push: up to 10 feet, Large or smaller creatures. Slow: Speed −10 feet, doesn't stack. Cleave and Nick: only one extra attack per turn.\n\n**Example.** Topple with STR +3 and proficiency +2 → DC 13."
    },
    "links": [
     "CND012",
-    "SPL155"
+    "SPL155",
+    "REG003"
    ]
   },
   {
@@ -2393,7 +2447,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Classe Armatura con armatura e scudo",
     "en": "Armor Class with armor and Shield"
@@ -2410,7 +2464,8 @@
     "test": "test/rules/equipaggiamento/reg046_classe_armatura_test.dart"
    },
    "text": {
-    "it": "**Regola.** Senza armatura CA 10 + modificatore di Destrezza. Con un'armatura: CA di base della tabella (+ Destrezza se prevista, massimo +2 per le medie). Lo scudo dà +2 solo con l'addestramento. Una sola armatura e un solo scudo per volta.\n\n**Esempio.** Giaco di maglia con DES +3 e scudo addestrato → 13 + 2 + 2 = 17."
+    "it": "**Regola.** Senza armatura CA 10 + modificatore di Destrezza. Con un'armatura: CA di base della tabella (+ Destrezza se prevista, massimo +2 per le medie). Lo scudo dà +2 solo con l'addestramento. Una sola armatura e un solo scudo per volta.\n\n**Esempio.** Giaco di maglia con DES +3 e scudo addestrato → 13 + 2 + 2 = 17.",
+    "en": "**Rule.** Without armor AC 10 + Dexterity modifier. With armor: the base AC from the table (+ Dexterity where allowed, at most +2 for Medium armor). A Shield gives +2 only with training. One armor and one Shield at a time.\n\n**Example.** Chain Shirt with DEX +3 and a trained Shield → 13 + 2 + 2 = 17."
    },
    "links": [
     "ARM005"
@@ -2422,7 +2477,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Forza richiesta da un'armatura",
     "en": "Armor Strength requirement"
@@ -2439,7 +2494,8 @@
     "test": "test/rules/equipaggiamento/reg047_forza_armatura_test.dart"
    },
    "text": {
-    "it": "**Regola.** Se l'armatura indica un punteggio di Forza, chi ha una Forza inferiore ha la velocità ridotta di 3 m (10 piedi).\n\n**Esempio.** Armatura a piastre (For 15) con Forza 14 → velocità −3 m; con 15 → nessuna riduzione."
+    "it": "**Regola.** Se l'armatura indica un punteggio di Forza, chi ha una Forza inferiore ha la velocità ridotta di 3 m (10 piedi).\n\n**Esempio.** Armatura a piastre (For 15) con Forza 14 → velocità −3 m; con 15 → nessuna riduzione.",
+    "en": "**Rule.** If the armor lists a Strength score, a wearer with lower Strength has their Speed reduced by 10 feet.\n\n**Example.** Plate Armor (Str 15) with Strength 14 → Speed −10 feet; with 15 → no reduction."
    },
    "links": [
     "ARM012"
@@ -2451,7 +2507,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Armatura e Furtività",
     "en": "Armor and Stealth"
@@ -2468,7 +2524,8 @@
     "test": "test/rules/equipaggiamento/reg048_furtivita_armatura_test.dart"
    },
    "text": {
-    "it": "**Regola.** Con un'armatura che indica \"Svantaggio\" nella colonna Furtività si ha svantaggio alle prove di Destrezza (Furtività), anche con l'addestramento.\n\n**Esempio.** Corazza a scaglie → svantaggio; Giaco di maglia → tiro normale."
+    "it": "**Regola.** Con un'armatura che indica \"Svantaggio\" nella colonna Furtività si ha svantaggio alle prove di Destrezza (Furtività), anche con l'addestramento.\n\n**Esempio.** Corazza a scaglie → svantaggio; Giaco di maglia → tiro normale.",
+    "en": "**Rule.** With armor that lists \"Disadvantage\" in the Stealth column you have Disadvantage on Dexterity (Stealth) checks, even with training.\n\n**Example.** Scale Mail → Disadvantage; Chain Shirt → normal roll."
    },
    "links": [
     "ARM005",
@@ -2481,7 +2538,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Armatura senza addestramento",
     "en": "Armor without training"
@@ -2498,7 +2555,8 @@
     "test": "test/rules/equipaggiamento/reg049_addestramento_armature_test.dart"
    },
    "text": {
-    "it": "**Regola.** Con un'armatura leggera, media o pesante senza addestramento: svantaggio a ogni test del d20 con Forza o Destrezza e niente incantesimi. Scudo senza addestramento: nessun bonus alla CA.\n\n**Esempio.** Mago con una Cotta di maglia senza addestramento → svantaggio ad Atletica e ai TS su Destrezza, niente incantesimi."
+    "it": "**Regola.** Con un'armatura leggera, media o pesante senza addestramento: svantaggio a ogni test del d20 con Forza o Destrezza e niente incantesimi. Scudo senza addestramento: nessun bonus alla CA.\n\n**Esempio.** Mago con una Cotta di maglia senza addestramento → svantaggio ad Atletica e ai TS su Destrezza, niente incantesimi.",
+    "en": "**Rule.** Wearing Light, Medium or Heavy armor without training: Disadvantage on every D20 Test that uses Strength or Dexterity, and no spellcasting. Shield without training: no bonus to AC.\n\n**Example.** Wizard in Chain Mail without training → Disadvantage on Athletics and Dexterity saving throws, no spells."
    },
    "links": [
     "ARM010"
@@ -2510,7 +2568,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Indossare e togliere un'armatura",
     "en": "Donning and doffing armor"
@@ -2527,7 +2585,8 @@
     "test": "test/rules/equipaggiamento/reg050_indossare_armature_test.dart"
    },
    "text": {
-    "it": "**Regola.** Leggera: 1 minuto per indossarla o toglierla. Media: 5 minuti per indossarla, 1 per toglierla. Pesante: 10 e 5 minuti. Scudo: azione di Utilizzo.\n\n**Esempio.** Armatura a piastre → 10 minuti per indossarla, 5 per toglierla."
+    "it": "**Regola.** Leggera: 1 minuto per indossarla o toglierla. Media: 5 minuti per indossarla, 1 per toglierla. Pesante: 10 e 5 minuti. Scudo: azione di Utilizzo.\n\n**Esempio.** Armatura a piastre → 10 minuti per indossarla, 5 per toglierla.",
+    "en": "**Rule.** Light: 1 minute to don or doff. Medium: 5 minutes to don, 1 to doff. Heavy: 10 and 5 minutes. Shield: Utilize action.\n\n**Example.** Plate Armor → 10 minutes to don, 5 to doff."
    },
    "links": [
     "ARM012"
@@ -2539,7 +2598,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Prerequisiti di un talento",
     "en": "Feat prerequisites"
@@ -2556,7 +2615,8 @@
     "test": "test/rules/origini/reg051_prerequisiti_talento_test.dart"
    },
    "text": {
-    "it": "**Regola.** Per prendere un talento servono i suoi prerequisiti: livello, punteggio di caratteristica o privilegio, a meno che un privilegio permetta di prenderlo senza. L'app dice cosa manca, il DM decide.\n\n**Esempio.** Lottatore (4º livello, Forza o Destrezza 13): a livello 4 con Destrezza 14 va bene; a livello 3 manca il livello."
+    "it": "**Regola.** Per prendere un talento servono i suoi prerequisiti: livello, punteggio di caratteristica o privilegio, a meno che un privilegio permetta di prenderlo senza. L'app dice cosa manca, il DM decide.\n\n**Esempio.** Lottatore (4º livello, Forza o Destrezza 13): a livello 4 con Destrezza 14 va bene; a livello 3 manca il livello.",
+    "en": "**Rule.** To take a feat you need its prerequisites: level, ability score or feature, unless a feature lets you take it without them. The app says what's missing, the GM decides.\n\n**Example.** Grappler (level 4+, Strength or Dexterity 13+): at level 4 with Dexterity 14 it's fine; at level 3 the level is missing."
    },
    "links": []
   },
@@ -2566,7 +2626,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Talenti ripetibili",
     "en": "Repeatable feats"
@@ -2583,7 +2643,8 @@
     "test": "test/rules/origini/reg052_talenti_ripetibili_test.dart"
    },
    "text": {
-    "it": "**Regola.** Un talento si prende una volta sola, salvo che la sua descrizione dica \"Ripetibile\". Iniziato alla magia si ripete solo scegliendo ogni volta una lista di incantesimi diversa.\n\n**Esempio.** Allerta già preso → no; Abile già preso → sì; Iniziato alla magia già preso per il chierico → sì per il mago, no per il chierico."
+    "it": "**Regola.** Un talento si prende una volta sola, salvo che la sua descrizione dica \"Ripetibile\". Iniziato alla magia si ripete solo scegliendo ogni volta una lista di incantesimi diversa.\n\n**Esempio.** Allerta già preso → no; Abile già preso → sì; Iniziato alla magia già preso per il chierico → sì per il mago, no per il chierico.",
+    "en": "**Rule.** You take a feat only once, unless its description says \"Repeatable\". Magic Initiate repeats only if you choose a different spell list each time.\n\n**Example.** Alert already taken → no; Skilled already taken → yes; Magic Initiate already taken for Cleric → yes for Wizard, no for Cleric."
    },
    "links": [
     "TLN048"
@@ -2595,7 +2656,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Aumento dei punteggi da talento o background",
     "en": "Ability score increase from a feat or background"
@@ -2612,7 +2673,8 @@
     "test": "test/rules/origini/reg053_aumento_caratteristica_test.dart"
    },
    "text": {
-    "it": "**Regola.** L'aumento vale solo per le caratteristiche indicate e in uno dei modi previsti (es. +2 a una o +1 a due). Il punteggio non supera il massimo (20, o 30 per i doni epici): il punto in più si perde.\n\n**Esempio.** Aumento dei punteggi di caratteristica con Forza 19 e +2 a Forza → 20, un punto perso."
+    "it": "**Regola.** L'aumento vale solo per le caratteristiche indicate e in uno dei modi previsti (es. +2 a una o +1 a due). Il punteggio non supera il massimo (20, o 30 per i doni epici): il punto in più si perde.\n\n**Esempio.** Aumento dei punteggi di caratteristica con Forza 19 e +2 a Forza → 20, un punto perso.",
+    "en": "**Rule.** The increase applies only to the listed abilities and in one of the allowed ways (e.g. +2 to one or +1 to two). The score can't exceed the maximum (20, or 30 for Epic Boons): the extra point is lost.\n\n**Example.** Ability Score Improvement with Strength 19 and +2 to Strength → 20, one point lost."
    },
    "links": [
     "TLN009"
@@ -2624,7 +2686,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Aumento dei punteggi del background",
     "en": "Background ability score increase"
@@ -2641,7 +2703,8 @@
     "test": "test/rules/origini/reg054_aumenti_background_test.dart"
    },
    "text": {
-    "it": "**Regola.** Il background elenca tre caratteristiche: se ne aumenta una di 2 e un'altra di 1, oppure tutte e tre di 1. Nessun aumento porta un punteggio oltre 20.\n\n**Esempio.** Accolito (Intelligenza, Saggezza, Carisma) con Saggezza 15 e Carisma 13: +2 Saggezza e +1 Carisma → 17 e 14. +2 a Forza non è ammesso."
+    "it": "**Regola.** Il background elenca tre caratteristiche: se ne aumenta una di 2 e un'altra di 1, oppure tutte e tre di 1. Nessun aumento porta un punteggio oltre 20.\n\n**Esempio.** Accolito (Intelligenza, Saggezza, Carisma) con Saggezza 15 e Carisma 13: +2 Saggezza e +1 Carisma → 17 e 14. +2 a Forza non è ammesso.",
+    "en": "**Rule.** The background lists three abilities: increase one by 2 and another by 1, or all three by 1. No increase can raise a score above 20.\n\n**Example.** Acolyte (Intelligence, Wisdom, Charisma) with Wisdom 15 and Charisma 13: +2 Wisdom and +1 Charisma → 17 and 14. +2 to Strength isn't allowed."
    },
    "links": []
   },
@@ -2651,7 +2714,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 5,
    "name": {
     "it": "Equipaggiamento del background",
     "en": "Background equipment"
@@ -2668,14 +2731,16 @@
     "test": "test/rules/origini/reg055_equipaggiamento_background_test.dart"
    },
    "text": {
-    "it": "**Regola.** Ogni background offre una scelta tra il suo equipaggiamento (A) e 50 mo (B). In A alcune voci sono a scelta (es. il simbolo sacro) o \"lo stesso scelto sopra\" (il gioco del Soldato).\n\n**Esempio.** Soldato, A con i dadi come strumento → lancia, arco corto, 20 frecce, dadi, borsa del guaritore, faretra, abiti da viaggiatore e 14 mo; B → 50 mo."
+    "it": "**Regola.** Ogni background offre una scelta tra il suo equipaggiamento (A) e 50 mo (B). In A alcune voci sono a scelta (es. il simbolo sacro) o \"lo stesso scelto sopra\" (il gioco del Soldato).\n\n**Esempio.** Soldato, A con i dadi come strumento → lancia, arco corto, 20 frecce, dadi, borsa del guaritore, faretra, abiti da viaggiatore e 14 mo; B → 50 mo.",
+    "en": "**Rule.** Each background offers a choice between its equipment (A) and 50 GP (B). In A some items are a choice (e.g. the Holy Symbol) or \"the same one chosen above\" (the Soldier's Gaming Set).\n\n**Example.** Soldier, A with dice as the gaming set → Spear, Shortbow, 20 Arrows, dice, Healer's Kit, Quiver, Traveler's Clothes and 14 GP; B → 50 GP."
    },
    "links": [
     "OBJ001",
     "OBJ012",
     "OBJ036",
     "OBJ058",
-    "WPN011"
+    "WPN011",
+    "WPN005"
    ]
   },
   {
@@ -2684,7 +2749,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 5,
    "name": {
     "it": "Modificatore di attacco con incantesimo",
     "en": "Spell attack modifier"
@@ -2701,10 +2766,12 @@
     "test": "test/rules/incantesimi/reg056_attacco_incantesimo_test.dart"
    },
    "text": {
-    "it": "**Regola.** Quando un incantesimo richiede un tiro per colpire, al d20 si somma il modificatore della caratteristica da incantatore più il bonus di competenza.\n\n**Esempio.** Carisma +4 e competenza +3 → +7 al tiro per colpire."
+    "it": "**Regola.** Quando un incantesimo richiede un tiro per colpire, al d20 si somma il modificatore della caratteristica da incantatore più il bonus di competenza.\n\n**Esempio.** Carisma +4 e competenza +3 → +7 al tiro per colpire.",
+    "en": "**Rule.** When a spell calls for an attack roll, you add your spellcasting ability modifier and your Proficiency Bonus to the d20.\n\n**Example.** Charisma +4 and proficiency +3 → +7 to hit."
    },
    "links": [
-    "REG003"
+    "REG003",
+    "REG002"
    ]
   },
   {
@@ -2713,7 +2780,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 5,
    "name": {
     "it": "CD del tiro salvezza degli incantesimi",
     "en": "Spell save DC"
@@ -2730,10 +2797,12 @@
     "test": "test/rules/incantesimi/reg057_cd_tiro_salvezza_test.dart"
    },
    "text": {
-    "it": "**Regola.** La CD dei tiri salvezza contro i propri incantesimi è 8 più il modificatore della caratteristica da incantatore più il bonus di competenza.\n\n**Esempio.** Carisma +4 e competenza +3 → CD 15."
+    "it": "**Regola.** La CD dei tiri salvezza contro i propri incantesimi è 8 più il modificatore della caratteristica da incantatore più il bonus di competenza.\n\n**Esempio.** Carisma +4 e competenza +3 → CD 15.",
+    "en": "**Rule.** The DC of saving throws against your spells is 8 + your spellcasting ability modifier + your Proficiency Bonus.\n\n**Example.** Charisma +4 and proficiency +3 → DC 15."
    },
    "links": [
-    "REG003"
+    "REG003",
+    "REG002"
    ]
   },
   {
@@ -2742,7 +2811,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Concentrazione dopo aver subito danni",
     "en": "Concentration after taking damage"
@@ -2759,7 +2828,8 @@
     "test": "test/rules/incantesimi/reg058_concentrazione_test.dart"
    },
    "text": {
-    "it": "**Regola.** Chi si concentra su un incantesimo e subisce danni fa un tiro salvezza su Costituzione. La CD è 10 o metà dei danni (per difetto), il numero più alto, ma mai oltre 30.\n\n**Esempio.** 25 danni → CD 12; 5 danni → CD 10; 100 danni → CD 30."
+    "it": "**Regola.** Chi si concentra su un incantesimo e subisce danni fa un tiro salvezza su Costituzione. La CD è 10 o metà dei danni (per difetto), il numero più alto, ma mai oltre 30.\n\n**Esempio.** 25 danni → CD 12; 5 danni → CD 10; 100 danni → CD 30.",
+    "en": "**Rule.** If you're concentrating on a spell and take damage, you make a Constitution saving throw. The DC is 10 or half the damage (rounded down), whichever is higher, up to a maximum of 30.\n\n**Example.** 25 damage → DC 12; 5 damage → DC 10; 100 damage → DC 30."
    },
    "links": []
   },
@@ -2769,7 +2839,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Trucchetti che crescono con il livello",
     "en": "Cantrips that improve with level"
@@ -2786,7 +2856,8 @@
     "test": "test/rules/incantesimi/reg059_trucchetti_test.dart"
    },
    "text": {
-    "it": "**Regola.** Un trucchetto che aumenta di potenza lo fa ai livelli 5, 11 e 17 del personaggio (livello totale, anche in multiclasse), salvo che l'incantesimo dica altro. Di quanto aumenta lo dice l'incantesimo.\n\n**Esempio.** Dardo di fuoco al 5º livello: 2d10 invece di 1d10."
+    "it": "**Regola.** Un trucchetto che aumenta di potenza lo fa ai livelli 5, 11 e 17 del personaggio (livello totale, anche in multiclasse), salvo che l'incantesimo dica altro. Di quanto aumenta lo dice l'incantesimo.\n\n**Esempio.** Dardo di fuoco al 5º livello: 2d10 invece di 1d10.",
+    "en": "**Rule.** A cantrip that grows in power does so at character levels 5, 11 and 17 (total level, also when multiclassing), unless the spell says otherwise. The spell says by how much.\n\n**Example.** Fire Bolt at level 5: 2d10 instead of 1d10."
    },
    "links": [
     "CAN005",
@@ -2799,7 +2870,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 5,
    "name": {
     "it": "Taglia, velocità e scurovisione della specie",
     "en": "Species size, Speed and Darkvision"
@@ -2816,10 +2887,11 @@
     "test": "test/rules/specie/reg060_taglia_velocita_test.dart"
    },
    "text": {
-    "it": "La specie stabilisce taglia e velocità; con due taglie (Umano, Tiefling) si sceglie Piccola o Media. Una scelta interna può cambiare i numeri: Elfo dei boschi 35 piedi, Drow scurovisione 120 piedi. Forma Grande: +10 piedi finché dura."
+    "it": "La specie stabilisce taglia e velocità; con due taglie (Umano, Tiefling) si sceglie Piccola o Media. Una scelta interna può cambiare i numeri: Elfo dei boschi 35 piedi, Drow scurovisione 120 piedi. Forma Grande: +10 piedi finché dura.",
+    "en": "**Rule.** The species sets size and Speed; with two sizes (Human, Tiefling) you choose Small or Medium. A choice within the species can change the numbers: Wood Elf 35 feet, Drow Darkvision 120 feet. Large Form: +10 feet while it lasts."
    },
    "links": [
-    "SPL115"
+    "REG108"
    ]
   },
   {
@@ -2828,7 +2900,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Tratti e incantesimi della specie per livello",
     "en": "Species traits and spells by level"
@@ -2845,7 +2917,8 @@
     "test": "test/rules/specie/reg061_tratti_per_livello_test.dart"
    },
    "text": {
-    "it": "Tutti i tratti della specie; alcuni arrivano a un livello del personaggio (Volo draconico e Forma Grande al 5º). Lignaggi e retaggi: beneficio di 1º livello subito, un incantesimo al 3º e uno al 5º, sempre preparati."
+    "it": "Tutti i tratti della specie; alcuni arrivano a un livello del personaggio (Volo draconico e Forma Grande al 5º). Lignaggi e retaggi: beneficio di 1º livello subito, un incantesimo al 3º e uno al 5º, sempre preparati.",
+    "en": "**Rule.** All the species' traits; some arrive at a character level (Draconic Flight and Large Form at level 5). Lineages and legacies: the level 1 benefit right away, one spell at level 3 and one at level 5, always prepared."
    },
    "links": []
   },
@@ -2855,7 +2928,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Usi dei tratti della specie e recupero",
     "en": "Species trait uses and recovery"
@@ -2872,7 +2945,8 @@
     "test": "test/rules/specie/reg062_usi_tratti_test.dart"
    },
    "text": {
-    "it": "Usi pari al bonus di competenza o una volta; tornano con il riposo lungo, o anche con il breve se il tratto lo dice. Incantesimi di lignaggio dal 3º livello: uno ciascuno senza slot per riposo lungo; trucchetti senza limite."
+    "it": "Usi pari al bonus di competenza o una volta; tornano con il riposo lungo, o anche con il breve se il tratto lo dice. Incantesimi di lignaggio dal 3º livello: uno ciascuno senza slot per riposo lungo; trucchetti senza limite.",
+    "en": "**Rule.** Uses equal to your Proficiency Bonus or once; they come back on a Long Rest, or also on a Short Rest if the trait says so. Lineage spells from level 3: each once without a spell slot per Long Rest; cantrips without limit."
    },
    "links": [
     "REG003",
@@ -2885,7 +2959,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Soffio del dragonide",
     "en": "Dragonborn Breath Weapon"
@@ -2902,7 +2976,8 @@
     "test": "test/rules/specie/reg063_soffio_test.dart"
    },
    "text": {
-    "it": "Tiro salvezza su Destrezza, CD 8 + modificatore di Costituzione + bonus di competenza; 1d10 danni del tipo della discendenza (metà se riesce), 2d10 al 5º, 3d10 all'11º, 4d10 al 17º livello. Resistenza allo stesso tipo."
+    "it": "Tiro salvezza su Destrezza, CD 8 + modificatore di Costituzione + bonus di competenza; 1d10 danni del tipo della discendenza (metà se riesce), 2d10 al 5º, 3d10 all'11º, 4d10 al 17º livello. Resistenza allo stesso tipo.",
+    "en": "**Rule.** Dexterity saving throw, DC 8 + Constitution modifier + Proficiency Bonus; 1d10 damage of the ancestry's type (half on a success), 2d10 at level 5, 3d10 at level 11, 4d10 at level 17. Resistance to the same type."
    },
    "links": [
     "REG003"
@@ -2914,7 +2989,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Robustezza nanica",
     "en": "Dwarven Toughness"
@@ -2931,7 +3006,8 @@
     "test": "test/rules/specie/reg064_robustezza_nanica_test.dart"
    },
    "text": {
-    "it": "I punti ferita massimi del Nano aumentano di 1 per ogni livello del personaggio."
+    "it": "I punti ferita massimi del Nano aumentano di 1 per ogni livello del personaggio.",
+    "en": "**Rule.** A Dwarf's Hit Point maximum increases by 1 for every character level."
    },
    "links": []
   },
@@ -2941,7 +3017,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Punti ferita al 1° livello e a ogni livello",
     "en": "Hit Points at Level 1 and per Level"
@@ -2958,7 +3034,8 @@
     "test": "test/rules/punti_ferita/reg065_punti_ferita_livello_test.dart"
    },
    "text": {
-    "it": "Al 1° livello i punti ferita massimi sono il valore massimo del Dado Vita della classe più il modificatore di Costituzione. A ogni livello successivo si tira il Dado Vita (oppure si usa il valore fisso: metà del dado più 1) e si aggiunge il modificatore di Costituzione, con un minimo di 1."
+    "it": "Al 1° livello i punti ferita massimi sono il valore massimo del Dado Vita della classe più il modificatore di Costituzione. A ogni livello successivo si tira il Dado Vita (oppure si usa il valore fisso: metà del dado più 1) e si aggiunge il modificatore di Costituzione, con un minimo di 1.",
+    "en": "**Rule.** At level 1 the Hit Point maximum is the highest number on the class's Hit Point Die plus the Constitution modifier. At each later level you roll the Hit Point Die (or use the fixed value: half the die plus 1) and add the Constitution modifier, minimum 1."
    },
    "links": []
   },
@@ -2968,7 +3045,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Privilegi e colonne della classe a un livello",
     "en": "Class Features and Columns per Level"
@@ -2985,7 +3062,8 @@
     "test": "test/rules/classi/reg066_privilegi_livello_test.dart"
    },
    "text": {
-    "it": "A ogni livello di classe si ottengono i privilegi indicati nella tabella della classe per quel livello; i valori delle altre colonne (Ire, Dado bardico, Attacco furtivo…) sono quelli della riga di quel livello."
+    "it": "A ogni livello di classe si ottengono i privilegi indicati nella tabella della classe per quel livello; i valori delle altre colonne (Ire, Dado bardico, Attacco furtivo…) sono quelli della riga di quel livello.",
+    "en": "**Rule.** At each class level you gain the features listed in the class table for that level; the values in the other columns (Rages, Bardic Die, Sneak Attack…) are those in that level's row."
    },
    "links": []
   },
@@ -2995,7 +3073,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Trucchetti, incantesimi preparati e slot della classe",
     "en": "Class Cantrips, Prepared Spells and Spell Slots"
@@ -3012,7 +3090,8 @@
     "test": "test/rules/classi/reg067_incantesimi_classe_test.dart"
    },
    "text": {
-    "it": "La tabella della classe dice, per ogni livello, quanti trucchetti si conoscono, quanti incantesimi si preparano e quanti slot ci sono per livello di incantesimo. Gli incantatori completi arrivano al 9° livello di incantesimo, quelli a metà (Paladino, Ranger) al 5°; la Magia del patto del Warlock ha pochi slot, tutti dello stesso livello."
+    "it": "La tabella della classe dice, per ogni livello, quanti trucchetti si conoscono, quanti incantesimi si preparano e quanti slot ci sono per livello di incantesimo. Gli incantatori completi arrivano al 9° livello di incantesimo, quelli a metà (Paladino, Ranger) al 5°; la Magia del patto del Warlock ha pochi slot, tutti dello stesso livello.",
+    "en": "**Rule.** The class table says, for each level, how many cantrips you know, how many spells you prepare and how many spell slots you have per spell level. Full casters reach level 9 spells, half casters (Paladin, Ranger) level 5; the Warlock's Pact Magic has few slots, all of the same level."
    },
    "links": []
   },
@@ -4163,7 +4242,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 3,
+   "version": 4,
    "name": {
     "it": "Passo di viaggio e ordine di marcia",
     "en": "Travel Pace and Marching Order"
@@ -4184,8 +4263,7 @@
     "en": "**Rule.** Fast: 400 feet per minute, 4 miles per hour, 30 miles per day; Disadvantage on Wisdom (Perception or Survival) and Dexterity (Stealth). Normal: 300 feet, 3 miles, 24 miles; Disadvantage on Dexterity (Stealth). Slow: 200 feet, 2 miles, 18 miles; Advantage on Wisdom (Perception or Survival). On mounts the group moves twice as far for 1 hour, then the mounts need a rest. Terrain sets the maximum pace; a good road raises it one step; if anyone's Speed is halved or worse, the group goes Slow. Beyond 8 hours a day: at the end of each extra hour, a Constitution saving throw with DC 10 + 1 per hour past 8, or 1 Exhaustion level. Long special movement (such as flying): miles per hour = Speed ÷ 10. The group sets and records its marching order: it shows who meets traps and enemies first.\n\n**Example.** Ninth hour of travel → DC 11 saving throw."
    },
    "links": [
-    "CND007",
-    "REG016"
+    "CND007"
    ]
   },
   {
@@ -5142,7 +5220,7 @@
    "type": "rule",
    "source": "srd52",
    "status": "approvata",
-   "version": 2,
+   "version": 3,
    "name": {
     "it": "Effetti ambientali",
     "en": "Environmental Effects"
@@ -5164,8 +5242,8 @@
    },
    "links": [
     "CND012",
-    "REG016",
-    "REG097"
+    "REG097",
+    "CND007"
    ]
   },
   {

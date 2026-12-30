@@ -9,6 +9,7 @@
 // Talenti (24/12/2026): la categoria del talento ("Talento Origini") al posto del livello.
 // Sottoclassi (28/12/2026): "Sottoclasse · Warlock", la classe al posto della scuola.
 // Mostri (29/12/2026): il tipo ("Bestia") al posto del livello, "GS 1/4" al posto della scuola.
+// Fuori dall'SRD (30/12/2026): outsideSrd vale solo per la fonte privata; lo dice anche la frase.
 import 'package:flutter/widgets.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../l10n/app_localizations.dart';
@@ -20,7 +21,7 @@ import '../../domain/monster.dart';
 import '../item_facts.dart';
 
 class EntryLabels {
-  EntryLabels._(this._l10n, this.name, this.levelShort, this.levelLong, this.school, this.components);
+  EntryLabels._(this._l10n, this.name, this.levelShort, this.levelLong, this.school, this.components, this.outsideSrd);
 
   factory EntryLabels.of(BuildContext context, CompendiumEntry e) {
     final l10n = context.l10n;
@@ -59,6 +60,7 @@ class EntryLabels {
       !spell ? kind : (level == 0 ? l10n.compCantrip : '${l10n.compLevel} $level'),
       detail,
       ((d['components'] as List?) ?? const []).map((c) => '$c'.toUpperCase()).join(', '),
+      e.source == EntrySource.privato,
     );
   }
 
@@ -69,6 +71,9 @@ class EntryLabels {
   final String school;
   final String components;
 
+  /// Voce del pacchetto privato: segno "Fuori dall'SRD" (AtlasNewBadge.outsideSrd).
+  final bool outsideSrd;
+
   /// Riga sotto il nome nell'elenco: "Liv. 3 · Invocazione".
   String get subtitle => school.isEmpty ? levelShort : '$levelShort · $school';
 
@@ -77,6 +82,7 @@ class EntryLabels {
     name,
     levelLong,
     if (school.isNotEmpty) school,
+    if (outsideSrd) _l10n.compOutsideSrd,
     if (favorite) _l10n.compFavoriteOn,
     if (isNew) _l10n.compNew,
   ].join(', ');
