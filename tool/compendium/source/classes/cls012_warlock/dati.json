@@ -560,6 +560,11 @@
       "name": {
        "it": "Patto della catena",
        "en": "Pact of the Chain"
+      },
+      "grants": {
+       "spells": [
+        "SPL062"
+       ]
       }
      },
      {
@@ -567,6 +572,16 @@
       "name": {
        "it": "Patto del tomo",
        "en": "Pact of the Tome"
+      },
+      "grants": {
+       "cantrips": {
+        "count": 3
+       },
+       "spellPicks": {
+        "count": 2,
+        "level": 1,
+        "ritual": true
+       }
       }
      },
      {
@@ -672,7 +687,25 @@
     "spellLevel": 9,
     "options": []
    }
-  ]
+  ],
+  "standardArray": {
+   "AST001": 8,
+   "AST002": 14,
+   "AST003": 13,
+   "AST004": 12,
+   "AST005": 10,
+   "AST006": 15
+  },
+  "recommended": {
+   "cantrips": [
+    "CAN006",
+    "CAN020"
+   ],
+   "prepared": [
+    "SPL011",
+    "SPL059"
+   ]
+  }
  },
  "links": [
   "AST006",

@@ -4731,9 +4731,12 @@ class AppLocalizationsEn extends AppLocalizations {
         'background': 'Choose what they did before adventuring.',
         'specie': 'Choose your species.',
         'lingue': 'You know Common and two more languages of your choice.',
-        'caratteristiche': 'Assign the standard array numbers to the six abilities.',
+        'caratteristiche': 'Assign the numbers to the six abilities.',
         'equipaggiamento': 'Choose your starting equipment.',
         'incantesimi': 'Choose your cantrips and spells.',
+        'aspetto': 'What does your character look like? All optional: fill it in whenever you like.',
+        'dettagli': 'Only the name is needed. The rest is optional: fill it in whenever you like.',
+        'riepilogo': 'Check everything before confirming.',
         'other': '',
       },
     );
@@ -4749,7 +4752,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creationStepComing => 'Appearance, Details and Summary (which saves the character) come later.';
 
   @override
-  String get creationDraftNote => 'Draft saved only on this device: it\'s lost if you clear the browser or app data.';
+  String get creationDraftNote => 'Draft saved automatically, only on this device: it is lost if you clear the browser or app data.';
 
   @override
   String get creationBack => 'Back';
@@ -4769,11 +4772,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String creationCount(int n, int of) {
     return '$n of $of';
-  }
-
-  @override
-  String creationPrimary(String name) {
-    return '$name';
   }
 
   @override
@@ -4812,12 +4810,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creationIncreaseThree => '+1, +1, +1';
 
   @override
-  String get creationIncreasePlusTwo => '+2 to:';
-
-  @override
-  String get creationIncreasePlusOne => '+1 to:';
-
-  @override
   String creationSpeed(String value) {
     return 'Speed $value';
   }
@@ -4841,11 +4833,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String creationStandardHint(String values) {
-    return 'Tap an ability to give it a standard array number: $values. In a campaign the DM chooses the method for the scores.';
+    return 'Standard array: $values. Tap a card to pick its number, or press and drag. In a campaign the GM chooses the method for ability scores.';
   }
 
   @override
-  String get creationStarHint => 'The star marks the most important abilities for your class.';
+  String get creationStarHint => 'The star marks the most important ability for your class.';
 
   @override
   String creationModifier(String value) {
@@ -4867,11 +4859,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creationEquipmentBackground => 'Background equipment';
 
   @override
-  String creationEquipmentOption(String letter) {
-    return 'Option $letter';
-  }
-
-  @override
   String creationEquipmentGp(int gp) {
     return '$gp GP';
   }
@@ -4883,9 +4870,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creationEquipmentSameTool => 'the tool chosen before';
 
   @override
-  String creationEquipmentChoose(String what) {
-    return 'To choose in option $what';
-  }
+  String get creationEquipmentChoose => 'To choose';
 
   @override
   String get creationEquipmentNote => 'Coins can be spent right away on other equipment, together with the DM. Items go into the inventory when you save the character in the Summary.';
@@ -4916,7 +4901,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get creationSpellHint => 'Tap a spell to choose or remove it: its short card appears in the panel.';
+  String get creationSpellHint => 'Tap a spell to choose or remove it: its short card appears right below.';
 
   @override
   String get faqQ68 => 'What is \"Guide me\" and where is the character I\'m creating?';
@@ -5591,4 +5576,196 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA79 => 'Open Settings > Developer > Group list (or ask whoever manages it) and tap \"Check now\": the card tells how the last check went and why, for example no connection or account not on the list. Entries outside the SRD have the \"Not in the SRD\" label.';
+
+  @override
+  String get creationStepDone => 'complete';
+
+  @override
+  String get creationStepProblem => 'something to fix';
+
+  @override
+  String get creationGo => 'Go';
+
+  @override
+  String get creationAnd => ' and ';
+
+  @override
+  String creationMoreAbout(String name) {
+    return 'Learn more: $name';
+  }
+
+  @override
+  String creationFrom(String source) {
+    String _temp0 = intl.Intl.selectLogic(
+      source,
+      {
+        'classe': 'from your class',
+        'background': 'from your background',
+        'specie': 'from your species',
+        'talento': 'from a feat',
+        'privilegio': 'from a class feature',
+        'lingue': 'from the Languages step',
+        'tutti': 'everyone knows it',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationChoiceWhat(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'skill': 'skills',
+        'tool': 'tool',
+        'skillOrTool': 'skills or tools',
+        'language': 'language',
+        'expertise': 'skills with Expertise',
+        'spellList': 'spell list',
+        'ability': 'spellcasting ability',
+        'cantrip': 'cantrips',
+        'spell': 'level 1 spells',
+        'other': 'choice',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationChoiceTitle(String name, String what) {
+    return '$name: $what';
+  }
+
+  @override
+  String get creationClassTools => 'Class tools';
+
+  @override
+  String get creationSpeciesFeat => 'Species Origin feat';
+
+  @override
+  String creationProblemTwice(String name, String from) {
+    return 'You already have $name $from';
+  }
+
+  @override
+  String creationProblemGone(String name) {
+    return '$name is no longer allowed';
+  }
+
+  @override
+  String creationProblemFix(String choice, String step) {
+    return 'Pick something else in \"$choice\" ($step step).';
+  }
+
+  @override
+  String creationFixedTwice(String name, String a, String b) {
+    return 'You get $name twice: $a and $b';
+  }
+
+  @override
+  String get creationFixedTwiceHint => 'The public 2024 rules don\'t say how to replace it. You can go on: if you swap it at the table, the GM decides.';
+
+  @override
+  String creationSuits(String cls, String list) {
+    return 'Good for a $cls: it raises $list';
+  }
+
+  @override
+  String creationTheAbility(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'AST001': 'Strength',
+        'AST002': 'Dexterity',
+        'AST003': 'Constitution',
+        'AST004': 'Intelligence',
+        'AST005': 'Wisdom',
+        'AST006': 'Charisma',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationIncreaseTap => 'Tap the +2 one first, then the +1 one.';
+
+  @override
+  String get creationLanguagesRoll => 'Want to leave it to fate? You can roll a d12 on the Standard Languages table.';
+
+  @override
+  String get creationLanguagesRollButton => 'Roll a d12';
+
+  @override
+  String creationRolledLanguage(int n, String name) {
+    return 'You rolled $n: $name.';
+  }
+
+  @override
+  String creationRolledAgain(int n, String name) {
+    return 'You rolled $n: $name, which you already have. Roll again.';
+  }
+
+  @override
+  String get creationStarLabel => 'important for your class';
+
+  @override
+  String get creationEquipmentPack => 'Pack';
+
+  @override
+  String creationEquipmentPackN(String letter) {
+    return 'Pack $letter';
+  }
+
+  @override
+  String get creationEquipmentGold => 'Gold coins';
+
+  @override
+  String creationEquipmentItems(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationEquipmentContent => 'Pack contents';
+
+  @override
+  String creationRecommended(String list) {
+    return 'Recommended to start: $list';
+  }
+
+  @override
+  String get creationSearchSpell => 'Search by name';
+
+  @override
+  String get creationSearchClear => 'Clear the search';
+
+  @override
+  String get creationSearchNone => 'No spell with this name or in this school.';
+
+  @override
+  String get creationAllSchools => 'All schools';
+
+  @override
+  String creationRemove(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get creationOtherSources => 'From other sources, always ready';
+
+  @override
+  String get creationOtherSourcesHint => 'They don\'t count toward your class\'s numbers.';
+
+  @override
+  String get creationSpellHelpTitle => 'Book, prepared or known?';
+
+  @override
+  String get creationSpellHelpButton => 'What does it mean?';
 }

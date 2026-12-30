@@ -6,7 +6,7 @@
 // e REG051-055 → 134 regole; dal 24/12/2026 (v0.92.1) 9 specie e REG056-064 → 143 regole; dal 26/12/2026 (v0.98) 12 classi, 12 sottoclassi e REG065-067 →
 // 24 classi e 146 regole; dal 28/12/2026, mockup: Classi = solo le 12 classi, le sottoclassi
 // dentro la loro classe; dal 29/12/2026, v0.111, 63 regole REG071-140 → 209; glossario 152; v0.113: 34 voci
-// dell'equipaggiamento → 216 oggetti, REG142-144 → 212 regole), "In arrivo" solo
+// dell'equipaggiamento → 216 oggetti, REG142-144 → 212 regole; v0.122: REG145-147 → 215 regole), "In arrivo" solo
 // dove la categoria è davvero vuota; le voci private approvate (membri del gruppo)
 // si sommano, le bozze no. Se fallisce dopo aver cambiato le sorgenti: aggiornare
 // i numeri qui sotto.

@@ -4739,9 +4739,12 @@ class AppLocalizationsIt extends AppLocalizations {
         'background': 'Scegli cosa faceva prima dell\'avventura.',
         'specie': 'Scegli la tua specie.',
         'lingue': 'Conosci il Comune e altre due lingue a scelta.',
-        'caratteristiche': 'Assegna i numeri della serie standard alle sei caratteristiche.',
+        'caratteristiche': 'Assegna i numeri alle sei caratteristiche.',
         'equipaggiamento': 'Scegli il tuo equipaggiamento iniziale.',
         'incantesimi': 'Scegli i trucchetti e gli incantesimi.',
+        'aspetto': 'Com\'è il tuo personaggio? Tutto facoltativo: puoi completarlo quando vuoi.',
+        'dettagli': 'Serve solo il nome. Il resto è facoltativo: puoi completarlo quando vuoi.',
+        'riepilogo': 'Controlla tutto prima di confermare.',
         'other': '',
       },
     );
@@ -4757,7 +4760,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get creationStepComing => 'Aspetto, Dettagli e Riepilogo (con il salvataggio del personaggio) arrivano dopo.';
 
   @override
-  String get creationDraftNote => 'Bozza salvata solo su questo dispositivo: si perde cancellando i dati del browser o dell\'app.';
+  String get creationDraftNote => 'Bozza salvata automaticamente, solo su questo dispositivo: si perde cancellando i dati del browser o dell\'app.';
 
   @override
   String get creationBack => 'Indietro';
@@ -4777,11 +4780,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String creationCount(int n, int of) {
     return '$n di $of';
-  }
-
-  @override
-  String creationPrimary(String name) {
-    return '$name';
   }
 
   @override
@@ -4820,12 +4818,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get creationIncreaseThree => '+1, +1, +1';
 
   @override
-  String get creationIncreasePlusTwo => '+2 a:';
-
-  @override
-  String get creationIncreasePlusOne => '+1 a:';
-
-  @override
   String creationSpeed(String value) {
     return 'Velocità $value';
   }
@@ -4849,11 +4841,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String creationStandardHint(String values) {
-    return 'Tocca una caratteristica per darle un numero della serie standard: $values. In campagna il metodo per i punteggi lo sceglie il DM.';
+    return 'Serie standard: $values. Tocca una carta per scegliere il numero, oppure tieni premuto e trascina. In campagna il metodo per i punteggi lo sceglie il DM.';
   }
 
   @override
-  String get creationStarHint => 'La stella indica le caratteristiche più importanti per la tua classe.';
+  String get creationStarHint => 'La stella indica la caratteristica più importante per la tua classe.';
 
   @override
   String creationModifier(String value) {
@@ -4875,11 +4867,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get creationEquipmentBackground => 'Equipaggiamento del background';
 
   @override
-  String creationEquipmentOption(String letter) {
-    return 'Opzione $letter';
-  }
-
-  @override
   String creationEquipmentGp(int gp) {
     return '$gp mo';
   }
@@ -4891,9 +4878,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get creationEquipmentSameTool => 'lo strumento scelto prima';
 
   @override
-  String creationEquipmentChoose(String what) {
-    return 'Da scegliere nell\'opzione $what';
-  }
+  String get creationEquipmentChoose => 'Da scegliere';
 
   @override
   String get creationEquipmentNote => 'Le monete si possono spendere subito in altro equipaggiamento, d\'accordo con il DM. Gli oggetti entrano nell\'inventario quando salvi il personaggio nel Riepilogo.';
@@ -4916,7 +4901,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get creationPreparedFromBook => 'Gli incantesimi preparati si scelgono fra quelli del libro.';
 
   @override
-  String get creationNoSpells => 'La tua classe non lancia incantesimi al 1° livello: puoi andare avanti.';
+  String get creationNoSpells => 'La tua classe non lancia incantesimi al 1º livello: puoi andare avanti.';
 
   @override
   String creationSpellsShort(int count, int needed) {
@@ -4924,7 +4909,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get creationSpellHint => 'Tocca un incantesimo per sceglierlo o toglierlo: la sua scheda breve compare nel riquadro.';
+  String get creationSpellHint => 'Tocca un incantesimo per sceglierlo o toglierlo: la sua scheda breve compare lì sotto.';
 
   @override
   String get faqQ68 => 'Cos\'è \"Ti guido io\" e dove trovo il personaggio che sto creando?';
@@ -5599,4 +5584,196 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA79 => 'Apri Impostazioni > Sviluppatore > Lista del gruppo (o chiedi a chi la gestisce) e tocca \"Controlla ora\": la scheda dice com\'è andato l\'ultimo controllo e perché, per esempio niente connessione o account non nella lista. Le voci fuori dall\'SRD hanno l\'etichetta \"Fuori dall\'SRD\".';
+
+  @override
+  String get creationStepDone => 'completo';
+
+  @override
+  String get creationStepProblem => 'qualcosa da sistemare';
+
+  @override
+  String get creationGo => 'Vai';
+
+  @override
+  String get creationAnd => ' e ';
+
+  @override
+  String creationMoreAbout(String name) {
+    return 'Scopri di più: $name';
+  }
+
+  @override
+  String creationFrom(String source) {
+    String _temp0 = intl.Intl.selectLogic(
+      source,
+      {
+        'classe': 'dalla classe',
+        'background': 'dal background',
+        'specie': 'dalla specie',
+        'talento': 'da un talento',
+        'privilegio': 'da un privilegio della classe',
+        'lingue': 'dal passo Lingue',
+        'tutti': 'la conoscono tutti',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationChoiceWhat(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'skill': 'abilità',
+        'tool': 'strumento',
+        'skillOrTool': 'abilità o strumenti',
+        'language': 'lingua',
+        'expertise': 'abilità con Maestria',
+        'spellList': 'lista di incantesimi',
+        'ability': 'caratteristica per lanciare',
+        'cantrip': 'trucchetti',
+        'spell': 'incantesimi di 1º livello',
+        'other': 'scelta',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creationChoiceTitle(String name, String what) {
+    return '$name: $what';
+  }
+
+  @override
+  String get creationClassTools => 'Strumenti della classe';
+
+  @override
+  String get creationSpeciesFeat => 'Talento Origini della specie';
+
+  @override
+  String creationProblemTwice(String name, String from) {
+    return '$name arriva già $from';
+  }
+
+  @override
+  String creationProblemGone(String name) {
+    return '$name non è più ammessa';
+  }
+
+  @override
+  String creationProblemFix(String choice, String step) {
+    return 'Scegli un\'altra voce in \"$choice\" (passo $step).';
+  }
+
+  @override
+  String creationFixedTwice(String name, String a, String b) {
+    return '$name arriva due volte: $a e $b';
+  }
+
+  @override
+  String get creationFixedTwiceHint => 'Le regole 2024 pubbliche non dicono come sostituirla. Puoi andare avanti: se al tavolo la cambiate, decide il DM.';
+
+  @override
+  String creationSuits(String cls, String list) {
+    return 'Adatto a un $cls: alza $list';
+  }
+
+  @override
+  String creationTheAbility(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'AST001': 'la Forza',
+        'AST002': 'la Destrezza',
+        'AST003': 'la Costituzione',
+        'AST004': 'l\'Intelligenza',
+        'AST005': 'la Saggezza',
+        'AST006': 'il Carisma',
+        'other': '$code',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationIncreaseTap => 'Tocca prima quella da +2, poi quella da +1.';
+
+  @override
+  String get creationLanguagesRoll => 'Vuoi affidarti alla sorte? Puoi tirare un d12 sulla tabella delle lingue standard.';
+
+  @override
+  String get creationLanguagesRollButton => 'Tira un d12';
+
+  @override
+  String creationRolledLanguage(int n, String name) {
+    return 'È uscito $n: $name.';
+  }
+
+  @override
+  String creationRolledAgain(int n, String name) {
+    return 'È uscito $n: $name, che hai già. Tira di nuovo.';
+  }
+
+  @override
+  String get creationStarLabel => 'importante per la tua classe';
+
+  @override
+  String get creationEquipmentPack => 'Pacchetto';
+
+  @override
+  String creationEquipmentPackN(String letter) {
+    return 'Pacchetto $letter';
+  }
+
+  @override
+  String get creationEquipmentGold => 'Monete d\'oro';
+
+  @override
+  String creationEquipmentItems(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n voci',
+      one: '1 voce',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creationEquipmentContent => 'Contenuto del pacchetto';
+
+  @override
+  String creationRecommended(String list) {
+    return 'Consigliati per iniziare: $list';
+  }
+
+  @override
+  String get creationSearchSpell => 'Cerca per nome';
+
+  @override
+  String get creationSearchClear => 'Cancella la ricerca';
+
+  @override
+  String get creationSearchNone => 'Nessun incantesimo con questo nome o in questa scuola.';
+
+  @override
+  String get creationAllSchools => 'Tutte le scuole';
+
+  @override
+  String creationRemove(String name) {
+    return 'Togli $name';
+  }
+
+  @override
+  String get creationOtherSources => 'Da altre fonti, già pronti';
+
+  @override
+  String get creationOtherSourcesHint => 'Non contano nei numeri della tua classe.';
+
+  @override
+  String get creationSpellHelpTitle => 'Libro, preparato o conosciuto?';
+
+  @override
+  String get creationSpellHelpButton => 'Cosa vuol dire?';
 }

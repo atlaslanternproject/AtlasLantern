@@ -486,7 +486,21 @@
      }
     ]
    }
-  ]
+  ],
+  "standardArray": {
+   "AST001": 15,
+   "AST002": 10,
+   "AST003": 13,
+   "AST004": 8,
+   "AST005": 12,
+   "AST006": 14
+  },
+  "recommended": {
+   "prepared": [
+    "SPL023",
+    "SPL045"
+   ]
+  }
  },
  "links": [
   "AST001",
@@ -526,6 +540,7 @@
   "SPL122",
   "SPL260",
   "TLN009",
-  "TLN038"
+  "TLN038",
+  "REG146"
  ]
 }

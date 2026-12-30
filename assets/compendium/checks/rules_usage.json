@@ -57,6 +57,11 @@
    "used": false,
    "usedNames": []
   },
+  "REG145": {
+   "file": "caratteristiche/reg145_serie_per_classe",
+   "used": false,
+   "usedNames": []
+  },
   "REG031": {
    "file": "carico/reg031_carico",
    "used": true,
@@ -78,6 +83,7 @@
    "file": "classi/reg066_privilegi_livello",
    "used": true,
    "usedNames": [
+    "choiceCountAt",
     "classColumnAt",
     "classFeaturesAt"
    ]
@@ -109,6 +115,13 @@
     "classEquipmentChoices",
     "classEquipmentGp",
     "classEquipmentOptions"
+   ]
+  },
+  "REG147": {
+   "file": "classi/reg147_prerequisiti_opzioni",
+   "used": true,
+   "usedNames": [
+    "optionAllowed"
    ]
   },
   "REG083": {
@@ -304,6 +317,13 @@
    "used": false,
    "usedNames": []
   },
+  "REG146": {
+   "file": "equipaggiamento/reg146_competenza_armi",
+   "used": true,
+   "usedNames": [
+    "isWeaponProficient"
+   ]
+  },
   "REG056": {
    "file": "incantesimi/reg056_attacco_incantesimo",
    "used": false,
@@ -458,8 +478,11 @@
   },
   "REG051": {
    "file": "origini/reg051_prerequisiti_talento",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "FeatPrerequisite",
+    "missingFeatPrerequisites"
+   ]
   },
   "REG052": {
    "file": "origini/reg052_talenti_ripetibili",
@@ -493,7 +516,6 @@
    "file": "origini/reg068_lingue_iniziali",
    "used": true,
    "usedNames": [
-    "areValidStartingLanguages",
     "isEveryCharacterLanguage",
     "isStartingLanguageChoice",
     "startingLanguagePicks"

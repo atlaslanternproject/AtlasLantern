@@ -27,11 +27,11 @@ void main() {
 
   testWidgets('Chierico + Accolito: A con il simbolo sacro da scegliere in entrambi, poi Avanti', (t) async {
     await pumpCreation(t, _plain, prefs: _draft({'classId': 'CLS003', 'backgroundId': 'BCK001'}));
-    expect(find.textContaining('Simbolo sacro, amuleto o Simbolo sacro, emblema'), findsNWidgets(2));
     expect(find.textContaining('110 mo'), findsOneWidget);
-    expect(find.textContaining('OBJ'), findsNothing);
     expect(await nextAction(t), isNull);
     await tapKey(t, 'creation-class-eq-a');
+    expect(find.textContaining('Simbolo sacro, amuleto o Simbolo sacro, emblema'), findsOneWidget);
+    expect(find.textContaining('OBJ'), findsNothing);
     await tapKey(t, 'creation-class-eq-pick-0-OBJ083');
     await tapKey(t, 'creation-bg-eq-a');
     expect(await nextAction(t), isNull, reason: 'manca il simbolo sacro del background');
@@ -54,11 +54,13 @@ void main() {
   testWidgets('Guerriero: tre pacchetti; Soldato: il gioco è lo strumento scelto nel background', (t) async {
     await pumpCreation(t, _plain, prefs: _draft({'classId': 'CLS005', 'backgroundId': 'BCK015', 'bgTool': 'TLS021'}));
     expect(find.byKey(const Key('creation-class-eq-c')), findsOneWidget);
+    await tapKey(t, 'creation-bg-eq-a');
     expect(find.textContaining('Gioco, dadi'), findsOneWidget);
   });
 
   testWidgets('classe privata (copia del Mago) solo nel gruppo: libro con il suo nome', (t) async {
     await pumpCreation(t, _member, prefs: _draft({'classId': 'CLS900', 'backgroundId': 'BCK900'}));
+    await tapKey(t, 'creation-class-eq-a');
     expect(find.textContaining('Libro degli incantesimi'), findsOneWidget);
     await pumpCreation(t, _plain, prefs: _draft({'classId': 'CLS900', 'backgroundId': 'BCK001'}));
     expect(find.byKey(const Key('creation-class-eq-a')), findsNothing);

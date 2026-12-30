@@ -46,9 +46,9 @@ String? _textOf(CompendiumEntry e, String lang) => e.textIn(lang) ?? e.textIn('i
 String? glossaryDefinition(CompendiumEntry term, CompendiumEntry? target, String lang) {
   if (glossaryRef(term) == null) return _textOf(term, lang);
   if (target == null) return null;
-  final t = _textOf(target, lang);
-  if (t == null) return null;
-  if (target.type != 'rule') return t;
-  final first = t.split('\n\n').first;
-  return first.replaceFirst(RegExp(r'^\*\*(Regola|Rule)\.\*\*\s*'), '');
+  return target.type == 'rule' ? ruleDefinition(target, lang) : _textOf(target, lang);
 }
+
+/// Primo blocco del testo di una regola (la parte "Regola.", senza l'esempio).
+String? ruleDefinition(CompendiumEntry rule, String lang) =>
+    _textOf(rule, lang)?.split('\n\n').first.replaceFirst(RegExp(r'^\*\*(Regola|Rule)\.\*\*\s*'), '');

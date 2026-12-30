@@ -385,6 +385,24 @@
      30
     ]
    }
+  ],
+  "standardArray": {
+   "AST001": 12,
+   "AST002": 15,
+   "AST003": 13,
+   "AST004": 10,
+   "AST005": 14,
+   "AST006": 8
+  },
+  "grants": [
+   {
+    "feature": "unarmoredDefense",
+    "level": 1,
+    "unarmoredDefense": {
+     "ability": "AST005",
+     "shield": false
+    }
+   }
   ]
  },
  "links": [

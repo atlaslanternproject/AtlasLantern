@@ -4,7 +4,10 @@
 import 'dart:convert';
 import 'package:atlaslantern_flutter/compendium/data/compendium_repository.dart';
 import 'package:atlaslantern_flutter/features/creation/data/creation_draft_provider.dart';
+import 'package:atlaslantern_flutter/features/creation/domain/creation_catalog.dart';
+import 'package:atlaslantern_flutter/features/creation/domain/creation_draft.dart';
 import 'package:atlaslantern_flutter/features/creation/domain/creation_spells.dart';
+import 'package:atlaslantern_flutter/features/creation/domain/creation_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'creation_helpers.dart';
@@ -22,12 +25,12 @@ void main() {
   });
 
   test('conti del 1° livello dalla tabella della classe', () {
-    final wizard = _plain.byId['CLS007']!;
-    final c = spellChoices(wizard, _plain.byId.values, 'it');
-    expect((c.cantrips, c.prepared, c.book), (3, 4, 6));
-    expect(c.cantripList.every((e) => e.data['level'] == 0), isTrue);
-    final paladin = spellChoices(_plain.byId['CLS009']!, _plain.byId.values, 'it');
-    expect((paladin.cantrips, paladin.prepared, paladin.book), (0, 2, 0));
+    CreationView of(String id) => CreationView(CreationDraft(classId: id), CreationCatalog(_plain.byId.values));
+    final wizard = of('CLS007');
+    expect([for (final c in ['cantrips', 'prepared', 'book']) wizard.choice(c)?.count], [3, 4, 6]);
+    expect(wizard.choice('cantrips')!.from.every((id) => id.startsWith('CAN')), isTrue);
+    final paladin = of('CLS009');
+    expect([for (final c in ['cantrips', 'prepared', 'book']) paladin.choice(c)?.count], [null, 2, null]);
     expect(toggleSpell(const ['A', 'B'], 'C', 2), ['A', 'B']);
     expect(toggleSpell(const ['A', 'B'], 'A', 2), ['B']);
   });
@@ -54,7 +57,7 @@ void main() {
 
   testWidgets('Guerriero: niente incantesimi, passo già completo', (t) async {
     await pumpCreation(t, _plain, prefs: _draft({'classId': 'CLS005'}));
-    expect(find.text('La tua classe non lancia incantesimi al 1° livello: puoi andare avanti.'), findsOneWidget);
+    expect(find.text('La tua classe non lancia incantesimi al 1º livello: puoi andare avanti.'), findsOneWidget);
     expect(await nextAction(t), isNotNull);
   });
 
@@ -63,9 +66,9 @@ void main() {
     expect(find.byKey(const Key('creation-book-SPL900')), findsOneWidget);
     // Il libro (REG069) vale solo per la lista del Mago: la classe privata ha i preparati diretti.
     await pumpCreation(t, _member, prefs: _draft({'classId': 'CLS900'}));
-    expect(find.byKey(const Key('creation-prepared-SPL900')), findsOneWidget);
+    expect(find.byKey(const Key('creation-book-SPL900')), findsOneWidget);
     expect(find.byKey(const Key('creation-cantrip-short')), findsOneWidget);
-    expect(find.byKey(const Key('creation-prepared-short')), findsOneWidget);
+    expect(find.byKey(const Key('creation-book-short')), findsOneWidget);
   });
 
   for (final light in [false, true]) {

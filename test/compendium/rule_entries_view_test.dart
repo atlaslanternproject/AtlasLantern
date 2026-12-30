@@ -46,7 +46,7 @@ void main() {
   final data = _data();
   final ids = [for (final e in data.byId.values) if (e.type == 'rule' && e.id.startsWith('REG')) e.id]..sort();
 
-  test('le regole REG sono 144', () => expect(ids.length, 144)); // + REG141-144 (Parte 3)
+  test('le regole REG sono 147', () => expect(ids.length, 147)); // + REG141-144 (Parte 3), REG145-147 (creazione)
 
   for (final (width, scale) in [(320.0, 1.0), (320.0, 2.0), (1280.0, 1.0)]) {
     for (final light in [false, true]) {

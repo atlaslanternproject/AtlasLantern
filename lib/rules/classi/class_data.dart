@@ -15,15 +15,19 @@
 //   columns       [{code, name: {it, en}, unit?: "feet", values: [20 valori]}]  (null = "—")
 //   choices       scelte dei privilegi (Ordine divino, Colpo brutale, Maestria…): schema in class_choice.dart
 //   spellcasting  {ability: AST…, kind: "full" | "half" | "pact", cantrips?: [20], prepared: [20],
-//                  slots?: [[slot per livello di incantesimo] × 20], pactSlots?: [20], slotLevel?: [20]}
+//                  slots?: [[slot per livello di incantesimo] × 20], pactSlots?: [20], slotLevel?: [20],
+//                  spellbook?: {start: 6, perLevel: 2}}   libro degli incantesimi (REG069)
+//   grants, recommended, standardArray   cosa dà la classe e i consigli dell'SRD: class_grants.dart
 // La lista degli incantesimi NON è copiata: viene da data.classes degli incantesimi.
 // Ogni codice di un'altra voce (AST, ABL, TLS, WPN, WPM, ARM, OBJ, DMG, CLS) va anche in `links`.
 // Test: test/rules/classi/class_data_test.dart. Solo Dart puro.
 import 'class_check.dart';
 import 'class_choice.dart';
+import 'class_grants.dart';
 
 export 'class_check.dart';
 export 'class_choice.dart';
+export 'class_grants.dart';
 
 /// Tipi delle voci nel compendio.
 const String classType = 'class';
@@ -67,6 +71,7 @@ class ClassSpellcasting {
     this.slots,
     this.pactSlots,
     this.slotLevel,
+    this.spellbook,
   });
   final String ability;
   final CasterKind kind;
@@ -75,6 +80,9 @@ class ClassSpellcasting {
   final List<List<int>>? slots;
   final List<int?>? pactSlots;
   final List<int?>? slotLevel;
+
+  /// Libro degli incantesimi: quanti all'inizio e quanti in più a ogni livello (null = niente libro).
+  final ({int start, int perLevel})? spellbook;
 }
 
 class ClassData {
@@ -85,6 +93,11 @@ class ClassData {
     required this.subclassLevel,
     this.spellcasting,
     this.choices = const [],
+    this.weapons = const [],
+    this.armor = const [],
+    this.grants = const [],
+    this.recommended = const {},
+    this.standardArray = const {},
   });
   final int hitDie;
   final List<ClassFeature> features;
@@ -92,6 +105,19 @@ class ClassData {
   final int subclassLevel;
   final ClassSpellcasting? spellcasting;
   final List<ClassChoice> choices;
+
+  /// Categorie di armi e armature in cui la classe è addestrata.
+  final List<String> weapons;
+  final List<String> armor;
+
+  /// Cosa danno i privilegi (lingue, incantesimi sempre preparati, difesa senza armatura).
+  final List<ClassGrant> grants;
+
+  /// Consigliati dal testo SRD: 'cantrips', 'prepared', 'book' → codici.
+  final Map<String, List<String>> recommended;
+
+  /// Serie standard consigliata (AST… → valore), vuota se la classe non la dice (REG145).
+  final Map<String, int> standardArray;
 
   ClassColumn? column(String code) => columns.where((c) => c.code == code).firstOrNull;
 
@@ -109,6 +135,15 @@ class ClassData {
           ClassColumn('${c['code']}', {for (final MapEntry(:key, :value) in (c['name']! as Map).entries) '$key': '$value'}, List.of(c['values']! as List), unit: c['unit'] as String?),
       ],
       choices: classChoicesFrom(d['choices']),
+      weapons: [for (final w in d['weapons']! as List) '$w'],
+      armor: [for (final a in d['armor']! as List) '$a'],
+      grants: [for (final g in ((d['grants'] as List?) ?? const []).cast<Map>()) ClassGrant.fromData(g)],
+      recommended: {
+        for (final MapEntry(:key, :value) in ((d['recommended'] as Map?) ?? const {}).entries) '$key': [for (final x in value as List) '$x'],
+      },
+      standardArray: {
+        for (final MapEntry(:key, :value) in ((d['standardArray'] as Map?) ?? const {}).entries) '$key': (value as num).toInt(),
+      },
       spellcasting: sc == null
           ? null
           : ClassSpellcasting(
@@ -119,6 +154,10 @@ class ClassData {
               slots: sc['slots'] == null ? null : [for (final r in sc['slots'] as List) [for (final v in r as List) (v as num).toInt()]],
               pactSlots: sc['pactSlots'] == null ? null : ints(sc['pactSlots']),
               slotLevel: sc['slotLevel'] == null ? null : ints(sc['slotLevel']),
+              spellbook: switch (sc['spellbook']) {
+                final Map b => (start: (b['start'] as num).toInt(), perLevel: (b['perLevel'] as num).toInt()),
+                _ => null,
+              },
             ),
     );
   }

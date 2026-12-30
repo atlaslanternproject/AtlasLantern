@@ -59,6 +59,12 @@ String? backgroundFeat(CompendiumEntry bg) => switch (bg.data['feat']) {
       _ => null,
     };
 
+/// Lista di incantesimi del talento decisa dal background (es. "cleric" per l'Accolito).
+String? backgroundFeatList(CompendiumEntry bg) => switch (bg.data['feat']) {
+      final Map f when f['spellList'] is String => f['spellList'] as String,
+      _ => null,
+    };
+
 /// Strumento: uno fisso (lista di un elemento) o quelli fra cui scegliere.
 List<String> backgroundToolChoice(CompendiumEntry bg) => switch (bg.data['tool']) {
       final Map t when t['id'] is String => [t['id'] as String],

@@ -136,3 +136,6 @@ export 'equipaggiamento/reg141_creare_oggetti.dart';
 export 'equipaggiamento/reg142_pergamene.dart';
 export 'equipaggiamento/reg143_spese.dart';
 export 'equipaggiamento/reg144_cavalcature_veicoli.dart';
+export 'caratteristiche/reg145_serie_per_classe.dart';
+export 'equipaggiamento/reg146_competenza_armi.dart';
+export 'classi/reg147_prerequisiti_opzioni.dart';

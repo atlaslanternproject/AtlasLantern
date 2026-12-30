@@ -9,6 +9,7 @@ import 'package:atlaslantern_flutter/compendium/data/compendium_repository.dart'
 import 'package:atlaslantern_flutter/compendium/data/pack_store.dart';
 import 'package:atlaslantern_flutter/compendium/providers/compendium_providers.dart';
 import 'package:atlaslantern_flutter/core/theme/app_theme.dart';
+import 'package:atlaslantern_flutter/features/creation/data/creation_view_provider.dart';
 import 'package:atlaslantern_flutter/features/creation/presentation/creation_page.dart';
 import 'package:atlaslantern_flutter/features/settings/data/account_preferences_sync.dart';
 import 'package:atlaslantern_flutter/l10n/app_localizations.dart';
@@ -64,7 +65,7 @@ Future<CompendiumData> loadCompendium({bool member = false}) {
 
 /// Apre "Ti guido io" come nell'app.
 Future<void> pumpCreation(WidgetTester t, CompendiumData data,
-    {Size size = const Size(412, 1400), double text = 1, bool light = false, Map<String, Object> prefs = const {}}) async {
+    {Size size = const Size(412, 2400), double text = 1, bool light = false, Map<String, Object> prefs = const {}}) async {
   SharedPreferences.setMockInitialValues(prefs);
   t.view.physicalSize = size;
   t.view.devicePixelRatio = 1;
@@ -79,6 +80,8 @@ Future<void> pumpCreation(WidgetTester t, CompendiumData data,
     overrides: [
       preferencesUidProvider.overrideWithValue('u1'),
       compendiumProvider.overrideWith((ref) async => data),
+      // Nei test non c'è Firebase: chi guarda si sa appena il compendio è caricato.
+      creationReadyProvider.overrideWith((ref) => ref.watch(visibleCompendiumProvider).hasValue),
     ],
     child: MaterialApp.router(
       routerConfig: router,

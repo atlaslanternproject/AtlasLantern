@@ -15,6 +15,26 @@ import '../../../core/theme/atlas_typography.dart';
 import '../../../core/widgets/cards/atlas_card.dart';
 import '../domain/creation_options.dart';
 
+/// Icona della voce in un cerchio con il bordo oro (disegni "crea-*").
+class CreationRoundIcon extends StatelessWidget {
+  const CreationRoundIcon({super.key, required this.entry, this.size = 60});
+
+  final CompendiumEntry entry;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.atlas;
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(shape: BoxShape.circle, color: p.background, border: Border.all(color: p.gold, width: 2)),
+      child: EntryIcon(entry: entry, size: size * .6),
+    );
+  }
+}
+
 class CreationDetailCard extends StatelessWidget {
   const CreationDetailCard({super.key, required this.entry, this.facts = const [], this.children = const []});
 
@@ -34,7 +54,7 @@ class CreationDetailCard extends StatelessWidget {
       key: Key('creation-detail-${entry.id}'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          EntryIcon(entry: entry, size: 56),
+          CreationRoundIcon(entry: entry),
           const SizedBox(width: AtlasSpacing.md),
           Expanded(
             child: Text(

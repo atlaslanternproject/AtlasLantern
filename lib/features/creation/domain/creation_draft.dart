@@ -1,9 +1,14 @@
 // CREAZIONE GUIDATA — la BOZZA del personaggio (29/12/2026, mockup 04_taverna "crea-*").
-// Tutto ciò che si sceglie nei passi, per CODICE del compendio (nessun testo copiato).
-// Vive solo sul dispositivo (creation_draft_provider.dart): diventa un personaggio vero solo
-// con il Riepilogo (passo 10, in arrivo), che la trasforma in CharacterBuild (schema 2).
-// Cambiare una scelta azzera quelle che ne dipendono (es. nuova classe → abilità della classe,
-// equipaggiamento e incantesimi da rifare). Solo Dart puro.
+// Tutto ciò che si sceglie nei passi, per CODICE del compendio (nessun testo copiato); nome,
+// aspetto e storia sono le parole del giocatore. Vive solo sul dispositivo
+// (creation_draft_provider.dart) e diventa un personaggio con il Riepilogo (creation_result.dart).
+// Ogni scelta ha un nome ([picks], [withPicks]): i campi storici della bozza più [choices] per le
+// scelte dei privilegi e dei talenti (30/12/2026):
+//   "class.<chiave>"  scelte della classe (chiave di choiceKey, SCHEMA-PERSONAGGIO-2.md)
+//   "bgFeat.<chiave>" scelte del talento del background
+//   "species.feat" e "speciesFeat.<chiave>"  talento a scelta della specie e le sue scelte
+// Cambiare classe, background o specie azzera ciò che ne dipende; il resto lo pulisce
+// creation_prune.dart. Lettura e scrittura: creation_draft_codec.dart. Solo Dart puro.
 
 class CreationDraft {
   const CreationDraft({
@@ -27,6 +32,9 @@ class CreationDraft {
     this.cantrips = const [],
     this.prepared = const [],
     this.book = const [],
+    this.choices = const {},
+    this.name = '',
+    this.story = const {},
   });
 
   /// Passo aperto (0 = Classe … 9 = Riepilogo).
@@ -59,149 +67,129 @@ class CreationDraft {
   /// Libro degli incantesimi (REG069): solo per le classi che lo hanno.
   final List<String> book;
 
-  bool get isEmpty => classId == null && backgroundId == null && speciesId == null;
+  /// Scelte di privilegi e talenti (nomi in testa al file).
+  final Map<String, List<String>> choices;
 
-  CreationDraft withStep(int s) => _copy(step: s);
+  /// Nome del personaggio (l'unico testo obbligatorio) e testi facoltativi (chiavi di story).
+  final String name;
+  final Map<String, String> story;
 
-  /// Nuova classe: abilità, equipaggiamento e incantesimi della classe si rifanno.
-  CreationDraft withClass(String id) => id == classId
+  /// Niente di scelto né di scritto.
+  bool get isEmpty =>
+      classId == null && backgroundId == null && speciesId == null && languages.isEmpty && scores.isEmpty && name.isEmpty && story.isEmpty;
+
+  /// Scelte con il nome [id] (vuoto = non ancora scelto).
+  List<String> picks(String id) => switch (id) {
+        'classSkills' => classSkills,
+        'languages' => languages,
+        'cantrips' => cantrips,
+        'prepared' => prepared,
+        'book' => book,
+        'bgTool' => [?bgTool],
+        'speciesSize' => [?speciesSize],
+        'speciesOption' => [?speciesOption],
+        'speciesSpellAbility' => [?speciesSpellAbility],
+        'speciesSkill' => [?speciesSkill],
+        _ => choices[id] ?? const [],
+      };
+
+  CreationDraft withPicks(String id, List<String> l) => switch (id) {
+        'classSkills' => copy(classSkills: l),
+        'languages' => copy(languages: l),
+        'cantrips' => copy(cantrips: l),
+        'prepared' => copy(prepared: l),
+        'book' => copy(book: l),
+        'bgTool' => copy(bgTool: l.firstOrNull),
+        'speciesSize' => copy(speciesSize: l.firstOrNull),
+        'speciesOption' => copy(speciesOption: l.firstOrNull),
+        'speciesSpellAbility' => copy(speciesSpellAbility: l.firstOrNull),
+        'speciesSkill' => copy(speciesSkill: l.firstOrNull),
+        _ => copy(choices: {for (final e in choices.entries) if (e.key != id) e.key: e.value, if (l.isNotEmpty) id: l}),
+      };
+
+  Map<String, List<String>> _without(List<String> prefixes) =>
+      {for (final e in choices.entries) if (!prefixes.any(e.key.startsWith)) e.key: e.value};
+
+  CreationDraft withStep(int s) => copy(step: s);
+
+  /// Nuova classe: abilità, privilegi, equipaggiamento e incantesimi della classe si rifanno.
+  CreationDraft withClass(String? id) => id == classId
       ? this
-      : CreationDraft(
-          step: step, classId: id, backgroundId: backgroundId, bgIncrease: bgIncrease, bgTool: bgTool,
-          speciesId: speciesId, speciesSize: speciesSize, speciesOption: speciesOption,
-          speciesSpellAbility: speciesSpellAbility, speciesSkill: speciesSkill, languages: languages, scores: scores,
-          bgEquipment: bgEquipment, bgPicks: bgPicks);
+      : copy(classId: id, classSkills: const [], classEquipment: null, classPicks: const [], cantrips: const [],
+          prepared: const [], book: const [], choices: _without(const ['class.']));
 
-  CreationDraft withClassSkills(List<String> l) => _copy(classSkills: l);
-
-  /// Nuovo background: aumenti, strumento ed equipaggiamento del background si rifanno.
-  CreationDraft withBackground(String id) => id == backgroundId
+  /// Nuovo background: aumenti, strumento, talento ed equipaggiamento del background si rifanno.
+  CreationDraft withBackground(String? id) => id == backgroundId
       ? this
-      : CreationDraft(
-          step: step, classId: classId, classSkills: classSkills, backgroundId: id,
-          speciesId: speciesId, speciesSize: speciesSize, speciesOption: speciesOption,
-          speciesSpellAbility: speciesSpellAbility, speciesSkill: speciesSkill, languages: languages, scores: scores,
-          classEquipment: classEquipment, classPicks: classPicks, cantrips: cantrips, prepared: prepared, book: book);
+      : copy(backgroundId: id, bgIncrease: const {}, bgTool: null, bgEquipment: null, bgPicks: const [], choices: _without(const ['bgFeat.']));
 
-  CreationDraft withIncrease(Map<String, int> m) => _copy(bgIncrease: m);
-  CreationDraft withBgTool(String? t) => _copy(bgTool: t, bgPicks: const []);
-
-  /// Nuova specie: taglia, opzione, caratteristica degli incantesimi e abilità si rifanno.
-  CreationDraft withSpecies(String id) => id == speciesId
+  /// Nuova specie: taglia, opzione, caratteristica degli incantesimi, abilità e talento si rifanno.
+  CreationDraft withSpecies(String? id) => id == speciesId
       ? this
-      : CreationDraft(
-          step: step, classId: classId, classSkills: classSkills, backgroundId: backgroundId, bgIncrease: bgIncrease,
-          bgTool: bgTool, speciesId: id, languages: languages, scores: scores, classEquipment: classEquipment,
-          classPicks: classPicks, bgEquipment: bgEquipment, bgPicks: bgPicks, cantrips: cantrips, prepared: prepared, book: book);
+      : copy(speciesId: id, speciesSize: null, speciesOption: null, speciesSpellAbility: null, speciesSkill: null,
+          choices: _without(const ['species.', 'speciesFeat.']));
 
-  CreationDraft withSpeciesChoice({String? size, String? option, String? spellAbility, String? skill}) => _copy(
-        speciesSize: size ?? speciesSize,
-        speciesOption: option ?? speciesOption,
-        speciesSpellAbility: spellAbility ?? speciesSpellAbility,
-        speciesSkill: skill ?? speciesSkill,
-      );
+  CreationDraft withIncrease(Map<String, int> m) => copy(bgIncrease: m);
+  CreationDraft withScores(Map<String, int> m) => copy(scores: m);
+  CreationDraft withClassEquipment(String? o, [List<String> picks = const []]) => copy(classEquipment: o, classPicks: picks);
+  CreationDraft withBgEquipment(String? o, [List<String> picks = const []]) => copy(bgEquipment: o, bgPicks: picks);
+  CreationDraft withName(String n) => copy(name: n);
 
-  CreationDraft withLanguages(List<String> l) => _copy(languages: l);
-  CreationDraft withScores(Map<String, int> m) => _copy(scores: m);
-  CreationDraft withClassEquipment(String o, [List<String> picks = const []]) => _copy(classEquipment: o, classPicks: picks);
-  CreationDraft withBgEquipment(String o, [List<String> picks = const []]) => _copy(bgEquipment: o, bgPicks: picks);
-  CreationDraft withSpells({List<String>? cantrips, List<String>? prepared, List<String>? book}) =>
-      _copy(cantrips: cantrips ?? this.cantrips, prepared: prepared ?? this.prepared, book: book ?? this.book);
+  /// Un testo facoltativo di Aspetto o Dettagli ('' = tolto).
+  CreationDraft withStory(String key, String text) =>
+      copy(story: {for (final e in story.entries) if (e.key != key) e.key: e.value, if (text.isNotEmpty) key: text});
 
-  CreationDraft _copy({
+  /// Copia con i campi indicati; per i campi che possono restare vuoti null = "non scelto".
+  CreationDraft copy({
     int? step,
+    Object? classId = _keep,
     List<String>? classSkills,
+    Object? backgroundId = _keep,
     Map<String, int>? bgIncrease,
     Object? bgTool = _keep,
-    String? speciesSize,
-    String? speciesOption,
-    String? speciesSpellAbility,
-    String? speciesSkill,
+    Object? speciesId = _keep,
+    Object? speciesSize = _keep,
+    Object? speciesOption = _keep,
+    Object? speciesSpellAbility = _keep,
+    Object? speciesSkill = _keep,
     List<String>? languages,
     Map<String, int>? scores,
-    String? classEquipment,
+    Object? classEquipment = _keep,
     List<String>? classPicks,
-    String? bgEquipment,
+    Object? bgEquipment = _keep,
     List<String>? bgPicks,
     List<String>? cantrips,
     List<String>? prepared,
     List<String>? book,
-  }) =>
-      CreationDraft(
-        step: step ?? this.step,
-        classId: classId,
-        classSkills: classSkills ?? this.classSkills,
-        backgroundId: backgroundId,
-        bgIncrease: bgIncrease ?? this.bgIncrease,
-        bgTool: bgTool == _keep ? this.bgTool : bgTool as String?,
-        speciesId: speciesId,
-        speciesSize: speciesSize ?? this.speciesSize,
-        speciesOption: speciesOption ?? this.speciesOption,
-        speciesSpellAbility: speciesSpellAbility ?? this.speciesSpellAbility,
-        speciesSkill: speciesSkill ?? this.speciesSkill,
-        languages: languages ?? this.languages,
-        scores: scores ?? this.scores,
-        classEquipment: classEquipment ?? this.classEquipment,
-        classPicks: classPicks ?? this.classPicks,
-        bgEquipment: bgEquipment ?? this.bgEquipment,
-        bgPicks: bgPicks ?? this.bgPicks,
-        cantrips: cantrips ?? this.cantrips,
-        prepared: prepared ?? this.prepared,
-        book: book ?? this.book,
-      );
-
-  Map<String, Object?> toJson() => {
-        'step': step,
-        'classId': classId,
-        'classSkills': classSkills,
-        'backgroundId': backgroundId,
-        'bgIncrease': bgIncrease,
-        'bgTool': bgTool,
-        'speciesId': speciesId,
-        'speciesSize': speciesSize,
-        'speciesOption': speciesOption,
-        'speciesSpellAbility': speciesSpellAbility,
-        'speciesSkill': speciesSkill,
-        'languages': languages,
-        'scores': scores,
-        'classEquipment': classEquipment,
-        'classPicks': classPicks,
-        'bgEquipment': bgEquipment,
-        'bgPicks': bgPicks,
-        'cantrips': cantrips,
-        'prepared': prepared,
-        'book': book,
-      };
-
-  /// Lettura tollerante: un campo rovinato torna "non ancora scelto", la bozza resta usabile.
-  factory CreationDraft.fromJson(Map<String, Object?> j) {
-    String? s(String k) => j[k] is String ? j[k] as String : null;
-    List<String> l(String k) => [for (final x in (j[k] is List ? j[k] as List : const [])) if (x is String) x];
-    Map<String, int> m(String k) => {
-          for (final MapEntry(:key, :value) in (j[k] is Map ? j[k] as Map : const {}).entries)
-            if (value is int) '$key': value,
-        };
+    Map<String, List<String>>? choices,
+    String? name,
+    Map<String, String>? story,
+  }) {
+    String? s(Object? v, String? old) => identical(v, _keep) ? old : v as String?;
     return CreationDraft(
-      step: j['step'] is int ? j['step'] as int : 0,
-      classId: s('classId'),
-      classSkills: l('classSkills'),
-      backgroundId: s('backgroundId'),
-      bgIncrease: m('bgIncrease'),
-      bgTool: s('bgTool'),
-      speciesId: s('speciesId'),
-      speciesSize: s('speciesSize'),
-      speciesOption: s('speciesOption'),
-      speciesSpellAbility: s('speciesSpellAbility'),
-      speciesSkill: s('speciesSkill'),
-      languages: l('languages'),
-      scores: m('scores'),
-      classEquipment: s('classEquipment'),
-      classPicks: l('classPicks'),
-      bgEquipment: s('bgEquipment'),
-      bgPicks: l('bgPicks'),
-      cantrips: l('cantrips'),
-      prepared: l('prepared'),
-      book: l('book'),
+      step: step ?? this.step,
+      classId: s(classId, this.classId),
+      classSkills: classSkills ?? this.classSkills,
+      backgroundId: s(backgroundId, this.backgroundId),
+      bgIncrease: bgIncrease ?? this.bgIncrease,
+      bgTool: s(bgTool, this.bgTool),
+      speciesId: s(speciesId, this.speciesId),
+      speciesSize: s(speciesSize, this.speciesSize),
+      speciesOption: s(speciesOption, this.speciesOption),
+      speciesSpellAbility: s(speciesSpellAbility, this.speciesSpellAbility),
+      speciesSkill: s(speciesSkill, this.speciesSkill),
+      languages: languages ?? this.languages,
+      scores: scores ?? this.scores,
+      classEquipment: s(classEquipment, this.classEquipment),
+      classPicks: classPicks ?? this.classPicks,
+      bgEquipment: s(bgEquipment, this.bgEquipment),
+      bgPicks: bgPicks ?? this.bgPicks,
+      cantrips: cantrips ?? this.cantrips,
+      prepared: prepared ?? this.prepared,
+      book: book ?? this.book,
+      choices: choices ?? this.choices,
+      name: name ?? this.name,
+      story: story ?? this.story,
     );
   }
 }

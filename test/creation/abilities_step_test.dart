@@ -40,7 +40,7 @@ void main() {
     await tapKey(t, 'creation-value-10');
     expect(find.text('17'), findsOneWidget);
     expect(find.text('15 + 2 dal background'), findsOneWidget);
-    expect(find.text('mod. +3'), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('creation-ability-AST004')), matching: find.text('+3')), findsOneWidget);
     expect(find.descendant(of: find.byKey(const Key('creation-ability-AST004')), matching: find.byIcon(Icons.star)), findsOneWidget);
     expect(await nextAction(t), isNotNull);
   });

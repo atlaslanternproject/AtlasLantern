@@ -4,6 +4,7 @@
 // Campi nuovi: aggiungerli qui e nello schema. Test: test/rules/classi/class_data_test.dart.
 // Solo Dart puro.
 import 'class_choice.dart';
+import 'class_grants.dart';
 
 final RegExp _code = RegExp(r'^[a-z][A-Za-z]+$');
 final RegExp _ast = RegExp(r'^AST00[1-6]$');
@@ -76,6 +77,7 @@ List<String> _choiceProblems(Object? choices, Map<String, int> featureLevels, Se
       } else if (o['prerequisite'] != null && o['prerequisite'] is! Map) {
         p.add('prerequisito non valido in $feature: ${o['code']}');
       }
+      if (o is Map) p.addAll(grantProblems(o['grants'], 'opzione ${o['code']}', _weapons, _armor));
     }
   }
   return p;
@@ -130,6 +132,7 @@ List<String> classProblems(Map<String, Object?> d) {
   p.addAll(_spellProblems(d['spellcasting']));
   final columns = {for (final c in (d['columns'] as List?) ?? const []) if (c is Map) '${c['code']}'};
   p.addAll(_choiceProblems(d['choices'], firstLevel, columns));
+  p.addAll(creationDataProblems(d, firstLevel, _weapons, _armor));
   return p;
 }
 
@@ -148,6 +151,9 @@ List<String> _timingProblems(Map c, List choices) {
   final from = c['from'];
   if (from != null && (from is! List || from.isEmpty || from.any((id) => id is! String || !_fromId.hasMatch(id)))) {
     p.add('scelta $feature: from non valido');
+  }
+  if (c['attackKind'] != null && (pick != 'weaponMastery' || !const {'melee', 'ranged'}.contains(c['attackKind']))) {
+    p.add('scelta $feature: attackKind non valido');
   }
   final sl = c['spellLevel'];
   if (sl != null && (sl is! int || sl < 1 || sl > 9 || pick != 'spell')) p.add('scelta $feature: spellLevel non valido');

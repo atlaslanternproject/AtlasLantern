@@ -6,6 +6,7 @@
 import 'dart:convert';
 import 'package:atlaslantern_flutter/compendium/data/compendium_repository.dart';
 import 'package:atlaslantern_flutter/features/creation/data/creation_draft_provider.dart';
+import 'package:atlaslantern_flutter/features/creation/presentation/creation_increase.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'creation_helpers.dart';
@@ -32,15 +33,17 @@ void main() {
     expect(find.byKey(const Key('creation-background-BCK900')), findsOneWidget);
   });
 
-  testWidgets('Sapiente: +2 e +1 su due diverse, poi +1 a tutte e tre', (t) async {
-    await pumpCreation(t, _plain, prefs: _atBackground);
-    await tapKey(t, 'creation-background-BCK013');
+  testWidgets('Criminale: +2 e +1 su due diverse, poi +1 a tutte e tre; adatto alla classe scelta', (t) async {
+    await pumpCreation(t, _plain, prefs: {creationDraftKey: jsonEncode({'step': 1, 'classId': 'CLS007'})});
+    await tapKey(t, 'creation-background-BCK005');
+    expect(find.text("Adatto a un Mago: alza l'Intelligenza"), findsOneWidget);
     expect(next(t).onPressed, isNull);
     await tapKey(t, 'creation-increase-two');
-    await tapKey(t, 'creation-plus2-AST004');
+    await tapKey(t, 'creation-plus-AST004');
     expect(next(t).onPressed, isNull, reason: 'manca il +1');
-    expect(find.byKey(const Key('creation-plus1-AST004')), findsNothing, reason: 'non due volte la stessa');
-    await tapKey(t, 'creation-plus1-AST003');
+    await tapKey(t, 'creation-plus-AST003');
+    expect(tapIncrease({'AST004': 2, 'AST003': 1}, 'AST002'), {'AST004': 2, 'AST002': 1}, reason: 'la terza prende il posto del +1');
+    expect(tapIncrease({'AST004': 2, 'AST003': 1}, 'AST004'), {'AST003': 1}, reason: 'toccando di nuovo si toglie');
     expect(next(t).onPressed, isNotNull);
     await tapKey(t, 'creation-increase-three');
     expect(next(t).onPressed, isNotNull);
@@ -60,7 +63,7 @@ void main() {
       await pumpCreation(t, _plain, prefs: _atBackground, size: const Size(320, 900), text: 2, light: light);
       await tapKey(t, 'creation-background-BCK015');
       await tapKey(t, 'creation-increase-two');
-      await tapKey(t, 'creation-plus2-AST001');
+      await tapKey(t, 'creation-plus-AST001');
       expect(t.takeException(), isNull);
     });
   }

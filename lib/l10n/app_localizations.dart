@@ -7472,7 +7472,7 @@ abstract class AppLocalizations {
   /// No description provided for @creationStepHint.
   ///
   /// In en, this message translates to:
-  /// **'{step, select, classe{Choose your character\'s class.} background{Choose what they did before adventuring.} specie{Choose your species.} lingue{You know Common and two more languages of your choice.} caratteristiche{Assign the standard array numbers to the six abilities.} equipaggiamento{Choose your starting equipment.} incantesimi{Choose your cantrips and spells.} other{}}'**
+  /// **'{step, select, classe{Choose your character\'s class.} background{Choose what they did before adventuring.} specie{Choose your species.} lingue{You know Common and two more languages of your choice.} caratteristiche{Assign the numbers to the six abilities.} equipaggiamento{Choose your starting equipment.} incantesimi{Choose your cantrips and spells.} aspetto{What does your character look like? All optional: fill it in whenever you like.} dettagli{Only the name is needed. The rest is optional: fill it in whenever you like.} riepilogo{Check everything before confirming.} other{}}'**
   String creationStepHint(String step);
 
   /// No description provided for @creationStepLabel.
@@ -7490,7 +7490,7 @@ abstract class AppLocalizations {
   /// No description provided for @creationDraftNote.
   ///
   /// In en, this message translates to:
-  /// **'Draft saved only on this device: it\'s lost if you clear the browser or app data.'**
+  /// **'Draft saved automatically, only on this device: it is lost if you clear the browser or app data.'**
   String get creationDraftNote;
 
   /// No description provided for @creationBack.
@@ -7528,12 +7528,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} of {of}'**
   String creationCount(int n, int of);
-
-  /// No description provided for @creationPrimary.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}'**
-  String creationPrimary(String name);
 
   /// No description provided for @creationHitDie.
   ///
@@ -7589,18 +7583,6 @@ abstract class AppLocalizations {
   /// **'+1, +1, +1'**
   String get creationIncreaseThree;
 
-  /// No description provided for @creationIncreasePlusTwo.
-  ///
-  /// In en, this message translates to:
-  /// **'+2 to:'**
-  String get creationIncreasePlusTwo;
-
-  /// No description provided for @creationIncreasePlusOne.
-  ///
-  /// In en, this message translates to:
-  /// **'+1 to:'**
-  String get creationIncreasePlusOne;
-
   /// No description provided for @creationSpeed.
   ///
   /// In en, this message translates to:
@@ -7640,13 +7622,13 @@ abstract class AppLocalizations {
   /// No description provided for @creationStandardHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap an ability to give it a standard array number: {values}. In a campaign the DM chooses the method for the scores.'**
+  /// **'Standard array: {values}. Tap a card to pick its number, or press and drag. In a campaign the GM chooses the method for ability scores.'**
   String creationStandardHint(String values);
 
   /// No description provided for @creationStarHint.
   ///
   /// In en, this message translates to:
-  /// **'The star marks the most important abilities for your class.'**
+  /// **'The star marks the most important ability for your class.'**
   String get creationStarHint;
 
   /// No description provided for @creationModifier.
@@ -7679,12 +7661,6 @@ abstract class AppLocalizations {
   /// **'Background equipment'**
   String get creationEquipmentBackground;
 
-  /// No description provided for @creationEquipmentOption.
-  ///
-  /// In en, this message translates to:
-  /// **'Option {letter}'**
-  String creationEquipmentOption(String letter);
-
   /// No description provided for @creationEquipmentGp.
   ///
   /// In en, this message translates to:
@@ -7706,8 +7682,8 @@ abstract class AppLocalizations {
   /// No description provided for @creationEquipmentChoose.
   ///
   /// In en, this message translates to:
-  /// **'To choose in option {what}'**
-  String creationEquipmentChoose(String what);
+  /// **'To choose'**
+  String get creationEquipmentChoose;
 
   /// No description provided for @creationEquipmentNote.
   ///
@@ -7760,7 +7736,7 @@ abstract class AppLocalizations {
   /// No description provided for @creationSpellHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap a spell to choose or remove it: its short card appears in the panel.'**
+  /// **'Tap a spell to choose or remove it: its short card appears right below.'**
   String get creationSpellHint;
 
   /// No description provided for @faqQ68.
@@ -8758,6 +8734,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open Settings > Developer > Group list (or ask whoever manages it) and tap \"Check now\": the card tells how the last check went and why, for example no connection or account not on the list. Entries outside the SRD have the \"Not in the SRD\" label.'**
   String get faqA79;
+
+  /// No description provided for @creationStepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'complete'**
+  String get creationStepDone;
+
+  /// No description provided for @creationStepProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'something to fix'**
+  String get creationStepProblem;
+
+  /// No description provided for @creationGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get creationGo;
+
+  /// No description provided for @creationAnd.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get creationAnd;
+
+  /// No description provided for @creationMoreAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn more: {name}'**
+  String creationMoreAbout(String name);
+
+  /// No description provided for @creationFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{source, select, classe{from your class} background{from your background} specie{from your species} talento{from a feat} privilegio{from a class feature} lingue{from the Languages step} tutti{everyone knows it} other{}}'**
+  String creationFrom(String source);
+
+  /// No description provided for @creationChoiceWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, skill{skills} tool{tool} skillOrTool{skills or tools} language{language} expertise{skills with Expertise} spellList{spell list} ability{spellcasting ability} cantrip{cantrips} spell{level 1 spells} other{choice}}'**
+  String creationChoiceWhat(String kind);
+
+  /// No description provided for @creationChoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {what}'**
+  String creationChoiceTitle(String name, String what);
+
+  /// No description provided for @creationClassTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Class tools'**
+  String get creationClassTools;
+
+  /// No description provided for @creationSpeciesFeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Species Origin feat'**
+  String get creationSpeciesFeat;
+
+  /// No description provided for @creationProblemTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have {name} {from}'**
+  String creationProblemTwice(String name, String from);
+
+  /// No description provided for @creationProblemGone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer allowed'**
+  String creationProblemGone(String name);
+
+  /// No description provided for @creationProblemFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick something else in \"{choice}\" ({step} step).'**
+  String creationProblemFix(String choice, String step);
+
+  /// No description provided for @creationFixedTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'You get {name} twice: {a} and {b}'**
+  String creationFixedTwice(String name, String a, String b);
+
+  /// No description provided for @creationFixedTwiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The public 2024 rules don\'t say how to replace it. You can go on: if you swap it at the table, the GM decides.'**
+  String get creationFixedTwiceHint;
+
+  /// No description provided for @creationSuits.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for a {cls}: it raises {list}'**
+  String creationSuits(String cls, String list);
+
+  /// No description provided for @creationTheAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, AST001{Strength} AST002{Dexterity} AST003{Constitution} AST004{Intelligence} AST005{Wisdom} AST006{Charisma} other{{code}}}'**
+  String creationTheAbility(String code);
+
+  /// No description provided for @creationIncreaseTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the +2 one first, then the +1 one.'**
+  String get creationIncreaseTap;
+
+  /// No description provided for @creationLanguagesRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to leave it to fate? You can roll a d12 on the Standard Languages table.'**
+  String get creationLanguagesRoll;
+
+  /// No description provided for @creationLanguagesRollButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll a d12'**
+  String get creationLanguagesRollButton;
+
+  /// No description provided for @creationRolledLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'You rolled {n}: {name}.'**
+  String creationRolledLanguage(int n, String name);
+
+  /// No description provided for @creationRolledAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'You rolled {n}: {name}, which you already have. Roll again.'**
+  String creationRolledAgain(int n, String name);
+
+  /// No description provided for @creationStarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'important for your class'**
+  String get creationStarLabel;
+
+  /// No description provided for @creationEquipmentPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack'**
+  String get creationEquipmentPack;
+
+  /// No description provided for @creationEquipmentPackN.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack {letter}'**
+  String creationEquipmentPackN(String letter);
+
+  /// No description provided for @creationEquipmentGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold coins'**
+  String get creationEquipmentGold;
+
+  /// No description provided for @creationEquipmentItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 item} other{{n} items}}'**
+  String creationEquipmentItems(int n);
+
+  /// No description provided for @creationEquipmentContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack contents'**
+  String get creationEquipmentContent;
+
+  /// No description provided for @creationRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended to start: {list}'**
+  String creationRecommended(String list);
+
+  /// No description provided for @creationSearchSpell.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get creationSearchSpell;
+
+  /// No description provided for @creationSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get creationSearchClear;
+
+  /// No description provided for @creationSearchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No spell with this name or in this school.'**
+  String get creationSearchNone;
+
+  /// No description provided for @creationAllSchools.
+  ///
+  /// In en, this message translates to:
+  /// **'All schools'**
+  String get creationAllSchools;
+
+  /// No description provided for @creationRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String creationRemove(String name);
+
+  /// No description provided for @creationOtherSources.
+  ///
+  /// In en, this message translates to:
+  /// **'From other sources, always ready'**
+  String get creationOtherSources;
+
+  /// No description provided for @creationOtherSourcesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They don\'t count toward your class\'s numbers.'**
+  String get creationOtherSourcesHint;
+
+  /// No description provided for @creationSpellHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book, prepared or known?'**
+  String get creationSpellHelpTitle;
+
+  /// No description provided for @creationSpellHelpButton.
+  ///
+  /// In en, this message translates to:
+  /// **'What does it mean?'**
+  String get creationSpellHelpButton;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

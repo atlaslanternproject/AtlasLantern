@@ -2376,3 +2376,17 @@ Valutazione: le regole esistono come voci `rule` + file in `lib/rules/` → stes
 2. Biblioteca > Incantesimi: le voci private hanno "Fuori dall'SRD" in basso, quelle SRD no.
 3. Esci dall'account e apri la Biblioteca da ospite: nessuna etichetta "Fuori dall'SRD".
 4. Sviluppatore > Cosa manca: 1.511 su 1.511 e i due titoli nuovi.
+
+## Creazione al 100% (30/12/2026) — IN CORSO, ramo `tappa-creazione-100`
+
+Prompt: `..\risorse\prompt_creazione_personaggio_100_2026-12-30.md` (parti 0–9 e Pubblicazioni). Sito ancora alla v0.121.0: niente è stato pubblicato.
+
+**Valutazione.** Esiste già: passi 1–7 della guidata, bozza, regole REG026–070. Si modifica quello che c'è: un punto unico (`creation_view.dart`) per scelte e doppioni, letto da tutti i passi. Tocca solo `lib/features/creation`, dati delle classi e tre regole nuove; test in `test/creation` e `test/rules`.
+
+- Fatto: Parte 0.
+- Scritto, sotto-passo NON chiuso: Parti 1–2 (doppioni, scelte del 1º livello, REG145–147 da approvare, d12 delle lingue) e Parte 3 (schermate dei passi 1–7).
+- Test di creazione, compendio e regole superati (642), analisi pulita; il resto della serie NON è stato lanciato.
+- Manca per chiudere le Parti 1–3: tutta la serie dei test, foto accanto ai disegni, test 320 px delle righe chiuse, versione 0.122.0, Novità IT/EN, punto 63 in DA-CONFERMARE (doppione fra competenze fisse: nessuna regola nell'SRD 5.2.1; Ladro + Criminale, arnesi da scasso).
+- Da fare: Parti 4–9, Pubblicazioni, resoconto. I passi 8–10 dicono ancora "in arrivo" (`lastReadyStep` in `creation_steps.dart`).
+- Differenze dai disegni già note: niente panorama nei riquadri (nei disegni è un segnaposto); scheda breve dell'incantesimo sotto la riga toccata anche al computer.
+- File privati: nome delle opzioni di specie in `name: {it, en}`; competenze dei talenti come `{"code":"proficiencies","count":N,"kinds":["artisan"|"instrument"|"gaming"|"tool"|"skill"]}`.

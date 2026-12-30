@@ -42,13 +42,25 @@ void main() {
     expect(next(t).onPressed, isNotNull);
   });
 
-  testWidgets('Umano: taglia a scelta e un\'abilità qualsiasi', (t) async {
+  testWidgets('Umano: taglia, un\'abilità qualsiasi e il talento Origini con le sue scelte', (t) async {
     await pumpCreation(t, _plain, prefs: _atSpecies);
     await tapKey(t, 'creation-species-SPC010');
     await tapKey(t, 'creation-size-small');
-    expect(next(t).onPressed, isNull);
+    expect(await nextAction(t), isNull);
     await tapKey(t, 'creation-species-skill-ABL003');
-    expect(next(t).onPressed, isNotNull);
+    expect(await nextAction(t), isNull, reason: 'manca il talento');
+    await tapKey(t, 'creation-fold-species.feat');
+    await tapKey(t, 'creation-pick-species.feat-TLN005');
+    expect(await nextAction(t), isNotNull, reason: 'Allerta non chiede altro');
+    await tapKey(t, 'creation-pick-species.feat-TLN001');
+    expect(await nextAction(t), isNull, reason: 'Abile: tre abilità o strumenti');
+    await tapKey(t, 'creation-fold-speciesFeat.proficiencies');
+    await tapKey(t, 'creation-pick-speciesFeat.proficiencies-ABL003');
+    expect(find.text('0 di 3'), findsWidgets, reason: 'Arcano l\'ha già dalla specie');
+    for (final x in ['ABL004', 'ABL005', 'TLS019']) {
+      await tapKey(t, 'creation-pick-speciesFeat.proficiencies-$x');
+    }
+    expect(await nextAction(t), isNotNull);
   });
 
   for (final light in [false, true]) {

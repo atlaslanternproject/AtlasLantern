@@ -1,15 +1,13 @@
 // CREAZIONE GUIDATA — passo 6 EQUIPAGGIAMENTO: cosa offrono classe (REG070) e background
 // (REG055), letto dai dati delle voci visibili. Le scelte stanno nella bozza: pacchetto
 // ('a', 'b', 'c') e, per ogni voce "a scelta" del pacchetto, il codice scelto (in ordine,
-// '' = non ancora scelto). L'inventario si riempie solo con il Riepilogo (passo 10, in arrivo).
+// '' = non ancora scelto). Una voce "come lo strumento della classe" (Monaco) non si chiede: è
+// quello già scelto nel passo Classe. L'inventario si riempie solo con il Riepilogo.
 // Solo Dart puro. Se una voce "a scelta" non mostra le opzioni giuste: [equipmentTools].
 import '../../../compendium/domain/compendium_entry.dart';
 import '../../../rules/rules.dart';
-
-/// Dati degli strumenti visibili per codice (le categorie "strumento musicale" e
-/// "da artigiano" di REG070 si leggono da qui, anche gli strumenti privati).
-Map<String, Map<String, Object?>> equipmentTools(Iterable<CompendiumEntry> visible) =>
-    {for (final e in visible) if (e.type == 'tool') e.id: e.data};
+import 'creation_catalog.dart';
+import 'creation_draft.dart';
 
 /// Pacchetti del background ('a', 'b'), in ordine.
 List<String> backgroundEquipmentOptions(CompendiumEntry bg) =>
@@ -36,13 +34,30 @@ List<EquipmentLine>? backgroundEquipmentLines(CompendiumEntry bg, String? option
 int backgroundEquipmentGp(CompendiumEntry bg, String option) =>
     ((((bg.data['equipment'] as Map?) ?? const {})[option] as Map?)?['gp'] as num? ?? 0).toInt();
 
-/// Equipaggiamento della classe scelto e completo.
-bool classEquipmentDone(CompendiumEntry cls, String? option, List<String> picks, Map<String, Map<String, Object?>> tools) =>
-    option != null && classEquipment(cls.data, option, picks: picks, tools: tools) != null;
+/// Per ogni voce "a scelta" del pacchetto [option] della classe: è lo strumento già scelto?
+List<bool> classPicksFromTool(CompendiumEntry cls, String option) => [
+      for (final it in ((((cls.data['equipment'] as Map?) ?? const {})[option] as Map?)?['items'] as List? ?? const []).whereType<Map>())
+        if (it['choose'] != null) it['sameAsTool'] == true,
+    ];
 
-/// Equipaggiamento del background scelto e completo.
-bool backgroundEquipmentDone(CompendiumEntry bg, String? option, List<String> picks, String? bgTool) =>
-    backgroundEquipmentLines(bg, option, picks, bgTool) != null;
+/// Scelte del pacchetto della classe, con lo strumento della classe al suo posto.
+List<String> classPicksNow(CreationDraft d, CompendiumEntry cls) => [
+      for (final (i, fromTool) in (d.classEquipment == null ? const <bool>[] : classPicksFromTool(cls, d.classEquipment!)).indexed)
+        fromTool ? (d.picks('class.${choiceKey('tools', 1)}').firstOrNull ?? '') : (i < d.classPicks.length ? d.classPicks[i] : ''),
+    ];
+
+/// Voci del pacchetto della classe scelto (null se manca una scelta).
+List<EquipmentLine>? classEquipmentLines(CreationDraft d, CompendiumEntry cls, CreationCatalog c) =>
+    d.classEquipment == null ? null : classEquipment(cls.data, d.classEquipment!, picks: classPicksNow(d, cls), tools: c.tools);
+
+/// Pacchetti di classe e background scelti e completi.
+bool equipmentDone(CreationDraft d, CreationCatalog c) {
+  final cls = c.entry(d.classId, 'class'), bg = c.entry(d.backgroundId, 'background');
+  return cls != null &&
+      bg != null &&
+      classEquipmentLines(d, cls, c) != null &&
+      backgroundEquipmentLines(bg, d.bgEquipment, d.bgPicks, d.bgTool) != null;
+}
 
 /// Mette [code] al posto [index] delle scelte (le altre restano; '' = vuoto).
 List<String> setEquipmentPick(List<String> picks, int index, String code) =>

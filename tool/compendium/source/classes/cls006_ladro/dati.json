@@ -415,6 +415,23 @@
      }
     ]
    }
+  ],
+  "standardArray": {
+   "AST001": 12,
+   "AST002": 15,
+   "AST003": 13,
+   "AST004": 14,
+   "AST005": 10,
+   "AST006": 8
+  },
+  "grants": [
+   {
+    "feature": "thievesCant",
+    "level": 1,
+    "languages": [
+     "LNG015"
+    ]
+   }
   ]
  },
  "links": [
@@ -451,6 +468,7 @@
   "SPL185",
   "TLN009",
   "TLN040",
-  "TLS025"
+  "TLS025",
+  "LNG015"
  ]
 }

@@ -1,7 +1,7 @@
 {
  "pack": "rules",
  "source": "srd52",
- "version": 30,
+ "version": 32,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -5486,6 +5486,99 @@
    "links": [
     "OBJ105",
     "REG031"
+   ]
+  },
+  {
+   "id": "REG145",
+   "slug": "rule.serie_per_classe",
+   "type": "rule",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Serie standard consigliata per classe",
+    "en": "Standard Array by Class"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "caratteristiche",
+    "icon": "RGT007",
+    "page": 21,
+    "file": "reg145_serie_per_classe",
+    "test": "test/rules/caratteristiche/reg145_serie_per_classe_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Con la serie standard una tabella suggerisce, per ogni classe, dove mettere i sei valori: i più alti vanno nelle caratteristiche principali della classe. È un consiglio: il giocatore può cambiarli.\n\n**Esempio.** Mago → FOR 8, DES 12, COS 13, INT 15, SAG 14, CAR 10.",
+    "en": "**Rule.** With the Standard Array, a table suggests where to put the six values for each class: the highest ones go in the class's main abilities. It's a suggestion: the player can change them.\n\n**Example.** Wizard → STR 8, DEX 12, CON 13, INT 15, WIS 14, CHA 10."
+   },
+   "links": [
+    "REG026"
+   ]
+  },
+  {
+   "id": "REG146",
+   "slug": "rule.competenza_armi",
+   "type": "rule",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 2,
+   "name": {
+    "it": "Competenza nelle armi",
+    "en": "Weapon Proficiency"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "equipaggiamento",
+    "icon": "RGT010",
+    "page": 89,
+    "file": "reg146_competenza_armi",
+    "test": "test/rules/equipaggiamento/reg146_competenza_armi_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Chiunque può usare un'arma, ma il bonus di competenza si aggiunge al tiro per colpire solo con le armi in cui si è competenti. La classe dice quali: semplici, da guerra, o solo quelle da guerra con certe proprietà (per il Ladro accurate o leggere, per il Monaco leggere).\n\n**Esempio.** Un Ladro è competente nello stocco (da guerra, accurata) ma non nello spadone.",
+    "en": "**Rule.** Anyone can wield a weapon, but you add your Proficiency Bonus to the attack roll only with weapons you have proficiency with. Your class says which: Simple, Martial, or only Martial weapons with certain properties (Finesse or Light for the Rogue, Light for the Monk).\n\n**Example.** A Rogue has proficiency with the Rapier (Martial, Finesse) but not with the Greatsword."
+   },
+   "links": [
+    "REG003",
+    "REG045",
+    "WPN029",
+    "WPN030"
+   ]
+  },
+  {
+   "id": "REG147",
+   "slug": "rule.prerequisiti_opzioni",
+   "type": "rule",
+   "source": "srd52",
+   "status": "bozza",
+   "version": 1,
+   "name": {
+    "it": "Prerequisiti delle suppliche occulte",
+    "en": "Eldritch Invocation Prerequisites"
+   },
+   "aliases": {
+    "it": [],
+    "en": []
+   },
+   "data": {
+    "folder": "classi",
+    "icon": "RGT007",
+    "page": 71,
+    "file": "reg147_prerequisiti_opzioni",
+    "test": "test/rules/classi/reg147_prerequisiti_opzioni_test.dart"
+   },
+   "text": {
+    "it": "**Regola.** Una supplica occulta con un prerequisito si impara solo se lo si soddisfa: un livello da Warlock, un'altra supplica già presa o un trucchetto da Warlock che infligge danni. La stessa supplica non si prende due volte, salvo che la descrizione lo permetta.\n\n**Esempio.** Un Warlock di 1° livello può prendere Patto del tomo, ma non Vista del diavolo (2° livello).",
+    "en": "**Rule.** You can learn an Eldritch Invocation with a prerequisite only if you meet it: a Warlock level, another invocation you already have, or a Warlock cantrip that deals damage. You can't pick the same invocation more than once unless its description says otherwise.\n\n**Example.** A level 1 Warlock can take Pact of the Tome, but not Devil's Sight (level 2)."
+   },
+   "links": [
+    "CLS012"
    ]
   }
  ]

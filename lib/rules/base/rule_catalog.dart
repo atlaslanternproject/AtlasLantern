@@ -121,6 +121,9 @@ import '../equipaggiamento/reg141_creare_oggetti.dart';
 import '../equipaggiamento/reg142_pergamene.dart';
 import '../equipaggiamento/reg143_spese.dart';
 import '../equipaggiamento/reg144_cavalcature_veicoli.dart';
+import '../caratteristiche/reg145_serie_per_classe.dart';
+import '../equipaggiamento/reg146_competenza_armi.dart';
+import '../classi/reg147_prerequisiti_opzioni.dart';
 
 const List<RuleInfo> allRules = [
   reg001Info,
@@ -241,4 +244,7 @@ const List<RuleInfo> allRules = [
   reg142Info,
   reg143Info,
   reg144Info,
+  reg145Info,
+  reg146Info,
+  reg147Info,
 ];
