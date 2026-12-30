@@ -2437,3 +2437,5 @@ Ok di Yato delle 16:34Z ("Approvo tutto anche il PG. Porta su main e rendi pubbl
 - **Regole Storage** pubblicate e rilette (uguali al repository; dopo è cambiato solo un commento): solo il blocco dei ritratti in più. Copie prima/dopo in `risorse/backup_regole_2026-12-30`.
 - **Approvate**: REG145–148 e DA-CONFERMARE 63–67. Nessuna voce SRD in bozza.
 - **Da provare con il telefono**: ritaglio con una foto vera, creazione completa con l'account, un personaggio vecchio.
+
+**Pubblicato il 30/12/2026: sito v0.126.0** (ricontrollati versione, codice online, pagina privacy, solo voci SRD) e unito in `main`; prima, etichetta `prima-di-v0.126.0` sul main precedente (v0.98.0).
