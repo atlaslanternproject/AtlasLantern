@@ -6398,4 +6398,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA82 => 'Per ora l\'app usa solo la serie standard del manuale 2024 (15, 14, 13, 12, 10, 8): è uguale per tutti e non serve controllare tiri o acquisti. Il background aggiunge poi +2 e +1, oppure +1 a tre caratteristiche. I tiri di dado e l\'acquisto a punti sono nelle regole, ma non ancora nell\'app.';
+
+  @override
+  String get portraitChange => 'Cambia';
+
+  @override
+  String get portraitRemove => 'Togli';
+
+  @override
+  String get portraitLocalNote => 'L\'immagine resta su questo dispositivo finché non premi Conferma.';
+
+  @override
+  String get portraitDeviceFull => 'Su questo dispositivo non c\'è abbastanza spazio per tenere l\'immagine. Libera un po\' di spazio, o aggiungi il ritratto dalla scheda dopo aver creato il personaggio.';
+
+  @override
+  String get portraitNotSent => 'Il personaggio è salvo, ma il cambio del ritratto non è arrivato online. Per ora resta su questo dispositivo: controlla la connessione e riprova.';
+
+  @override
+  String get portraitWaiting => 'Ritratto in arrivo online: per ora lo vedi solo su questo dispositivo.';
 }

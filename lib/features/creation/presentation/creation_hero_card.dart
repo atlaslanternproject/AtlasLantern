@@ -10,6 +10,7 @@ import '../../../core/widgets/cards/atlas_card.dart';
 import '../domain/creation_view.dart';
 import 'creation_detail_card.dart';
 import 'creation_names.dart';
+import 'creation_portrait.dart';
 import 'creation_why.dart';
 
 class CreationHeroCard extends StatelessWidget {
@@ -29,7 +30,10 @@ class CreationHeroCard extends StatelessWidget {
     return AtlasCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          if (view.cls != null) ...[CreationRoundIcon(entry: view.cls!, size: 72), const SizedBox(width: AtlasSpacing.md)],
+          if (view.cls != null) ...[
+            // Con un titolo è una proposta (Casuale): il ritratto è solo della bozza.
+            title == null ? CreationHeroIcon(cls: view.cls!, size: 72) : CreationRoundIcon(entry: view.cls!, size: 72),
+            const SizedBox(width: AtlasSpacing.md)],
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(title ?? (name.isEmpty ? context.l10n.creationNoName : name),

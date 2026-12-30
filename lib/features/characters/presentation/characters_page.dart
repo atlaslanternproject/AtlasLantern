@@ -36,12 +36,17 @@ import '../domain/character_limits.dart';
 import '../domain/character_listing.dart';
 import '../providers/character_actions.dart';
 import '../providers/character_providers.dart';
+import '../providers/portrait_providers.dart';
 import 'character_form_popup.dart';
 import 'character_labels.dart';
+import 'portrait/ornate_portrait.dart';
 import 'save_issue_watcher.dart';
 
 /// Misura di Lucien quando la Taverna è vuota (se troppo grande: cambiare qui).
 const double _lucienSize = 96;
+
+/// Ritratto nella carta di un personaggio (senza ritratto resta l'icona).
+const double _portraitSize = 48;
 
 class CharactersPage extends ConsumerWidget {
   const CharactersPage({super.key});
@@ -118,6 +123,10 @@ class CharactersPage extends ConsumerWidget {
                   child: AtlasSettingsCard(
                     key: Key('character-card-${c.id}'),
                     iconAsset: AtlasIcons.navCharacters,
+                    leading: switch (ref.watch(characterPortraitProvider(c.id))) {
+                      final image? => RoundPortrait(image: image, size: _portraitSize, fallback: AtlasIcon(AtlasIcons.navCharacters, color: p.primary)),
+                      null => null,
+                    },
                     title: c.base.name,
                     subtitle: characterSummaryText(l10n, c.base),
                     onTap: () => context.push(AppRoutes.character(c.id)),

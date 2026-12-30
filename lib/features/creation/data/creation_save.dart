@@ -5,11 +5,14 @@
 //    regole del server (character_validation.dart);
 // 3. si scrive. Un doppio tocco aspetta lo stesso salvataggio: ne nasce uno solo;
 // 4. la bozza si cancella SOLO quando il server ha accettato; se rifiuta resta tutto.
+// 5. il ritratto parte solo DOPO il sì del server (portrait_outbox.dart): se non arriva il
+//    personaggio è comunque salvo.
 // Senza rete, come le altre scritture dell'app: il personaggio è già sul dispositivo e parte dopo.
 // La bozza ricorda il suo codice (savedId): premere di nuovo Conferma non ne crea un altro. Se
 // l'app si chiude mentre si aspetta, alla riapertura [CreationSaver.resume] chiede al server com'è finita.
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../characters/data/portrait_outbox.dart';
 import '../../characters/data/save_issue_store.dart';
 import '../../characters/domain/character.dart';
 import '../../characters/domain/character_validation.dart';
@@ -17,6 +20,7 @@ import '../../characters/providers/character_providers.dart';
 import '../domain/creation_result.dart';
 import '../domain/creation_view.dart';
 import 'creation_draft_provider.dart';
+import 'creation_portrait_provider.dart';
 
 /// Quanto si aspetta la risposta del server prima di aprire comunque la scheda (senza rete).
 const Duration _patience = Duration(seconds: 3);
@@ -89,6 +93,7 @@ class CreationSaver {
     await drafts.update((d) => d.withSavedId(id));
     _waiting.add(id);
     final sent = _ref.read(characterSaverProvider).create(character).whenComplete(() => _waiting.remove(id));
+    await _holdPortrait(id);
     final answer = await _answer(sent);
     if (answer == null) {
       // Nessuna risposta (senza rete): la bozza aspetta l'esito, l'avviso di un rifiuto è quello comune.
@@ -118,8 +123,30 @@ class CreationSaver {
 
   /// Esito del server: accettato = via la bozza; rifiutato = la bozza torna libera.
   Future<void> _settle(String id, bool ok) async {
-    if (_ref.read(creationDraftProvider).savedId != id) return; // nel frattempo è un'altra bozza
-    final drafts = _ref.read(creationDraftProvider.notifier);
-    await (ok ? drafts.clear() : drafts.update((d) => d.withSavedId(null)));
+    final outbox = _ref.read(portraitOutboxProvider.notifier);
+    if (!ok) await outbox.drop(id);
+    if (_ref.read(creationDraftProvider).savedId == id) {
+      // Altrimenti nel frattempo è un'altra bozza.
+      final drafts = _ref.read(creationDraftProvider.notifier);
+      if (ok) {
+        await _holdPortrait(id);
+        await _ref.read(creationPortraitProvider.notifier).set(null);
+      }
+      await (ok ? drafts.clear() : drafts.update((d) => d.withSavedId(null)));
+    }
+    if (ok) unawaited(outbox.flush());
+  }
+
+  /// Mette il ritratto della bozza in attesa per il personaggio [id].
+  Future<void> _holdPortrait(String id) async {
+    final portraits = _ref.read(creationPortraitProvider.notifier);
+    await portraits.loaded;
+    final jpeg = _ref.read(creationPortraitProvider);
+    if (jpeg == null) return;
+    try {
+      await _ref.read(portraitOutboxProvider.notifier).hold(id, jpeg);
+    } catch (_) {
+      // Memoria del dispositivo piena: resta in attesa finché l'app è aperta.
+    }
   }
 }

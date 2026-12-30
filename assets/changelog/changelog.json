@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.125.0",
+      "date": "2026-12-30",
+      "it": ["Ritratto dei personaggi: tutto pronto per caricare un'immagine dalla galleria, ritagliarla nella cornice e vederla nell'elenco e nella scheda. Per ora la voce resta \"in arrivo\"."],
+      "en": ["Character portraits: everything is ready to upload an image from your gallery, crop it to the frame and see it in the list and on the sheet. For now it still says \"coming soon\"."]
+    },
+    {
       "version": "0.124.0",
       "date": "2026-12-30",
       "it": ["Arti marziali del Monaco: l'app ora calcola colpi senz'armi e armi da monaco (Destrezza al posto della Forza, dado di Arti marziali, solo senza armatura e senza scudo). Il Monaco pronto mostra i suoi numeri.", "Regola nuova in Biblioteca: Arti marziali."],

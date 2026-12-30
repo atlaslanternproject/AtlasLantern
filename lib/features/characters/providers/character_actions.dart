@@ -8,9 +8,11 @@
 //   da un altro dispositivo (character_undo.dart); false = annullato solo in parte.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/portrait_outbox.dart';
 import '../domain/character.dart';
 import '../domain/character_undo.dart';
 import 'character_providers.dart';
+import 'portrait_providers.dart';
 
 final characterActionsProvider = Provider<CharacterActions>(CharacterActions.new);
 
@@ -40,6 +42,8 @@ class CharacterActions {
     final uid = _ref.read(currentUidProvider);
     if (uid == null) return;
     _ref.read(characterRepositoryProvider).delete(uid, id).catchError((Object _) {});
+    // Anche il suo ritratto (senza rete resta in attesa e riprova alla prossima apertura).
+    if (_ref.read(portraitsEnabledProvider)) _ref.read(portraitOutboxProvider.notifier).put(id, null).ignore();
   }
 
   /// Annulla l'azione [before] → [after]; false se una parte era già cambiata altrove.

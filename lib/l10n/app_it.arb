@@ -1579,5 +1579,11 @@
   "faqQ81": "Dove resta la bozza del personaggio?",
   "faqA81": "Solo sul dispositivo che stai usando, salvata da sola a ogni scelta. Non passa sugli altri tuoi dispositivi e si perde se cancelli i dati del browser o dell'app. Ce n'è una sola: prima di sostituirla l'app chiede. Dopo \"Conferma\" il personaggio è salvato sul tuo account e la bozza sparisce.",
   "faqQ82": "Perché per i punteggi c'è solo la serie standard?",
-  "faqA82": "Per ora l'app usa solo la serie standard del manuale 2024 (15, 14, 13, 12, 10, 8): è uguale per tutti e non serve controllare tiri o acquisti. Il background aggiunge poi +2 e +1, oppure +1 a tre caratteristiche. I tiri di dado e l'acquisto a punti sono nelle regole, ma non ancora nell'app."
+  "faqA82": "Per ora l'app usa solo la serie standard del manuale 2024 (15, 14, 13, 12, 10, 8): è uguale per tutti e non serve controllare tiri o acquisti. Il background aggiunge poi +2 e +1, oppure +1 a tre caratteristiche. I tiri di dado e l'acquisto a punti sono nelle regole, ma non ancora nell'app.",
+  "portraitChange": "Cambia",
+  "portraitRemove": "Togli",
+  "portraitLocalNote": "L'immagine resta su questo dispositivo finché non premi Conferma.",
+  "portraitDeviceFull": "Su questo dispositivo non c'è abbastanza spazio per tenere l'immagine. Libera un po' di spazio, o aggiungi il ritratto dalla scheda dopo aver creato il personaggio.",
+  "portraitNotSent": "Il personaggio è salvo, ma il cambio del ritratto non è arrivato online. Per ora resta su questo dispositivo: controlla la connessione e riprova.",
+  "portraitWaiting": "Ritratto in arrivo online: per ora lo vedi solo su questo dispositivo."
 }

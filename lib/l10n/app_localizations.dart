@@ -9496,6 +9496,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For now the app only uses the Standard Array of the 2024 rules (15, 14, 13, 12, 10, 8): it\'s the same for everyone and there are no rolls or purchases to check. The background then adds +2 and +1, or +1 to three abilities. Rolling dice and Point Buy are in the rules, but not in the app yet.'**
   String get faqA82;
+
+  /// No description provided for @portraitChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get portraitChange;
+
+  /// No description provided for @portraitRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get portraitRemove;
+
+  /// No description provided for @portraitLocalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The image stays on this device until you press Confirm.'**
+  String get portraitLocalNote;
+
+  /// No description provided for @portraitDeviceFull.
+  ///
+  /// In en, this message translates to:
+  /// **'There isn\'t enough space on this device to keep the image. Free up some space, or add the portrait from the sheet after creating the character.'**
+  String get portraitDeviceFull;
+
+  /// No description provided for @portraitNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your character is safe, but the portrait change didn\'t get online. For now it stays on this device: check your connection and try again.'**
+  String get portraitNotSent;
+
+  /// No description provided for @portraitWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait on its way online: for now you only see it on this device.'**
+  String get portraitWaiting;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

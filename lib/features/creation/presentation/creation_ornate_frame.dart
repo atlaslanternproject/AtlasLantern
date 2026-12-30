@@ -1,31 +1,32 @@
 // CREAZIONE — la cornice ornata dei disegni (oro, rombi ai quattro lati, riccioli agli angoli) con
-// dentro l'icona della classe, UNICA per Aspetto e Personaggi pronti (30/12/2026). Diventerà il
-// posto del ritratto. Solo decorazione: il lettore di schermo non la legge.
+// dentro il ritratto o l'icona della classe, UNICA per Aspetto, scheda e Personaggi pronti (30/12/2026). Solo decorazione: il lettore di schermo non la legge.
 import 'dart:math';
 import 'package:flutter/material.dart';
 import '../../../compendium/domain/compendium_entry.dart';
 import '../../../compendium/presentation/entry_icon.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_radius.dart';
-
-/// Altezza rispetto alla larghezza (come nei disegni).
-const double _ratio = 1.48;
+import '../../characters/presentation/portrait/ornate_portrait.dart';
 
 class CreationOrnateFrame extends StatelessWidget {
-  const CreationOrnateFrame({super.key, required this.cls, this.width = 100});
+  const CreationOrnateFrame({super.key, required this.cls, this.portrait, this.width = 100});
 
   final CompendiumEntry? cls;
+
+  /// Al posto dell'icona della classe; null = nessun ritratto.
+  final ImageProvider? portrait;
   final double width;
 
   @override
   Widget build(BuildContext context) {
     final p = context.atlas;
-    final size = Size(width, width * _ratio);
+    final size = Size(width, width * ornateFrameRatio);
+    final icon = cls == null ? const SizedBox() : EntryIcon(entry: cls!, size: width * .56);
     return ExcludeSemantics(
       child: CustomPaint(
         size: size,
         painter: _FramePainter(line: p.gold, fill: p.background),
-        child: SizedBox.fromSize(size: size, child: Center(child: cls == null ? null : EntryIcon(entry: cls!, size: width * .56))),
+        child: SizedBox.fromSize(size: size, child: portrait == null ? Center(child: icon) : OrnatePortrait(image: portrait!, fallback: icon)),
       ),
     );
   }

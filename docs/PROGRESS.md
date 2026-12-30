@@ -2422,3 +2422,9 @@ Valutazione: 1) esiste già? sì, tre riquadri in `monster_view.dart`; 2) estrat
 Valutazione: 1) esistono REG039, REG040, REG087 e REG146 → riusate; 2) regola nuova in un solo file `lib/rules/classi/reg148_arti_marziali.dart`, dado dalla colonna `martialArts` dei dati; 3) tocca `creation_attacks.dart` e le mosse dei Personaggi pronti, test `reg148_arti_marziali_test` e `ways_test`.
 - Tolta l'eccezione "nessun numero per il Monaco"; sotto la lancia compare anche il colpo senz'armi. Nessuna classe citata nel codice.
 - Da approvare: REG148 (DA-CONFERMARE 66).
+
+## Ritratto dei personaggi (30/12/2026) — branch `tappa-creazione-100` (v0.125.0, NON pubblicata, interruttore spento)
+Valutazione: 1) scelta, ritaglio e riduzione a 512 px esistono (`pick_image_flow.dart`) → riusati identici; 2) moduli unici nuovi: `portrait_repository.dart` (Storage), `portrait_outbox.dart` (ciò che aspetta di andare online), `ornate_portrait.dart` (come si vede), `creation_portrait_provider.dart` (ritratto della bozza); 3) tocca passo 8, Riepilogo, elenco, scheda, eliminazione di personaggio e account, avviso all'uscita, `storage.rules`. Test: `portrait_test`, emulatore.
+- Prima di Conferma l'immagine resta sul dispositivo; parte solo dopo il sì del server; se fallisce il personaggio è salvo e la scheda dice "Riprova".
+- Nessuna modifica alle regole Firestore. Emulatore: Firestore 182/182, Storage 35/35 (18 prove nuove).
+- Accensione: ok del proprietario → `firebase deploy --only storage` → interruttore a true, testi di DA-CONFERMARE 67 → controlli → sito.

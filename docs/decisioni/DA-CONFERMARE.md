@@ -996,3 +996,13 @@ Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (
 2. **Scelta proposta dall'app**: tra Forza e Destrezza, e tra dado dell'arma e dado di Arti marziali, mostra il valore più alto. Al tavolo si può usare l'altro.
 3. **Nella creazione** i benefici valgono se la CA mostrata non usa armatura né scudo; un Monaco con un'armatura addosso torna ai numeri normali.
 4. **2014 → 2024**: il dado parte da 1d6 (era 1d4) e il colpo bonus non richiede più di aver attaccato prima.
+
+## 67. Ritratto dei personaggi (30/12/2026)
+1. **Regole Storage nuove**: un blocco in più, `users/{uid}/characters/{characterId}`. Legge, scrive e cancella solo il proprietario; meno di 1 MB; JPEG, PNG o WebP. Niente altro cambia. **Da pubblicare solo con il tuo ok**, poi `FeatureFlags.characterPortraitsEnabled = true`.
+2. **Informativa privacy, frase da approvare** (si aggiunge quando si accende l'interruttore). IT: «I ritratti dei tuoi personaggi, se li carichi: un'immagine per personaggio, che vedi solo tu. Si cancellano quando togli il ritratto, elimini il personaggio o elimini l'account.» EN: «Your characters' portraits, if you upload them: one image per character, visible only to you. They are deleted when you remove the portrait, delete the character or delete your account.»
+3. Insieme all'interruttore vanno aggiornati anche "Cosa salviamo" (`dataWhatWeStoreBody`) e la risposta su "Elimina account" (`faqA9`), più una FAQ nuova sul ritratto.
+4. **Solo tu vedi i ritratti**: quando ci saranno le campagne servirà una regola nuova per mostrarli al gruppo e al DM.
+5. **Senza rete** un ritratto già online può non vedersi: al suo posto c'è l'icona. Quello appena scelto si vede sempre.
+6. **Esportazione dei dati**: il ritratto non c'è, come quello del profilo.
+7. **Senza ritratto** l'elenco dei personaggi mostra l'icona di oggi (quella dei personaggi, non della classe): non l'ho cambiata. La scheda mostra l'icona della classe nella cornice.
+8. **Sprite a pezzi**: resta "in arrivo".

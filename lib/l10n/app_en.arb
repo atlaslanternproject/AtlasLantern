@@ -1921,5 +1921,11 @@
   "faqQ81": "Where is the character draft kept?",
   "faqA81": "Only on the device you are using, saved by itself at every choice. It doesn't move to your other devices and is lost if you clear the browser or app data. There is only one: the app asks before replacing it. After \"Confirm\" the character is saved to your account and the draft disappears.",
   "faqQ82": "Why is only the Standard Array available for scores?",
-  "faqA82": "For now the app only uses the Standard Array of the 2024 rules (15, 14, 13, 12, 10, 8): it's the same for everyone and there are no rolls or purchases to check. The background then adds +2 and +1, or +1 to three abilities. Rolling dice and Point Buy are in the rules, but not in the app yet."
+  "faqA82": "For now the app only uses the Standard Array of the 2024 rules (15, 14, 13, 12, 10, 8): it's the same for everyone and there are no rolls or purchases to check. The background then adds +2 and +1, or +1 to three abilities. Rolling dice and Point Buy are in the rules, but not in the app yet.",
+  "portraitChange": "Change",
+  "portraitRemove": "Remove",
+  "portraitLocalNote": "The image stays on this device until you press Confirm.",
+  "portraitDeviceFull": "There isn't enough space on this device to keep the image. Free up some space, or add the portrait from the sheet after creating the character.",
+  "portraitNotSent": "Your character is safe, but the portrait change didn't get online. For now it stays on this device: check your connection and try again.",
+  "portraitWaiting": "Portrait on its way online: for now you only see it on this device."
 }
