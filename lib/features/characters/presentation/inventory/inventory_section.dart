@@ -151,7 +151,7 @@ class AddItemButton extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AtlasRadius.md)),
       ),
       onPressed: () => _ask(context),
-      icon: const Icon(Icons.add),
+      icon: const AtlasIcon(AtlasIcons.setPlus),
       // Lo stile sta sul testo: così resta il carattere del tema.
       label: Text(context.l10n.inventoryAddItem, textAlign: TextAlign.center, style: AtlasText.body.copyWith(color: p.readableOn(p.gold), fontWeight: FontWeight.bold, height: 1.2)),
     );
