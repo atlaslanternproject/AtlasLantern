@@ -91,6 +91,10 @@
      }
     }
    ]
+  },
+  "intro": {
+   "it": "Vede al buio e ha un po' di magia. Quale magia, dipende dal lignaggio che scegli.",
+   "en": "Sees in the dark and has a little magic. Which magic depends on the lineage you choose."
   }
  },
  "links": [

@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import '../../../../compendium/domain/compendium_entry.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/atlas_palette.dart';
-import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
 import '../../../../rules/rules.dart';
 import '../../domain/creation_draft.dart';
@@ -88,7 +87,6 @@ class EquipmentStep extends StatelessWidget {
           (d, o, l) => d.withBgEquipment(o, l),
           draft.bgPicks,
         ),
-      const SizedBox(height: AtlasSpacing.md),
       Text(l10n.creationEquipmentNote, style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
     ]);
   }

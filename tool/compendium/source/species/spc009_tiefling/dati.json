@@ -83,6 +83,10 @@
      }
     }
    ]
+  },
+  "intro": {
+   "it": "Ha un legame con i piani inferiori. Vede al buio, resiste a un tipo di danno e ha un po' di magia.",
+   "en": "Has a tie to the Lower Planes. Sees in the dark, resists one damage type and has a little magic."
   }
  },
  "links": [

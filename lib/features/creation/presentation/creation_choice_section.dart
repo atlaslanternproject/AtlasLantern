@@ -1,7 +1,8 @@
 // CREAZIONE — UNA scelta a schermo, uguale in ogni passo e nella Scheda veloce (30/12/2026):
 // - [CreationChoiceSection]: titolo con il conto e le voci (le scelte di sempre: abilità, taglia…);
 // - [CreationChoiceFold]: la stessa scelta in una riga chiusa (privilegi, talenti, strumenti),
-//   con il segno di completo e, da chiusa, ciò che si è scelto.
+//   con il segno di completo e, da chiusa, ciò che si è scelto (creation_fold.dart). Sul telefono
+//   anche [CreationChoiceSection] diventa una tendina.
 // Trucchetti e incantesimi usano il selettore con ricerca (creation_spell_picker.dart).
 // Il testo del privilegio e dell'opzione scelta è quello SRD della classe (class_text.dart).
 import 'package:flutter/material.dart';
@@ -13,10 +14,11 @@ import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
-import '../../../core/widgets/cards/atlas_fold_row.dart';
+import '../../../compendium/presentation/glossary/glossary_help.dart';
 import '../domain/creation_choice.dart';
 import '../domain/creation_draft.dart';
 import '../domain/creation_view.dart';
+import 'creation_fold.dart';
 import 'creation_names.dart';
 import 'creation_spell_picker.dart';
 import 'creation_widgets.dart';
@@ -60,7 +62,7 @@ class CreationShortNotice extends StatelessWidget {
 
 /// Le voci di una scelta (senza titolo).
 class CreationChoiceOptions extends StatelessWidget {
-  const CreationChoiceOptions({super.key, required this.view, required this.choice, required this.onChange, this.columns, this.fixed = const []});
+  const CreationChoiceOptions({super.key, required this.view, required this.choice, required this.onChange, this.columns, this.fixed = const [], this.onShown});
 
   final CreationView view;
   final CreationChoice choice;
@@ -70,11 +72,14 @@ class CreationChoiceOptions extends StatelessWidget {
   /// Voci che si hanno sempre, mostrate per prime nella stessa griglia (il Comune).
   final List<CreationOption> fixed;
 
+  /// Incantesimo toccato, per chi ne mostra la scheda altrove (computer); null = sotto la riga.
+  final ValueChanged<String>? onShown;
+
   @override
   Widget build(BuildContext context) {
     final names = CreationNames.of(context, view.catalog);
     if (choice.kind == ChoiceKind.cantrip || choice.kind == ChoiceKind.spell) {
-      return CreationSpellPicker(view: view, choice: choice, onChange: onChange);
+      return CreationSpellPicker(view: view, choice: choice, onChange: onChange, onShown: onShown);
     }
     final picks = view.draft.picks(choice.id);
     String? note(String code) {
@@ -117,32 +122,38 @@ class CreationChoiceOptions extends StatelessWidget {
 }
 
 class CreationChoiceSection extends StatelessWidget {
-  const CreationChoiceSection({super.key, required this.view, required this.choice, required this.onChange, this.help, this.columns});
+  const CreationChoiceSection({super.key, required this.view, required this.choice, required this.onChange, this.help, this.columns, this.onShown});
 
   final CreationView view;
   final CreationChoice choice;
   final DraftChange onChange;
   final String? help;
   final int? columns;
+  final ValueChanged<String>? onShown;
 
   @override
-  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+  Widget build(BuildContext context) => AtlasLayout.isPhone(context)
+      ? CreationChoiceFold(view: view, choice: choice, onChange: onChange, help: help)
+      : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         CreationSectionTitle(
           CreationNames.of(context, view.catalog).title(choice),
           count: choice.count > 1 ? view.draft.picks(choice.id).length : null,
           of: choice.count,
           help: help,
         ),
-        CreationChoiceOptions(view: view, choice: choice, onChange: onChange, columns: columns),
+        CreationChoiceOptions(view: view, choice: choice, onChange: onChange, columns: columns, onShown: onShown),
       ]);
 }
 
 class CreationChoiceFold extends StatelessWidget {
-  const CreationChoiceFold({super.key, required this.view, required this.choice, required this.onChange});
+  const CreationChoiceFold({super.key, required this.view, required this.choice, required this.onChange, this.help});
 
   final CreationView view;
   final CreationChoice choice;
   final DraftChange onChange;
+
+  /// Codice del glossario per il "?" (null = niente).
+  final String? help;
 
   /// Testi SRD del privilegio e dell'opzione scelta (solo per le scelte di classe con opzioni).
   List<String> _texts(String lang) {
@@ -158,25 +169,29 @@ class CreationChoiceFold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.atlas;
     final names = CreationNames.of(context, view.catalog);
     final picks = view.draft.picks(choice.id);
-    final done = view.choiceDone(choice);
     final texts = _texts(names.lang);
+    final count = CreationCount(count: picks.length, of: choice.count);
+    // Testo molto grande su telefono stretto: il conto va dentro, sotto il titolo.
+    final cramped = AtlasLayout.isCramped(MediaQuery.sizeOf(context).width, MediaQuery.textScalerOf(context).scale(1));
     return Padding(
       padding: const EdgeInsets.only(top: AtlasSpacing.sm),
-      child: AtlasFoldRow(
-        key: Key('creation-fold-${choice.id}'),
-        leading: Icon(done ? Icons.check_circle_outline : Icons.radio_button_unchecked, color: done ? p.success : p.gold),
+      child: CreationFold(
+        id: choice.id,
+        // Se le voci non bastano la riga resta aperta: l'avviso si deve vedere.
+        done: view.choiceDone(choice) && !view.short(choice),
         title: names.title(choice),
-        preview: [
-          context.l10n.creationCount(picks.length, view.needed(choice)),
-          if (picks.isNotEmpty) [for (final x in picks) names.option(choice, x)].join(', '),
-        ].join(' · '),
+        badge: cramped ? null : count,
+        preview: picks.isEmpty ? context.l10n.creationToFinish : [for (final x in picks) names.option(choice, x)].join(', '),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (texts.isNotEmpty) ...[EntryText(texts.first), const SizedBox(height: AtlasSpacing.sm)],
-          Align(alignment: AlignmentDirectional.centerEnd, child: CreationCount(count: picks.length, of: choice.count)),
-          const SizedBox(height: AtlasSpacing.sm),
+          if (cramped || help != null)
+            Wrap(alignment: WrapAlignment.end, crossAxisAlignment: WrapCrossAlignment.center, children: [
+              if (help case final term?) GlossaryHelpButton(termId: term),
+              if (cramped) count,
+            ]),
+          if (cramped) const SizedBox(height: AtlasSpacing.sm),
           CreationChoiceOptions(view: view, choice: choice, onChange: onChange),
           for (final t in texts.skip(1)) Padding(padding: const EdgeInsets.only(top: AtlasSpacing.sm), child: EntryText(t)),
         ]),

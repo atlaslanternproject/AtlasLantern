@@ -420,6 +420,10 @@
    "AST004": 8,
    "AST005": 10,
    "AST006": 12
+  },
+  "intro": {
+   "it": "Sa usare tutte le armi e tutte le armature. È semplice da giocare e sempre utile.",
+   "en": "Can use every weapon and every armor. Easy to play and always useful."
   }
  },
  "links": [

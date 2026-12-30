@@ -24,6 +24,7 @@ import 'creation_draft_note.dart';
 import 'creation_notice.dart';
 import 'creation_step_bar.dart';
 import 'creation_step_body.dart';
+import 'creation_theme.dart';
 
 class CreationPage extends ConsumerWidget {
   const CreationPage({super.key});
@@ -36,8 +37,11 @@ class CreationPage extends ConsumerWidget {
     final step = CreationStep.values[view.draft.step.clamp(0, CreationStep.values.length - 1)];
     void open(CreationStep s) => ref.read(creationDraftProvider.notifier).update((d) => d.withStep(s.index));
     final last = step == CreationStep.riepilogo;
+    final phone = AtlasLayout.isPhone(context);
+    final gap = SizedBox(height: phone ? AtlasSpacing.sm : AtlasSpacing.md);
     return CreationDraftGuard(
-      child: AtlasFixedHeaderPage(
+      child: CreationTheme(child: AtlasFixedHeaderPage(
+      compactOnPhone: true,
       title: l10n.creationTitle,
       onBack: () => context.pop(),
       contentWidth: (available) => AtlasLayout.creationContentWidth(available, screenWidth: MediaQuery.sizeOf(context).width),
@@ -45,13 +49,13 @@ class CreationPage extends ConsumerWidget {
         final inset = AtlasPageInset.of(context);
         return ListView(
           key: const Key('creation-list'),
-          padding: EdgeInsets.fromLTRB(inset, 0, inset, AtlasSpacing.lg),
+          padding: EdgeInsets.fromLTRB(inset, 0, inset, phone ? AtlasSpacing.sm2 : AtlasSpacing.lg),
           children: [
             CreationStepBar(current: step, done: view.done, problems: {for (final x in view.problems) x.choice.step}, onOpen: open),
-            const SizedBox(height: AtlasSpacing.sm),
-            Text(l10n.creationStepName(step.name), style: AtlasText.pageTitle.copyWith(color: p.textPrimary).withTitleFont(context)),
-            Text(l10n.creationStepHint(step.name), style: AtlasText.body.copyWith(color: p.textSecondary)),
-            const SizedBox(height: AtlasSpacing.md),
+            if (!phone) const SizedBox(height: AtlasSpacing.sm),
+            Text(l10n.creationStepName(step.name), style: (phone ? AtlasText.cardTitle : AtlasText.pageTitle).copyWith(color: p.textPrimary).withTitleFont(context)),
+            Text(l10n.creationStepHint(step.name), style: AtlasText.body.copyWith(color: p.textSecondary, height: 1.2)),
+            SizedBox(height: phone ? AtlasSpacing.sm2 : AtlasSpacing.md),
             // Nel Riepilogo gli avvisi stanno sotto l'elenco dei passi.
             if (!last) CreationProblems(view: view, current: step, onOpen: open),
             KeyedSubtree(
@@ -64,9 +68,9 @@ class CreationPage extends ConsumerWidget {
                 open: open,
               ),
             ),
-            const SizedBox(height: AtlasSpacing.md),
+            gap,
             const CreationDraftNote(),
-            const SizedBox(height: AtlasSpacing.md),
+            gap,
             if (last)
               CreationConfirm(view: view, onBack: () => open(CreationStep.dettagli))
             else
@@ -78,7 +82,7 @@ class CreationPage extends ConsumerWidget {
           ],
         );
       }),
-      ),
+      )),
     );
   }
 }

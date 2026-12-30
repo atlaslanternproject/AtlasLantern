@@ -68,6 +68,10 @@
      "damage": "DMG013"
     }
    ]
+  },
+  "intro": {
+   "it": "Discende dai giganti. È grande, veloce e ha un dono che scegli tu.",
+   "en": "Descends from giants. Big, fast and with a gift that you choose."
   }
  },
  "links": [

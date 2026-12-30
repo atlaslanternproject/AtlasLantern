@@ -51,7 +51,8 @@
        "it": "Libro degli incantesimi",
        "en": "Spellbook"
       },
-      "weightLb": 3, "count": 1
+      "weightLb": 3,
+      "count": 1
      },
      {
       "id": "OBJ035",
@@ -547,6 +548,10 @@
     "SPL058",
     "SPL038"
    ]
+  },
+  "intro": {
+   "it": "Studia la magia sui libri. Ha pochi punti ferita, ma una soluzione per ogni problema.",
+   "en": "Studies magic in books. Has few hit points, but a solution for every problem."
   }
  },
  "links": [

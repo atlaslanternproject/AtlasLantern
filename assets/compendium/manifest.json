@@ -8,14 +8,14 @@
   },
   "backgrounds": {
    "file": "backgrounds_srd.json",
-   "version": 2,
-   "sha256": "bd947d2f300d0150e5a7f213e16951e3ce5bcf9d16f97c4f067976166a74efaa",
+   "version": 3,
+   "sha256": "1d6b4575aa6a76593204d0d85b7df5cc2a984ba99f76376e5c59ce98dfa31144",
    "entries": 4
   },
   "classes": {
    "file": "classes_srd.json",
-   "version": 13,
-   "sha256": "5b3de07bb65afab0bde0372b448ea5d15771fdb0bc81cb1bd35377c4cb034151",
+   "version": 14,
+   "sha256": "7a8660290e57d8dc38f79fd4e756642969186ad769044f240f772e177da3eac0",
    "entries": 24
   },
   "conditions": {
@@ -62,8 +62,8 @@
   },
   "species": {
    "file": "species_srd.json",
-   "version": 5,
-   "sha256": "1066ac90721700ac923bcb3d1b3f6cedbc8d1465bf29a958f2eb5cb060b087ea",
+   "version": 6,
+   "sha256": "71e92c9358d156b246f4415a4f249d53e55ad222633775e79732aceecf6a0c9a",
    "entries": 9
   },
   "spell_actions": {

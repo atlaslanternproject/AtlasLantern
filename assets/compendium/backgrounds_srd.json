@@ -1,7 +1,7 @@
 {
  "pack": "backgrounds",
  "source": "srd52",
- "version": 2,
+ "version": 3,
  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
  "entries": [
   {
@@ -10,7 +10,7 @@
    "type": "background",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Accolito",
     "en": "Acolyte"
@@ -70,6 +70,10 @@
       "items": [],
       "gp": 50
      }
+    },
+    "intro": {
+     "it": "Hai servito in un tempio, tra riti e preghiere. Conosci la religione e sai capire le persone.",
+     "en": "You served in a temple, among rites and prayers. You know religion and can read people."
     }
    },
    "text": {
@@ -98,7 +102,7 @@
    "type": "background",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Criminale",
     "en": "Criminal"
@@ -153,6 +157,10 @@
       "items": [],
       "gp": 50
      }
+    },
+    "intro": {
+     "it": "Hai vissuto fuori dalla legge. Sei svelto di mano, silenzioso e sempre all'erta.",
+     "en": "You lived outside the law. You have quick hands, move silently and are always alert."
     }
    },
    "text": {
@@ -179,7 +187,7 @@
    "type": "background",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Sapiente",
     "en": "Sage"
@@ -235,6 +243,10 @@
       "items": [],
       "gp": 50
      }
+    },
+    "intro": {
+     "it": "Hai passato anni tra libri e pergamene. Conosci la magia e la storia.",
+     "en": "You spent years among books and scrolls. You know magic and history."
     }
    },
    "text": {
@@ -261,7 +273,7 @@
    "type": "background",
    "source": "srd52",
    "status": "approvata",
-   "version": 1,
+   "version": 2,
    "name": {
     "it": "Soldato",
     "en": "Soldier"
@@ -329,6 +341,10 @@
       "items": [],
       "gp": 50
      }
+    },
+    "intro": {
+     "it": "Hai imparato a combattere sul campo. Sei forte, resistente e sai farti rispettare.",
+     "en": "You learned to fight in the field. You are strong, tough and know how to command respect."
     }
    },
    "text": {

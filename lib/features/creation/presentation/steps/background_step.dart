@@ -17,6 +17,7 @@ import '../creation_detail_card.dart';
 import '../creation_increase.dart';
 import '../creation_layout.dart';
 import '../creation_names.dart';
+import '../creation_panorama.dart';
 import '../creation_row_card.dart';
 
 class BackgroundStep extends StatelessWidget {
@@ -44,7 +45,7 @@ class BackgroundStep extends StatelessWidget {
             selected: b.id == chosen?.id,
             onTap: () => onChange((d) => d.withBackground(b.id)),
           ),
-          const SizedBox(height: AtlasSpacing.sm),
+          if (b != backgrounds.last) const SizedBox(height: AtlasSpacing.sm),
         ],
       ]),
       side: chosen == null ? null : _detail(context, names, chosen),
@@ -58,6 +59,7 @@ class BackgroundStep extends StatelessWidget {
     final tools = backgroundToolChoice(bg);
     return CreationDetailCard(
       entry: bg,
+      scene: CreationScene.study,
       facts: [
         for (final s in backgroundSkills(bg)) names.entry(s),
         if (backgroundFeat(bg) case final f?) l10n.creationFeat(names.entry(f)),

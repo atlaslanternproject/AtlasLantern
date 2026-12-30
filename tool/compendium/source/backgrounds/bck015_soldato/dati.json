@@ -62,6 +62,10 @@
     "items": [],
     "gp": 50
    }
+  },
+  "intro": {
+   "it": "Hai imparato a combattere sul campo. Sei forte, resistente e sai farti rispettare.",
+   "en": "You learned to fight in the field. You are strong, tough and know how to command respect."
   }
  },
  "links": [

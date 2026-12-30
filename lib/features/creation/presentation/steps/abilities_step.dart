@@ -57,7 +57,7 @@ class AbilitiesStep extends StatelessWidget {
     final free = [for (final v in standardArray) if (!draft.scores.containsValue(v)) v];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(children: [
-        Expanded(child: Text(l10n.creationStandardHint(standardArray.join(', ')), style: AtlasText.body.copyWith(color: p.textSecondary))),
+        Expanded(child: Text(l10n.creationStandardHint(standardArray.join(', ')), style: AtlasText.subtitle.copyWith(color: p.textSecondary))),
         const GlossaryHelpButton(termId: GlossaryTerm.abilityScore),
       ]),
       if (free.isNotEmpty) ...[

@@ -19,16 +19,19 @@ const double ornateFrameInset = 9;
 const double ornateFrameAspect = (100 - 2 * ornateFrameInset) / (100 * ornateFrameRatio - 2 * ornateFrameInset);
 
 class OrnatePortrait extends StatelessWidget {
-  const OrnatePortrait({super.key, required this.image, required this.fallback});
+  const OrnatePortrait({super.key, required this.image, required this.fallback, this.scale = 1});
 
   final ImageProvider image;
   final Widget fallback;
 
+  /// Larghezza della cornice diviso 100: il bordo cresce con lei.
+  final double scale;
+
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.all(ornateFrameInset),
+        padding: EdgeInsets.all(ornateFrameInset * scale),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(AtlasRadius.lg - ornateFrameInset / 2),
+          borderRadius: BorderRadius.circular((AtlasRadius.lg - ornateFrameInset / 2) * scale),
           child: SizedBox.expand(
             child: Image(image: image, fit: BoxFit.cover, gaplessPlayback: true, errorBuilder: (_, _, _) => Center(child: fallback)),
           ),

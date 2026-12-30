@@ -9,6 +9,7 @@
 // Con [trailing] il titolo sta su UNA riga (si rimpicciolisce se serve, mai spezzato a metà
 // parola) e il sottotitolo va sotto, su tutta la larghezza: così i comandi non lo stringono.
 // Senza questi due l'intestazione è identica a prima.
+// [compact] (30/12/2026, creazione sul telefono): titolo più piccolo e meno spazio sopra e sotto.
 import 'package:flutter/material.dart';
 import '../../theme/atlas_typography.dart';
 import '../../theme/atlas_palette.dart';
@@ -38,22 +39,23 @@ class AtlasSettingsHeader extends StatelessWidget {
     this.subtitle,
     this.trailing,
     this.titleReplacement,
+    this.compact = false,
   });
+  final bool compact;
   @override
   Widget build(BuildContext context) {
     // Margini laterali uguali a quelli dell'elenco sotto (atlas_layout.dart).
     final inset = AtlasPageInset.of(context);
+    final titleStyle = (compact ? AtlasText.compactTitle : AtlasText.pageTitle).withTitleFont(context).copyWith(color: context.atlas.textPrimary);
     final titles = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           title,
-          style: AtlasText.pageTitle.withTitleFont(context).copyWith(
-            color: context.atlas.textPrimary,
-          ),
+          style: titleStyle,
         ),
         if (subtitle != null) ...[
-          const SizedBox(height: AtlasSpacing.xs),
+          if (!compact) const SizedBox(height: AtlasSpacing.xs),
           Text(
             subtitle!,
             style: AtlasText.subtitle.copyWith(color: context.atlas.textSecondary),
@@ -61,7 +63,6 @@ class AtlasSettingsHeader extends StatelessWidget {
         ],
       ],
     );
-    final titleStyle = AtlasText.pageTitle.withTitleFont(context).copyWith(color: context.atlas.textPrimary);
     // Con i comandi: titolo su una riga (rimpicciolito se non ci sta) e sottotitolo sotto.
     final oneLineTitle = FittedBox(
       fit: BoxFit.scaleDown,
@@ -87,7 +88,7 @@ class AtlasSettingsHeader extends StatelessWidget {
           ],
         );
     return Padding(
-      padding: EdgeInsets.fromLTRB(inset, AtlasSpacing.md, inset, AtlasSpacing.md),
+      padding: EdgeInsets.symmetric(horizontal: inset, vertical: compact ? AtlasSpacing.xs : AtlasSpacing.md),
       child: trailing == null
           ? row(0)
           : LayoutBuilder(

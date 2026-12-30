@@ -9,7 +9,6 @@ import '../../../../core/theme/atlas_layout.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
-import '../../../../core/widgets/cards/atlas_card.dart';
 import '../../../../core/widgets/cards/atlas_fold_row.dart';
 import '../../../characters/domain/character_limits.dart';
 import '../../../characters/domain/character_story.dart';
@@ -20,6 +19,7 @@ import '../creation_frame.dart';
 import '../creation_layout.dart';
 import '../creation_names.dart';
 import 'appearance_step.dart';
+import '../creation_theme.dart';
 
 class DetailsStep extends StatelessWidget {
   const DetailsStep({super.key, required this.view, required this.onChange, required this.onWrite});
@@ -34,7 +34,9 @@ class DetailsStep extends StatelessWidget {
     final p = context.atlas;
     final names = CreationNames.of(context, view.catalog);
     final wide = AtlasLayout.formFactor(MediaQuery.sizeOf(context).width) == AtlasFormFactor.computer;
-    const gap = SizedBox(height: AtlasSpacing.md);
+    final phone = AtlasLayout.isPhone(context);
+    final space = phone ? AtlasSpacing.sm : AtlasSpacing.md;
+    final gap = SizedBox(height: space);
     Widget field(String id, int lines, {bool framed = true}) => StoryField(id: id, view: view, onWrite: onWrite, lines: lines, framed: framed);
 
     final chosen = view.draft.story[storyAlignment];
@@ -49,7 +51,7 @@ class DetailsStep extends StatelessWidget {
     final note = Text(l10n.creationDetailsNote, style: AtlasText.subtitle.copyWith(color: p.textSecondary));
     final side = wide
         ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            AtlasCard(
+            CreationCard(
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Text(l10n.creationStoryLabel(storyAlignment), textAlign: TextAlign.center, style: AtlasText.body.copyWith(color: p.gold, fontWeight: FontWeight.bold).withTitleFont(context)),
                 const SizedBox(height: AtlasSpacing.sm),
@@ -93,12 +95,12 @@ class DetailsStep extends StatelessWidget {
         LayoutBuilder(builder: (context, c) {
           final columns = AtlasLayout.isCramped(c.maxWidth, MediaQuery.textScalerOf(context).scale(1)) ? 1 : 2;
           final width = (c.maxWidth - AtlasSpacing.md * (columns - 1)) / columns;
-          return Wrap(spacing: AtlasSpacing.md, runSpacing: AtlasSpacing.md, children: [
-            for (final id in const ['personality', 'ideals', 'bonds', 'flaws']) SizedBox(width: width, child: field(id, 3)),
+          return Wrap(spacing: AtlasSpacing.md, runSpacing: space, children: [
+            for (final id in const ['personality', 'ideals', 'bonds', 'flaws']) SizedBox(width: width, child: field(id, phone ? 2 : 3)),
           ]);
         }),
         gap,
-        field('backstory', 4),
+        field('backstory', phone ? 2 : 4),
       ]),
     );
   }

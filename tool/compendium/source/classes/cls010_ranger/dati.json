@@ -538,7 +538,11 @@
      "SPL036"
     ]
    }
-  ]
+  ],
+  "intro": {
+   "it": "Esploratore e cacciatore. Combatte con arco o lame e conosce la magia della natura.",
+   "en": "Explorer and hunter. Fights with bow or blades and knows the magic of nature."
+  }
  },
  "links": [
   "AST002",

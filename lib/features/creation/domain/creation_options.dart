@@ -45,6 +45,15 @@ List<String> classPrimary(CompendiumEntry classEntry) {
   return [for (final a in (p['all'] ?? p['any'] ?? const []) as List) '$a'];
 }
 
+/// Le primarie da evidenziare in un personaggio già fatto: con una primaria a scelta (Guerriero:
+/// Forza o Destrezza) solo quella più alta fra i suoi [scores].
+List<String> playedPrimary(CompendiumEntry classEntry, Map<String, int> scores) {
+  final any = (classEntry.data['primary'] as Map?)?['any'];
+  final all = classPrimary(classEntry);
+  if (any == null || all.length < 2) return all;
+  return [all.reduce((a, b) => (scores[b] ?? 0) > (scores[a] ?? 0) ? b : a)];
+}
+
 // --- Background (passo 2) ---
 
 /// Le tre caratteristiche del background (AST…, data.abilities).

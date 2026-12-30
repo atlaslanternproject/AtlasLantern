@@ -4749,7 +4749,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get creationDraftNote => 'Draft saved automatically, only on this device: it is lost if you clear the browser or app data.';
+  String get creationDraftNote => 'Draft saved automatically';
 
   @override
   String get creationBack => 'Back';
@@ -4898,7 +4898,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get creationSpellHint => 'Tap a spell to choose or remove it: its short card appears right below.';
+  String get creationSpellHint => 'Tap a spell to choose or remove it: you see its short card right away.';
 
   @override
   String get faqQ68 => 'What is \"Guide me\" and where is the character I\'m creating?';
@@ -6412,4 +6412,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA83 => 'While creating it, in the Appearance step, or later from its sheet: tap \"Upload a portrait\", pick the image and crop it to the frame. Use \"Change\" and \"Remove\" whenever you like. During creation the image stays on your device and goes online only after \"Confirm\". Only you can see it, and it is deleted with the character. The app doesn\'t create images: it uses the ones you already have.';
+
+  @override
+  String creationSpellShowAll(int count) {
+    return 'Show all and search ($count)';
+  }
+
+  @override
+  String creationGearMore(int count) {
+    return 'And $count more things';
+  }
+
+  @override
+  String creationReadyMoveNote(String id) {
+    String _temp0 = intl.Intl.selectLogic(
+      id,
+      {
+        'CLS001_1': 'Bonus Action: more damage and Resistance to physical damage',
+        'CLS001_3': 'Your Hit Point Die is the d12, the highest of all',
+        'CLS002_1': 'Bonus Action: if they fail a D20 Test, they add 1d6',
+        'CLS003_1': 'Up to three creatures: +1d4 to attack rolls and saving throws',
+        'CLS005_2': 'Bonus Action: regain 1d10 + 1 HP',
+        'CLS005_3': 'Enemies will have to get past you',
+        'CLS006_2': 'Once per turn: 1d6 extra damage',
+        'CLS006_3': 'Hiding takes your action: look for good cover',
+        'CLS007_1': 'Without armor your AC becomes 13 + Dexterity',
+        'CLS008_2': 'Add your Proficiency Bonus to Initiative',
+        'CLS008_3': 'With no armor or shield your AC is 10 + Dexterity + Wisdom',
+        'CLS009_2': 'Bonus Action: 5 HP to share out, back after a Long Rest',
+        'CLS009_3': 'Instead of one attack: 1d10 damage in a cone or a line',
+        'CLS010_1': 'Bonus Action: 1d6 extra damage each time you hit it',
+        'CLS011_1': 'Bonus Action, 1 minute: DC +1 and Advantage on spell attacks',
+        'CLS012_1': 'Without a spell slot: your AC becomes 13 + Dexterity',
+        'CLS012_2': 'Bonus Action: 1d6 extra damage each time you hit it',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
 }

@@ -705,6 +705,10 @@
     "SPL011",
     "SPL059"
    ]
+  },
+  "intro": {
+   "it": "Ha stretto un patto con un essere potente. Ha pochi slot, ma li recupera anche con un riposo breve.",
+   "en": "Has made a pact with a powerful being. Has few spell slots, but regains them even on a Short Rest."
   }
  },
  "links": [

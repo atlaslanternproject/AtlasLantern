@@ -7,7 +7,6 @@ import '../../../../core/theme/atlas_layout.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
-import '../../../../core/widgets/cards/atlas_card.dart';
 import '../../domain/creation_steps.dart';
 import '../../domain/creation_view.dart';
 import '../creation_hero_card.dart';
@@ -15,6 +14,7 @@ import '../creation_layout.dart';
 import '../creation_missing_text.dart';
 import '../creation_names.dart';
 import '../creation_notice.dart';
+import '../creation_theme.dart';
 
 class SummaryStep extends StatelessWidget {
   const SummaryStep({super.key, required this.view, required this.onOpen});
@@ -32,7 +32,7 @@ class SummaryStep extends StatelessWidget {
     return CreationTwoPanes(
       side: CreationHeroCard(view: view),
       main: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        AtlasCard(
+        CreationCard(
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Text(l10n.creationSummaryTitle, style: AtlasText.optionTitle.copyWith(color: p.textPrimary).withTitleFont(context)),
             for (final (i, s) in steps.indexed) ...[
@@ -41,7 +41,7 @@ class SummaryStep extends StatelessWidget {
             ],
           ]),
         ),
-        const SizedBox(height: AtlasSpacing.md),
+        const SizedBox(height: AtlasSpacing.sm),
         CreationProblems(view: view, onOpen: onOpen),
         CreationMissingList(view: view, onOpen: onOpen),
       ]),
@@ -61,7 +61,7 @@ class SummaryStep extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: AtlasSpacing.sm),
+            padding: EdgeInsets.symmetric(vertical: AtlasLayout.isPhone(context) ? AtlasSpacing.xs : AtlasSpacing.sm),
             child: Row(children: [
               Icon(done ? Icons.check : Icons.warning_amber_rounded, color: done ? p.success : p.gold, semanticLabel: done ? l10n.creationStepDone : l10n.creationStepProblem),
               const SizedBox(width: AtlasSpacing.sm2),

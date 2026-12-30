@@ -448,7 +448,11 @@
      "shield": true
     }
    }
-  ]
+  ],
+  "intro": {
+   "it": "Combatte in mischia spinto dall'ira. Ha più punti ferita di tutti e regge i colpi più duri.",
+   "en": "Fights up close, driven by rage. Has more hit points than anyone and withstands the hardest blows."
+  }
  },
  "links": [
   "AST001",

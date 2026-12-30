@@ -4,6 +4,7 @@
 // propone mai un testo. Campi e lunghezze: storyLimits (character_story.dart).
 import 'package:flutter/material.dart';
 import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../core/theme/atlas_layout.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_radius.dart';
 import '../../../../core/theme/atlas_spacing.dart';
@@ -62,7 +63,7 @@ class AppearanceStep extends StatelessWidget {
       main: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Container(
           padding: const EdgeInsets.all(AtlasSpacing.sm2),
-          decoration: BoxDecoration(color: p.surface, borderRadius: BorderRadius.circular(AtlasRadius.lg), border: Border.all(color: p.gold)),
+          decoration: BoxDecoration(color: p.surface, borderRadius: BorderRadius.circular(AtlasRadius.md), border: Border.all(color: p.gold)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Text(name.isEmpty ? l10n.creationNoName : name, textAlign: TextAlign.center, style: AtlasText.cardTitle.copyWith(color: p.gold).withTitleFont(context)),
             if (who.isNotEmpty) Text(who, textAlign: TextAlign.center, style: muted),
@@ -76,8 +77,8 @@ class AppearanceStep extends StatelessWidget {
             }),
           ]),
         ),
-        const SizedBox(height: AtlasSpacing.md),
-        StoryField(id: 'appearance', view: view, onWrite: onWrite, lines: 3),
+        const SizedBox(height: AtlasSpacing.sm2),
+        StoryField(id: 'appearance', view: view, onWrite: onWrite, lines: AtlasLayout.isPhone(context) ? 2 : 3),
         const SizedBox(height: AtlasSpacing.sm),
         Text(l10n.creationAllOptional, style: muted),
       ]),

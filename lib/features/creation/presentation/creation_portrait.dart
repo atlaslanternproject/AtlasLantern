@@ -12,7 +12,6 @@ import '../../../core/theme/atlas_layout.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/theme/atlas_typography.dart';
-import '../../../core/widgets/cards/atlas_card.dart';
 import '../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../core/widgets/feedback/coming_soon.dart';
 import '../../../core/widgets/icons/atlas_icon.dart';
@@ -21,6 +20,7 @@ import '../../characters/providers/portrait_providers.dart';
 import '../data/creation_portrait_provider.dart';
 import 'creation_detail_card.dart';
 import 'creation_ornate_frame.dart';
+import 'creation_theme.dart';
 
 class CreationPortrait extends ConsumerWidget {
   const CreationPortrait({super.key, required this.cls});
@@ -46,16 +46,20 @@ class CreationPortrait extends ConsumerWidget {
           icon: AtlasIcon(icon),
           label: Text(l10n.creationSoonLabel(text), textAlign: TextAlign.center),
         );
-    return AtlasCard(
+    return CreationCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Center(
           child: Semantics(
             image: jpeg != null,
             label: jpeg == null ? null : l10n.profilePhoto,
-            child: CreationOrnateFrame(cls: cls, portrait: jpeg == null ? null : MemoryImage(jpeg)),
+            child: CreationOrnateFrame(
+              cls: cls,
+              portrait: jpeg == null ? null : MemoryImage(jpeg),
+              width: AtlasLayout.isPhone(context) ? AtlasLayout.creationFramePhone : AtlasLayout.creationFrameAlone,
+            ),
           ),
         ),
-        const SizedBox(height: AtlasSpacing.md),
+        const SizedBox(height: AtlasSpacing.sm),
         if (ref.watch(portraitsEnabledProvider)) ...[
           PortraitButtons(present: jpeg != null, onPick: choose, onRemove: () => ref.read(creationPortraitProvider.notifier).set(null)),
           const SizedBox(height: AtlasSpacing.xs),

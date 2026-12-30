@@ -2,6 +2,18 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.126.2",
+      "date": "2026-12-30",
+      "it": ["Creazione del personaggio: ogni classe, background e specie ha una breve presentazione che spiega com'è e cosa sa fare."],
+      "en": ["Character creation: every class, background and species has a short introduction that explains what it is like and what it can do."]
+    },
+    {
+      "version": "0.126.1",
+      "date": "2026-12-30",
+      "it": ["Creazione del personaggio con l'aspetto dei disegni: panorama illustrato, cornici viola e oro, pulsanti e caratteri nuovi.", "Sul telefono i passi sono più corti: le parti lunghe stanno in righe che si aprono, e quelle ancora da scegliere restano aperte e segnate in oro.", "Sul computer le quattro strade stanno due per due, le lingue in tre colonne e la scheda dell'incantesimo resta a destra.", "Personaggi pronti: ogni mossa ha la sua spiegazione."],
+      "en": ["Character creation now looks like the designs: illustrated panorama, purple and gold frames, new buttons and lettering.", "Steps are shorter on phones: long parts sit in rows you can open, and the ones still to choose stay open and marked in gold.", "On computers the four paths sit two by two, languages use three columns and the spell card stays on the right.", "Ready characters: every move has its own explanation."]
+    },
+    {
       "version": "0.126.0",
       "date": "2026-12-30",
       "it": ["La creazione del personaggio è aperta a tutti: \"Nuovo personaggio\" ti fa scegliere tra Ti guido io, Scheda veloce, Personaggio casuale e Personaggi pronti.", "Ritratto dei personaggi: scegli un'immagine dalla galleria, ritagliala nella cornice e la ritrovi nell'elenco e nella scheda. La vedi solo tu.", "Quattro regole nuove in Biblioteca: serie standard per classe, competenza nelle armi, prerequisiti delle suppliche occulte e Arti marziali.", "Informativa privacy aggiornata: parla anche dei personaggi e dei loro ritratti."],

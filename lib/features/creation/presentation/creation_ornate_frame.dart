@@ -1,11 +1,14 @@
 // CREAZIONE — la cornice ornata dei disegni (oro, rombi ai quattro lati, riccioli agli angoli) con
-// dentro il ritratto o l'icona della classe, UNICA per Aspetto, scheda e Personaggi pronti (30/12/2026). Solo decorazione: il lettore di schermo non la legge.
+// dentro il ritratto o l'icona della classe, UNICA per Aspetto, scheda, Casuale e Personaggi pronti
+// (30/12/2026). Fondo viola sfumato (atlas_scene_colors.dart); linee e riccioli crescono con la
+// larghezza. Solo decorazione: il lettore di schermo non la legge.
 import 'dart:math';
 import 'package:flutter/material.dart';
 import '../../../compendium/domain/compendium_entry.dart';
 import '../../../compendium/presentation/entry_icon.dart';
 import '../../../core/theme/atlas_palette.dart';
 import '../../../core/theme/atlas_radius.dart';
+import '../../../core/theme/atlas_scene_colors.dart';
 import '../../characters/presentation/portrait/ornate_portrait.dart';
 
 class CreationOrnateFrame extends StatelessWidget {
@@ -25,21 +28,25 @@ class CreationOrnateFrame extends StatelessWidget {
     return ExcludeSemantics(
       child: CustomPaint(
         size: size,
-        painter: _FramePainter(line: p.gold, fill: p.background),
-        child: SizedBox.fromSize(size: size, child: portrait == null ? Center(child: icon) : OrnatePortrait(image: portrait!, fallback: icon)),
+        painter: _FramePainter(line: p.gold, light: Theme.of(context).brightness == Brightness.light),
+        child: SizedBox.fromSize(size: size, child: portrait == null ? Center(child: icon) : OrnatePortrait(image: portrait!, fallback: icon, scale: width / 100)),
       ),
     );
   }
 }
 
 class _FramePainter extends CustomPainter {
-  _FramePainter({required this.line, required this.fill});
+  _FramePainter({required this.line, required this.light});
 
   final Color line;
-  final Color fill;
+  final bool light;
 
+  /// Le misure qui sotto sono quelle di una cornice larga 100.
   @override
-  void paint(Canvas canvas, Size size) {
+  void paint(Canvas canvas, Size real) {
+    canvas.save();
+    canvas.scale(real.width / 100);
+    final size = Size(100, real.height * 100 / real.width);
     final box = Offset.zero & size;
     final outer = RRect.fromRectAndRadius(box.deflate(4), const Radius.circular(AtlasRadius.lg));
     final stroke = Paint()
@@ -47,7 +54,7 @@ class _FramePainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
     canvas
-      ..drawRRect(outer, Paint()..color = fill)
+      ..drawRRect(outer, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, stops: const [0, .55, 1], colors: frameGradient(light: light)).createShader(box))
       ..drawRRect(outer, stroke)
       ..drawRRect(outer.deflate(5), stroke..strokeWidth = .75);
     stroke.strokeWidth = 1.5;
@@ -62,8 +69,9 @@ class _FramePainter extends CustomPainter {
       final o = Offset.lerp(c, box.center, 4 / (c - box.center).distance)!;
       canvas.drawPath(Path()..addPolygon([o + const Offset(0, -7), o + const Offset(5, 0), o + const Offset(0, 7), o + const Offset(-5, 0)], true), solid);
     }
+    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_FramePainter old) => old.line != line || old.fill != fill;
+  bool shouldRepaint(_FramePainter old) => old.line != line || old.light != light;
 }

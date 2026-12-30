@@ -25,7 +25,11 @@
    {
     "code": "naturallyStealthy"
    }
-  ]
+  ],
+  "intro": {
+   "it": "Piccolo, coraggioso e fortunato: quando tira un 1 con il d20, può ritirare.",
+   "en": "Small, brave and lucky: on a roll of 1 on the d20, it can reroll."
+  }
  },
  "links": [
   "CND013"

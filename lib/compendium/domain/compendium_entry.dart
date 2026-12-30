@@ -59,6 +59,12 @@ class CompendiumEntry {
     return (v == null || v.isEmpty) ? (name['en'] ?? id) : v;
   }
 
+  /// Presentazione breve (classi, background, specie: data.intro), null se manca nella lingua.
+  String? introIn(String lang) {
+    final v = switch (data['intro']) { final Map m => m[lang], _ => null };
+    return v is String && v.isNotEmpty ? v : null;
+  }
+
   /// Testo nella lingua scelta, o null se non ancora scritto ("testo in arrivo").
   String? textIn(String lang) {
     final v = text[lang];

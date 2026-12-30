@@ -500,6 +500,10 @@
     "SPL023",
     "SPL045"
    ]
+  },
+  "intro": {
+   "it": "Un guerriero legato a un giuramento. Combatte in prima linea, cura e protegge.",
+   "en": "A warrior bound by an oath. Fights on the front line, heals and protects."
   }
  },
  "links": [

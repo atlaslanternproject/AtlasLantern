@@ -10,7 +10,6 @@ import '../../../../core/theme/atlas_layout.dart';
 import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
-import '../../../../core/widgets/cards/atlas_card.dart';
 import '../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../data/creation_ready_provider.dart';
 import '../../data/creation_view_provider.dart';
@@ -18,13 +17,12 @@ import '../../domain/creation_draft.dart';
 import '../../domain/creation_steps.dart';
 import '../../domain/creation_view.dart';
 import '../creation_confirm.dart';
+import '../creation_hero_card.dart';
 import '../creation_layout.dart';
 import '../creation_name_popup.dart';
 import '../creation_names.dart';
-import '../creation_ornate_frame.dart';
 import '../creation_replace.dart';
 import '../creation_shell.dart';
-import '../creation_why.dart';
 import 'ready_moves.dart';
 
 class ReadyCharacterPage extends ConsumerStatefulWidget {
@@ -67,7 +65,7 @@ class _ReadyCharacterPageState extends ConsumerState<ReadyCharacterPage> with Cr
       title: names.hero(view),
       subtitle: l10n.creationReadyLevel(names.entry(ready.draft.backgroundId!)),
       builder: (context) {
-        const gap = SizedBox(height: AtlasSpacing.md);
+        final gap = SizedBox(height: AtlasLayout.isPhone(context) ? AtlasSpacing.sm : AtlasSpacing.md);
         Widget button(String key, String text, VoidCallback onTap, {bool main = false}) {
           const size = Size.fromHeight(AtlasLayout.minTouchTarget);
           return main
@@ -83,20 +81,7 @@ class _ReadyCharacterPageState extends ConsumerState<ReadyCharacterPage> with Cr
         return [
           CreationTwoPanes(
             main: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              AtlasCard(
-                child: LayoutBuilder(builder: (context, c) {
-                  final info = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    Text(l10n.creationReadyLine(ready.id), style: AtlasText.body.copyWith(color: p.textPrimary, height: 1.2)),
-                    const SizedBox(height: AtlasSpacing.sm),
-                    CreationNumbersRow(view: view),
-                  ]);
-                  final frame = CreationOrnateFrame(cls: view.cls);
-                  if (AtlasLayout.isCramped(c.maxWidth, MediaQuery.textScalerOf(context).scale(1))) {
-                    return Column(children: [frame, const SizedBox(height: AtlasSpacing.sm), info]);
-                  }
-                  return Row(children: [frame, const SizedBox(width: AtlasSpacing.md), Expanded(child: info)]);
-                }),
-              ),
+              CreationFrameCard(view: view, lines: [Text(l10n.creationReadyLine(ready.id), style: AtlasText.body.copyWith(color: p.textPrimary, height: 1.2))]),
               gap,
               ReadyScores(view: view),
               gap,

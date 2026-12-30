@@ -1,5 +1,5 @@
-// CREAZIONE — il risultato del Personaggio casuale (disegno "casuale", 30/12/2026): riquadro con i
-// quattro numeri, una riga per classe, specie, background, punteggi e abilità con "Blocca", Lucien,
+// CREAZIONE — il risultato del Personaggio casuale (disegno "casuale", 30/12/2026): cornice
+// dorata con PF, CA e iniziativa (la velocità è nel Riepilogo), una riga per classe, specie, background, punteggi e abilità con "Blocca", Lucien,
 // "Tieni questo personaggio" e "Rigenera il resto". Punteggi e abilità dipendono dalle origini:
 // bloccarli blocca anche quelle (creation_random.dart), e la frase sotto le righe lo dice.
 import 'package:flutter/material.dart';
@@ -9,7 +9,7 @@ import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_selection.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
-import '../../../../core/widgets/cards/atlas_card.dart';
+import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../../core/widgets/mascot/atlas_mascot.dart';
 import '../../../../core/widgets/mascot/atlas_speech_bubble.dart';
 import '../../../../core/widgets/mascot/lucien_mood.dart';
@@ -20,6 +20,7 @@ import '../creation_ability_card.dart' show signedNumber;
 import '../creation_hero_card.dart';
 import '../creation_layout.dart';
 import '../creation_names.dart';
+import '../creation_theme.dart';
 
 /// Altezza di Lucien accanto al fumetto.
 const double _lucienSize = 88;
@@ -63,9 +64,17 @@ class RandomResultView extends StatelessWidget {
     const size = Size.fromHeight(AtlasLayout.minTouchTarget);
     return CreationTwoPanes(
       main: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        CreationHeroCard(view: view, title: names.hero(view)),
-        const SizedBox(height: AtlasSpacing.md),
-        AtlasCard(
+        CreationFrameCard(
+          view: view,
+          gold: true,
+          numbers: const ['hp', 'ac', 'initiative'],
+          lines: [
+            Text(names.hero(view), key: const Key('creation-hero-name'), style: AtlasText.sectionTitle.copyWith(color: p.gold).withTitleFont(context)),
+            Text(names.who(view), key: const Key('creation-hero-who'), style: AtlasText.body.copyWith(color: p.textSecondary, height: 1.2)),
+          ],
+        ),
+        const SizedBox(height: AtlasSpacing.sm2),
+        CreationCard(
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             for (final (i, l) in RandomLock.values.indexed) ...[
               if (i > 0) Divider(height: 1, color: p.border),
@@ -93,7 +102,7 @@ class RandomResultView extends StatelessWidget {
           key: const Key('random-again'),
           style: OutlinedButton.styleFrom(minimumSize: size),
           onPressed: onRoll,
-          icon: const Icon(Icons.casino_outlined),
+          icon: const AtlasIcon(AtlasIcons.setDice),
           label: Text(l10n.creationRandomAgain, textAlign: TextAlign.center),
         ),
         const SizedBox(height: AtlasSpacing.sm),
@@ -108,7 +117,7 @@ class RandomResultView extends StatelessWidget {
     final locked = locks.contains(l);
     final title = l10n.creationRandomRow(l.name);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AtlasSpacing.sm),
+      padding: EdgeInsets.symmetric(vertical: AtlasLayout.isPhone(context) ? AtlasSpacing.xs / 2 : AtlasSpacing.sm),
       child: LayoutBuilder(builder: (context, c) {
         final text = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(title, style: AtlasText.body.copyWith(color: p.textPrimary, fontWeight: FontWeight.bold, height: 1.2)),
@@ -121,16 +130,16 @@ class RandomResultView extends StatelessWidget {
           excludeSemantics: true,
           child: OutlinedButton(
             key: Key('random-lock-${l.name}'),
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size(AtlasLayout.minTouchTarget, AtlasLayout.minTouchTarget),
-              backgroundColor: locked ? Color.alphaBlend(p.selection.fill(p), p.surface) : null,
-              foregroundColor: locked ? p.selection.title : null,
+            style: creationSmallButton(context).copyWith(
+              backgroundColor: locked ? WidgetStatePropertyAll(Color.alphaBlend(p.selection.fill(p), p.surface)) : null,
+              foregroundColor: locked ? WidgetStatePropertyAll(p.selection.title) : null,
+              side: locked ? WidgetStatePropertyAll(BorderSide(color: p.primary)) : null,
             ),
             onPressed: () => onLock(l),
             child: Text(l10n.creationRandomLock(locked ? 'on' : 'off')),
           ),
         );
-        final icon = Icon(locked ? Icons.lock_outline : Icons.casino_outlined, color: locked ? p.gold : p.primary);
+        final icon = locked ? Icon(Icons.lock_outline, color: p.gold) : AtlasIcon(AtlasIcons.setDice, color: p.primary);
         if (AtlasLayout.isCramped(c.maxWidth, MediaQuery.textScalerOf(context).scale(1))) {
           return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [icon, const SizedBox(width: AtlasSpacing.sm2), Expanded(child: text)]),

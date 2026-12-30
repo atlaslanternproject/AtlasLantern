@@ -2,7 +2,8 @@
 // tendine"), UNICA per privilegi, suppliche e gruppi di voci. Chiusa: segno a sinistra
 // (es. il livello in un cerchio), titolo e una riga di anteprima con "…"; aperta: il contenuto
 // sotto, con il bordo evidenziato. Alta almeno 48 px (area toccabile). Con "Riduci animazioni"
-// si apre subito, senza scorrere. Colori, raggi e spazi dai token del tema.
+// si apre subito, senza scorrere. [flagged] (30/12/2026): bordo oro, c'è ancora una scelta da
+// fare lì dentro; se [initiallyOpen] diventa vero dopo, la riga si apre. Colori, raggi e spazi dai token del tema.
 import 'package:flutter/material.dart';
 import '../../theme/atlas_layout.dart';
 import '../../theme/atlas_palette.dart';
@@ -14,7 +15,7 @@ import '../../theme/atlas_typography.dart';
 const Duration _openTime = Duration(milliseconds: 200);
 
 class AtlasFoldRow extends StatefulWidget {
-  const AtlasFoldRow({super.key, required this.title, required this.child, this.preview, this.leading, this.initiallyOpen = false});
+  const AtlasFoldRow({super.key, required this.title, required this.child, this.preview, this.leading, this.initiallyOpen = false, this.flagged = false, this.badge});
 
   final String title;
 
@@ -24,12 +25,24 @@ class AtlasFoldRow extends StatefulWidget {
   final Widget child;
   final bool initiallyOpen;
 
+  /// C'è qualcosa da completare: bordo oro.
+  final bool flagged;
+
+  /// Segno a destra del titolo, prima della freccia (es. "1 di 2"); null = niente.
+  final Widget? badge;
+
   @override
   State<AtlasFoldRow> createState() => _AtlasFoldRowState();
 }
 
 class _AtlasFoldRowState extends State<AtlasFoldRow> {
   late bool _open = widget.initiallyOpen;
+
+  @override
+  void didUpdateWidget(AtlasFoldRow old) {
+    super.didUpdateWidget(old);
+    if (widget.initiallyOpen && !old.initiallyOpen) _open = true;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +61,7 @@ class _AtlasFoldRowState extends State<AtlasFoldRow> {
       color: p.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AtlasRadius.md),
-        side: BorderSide(color: _open ? p.primary : p.border),
+        side: BorderSide(color: widget.flagged ? p.gold : (_open ? p.primary : p.border)),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -75,6 +88,7 @@ class _AtlasFoldRowState extends State<AtlasFoldRow> {
                         ),
                     ]),
                   ),
+                  if (widget.badge != null) ...[const SizedBox(width: AtlasSpacing.sm), widget.badge!, const SizedBox(width: AtlasSpacing.xs)],
                   Icon(_open ? Icons.expand_less : Icons.expand_more, color: p.textMuted),
                 ]),
               ),
