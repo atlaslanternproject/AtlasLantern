@@ -21,7 +21,7 @@ service firebase.storage {
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
 
-    // Ritratto di un personaggio (30/12/2026 — DA PUBBLICARE solo con l'ok del proprietario):
+    // Ritratto di un personaggio (pubblicato il 30/12/2026 con l'ok del proprietario):
     // un solo file per personaggio, lo vede, scrive e cancella SOLO il proprietario.
     match /users/{uid}/characters/{characterId} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;

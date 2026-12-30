@@ -111,6 +111,6 @@ void main() {
     expect(find.textContaining('REG001', findRichText: true), findsOneWidget);
     expect(find.textContaining('REG050', findRichText: true), findsOneWidget);
     expect(find.textContaining('AST001', findRichText: true), findsNothing);
-    expect(find.textContaining('144 voci'), findsOneWidget); // + REG142-144 (29/12/2026, Parte 3); + le ultime 11 (30/12/2026)
+    expect(find.textContaining('148 voci'), findsOneWidget); // + REG142-144 (29/12/2026, Parte 3); + le ultime 11 e REG145-148 (30/12/2026)
   });
 }

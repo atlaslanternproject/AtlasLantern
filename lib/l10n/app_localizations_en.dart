@@ -789,7 +789,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataWhatWeStoreSubtitle => 'In plain words';
 
   @override
-  String get dataWhatWeStoreBody => 'On the server (Google Firebase, in the European Union):\n• email and how you sign in (password, Google or Discord);\n• username, profile creation date and portrait, if you upload one;\n• your preferences: language, appearance, accessibility, gameplay, alerts and dice mode (so you find them on every device).\n\nOnly on this device:\n• navigation, vibration and sounds;\n• roll history, cached images and \"Stay signed in\".\n\nNo ads, no selling of data, no artificial intelligence.';
+  String get dataWhatWeStoreBody => 'On the server (Google Firebase, in the European Union):\n• email and how you sign in (password, Google or Discord);\n• username, profile creation date and portrait, if you upload one;\n• your characters, with the text you write and their portraits, if you upload them (only you can see them);\n• your preferences: language, appearance, accessibility, gameplay, alerts and dice mode (so you find them on every device).\n\nOnly on this device:\n• the draft of the character you are creating;\n• navigation, vibration and sounds;\n• roll history, cached images and \"Stay signed in\".\n\nNo ads, no selling of data, no artificial intelligence.';
 
   @override
   String get dataExport => 'Export my data';
@@ -2078,7 +2078,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ9 => 'How do I delete my account?';
 
   @override
-  String get faqA9 => 'Tower (Settings) > Account > Delete account. Profile, username and portrait are deleted.';
+  String get faqA9 => 'Tower (Settings) > Account > Delete account. Profile, username, portrait and characters, with their portraits, are deleted.';
 
   @override
   String get faqQ10 => 'How do I report a problem?';
@@ -2490,7 +2490,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newsSkip => 'Skip';
 
   @override
-  String get privacyPolicyBody => 'AtlasLantern privacy notice (updated 7 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by Tommaso Dal Santo (AtlasLantern), the data controller. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, Google or Discord). If you use Discord we only keep the link between your Discord ID and your account.\n• Your username and the date your profile was created.\n• The portrait you choose to upload, if any (resized by the app, at most 1 MB).\n• Your app preferences (language, appearance, accessibility, gameplay, alerts, dice mode), so you find them on every device.\nOn your device only: navigation, vibration, sounds, roll history, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Storage, Hosting and server functions in europe-west1, Belgium). On the website we use Google reCAPTCHA Enterprise (Firebase App Check) to block automated requests: Google receives technical data about the browser and device, with no \"I\'m not a robot\" test. Google may keep technical logs (for example the IP address) to run the service. Data location: European Union — profile and username in Firestore region eur3 (Europe), portraits in Cloud Storage region europe-west1 (Belgium).\n\nWhy we use it\nTo let you sign in, to protect the service from abuse and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. You can delete it from Settings > Account: your profile, username, preferences, portrait and Discord link are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.';
+  String get privacyPolicyBody => 'AtlasLantern privacy notice (updated 30 December 2026)\n\nWho we are\nAtlasLantern is a free app for tabletop groups, run by Tommaso Dal Santo (AtlasLantern), the data controller. Contact: atlaslanternproject@gmail.com.\n\nWhat we collect\n• Your email address and how you sign in (email and password, Google or Discord). If you use Discord we only keep the link between your Discord ID and your account.\n• Your username and the date your profile was created.\n• The portrait you choose to upload, if any (resized by the app, at most 1 MB).\n• If you create a character, also the text you write (name, appearance, personality and story). You can export it, and it is deleted with the character or with your account.\n• Your characters\' portraits, if you upload them: one image per character, visible only to you. They are deleted when you remove the portrait, delete the character or delete your account.\n• Your app preferences (language, appearance, accessibility, gameplay, alerts, dice mode), so you find them on every device.\nOn your device only: navigation, vibration, sounds, roll history, \"Stay signed in\" and the last version whose news you have seen.\n\nWhat we never do\nNo advertising, no profiling, no selling of data, no artificial intelligence.\n\nWhere the data lives\nOn Google Firebase services (Authentication, Firestore, Storage, Hosting and server functions in europe-west1, Belgium). On the website we use Google reCAPTCHA Enterprise (Firebase App Check) to block automated requests: Google receives technical data about the browser and device, with no \"I\'m not a robot\" test. Google may keep technical logs (for example the IP address) to run the service. Data location: European Union — profile and username in Firestore region eur3 (Europe), portraits in Cloud Storage region europe-west1 (Belgium).\n\nWhy we use it\nTo let you sign in, to protect the service from abuse and to show your username to other players. Legal basis: providing the service you ask for.\n\nWho can see it\nOther players can see your username. Only you can see your email and profile (and the owner, when you ask for help).\n\nHow long we keep it\nAs long as you have an account. You can delete it from Settings > Account: your profile, username, preferences, portrait, characters with their portraits and Discord link are deleted.\n\nYour rights\nYou can ask to access, correct, delete or receive a copy of your data, and object to its use, by writing to the contact address. You can also complain to your data protection authority.\n\nEmails to support\nIf you write to us, we receive your email address and what you write; the app only adds the version, language and platform.';
 
   @override
   String get commonContinue => 'Continue';
@@ -2870,7 +2870,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get characterEmptyTitle => 'The Tavern is still empty';
 
   @override
-  String get characterEmptyBody => 'Create your first character. For now it has a name, Strength, size, purse and inventory: the rest of the sheet will come in the next stages.';
+  String get characterEmptyBody => 'Create your first character: I\'ll take you step by step, or you can pick a ready one.';
 
   @override
   String characterSummary(int strength, String size) {
@@ -2948,7 +2948,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get characterLoadError => 'I can\'t read your characters. Check your connection and reopen the page.';
 
   @override
-  String get characterSheetSoon => 'For now the sheet has name, the 6 abilities (Edit changes Strength; the others will come with guided creation), size, purse and inventory. Classes, hit points and level will come in the next steps.';
+  String get characterSheetSoon => 'For now the sheet shows name, the 6 abilities, size, purse and inventory. Class, hit points and level will come in the next steps.';
 
   @override
   String get characterMoreActions => 'More actions';
@@ -4904,7 +4904,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ68 => 'What is \"Guide me\" and where is the character I\'m creating?';
 
   @override
-  String get faqA68 => 'It\'s the guided creation, still in preview: turn it on with developer mode. It takes you step by step (class, background, species, languages, ability scores, equipment, spells) using only the entries you see in the Library. The draft stays only on this device: clearing the browser data loses it. Saving the character will come with the Summary.';
+  String get faqA68 => 'It\'s the guided creation: find it in the Tavern, under \"New character\". It takes you through ten steps, from class to Summary, using only the entries you see in the Library. The draft stays only on this device: clearing the browser data loses it. With \"Confirm\" the character is saved to your account and you\'ll find it in the Tavern.';
 
   @override
   String get compRuleTextOnly => 'No calculation';
@@ -6375,7 +6375,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ80 => 'How do I create a character?';
 
   @override
-  String get faqA80 => 'Four ways, all with the same 2024 rules at level 1: \"Guide me\" in ten steps, \"Quick sheet\" on one page, \"Random character\" and \"Ready characters\". They all end with \"Confirm\", which saves the character and opens its sheet. Creation is still being tested: for now it opens from the Tavern only in developer mode, while \"New character\" opens the short form.';
+  String get faqA80 => 'Four ways, all with the same 2024 rules at level 1: \"Guide me\" in ten steps, \"Quick sheet\" on one page, \"Random character\" and \"Ready characters\". They all end with \"Confirm\", which saves the character and opens its sheet. Open it from the Tavern with \"New character\"; you need an account.';
 
   @override
   String get faqQ81 => 'Where is the character draft kept?';
@@ -6406,4 +6406,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get portraitWaiting => 'Portrait on its way online: for now you only see it on this device.';
+
+  @override
+  String get faqQ83 => 'How do I add a portrait to my character?';
+
+  @override
+  String get faqA83 => 'While creating it, in the Appearance step, or later from its sheet: tap \"Upload a portrait\", pick the image and crop it to the frame. Use \"Change\" and \"Remove\" whenever you like. During creation the image stays on your device and goes online only after \"Confirm\". Only you can see it, and it is deleted with the character. The app doesn\'t create images: it uses the ones you already have.';
 }

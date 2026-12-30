@@ -789,7 +789,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get dataWhatWeStoreSubtitle => 'In parole semplici';
 
   @override
-  String get dataWhatWeStoreBody => 'Sul server (Google Firebase, nell\'Unione Europea):\n• email e modo di accesso (password, Google o Discord);\n• username, data di creazione del profilo e ritratto, se lo carichi;\n• le tue preferenze: lingua, aspetto, accessibilità, gameplay, avvisi e modalità dei dadi (così le ritrovi su ogni dispositivo).\n\nSolo su questo dispositivo:\n• navigazione, vibrazione e suoni;\n• storico dei tiri, immagini in memoria e \"Rimani connesso\".\n\nNiente pubblicità, niente vendita dei dati, niente intelligenza artificiale.';
+  String get dataWhatWeStoreBody => 'Sul server (Google Firebase, nell\'Unione Europea):\n• email e modo di accesso (password, Google o Discord);\n• username, data di creazione del profilo e ritratto, se lo carichi;\n• i tuoi personaggi, con i testi che scrivi e i loro ritratti, se li carichi (li vedi solo tu);\n• le tue preferenze: lingua, aspetto, accessibilità, gameplay, avvisi e modalità dei dadi (così le ritrovi su ogni dispositivo).\n\nSolo su questo dispositivo:\n• la bozza del personaggio che stai creando;\n• navigazione, vibrazione e suoni;\n• storico dei tiri, immagini in memoria e \"Rimani connesso\".\n\nNiente pubblicità, niente vendita dei dati, niente intelligenza artificiale.';
 
   @override
   String get dataExport => 'Esporta i miei dati';
@@ -2078,7 +2078,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ9 => 'Come elimino il mio account?';
 
   @override
-  String get faqA9 => 'Torre (Impostazioni) > Account > Elimina account. Profilo, username e ritratto vengono cancellati.';
+  String get faqA9 => 'Torre (Impostazioni) > Account > Elimina account. Profilo, username, ritratto e personaggi, con i loro ritratti, vengono cancellati.';
 
   @override
   String get faqQ10 => 'Come segnalo un problema?';
@@ -2490,7 +2490,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get newsSkip => 'Salta';
 
   @override
-  String get privacyPolicyBody => 'Informativa privacy di AtlasLantern (aggiornata il 7 dicembre 2026)\n\nChi siamo\nAtlasLantern è un\'app gratuita per gruppi di gioco, gestita da Tommaso Dal Santo (AtlasLantern), titolare del trattamento. Contatto: atlaslanternproject@gmail.com.\n\nQuali dati raccogliamo\n• Il tuo indirizzo email e come accedi (email e password, Google o Discord). Se usi Discord salviamo solo il collegamento tra il tuo identificativo Discord e il tuo account.\n• Il tuo username e la data di creazione del profilo.\n• Il ritratto che scegli di caricare, se lo carichi (ridotto dall\'app, al massimo 1 MB).\n• Le tue preferenze dell\'app (lingua, aspetto, accessibilità, gameplay, avvisi, modalità dei dadi), per ritrovarle su ogni dispositivo.\nSolo sul tuo dispositivo: navigazione, vibrazione, suoni, storico dei tiri, \"Rimani connesso\" e l\'ultima versione di cui hai visto le novità.\n\nCosa non facciamo mai\nNiente pubblicità, niente profilazione, niente vendita dei dati, niente intelligenza artificiale.\n\nDove stanno i dati\nSui servizi Google Firebase (Authentication, Firestore, Storage, Hosting e funzioni del server in europe-west1, Belgio). Sul sito usiamo Google reCAPTCHA Enterprise (Firebase App Check) per bloccare le richieste automatiche: Google riceve dati tecnici del browser e del dispositivo, senza nessun \"non sono un robot\". Google può conservare registri tecnici (per esempio l\'indirizzo IP) per far funzionare il servizio. Zona dei dati: Unione Europea — profilo e username nella zona Firestore eur3 (Europa), ritratti nella zona Cloud Storage europe-west1 (Belgio).\n\nPerché li usiamo\nPer farti accedere, per proteggere il servizio dagli abusi e per mostrare il tuo username agli altri giocatori. Base giuridica: fornirti il servizio che chiedi.\n\nChi li vede\nGli altri giocatori vedono il tuo username. Email e profilo li vedi solo tu (e il titolare, quando chiedi assistenza).\n\nPer quanto li teniamo\nFinché hai l\'account. Puoi eliminarlo da Impostazioni > Account: profilo, username, preferenze, ritratto e collegamento Discord vengono cancellati.\n\nI tuoi diritti\nPuoi chiedere di vedere, correggere, cancellare o ricevere una copia dei tuoi dati, e opporti al loro uso, scrivendo all\'indirizzo di contatto. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.\n\nEmail all\'assistenza\nSe ci scrivi, riceviamo il tuo indirizzo email e quello che scrivi; l\'app aggiunge solo versione, lingua e piattaforma.';
+  String get privacyPolicyBody => 'Informativa privacy di AtlasLantern (aggiornata il 30 dicembre 2026)\n\nChi siamo\nAtlasLantern è un\'app gratuita per gruppi di gioco, gestita da Tommaso Dal Santo (AtlasLantern), titolare del trattamento. Contatto: atlaslanternproject@gmail.com.\n\nQuali dati raccogliamo\n• Il tuo indirizzo email e come accedi (email e password, Google o Discord). Se usi Discord salviamo solo il collegamento tra il tuo identificativo Discord e il tuo account.\n• Il tuo username e la data di creazione del profilo.\n• Il ritratto che scegli di caricare, se lo carichi (ridotto dall\'app, al massimo 1 MB).\n• Se crei un personaggio, anche i testi che scrivi tu (nome, aspetto, carattere e storia). Li puoi esportare e si cancellano con il personaggio o con l\'account.\n• I ritratti dei tuoi personaggi, se li carichi: un\'immagine per personaggio, che vedi solo tu. Si cancellano quando togli il ritratto, elimini il personaggio o elimini l\'account.\n• Le tue preferenze dell\'app (lingua, aspetto, accessibilità, gameplay, avvisi, modalità dei dadi), per ritrovarle su ogni dispositivo.\nSolo sul tuo dispositivo: navigazione, vibrazione, suoni, storico dei tiri, \"Rimani connesso\" e l\'ultima versione di cui hai visto le novità.\n\nCosa non facciamo mai\nNiente pubblicità, niente profilazione, niente vendita dei dati, niente intelligenza artificiale.\n\nDove stanno i dati\nSui servizi Google Firebase (Authentication, Firestore, Storage, Hosting e funzioni del server in europe-west1, Belgio). Sul sito usiamo Google reCAPTCHA Enterprise (Firebase App Check) per bloccare le richieste automatiche: Google riceve dati tecnici del browser e del dispositivo, senza nessun \"non sono un robot\". Google può conservare registri tecnici (per esempio l\'indirizzo IP) per far funzionare il servizio. Zona dei dati: Unione Europea — profilo e username nella zona Firestore eur3 (Europa), ritratti nella zona Cloud Storage europe-west1 (Belgio).\n\nPerché li usiamo\nPer farti accedere, per proteggere il servizio dagli abusi e per mostrare il tuo username agli altri giocatori. Base giuridica: fornirti il servizio che chiedi.\n\nChi li vede\nGli altri giocatori vedono il tuo username. Email e profilo li vedi solo tu (e il titolare, quando chiedi assistenza).\n\nPer quanto li teniamo\nFinché hai l\'account. Puoi eliminarlo da Impostazioni > Account: profilo, username, preferenze, ritratto, personaggi con i loro ritratti e collegamento Discord vengono cancellati.\n\nI tuoi diritti\nPuoi chiedere di vedere, correggere, cancellare o ricevere una copia dei tuoi dati, e opporti al loro uso, scrivendo all\'indirizzo di contatto. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.\n\nEmail all\'assistenza\nSe ci scrivi, riceviamo il tuo indirizzo email e quello che scrivi; l\'app aggiunge solo versione, lingua e piattaforma.';
 
   @override
   String get commonContinue => 'Continua';
@@ -2870,7 +2870,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get characterEmptyTitle => 'La Taverna è ancora vuota';
 
   @override
-  String get characterEmptyBody => 'Crea il tuo primo personaggio. Per ora ha nome, Forza, taglia, borsa e inventario: il resto della scheda arriverà con le prossime tappe.';
+  String get characterEmptyBody => 'Crea il tuo primo personaggio: ti accompagno passo per passo, oppure ne scegli uno già pronto.';
 
   @override
   String characterSummary(int strength, String size) {
@@ -2948,7 +2948,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get characterLoadError => 'Non riesco a leggere i personaggi. Controlla la connessione e riapri la pagina.';
 
   @override
-  String get characterSheetSoon => 'Per ora la scheda ha nome, le 6 caratteristiche (con Modifica cambi la Forza; le altre arriveranno con la creazione guidata), taglia, borsa e inventario. Classi, punti ferita e livello arriveranno con le prossime tappe.';
+  String get characterSheetSoon => 'Per ora la scheda mostra nome, le 6 caratteristiche, taglia, borsa e inventario. Classe, punti ferita e livello arriveranno con le prossime tappe.';
 
   @override
   String get characterMoreActions => 'Altre azioni';
@@ -4912,7 +4912,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ68 => 'Cos\'è \"Ti guido io\" e dove trovo il personaggio che sto creando?';
 
   @override
-  String get faqA68 => 'È la creazione guidata, ancora in prova: si accende con la modalità sviluppatore. Ti accompagna passo per passo (classe, background, specie, lingue, caratteristiche, equipaggiamento, incantesimi) usando solo le voci che vedi in Biblioteca. La bozza resta solo su questo dispositivo: se cancelli i dati del browser si perde. Il salvataggio del personaggio arriverà con il Riepilogo.';
+  String get faqA68 => 'È la creazione guidata: la trovi nella Taverna, con \"Nuovo personaggio\". Ti accompagna in dieci passi, dalla classe al Riepilogo, usando solo le voci che vedi in Biblioteca. La bozza resta solo su questo dispositivo: se cancelli i dati del browser si perde. Con \"Conferma\" il personaggio si salva sul tuo account e lo ritrovi nella Taverna.';
 
   @override
   String get compRuleTextOnly => 'Senza calcolo';
@@ -6385,7 +6385,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ80 => 'Come si crea un personaggio?';
 
   @override
-  String get faqA80 => 'Quattro strade, con le stesse regole 2024 al 1º livello: \"Ti guido io\" in dieci passi, \"Scheda veloce\" in una pagina, \"Personaggio casuale\" e \"Personaggi pronti\". Tutte finiscono con \"Conferma\", che salva il personaggio e apre la sua scheda. La creazione è ancora in prova: per ora si apre dalla Taverna solo in modalità sviluppatore, mentre \"Nuovo personaggio\" apre il modulo breve.';
+  String get faqA80 => 'Quattro strade, con le stesse regole 2024 al 1º livello: \"Ti guido io\" in dieci passi, \"Scheda veloce\" in una pagina, \"Personaggio casuale\" e \"Personaggi pronti\". Tutte finiscono con \"Conferma\", che salva il personaggio e apre la sua scheda. Si apre dalla Taverna con \"Nuovo personaggio\"; serve un account.';
 
   @override
   String get faqQ81 => 'Dove resta la bozza del personaggio?';
@@ -6416,4 +6416,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get portraitWaiting => 'Ritratto in arrivo online: per ora lo vedi solo su questo dispositivo.';
+
+  @override
+  String get faqQ83 => 'Come metto un ritratto al mio personaggio?';
+
+  @override
+  String get faqA83 => 'Mentre lo crei, nel passo Aspetto, o dopo dalla sua scheda: tocca \"Carica un ritratto\", scegli l\'immagine e ritagliala nella cornice. Con \"Cambia\" e \"Togli\" la modifichi quando vuoi. Durante la creazione l\'immagine resta sul dispositivo e va online solo dopo \"Conferma\". La vedi solo tu e si cancella con il personaggio. L\'app non crea immagini: usa quelle che hai già.';
 }

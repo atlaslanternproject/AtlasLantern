@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.126.0",
+      "date": "2026-12-30",
+      "it": ["La creazione del personaggio è aperta a tutti: \"Nuovo personaggio\" ti fa scegliere tra Ti guido io, Scheda veloce, Personaggio casuale e Personaggi pronti.", "Ritratto dei personaggi: scegli un'immagine dalla galleria, ritagliala nella cornice e la ritrovi nell'elenco e nella scheda. La vedi solo tu.", "Quattro regole nuove in Biblioteca: serie standard per classe, competenza nelle armi, prerequisiti delle suppliche occulte e Arti marziali.", "Informativa privacy aggiornata: parla anche dei personaggi e dei loro ritratti."],
+      "en": ["Character creation is open to everyone: \"New character\" lets you choose between Guide me, Quick sheet, Random character and Ready characters.", "Character portraits: pick an image from your gallery, crop it to the frame and find it in the list and on the sheet. Only you can see it.", "Four new rules in the Library: standard array by class, weapon proficiency, Eldritch Invocation prerequisites and Martial Arts.", "Updated privacy notice: it now covers characters and their portraits."]
+    },
+    {
       "version": "0.125.0",
       "date": "2026-12-30",
       "it": ["Ritratto dei personaggi: tutto pronto per caricare un'immagine dalla galleria, ritagliarla nella cornice e vederla nell'elenco e nella scheda. Per ora la voce resta \"in arrivo\"."],

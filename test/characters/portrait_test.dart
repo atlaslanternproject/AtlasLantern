@@ -117,8 +117,8 @@ void main() {
   Future<void> choose(Uint8List jpeg) => box.read(creationPortraitProvider.notifier).set(jpeg);
   Future<Object?> stored(String key) async => (await SharedPreferences.getInstance()).get(key);
 
-  test("l'interruttore resta spento finché le regole Storage non sono pubblicate", () {
-    expect(FeatureFlags.characterPortraitsEnabled, isFalse);
+  test('interruttore acceso (30/12/2026: ok del proprietario e regole Storage pubblicate)', () {
+    expect(FeatureFlags.characterPortraitsEnabled, isTrue);
   });
 
   test('prima di Conferma resta sul dispositivo; dopo il sì del server parte e la copia sparisce', () async {

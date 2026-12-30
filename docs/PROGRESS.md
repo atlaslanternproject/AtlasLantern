@@ -2430,3 +2430,10 @@ Valutazione: 1) scelta, ritaglio e riduzione a 512 px esistono (`pick_image_flow
 - Accensione: ok del proprietario → `firebase deploy --only storage` → interruttore a true, testi di DA-CONFERMARE 67 → controlli → sito.
 
 **Pubblicato il 30/12/2026 (ok di Yato delle 16:33Z): solo il sito, v0.125.0**, con ritratto e creazione per tutti ancora spenti. Ricontrollati `version.json` e codice online, solo voci SRD. In attesa di conferma diretta: regole Storage e ritratto acceso, creazione aperta a tutti, unione in `main`, approvazione di REG145–148 e dei testi (DA-CONFERMARE 63–67).
+
+## v0.126.0 (30/12/2026): creazione e ritratto aperti a tutti
+Ok di Yato delle 16:34Z ("Approvo tutto anche il PG. Porta su main e rendi pubblico tutto").
+- **Esiste già?** Sì: due interruttori (`guidedCreationForAll`, `characterPortraitsEnabled`), ora accesi. **Come?** Nessun modulo nuovo; il modulo breve resta per Modifica. **Tocca:** testi privacy, "Cosa salviamo", FAQ 9/68/80/83, revisioni e prove.
+- **Regole Storage** pubblicate e rilette (uguali al repository; dopo è cambiato solo un commento): solo il blocco dei ritratti in più. Copie prima/dopo in `risorse/backup_regole_2026-12-30`.
+- **Approvate**: REG145–148 e DA-CONFERMARE 63–67. Nessuna voce SRD in bozza.
+- **Da provare con il telefono**: ritaglio con una foto vera, creazione completa con l'account, un personaggio vecchio.

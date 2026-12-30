@@ -970,34 +970,34 @@ Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (
 5. **"Fuori dall'SRD"**: piccola etichetta (stessa forma di NEW, colori neutri del tema) sulle voci con fonte privata: carte, righe, ricerca, voce aperta, scheda del Multiverso. Lo dice anche la frase per i lettori di schermo.
 6. **Prova nel browser**: `flutter test --platform chrome` su questo PC non parte ("Connection closed before test suite loaded"). Ho provato l'ordine dei collegamenti compilando in JavaScript (`dart compile js`) con le voci in ordine diverso: stesso risultato del telefono.
 
-### 63. Creazione al 100%, scelte e doppioni (30/12/2026, v0.122.0) — DA CONFERMARE
+### 63. Creazione al 100%, scelte e doppioni (30/12/2026, v0.122.0) — APPROVATO il 30/12/2026
 1. **Due competenze uguali che arrivano da sole**: l'SRD 5.2.1 non dice come sostituirle. Caso reale: Ladro + Criminale, arnesi da scasso. L'app avvisa e non blocca; un doppione fra una scelta e una competenza fissa invece va cambiato.
 2. **Regole nuove da approvare**: REG145, REG146, REG147.
 3. **Allineamenti**: i nove nomi sono ora anche nei dati di REG128 (`data.alignments`), per la griglia del passo Dettagli. Il testo della regola non è cambiato.
 4. **Libro degli incantesimi**: peso 3 libbre nei dati del Mago (SRD); entra nell'inventario come oggetto personale, perché non ha una voce sua, e nei pacchetti ha l'icona di riserva.
 5. **CA mostrata**: la più alta fra armatura e scudo dei pacchetti e difesa senza armatura. Non conta gli incantesimi (es. Armatura magica).
 
-### 64. Creazione al 100%, testi del giocatore e salvataggio (30/12/2026, v0.122.0) — DA CONFERMARE
+### 64. Creazione al 100%, testi del giocatore e salvataggio (30/12/2026, v0.122.0) — APPROVATO il 30/12/2026
 1. **Campo `story`** (aspetto, carattere, storia, allineamento): regole pronte e provate, dettagli in `PROPOSTA-STORY.md`. Le regole controllano la lunghezza **totale** (15240 caratteri), l'app quella di ogni campo.
 2. **Privacy**: l'informativa di oggi non nomina i personaggi né i testi liberi. Non l'ho cambiata. Frase proposta: "Se crei un personaggio salviamo anche i testi che scrivi tu (nome, aspetto, carattere e storia). Li puoi esportare e si cancellano con il personaggio o con l'account."
 3. **"Modifica personaggio"** su un personaggio nato con la guida cambia solo il nome: Forza e taglia vengono dalle scelte fatte. Il resto si potrà cambiare dalla scheda nuova.
 4. **Punteggi finali** (serie + background + talenti, massimo 20): ora li usano la tabella, il carico, gli avvisi dell'inventario e l'elenco. I personaggi fatti con il modulo breve hanno gli stessi numeri di prima.
 5. **Allineamenti in italiano** e i testi dei passi 8–10: da rileggere.
 
-## 65. Pronti, Casuale e Scheda veloce (30/12/2026)
+## 65. Pronti, Casuale e Scheda veloce (30/12/2026) — APPROVATO il 30/12/2026
 1. **Mosse dei dodici personaggi pronti** e frasi brevi: testi fissi IT/EN **da approvare** (`creationReadyMove`, `creationReadyLine`).
 2. **Monaco pronto**: risolto con la v0.124.0 (REG148, vedi n. 66): lancia e colpo senz'armi mostrano +5 per colpire e 1d6 + 3.
 3. **Casuale, blocchi**: bloccare i Punteggi blocca anche il background, bloccare le Abilità blocca classe, specie e background, perché dipendono da quelli. La pagina lo dice.
 4. **Scheda veloce**: non c'era un disegno; riusa le righe e i passi già fatti.
 5. **Interruttore** `guidedCreationForAll`: spento. Per aprire la creazione a tutti serve il tuo ok.
 
-## 66. Arti marziali del Monaco (30/12/2026)
+## 66. Arti marziali del Monaco (30/12/2026) — APPROVATO il 30/12/2026
 1. **REG148 da approvare** (testo IT/EN in Biblioteca), dall'SRD 5.2.1 p. 50.
 2. **Scelta proposta dall'app**: tra Forza e Destrezza, e tra dado dell'arma e dado di Arti marziali, mostra il valore più alto. Al tavolo si può usare l'altro.
 3. **Nella creazione** i benefici valgono se la CA mostrata non usa armatura né scudo; un Monaco con un'armatura addosso torna ai numeri normali.
 4. **2014 → 2024**: il dado parte da 1d6 (era 1d4) e il colpo bonus non richiede più di aver attaccato prima.
 
-## 67. Ritratto dei personaggi (30/12/2026)
+## 67. Ritratto dei personaggi (30/12/2026) — APPROVATO il 30/12/2026
 1. **Regole Storage nuove**: un blocco in più, `users/{uid}/characters/{characterId}`. Legge, scrive e cancella solo il proprietario; meno di 1 MB; JPEG, PNG o WebP. Niente altro cambia. **Da pubblicare solo con il tuo ok**, poi `FeatureFlags.characterPortraitsEnabled = true`.
 2. **Informativa privacy, frase da approvare** (si aggiunge quando si accende l'interruttore). IT: «I ritratti dei tuoi personaggi, se li carichi: un'immagine per personaggio, che vedi solo tu. Si cancellano quando togli il ritratto, elimini il personaggio o elimini l'account.» EN: «Your characters' portraits, if you upload them: one image per character, visible only to you. They are deleted when you remove the portrait, delete the character or delete your account.»
 3. Insieme all'interruttore vanno aggiornati anche "Cosa salviamo" (`dataWhatWeStoreBody`) e la risposta su "Elimina account" (`faqA9`), più una FAQ nuova sul ritratto.

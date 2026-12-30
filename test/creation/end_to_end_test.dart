@@ -105,5 +105,5 @@ void main() {
     expect(CreationView(clean, _srd).done, isNot(contains(CreationStep.riepilogo)));
   });
 
-  test("l'interruttore resta spento finché il proprietario non dà l'ok", () => expect(FeatureFlags.guidedCreationForAll, isFalse));
+  test('creazione aperta a tutti (ok del proprietario del 30/12/2026)', () => expect(FeatureFlags.guidedCreationForAll, isTrue));
 }

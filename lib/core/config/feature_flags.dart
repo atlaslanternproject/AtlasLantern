@@ -52,14 +52,13 @@ class FeatureFlags {
   static const bool characterRulesPublished = true; // regole F5.2 pubblicate il 22/12/2026 (emulatore 99/99)
 
   /// Ritratto dei personaggi (30/12/2026): un'immagine per personaggio in users/{uid}/characters.
-  /// true SOLO dopo l'ok del proprietario E `firebase deploy --only storage` (storage.rules, blocco
-  /// "Ritratto di un personaggio"). Insieme: informativa e "Cosa salviamo" (DA-CONFERMARE n. 67).
-  /// Finché è false: "Carica un ritratto" dice "in arrivo" e nessuno chiama Storage.
-  static const bool characterPortraitsEnabled = false;
+  /// Vale solo con il blocco "Ritratto di un personaggio" di storage.rules pubblicato.
+  /// Con false: "Carica un ritratto" dice "in arrivo" e nessuno chiama Storage.
+  static const bool characterPortraitsEnabled = true; // ok del proprietario e regole Storage pubblicate il 30/12/2026
 
   /// Creazione guidata per tutti (30/12/2026). Spento = "Nuovo personaggio" apre il modulo breve e
   /// la guidata si vede solo in Modalità sviluppatore. Acceso = "Nuovo personaggio" apre "Crea
   /// personaggio" per tutti e il modulo breve resta solo per "Modifica".
-  /// true SOLO dopo le prove e l'ok del proprietario. Lo legge creation_open_provider.dart.
-  static const bool guidedCreationForAll = false;
+  /// Lo legge creation_open_provider.dart.
+  static const bool guidedCreationForAll = true; // ok del proprietario del 30/12/2026
 }
