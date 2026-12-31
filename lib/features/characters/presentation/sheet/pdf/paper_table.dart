@@ -2,6 +2,7 @@
 // per scrivere a mano. Un testo troppo lungo si rimpicciolisce nella sua colonna.
 import 'package:flutter/material.dart';
 import '../../../../../core/theme/atlas_paper_colors.dart';
+import '../../../../../core/theme/atlas_paper_text.dart';
 import 'paper_parts.dart';
 
 class PaperTable extends StatelessWidget {
@@ -29,7 +30,7 @@ class PaperTable extends StatelessWidget {
             ),
             child: Row(children: [
               for (final (i, (_, width, bold)) in columns.indexed)
-                _cell(width, i < cells.length ? cells[i] : '', TextStyle(fontSize: head ? paperSmall : 11, height: 1.1, fontWeight: head || bold ? FontWeight.bold : null, color: head ? colors.main : colors.ink)),
+                _cell(width, i < cells.length ? cells[i] : '', (head ? AtlasPaperText.smallStrong : bold ? AtlasPaperText.rowStrong : AtlasPaperText.row).copyWith(color: head ? colors.main : colors.ink)),
             ]),
           ),
         );

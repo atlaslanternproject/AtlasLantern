@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_paper_colors.dart';
-import '../../../../../core/theme/atlas_typography.dart';
+import '../../../../../core/theme/atlas_paper_text.dart';
 import '../../../../../core/widgets/brand/atlas_emblem_painter.dart';
 import 'paper_parts.dart';
 
@@ -32,8 +32,8 @@ class PaperHead extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(name, maxLines: 3, overflow: TextOverflow.ellipsis, style: AtlasText.sectionTitle.withTitleFont(context).copyWith(fontSize: name.length > 26 ? 13 : name.length > 16 ? 16 : 22, height: 1.15, color: colors.ink)),
-                  Text(context.l10n.pdfName, style: TextStyle(fontSize: paperSmall, fontWeight: FontWeight.bold, color: colors.accent)),
+                  Text(name, maxLines: 3, overflow: TextOverflow.ellipsis, style: AtlasPaperText.name(context, name.length).copyWith(color: colors.ink)),
+                  Text(context.l10n.pdfName, style: AtlasPaperText.smallStrong.copyWith(color: colors.accent)),
                 ]),
               ),
             ]),

@@ -3,7 +3,7 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_paper_colors.dart';
-import '../../../../../core/theme/atlas_typography.dart';
+import '../../../../../core/theme/atlas_paper_text.dart';
 import '../../../../../rules/rules.dart';
 import '../../../domain/sheet/sheet_skills.dart';
 import 'paper_parts.dart';
@@ -20,14 +20,14 @@ class PaperAbility extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final big = AtlasText.sectionTitle.withTitleFont(context).copyWith(fontSize: 20, height: 1.1, color: colors.ink);
+    final big = AtlasPaperText.modifier(context).copyWith(color: colors.ink);
     Widget row(SheetCheck<Object> c, String name, {bool bold = false}) => Padding(
           padding: const EdgeInsets.symmetric(vertical: 2.5),
           child: Row(children: [
             PaperDot(colors: colors, on: c.proficient, twice: c.expertise),
-            SizedBox(width: 26, child: Text(signedPlus(c.bonus.value), textAlign: TextAlign.right, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold))),
+            SizedBox(width: 26, child: Text(signedPlus(c.bonus.value), textAlign: TextAlign.right, style: AtlasPaperText.rowStrong)),
             const SizedBox(width: 5),
-            Expanded(child: Text(name, style: TextStyle(fontSize: 11, height: 1.1, fontWeight: bold ? FontWeight.bold : null))),
+            Expanded(child: Text(name, style: bold ? AtlasPaperText.rowStrong : AtlasPaperText.row)),
           ]),
         );
     return PaperBox(
@@ -49,9 +49,9 @@ class PaperAbility extends StatelessWidget {
               height: 24,
               alignment: Alignment.center,
               decoration: BoxDecoration(border: Border.all(color: colors.main, width: 1.2), borderRadius: BorderRadius.circular(7)),
-              child: Text('$score', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, height: 1.1)),
+              child: Text('$score', style: AtlasPaperText.field),
             ),
-            Text(l10n.pdfScore, style: TextStyle(fontSize: 9, color: colors.muted)),
+            Text(l10n.pdfScore, style: AtlasPaperText.tiny.copyWith(color: colors.muted)),
           ]),
         ]),
         const SizedBox(height: 4),

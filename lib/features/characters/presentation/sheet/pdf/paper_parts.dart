@@ -5,17 +5,12 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_paper_colors.dart';
-import '../../../../../core/theme/atlas_typography.dart';
+import '../../../../../core/theme/atlas_paper_text.dart';
 
 /// A4 a 96 punti per pollice.
 const Size paperSize = Size(794, 1123);
 const double paperMargin = 30;
 const double paperGap = 8;
-
-/// Grandezze del testo sul foglio (12 = 9 punti in stampa).
-const double paperText = 12;
-const double paperSmall = 10;
-const double paperTextMin = 7.5;
 
 /// Il foglio con il piede "AtlasLantern, regole 2024 … Pagina 1".
 class PaperSheet extends StatelessWidget {
@@ -34,12 +29,12 @@ class PaperSheet extends StatelessWidget {
           color: colors.sheet,
           padding: const EdgeInsets.fromLTRB(paperMargin, paperMargin, paperMargin, paperMargin / 2),
           child: DefaultTextStyle.merge(
-            style: TextStyle(fontSize: paperText, height: 1.25, color: colors.ink, fontWeight: FontWeight.normal, decoration: TextDecoration.none),
+            style: AtlasPaperText.body.copyWith(color: colors.ink),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Expanded(child: child),
               const SizedBox(height: paperGap),
               DefaultTextStyle.merge(
-                style: TextStyle(fontSize: paperSmall, color: colors.muted),
+                style: AtlasPaperText.small.copyWith(color: colors.muted),
                 child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text(context.l10n.pdfFooter), Text(context.l10n.pdfPage(number))]),
               ),
             ]),
@@ -56,7 +51,7 @@ class PaperLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(text.toUpperCase(),
-      textAlign: TextAlign.center, style: AtlasText.caption.withTitleFont(context).copyWith(fontSize: 9, height: 1.2, letterSpacing: .5, fontWeight: FontWeight.bold, color: color));
+      textAlign: TextAlign.center, style: AtlasPaperText.label(context).copyWith(color: color));
 }
 
 class PaperBox extends StatelessWidget {
@@ -100,7 +95,7 @@ class PaperNumber extends StatelessWidget {
   Widget build(BuildContext context) => PaperBox(
         colors: colors,
         label: label,
-        child: FittedBox(fit: BoxFit.scaleDown, child: Text(value, style: AtlasText.sectionTitle.withTitleFont(context).copyWith(fontSize: 22, height: 1.2, color: colors.ink))),
+        child: FittedBox(fit: BoxFit.scaleDown, child: Text(value, style: AtlasPaperText.number(context).copyWith(color: colors.ink))),
       );
 }
 
@@ -118,9 +113,9 @@ class PaperField extends StatelessWidget {
           width: double.infinity,
           alignment: Alignment.bottomLeft,
           decoration: BoxDecoration(border: Border(bottom: BorderSide(color: colors.line))),
-          child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.bottomLeft, child: Text(value, maxLines: 1, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold))),
+          child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.bottomLeft, child: Text(value, maxLines: 1, style: AtlasPaperText.field)),
         ),
-        Text(label, style: TextStyle(fontSize: 9.5, color: colors.muted)),
+        Text(label, style: AtlasPaperText.tiny.copyWith(color: colors.muted)),
       ]);
 }
 
@@ -151,7 +146,7 @@ class _Lines extends CustomPainter {
   bool shouldRepaint(_Lines old) => old.color != color || old.step != step;
 }
 
-/// Testo che riempie il riquadro: si rimpicciolisce finché ci sta (non sotto [paperTextMin], poi "…");
+/// Testo che riempie il riquadro: si rimpicciolisce finché ci sta (non sotto [AtlasPaperText.minSize], poi "…");
 /// lo spazio che avanza diventa righe per scrivere.
 class PaperFill extends StatelessWidget {
   const PaperFill({super.key, required this.colors, required this.text, this.lines = true});
@@ -162,16 +157,16 @@ class PaperFill extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) {
         final base = DefaultTextStyle.of(context).style;
-        TextPainter measured(double size) => TextPainter(text: TextSpan(style: base.copyWith(fontSize: size), children: [text]), textDirection: TextDirection.ltr)..layout(maxWidth: c.maxWidth);
-        var size = paperText;
+        TextPainter measured(double size) => TextPainter(text: TextSpan(style: AtlasPaperText.sized(base, size), children: [text]), textDirection: TextDirection.ltr)..layout(maxWidth: c.maxWidth);
+        var size = AtlasPaperText.body.fontSize!;
         var painter = measured(size);
-        while (painter.height > c.maxHeight && size > paperTextMin) {
+        while (painter.height > c.maxHeight && size > AtlasPaperText.minSize) {
           painter.dispose();
           painter = measured(size -= .5);
         }
         final height = painter.height, row = painter.preferredLineHeight, empty = text.toPlainText().isEmpty;
         painter.dispose();
-        final style = base.copyWith(fontSize: size);
+        final style = AtlasPaperText.sized(base, size);
         if (empty) return lines ? PaperLines(colors: colors) : const SizedBox.shrink();
         if (height > c.maxHeight) {
           return Text.rich(text, style: style, maxLines: (c.maxHeight / row).floor().clamp(1, 1000), overflow: TextOverflow.ellipsis);

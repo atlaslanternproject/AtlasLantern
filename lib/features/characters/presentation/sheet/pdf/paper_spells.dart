@@ -4,7 +4,7 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_paper_colors.dart';
-import '../../../../../core/theme/atlas_typography.dart';
+import '../../../../../core/theme/atlas_paper_text.dart';
 import '../../../../../rules/rules.dart';
 import '../../../domain/sheet/sheet_casting.dart';
 import 'paper_head.dart';
@@ -73,7 +73,7 @@ class PaperSpellSheet extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(border: Border(left: i == 0 ? BorderSide.none : BorderSide(color: colors.line))),
                   child: Column(children: [
-                    FittedBox(fit: BoxFit.scaleDown, child: Row(children: [Text('${i + 1}º ', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold)), _square(normal != null && i < normal.counts.length && normal.counts[i] > 0 ? '${normal.counts[i]}' : '')])),
+                    FittedBox(fit: BoxFit.scaleDown, child: Row(children: [Text('${i + 1}º ', style: AtlasPaperText.rowStrong), _square(normal != null && i < normal.counts.length && normal.counts[i] > 0 ? '${normal.counts[i]}' : '')])),
                     FittedBox(fit: BoxFit.scaleDown, child: Row(children: [for (var k = 0; k < n; k++) PaperDot(colors: colors, diamond: true, size: 11)])),
                   ]),
                 ),
@@ -123,12 +123,12 @@ class PaperSpellSheet extends StatelessWidget {
         height: 22,
         alignment: Alignment.center,
         decoration: BoxDecoration(border: Border.all(color: colors.main, width: 1.2), borderRadius: BorderRadius.circular(6)),
-        child: Text(text, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, height: 1.1)),
+        child: Text(text, style: AtlasPaperText.field),
       );
 
   Widget _casting(BuildContext context, SheetCasting c) {
     final l10n = context.l10n;
-    final big = AtlasText.sectionTitle.withTitleFont(context).copyWith(fontSize: 20, height: 1.1, color: colors.ink);
+    final big = AtlasPaperText.modifier(context).copyWith(color: colors.ink);
     return PaperBox(
       colors: colors,
       gold: true,
@@ -136,7 +136,7 @@ class PaperSpellSheet extends StatelessWidget {
       label: l10n.ruleAbilityName(c.ability.code),
       child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
         for (final (v, t) in [(signedPlus(abilityModifier(data.scores[c.ability]!)), l10n.pdfModifier), ('${c.dc.value}', l10n.pdfDc), (signedPlus(c.attack.value), l10n.pdfAttack)])
-          Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [Text(v, style: big), Text(t, style: TextStyle(fontSize: paperSmall, color: colors.muted))]))),
+          Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [Text(v, style: big), Text(t, style: AtlasPaperText.small.copyWith(color: colors.muted))]))),
       ]),
     );
   }
@@ -151,7 +151,7 @@ class PaperSpellSheet extends StatelessWidget {
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
         Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
           for (final (v, t) in [(level < 0 ? '' : '${level + 1}º', l10n.compLevel), (level < 0 ? '' : '${p.counts[level]}', l10n.pdfTotal)])
-            Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Row(children: [_square(v), const SizedBox(width: 4), Text(t, style: TextStyle(fontSize: paperSmall, color: colors.muted))]))),
+            Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Row(children: [_square(v), const SizedBox(width: 4), Text(t, style: AtlasPaperText.small.copyWith(color: colors.muted))]))),
         ]),
         FittedBox(fit: BoxFit.scaleDown, child: Row(children: [for (var k = 0; k < 4; k++) PaperDot(colors: colors, diamond: true, size: 11)])),
       ]),

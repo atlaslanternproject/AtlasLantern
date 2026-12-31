@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_paper_colors.dart';
+import '../../../../../core/theme/atlas_paper_text.dart';
 import '../../../../../rules/rules.dart';
 import 'paper_abilities.dart';
 import 'paper_head.dart';
@@ -25,7 +26,7 @@ class PaperMain extends StatelessWidget {
         PaperBox(colors: colors, label: label, gold: gold, fill: true, height: height, child: PaperFill(colors: colors, text: t));
     Widget story(String id) => text(l10n.creationStoryLabel(id), TextSpan(text: d.story[id] ?? ''), gold: true, height: 112);
     Widget marks(String label) => Row(children: [
-          Expanded(child: Text(label, style: const TextStyle(fontSize: paperSmall))),
+          Expanded(child: Text(label, style: AtlasPaperText.small)),
           for (var i = 0; i < 3; i++) Padding(padding: const EdgeInsets.only(left: 3), child: PaperDot(colors: colors, size: 11)),
         ]);
     Widget column(List<Widget> children) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -75,7 +76,7 @@ class PaperMain extends StatelessWidget {
               SizedBox(
                 height: 88,
                 child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Expanded(child: PaperBox(colors: colors, label: l10n.playHitDice, fill: true, child: Text(d.hitDice, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)))),
+                  Expanded(child: PaperBox(colors: colors, label: l10n.playHitDice, fill: true, child: Text(d.hitDice, style: AtlasPaperText.field))),
                   gap,
                   Expanded(
                     child: PaperBox(colors: colors, label: l10n.pdfDeath, fill: true, child: Column(children: [marks(l10n.playDeathOk), const SizedBox(height: 4), marks(l10n.playDeathFail)])),
@@ -95,7 +96,8 @@ class PaperMain extends StatelessWidget {
                 child: text(l10n.pdfFeatures, TextSpan(children: [
                   for (final (i, (title, names)) in d.features.indexed) ...[
                     if (i > 0) const TextSpan(text: '\n'),
-                    TextSpan(text: '$title: ', style: const TextStyle(fontWeight: FontWeight.bold)),
+                    TextSpan(text: title, style: const TextStyle(fontWeight: FontWeight.bold)),
+                    const TextSpan(text: ': ', style: TextStyle(fontWeight: FontWeight.bold)),
                     TextSpan(text: '$names.'),
                   ],
                 ])),
@@ -110,8 +112,8 @@ class PaperMain extends StatelessWidget {
 
   Widget _weapons(BuildContext context) {
     final l10n = context.l10n;
-    const small = TextStyle(fontSize: 11, height: 1.15), strong = TextStyle(fontSize: 11, height: 1.15, fontWeight: FontWeight.bold);
-    final head = TextStyle(fontSize: paperSmall, fontWeight: FontWeight.bold, color: colors.muted);
+    const small = AtlasPaperText.row, strong = AtlasPaperText.rowStrong;
+    final head = AtlasPaperText.smallStrong.copyWith(color: colors.muted);
     TableRow row(String a, String b, String c, {TextStyle? first, TextStyle? rest}) => TableRow(
           decoration: BoxDecoration(border: Border(bottom: BorderSide(color: colors.line))),
           children: [
