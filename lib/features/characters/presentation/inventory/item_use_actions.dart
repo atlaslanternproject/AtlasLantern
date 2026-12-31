@@ -1,8 +1,8 @@
 // PERSONAGGI — i comandi d'USO nel pop-up di una riga (F5.6, 22/12/2026).
 // - Cariche (REG033): "Usi rimasti: 7 di 10" e "Usa una carica";
 // - Consumabili (REG034): "Usa" toglie un pezzo (all'ultimo la riga sparisce); la Pozione
-//   di guarigione mostra "Recuperi 2d4+2 punti ferita" (dato "healing" della voce): l'app NON tira
-//   i dadi e non cambia i PF;
+//   di guarigione mostra "Recuperi 2d4+2 punti ferita" (dato "healing" della voce). Con lo stato
+//   di gioco (31/12/2026) i dadi si tirano, come ogni "Tira", e i PF tornano al personaggio;
 // - Luci (REG037): Accendi, "Passano 10 minuti", Spegni; il tempo resta salvato nel
 //   personaggio; quando si spegne, "Butta via quella consumata".
 // Dopo una carica o un consumo, pop-up con "Annulla" (solo quell'azione: character_undo.dart).
@@ -15,12 +15,18 @@ import '../../../../core/theme/atlas_palette.dart';
 import '../../../../core/theme/atlas_spacing.dart';
 import '../../../../core/theme/atlas_typography.dart';
 import '../../../../core/widgets/feedback/atlas_popup.dart';
+import '../../../../rules/rules.dart';
+import '../../../settings/presentation/widgets/gameplay/dice_roll_action.dart';
 import '../../domain/character.dart';
 import '../../domain/inventory_uses.dart';
 import '../../domain/item_effects.dart';
 import '../../domain/item_stats.dart';
 import '../../providers/character_actions.dart';
+import '../../domain/state/sheet_state.dart';
+import '../../domain/state/state_actions.dart';
 import '../../providers/character_providers.dart';
+import '../../providers/game_state_provider.dart';
+import '../../providers/sheet_providers.dart';
 import '../sheet/sheet_edit.dart';
 import 'item_label.dart';
 
@@ -111,8 +117,17 @@ class ItemUseActions extends ConsumerWidget {
     // Contesto che resta anche se il pop-up della riga si chiude (riga sparita all'ultimo pezzo).
     final root = Navigator.of(context, rootNavigator: true).context;
     final actions = ref.read(characterActionsProvider); // letto ora: dopo il widget può non esserci più
+    final play = ref.read(gameStateProvider), row0 = character.play.items[itemId];
+    final potion = !play || row0 == null ? null : statsOf(row0, ref.read(catalogLookupProvider))?.healingDice;
+    var healed = 0;
+    if (potion != null) {
+      final d = AttackDamage.of(potion, 0, null);
+      final rolled = await rollTotal(context, ref, d.count, d.sides);
+      if (rolled == null || !root.mounted) return;
+      healed = d.total(rolled);
+    }
     final before = ref.read(characterListProvider).value?.byId(character.id) ?? character;
-    final after = applyCharacterChange(ref, before, use);
+    final after = applyCharacterChange(ref, before, (c) => healed == 0 ? use(c) : heal(use(c), sheetState(c, ref.read(sheetCatalogProvider)), healed));
     if (after == null) return;
     final row = after.play.items[itemId];
     final lookup = ref.read(catalogLookupProvider);
@@ -125,7 +140,7 @@ class ItemUseActions extends ConsumerWidget {
         l10n.itemUsedCharge(chargesOf(row, lookup)!, max)
       else
         l10n.itemUsedConsume(row.quantity),
-      if (dice != null) l10n.itemHealing(dice),
+      if (healed > 0) l10n.playPotion(before.base.name, healed) else if (dice != null) l10n.itemHealing(dice),
     ];
     final undo = await showAtlasPopup<bool>(
       root,

@@ -61,4 +61,10 @@ class FeatureFlags {
   /// personaggio" per tutti e il modulo breve resta solo per "Modifica".
   /// Lo legge creation_open_provider.dart.
   static const bool guidedCreationForAll = true; // ok del proprietario del 30/12/2026
+
+  /// Stato di gioco della scheda (31/12/2026): punti ferita, slot, usi, condizioni, morte e riposi
+  /// completi. Servono le regole Firestore nuove (play.state): con quelle vecchie il server
+  /// rifiuterebbe il salvataggio. true SOLO dopo l'ok del proprietario E la pubblicazione delle regole.
+  /// Lo legge game_state_provider.dart. Con false la scheda resta com'era.
+  static const bool gameStatePublished = false;
 }

@@ -91,9 +91,10 @@ bool endsConcentration(String code) => const {
 /// Si concentra su [spell] ('' = smette): una concentrazione sola alla volta.
 Character concentrateOn(Character c, String spell) => _with(c, (s) => s.copyWith(concentration: spell));
 
-/// Tiro contro la morte con [natural] sul d20. Con 20 torna a 1 punto ferita.
-({Character character, DeathState state}) rollDeathSave(Character c, SheetState view, int natural) {
-  final r = view.saves.roll(natural);
+/// Tiro contro la morte con [natural] sul d20 e [penalty] (Indebolimento, 0 o meno). Con 20 naturale
+/// torna a 1 punto ferita, 1 naturale vale due fallimenti: il resto conta il totale.
+({Character character, DeathState state}) rollDeathSave(Character c, SheetState view, int natural, {int penalty = 0}) {
+  final r = view.saves.roll(natural == 1 || natural == 20 ? natural : (natural + penalty).clamp(2, 19));
   if (r.state == DeathState.revived) return (character: heal(c, view, 1), state: r.state);
   return (character: setDeathSaves(c, r.saves), state: r.state);
 }

@@ -10852,6 +10852,648 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Whenever you like, from Magic > \"Change prepared spells\". The app reminds you of your class rule (after a Long Rest or when you level up) and how many you can have, but never blocks you: the DM decides. After saving you can undo.'**
   String get faqA92;
+
+  /// No description provided for @playUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo: {label}'**
+  String playUndo(String label);
+
+  /// No description provided for @playHp.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit Points'**
+  String get playHp;
+
+  /// No description provided for @playTemp.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary HP'**
+  String get playTemp;
+
+  /// No description provided for @playTempShort.
+  ///
+  /// In en, this message translates to:
+  /// **'temp'**
+  String get playTempShort;
+
+  /// No description provided for @playHpOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{max} HP'**
+  String playHpOf(int max);
+
+  /// No description provided for @playHpSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{now} Hit Points of {max}'**
+  String playHpSpoken(int now, int max);
+
+  /// No description provided for @playHpUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit Points: can\'t be calculated'**
+  String get playHpUnknown;
+
+  /// No description provided for @playTempSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Temporary Hit Points'**
+  String playTempSpoken(int n);
+
+  /// No description provided for @playAmountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, damage{How much damage?} heal{How many HP regained?} temp{How many Temporary HP?} other{How many Temporary HP to remove?}}'**
+  String playAmountTitle(String kind);
+
+  /// No description provided for @playAmountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, damage{Lose {n} HP} heal{Regain {n} HP} temp{Set {n}} other{Remove {n}}}'**
+  String playAmountConfirm(String kind, int n);
+
+  /// No description provided for @playDid.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, damage{{n} damage} heal{{n} HP regained} temp{{n} Temporary HP} other{{n} Temporary HP removed}}'**
+  String playDid(String kind, int n);
+
+  /// No description provided for @playPadBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the last digit'**
+  String get playPadBack;
+
+  /// No description provided for @playTypesAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Other types'**
+  String get playTypesAll;
+
+  /// No description provided for @playResisted.
+  ///
+  /// In en, this message translates to:
+  /// **'You have Resistance to {type}: {n} damage becomes {half}. If the DM rules otherwise, clear the type.'**
+  String playResisted(String type, int n, int half);
+
+  /// No description provided for @playCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'It was a Critical Hit (counts as two failures)'**
+  String get playCritical;
+
+  /// No description provided for @playTempKeeps.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have {n} Temporary HP: they don\'t add up, the higher value stays.'**
+  String playTempKeeps(int n);
+
+  /// No description provided for @playConcentrationWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'You are Concentrating on {spell}: after the damage roll Constitution, DC {dc}.'**
+  String playConcentrationWarning(String spell, int dc);
+
+  /// No description provided for @playConcentrationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentration'**
+  String get playConcentrationTitle;
+
+  /// No description provided for @playConcentrationAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'{adv, select, yes{Roll Constitution with Advantage (Eldritch Mind) against DC {dc}: d20 {bonus}. If you fail, {spell} ends.} other{Roll Constitution against DC {dc}: d20 {bonus}. If you fail, {spell} ends.}}'**
+  String playConcentrationAsk(String spell, int dc, String bonus, String adv);
+
+  /// No description provided for @playLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get playLater;
+
+  /// No description provided for @playConcentrationKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentration kept'**
+  String get playConcentrationKept;
+
+  /// No description provided for @playConcentrationLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentration lost'**
+  String get playConcentrationLost;
+
+  /// No description provided for @playConcentrationResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{kept, select, kept{{roll} against DC {dc}. {spell} stays active.} other{{roll} against DC {dc}. {spell} ends.}}'**
+  String playConcentrationResult(String roll, int dc, String spell, String kept);
+
+  /// No description provided for @playConcentrationLostLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentration lost'**
+  String get playConcentrationLostLabel;
+
+  /// No description provided for @playConcentrationEndLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentration ended'**
+  String get playConcentrationEndLabel;
+
+  /// No description provided for @playConcentrationOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentrating on {spell}'**
+  String playConcentrationOn(String spell);
+
+  /// No description provided for @playEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get playEnd;
+
+  /// No description provided for @playClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get playClose;
+
+  /// No description provided for @playDeathTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Death Saving Throws'**
+  String get playDeathTitle;
+
+  /// No description provided for @playDeathOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Successes'**
+  String get playDeathOk;
+
+  /// No description provided for @playDeathFail.
+  ///
+  /// In en, this message translates to:
+  /// **'Failures'**
+  String get playDeathFail;
+
+  /// No description provided for @playDeathMarksLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Death Saving Throws'**
+  String get playDeathMarksLabel;
+
+  /// No description provided for @playDeathLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Death Saving Throw'**
+  String get playDeathLabel;
+
+  /// No description provided for @playDeathOnlyDown.
+  ///
+  /// In en, this message translates to:
+  /// **'They light up only at 0 HP.'**
+  String get playDeathOnlyDown;
+
+  /// No description provided for @playDeathHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Death Saving Throws appear here only when you are at 0 HP.'**
+  String get playDeathHint;
+
+  /// No description provided for @playDeathRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll the d20'**
+  String get playDeathRoll;
+
+  /// No description provided for @playHealed.
+  ///
+  /// In en, this message translates to:
+  /// **'I was healed'**
+  String get playHealed;
+
+  /// No description provided for @playDownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is down'**
+  String playDownTitle(String name);
+
+  /// No description provided for @playDeadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is dead'**
+  String playDeadTitle(String name);
+
+  /// No description provided for @playDownBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, stable{Three successes: you are Stable. You stay at 0 Hit Points and Unconscious until healed.} dead{Three failures. What happens now is up to the DM.} other{0 Hit Points. At the start of each of your turns roll a d20.}}'**
+  String playDownBody(String state);
+
+  /// No description provided for @playInstantDeath.
+  ///
+  /// In en, this message translates to:
+  /// **'The damage left after 0 equals or exceeds your Hit Point maximum: by the rules it is instant death. The DM decides.'**
+  String get playInstantDeath;
+
+  /// No description provided for @playRevived.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural 20! You regain 1 Hit Point.'**
+  String get playRevived;
+
+  /// No description provided for @playEndurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Relentless Endurance: stay at 1 HP'**
+  String get playEndurance;
+
+  /// No description provided for @playDownOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll a Death Save'**
+  String get playDownOpen;
+
+  /// No description provided for @playLeftOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {max} left'**
+  String playLeftOf(int n, int max);
+
+  /// No description provided for @playOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {max}'**
+  String playOf(int max);
+
+  /// No description provided for @playCountLess.
+  ///
+  /// In en, this message translates to:
+  /// **'One less'**
+  String get playCountLess;
+
+  /// No description provided for @playCountMore.
+  ///
+  /// In en, this message translates to:
+  /// **'One more'**
+  String get playCountMore;
+
+  /// No description provided for @playSlotGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, pact{Pact, level {level}} other{Slots, level {level}}}'**
+  String playSlotGroup(String kind, int level);
+
+  /// No description provided for @playSlotsAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'How many slots are left?'**
+  String get playSlotsAsk;
+
+  /// No description provided for @playSlotsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'spell slots'**
+  String get playSlotsLabel;
+
+  /// No description provided for @playSlotsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, pact{They return on a Short or Long Rest.} both{Pact slots return on a Short or Long Rest, the others on a Long Rest.} other{They return on a Long Rest.}} Tap to adjust.'**
+  String playSlotsHint(String kind);
+
+  /// No description provided for @playConditionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Active conditions'**
+  String get playConditionsTitle;
+
+  /// No description provided for @playConditionsPopup.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions'**
+  String get playConditionsPopup;
+
+  /// No description provided for @playConditionsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No conditions.'**
+  String get playConditionsNone;
+
+  /// No description provided for @playConditionAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add condition'**
+  String get playConditionAdd;
+
+  /// No description provided for @playExhaustion.
+  ///
+  /// In en, this message translates to:
+  /// **'Exhaustion {level}'**
+  String playExhaustion(int level);
+
+  /// No description provided for @playExhaustionEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'−{n} to every d20, Speed reduced'**
+  String playExhaustionEffect(int n);
+
+  /// No description provided for @playExhaustionAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'What level are you at? At 6 you die.'**
+  String get playExhaustionAsk;
+
+  /// No description provided for @playChangeLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get playChangeLevel;
+
+  /// No description provided for @playDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get playDuration;
+
+  /// No description provided for @playDurationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional, e.g. 1 minute'**
+  String get playDurationHint;
+
+  /// No description provided for @playApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get playApply;
+
+  /// No description provided for @playCast.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast'**
+  String get playCast;
+
+  /// No description provided for @playCastHow.
+  ///
+  /// In en, this message translates to:
+  /// **'With which slot?'**
+  String get playCastHow;
+
+  /// No description provided for @playCastNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Atlas suggests, you confirm.'**
+  String get playCastNote;
+
+  /// No description provided for @playWaySlot.
+  ///
+  /// In en, this message translates to:
+  /// **'{slot} ({n} left)'**
+  String playWaySlot(String slot, int n);
+
+  /// No description provided for @playWayUse.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, no slot ({n} left)'**
+  String playWayUse(String name, int n);
+
+  /// No description provided for @playWayFree.
+  ///
+  /// In en, this message translates to:
+  /// **'No slot'**
+  String get playWayFree;
+
+  /// No description provided for @playWayRitual.
+  ///
+  /// In en, this message translates to:
+  /// **'As a Ritual (10 more minutes)'**
+  String get playWayRitual;
+
+  /// No description provided for @playCastNone.
+  ///
+  /// In en, this message translates to:
+  /// **'{why, select, book{It is in the book but not prepared today: change it from the prepared spells button.} other{You have no slots left for this spell. They return with a rest.}}'**
+  String playCastNone(String why);
+
+  /// No description provided for @playCastMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already maintaining {spell}: casting this moves your Concentration here.'**
+  String playCastMoves(String spell);
+
+  /// No description provided for @playCastDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{how, select, slot{{name}: one slot spent.} use{{name}: one use spent.} ritual{{name} cast as a Ritual: no slot spent.} other{{name} cast: no slot spent.}}'**
+  String playCastDone(String name, String how);
+
+  /// No description provided for @playUseDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {max} uses. {short, select, all{They return on a Short or Long Rest.} one{One returns on a Short Rest, all on a Long Rest.} other{They return on a Long Rest.}}'**
+  String playUseDetail(int left, int max, String short);
+
+  /// No description provided for @playUsesAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'How many uses are left?'**
+  String get playUsesAsk;
+
+  /// No description provided for @playPoolAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'How many points do you spend?'**
+  String get playPoolAsk;
+
+  /// No description provided for @playUseHealed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {n} HP'**
+  String playUseHealed(String name, int n);
+
+  /// No description provided for @playUses.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature uses'**
+  String get playUses;
+
+  /// No description provided for @playOtherUses.
+  ///
+  /// In en, this message translates to:
+  /// **'Other uses'**
+  String get playOtherUses;
+
+  /// No description provided for @playRecoveryAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the slots to regain: {budget} levels in total, {left} left. Used at the end of a Short Rest.'**
+  String playRecoveryAsk(int budget, int left);
+
+  /// No description provided for @playRecoveryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no spent slots to regain.'**
+  String get playRecoveryNone;
+
+  /// No description provided for @playInspiration.
+  ///
+  /// In en, this message translates to:
+  /// **'Heroic Inspiration'**
+  String get playInspiration;
+
+  /// No description provided for @playInspirationShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspiration'**
+  String get playInspirationShort;
+
+  /// No description provided for @playInspirationSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{on, select, yes{Heroic Inspiration: you have it} other{Heroic Inspiration: you don\'t have it}}'**
+  String playInspirationSpoken(String on);
+
+  /// No description provided for @playRestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get playRestTitle;
+
+  /// No description provided for @playRestRestores.
+  ///
+  /// In en, this message translates to:
+  /// **'Restores'**
+  String get playRestRestores;
+
+  /// No description provided for @playRestAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All: {what}'**
+  String playRestAll(String what);
+
+  /// No description provided for @playRestNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already at full: nothing to restore.'**
+  String get playRestNothing;
+
+  /// No description provided for @playHitDice.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit Dice'**
+  String get playHitDice;
+
+  /// No description provided for @playRestItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get playRestItems;
+
+  /// No description provided for @playRestExhaustion.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes down 1 level'**
+  String get playRestExhaustion;
+
+  /// No description provided for @playRestInspiration.
+  ///
+  /// In en, this message translates to:
+  /// **'You gain it by finishing the rest'**
+  String get playRestInspiration;
+
+  /// No description provided for @playRestEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'These end'**
+  String get playRestEnds;
+
+  /// No description provided for @playRestDown.
+  ///
+  /// In en, this message translates to:
+  /// **'You are at 0 Hit Points: you need at least 1 to start a rest.'**
+  String get playRestDown;
+
+  /// No description provided for @playRestStart.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, long{Start Long Rest} other{Start Short Rest}}'**
+  String playRestStart(String kind);
+
+  /// No description provided for @playRestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, long{At least 8 hours, 6 of them asleep. Conditions stay: the table decides when they end. You can undo.} other{At least 1 hour. You can undo.}}'**
+  String playRestNote(String kind);
+
+  /// No description provided for @playRation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 1 ration'**
+  String get playRation;
+
+  /// No description provided for @playOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get playOptional;
+
+  /// No description provided for @playDiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend Hit Dice for HP'**
+  String get playDiceTitle;
+
+  /// No description provided for @playDiceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each die: result {con} from Constitution, at least 1. It takes an hour of rest.'**
+  String playDiceNote(String con);
+
+  /// No description provided for @playDieLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'1d{die}, {n} HP'**
+  String playDieLabel(int die, int n);
+
+  /// No description provided for @playRestDawnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'\"It\'s dawn\" recharges only the items that return at dawn.'**
+  String get playRestDawnNote;
+
+  /// No description provided for @playPotion.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} regains {n} Hit Points.'**
+  String playPotion(String name, int n);
+
+  /// No description provided for @playAttackState.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, disadvantage{Disadvantage from conditions} advantage{Advantage from conditions} noActions{A condition keeps you from acting} other{}}'**
+  String playAttackState(String code);
+
+  /// No description provided for @playAttackExhaustion.
+  ///
+  /// In en, this message translates to:
+  /// **'Exhaustion: {n} to the d20, already counted'**
+  String playAttackExhaustion(int n);
+
+  /// No description provided for @playSpeedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now {now} because of conditions or Exhaustion, instead of {base}.'**
+  String playSpeedNow(String now, String base);
+
+  /// No description provided for @playHpNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These are your maximum Hit Points. Track the current ones with − and +.'**
+  String get playHpNote;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

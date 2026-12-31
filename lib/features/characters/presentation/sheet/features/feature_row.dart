@@ -14,7 +14,7 @@ import '../../../../../core/theme/atlas_typography.dart';
 import '../../../../../core/widgets/cards/atlas_fold_row.dart';
 
 class FeatureRow extends StatelessWidget {
-  const FeatureRow({super.key, required this.entry, required this.title, required this.preview, required this.text, this.parts = const [], this.chosen, this.onRemove});
+  const FeatureRow({super.key, required this.entry, required this.title, required this.preview, required this.text, this.parts = const [], this.chosen, this.onRemove, this.use});
 
   final CompendiumEntry entry;
   final String title;
@@ -30,6 +30,9 @@ class FeatureRow extends StatelessWidget {
   /// "Togli il talento": solo per quelli aggiunti a mano dalla Biblioteca (null = niente pulsante).
   final VoidCallback? onRemove;
 
+  /// Usi rimasti e "Usa" (stato di gioco, state/use_button.dart); null = niente.
+  final Widget? use;
+
   @override
   Widget build(BuildContext context) {
     final p = context.atlas;
@@ -39,6 +42,7 @@ class FeatureRow extends StatelessWidget {
       leading: EntryIcon(entry: entry, size: 32),
       title: title,
       preview: preview,
+      badge: use,
       child: EntryTextScope(
         entry: entry,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

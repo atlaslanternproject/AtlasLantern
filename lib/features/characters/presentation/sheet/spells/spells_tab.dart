@@ -17,11 +17,14 @@ import '../../../domain/character.dart';
 import '../../../domain/prepare_spells.dart';
 import '../../../domain/sheet/sheet_casting.dart';
 import '../../../domain/sheet/sheet_spells.dart';
+import '../../../domain/state/sheet_state.dart';
+import '../../../providers/game_state_provider.dart';
 import '../../../providers/sheet_providers.dart';
 import '../sheet_card.dart';
 import '../sheet_frame.dart';
 import '../sheet_segments.dart';
 import '../sheet_why.dart';
+import '../state/slots_card.dart';
 import 'prepare_popup.dart';
 import 'spell_labels.dart';
 import 'spell_meaning_popup.dart';
@@ -82,7 +85,10 @@ class _SpellsTabState extends ConsumerState<SpellsTab> {
             label: Text(l10n.prepareOpen),
           );
     final numbers = [
-      for (final s in slots) SpellSlotsCard(slots: s, labels: labels),
+      if (ref.watch(gameStateProvider) && slots.isNotEmpty)
+        PlaySlotsCard(characterId: widget.character.id, slots: sheetState(widget.character, catalog).slots, editable: widget.editable)
+      else
+        for (final s in slots) SpellSlotsCard(slots: s, labels: labels),
       if (castings.isNotEmpty) SpellCastingTiles(castings: castings, labels: labels, why: SheetWhy.of(context, widget.character, catalog)),
     ];
     final list = _lists(labels, spells, only, wide);

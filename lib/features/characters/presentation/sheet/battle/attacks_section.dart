@@ -16,10 +16,13 @@ import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/theme/atlas_typography.dart';
 import '../../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../../../core/widgets/feedback/atlas_popup.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../../../rules/rules.dart';
 import '../../../../settings/provider/settings_provider.dart';
 import '../../../domain/character.dart';
 import '../../../domain/sheet/sheet_attacks.dart';
+import '../../../domain/state/state_effects.dart';
+import '../../../providers/game_state_provider.dart';
 import '../../../providers/sheet_providers.dart';
 import '../sheet_card.dart';
 import 'attack_words.dart';
@@ -32,7 +35,7 @@ class AttacksSection extends ConsumerWidget {
   final Character character;
   final String Function(int feet) feet;
 
-  Future<void> _roll(BuildContext context, WidgetRef ref, AttackWords words, SheetAttack a) async {
+  Future<void> _roll(BuildContext context, WidgetRef ref, AttackWords words, SheetAttack a, StateEffects fx) async {
     final l10n = context.l10n;
     var damage = a.damage;
     if (a.twoHands case final both?) {
@@ -46,17 +49,27 @@ class AttacksSection extends ConsumerWidget {
       if (two == null || !context.mounted) return;
       if (two) damage = both;
     }
+    final good = fx.attack.advantage > 0, bad = a.trouble.isNotEmpty || fx.attack.disadvantage > 0;
     await rollAttack(
       context,
       ref,
       name: words.name(a),
-      bonus: a.hit?.value,
+      bonus: a.hit == null ? null : a.hit!.value + fx.d20,
       damage: [damage],
       times: a.times,
-      mode: a.hit != null && a.trouble.isNotEmpty ? RollMode.disadvantage : RollMode.normal,
-      notes: [if (a.dc != null) words.hit(a), for (final t in a.trouble) l10n.attackTrouble(t.name)],
+      // Vantaggio e svantaggio insieme si annullano (REG008).
+      mode: a.hit == null || good == bad ? RollMode.normal : (good ? RollMode.advantage : RollMode.disadvantage),
+      notes: [if (a.dc != null) words.hit(a), for (final t in a.trouble) l10n.attackTrouble(t.name), if (a.hit != null) ..._state(l10n, fx)],
     );
   }
+
+  /// Che cosa cambiano condizioni e Indebolimento, a parole.
+  List<String> _state(AppLocalizations l10n, StateEffects fx) => [
+        if (fx.noActions) l10n.playAttackState('noActions'),
+        if (fx.attack.disadvantage > 0) l10n.playAttackState('disadvantage'),
+        if (fx.attack.advantage > 0) l10n.playAttackState('advantage'),
+        if (fx.d20 < 0) l10n.playAttackExhaustion(fx.d20),
+      ];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -64,6 +77,7 @@ class AttacksSection extends ConsumerWidget {
     final p = context.atlas;
     final catalog = ref.watch(sheetCatalogProvider);
     final actions = {for (final e in ref.watch(spellActionsProvider).entries) e.key: e.value.action};
+    final fx = ref.watch(gameStateProvider) ? StateEffects(character.play.state, catalog) : const StateEffects.none();
     final attacks = sheetAttacks(character, catalog, actions);
     if (attacks.isEmpty) return AtlasErrorBox(key: const Key('attacks-none'), message: l10n.attackNone, info: true);
     final words = AttackWords(l10n, catalog, Localizations.localeOf(context).languageCode, feet);
@@ -98,7 +112,7 @@ class AttacksSection extends ConsumerWidget {
         child: FilledButton.icon(
           key: Key('attack-roll-${a.id}'),
           style: FilledButton.styleFrom(minimumSize: const Size(0, AtlasLayout.minTouchTarget), backgroundColor: p.gold, foregroundColor: p.readableOn(p.gold)),
-          onPressed: () => _roll(context, ref, words, a),
+          onPressed: () => _roll(context, ref, words, a, fx),
           icon: const Icon(Icons.casino_outlined),
           label: Text(l10n.monsterRoll),
         ),
@@ -119,6 +133,7 @@ class AttacksSection extends ConsumerWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         for (final (i, a) in attacks.indexed) ...[if (i > 0) Divider(height: 1, color: p.border), row(a)],
         const SizedBox(height: AtlasSpacing.sm),
+        for (final t in _state(l10n, fx)) Text(t, style: muted.copyWith(color: p.warning)),
         if (untrained) Text(l10n.attackNoSpells, key: const Key('attack-no-spells'), style: muted.copyWith(color: p.warning)),
         Text(l10n.attackDiceMode(manual ? 'manual' : 'auto'), style: muted),
         Text(l10n.attackNote, style: muted),

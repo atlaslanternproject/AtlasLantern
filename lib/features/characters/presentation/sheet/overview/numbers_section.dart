@@ -4,6 +4,7 @@
 // parole. "—" = manca qualcosa per calcolarlo (personaggio senza classe o specie).
 import 'package:flutter/material.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
+import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../rules/rules.dart';
 import '../../../domain/character.dart';
@@ -11,6 +12,7 @@ import '../../../domain/character_scores.dart';
 import '../../../domain/numbers/character_numbers.dart';
 import '../../../domain/sheet/sheet_casting.dart';
 import '../../../domain/sheet/sheet_numbers.dart';
+import '../../../domain/state/state_effects.dart';
 import '../../../domain/worn_items.dart';
 import '../sheet_tile.dart';
 import '../sheet_why.dart';
@@ -18,8 +20,11 @@ import '../sheet_why.dart';
 /// Larghezza minima di CA, Iniziativa… con il testo normale (sotto: due per riga).
 const double _numberMin = 64;
 
+/// Con l'ispirazione sono cinque: un po' più stretti, così restano in una fila anche a 320 px.
+const double _fiveMin = 50;
+
 class NumbersSection {
-  NumbersSection(this.context, this.character, this.why, {required this.feet}) : _numbers = sheetNumbers(character, why.catalog);
+  NumbersSection(this.context, this.character, this.why, {required this.feet, this.effects = const StateEffects.none(), this.inspiration}) : _numbers = sheetNumbers(character, why.catalog);
 
   final BuildContext context;
   final Character character;
@@ -28,6 +33,12 @@ class NumbersSection {
   /// Distanza nelle unità scelte (Torre > Lingua).
   final String Function(int feet) feet;
   final CharacterNumbers _numbers;
+
+  /// Condizioni e Indebolimento (stato di gioco): cambiano la velocità mostrata.
+  final StateEffects effects;
+
+  /// Riquadro "Ispirazione" (stato di gioco); null = non c'è.
+  final Widget? inspiration;
 
   /// Il giocatore ha detto che cosa indossa (worn_items.dart).
   bool get _chosen {
@@ -38,7 +49,8 @@ class NumbersSection {
   Widget _tile(String id, Explained<int>? value, {required bool wide, Widget? icon}) {
     final l10n = context.l10n;
     final speed = id == 'speed', sign = id == 'initiative';
-    final shown = value == null ? '—' : (speed ? feet(value.value) : (sign ? signed(value.value) : '${value.value}'));
+    final now = speed && value != null ? effects.speed(value.value) : null, changed = now != null && now != value!.value;
+    final shown = value == null ? '—' : (speed ? feet(now!) : (sign ? signed(value.value) : '${value.value}'));
     return SheetTile(
       key: Key('sheet-number-$id'),
       value: shown,
@@ -47,12 +59,18 @@ class NumbersSection {
       icon: wide || id == 'hp' ? icon : null,
       labelFirst: wide,
       large: id == 'hp',
+      valueColor: changed ? context.atlas.warning : null,
       onTap: value == null
           ? null
           : () => why.open(id,
-              name: l10n.creationNumberName(id), value: value, note: id == 'ac' && _chosen ? l10n.sheetAcChosen : l10n.sheetNumberNote(id), plainFirst: !sign, show: speed ? feet : null),
+              name: l10n.creationNumberName(id), value: value, note: changed ? l10n.playSpeedNow(shown, feet(value.value)) : (id == 'ac' && _chosen ? l10n.sheetAcChosen : l10n.sheetNumberNote(id)), plainFirst: !sign, show: speed ? feet : null),
     );
   }
+
+  /// "Perché?" dei PF massimi, dal riquadro dello stato di gioco; null = non si possono calcolare.
+  VoidCallback? get whyHitPoints => _numbers.hp == null
+      ? null
+      : () => why.open('hp', name: context.l10n.creationNumberName('hp'), value: _numbers.hp!, note: context.l10n.playHpNote, plainFirst: true);
 
   Widget get hitPoints => _tile('hp', _numbers.hp, wide: false, icon: const Icon(Icons.favorite_border));
 
@@ -77,8 +95,8 @@ class NumbersSection {
           ? null
           : () => why.open('pb', name: l10n.sheetProficiency, value: Explained(pb, [ExplainStep('levelBonus', pb, detail: '$level')]), note: l10n.sheetNumberNote('pb')),
     );
-    if (!wide) return SheetTileRow(min: _numberMin, children: [...tiles, competence]);
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [SheetTileRow(children: tiles), const SizedBox(height: AtlasSpacing.sm), competence]);
+    if (!wide) return SheetTileRow(min: inspiration == null ? _numberMin : _fiveMin, children: [...tiles, competence, ?inspiration]);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [SheetTileRow(children: tiles), const SizedBox(height: AtlasSpacing.sm), if (inspiration == null) competence else SheetTileRow(children: [competence, inspiration!])]);
   }
 
   /// Le 6 caratteristiche: in una fila sul telefono, 3 × 2 sul computer.

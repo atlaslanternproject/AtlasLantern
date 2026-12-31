@@ -7646,4 +7646,523 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA92 => 'Whenever you like, from Magic > \"Change prepared spells\". The app reminds you of your class rule (after a Long Rest or when you level up) and how many you can have, but never blocks you: the DM decides. After saving you can undo.';
+
+  @override
+  String playUndo(String label) {
+    return 'Undo: $label';
+  }
+
+  @override
+  String get playHp => 'Hit Points';
+
+  @override
+  String get playTemp => 'Temporary HP';
+
+  @override
+  String get playTempShort => 'temp';
+
+  @override
+  String playHpOf(int max) {
+    return '$max HP';
+  }
+
+  @override
+  String playHpSpoken(int now, int max) {
+    return '$now Hit Points of $max';
+  }
+
+  @override
+  String get playHpUnknown => 'Hit Points: can\'t be calculated';
+
+  @override
+  String playTempSpoken(int n) {
+    return '$n Temporary Hit Points';
+  }
+
+  @override
+  String playAmountTitle(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'damage': 'How much damage?',
+        'heal': 'How many HP regained?',
+        'temp': 'How many Temporary HP?',
+        'other': 'How many Temporary HP to remove?',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playAmountConfirm(String kind, int n) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'damage': 'Lose $n HP',
+        'heal': 'Regain $n HP',
+        'temp': 'Set $n',
+        'other': 'Remove $n',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playDid(String kind, int n) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'damage': '$n damage',
+        'heal': '$n HP regained',
+        'temp': '$n Temporary HP',
+        'other': '$n Temporary HP removed',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playPadBack => 'Delete the last digit';
+
+  @override
+  String get playTypesAll => 'Other types';
+
+  @override
+  String playResisted(String type, int n, int half) {
+    return 'You have Resistance to $type: $n damage becomes $half. If the DM rules otherwise, clear the type.';
+  }
+
+  @override
+  String get playCritical => 'It was a Critical Hit (counts as two failures)';
+
+  @override
+  String playTempKeeps(int n) {
+    return 'You already have $n Temporary HP: they don\'t add up, the higher value stays.';
+  }
+
+  @override
+  String playConcentrationWarning(String spell, int dc) {
+    return 'You are Concentrating on $spell: after the damage roll Constitution, DC $dc.';
+  }
+
+  @override
+  String get playConcentrationTitle => 'Concentration';
+
+  @override
+  String playConcentrationAsk(String spell, int dc, String bonus, String adv) {
+    String _temp0 = intl.Intl.selectLogic(
+      adv,
+      {
+        'yes': 'Roll Constitution with Advantage (Eldritch Mind) against DC $dc: d20 $bonus. If you fail, $spell ends.',
+        'other': 'Roll Constitution against DC $dc: d20 $bonus. If you fail, $spell ends.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playLater => 'Not now';
+
+  @override
+  String get playConcentrationKept => 'Concentration kept';
+
+  @override
+  String get playConcentrationLost => 'Concentration lost';
+
+  @override
+  String playConcentrationResult(String roll, int dc, String spell, String kept) {
+    String _temp0 = intl.Intl.selectLogic(
+      kept,
+      {
+        'kept': '$roll against DC $dc. $spell stays active.',
+        'other': '$roll against DC $dc. $spell ends.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playConcentrationLostLabel => 'Concentration lost';
+
+  @override
+  String get playConcentrationEndLabel => 'Concentration ended';
+
+  @override
+  String playConcentrationOn(String spell) {
+    return 'Concentrating on $spell';
+  }
+
+  @override
+  String get playEnd => 'End';
+
+  @override
+  String get playClose => 'Close';
+
+  @override
+  String get playDeathTitle => 'Death Saving Throws';
+
+  @override
+  String get playDeathOk => 'Successes';
+
+  @override
+  String get playDeathFail => 'Failures';
+
+  @override
+  String get playDeathMarksLabel => 'Death Saving Throws';
+
+  @override
+  String get playDeathLabel => 'Death Saving Throw';
+
+  @override
+  String get playDeathOnlyDown => 'They light up only at 0 HP.';
+
+  @override
+  String get playDeathHint => 'Death Saving Throws appear here only when you are at 0 HP.';
+
+  @override
+  String get playDeathRoll => 'Roll the d20';
+
+  @override
+  String get playHealed => 'I was healed';
+
+  @override
+  String playDownTitle(String name) {
+    return '$name is down';
+  }
+
+  @override
+  String playDeadTitle(String name) {
+    return '$name is dead';
+  }
+
+  @override
+  String playDownBody(String state) {
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'stable': 'Three successes: you are Stable. You stay at 0 Hit Points and Unconscious until healed.',
+        'dead': 'Three failures. What happens now is up to the DM.',
+        'other': '0 Hit Points. At the start of each of your turns roll a d20.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playInstantDeath => 'The damage left after 0 equals or exceeds your Hit Point maximum: by the rules it is instant death. The DM decides.';
+
+  @override
+  String get playRevived => 'Natural 20! You regain 1 Hit Point.';
+
+  @override
+  String get playEndurance => 'Relentless Endurance: stay at 1 HP';
+
+  @override
+  String get playDownOpen => 'Roll a Death Save';
+
+  @override
+  String playLeftOf(int n, int max) {
+    return '$n of $max left';
+  }
+
+  @override
+  String playOf(int max) {
+    return 'of $max';
+  }
+
+  @override
+  String get playCountLess => 'One less';
+
+  @override
+  String get playCountMore => 'One more';
+
+  @override
+  String playSlotGroup(String kind, int level) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'pact': 'Pact, level $level',
+        'other': 'Slots, level $level',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playSlotsAsk => 'How many slots are left?';
+
+  @override
+  String get playSlotsLabel => 'spell slots';
+
+  @override
+  String playSlotsHint(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'pact': 'They return on a Short or Long Rest.',
+        'both': 'Pact slots return on a Short or Long Rest, the others on a Long Rest.',
+        'other': 'They return on a Long Rest.',
+      },
+    );
+    return '$_temp0 Tap to adjust.';
+  }
+
+  @override
+  String get playConditionsTitle => 'Active conditions';
+
+  @override
+  String get playConditionsPopup => 'Conditions';
+
+  @override
+  String get playConditionsNone => 'No conditions.';
+
+  @override
+  String get playConditionAdd => 'Add condition';
+
+  @override
+  String playExhaustion(int level) {
+    return 'Exhaustion $level';
+  }
+
+  @override
+  String playExhaustionEffect(int n) {
+    return '−$n to every d20, Speed reduced';
+  }
+
+  @override
+  String get playExhaustionAsk => 'What level are you at? At 6 you die.';
+
+  @override
+  String get playChangeLevel => 'Change';
+
+  @override
+  String get playDuration => 'Duration';
+
+  @override
+  String get playDurationHint => 'Optional, e.g. 1 minute';
+
+  @override
+  String get playApply => 'Apply';
+
+  @override
+  String get playCast => 'Cast';
+
+  @override
+  String get playCastHow => 'With which slot?';
+
+  @override
+  String get playCastNote => 'Atlas suggests, you confirm.';
+
+  @override
+  String playWaySlot(String slot, int n) {
+    return '$slot ($n left)';
+  }
+
+  @override
+  String playWayUse(String name, int n) {
+    return '$name, no slot ($n left)';
+  }
+
+  @override
+  String get playWayFree => 'No slot';
+
+  @override
+  String get playWayRitual => 'As a Ritual (10 more minutes)';
+
+  @override
+  String playCastNone(String why) {
+    String _temp0 = intl.Intl.selectLogic(
+      why,
+      {
+        'book': 'It is in the book but not prepared today: change it from the prepared spells button.',
+        'other': 'You have no slots left for this spell. They return with a rest.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playCastMoves(String spell) {
+    return 'You are already maintaining $spell: casting this moves your Concentration here.';
+  }
+
+  @override
+  String playCastDone(String name, String how) {
+    String _temp0 = intl.Intl.selectLogic(
+      how,
+      {
+        'slot': '$name: one slot spent.',
+        'use': '$name: one use spent.',
+        'ritual': '$name cast as a Ritual: no slot spent.',
+        'other': '$name cast: no slot spent.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playUseDetail(int left, int max, String short) {
+    String _temp0 = intl.Intl.selectLogic(
+      short,
+      {
+        'all': 'They return on a Short or Long Rest.',
+        'one': 'One returns on a Short Rest, all on a Long Rest.',
+        'other': 'They return on a Long Rest.',
+      },
+    );
+    return '$left of $max uses. $_temp0';
+  }
+
+  @override
+  String get playUsesAsk => 'How many uses are left?';
+
+  @override
+  String get playPoolAsk => 'How many points do you spend?';
+
+  @override
+  String playUseHealed(String name, int n) {
+    return '$name, $n HP';
+  }
+
+  @override
+  String get playUses => 'Feature uses';
+
+  @override
+  String get playOtherUses => 'Other uses';
+
+  @override
+  String playRecoveryAsk(int budget, int left) {
+    return 'Choose the slots to regain: $budget levels in total, $left left. Used at the end of a Short Rest.';
+  }
+
+  @override
+  String get playRecoveryNone => 'You have no spent slots to regain.';
+
+  @override
+  String get playInspiration => 'Heroic Inspiration';
+
+  @override
+  String get playInspirationShort => 'Inspiration';
+
+  @override
+  String playInspirationSpoken(String on) {
+    String _temp0 = intl.Intl.selectLogic(
+      on,
+      {
+        'yes': 'Heroic Inspiration: you have it',
+        'other': 'Heroic Inspiration: you don\'t have it',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playRestTitle => 'Rest';
+
+  @override
+  String get playRestRestores => 'Restores';
+
+  @override
+  String playRestAll(String what) {
+    return 'All: $what';
+  }
+
+  @override
+  String get playRestNothing => 'You are already at full: nothing to restore.';
+
+  @override
+  String get playHitDice => 'Hit Dice';
+
+  @override
+  String get playRestItems => 'Items';
+
+  @override
+  String get playRestExhaustion => 'Goes down 1 level';
+
+  @override
+  String get playRestInspiration => 'You gain it by finishing the rest';
+
+  @override
+  String get playRestEnds => 'These end';
+
+  @override
+  String get playRestDown => 'You are at 0 Hit Points: you need at least 1 to start a rest.';
+
+  @override
+  String playRestStart(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'long': 'Start Long Rest',
+        'other': 'Start Short Rest',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playRestNote(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'long': 'At least 8 hours, 6 of them asleep. Conditions stay: the table decides when they end. You can undo.',
+        'other': 'At least 1 hour. You can undo.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playRation => 'Use 1 ration';
+
+  @override
+  String get playOptional => 'Optional';
+
+  @override
+  String get playDiceTitle => 'Spend Hit Dice for HP';
+
+  @override
+  String playDiceNote(String con) {
+    return 'Each die: result $con from Constitution, at least 1. It takes an hour of rest.';
+  }
+
+  @override
+  String playDieLabel(int die, int n) {
+    return '1d$die, $n HP';
+  }
+
+  @override
+  String get playRestDawnNote => '\"It\'s dawn\" recharges only the items that return at dawn.';
+
+  @override
+  String playPotion(String name, int n) {
+    return '$name regains $n Hit Points.';
+  }
+
+  @override
+  String playAttackState(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'disadvantage': 'Disadvantage from conditions',
+        'advantage': 'Advantage from conditions',
+        'noActions': 'A condition keeps you from acting',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playAttackExhaustion(int n) {
+    return 'Exhaustion: $n to the d20, already counted';
+  }
+
+  @override
+  String playSpeedNow(String now, String base) {
+    return 'Now $now because of conditions or Exhaustion, instead of $base.';
+  }
+
+  @override
+  String get playHpNote => 'These are your maximum Hit Points. Track the current ones with − and +.';
 }

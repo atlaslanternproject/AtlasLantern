@@ -6,6 +6,7 @@
 import 'package:go_router/go_router.dart';
 import '../features/characters/presentation/character_sheet_page.dart';
 import '../features/characters/presentation/level_up/level_up_page.dart';
+import '../features/characters/presentation/sheet/state/rest_page.dart';
 import '../features/creation/presentation/creation_method_page.dart';
 import '../features/creation/presentation/creation_page.dart';
 import '../features/creation/presentation/ways/quick_sheet_page.dart';
@@ -24,6 +25,9 @@ final List<RouteBase> characterRoutes = [
   GoRoute(
     path: '${AppRoutes.characters}/:id',
     builder: (context, state) => CharacterSheetPage(characterId: state.pathParameters['id'] ?? ''),
-    routes: [GoRoute(path: 'level-up', builder: (context, state) => LevelUpPage(characterId: state.pathParameters['id'] ?? ''))],
+    routes: [
+      GoRoute(path: 'level-up', builder: (context, state) => LevelUpPage(characterId: state.pathParameters['id'] ?? '')),
+      GoRoute(path: 'rest', builder: (context, state) => RestPage(characterId: state.pathParameters['id'] ?? '', long: state.uri.queryParameters['kind'] == 'long')),
+    ],
   ),
 ];

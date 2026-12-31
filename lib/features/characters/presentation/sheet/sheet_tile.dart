@@ -14,6 +14,7 @@ import 'sheet_colors.dart';
 class SheetTile extends StatelessWidget {
   const SheetTile({super.key, required this.value, required this.label, required this.spoken, this.small, this.icon, this.gold = false, this.labelFirst = false, this.large = false, this.valueColor, this.onTap});
 
+  /// '' = niente numero, solo icona e nome (Ispirazione).
   final String value;
   final String label;
 
@@ -54,7 +55,7 @@ class SheetTile extends StatelessWidget {
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                 if (icon != null) IconTheme(data: IconThemeData(color: p.primary, size: 22), child: icon!),
                 if (labelFirst) name,
-                number,
+                if (value.isNotEmpty) number,
                 if (!labelFirst) name,
                 if (small != null) line(small!, AtlasText.subtitle.copyWith(color: p.textSecondary, height: 1.2)),
               ]),

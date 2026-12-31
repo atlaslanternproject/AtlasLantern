@@ -35,6 +35,7 @@ import 'sheet/sheet_edit.dart';
 import 'sheet/sheet_frame.dart';
 import 'sheet/sheet_menu.dart';
 import 'sheet/sheet_tabs.dart';
+import 'sheet/state/play_change.dart';
 import 'sheet/spells/spells_tab.dart';
 import 'sheet/story/story_tab.dart';
 
@@ -75,7 +76,7 @@ class _CharacterSheetPageState extends ConsumerState<CharacterSheetPage> {
         SheetTab.scheda => [OverviewTab(character: c, editable: editable, battle: _battle, onBattle: _setBattle, allChecks: _allChecks, onAllChecks: (v) => setState(() => _allChecks = v))],
         SheetTab.magia => [SpellsTab(character: c, editable: editable)],
         SheetTab.borsa => [BagTab(character: c, editable: editable)],
-        SheetTab.privilegi => [FeaturesTab(character: c)],
+        SheetTab.privilegi => [FeaturesTab(character: c, editable: editable)],
         SheetTab.storia => [StoryTab(key: ValueKey('story-${c.id}'), character: c, editable: editable)],
       };
 
@@ -123,6 +124,7 @@ class _CharacterSheetPageState extends ConsumerState<CharacterSheetPage> {
         }),
         notices: [
           const UnsavedChangesBanner(),
+          PlayUndoRow(characterId: c.id),
           if (!editable) AtlasErrorBox(message: l10n.characterNewerVersion, info: true),
         ],
         side: wide ? [OverviewSide(character: c, editable: editable, battle: _battle, onBattle: _setBattle)] : const [],

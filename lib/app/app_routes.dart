@@ -23,6 +23,9 @@ class AppRoutes {
   static String character(String id) => '$characters/$id';
   static String characterLevelUp(String id) => '$characters/$id/level-up';
 
+  /// Pagina Riposo (stato di gioco); [long] = riposo lungo.
+  static String characterRest(String id, {required bool long}) => '$characters/$id/rest?kind=${long ? 'long' : 'short'}';
+
   /// Creazione del personaggio (29/12/2026): i quattro modi e "Ti guido io".
   static const String creation = '/create';
   static const String creationGuided = '/create/guided';

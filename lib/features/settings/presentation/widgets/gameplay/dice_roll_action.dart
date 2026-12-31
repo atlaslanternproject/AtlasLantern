@@ -47,6 +47,13 @@ Future<List<int>?> askRealDiceTotals(BuildContext context, List<(int, int)> grou
   return totals;
 }
 
+/// Totale di [count] dadi da [sides] (cure, pozioni) secondo Torre > Gameplay; null = annullato.
+Future<int?> rollTotal(BuildContext context, WidgetRef ref, int count, int sides) async {
+  if (rollsWithRealDice(ref)) return (await askRealDiceTotals(context, [(count, sides)]))?.first;
+  final service = ref.read(diceServiceProvider), type = DiceType.values.firstWhere((t) => t.sides == sides);
+  return [for (var i = 0; i < count; i++) service.roll(type).naturalRoll].fold<int>(0, (a, b) => a + b);
+}
+
 Future<RollHistoryEntry?> rollDice(
   BuildContext context,
   WidgetRef ref,

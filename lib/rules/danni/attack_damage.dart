@@ -6,8 +6,9 @@ import 'dmg.dart';
 class AttackDamage {
   const AttackDamage({this.count = 0, this.sides = 0, this.modifier = 0, this.type});
 
-  /// Da "2d6" oppure da un numero fisso ("1").
+  /// Da "2d6", da "2d4+2" (il +2 si somma a [modifier]) oppure da un numero fisso ("1").
   factory AttackDamage.of(String dice, int modifier, Dmg? type) {
+    if (dice.split('+') case [final d, final plus]) return AttackDamage.of(d.trim(), modifier + int.parse(plus.trim()), type);
     final p = dice.split('d'), n = int.tryParse(p.first) ?? 0;
     return p.length == 2 ? AttackDamage(count: n, sides: int.parse(p.last), modifier: modifier, type: type) : AttackDamage(modifier: n + modifier, type: type);
   }

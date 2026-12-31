@@ -3,7 +3,8 @@
 // stanno nella colonna di sinistra, sempre in vista ([OverviewSide]); a destra il resto
 // ([OverviewTab]). Un personaggio nato con il modulo breve non ha classe né specie: si vede ciò che
 // c'è e una frase dice cosa manca. In "Battaglia" ([battle], 31/12/2026) al posto di abilità e sensi
-// ci sono gli attacchi con "Tira" e gli slot in tutto; il resto arriva con lo stato di gioco.
+// ci sono gli attacchi con "Tira" e gli slot. Con lo stato di gioco (gameStateProvider) si segnano PF,
+// slot, condizioni, morte e ispirazione: i pezzi sono in ../state/ e li mette insieme play_parts.dart.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
@@ -14,6 +15,8 @@ import '../../../../settings/provider/regional_provider.dart';
 import '../../../domain/character.dart';
 import '../../../domain/sheet/sheet_casting.dart';
 import '../../../domain/sheet/sheet_skills.dart';
+import '../../../domain/state/state_effects.dart';
+import '../../../providers/game_state_provider.dart';
 import '../../../providers/sheet_providers.dart';
 import '../battle/attacks_section.dart';
 import '../rest_section.dart';
@@ -21,6 +24,7 @@ import '../sheet_frame.dart';
 import '../sheet_why.dart';
 import '../spells/spell_labels.dart';
 import '../spells/spell_numbers.dart';
+import '../state/play_parts.dart';
 import 'checks_section.dart';
 import 'head_section.dart';
 import 'numbers_section.dart';
@@ -47,9 +51,11 @@ class OverviewSide extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (!ref.watch(sheetReadyProvider)) return const Center(child: AtlasLoader());
-    final n = NumbersSection(context, character, SheetWhy.of(context, character, ref.watch(sheetCatalogProvider)), feet: _feet(ref));
+    final why = SheetWhy.of(context, character, ref.watch(sheetCatalogProvider));
+    final play = ref.watch(gameStateProvider) ? PlayParts(context, ref, character, editable: editable, wide: true) : null;
+    final n = NumbersSection(context, character, why, feet: _feet(ref), effects: play?.effects ?? const StateEffects.none(), inspiration: play?.inspiration);
     return _column([
-      HeadSection(character: character, hitPoints: n.hitPoints, battle: battle, onBattle: onBattle),
+      HeadSection(character: character, hitPoints: play?.hitPoints(n.whyHitPoints) ?? n.hitPoints, battle: battle, onBattle: onBattle),
       n.main(wide: true),
       n.abilities(wide: true),
       if (editable) RestSection(character: character), // F5.6
@@ -92,24 +98,29 @@ class OverviewTab extends ConsumerWidget {
     ];
     final proficient = checks.proficient(wide: wide, onAll: () => onAllChecks(true));
     final senses = SensesSection(character: character, why: why, passive: skills.passivePerception, feet: feet, wide: wide);
+    final play = ref.watch(gameStateProvider) ? PlayParts(context, ref, character, editable: editable, wide: wide) : null;
     final fight = [
       AttacksSection(character: character, feet: feet),
-      for (final s in sheetSlots(character.base, catalog)) SpellSlotsCard(slots: s, labels: SpellLabels.of(context, catalog)),
+      if (play != null)
+        ...play.battle
+      else
+        for (final s in sheetSlots(character.base, catalog)) SpellSlotsCard(slots: s, labels: SpellLabels.of(context, catalog)),
     ];
     if (wide) {
       if (battle) return _column([...notes, ...fight], gap: AtlasSpacing.md);
       return _column([
         ...notes,
+        ...?play?.explore,
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: proficient), const SizedBox(width: AtlasSpacing.md), Expanded(child: senses)]),
       ]);
     }
-    final n = NumbersSection(context, character, why, feet: feet);
+    final n = NumbersSection(context, character, why, feet: feet, effects: play?.effects ?? const StateEffects.none(), inspiration: play?.inspiration);
     return _column([
-      HeadSection(character: character, hitPoints: n.hitPoints, battle: battle, onBattle: onBattle),
+      HeadSection(character: character, hitPoints: play?.hitPoints(n.whyHitPoints) ?? n.hitPoints, battle: battle, onBattle: onBattle),
       n.main(wide: false),
       n.abilities(wide: false),
       ...notes,
-      if (battle) ...fight else ...[proficient, senses],
+      if (battle) ...fight else ...[...?play?.explore, proficient, senses],
       if (editable) RestSection(character: character), // F5.6
     ]);
   }

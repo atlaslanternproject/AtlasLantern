@@ -12,6 +12,7 @@ import '../../../../../core/theme/atlas_typography.dart';
 import '../../../../../core/widgets/icons/spell_icon.dart';
 import '../../../domain/sheet/sheet_spells.dart';
 import '../../add/remove_spell_button.dart';
+import '../state/cast_popup.dart';
 import 'spell_labels.dart';
 import 'spell_origin_chip.dart';
 
@@ -39,7 +40,7 @@ class SpellRow extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         key: Key('sheet-spell-${spell.id}'),
-        onTap: e == null ? null : () => openEntryViewer(context, entries, entries.indexOf(e), extra: (e) => RemoveSpellButton(characterId: characterId, entry: e)),
+        onTap: e == null ? null : () => openEntryViewer(context, entries, entries.indexOf(e), extra: (e) => Column(children: [CastButton(characterId: characterId, entry: e), RemoveSpellButton(characterId: characterId, entry: e)])),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget),
           child: Padding(

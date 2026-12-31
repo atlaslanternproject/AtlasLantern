@@ -33,6 +33,7 @@ class HeadSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final mode = SheetSegments(
+      pill: true,
       keyPrefix: 'sheet-mode',
       options: [('explore', l10n.sheetMode('explore')), ('battle', l10n.sheetMode('battle'))],
       selected: battle ? 'battle' : 'explore',

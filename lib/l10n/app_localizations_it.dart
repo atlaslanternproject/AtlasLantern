@@ -7656,4 +7656,535 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA92 => 'Quando vuoi, da Magia > \"Cambia i preparati\". L\'app ti ricorda la regola della tua classe (dopo un riposo lungo o salendo di livello) e quanti ne puoi avere, ma non ti blocca: decide il DM. Dopo il salvataggio puoi annullare.';
+
+  @override
+  String playUndo(String label) {
+    return 'Annulla: $label';
+  }
+
+  @override
+  String get playHp => 'Punti ferita';
+
+  @override
+  String get playTemp => 'PF temporanei';
+
+  @override
+  String get playTempShort => 'temp.';
+
+  @override
+  String playHpOf(int max) {
+    return '$max PF';
+  }
+
+  @override
+  String playHpSpoken(int now, int max) {
+    return '$now punti ferita su $max';
+  }
+
+  @override
+  String get playHpUnknown => 'Punti ferita: non si possono calcolare';
+
+  @override
+  String playTempSpoken(int n) {
+    return '$n punti ferita temporanei';
+  }
+
+  @override
+  String playAmountTitle(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'damage': 'Quanti danni?',
+        'heal': 'Quanti PF recuperi?',
+        'temp': 'Quanti PF temporanei?',
+        'other': 'Quanti temporanei togli?',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playAmountConfirm(String kind, int n) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'damage': 'Togli $n PF',
+        'heal': 'Recupera $n PF',
+        'temp': 'Segna $n',
+        'other': 'Togli $n',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playDid(String kind, int n) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'damage': '$n danni',
+        'heal': '$n PF recuperati',
+        'temp': '$n PF temporanei',
+        'other': '$n temporanei tolti',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playPadBack => 'Cancella l\'ultima cifra';
+
+  @override
+  String get playTypesAll => 'Altri tipi';
+
+  @override
+  String playResisted(String type, int n, int half) {
+    return 'Hai resistenza a $type: $n danni diventano $half. Se il DM decide diversamente, togli la scelta del tipo.';
+  }
+
+  @override
+  String get playCritical => 'Era un colpo critico (vale due fallimenti)';
+
+  @override
+  String playTempKeeps(int n) {
+    return 'Hai già $n PF temporanei: non si sommano, restano quelli più alti.';
+  }
+
+  @override
+  String playConcentrationWarning(String spell, int dc) {
+    return 'Sei concentrato su $spell: dopo i danni tira Costituzione, CD $dc.';
+  }
+
+  @override
+  String get playConcentrationTitle => 'Concentrazione';
+
+  @override
+  String playConcentrationAsk(String spell, int dc, String bonus, String adv) {
+    String _temp0 = intl.Intl.selectLogic(
+      adv,
+      {
+        'yes': 'Tira Costituzione con vantaggio (Mente occulta) contro CD $dc: d20 $bonus. Se fallisci, $spell finisce.',
+        'other': 'Tira Costituzione contro CD $dc: d20 $bonus. Se fallisci, $spell finisce.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playLater => 'Non ora';
+
+  @override
+  String get playConcentrationKept => 'Concentrazione mantenuta';
+
+  @override
+  String get playConcentrationLost => 'Concentrazione persa';
+
+  @override
+  String playConcentrationResult(String roll, int dc, String spell, String kept) {
+    String _temp0 = intl.Intl.selectLogic(
+      kept,
+      {
+        'kept': '$roll contro CD $dc. $spell resta attivo.',
+        'other': '$roll contro CD $dc. $spell finisce.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playConcentrationLostLabel => 'concentrazione persa';
+
+  @override
+  String get playConcentrationEndLabel => 'concentrazione terminata';
+
+  @override
+  String playConcentrationOn(String spell) {
+    return 'Concentrazione su $spell';
+  }
+
+  @override
+  String get playEnd => 'Termina';
+
+  @override
+  String get playClose => 'Chiudi';
+
+  @override
+  String get playDeathTitle => 'Tiri salvezza contro la morte';
+
+  @override
+  String get playDeathOk => 'Successi';
+
+  @override
+  String get playDeathFail => 'Fallimenti';
+
+  @override
+  String get playDeathMarksLabel => 'tiri contro la morte';
+
+  @override
+  String get playDeathLabel => 'tiro contro la morte';
+
+  @override
+  String get playDeathOnlyDown => 'Si accendono solo quando sei a 0 PF.';
+
+  @override
+  String get playDeathHint => 'I tiri contro la morte compaiono qui solo quando sei a 0 PF.';
+
+  @override
+  String get playDeathRoll => 'Tira il d20';
+
+  @override
+  String get playHealed => 'Sono stato curato';
+
+  @override
+  String playDownTitle(String name) {
+    return '$name è a terra';
+  }
+
+  @override
+  String playDeadTitle(String name) {
+    return '$name è morto';
+  }
+
+  @override
+  String playDownBody(String state) {
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'stable': 'Tre successi: sei stabile. Resti a 0 punti ferita e privo di sensi finché non ti curano.',
+        'dead': 'Tre fallimenti. Che cosa succede adesso lo decide il DM.',
+        'other': '0 punti ferita. All\'inizio di ogni tuo turno tira un d20.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playInstantDeath => 'I danni rimasti dopo lo 0 sono almeno pari ai tuoi PF massimi: per le regole è morte istantanea. Decide il DM.';
+
+  @override
+  String get playRevived => '20 naturale! Torni a 1 punto ferita.';
+
+  @override
+  String get playEndurance => 'Tenacia implacabile: resta a 1 PF';
+
+  @override
+  String get playDownOpen => 'Tira contro la morte';
+
+  @override
+  String playLeftOf(int n, int max) {
+    return '$n di $max rimasti';
+  }
+
+  @override
+  String playOf(int max) {
+    return 'su $max';
+  }
+
+  @override
+  String get playCountLess => 'Uno in meno';
+
+  @override
+  String get playCountMore => 'Uno in più';
+
+  @override
+  String playSlotGroup(String kind, int level) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'pact': 'Patto, $levelº',
+        'other': 'Slot, $levelº',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playSlotsAsk => 'Quanti slot ti restano?';
+
+  @override
+  String get playSlotsLabel => 'slot incantesimo';
+
+  @override
+  String playSlotsHint(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'pact': 'Tornano con un riposo breve o lungo.',
+        'both': 'Quelli del patto tornano con un riposo breve o lungo, gli altri con un riposo lungo.',
+        'other': 'Tornano con un riposo lungo.',
+      },
+    );
+    return '$_temp0 Tocca per correggere.';
+  }
+
+  @override
+  String get playConditionsTitle => 'Condizioni attive';
+
+  @override
+  String get playConditionsPopup => 'Condizioni';
+
+  @override
+  String get playConditionsNone => 'Nessuna condizione.';
+
+  @override
+  String get playConditionAdd => 'Aggiungi condizione';
+
+  @override
+  String playExhaustion(int level) {
+    return 'Indebolimento $level';
+  }
+
+  @override
+  String playExhaustionEffect(int n) {
+    return '−$n a ogni d20, velocità ridotta';
+  }
+
+  @override
+  String get playExhaustionAsk => 'A che livello sei? Al 6 si muore.';
+
+  @override
+  String get playChangeLevel => 'Cambia';
+
+  @override
+  String get playDuration => 'Durata';
+
+  @override
+  String get playDurationHint => 'Facoltativa, es. 1 minuto';
+
+  @override
+  String get playApply => 'Applica';
+
+  @override
+  String get playCast => 'Lancia';
+
+  @override
+  String get playCastHow => 'Con quale slot?';
+
+  @override
+  String get playCastNote => 'Atlas suggerisce, tu confermi.';
+
+  @override
+  String playWaySlot(String slot, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n rimasti',
+      one: '1 rimasto',
+    );
+    return '$slot ($_temp0)';
+  }
+
+  @override
+  String playWayUse(String name, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n rimasti',
+      one: '1 rimasto',
+    );
+    return '$name, senza slot ($_temp0)';
+  }
+
+  @override
+  String get playWayFree => 'Senza slot';
+
+  @override
+  String get playWayRitual => 'Come rituale (10 minuti in più)';
+
+  @override
+  String playCastNone(String why) {
+    String _temp0 = intl.Intl.selectLogic(
+      why,
+      {
+        'book': 'È nel libro ma oggi non è preparato: cambialo da \"Cambia gli incantesimi preparati\".',
+        'other': 'Non hai slot rimasti per questo incantesimo. Tornano con un riposo.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playCastMoves(String spell) {
+    return 'Stai già mantenendo $spell: lanciandolo, la concentrazione passa a questo.';
+  }
+
+  @override
+  String playCastDone(String name, String how) {
+    String _temp0 = intl.Intl.selectLogic(
+      how,
+      {
+        'slot': '$name: uno slot in meno.',
+        'use': '$name: un uso in meno.',
+        'ritual': '$name lanciato come rituale: nessuno slot speso.',
+        'other': '$name lanciato: nessuno slot speso.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playUseDetail(int left, int max, String short) {
+    String _temp0 = intl.Intl.selectLogic(
+      short,
+      {
+        'all': 'Tornano con un riposo breve o lungo.',
+        'one': 'Uno torna con un riposo breve, tutti con uno lungo.',
+        'other': 'Tornano con un riposo lungo.',
+      },
+    );
+    return '$left di $max usi. $_temp0';
+  }
+
+  @override
+  String get playUsesAsk => 'Quanti usi ti restano?';
+
+  @override
+  String get playPoolAsk => 'Quanti punti spendi?';
+
+  @override
+  String playUseHealed(String name, int n) {
+    return '$name, $n PF';
+  }
+
+  @override
+  String get playUses => 'Usi dei privilegi';
+
+  @override
+  String get playOtherUses => 'Altri usi';
+
+  @override
+  String playRecoveryAsk(int budget, int left) {
+    return 'Scegli gli slot che tornano: $budget livelli in tutto, ne restano $left. Si usa alla fine di un riposo breve.';
+  }
+
+  @override
+  String get playRecoveryNone => 'Non hai slot spesi da ridare.';
+
+  @override
+  String get playInspiration => 'Ispirazione eroica';
+
+  @override
+  String get playInspirationShort => 'Ispirazione';
+
+  @override
+  String playInspirationSpoken(String on) {
+    String _temp0 = intl.Intl.selectLogic(
+      on,
+      {
+        'yes': 'Ispirazione eroica: ce l\'hai',
+        'other': 'Ispirazione eroica: non ce l\'hai',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playRestTitle => 'Riposo';
+
+  @override
+  String get playRestRestores => 'Ripristina';
+
+  @override
+  String playRestAll(String what) {
+    return 'Tutti: $what';
+  }
+
+  @override
+  String get playRestNothing => 'Sei già al massimo: non c\'è niente da ridare.';
+
+  @override
+  String get playHitDice => 'Dadi Vita';
+
+  @override
+  String get playRestItems => 'Oggetti';
+
+  @override
+  String get playRestExhaustion => 'Scende di 1 livello';
+
+  @override
+  String get playRestInspiration => 'La ottieni finendo il riposo';
+
+  @override
+  String get playRestEnds => 'Finiscono';
+
+  @override
+  String get playRestDown => 'Sei a 0 punti ferita: per cominciare un riposo ne serve almeno 1.';
+
+  @override
+  String playRestStart(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'long': 'Inizia riposo lungo',
+        'other': 'Inizia riposo breve',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playRestNote(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'long': 'Almeno 8 ore, con 6 di sonno. Le condizioni restano: quando finiscono lo decide il tavolo. Potrai annullare.',
+        'other': 'Almeno 1 ora. Potrai annullare.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playRation => 'Consuma 1 razione';
+
+  @override
+  String get playOptional => 'Facoltativo';
+
+  @override
+  String get playDiceTitle => 'Spendi Dadi Vita per i PF';
+
+  @override
+  String playDiceNote(String con) {
+    return 'Ogni dado: risultato $con di Costituzione, almeno 1. Serve un\'ora di pausa.';
+  }
+
+  @override
+  String playDieLabel(int die, int n) {
+    return '1d$die, $n PF';
+  }
+
+  @override
+  String get playRestDawnNote => '\"È l\'alba\" ricarica solo gli oggetti che tornano all\'alba.';
+
+  @override
+  String playPotion(String name, int n) {
+    return '$name recupera $n punti ferita.';
+  }
+
+  @override
+  String playAttackState(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'disadvantage': 'Svantaggio per le condizioni',
+        'advantage': 'Vantaggio per le condizioni',
+        'noActions': 'Una condizione ti impedisce di agire',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playAttackExhaustion(int n) {
+    return 'Indebolimento: $n al d20, già contato';
+  }
+
+  @override
+  String playSpeedNow(String now, String base) {
+    return 'Ora $now per condizioni o Indebolimento, invece di $base.';
+  }
+
+  @override
+  String get playHpNote => 'Sono i punti ferita massimi. Quelli che ti restano li segni con − e +.';
 }
