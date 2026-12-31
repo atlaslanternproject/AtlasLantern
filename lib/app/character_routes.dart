@@ -1,11 +1,12 @@
 // Pagine dei personaggi dentro la cornice con la navigazione (F5.3, 22/12/2026):
 // /characters/<id> = scheda di un personaggio. L'elenco è la scheda "Taverna" della Home.
-// /characters/<id>/level-up = "Sali di livello" (30/12/2026).
+// /characters/<id>/level-up = "Sali di livello" (30/12/2026); /pdf = scheda in PDF (31/12/2026).
 // /create = i quattro modi di creare, /create/guided = "Ti guido io" (29/12/2026);
 // /create/quick, /create/random, /create/ready = le altre tre strade (30/12/2026).
 import 'package:go_router/go_router.dart';
 import '../features/characters/presentation/character_sheet_page.dart';
 import '../features/characters/presentation/level_up/level_up_page.dart';
+import '../features/characters/presentation/sheet/pdf/sheet_pdf_page.dart';
 import '../features/characters/presentation/sheet/state/rest_page.dart';
 import '../features/creation/presentation/creation_method_page.dart';
 import '../features/creation/presentation/creation_page.dart';
@@ -27,6 +28,7 @@ final List<RouteBase> characterRoutes = [
     builder: (context, state) => CharacterSheetPage(characterId: state.pathParameters['id'] ?? ''),
     routes: [
       GoRoute(path: 'level-up', builder: (context, state) => LevelUpPage(characterId: state.pathParameters['id'] ?? '')),
+      GoRoute(path: 'pdf', builder: (context, state) => SheetPdfPage(characterId: state.pathParameters['id'] ?? '')),
       GoRoute(path: 'rest', builder: (context, state) => RestPage(characterId: state.pathParameters['id'] ?? '', long: state.uri.queryParameters['kind'] == 'long')),
     ],
   ),

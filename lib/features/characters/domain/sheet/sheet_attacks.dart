@@ -117,9 +117,8 @@ List<SheetAttack> sheetAttacks(Character c, CreationCatalog catalog, Map<String,
   }
 
   final castings = castingNumbers(c.base, catalog);
-  SheetCasting? casting(SheetSpell s) => castings.where((k) => k.sources.any((x) => s.sources.any((y) => y.origin == x.origin && y.entryId == x.entryId))).firstOrNull ?? castings.firstOrNull;
   SheetAttack? cantrip(SheetSpell s) {
-    final a = actions[s.id], k = casting(s);
+    final a = actions[s.id], k = castingFor(castings, s);
     if (a == null || k == null || s.entry == null) return null;
     final plan = planSpellRoll(a, level), roll = plan.rolls.where((r) => r.spec.kind == SpellRollKind.damage).firstOrNull;
     if (roll == null || (a.attack == null && a.save == null)) return null;

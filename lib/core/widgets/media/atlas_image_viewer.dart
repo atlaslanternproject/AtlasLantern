@@ -2,6 +2,7 @@
 // ritratto del personaggio e foto del profilo. Non serve per le icone e i disegni dell'app.
 // - [AtlasZoomableImage]: rende toccabile [child]; senza immagine (null o non caricabile, es. senza
 //   rete e mai vista su questo dispositivo) non si apre niente;
+// - [showAtlasImage]: apre il visore da un altro tocco (fogli della scheda in PDF);
 // - il visore: due dita, rotella o doppio tocco per ingrandire; si chiude con la X, toccando fuori,
 //   con Esc o con il tasto indietro. Con "Riduci animazioni" si apre senza movimento.
 // Se l'ingrandimento è troppo o poco: [_maxZoom] e [_tapZoom]. Grandezza: AtlasLayout.imageViewerMax.
@@ -17,6 +18,26 @@ const double _maxZoom = 4;
 const double _tapZoom = 2;
 const Duration _openTime = Duration(milliseconds: 220);
 
+/// Apre [image] in grande; se non si carica non si apre niente.
+Future<void> showAtlasImage(BuildContext context, ImageProvider image, {required String label}) async {
+  var loaded = true;
+  await precacheImage(image, context, onError: (_, _) => loaded = false);
+  if (!loaded || !context.mounted) return;
+  final still = MediaQuery.disableAnimationsOf(context);
+  await showGeneralDialog<void>(
+    context: context,
+    barrierDismissible: true,
+    barrierLabel: context.l10n.imageClose,
+    barrierColor: context.atlas.background.withValues(alpha: .94),
+    transitionDuration: still ? Duration.zero : _openTime,
+    transitionBuilder: (_, a, _, child) {
+      final curve = CurvedAnimation(parent: a, curve: Curves.easeOutCubic);
+      return FadeTransition(opacity: curve, child: ScaleTransition(scale: Tween(begin: .85, end: 1.0).animate(curve), child: child));
+    },
+    pageBuilder: (_, _, _) => _ImageViewer(image: image, label: label),
+  );
+}
+
 class AtlasZoomableImage extends StatelessWidget {
   const AtlasZoomableImage({super.key, required this.image, required this.label, required this.child, this.circle = false});
 
@@ -30,24 +51,7 @@ class AtlasZoomableImage extends StatelessWidget {
   /// La zona da toccare è tonda (foto del profilo).
   final bool circle;
 
-  Future<void> _open(BuildContext context, ImageProvider image) async {
-    var loaded = true;
-    await precacheImage(image, context, onError: (_, _) => loaded = false);
-    if (!loaded || !context.mounted) return;
-    final still = MediaQuery.disableAnimationsOf(context);
-    await showGeneralDialog<void>(
-      context: context,
-      barrierDismissible: true,
-      barrierLabel: context.l10n.imageClose,
-      barrierColor: context.atlas.background.withValues(alpha: .94),
-      transitionDuration: still ? Duration.zero : _openTime,
-      transitionBuilder: (_, a, _, child) {
-        final curve = CurvedAnimation(parent: a, curve: Curves.easeOutCubic);
-        return FadeTransition(opacity: curve, child: ScaleTransition(scale: Tween(begin: .85, end: 1.0).animate(curve), child: child));
-      },
-      pageBuilder: (_, _, _) => _ImageViewer(image: image, label: label),
-    );
-  }
+  Future<void> _open(BuildContext context, ImageProvider image) => showAtlasImage(context, image, label: label);
 
   @override
   Widget build(BuildContext context) {

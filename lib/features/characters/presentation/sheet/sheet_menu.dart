@@ -1,5 +1,5 @@
 // SCHEDA — il menu dell'ingranaggio (disegno "scheda-menu", 30/12/2026): il nome in alto e una riga
-// per ogni comando. Solo comandi che esistono: Modifica, guida della pagina, Elimina. Per
+// per ogni comando. Solo comandi che esistono: Modifica, Scheda in PDF, guida della pagina, Elimina. Per
 // aggiungerne uno: una voce in SheetCommand e una riga qui sotto.
 import 'package:flutter/material.dart';
 import '../../../../core/l10n/l10n_extension.dart';
@@ -12,7 +12,7 @@ import '../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../core/widgets/icons/atlas_icon.dart';
 import '../../../mascot/presentation/guide/guide_steps.dart';
 
-enum SheetCommand { edit, guide, delete }
+enum SheetCommand { edit, pdf, guide, delete }
 
 /// Apre il menu; torna il comando scelto (null = chiuso).
 Future<SheetCommand?> showSheetMenu(BuildContext context, {required String name, required bool editable}) => showAtlasPopup<SheetCommand>(
@@ -48,6 +48,7 @@ Future<SheetCommand?> showSheetMenu(BuildContext context, {required String name,
           title: name,
           content: Column(children: [
             if (editable) row(SheetCommand.edit, 'character-edit', AtlasIcons.setEdit, l10n.characterFormEditTitle),
+            row(SheetCommand.pdf, 'character-pdf', AtlasIcons.setExport, l10n.pdfTitle),
             row(SheetCommand.guide, 'page-guide-replay-${PageGuides.characterSheet}', AtlasIcons.setGuide, l10n.pageGuideReplay),
             row(SheetCommand.delete, 'character-delete', AtlasIcons.setTrash, l10n.sheetDelete, color: p.error),
           ]),

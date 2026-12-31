@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.134.0",
+      "date": "2026-12-31",
+      "it": ["Scheda in PDF: ingranaggio della scheda > Scheda in PDF. Scegli le pagine (scheda, aspetto e storia, incantesimi, borsa), a colori o in bianco e nero, poi scarica o stampa.", "Punti ferita attuali, dadi e slot usati restano vuoti, da segnare a matita. La tabella degli incantesimi riporta gittata, tiro, danni, componenti e da dove viene ognuno."],
+      "en": ["Sheet as PDF: the sheet's gear > Sheet as PDF. Choose the pages (sheet, appearance and story, spells, bag), in color or black and white, then download or print.", "Current Hit Points, dice and used slots are left blank to mark in pencil. The spell table lists range, roll, damage, components and where each spell comes from."]
+    },
+    {
       "version": "0.133.0",
       "date": "2026-12-31",
       "it": ["La scheda è più vicina ai disegni, su telefono e computer: attacchi in riquadri, ritratto più grande, abilità e tiri salvezza in elenco.", "Tocca un'abilità, un tiro salvezza, una caratteristica o l'Iniziativa: vedi da dove viene il numero e puoi tirare.", "In Battaglia contano anche le suppliche occulte e i talenti che cambiano gli attacchi. Se una supplica vale per un solo trucchetto o una sola arma, scegli tu quale.", "La Taverna mostra ritratto, specie, classe e punti ferita di ogni personaggio.", "Nella Borsa vedi la Classe Armatura delle armature e i danni delle armi, e le pozioni hanno il pulsante \"Usa\".", "Corretto: salendo di livello alcune suppliche legate ai trucchetti, come Deflagrazione agonizzante, non comparivano."],

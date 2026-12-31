@@ -8266,4 +8266,258 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playHpNote => 'These are your maximum Hit Points. Track the current ones with − and +.';
+
+  @override
+  String get pdfTitle => 'Sheet as PDF';
+
+  @override
+  String pdfSubtitle(Object name) {
+    return '$name, paper style with the 2024 rules';
+  }
+
+  @override
+  String get pdfFooter => 'AtlasLantern, 2024 rules';
+
+  @override
+  String pdfPage(Object n) {
+    return 'Page $n';
+  }
+
+  @override
+  String get pdfName => 'Character name';
+
+  @override
+  String get pdfClass => 'Class and level';
+
+  @override
+  String get pdfBackground => 'Background';
+
+  @override
+  String get pdfPlayer => 'Player';
+
+  @override
+  String get pdfSpecies => 'Species';
+
+  @override
+  String get pdfXp => 'Experience points';
+
+  @override
+  String get pdfScore => 'Score';
+
+  @override
+  String get pdfSave => 'Saving throw';
+
+  @override
+  String get pdfProficiency => 'Proficiency Bonus';
+
+  @override
+  String get pdfHp => 'Current Hit Points';
+
+  @override
+  String pdfHpMax(Object n) {
+    return 'Maximum: $n';
+  }
+
+  @override
+  String get pdfHpTemp => 'Temporary Hit Points';
+
+  @override
+  String get pdfDeath => 'Death saves';
+
+  @override
+  String get pdfWeapons => 'Weapons';
+
+  @override
+  String get pdfWeaponName => 'Name';
+
+  @override
+  String get pdfWeaponBonus => 'Bonus';
+
+  @override
+  String get pdfEquipment => 'Equipment';
+
+  @override
+  String get pdfFeatures => 'Features and traits';
+
+  @override
+  String get pdfFeats => 'Feats';
+
+  @override
+  String get pdfProficiencies => 'Languages and proficiencies';
+
+  @override
+  String pdfResistances(Object list) {
+    return 'resistance: $list';
+  }
+
+  @override
+  String get pdfMoreFeatures => 'More features and traits';
+
+  @override
+  String get pdfTreasure => 'Treasure';
+
+  @override
+  String get pdfLoad => 'Total weight';
+
+  @override
+  String get pdfQuantity => 'Quantity';
+
+  @override
+  String get pdfPlace => 'Where';
+
+  @override
+  String get pdfWeight => 'Weight';
+
+  @override
+  String get pdfConcentration => 'Concentrating on';
+
+  @override
+  String get pdfReadySpells => 'Ready spells';
+
+  @override
+  String get pdfFamiliar => 'Familiar';
+
+  @override
+  String get pdfRituals => 'Rituals';
+
+  @override
+  String get pdfModifier => 'Modifier';
+
+  @override
+  String get pdfDc => 'DC';
+
+  @override
+  String get pdfAttack => 'Attack';
+
+  @override
+  String get pdfPactSlots => 'Pact slots';
+
+  @override
+  String get pdfTotal => 'Total';
+
+  @override
+  String get pdfSlots => 'Spell slots: write the total, mark the ones used';
+
+  @override
+  String get pdfColLevel => 'Lvl';
+
+  @override
+  String get pdfColTime => 'Time';
+
+  @override
+  String get pdfColRoll => 'Roll';
+
+  @override
+  String get pdfColEffect => 'Damage and effect';
+
+  @override
+  String get pdfColComponents => 'Comp.';
+
+  @override
+  String get pdfColSource => 'Source';
+
+  @override
+  String get pdfCantrip => 'C';
+
+  @override
+  String get pdfTempShort => 'temporary HP';
+
+  @override
+  String get pdfRangeSelf => 'Self';
+
+  @override
+  String get pdfSpellTable => 'Cantrips and ready spells';
+
+  @override
+  String get pdfBookOnly => 'In the book, not ready';
+
+  @override
+  String get pdfLegend => 'Key';
+
+  @override
+  String get pdfLegendText => 'C (level) cantrip. C (column) concentration. R ritual. Components: V verbal, S somatic, M material. Roll: +7 is the attack bonus, WIS 15 is the saving throw with its DC. Damage at the spell\'s base level.';
+
+  @override
+  String get pdfInclude => 'What to include';
+
+  @override
+  String pdfPart(String part) {
+    String _temp0 = intl.Intl.selectLogic(
+      part,
+      {
+        'sheet': 'Main sheet',
+        'story': 'Appearance and story',
+        'spells': 'Spells',
+        'bag': 'Full bag',
+        'blank': 'Blank rows for new spells',
+        'other': '$part',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pdfSheetName(String part) {
+    String _temp0 = intl.Intl.selectLogic(
+      part,
+      {
+        'sheet': 'Sheet',
+        'story': 'Story',
+        'spells': 'Spells',
+        'bag': 'Bag',
+        'other': '$part',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pdfColor => 'In color';
+
+  @override
+  String get pdfMono => 'Black and white';
+
+  @override
+  String get pdfBlankNote => 'Blank rows are left free to write by hand.';
+
+  @override
+  String get pdfNothing => 'Choose at least one page.';
+
+  @override
+  String get pdfTapNote => 'Tap a page to see it large.';
+
+  @override
+  String get pdfDownload => 'Download the PDF';
+
+  @override
+  String get pdfBusy => 'Preparing the PDF…';
+
+  @override
+  String get pdfPrint => 'Print';
+
+  @override
+  String get pdfReady => 'The PDF is ready';
+
+  @override
+  String get pdfPrintNote => 'It opens in another browser tab: choose Print there.';
+
+  @override
+  String get pdfOpen => 'Open';
+
+  @override
+  String pdfSaved(Object file) {
+    return 'Saved: $file';
+  }
+
+  @override
+  String get pdfOnlySite => 'The file can\'t be saved on this device. Open AtlasLantern in the browser and download the PDF there.';
+
+  @override
+  String get pdfFailed => 'The PDF couldn\'t be prepared. Try again, perhaps with fewer pages: the character hasn\'t changed.';
+
+  @override
+  String get faqQ94 => 'Can I print the sheet?';
+
+  @override
+  String get faqA94 => 'Yes: the sheet\'s gear > Sheet as PDF. Choose the pages, in color or black and white, then download or print. Current Hit Points and used slots are left blank to mark in pencil. A text too long for its box ends with \"…\". The text in the PDF can\'t be selected.';
 }

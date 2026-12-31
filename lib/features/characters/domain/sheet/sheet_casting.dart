@@ -35,6 +35,10 @@ class SheetSlots {
 /// Livello totale del personaggio; senza classe (modulo breve, dati vecchi) = null.
 int? sheetLevel(CharacterBase base) => base.build.classes.isEmpty ? null : base.build.level.clamp(1, 20);
 
+/// I numeri giusti per l'incantesimo [s]: quelli di chi lo dà; in mancanza, i primi.
+SheetCasting? castingFor(List<SheetCasting> all, SheetSpell s) =>
+    all.where((k) => k.sources.any((x) => s.sources.any((y) => y.origin == x.origin && y.entryId == x.entryId))).firstOrNull ?? all.firstOrNull;
+
 List<SheetCasting> castingNumbers(CharacterBase base, CreationCatalog catalog) {
   final level = sheetLevel(base);
   if (level == null) return const [];

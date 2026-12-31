@@ -88,6 +88,8 @@ class _CharacterSheetPageState extends ConsumerState<CharacterSheetPage> {
     switch (command) {
       case SheetCommand.edit:
         await editCharacterBase(context, ref, c);
+      case SheetCommand.pdf:
+        context.push(AppRoutes.characterPdf(c.id));
       case SheetCommand.guide:
         ref.read(guideSessionProvider.notifier).replay(PageGuides.characterSheet);
       case SheetCommand.delete:

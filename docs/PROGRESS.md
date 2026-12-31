@@ -2580,3 +2580,20 @@ Prove da fare:
 **v0.133.0 pubblicata il 31/12/2026 (ok di Yato delle 00:41Z per le versioni del sito nella notte): solo il sito** (commit `e5fe065`). Ricontrollati tutti i 1925 file online: identici alla copia locale.
 
 **Regole Firestore nuove: pronte, NON pubblicate.** Confronto con quelle online, esito delle prove e modo di tornare indietro in `docs/decisioni/CONFRONTO-REGOLE-2026-12-31.md`. Prova delle scritture vere dell'app: `flutter test test/characters/state/app_writes_test.dart`, poi `npm run app` in `test/firestore_rules`.
+
+## Scheda in PDF (31/12/2026, ramo `tappa-sali-di-livello`, v0.134.0)
+Valutazione:
+- Esiste già? Tutti i calcoli della scheda (`domain/sheet/`), le parole di attacchi e incantesimi, il visore delle immagini, il salvataggio di un file → **riusati**. Mancavano i fogli e il file PDF.
+- Nuovi: `presentation/sheet/pdf/` (fogli, scelte, pagina), `domain/pdf/pdf_writer.dart`, `core/theme/atlas_paper_colors.dart`, `core/files/save_bytes_file*.dart`. Nessuna libreria in più.
+- Tocca: menu della scheda; `castingFor` e `showAtlasImage` estratti senza cambiare comportamento. Test: `test/characters/pdf/`.
+
+Regole dei disegni seguite: aspetto, carattere e storia come la scheda 2014; salvezze e abilità 2024 sotto la loro caratteristica (9); provenienza di ogni incantesimo (10); niente incantesimi tra le armi, tabella con V/S/M, tiro e danni, slot di tutti e 9 i livelli da segnare a matita (11).
+
+Prove da fare:
+1. Scheda > ingranaggio > Scheda in PDF: si vedono i fogli.
+2. Tocca un foglio: si apre in grande.
+3. Scarica il PDF dal telefono e aprilo.
+4. Stampa dal computer.
+5. Bianco e nero e "Borsa completa".
+6. Il ritratto compare nella pagina 2.
+7. Controlla i numeri con quelli della scheda.

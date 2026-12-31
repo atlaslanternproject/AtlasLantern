@@ -11590,6 +11590,444 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These are your maximum Hit Points. Track the current ones with − and +.'**
   String get playHpNote;
+
+  /// No description provided for @pdfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheet as PDF'**
+  String get pdfTitle;
+
+  /// No description provided for @pdfSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, paper style with the 2024 rules'**
+  String pdfSubtitle(Object name);
+
+  /// No description provided for @pdfFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'AtlasLantern, 2024 rules'**
+  String get pdfFooter;
+
+  /// No description provided for @pdfPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {n}'**
+  String pdfPage(Object n);
+
+  /// No description provided for @pdfName.
+  ///
+  /// In en, this message translates to:
+  /// **'Character name'**
+  String get pdfName;
+
+  /// No description provided for @pdfClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class and level'**
+  String get pdfClass;
+
+  /// No description provided for @pdfBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get pdfBackground;
+
+  /// No description provided for @pdfPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Player'**
+  String get pdfPlayer;
+
+  /// No description provided for @pdfSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Species'**
+  String get pdfSpecies;
+
+  /// No description provided for @pdfXp.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience points'**
+  String get pdfXp;
+
+  /// No description provided for @pdfScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get pdfScore;
+
+  /// No description provided for @pdfSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving throw'**
+  String get pdfSave;
+
+  /// No description provided for @pdfProficiency.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficiency Bonus'**
+  String get pdfProficiency;
+
+  /// No description provided for @pdfHp.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Hit Points'**
+  String get pdfHp;
+
+  /// No description provided for @pdfHpMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum: {n}'**
+  String pdfHpMax(Object n);
+
+  /// No description provided for @pdfHpTemp.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary Hit Points'**
+  String get pdfHpTemp;
+
+  /// No description provided for @pdfDeath.
+  ///
+  /// In en, this message translates to:
+  /// **'Death saves'**
+  String get pdfDeath;
+
+  /// No description provided for @pdfWeapons.
+  ///
+  /// In en, this message translates to:
+  /// **'Weapons'**
+  String get pdfWeapons;
+
+  /// No description provided for @pdfWeaponName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get pdfWeaponName;
+
+  /// No description provided for @pdfWeaponBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus'**
+  String get pdfWeaponBonus;
+
+  /// No description provided for @pdfEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get pdfEquipment;
+
+  /// No description provided for @pdfFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Features and traits'**
+  String get pdfFeatures;
+
+  /// No description provided for @pdfFeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Feats'**
+  String get pdfFeats;
+
+  /// No description provided for @pdfProficiencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages and proficiencies'**
+  String get pdfProficiencies;
+
+  /// No description provided for @pdfResistances.
+  ///
+  /// In en, this message translates to:
+  /// **'resistance: {list}'**
+  String pdfResistances(Object list);
+
+  /// No description provided for @pdfMoreFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'More features and traits'**
+  String get pdfMoreFeatures;
+
+  /// No description provided for @pdfTreasure.
+  ///
+  /// In en, this message translates to:
+  /// **'Treasure'**
+  String get pdfTreasure;
+
+  /// No description provided for @pdfLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Total weight'**
+  String get pdfLoad;
+
+  /// No description provided for @pdfQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get pdfQuantity;
+
+  /// No description provided for @pdfPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get pdfPlace;
+
+  /// No description provided for @pdfWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get pdfWeight;
+
+  /// No description provided for @pdfConcentration.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentrating on'**
+  String get pdfConcentration;
+
+  /// No description provided for @pdfReadySpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready spells'**
+  String get pdfReadySpells;
+
+  /// No description provided for @pdfFamiliar.
+  ///
+  /// In en, this message translates to:
+  /// **'Familiar'**
+  String get pdfFamiliar;
+
+  /// No description provided for @pdfRituals.
+  ///
+  /// In en, this message translates to:
+  /// **'Rituals'**
+  String get pdfRituals;
+
+  /// No description provided for @pdfModifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Modifier'**
+  String get pdfModifier;
+
+  /// No description provided for @pdfDc.
+  ///
+  /// In en, this message translates to:
+  /// **'DC'**
+  String get pdfDc;
+
+  /// No description provided for @pdfAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'Attack'**
+  String get pdfAttack;
+
+  /// No description provided for @pdfPactSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'Pact slots'**
+  String get pdfPactSlots;
+
+  /// No description provided for @pdfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get pdfTotal;
+
+  /// No description provided for @pdfSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell slots: write the total, mark the ones used'**
+  String get pdfSlots;
+
+  /// No description provided for @pdfColLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lvl'**
+  String get pdfColLevel;
+
+  /// No description provided for @pdfColTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get pdfColTime;
+
+  /// No description provided for @pdfColRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll'**
+  String get pdfColRoll;
+
+  /// No description provided for @pdfColEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage and effect'**
+  String get pdfColEffect;
+
+  /// No description provided for @pdfColComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'Comp.'**
+  String get pdfColComponents;
+
+  /// No description provided for @pdfColSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get pdfColSource;
+
+  /// No description provided for @pdfCantrip.
+  ///
+  /// In en, this message translates to:
+  /// **'C'**
+  String get pdfCantrip;
+
+  /// No description provided for @pdfTempShort.
+  ///
+  /// In en, this message translates to:
+  /// **'temporary HP'**
+  String get pdfTempShort;
+
+  /// No description provided for @pdfRangeSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Self'**
+  String get pdfRangeSelf;
+
+  /// No description provided for @pdfSpellTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrips and ready spells'**
+  String get pdfSpellTable;
+
+  /// No description provided for @pdfBookOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'In the book, not ready'**
+  String get pdfBookOnly;
+
+  /// No description provided for @pdfLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Key'**
+  String get pdfLegend;
+
+  /// No description provided for @pdfLegendText.
+  ///
+  /// In en, this message translates to:
+  /// **'C (level) cantrip. C (column) concentration. R ritual. Components: V verbal, S somatic, M material. Roll: +7 is the attack bonus, WIS 15 is the saving throw with its DC. Damage at the spell\'s base level.'**
+  String get pdfLegendText;
+
+  /// No description provided for @pdfInclude.
+  ///
+  /// In en, this message translates to:
+  /// **'What to include'**
+  String get pdfInclude;
+
+  /// No description provided for @pdfPart.
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, sheet{Main sheet} story{Appearance and story} spells{Spells} bag{Full bag} blank{Blank rows for new spells} other{{part}}}'**
+  String pdfPart(String part);
+
+  /// No description provided for @pdfSheetName.
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, sheet{Sheet} story{Story} spells{Spells} bag{Bag} other{{part}}}'**
+  String pdfSheetName(String part);
+
+  /// No description provided for @pdfColor.
+  ///
+  /// In en, this message translates to:
+  /// **'In color'**
+  String get pdfColor;
+
+  /// No description provided for @pdfMono.
+  ///
+  /// In en, this message translates to:
+  /// **'Black and white'**
+  String get pdfMono;
+
+  /// No description provided for @pdfBlankNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Blank rows are left free to write by hand.'**
+  String get pdfBlankNote;
+
+  /// No description provided for @pdfNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one page.'**
+  String get pdfNothing;
+
+  /// No description provided for @pdfTapNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a page to see it large.'**
+  String get pdfTapNote;
+
+  /// No description provided for @pdfDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the PDF'**
+  String get pdfDownload;
+
+  /// No description provided for @pdfBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the PDF…'**
+  String get pdfBusy;
+
+  /// No description provided for @pdfPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get pdfPrint;
+
+  /// No description provided for @pdfReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF is ready'**
+  String get pdfReady;
+
+  /// No description provided for @pdfPrintNote.
+  ///
+  /// In en, this message translates to:
+  /// **'It opens in another browser tab: choose Print there.'**
+  String get pdfPrintNote;
+
+  /// No description provided for @pdfOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get pdfOpen;
+
+  /// No description provided for @pdfSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved: {file}'**
+  String pdfSaved(Object file);
+
+  /// No description provided for @pdfOnlySite.
+  ///
+  /// In en, this message translates to:
+  /// **'The file can\'t be saved on this device. Open AtlasLantern in the browser and download the PDF there.'**
+  String get pdfOnlySite;
+
+  /// No description provided for @pdfFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF couldn\'t be prepared. Try again, perhaps with fewer pages: the character hasn\'t changed.'**
+  String get pdfFailed;
+
+  /// No description provided for @faqQ94.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I print the sheet?'**
+  String get faqQ94;
+
+  /// No description provided for @faqA94.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes: the sheet\'s gear > Sheet as PDF. Choose the pages, in color or black and white, then download or print. Current Hit Points and used slots are left blank to mark in pencil. A text too long for its box ends with \"…\". The text in the PDF can\'t be selected.'**
+  String get faqA94;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

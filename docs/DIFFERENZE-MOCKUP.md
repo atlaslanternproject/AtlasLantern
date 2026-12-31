@@ -49,7 +49,12 @@ Stato: **corretta** · **aperta** (si può fare) · **scelta** (diversa di propo
 | Privilegi | T e PC | Usi rimasti e "Usa" | spenta |
 | Storia | T e PC | Suggerimenti "[scrivi]" nelle caselle vuote; caselle più basse | aperta |
 | Storia | T e PC | "Tesoro" e "Le mie note" | manca il dato: servono campi e regole nuove |
-| Menu | T e PC | "Scheda in PDF" | in lavorazione |
+| Menu | T e PC | "Scheda in PDF" | corretto (v0.134.0) |
+| Scheda in PDF | T e PC | I nomi delle scelte non hanno "Pagina 1, 2…" | voluto: il numero cambia se togli un foglio, sta sotto l'anteprima |
+| Scheda in PDF | T e PC | "Dadi Vita", punti ferita attuali e slot sono da segnare a mano | voluto: è carta, e lo stato di gioco è ancora spento |
+| Scheda in PDF | T e PC | Il testo del PDF non si può selezionare | aperto: ogni foglio è un'immagine, così è uguale ovunque e senza librerie in più |
+| Scheda in PDF | T | Nell'app Android il file non si salva: si scarica dal sito | aperto: serve un componente in più |
+| Scheda in PDF | T e PC | Testi lunghissimi: carattere più piccolo, poi "…" | voluto: il riquadro sulla carta non cresce |
 | Menu | T e PC | Condividi, Versioni precedenti, Porta in una campagna | manca la funzione |
 | Menu | T e PC | "Rivedi la guida" in più; voci in riquadri invece che con linee | scelta |
 | Perché | T | Scudo con il numero disegnato | aperta, piccola |

@@ -21,6 +21,7 @@ class AppRoutes {
   // Personaggi (F5.3): l'elenco è una scheda della Home (Taverna); la scheda è una pagina.
   static const String characters = '/characters';
   static String character(String id) => '$characters/$id';
+  static String characterPdf(String id) => '$characters/$id/pdf';
   static String characterLevelUp(String id) => '$characters/$id/level-up';
 
   /// Pagina Riposo (stato di gioco); [long] = riposo lungo.

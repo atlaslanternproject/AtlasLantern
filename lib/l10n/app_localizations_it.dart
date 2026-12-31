@@ -8300,4 +8300,258 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get playHpNote => 'Sono i punti ferita massimi. Quelli che ti restano li segni con − e +.';
+
+  @override
+  String get pdfTitle => 'Scheda in PDF';
+
+  @override
+  String pdfSubtitle(Object name) {
+    return '$name, stile cartaceo con le regole 2024';
+  }
+
+  @override
+  String get pdfFooter => 'AtlasLantern, regole 2024';
+
+  @override
+  String pdfPage(Object n) {
+    return 'Pagina $n';
+  }
+
+  @override
+  String get pdfName => 'Nome del personaggio';
+
+  @override
+  String get pdfClass => 'Classe e livello';
+
+  @override
+  String get pdfBackground => 'Background';
+
+  @override
+  String get pdfPlayer => 'Giocatore';
+
+  @override
+  String get pdfSpecies => 'Specie';
+
+  @override
+  String get pdfXp => 'Punti esperienza';
+
+  @override
+  String get pdfScore => 'Punteggio';
+
+  @override
+  String get pdfSave => 'Tiro salvezza';
+
+  @override
+  String get pdfProficiency => 'Bonus di competenza';
+
+  @override
+  String get pdfHp => 'Punti ferita attuali';
+
+  @override
+  String pdfHpMax(Object n) {
+    return 'Massimo: $n';
+  }
+
+  @override
+  String get pdfHpTemp => 'Punti ferita temporanei';
+
+  @override
+  String get pdfDeath => 'Contro la morte';
+
+  @override
+  String get pdfWeapons => 'Armi';
+
+  @override
+  String get pdfWeaponName => 'Nome';
+
+  @override
+  String get pdfWeaponBonus => 'Bonus';
+
+  @override
+  String get pdfEquipment => 'Equipaggiamento';
+
+  @override
+  String get pdfFeatures => 'Privilegi e tratti';
+
+  @override
+  String get pdfFeats => 'Talenti';
+
+  @override
+  String get pdfProficiencies => 'Lingue e competenze';
+
+  @override
+  String pdfResistances(Object list) {
+    return 'resistenza: $list';
+  }
+
+  @override
+  String get pdfMoreFeatures => 'Altri privilegi e tratti';
+
+  @override
+  String get pdfTreasure => 'Tesoro';
+
+  @override
+  String get pdfLoad => 'Peso totale';
+
+  @override
+  String get pdfQuantity => 'Quantità';
+
+  @override
+  String get pdfPlace => 'Dove';
+
+  @override
+  String get pdfWeight => 'Peso';
+
+  @override
+  String get pdfConcentration => 'Concentrazione su';
+
+  @override
+  String get pdfReadySpells => 'Incantesimi pronti';
+
+  @override
+  String get pdfFamiliar => 'Famiglio';
+
+  @override
+  String get pdfRituals => 'Rituali';
+
+  @override
+  String get pdfModifier => 'Modificatore';
+
+  @override
+  String get pdfDc => 'CD';
+
+  @override
+  String get pdfAttack => 'Attacco';
+
+  @override
+  String get pdfPactSlots => 'Slot del patto';
+
+  @override
+  String get pdfTotal => 'Totale';
+
+  @override
+  String get pdfSlots => 'Slot incantesimo: scrivi il totale, segna quelli usati';
+
+  @override
+  String get pdfColLevel => 'Liv.';
+
+  @override
+  String get pdfColTime => 'Tempo';
+
+  @override
+  String get pdfColRoll => 'Tiro';
+
+  @override
+  String get pdfColEffect => 'Danni ed effetto';
+
+  @override
+  String get pdfColComponents => 'Comp.';
+
+  @override
+  String get pdfColSource => 'Origine';
+
+  @override
+  String get pdfCantrip => 'T';
+
+  @override
+  String get pdfTempShort => 'PF temporanei';
+
+  @override
+  String get pdfRangeSelf => 'Sé';
+
+  @override
+  String get pdfSpellTable => 'Trucchetti e incantesimi pronti';
+
+  @override
+  String get pdfBookOnly => 'Nel libro, non pronti';
+
+  @override
+  String get pdfLegend => 'Legenda';
+
+  @override
+  String get pdfLegendText => 'T trucchetto. C concentrazione. R rituale. Componenti: V vocale, S somatica, M materiale. Tiro: +7 è il bonus per colpire, SAG 15 è il tiro salvezza con la sua CD. Danni al livello base dell\'incantesimo.';
+
+  @override
+  String get pdfInclude => 'Cosa includere';
+
+  @override
+  String pdfPart(String part) {
+    String _temp0 = intl.Intl.selectLogic(
+      part,
+      {
+        'sheet': 'Scheda principale',
+        'story': 'Aspetto e storia',
+        'spells': 'Incantesimi',
+        'bag': 'Borsa completa',
+        'blank': 'Righe vuote per nuovi incantesimi',
+        'other': '$part',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pdfSheetName(String part) {
+    String _temp0 = intl.Intl.selectLogic(
+      part,
+      {
+        'sheet': 'Scheda',
+        'story': 'Storia',
+        'spells': 'Incantesimi',
+        'bag': 'Borsa',
+        'other': '$part',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pdfColor => 'A colori';
+
+  @override
+  String get pdfMono => 'Bianco e nero';
+
+  @override
+  String get pdfBlankNote => 'Le righe vuote restano libere per scrivere a mano.';
+
+  @override
+  String get pdfNothing => 'Scegli almeno una pagina.';
+
+  @override
+  String get pdfTapNote => 'Tocca una pagina per vederla grande.';
+
+  @override
+  String get pdfDownload => 'Scarica il PDF';
+
+  @override
+  String get pdfBusy => 'Preparo il PDF…';
+
+  @override
+  String get pdfPrint => 'Stampa';
+
+  @override
+  String get pdfReady => 'Il PDF è pronto';
+
+  @override
+  String get pdfPrintNote => 'Si apre in un\'altra scheda del browser: da lì scegli Stampa.';
+
+  @override
+  String get pdfOpen => 'Apri';
+
+  @override
+  String pdfSaved(Object file) {
+    return 'Salvato: $file';
+  }
+
+  @override
+  String get pdfOnlySite => 'Su questo dispositivo il file non si può salvare. Apri AtlasLantern dal browser e scarica il PDF da lì.';
+
+  @override
+  String get pdfFailed => 'Non sono riuscito a preparare il PDF. Riprova, magari con meno pagine: il personaggio non è cambiato.';
+
+  @override
+  String get faqQ94 => 'Posso stampare la scheda?';
+
+  @override
+  String get faqA94 => 'Sì: ingranaggio della scheda > Scheda in PDF. Scegli le pagine, a colori o in bianco e nero, poi scarica o stampa. Punti ferita attuali e slot usati restano vuoti, da segnare a matita. Un testo troppo lungo per il suo riquadro finisce con \"…\". Il testo del PDF non si può selezionare.';
 }
