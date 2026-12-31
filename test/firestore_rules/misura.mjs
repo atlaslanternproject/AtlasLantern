@@ -25,7 +25,7 @@ const base = (classes = [cls(20)]) => ({ name: 'x'.repeat(40), size: 'gargantuan
 const small = { name: 'a', size: 'tiny', abilities: abilities(10) };
 const emptyPlay = { countCoinWeight: false, purse: {}, items: {} };
 const state = { damage: 999, temp: 999, slots: many(10, 's', 4), hitDice: many(4, 'c', 5), uses: many(60, 'u', 3), inspiration: true,
-  conditions: Array(20).fill('CND001'), exhaustion: 6, concentration: 'SPL0000001', deathOk: 3, deathFail: 3 };
+  conditions: many(20, 'CND', {}), exhaustion: 6, concentration: 'SPL0000001', deathOk: 3, deathFail: 3 };
 const bag = { countCoinWeight: true, purse: purse(3), items };
 const multi = [cls(5), cls(5), cls(5), cls(5)];
 const spells4 = { ...base().spells, more: many(3, 'CLS00', {}), extra: Array(40).fill('S') };

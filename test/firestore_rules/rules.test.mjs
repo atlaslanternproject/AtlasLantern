@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 // RULES=riserva.rules (npm run riserva): prova le regole di riserva, che accettano i campi nuovi senza
 // guardarci dentro; i rifiuti sul loro contenuto (LOOSE) quindi non valgono e si saltano.
 const rulesPath = process.env.RULES ?? fileURLToPath(new URL('../../firestore.rules', import.meta.url));
-const LOOSE = /^(147|148[abc]|150|151|157[bcd]|158[de]|159[bcd])\./;
+const LOOSE = /^(147|148[beim]|148l|150|151|157[bcd]|158[de]|159[bcd])\./;
 const emulator = { host: '127.0.0.1', port: 8085 };
 
 const results = [];
@@ -454,13 +454,13 @@ await check('140. LV un altro utente non fa salire il mio personaggio', false,
   () => updateDoc(pc('u2', 'u1', 'up1'), { 'base.classes': warlock(5), updatedAt: serverTimestamp() }));
 // --- Stato di gioco, incantesimi per classe, più classi, compagni (31/12/2026, un cambio solo:
 // docs/decisioni/PROPOSTA-UNICA-STATO-E-CLASSI.md). Stessi limiti di character_limits.dart.
-const state = (over = {}) => ({ damage: 0, temp: 0, slots: {}, hitDice: {}, uses: {}, inspiration: false, conditions: [], exhaustion: 0,
+const state = (over = {}) => ({ damage: 0, temp: 0, slots: {}, hitDice: {}, uses: {}, inspiration: false, conditions: {}, exhaustion: 0,
   concentration: '', deathOk: 0, deathFail: 0, ...over });
 const many = (n, k, v) => Object.fromEntries(Array.from({ length: n }, (_, i) => [k + i, v]));
 const fullState = () => state({ damage: 999, temp: 999, slots: many(10, 's', 4), hitDice: many(4, 'CLS00', 5), uses: many(60, 'feature', 3), inspiration: true,
-  conditions: Array(20).fill('CND001'), exhaustion: 6, concentration: 'SPL0000001', deathOk: 3, deathFail: 3 });
+  conditions: many(20, 'CND', { duration: '1 minuto' }), exhaustion: 6, concentration: 'SPL0000001', deathOk: 3, deathFail: 3 });
 await setDoc(pg2r('u1', 'g1'), pg2());
-await check('141. SG prima volta: stato intero su un personaggio schema 2', true, put('g1', { 'play.state': state({ damage: 7, slots: { 1: 1, pact: 2 }, hitDice: { CLS012: 1 }, conditions: ['CND002'], concentration: 'SPL088' }) }));
+await check('141. SG prima volta: stato intero su un personaggio schema 2', true, put('g1', { 'play.state': state({ damage: 7, slots: { 1: 1, pact: 2 }, hitDice: { CLS012: 1 }, conditions: { CND002: {} }, concentration: 'SPL088' }) }));
 await check('142. SG un campo solo: danni come differenza', true, put('g1', { 'play.state.damage': increment(5) }));
 await check('143. SG due dispositivi: danni sotto zero accettati', true, put('g1', { 'play.state.damage': increment(-20) }));
 await check('144. SG slot speso, usi e Dadi Vita', true, put('g1', { 'play.state.slots.1': increment(1), 'play.state.uses.rage': 2, 'play.state.hitDice.CLS007': 1 }));
@@ -468,14 +468,38 @@ await check('145. SG tutto al massimo', true, put('g1', { 'play.state': fullStat
 await check('146. SG riposo lungo: tolgo lo stato', true, put('g1', { 'play.state': deleteField() }));
 for (const [name, over] of Object.entries({ 'campo sconosciuto in più': { secret: 1 }, 'danni 1000': { damage: 1000 }, 'danni -1000': { damage: -1000 }, 'danni con la virgola': { damage: 1.5 },
   'danni testo': { damage: '5' }, 'temporanei negativi': { temp: -1 }, 'temporanei 1000': { temp: 1000 }, '11 tipi di slot': { slots: many(11, 's', 1) }, 'slot elenco': { slots: [1] },
-  '5 classi di Dadi Vita': { hitDice: many(5, 'c', 1) }, '61 usi': { uses: many(61, 'u', 1) }, 'ispirazione numero': { inspiration: 1 }, '21 condizioni': { conditions: Array(21).fill('CND001') },
-  'condizioni testo': { conditions: 'CND001' }, 'indebolimento 7': { exhaustion: 7 }, 'indebolimento -1': { exhaustion: -1 }, 'concentrazione lunga': { concentration: 'x'.repeat(11) },
+  '5 classi di Dadi Vita': { hitDice: many(5, 'c', 1) }, '61 usi': { uses: many(61, 'u', 1) }, 'ispirazione numero': { inspiration: 1 }, '21 condizioni': { conditions: many(21, 'c', {}) },
+  'condizioni testo': { conditions: 'CND001' }, 'condizioni elenco': { conditions: ['CND001'] }, 'indebolimento 7': { exhaustion: 7 }, 'indebolimento -1': { exhaustion: -1 }, 'concentrazione lunga': { concentration: 'x'.repeat(11) },
   'concentrazione numero': { concentration: 1 }, '4 successi': { deathOk: 4 }, '4 fallimenti': { deathFail: 4 }, 'fallimenti -1': { deathFail: -1 } })) {
   await check(`147. SG rifiutato: ${name}`, false, put('g1', { 'play.state': state(over) }));
 }
-await check('148a. SG manca un campo', false, () => { const { temp, ...less } = state(); return put('g1', { 'play.state': less })(); });
+await check('148a. SG campo che manca: accettato (vale 0)', true, () => { const { temp, ...less } = state(); return put('g1', { 'play.state': less })(); });
 await check('148b. SG campo sconosciuto al posto di uno vero', false, () => { const { temp, ...less } = state(); return put('g1', { 'play.state': { ...less, tmp: 0 } })(); });
-await check('148c. SG un campo solo senza lo stato', false, put('g1', { 'play.state.damage': 3 }));
+await check('148c. SG primo colpo: un campo solo, senza creare gli altri', true, async () => { await put('g1', { 'play.state': deleteField() })(); return put('g1', { 'play.state.damage': increment(3) })(); });
+await check('148d. SG due dispositivi creano lo stato senza rete: si sommano', true, async () => {
+  await put('g1', { 'play.state': deleteField() })();
+  await put('g1', { 'play.state.damage': increment(7), 'play.state.slots.pact': increment(1), 'play.state.conditions.CND005': {} })();
+  await put('g1', { 'play.state.damage': increment(5), 'play.state.slots.1': increment(1), 'play.state.conditions.CND012': {}, 'play.state.inspiration': true })();
+  const s = (await getDoc(pg2r('u1', 'g1'))).data().play.state;
+  if (s.damage !== 12 || s.slots.pact !== 1 || s.slots[1] !== 1 || Object.keys(s.conditions).length !== 2) throw new Error(JSON.stringify(s));
+});
+await check('148e. SG 11 campi di cui uno sconosciuto', false, () => { const { temp, ...less } = fullState(); return put('g1', { 'play.state': { ...less, tmp: 0 } })(); });
+await check('148f. SG tolgo la borsa', false, put('g1', { 'play.purse': deleteField() }));
+await check('148g. SG tolgo gli oggetti', false, put('g1', { 'play.items': deleteField() }));
+await check('148h. SG tolgo tutto il gioco', false, put('g1', { play: deleteField() }));
+await check('148i. SG danni con la virgola in un campo solo', false, put('g1', { 'play.state.damage': 2.5 }));
+for (const [name, over] of Object.entries({ 'livello testo': { level: '5' }, 'livello con la virgola': { level: 5.5 }, 'livello 0': { level: 0, hp: [] }, 'codice numero': { id: 12 }, 'codice vuoto': { id: '' }, 'codice con la barra': { id: 'a/b' },
+  'sottoclasse numero': { subclass: 3 }, 'scelte come elenco': { choices: ['a'] }, 'cinque competenze': { skills: Array(5).fill('A') } })) {
+  await check(`148l. MC classe rifiutata: ${name}`, false, put('g1', { 'base.classes': [{ id: 'CLS012', level: 5, hp: Array(5).fill(5), ...over }] }));
+}
+await setDoc(pg2r('u1', 'g4'), newPg());
+await check('148m. SG schema 1: stato nella stessa scrittura del passaggio rifiutato (l\'app ne fa due)', false, async () => {
+  return put('g4', { schema: 2, base: base2(), 'play.state.damage': increment(4) })();
+});
+await check('148n. SG schema 1: prima il passaggio, poi lo stato', true, async () => {
+  await put('g4', { schema: 2, base: base2() })();
+  return put('g4', { 'play.state.damage': increment(4) })();
+});
 await check('149. SG campo sconosciuto in play', false, put('g1', { 'play.other': 1 }));
 await check('150. SG non si creano personaggi con lo stato', false, () => setDoc(pg2r('u1', 'g2'), { ...pg2(), play: { ...pg2().play, state: state() } }));
 await check('151. SG schema 1 non accetta lo stato', false, async () => { await setDoc(pg2r('u1', 'g3'), newPg()); return put('g3', { 'play.state': state() })(); });

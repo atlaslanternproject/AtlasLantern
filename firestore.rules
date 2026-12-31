@@ -210,23 +210,29 @@ service cloud.firestore {
         && (!('companions' in on) || (p.companions is map && p.companions.size() <= 10));
     }
 
-    // Che cosa è successo al tavolo: si salva ciò che è SPESO. Gli 11 campi ci sono sempre tutti (11
-    // in tutto e questi 11 letti sotto = nessun campo sconosciuto). damage può andare sotto zero per un
-    // attimo: due dispositivi senza rete che curano insieme; l'app lo legge come 0. Codici e numeri
-    // dentro le mappe e gli elenchi li controlla l'app (character_limits.dart).
+    // Che cosa è successo al tavolo: si salva ciò che è SPESO. Ogni campo è facoltativo (manca = 0,
+    // no o niente): così due dispositivi senza rete scrivono ognuno solo il suo e non si cancellano.
+    // damage può andare sotto zero per un attimo (due cure insieme); l'app lo legge come 0. Codici e
+    // numeri dentro le mappe li controlla l'app (character_limits.dart).
     function validState(s) {
-      return s.size() == 11
-        && s.damage is int && s.damage >= -999 && s.damage <= 999
-        && s.temp is int && s.temp >= 0 && s.temp <= 999
-        && s.slots is map && s.slots.size() <= 10
-        && s.hitDice is map && s.hitDice.size() <= 4
-        && s.uses is map && s.uses.size() <= 60
-        && s.inspiration is bool
-        && s.conditions is list && s.conditions.size() <= 20
-        && s.exhaustion is int && s.exhaustion >= 0 && s.exhaustion <= 6
-        && s.concentration is string && s.concentration.size() <= 10
-        && s.deathOk in [0, 1, 2, 3]
-        && s.deathFail in [0, 1, 2, 3];
+      return s.keys().hasOnly(['damage', 'temp', 'slots', 'hitDice', 'uses', 'inspiration', 'conditions',
+                               'exhaustion', 'concentration', 'deathOk', 'deathFail'])
+        && whole(s.get('damage', 0), -999, 999)
+        && whole(s.get('temp', 0), 0, 999)
+        && s.get('slots', {}).keys().size() <= 10
+        && s.get('hitDice', {}).keys().size() <= 4
+        && s.get('uses', {}).keys().size() <= 60
+        && s.get('inspiration', false) is bool
+        && s.get('conditions', {}).keys().size() <= 20
+        && s.get('exhaustion', 0) in [0, 1, 2, 3, 4, 5, 6]
+        && code(s.get('concentration', ''))
+        && s.get('deathOk', 0) in [0, 1, 2, 3]
+        && s.get('deathFail', 0) in [0, 1, 2, 3];
+    }
+
+    // Numero intero fra [low] e [high].
+    function whole(v, low, high) {
+      return v is int && v >= low && v <= high;
     }
 
     function validBag(p) {

@@ -8,7 +8,7 @@ Riunisce e **sostituisce** la parte B di `PROPOSTA-STATO-DI-GIOCO.md`, così le 
 - La multiclasse si fa per ultima, ma il suo posto nei dati si prepara adesso.
 
 ## 1. Stato di gioco: `play.state`
-Se manca, il personaggio è riposato. Quando c'è, i campi ci sono tutti.
+Se manca, il personaggio è riposato. **Ogni campo è facoltativo** (manca = 0, no o niente): così due dispositivi senza rete scrivono ognuno solo ciò che cambia e il primo salvataggio non cancella quello dell'altro.
 
 | Campo | Contiene | Controllo online |
 |---|---|---|
@@ -18,7 +18,7 @@ Se manca, il personaggio è riposato. Quando c'è, i campi ci sono tutti.
 | `hitDice` | Dadi Vita spesi **per classe** (codice della classe) | al massimo 4 voci |
 | `uses` | usi spesi di privilegi, tratti, talenti e incantesimi gratuiti | al massimo 60 voci |
 | `inspiration` | ispirazione eroica | sì o no |
-| `conditions` | codici delle condizioni | al massimo 20 voci |
+| `conditions` | condizioni per codice, con la durata scritta a mano (una mappa: due dispositivi ne aggiungono due diverse senza cancellarsi) | al massimo 20 voci |
 | `exhaustion` | indebolimento | 0–6 |
 | `concentration` | codice dell'incantesimo, vuoto = nessuna | testo, 10 caratteri |
 | `deathOk`, `deathFail` | tiri contro la morte | 0–3 ciascuno |
@@ -73,7 +73,7 @@ Se la modifica di tutto insieme non ci sta, nell'ordine: controlli più leggeri 
 **Prove sull'emulatore prima di proporre la pubblicazione**: le tre misure; `state` al massimo da solo, con 300 oggetti e con tutta la base; quattro classi al 20º livello totale; rifiuto di campi sconosciuti, numeri fuori limite e altri utenti; personaggi senza campi nuovi nei due formati; tutte le prove di oggi ancora verdi.
 
 ## Esito sull'emulatore (31/12/2026): regole scritte e provate, NON pubblicate
-Prove: **243 su 243** (di cui 61 nuove) e, con le regole di riserva, 207 su 207. Si rilanciano con `npm test`, `npm run riserva`, `npm run misura` in `test/firestore_rules`.
+Prove: **261 su 261** (di cui 79 nuove) e, con le regole di riserva, 214 su 214. Si rilanciano con `npm test`, `npm run riserva`, `npm run misura` in `test/firestore_rules`.
 
 Margine misurato (espressioni ancora libere su 1000, a passi di 4):
 
@@ -82,14 +82,15 @@ Margine misurato (espressioni ancora libere su 1000, a passi di 4):
 | Creazione | 48 | **140** | 68 |
 | Formato vecchio → nuovo, con la borsa | 24 | **108** | 44 |
 | Modifica di tutta la base (una classe) e della borsa | 16 | **56** | 40 |
-| Solo stato di gioco | non ammesso | **688** | 796 |
-| Stato e 300 oggetti | non ammesso | **596** | 796 |
-| Salita con quattro classi, incantesimi, talenti, punteggi e stato | non ammesso | **80** | 384 |
+| Solo stato di gioco | non ammesso | **672** | 796 |
+| Stato e 300 oggetti | non ammesso | **580** | 796 |
+| Salita con quattro classi, incantesimi, talenti, punteggi e stato | non ammesso | **68** | 384 |
 | Tutta la base con quattro classi in una scrittura sola | non ammesso | **non passa** | 148 |
 
 - L'ultima riga non capita: l'app scrive solo i campi cambiati e una classe nuova arriva salendo di livello. Se un giorno servisse, si divide in due scritture.
 - Il margine è cresciuto perché tre controlli sono scritti più corti: monete, "campo cambiato e presente", codice/livello/sottoclasse in un controllo solo. Unica differenza: il codice della classe non può più essere vuoto né contenere "/".
 - **Una prova di prima è cambiata apposta**: la 103 rifiutava due classi in una modifica, ora le accetta. Alla creazione restano rifiutate (158e).
+- **Personaggi ancora nel formato vecchio**: il passaggio e lo stato di gioco vanno in due scritture separate, in quest'ordine (prove 148m e 148n).
 - **Tornare indietro**: `test/firestore_rules/riserva.rules` = regole online oggi più il minimo per accettare i campi nuovi senza guardarci dentro.
 
 ## Costi
