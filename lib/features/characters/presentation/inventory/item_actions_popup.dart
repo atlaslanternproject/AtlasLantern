@@ -4,7 +4,7 @@
 // "Sposta" (Addosso o un contenitore valido, mai dentro sé stesso), "Apri nella
 // Biblioteca", "Togli dall'inventario" (Lucien serio; il contenuto di un contenitore
 // resta), "Modifica" per gli oggetti personali (F5.5b). Usi (cariche, consumabili con
-// Annulla, luci) in item_use_actions.dart (F5.6).
+// Annulla, luci) in item_use_actions.dart (F5.6); indossare e impugnare in item_wear_action.dart.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../compendium/presentation/browse/entry_viewer.dart';
@@ -23,6 +23,7 @@ import '../sheet/sheet_edit.dart';
 import 'item_label.dart';
 import 'item_move_popup.dart';
 import 'item_use_actions.dart';
+import 'item_wear_action.dart';
 import 'personal_item_popup.dart';
 import '../../../../core/widgets/icons/atlas_icon.dart';
 
@@ -96,6 +97,7 @@ class _ItemActions extends ConsumerWidget {
               },
             ),
           ),
+          if (editable) ItemWearAction(character: c, itemId: itemId),
           if (editable) ItemUseActions(character: c, itemId: itemId), // F5.6
           if (canMove) ...[
             const SizedBox(height: AtlasSpacing.sm),

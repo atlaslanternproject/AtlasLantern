@@ -18,20 +18,29 @@ class ImageProcessingException implements Exception {
 Uint8List toAtlasJpeg(Uint8List bytes, {required int maxSide}) {
   final decoded = img.decodeImage(bytes);
   if (decoded == null) throw const ImageProcessingException();
-  var image = decoded;
+  // I colori a tavolozza non si possono mescolare: prima si portano a colori pieni.
+  var image = decoded.hasPalette ? decoded.convert(numChannels: decoded.hasAlpha ? 4 : 3) : decoded;
+  // JPEG non ha trasparenza: si appoggia sullo sfondo dell'app PRIMA di rimpicciolire (altrimenti i
+  // punti trasparenti sporcano i bordi) e senza una seconda copia, per la memoria del telefono.
+  if (image.hasAlpha) _onBackground(image);
   final longest = image.width > image.height ? image.width : image.height;
   if (longest > maxSide) {
+    // Media dei punti vicini (31/12/2026): linee pulite. Prima se ne teneva uno solo ogni tanti.
+    const how = img.Interpolation.average;
     image = image.width >= image.height
-        ? img.copyResize(image, width: maxSide)
-        : img.copyResize(image, height: maxSide);
-  }
-  if (image.hasAlpha) {
-    // JPEG non ha trasparenza: si appoggia l'immagine su uno sfondo pieno.
-    // Colore dello sfondo dell'app, dal tema (AtlasColors.background).
-    const bg = AtlasColors.background;
-    final background = img.Image(width: image.width, height: image.height)
-      ..clear(img.ColorRgb8((bg.r * 255).round(), (bg.g * 255).round(), (bg.b * 255).round()));
-    image = img.compositeImage(background, image);
+        ? img.copyResize(image, width: maxSide, interpolation: how)
+        : img.copyResize(image, height: maxSide, interpolation: how);
   }
   return Uint8List.fromList(img.encodeJpg(image, quality: atlasJpegQuality));
+}
+
+/// Mescola ogni punto trasparente con lo sfondo dell'app (AtlasColors.background).
+void _onBackground(img.Image image) {
+  const bg = AtlasColors.background;
+  final max = image.maxChannelValue;
+  for (final p in image) {
+    final a = p.a / max;
+    if (a >= 1) continue;
+    p.setRgba(p.r * a + bg.r * max * (1 - a), p.g * a + bg.g * max * (1 - a), p.b * a + bg.b * max * (1 - a), max);
+  }
 }

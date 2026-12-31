@@ -60,6 +60,7 @@ bool _stackable(InventoryItem i, String ref, String? containerId) =>
     i.chargesLeft == null &&
     i.lightMinutesLeft == null &&
     !i.attuned &&
+    i.worn != true &&
     i.entry.overrides.isEmpty;
 
 /// Cambia la quantità di una riga; a 0 la riga si toglie.
@@ -78,7 +79,7 @@ Character moveItem(Character c, String itemId, String? containerId, CatalogLooku
     if (statsOf(target, lookup)?.isContainer != true) throw StateError('$containerId non è un contenitore');
     if (_isInside(c, containerId, itemId)) throw StateError('non può stare dentro sé stesso');
   }
-  return c.withItems({...c.play.items, itemId: item.copyWith(containerId: containerId)});
+  return c.withItems({...c.play.items, itemId: item.copyWith(containerId: containerId, worn: containerId != null && item.worn == true ? false : null)});
 }
 
 /// Toglie una riga; se era un contenitore, il contenuto passa dove stava lui.

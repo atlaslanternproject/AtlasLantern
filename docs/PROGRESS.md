@@ -2531,3 +2531,25 @@ Prove da fare (dopo la pubblicazione, che aspetta l'ok):
 5. Sali di livello, torna alla scheda, ingranaggio > Modifica > "Annulla l'ultima salita di livello".
 6. Mappa: in alto ci sono nome, livello e PF; toccali e apri la scheda.
 7. Con due personaggi: scegli l'altro nel profilo e torna alla Mappa.
+
+## Battaglia, armatura indossata, cambio dei preparati, foto più nitide (31/12/2026, ramo `tappa-sali-di-livello`, v0.132.0)
+Punto 1 della proposta unica (`PROPOSTA-UNICA-STATO-E-CLASSI.md`): tutto ciò che non chiede regole nuove.
+Valutazione:
+- Esiste già? Il tiro degli attacchi dei mostri sì → ora è un modulo unico (`compendium/presentation/attack_roll.dart`), stesso comportamento; regole delle armi (REG011, 039, 040, 041, 087, 146, 148) e degli incantesimi → **riusate**; `creation_attacks.dart` resta per i personaggi pronti (solo 1º livello, da bozza).
+- Nuovi: `worn_items.dart`, `sheet_attacks.dart`, `prepare_spells.dart`, `attack_damage.dart` (Dart puro), `sheet/battle/`, `prepare_popup.dart`, `item_wear_action.dart`.
+- Tocca: calcolo della CA (uguale finché non si segna niente), testata della scheda, Borsa, Magia, carta dei mostri. Test: `battle_test.dart`, `profile_photo_test.dart`, `monsters_test.dart`.
+
+Fatto:
+- **Esplora / Battaglia** nella testata: attacchi con "Tira" (svantaggio automatico con arma pesante o armatura senza addestramento, versatile a una o due mani, un tiro per ogni raggio) e slot in tutto. PF attuali, slot spesi, condizioni e tiri contro la morte arrivano con le regole nuove: nessun pulsante finto.
+- **Indossa / Impugna** dalla Borsa: campo `play.items.<id>.worn`, accettato dalle regole di oggi. Una sola armatura e un solo scudo.
+- **Cambia i preparati** con conteggio, avviso oltre il massimo e Annulla.
+- **Foto**: si rimpiccioliscono facendo la media dei punti vicini; lo sfondo si applica prima, senza una seconda copia in memoria. Dimensioni, qualità e regole Storage invariate. Memoria su un telefono vero: DA VERIFICARE.
+
+Prove da fare (dopo la pubblicazione, che aspetta l'ok):
+1. Scheda > Battaglia: ci sono le tue armi e i trucchetti; "Tira" su uno.
+2. Un'arma versatile (spada lunga): chiede una o due mani.
+3. Borsa > un'armatura > Indossa: la CA cambia; toccala per leggere perché.
+4. Togli l'armatura: la CA scende.
+5. Magia > Cambia i preparati: superane il massimo, leggi l'avviso, poi annulla.
+6. Biblioteca > un mostro > Tira: funziona come prima.
+7. Carica di nuovo un ritratto: le linee sono più pulite.

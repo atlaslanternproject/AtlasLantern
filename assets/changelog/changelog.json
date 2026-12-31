@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.132.0",
+      "date": "2026-12-31",
+      "it": ["Nella Scheda tocca \"Battaglia\": armi, trucchetti e colpo senz'armi con il bonus già calcolato e il pulsante \"Tira\", con i dadi veri o dell'app.", "Nella Borsa puoi indossare armature e scudi e impugnare le armi: la Classe Armatura segue ciò che hai segnato.", "In Magia puoi cambiare gli incantesimi preparati. L'app conta quanti sono e ricorda quando la tua classe lo permette, poi decidi tu.", "Le foto caricate da ora in poi sono più nitide. Per migliorare un ritratto già caricato, caricalo di nuovo."],
+      "en": ["In the Sheet tap \"Battle\": weapons, cantrips and Unarmed Strike with the bonus already worked out and a \"Roll\" button, with real or in-app dice.", "In the Bag you can wear armor and shields and wield weapons: Armor Class follows what you marked.", "In Magic you can change your prepared spells. The app counts them and reminds you when your class allows it, then you decide.", "Photos uploaded from now on are sharper. To improve a portrait you already uploaded, upload it again."]
+    },
+    {
       "version": "0.131.0",
       "date": "2026-12-31",
       "it": ["Dalla Biblioteca puoi aggiungere incantesimi e alcuni talenti a un personaggio. Se non è nella lista della classe, è di livello troppo alto o supera il numero, l'app ti avvisa e decidi tu. Puoi annullare subito o toglierlo dalla scheda.", "Annulla l'ultima salita di livello anche dopo: ingranaggio > Modifica, con il confronto prima della conferma, sul dispositivo dove l'hai fatta.", "La Mappa mostra il personaggio attivo con ritratto, livello e punti ferita. Toccalo per vedere la CA, aprire la scheda o scegliere un altro personaggio."],

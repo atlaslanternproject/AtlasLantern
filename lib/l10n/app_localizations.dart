@@ -10630,6 +10630,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How the character was before levelling up is kept only on the device where you did it, until you sign out. On another phone or computer, or after another change to the class, the app can\'t go back without risking mistakes, so it doesn\'t offer it. Only the last level up can be undone, once.'**
   String get faqA89;
+
+  /// No description provided for @sheetMode.
+  ///
+  /// In en, this message translates to:
+  /// **'{mode, select, battle{Battle} other{Explore}}'**
+  String sheetMode(String mode);
+
+  /// No description provided for @attackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attacks'**
+  String get attackTitle;
+
+  /// No description provided for @attackUnarmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unarmed Strike'**
+  String get attackUnarmed;
+
+  /// No description provided for @attackTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} beams'**
+  String attackTimes(int n);
+
+  /// No description provided for @attackEach.
+  ///
+  /// In en, this message translates to:
+  /// **'{damage} per beam'**
+  String attackEach(String damage);
+
+  /// No description provided for @attackTwoHands.
+  ///
+  /// In en, this message translates to:
+  /// **'two-handed {dice}'**
+  String attackTwoHands(String dice);
+
+  /// No description provided for @attackRange.
+  ///
+  /// In en, this message translates to:
+  /// **'range {range}'**
+  String attackRange(String range);
+
+  /// No description provided for @attackDc.
+  ///
+  /// In en, this message translates to:
+  /// **'DC {dc}, {ability} saving throw'**
+  String attackDc(int dc, String ability);
+
+  /// No description provided for @attackTrouble.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, heavyWeapon{Disadvantage: heavy weapon and a score below 13} untrainedArmor{Disadvantage: armor without training} other{}}'**
+  String attackTrouble(String code);
+
+  /// No description provided for @attackNoSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t cast spells while wearing armor without training.'**
+  String get attackNoSpells;
+
+  /// No description provided for @attackNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Level, abilities, proficiencies and the Archery feat are counted. Invocations, other feats, masteries and magic items aren\'t yet: add them yourself.'**
+  String get attackNote;
+
+  /// No description provided for @attackNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Attacks need a class that is in the Library.'**
+  String get attackNone;
+
+  /// No description provided for @attackHands.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you hold it?'**
+  String get attackHands;
+
+  /// No description provided for @attackOneHand.
+  ///
+  /// In en, this message translates to:
+  /// **'One hand'**
+  String get attackOneHand;
+
+  /// No description provided for @attackBothHands.
+  ///
+  /// In en, this message translates to:
+  /// **'Two hands'**
+  String get attackBothHands;
+
+  /// No description provided for @attackDiceMode.
+  ///
+  /// In en, this message translates to:
+  /// **'{mode, select, manual{Real dice: you enter the results. Change it in Tower, Gameplay.} other{The app rolls. Change it in Tower, Gameplay.}}'**
+  String attackDiceMode(String mode);
+
+  /// No description provided for @itemWear.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, weapon{Wield} other{Wear}}'**
+  String itemWear(String kind);
+
+  /// No description provided for @itemUnwear.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, weapon{Put away} other{Take off}}'**
+  String itemUnwear(String kind);
+
+  /// No description provided for @itemWorn.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, weapon{In hand} other{Worn}}'**
+  String itemWorn(String kind);
+
+  /// No description provided for @itemWearTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{min, plural, =0{It takes the Utilize action.} =1{It takes 1 minute.} other{It takes {min} minutes.}}'**
+  String itemWearTime(int min);
+
+  /// No description provided for @itemUntrained.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, shield{You lack shield training: your AC doesn\'t increase.} other{You lack training with this armor: disadvantage on Strength and Dexterity checks, saves and attacks, and no spellcasting.}}'**
+  String itemUntrained(String kind);
+
+  /// No description provided for @sheetAcChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'The armor and shield you marked as worn in the Bag are counted. Magic items and spells aren\'t.'**
+  String get sheetAcChosen;
+
+  /// No description provided for @prepareOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Change prepared spells'**
+  String get prepareOpen;
+
+  /// No description provided for @prepareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you prepare?'**
+  String get prepareTitle;
+
+  /// No description provided for @prepareCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {max}'**
+  String prepareCount(int n, int max);
+
+  /// No description provided for @prepareFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{book, select, yes{Choose from your spellbook.} other{Choose from your class list.}} Always-prepared spells aren\'t listed and don\'t count.'**
+  String prepareFrom(String book);
+
+  /// No description provided for @prepareWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'{when, select, levelUp{Normally you replace one when you gain a level.} restOne{Normally you replace one after a Long Rest.} other{Normally you change them when you finish a Long Rest.}}'**
+  String prepareWhen(String when);
+
+  /// No description provided for @prepareOver.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s more than the maximum. You can still save: the DM decides.'**
+  String get prepareOver;
+
+  /// No description provided for @prepareEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The spellbook is empty: add spells from the Library.'**
+  String get prepareEmpty;
+
+  /// No description provided for @prepareDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared spells updated.'**
+  String get prepareDone;
+
+  /// No description provided for @prepareLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many to save: the app limit is 40.'**
+  String get prepareLimit;
+
+  /// No description provided for @faqQ90.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I tell the app which armor I\'m wearing?'**
+  String get faqQ90;
+
+  /// No description provided for @faqA90.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Bag tap the armor or shield, then \"Wear\": from then on Armor Class counts only what you marked, even if it\'s lower. Weapons are wielded the same way and go to the top of the attacks. Until you mark anything, the app picks the armor on you with the highest AC.'**
+  String get faqA90;
+
+  /// No description provided for @faqQ91.
+  ///
+  /// In en, this message translates to:
+  /// **'What is in Battle?'**
+  String get faqQ91;
+
+  /// No description provided for @faqA91.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Sheet tab tap \"Battle\": you\'ll find the weapons on you, damaging cantrips and the Unarmed Strike, with the bonus or DC already worked out. \"Roll\" uses the dice chosen in Tower > Gameplay, real or in-app, and doesn\'t remove anyone\'s Hit Points: you read the result at the table. Invocations, other feats, masteries and magic items aren\'t counted yet.'**
+  String get faqA91;
+
+  /// No description provided for @faqQ92.
+  ///
+  /// In en, this message translates to:
+  /// **'When can I change my prepared spells?'**
+  String get faqQ92;
+
+  /// No description provided for @faqA92.
+  ///
+  /// In en, this message translates to:
+  /// **'Whenever you like, from Magic > \"Change prepared spells\". The app reminds you of your class rule (after a Long Rest or when you level up) and how many you can have, but never blocks you: the DM decides. After saving you can undo.'**
+  String get faqA92;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

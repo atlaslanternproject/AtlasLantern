@@ -56,6 +56,7 @@ Json encodeItem(InventoryItem i) => {
       if (i.chargesLeft != null) 'chargesLeft': i.chargesLeft,
       if (i.lightMinutesLeft != null) 'lightMinutesLeft': i.lightMinutesLeft,
       if (i.attuned) 'attuned': true,
+      if (i.worn != null) 'worn': i.worn,
       if (i.identity.identified) 'identified': true,
       if (i.identity.hiddenByDm) 'hiddenByDm': true,
       if (i.entry.overrides.isNotEmpty)
@@ -147,6 +148,7 @@ InventoryItem? decodeItem(Json m) {
     chargesLeft: charges is num && charges >= 0 ? charges.toInt() : null,
     lightMinutesLeft: light is num && light >= 0 ? light.toInt() : null,
     attuned: m['attuned'] == true,
+    worn: m['worn'] is bool ? m['worn'] as bool : null,
     identity: ItemIdentity(identified: m['identified'] == true, hiddenByDm: m['hiddenByDm'] == true),
     personal: personal,
   );

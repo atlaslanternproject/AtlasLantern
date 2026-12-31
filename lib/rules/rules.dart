@@ -30,6 +30,7 @@ export 'condizioni/reg013_effetti_condizioni.dart';
 export 'condizioni/reg014_condizioni_tiri_d20.dart';
 export 'condizioni/reg015_velocita_condizioni.dart';
 export 'condizioni/reg016_indebolimento.dart';
+export 'danni/attack_damage.dart';
 export 'danni/dmg.dart';
 export 'danni/reg017_dadi_danno.dart';
 export 'danni/reg018_resistenze.dart';

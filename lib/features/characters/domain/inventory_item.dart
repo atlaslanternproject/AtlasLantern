@@ -19,6 +19,7 @@ class InventoryItem {
     this.chargesLeft,
     this.lightMinutesLeft,
     this.attuned = false,
+    this.worn,
     this.identity = const ItemIdentity(),
     this.personal,
   });
@@ -41,6 +42,9 @@ class InventoryItem {
   /// In sintonia (solo dato per ora, REG035).
   final bool attuned;
 
+  /// Indossata o impugnata (worn_items.dart); null = mai detto: la CA si calcola come prima.
+  final bool? worn;
+
   /// Identificato / nascosto dal DM (solo dato per ora, REG036).
   final ItemIdentity identity;
 
@@ -59,6 +63,7 @@ class InventoryItem {
     Object? chargesLeft = _keep,
     Object? lightMinutesLeft = _keep,
     bool? attuned,
+    bool? worn,
     ItemIdentity? identity,
     PersonalItem? personal,
   }) =>
@@ -70,6 +75,7 @@ class InventoryItem {
         lightMinutesLeft:
             identical(lightMinutesLeft, _keep) ? this.lightMinutesLeft : lightMinutesLeft as int?,
         attuned: attuned ?? this.attuned,
+        worn: worn ?? this.worn,
         identity: identity ?? this.identity,
         personal: personal ?? this.personal,
       );

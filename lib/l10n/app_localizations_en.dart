@@ -7431,4 +7431,219 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA89 => 'How the character was before levelling up is kept only on the device where you did it, until you sign out. On another phone or computer, or after another change to the class, the app can\'t go back without risking mistakes, so it doesn\'t offer it. Only the last level up can be undone, once.';
+
+  @override
+  String sheetMode(String mode) {
+    String _temp0 = intl.Intl.selectLogic(
+      mode,
+      {
+        'battle': 'Battle',
+        'other': 'Explore',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attackTitle => 'Attacks';
+
+  @override
+  String get attackUnarmed => 'Unarmed Strike';
+
+  @override
+  String attackTimes(int n) {
+    return '$n beams';
+  }
+
+  @override
+  String attackEach(String damage) {
+    return '$damage per beam';
+  }
+
+  @override
+  String attackTwoHands(String dice) {
+    return 'two-handed $dice';
+  }
+
+  @override
+  String attackRange(String range) {
+    return 'range $range';
+  }
+
+  @override
+  String attackDc(int dc, String ability) {
+    return 'DC $dc, $ability saving throw';
+  }
+
+  @override
+  String attackTrouble(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'heavyWeapon': 'Disadvantage: heavy weapon and a score below 13',
+        'untrainedArmor': 'Disadvantage: armor without training',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attackNoSpells => 'You can\'t cast spells while wearing armor without training.';
+
+  @override
+  String get attackNote => 'Level, abilities, proficiencies and the Archery feat are counted. Invocations, other feats, masteries and magic items aren\'t yet: add them yourself.';
+
+  @override
+  String get attackNone => 'Attacks need a class that is in the Library.';
+
+  @override
+  String get attackHands => 'How do you hold it?';
+
+  @override
+  String get attackOneHand => 'One hand';
+
+  @override
+  String get attackBothHands => 'Two hands';
+
+  @override
+  String attackDiceMode(String mode) {
+    String _temp0 = intl.Intl.selectLogic(
+      mode,
+      {
+        'manual': 'Real dice: you enter the results. Change it in Tower, Gameplay.',
+        'other': 'The app rolls. Change it in Tower, Gameplay.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemWear(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'weapon': 'Wield',
+        'other': 'Wear',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemUnwear(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'weapon': 'Put away',
+        'other': 'Take off',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemWorn(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'weapon': 'In hand',
+        'other': 'Worn',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemWearTime(int min) {
+    String _temp0 = intl.Intl.pluralLogic(
+      min,
+      locale: localeName,
+      other: 'It takes $min minutes.',
+      one: 'It takes 1 minute.',
+      zero: 'It takes the Utilize action.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemUntrained(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'shield': 'You lack shield training: your AC doesn\'t increase.',
+        'other': 'You lack training with this armor: disadvantage on Strength and Dexterity checks, saves and attacks, and no spellcasting.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetAcChosen => 'The armor and shield you marked as worn in the Bag are counted. Magic items and spells aren\'t.';
+
+  @override
+  String get prepareOpen => 'Change prepared spells';
+
+  @override
+  String get prepareTitle => 'What do you prepare?';
+
+  @override
+  String prepareCount(int n, int max) {
+    return '$n of $max';
+  }
+
+  @override
+  String prepareFrom(String book) {
+    String _temp0 = intl.Intl.selectLogic(
+      book,
+      {
+        'yes': 'Choose from your spellbook.',
+        'other': 'Choose from your class list.',
+      },
+    );
+    return '$_temp0 Always-prepared spells aren\'t listed and don\'t count.';
+  }
+
+  @override
+  String prepareWhen(String when) {
+    String _temp0 = intl.Intl.selectLogic(
+      when,
+      {
+        'levelUp': 'Normally you replace one when you gain a level.',
+        'restOne': 'Normally you replace one after a Long Rest.',
+        'other': 'Normally you change them when you finish a Long Rest.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prepareOver => 'That\'s more than the maximum. You can still save: the DM decides.';
+
+  @override
+  String get prepareEmpty => 'The spellbook is empty: add spells from the Library.';
+
+  @override
+  String get prepareDone => 'Prepared spells updated.';
+
+  @override
+  String get prepareLimit => 'Too many to save: the app limit is 40.';
+
+  @override
+  String get faqQ90 => 'How do I tell the app which armor I\'m wearing?';
+
+  @override
+  String get faqA90 => 'In the Bag tap the armor or shield, then \"Wear\": from then on Armor Class counts only what you marked, even if it\'s lower. Weapons are wielded the same way and go to the top of the attacks. Until you mark anything, the app picks the armor on you with the highest AC.';
+
+  @override
+  String get faqQ91 => 'What is in Battle?';
+
+  @override
+  String get faqA91 => 'In the Sheet tab tap \"Battle\": you\'ll find the weapons on you, damaging cantrips and the Unarmed Strike, with the bonus or DC already worked out. \"Roll\" uses the dice chosen in Tower > Gameplay, real or in-app, and doesn\'t remove anyone\'s Hit Points: you read the result at the table. Invocations, other feats, masteries and magic items aren\'t counted yet.';
+
+  @override
+  String get faqQ92 => 'When can I change my prepared spells?';
+
+  @override
+  String get faqA92 => 'Whenever you like, from Magic > \"Change prepared spells\". The app reminds you of your class rule (after a Long Rest or when you level up) and how many you can have, but never blocks you: the DM decides. After saving you can undo.';
 }

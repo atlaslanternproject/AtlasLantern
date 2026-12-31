@@ -14,6 +14,7 @@ import '../../../../../core/widgets/brand/atlas_loader.dart';
 import '../../../../../core/widgets/cards/atlas_fold_row.dart';
 import '../../../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../domain/character.dart';
+import '../../../domain/prepare_spells.dart';
 import '../../../domain/sheet/sheet_casting.dart';
 import '../../../domain/sheet/sheet_spells.dart';
 import '../../../providers/sheet_providers.dart';
@@ -21,6 +22,7 @@ import '../sheet_card.dart';
 import '../sheet_frame.dart';
 import '../sheet_segments.dart';
 import '../sheet_why.dart';
+import 'prepare_popup.dart';
 import 'spell_labels.dart';
 import 'spell_meaning_popup.dart';
 import 'spell_numbers.dart';
@@ -30,9 +32,10 @@ import 'spell_row.dart';
 enum _View { prepared, book, all }
 
 class SpellsTab extends ConsumerStatefulWidget {
-  const SpellsTab({super.key, required this.character});
+  const SpellsTab({super.key, required this.character, required this.editable});
 
   final Character character;
+  final bool editable;
 
   @override
   ConsumerState<SpellsTab> createState() => _SpellsTabState();
@@ -68,6 +71,16 @@ class _SpellsTabState extends ConsumerState<SpellsTab> {
     final meaning = TextButton(key: const Key('spell-meaning-open'), onPressed: () => showSpellMeaning(context, labels), child: Text(l10n.sheetMeaningTitle));
     final filter = SpellOriginFilter(
         spells: spells, labels: labels, selected: only, onChanged: (o) => setState(() => _only = o), trailing: wide ? null : meaning);
+    final prepare = widget.editable ? prepareView(base, catalog) : null;
+    final change = prepare == null
+        ? null
+        : OutlinedButton.icon(
+            key: const Key('prepare-open'),
+            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(AtlasLayout.minTouchTarget)),
+            onPressed: () => showPrepareSpells(context, ref, widget.character, prepare),
+            icon: const Icon(Icons.checklist),
+            label: Text(l10n.prepareOpen),
+          );
     final numbers = [
       for (final s in slots) SpellSlotsCard(slots: s, labels: labels),
       if (castings.isNotEmpty) SpellCastingTiles(castings: castings, labels: labels, why: SheetWhy.of(context, widget.character, catalog)),
@@ -81,7 +94,7 @@ class _SpellsTabState extends ConsumerState<SpellsTab> {
             selected: _view.name,
             onChanged: (v) => setState(() => _view = _View.values.byName(v)),
           );
-    if (!wide) return _column([...notes, ?segments, ...numbers, filter, ...list]);
+    if (!wide) return _column([...notes, ?segments, ...numbers, ?change, filter, ...list]);
     return _column([
       ...notes,
       ?segments,
@@ -98,6 +111,7 @@ class _SpellsTabState extends ConsumerState<SpellsTab> {
           width: AtlasLayout.sheetInnerSideWidth,
           child: _column([
             ...numbers,
+            ?change,
             SheetCard(
               title: l10n.sheetSpellOriginTitle,
               child: _column([filter, Text(l10n.sheetSpellFilterHint, style: AtlasText.subtitle.copyWith(color: context.atlas.textSecondary))]),

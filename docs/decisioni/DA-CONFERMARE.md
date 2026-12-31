@@ -1074,3 +1074,10 @@ Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (
 3. **Limiti che l'app non supera**: 12 trucchetti, 40 preparati, 100 nel libro, i massimi delle regole Firestore. Oltre, lo dice e non salva.
 4. **Annulla l'ultima salita**: nel personaggio salvato non c'è com'era prima (quali incantesimi o opzioni sono usciti con una sostituzione). La copia sta sul dispositivo dove si è saliti, fino all'uscita dall'account: niente campi nuovi e regole invariate. Per farlo da ogni dispositivo servirebbe salvarla online.
 5. **Personaggio attivo**: l'ultimo aperto o scelto, ricordato sul dispositivo. All'inizio, il primo in ordine di nome.
+
+## 75. Battaglia, armatura indossata, preparati (31/12/2026, v0.132.0) — DA CONFERMARE
+1. **Armatura mai segnata**: la CA si calcola come prima (la più alta che hai addosso). Appena ne segni una, o la togli, conta solo ciò che è segnato. Armatura e scudo sono indipendenti.
+2. **Armi**: in Battaglia ci sono tutte quelle addosso, prima le impugnate. L'app non limita quante ne impugni.
+3. **Non contati negli attacchi** (lo dice la pagina): suppliche come Deflagrazione agonizzante, altri talenti, padronanze, oggetti magici, vantaggio dato dal tavolo.
+4. **Trucchetti con tiro salvezza** nell'elenco degli attacchi: sì, con la CD. Gli incantesimi che costano uno slot arrivano con "Lancia".
+5. **Paladino e Ranger** cambiano un preparato alla volta (SRD). L'app lo deduce dal tipo di incantatore: per una classe privata dello stesso tipo la frase può non essere esatta.

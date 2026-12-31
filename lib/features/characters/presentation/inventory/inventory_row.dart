@@ -16,6 +16,7 @@ import '../../domain/character.dart';
 import '../../domain/inventory_item.dart';
 import '../../domain/inventory_weight.dart';
 import '../../domain/item_stats.dart';
+import '../../domain/worn_items.dart';
 import '../../providers/character_providers.dart';
 import 'item_actions_popup.dart';
 import 'item_label.dart';
@@ -60,6 +61,7 @@ class InventoryItemRow extends ConsumerWidget {
                 Text(item.quantity == 1 ? name : '$name ${l10n.inventoryRowQuantity(item.quantity)}',
                     style: AtlasText.body.copyWith(color: p.textPrimary, fontWeight: FontWeight.bold, height: 1.2)),
                 if (item.personal != null) Text(l10n.personalItemLabel, style: AtlasText.subtitle.copyWith(color: p.gold)),
+                if (isWorn(item)) Text(l10n.itemWorn(wearKind(item, lookup)?.name ?? 'armor'), key: Key('inventory-worn-$id'), style: AtlasText.subtitle.copyWith(color: p.gold)),
                 if (stats != null && stats.weightLb > 0) Text(f.weight(rowWeightLb(item, lookup)), style: muted),
                 if (cap != null) Text(l10n.inventoryContents(f.weight(contents), f.weight(cap)), style: muted),
                 if (cap != null && contents > cap)

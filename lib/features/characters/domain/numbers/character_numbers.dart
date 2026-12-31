@@ -30,7 +30,7 @@ class NumberClass {
 
 /// Tutto ciò che serve ai calcoli, da qualunque parte arrivi.
 class NumberFacts {
-  const NumberFacts({this.classes = const [], this.level = 1, this.species, this.speciesId, this.speciesOption, this.scores, this.feats = const [], this.armor = const []});
+  const NumberFacts({this.classes = const [], this.level = 1, this.species, this.speciesId, this.speciesOption, this.scores, this.feats = const [], this.armor = const [], this.armorChosen = false, this.shieldChosen = false});
 
   /// La prima classe è quella del 1° livello. Vuoto = niente PF e CA.
   final List<NumberClass> classes;
@@ -43,24 +43,33 @@ class NumberFacts {
   final Map<Ast, int>? scores;
   final List<CompendiumEntry> feats;
 
-  /// Armature e scudi posseduti.
+  /// Armature e scudi posseduti; solo quelli indossati se il giocatore l'ha detto ([armorChosen],
+  /// [shieldChosen]): allora valgono anche se la CA è più bassa di quella possibile.
   final List<CompendiumEntry> armor;
+  final bool armorChosen;
+  final bool shieldChosen;
 }
 
 class CharacterNumbers {
-  const CharacterNumbers({this.hp, this.ac, this.initiative, this.speed});
+  const CharacterNumbers({this.hp, this.ac, this.initiative, this.speed, this.armor, this.shield = false});
 
   /// null = manca ancora qualcosa per calcolarlo.
   final Explained<int>? hp;
   final Explained<int>? ac;
   final Explained<int>? initiative;
   final Explained<int>? speed;
+
+  /// L'armatura e lo scudo contati nella CA.
+  final CompendiumEntry? armor;
+  final bool shield;
 }
 
 CharacterNumbers characterNumbers(NumberFacts f) {
   final scores = f.scores, species = f.species;
   final armor = scores == null || f.classes.isEmpty ? null : _bestArmor(f, scores);
   return CharacterNumbers(
+    armor: armor?.worn,
+    shield: armor?.shield ?? false,
     hp: scores == null || f.classes.isEmpty ? null : _hp(f, scores),
     ac: armor == null ? null : Explained.sum(armor.steps),
     initiative: scores == null
@@ -139,6 +148,10 @@ _Armor _bestArmor(NumberFacts f, Map<Ast, int> scores) {
   final trained = {...f.classes.first.data.armor, for (final g in grants) ...g.armor};
   final shield = trained.contains('shields') ? f.armor.where((e) => e.data['armorCategory'] == 'shield').firstOrNull : null;
   final dex = abilityModifier(scores[Ast.dex]!);
+  // Detto dal giocatore: l'armatura che indossa vale sempre, anche senza addestramento (REG049).
+  final body = f.armor.where((e) => e.data['armorCategory'] != 'shield' && e.data['acBase'] is num);
+  final must = f.armorChosen ? body.firstOrNull : null;
+  final carried = f.shieldChosen && f.armor.any((e) => e.data['armorCategory'] == 'shield');
 
   _Armor build(CompendiumEntry? worn, {String? extra, bool shieldOk = true}) {
     final ac = worn == null ? null : ArmorAc(base: _int(worn, 'acBase')!, addDex: worn.data['addDex'] == true, dexMax: _int(worn, 'dexMax'));
@@ -146,7 +159,7 @@ _Armor _bestArmor(NumberFacts f, Map<Ast, int> scores) {
     final base = armorClass(dexMod: dex, armor: ac, shieldBonus: hand == null ? null : _int(hand, 'acBonus'));
     return (
       worn: worn,
-      shield: hand != null,
+      shield: hand != null || carried,
       steps: [
         for (final s in base.steps)
           switch (s.code) {
@@ -164,15 +177,16 @@ _Armor _bestArmor(NumberFacts f, Map<Ast, int> scores) {
   }
 
   int total(_Armor a) => a.steps.fold(0, (n, s) => n + s.value);
+  if (must != null) return build(must);
   final all = [
     build(null),
     for (final g in grants)
-      if (g.unarmoredDefense case final u?) build(null, extra: u.ability, shieldOk: u.shield),
+      if (g.unarmoredDefense case final u? when u.shield || !carried) build(null, extra: u.ability, shieldOk: u.shield),
     for (final c in f.classes)
       for (final b in c.bonuses.values)
         if (b.unarmoredAbility case final a?) build(null, extra: a.code),
-    for (final e in f.armor)
-      if (trained.contains(e.data['armorCategory']) && e.data['acBase'] is num) build(e),
+    for (final e in body)
+      if (trained.contains(e.data['armorCategory'])) build(e),
   ];
   return all.reduce((a, b) => total(b) > total(a) ? b : a);
 }

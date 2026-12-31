@@ -11,6 +11,7 @@ import '../../../domain/character_scores.dart';
 import '../../../domain/numbers/character_numbers.dart';
 import '../../../domain/sheet/sheet_casting.dart';
 import '../../../domain/sheet/sheet_numbers.dart';
+import '../../../domain/worn_items.dart';
 import '../sheet_tile.dart';
 import '../sheet_why.dart';
 
@@ -28,6 +29,12 @@ class NumbersSection {
   final String Function(int feet) feet;
   final CharacterNumbers _numbers;
 
+  /// Il giocatore ha detto che cosa indossa (worn_items.dart).
+  bool get _chosen {
+    final g = wornGear(character, (id) => why.catalog.byId[id]);
+    return g.armorChosen || g.shieldChosen;
+  }
+
   Widget _tile(String id, Explained<int>? value, {required bool wide, Widget? icon}) {
     final l10n = context.l10n;
     final speed = id == 'speed', sign = id == 'initiative';
@@ -43,7 +50,7 @@ class NumbersSection {
       onTap: value == null
           ? null
           : () => why.open(id,
-              name: l10n.creationNumberName(id), value: value, note: l10n.sheetNumberNote(id), plainFirst: !sign, show: speed ? feet : null),
+              name: l10n.creationNumberName(id), value: value, note: id == 'ac' && _chosen ? l10n.sheetAcChosen : l10n.sheetNumberNote(id), plainFirst: !sign, show: speed ? feet : null),
     );
   }
 

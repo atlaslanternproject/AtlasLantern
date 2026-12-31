@@ -7441,4 +7441,219 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA89 => 'Com\'era il personaggio prima della salita resta scritto solo sul dispositivo dove l\'hai fatta, finché non esci dall\'account. Su un altro telefono o computer, o dopo un\'altra modifica alla classe, l\'app non può tornare indietro senza rischiare errori, quindi non lo propone. Si annulla solo l\'ultima salita, una volta.';
+
+  @override
+  String sheetMode(String mode) {
+    String _temp0 = intl.Intl.selectLogic(
+      mode,
+      {
+        'battle': 'Battaglia',
+        'other': 'Esplora',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attackTitle => 'Attacchi';
+
+  @override
+  String get attackUnarmed => 'Colpo senz\'armi';
+
+  @override
+  String attackTimes(int n) {
+    return '$n raggi';
+  }
+
+  @override
+  String attackEach(String damage) {
+    return '$damage a raggio';
+  }
+
+  @override
+  String attackTwoHands(String dice) {
+    return 'a due mani $dice';
+  }
+
+  @override
+  String attackRange(String range) {
+    return 'gittata $range';
+  }
+
+  @override
+  String attackDc(int dc, String ability) {
+    return 'CD $dc, tiro salvezza su $ability';
+  }
+
+  @override
+  String attackTrouble(String code) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'heavyWeapon': 'Svantaggio: arma pesante e punteggio sotto 13',
+        'untrainedArmor': 'Svantaggio: armatura senza addestramento',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attackNoSpells => 'Con un\'armatura senza addestramento non puoi lanciare incantesimi.';
+
+  @override
+  String get attackNote => 'Contano livello, caratteristiche, competenze e il talento Tiro. Non contano ancora suppliche, altri talenti, padronanze e oggetti magici: aggiungili tu.';
+
+  @override
+  String get attackNone => 'Per vedere gli attacchi serve una classe che sia nella Biblioteca.';
+
+  @override
+  String get attackHands => 'Come la impugni?';
+
+  @override
+  String get attackOneHand => 'Una mano';
+
+  @override
+  String get attackBothHands => 'Due mani';
+
+  @override
+  String attackDiceMode(String mode) {
+    String _temp0 = intl.Intl.selectLogic(
+      mode,
+      {
+        'manual': 'Dadi veri: scrivi tu i risultati. Si cambia in Torre, Gameplay.',
+        'other': 'Tira l\'app. Si cambia in Torre, Gameplay.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemWear(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'weapon': 'Impugna',
+        'other': 'Indossa',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemUnwear(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'weapon': 'Riponi',
+        'other': 'Togli di dosso',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemWorn(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'weapon': 'In mano',
+        'other': 'Indosso',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemWearTime(int min) {
+    String _temp0 = intl.Intl.pluralLogic(
+      min,
+      locale: localeName,
+      other: 'Ci vogliono $min minuti.',
+      one: 'Ci vuole 1 minuto.',
+      zero: 'Serve l\'azione Utilizzo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemUntrained(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'shield': 'Non hai l\'addestramento con gli scudi: la CA non aumenta.',
+        'other': 'Non hai l\'addestramento con questa armatura: svantaggio alle prove, ai tiri salvezza e agli attacchi con Forza e Destrezza, e niente incantesimi.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetAcChosen => 'Contano l\'armatura e lo scudo che hai segnato come indossati nella Borsa. Gli oggetti magici e gli incantesimi non sono contati.';
+
+  @override
+  String get prepareOpen => 'Cambia i preparati';
+
+  @override
+  String get prepareTitle => 'Cosa prepari?';
+
+  @override
+  String prepareCount(int n, int max) {
+    return '$n di $max';
+  }
+
+  @override
+  String prepareFrom(String book) {
+    String _temp0 = intl.Intl.selectLogic(
+      book,
+      {
+        'yes': 'Scegli tra quelli nel libro.',
+        'other': 'Scegli dalla lista della tua classe.',
+      },
+    );
+    return '$_temp0 Quelli sempre pronti non sono qui e non contano.';
+  }
+
+  @override
+  String prepareWhen(String when) {
+    String _temp0 = intl.Intl.selectLogic(
+      when,
+      {
+        'levelUp': 'Di regola ne cambi uno quando sali di livello.',
+        'restOne': 'Di regola ne cambi uno dopo un riposo lungo.',
+        'other': 'Di regola li cambi quando finisci un riposo lungo.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prepareOver => 'Sono più del massimo. Puoi salvare lo stesso: decide il DM.';
+
+  @override
+  String get prepareEmpty => 'Il libro è vuoto: aggiungi gli incantesimi dalla Biblioteca.';
+
+  @override
+  String get prepareDone => 'Incantesimi preparati aggiornati.';
+
+  @override
+  String get prepareLimit => 'Sono troppi per essere salvati: il limite dell\'app è 40.';
+
+  @override
+  String get faqQ90 => 'Come faccio a dire all\'app quale armatura indosso?';
+
+  @override
+  String get faqA90 => 'Nella Borsa tocca l\'armatura o lo scudo e poi \"Indossa\": da quel momento la Classe Armatura conta solo quello che hai segnato, anche se è più bassa. Le armi si impugnano allo stesso modo e vanno in cima agli attacchi. Finché non segni niente, l\'app sceglie l\'armatura che hai addosso con la CA più alta.';
+
+  @override
+  String get faqQ91 => 'Che cosa trovo in Battaglia?';
+
+  @override
+  String get faqA91 => 'Nella linguetta Scheda tocca \"Battaglia\": ci sono le armi che hai addosso, i trucchetti che fanno danni e il colpo senz\'armi, con il bonus o la CD già calcolati. \"Tira\" usa i dadi scelti in Torre > Gameplay, veri o dell\'app, e non toglie punti ferita a nessuno: il risultato lo leggi al tavolo. Suppliche, altri talenti, padronanze e oggetti magici per ora non sono contati.';
+
+  @override
+  String get faqQ92 => 'Quando posso cambiare gli incantesimi preparati?';
+
+  @override
+  String get faqA92 => 'Quando vuoi, da Magia > \"Cambia i preparati\". L\'app ti ricorda la regola della tua classe (dopo un riposo lungo o salendo di livello) e quanti ne puoi avere, ma non ti blocca: decide il DM. Dopo il salvataggio puoi annullare.';
 }

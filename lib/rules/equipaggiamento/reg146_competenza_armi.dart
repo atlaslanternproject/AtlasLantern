@@ -16,6 +16,7 @@ const RuleInfo reg146Info =
 /// Proprietà delle armi che contano qui (codici WPP).
 const String finesseProperty = 'WPP002';
 const String lightProperty = 'WPP004';
+const String heavyProperty = 'WPP003';
 
 /// Competente nell'arma con dati [weapon] avendo le categorie [trained]
 /// ("simple", "martial", "martialFinesseOrLight", "martialLight").

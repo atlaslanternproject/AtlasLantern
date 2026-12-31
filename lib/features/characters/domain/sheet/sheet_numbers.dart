@@ -1,14 +1,15 @@
 // SCHEDA — i numeri in testa alla scheda (30/12/2026): PF massimi, CA, Iniziativa e Velocità dal
 // personaggio salvato e dal suo livello, con lo stesso calcolo della creazione
 // (domain/numbers/character_numbers.dart), e la somma di ogni punteggio di caratteristica.
-// - Armatura: l'inventario non dice cosa è indossato. Conta ciò che si ha ADDOSSO (non dentro un
-//   contenitore) e dà la CA più alta, e il "Perché?" lo dice (DA-CONFERMARE 71).
+// - Armatura: conta quella indossata (worn_items.dart). Se il giocatore non l'ha mai detto, conta ciò
+//   che ha ADDOSSO e dà la CA più alta, e il "Perché?" lo dice (DA-CONFERMARE 71).
 // Solo Dart puro.
 import '../../../../rules/rules.dart';
 import '../../../creation/domain/creation_catalog.dart';
 import '../character.dart';
 import '../character_scores.dart';
 import '../numbers/character_numbers.dart';
+import '../worn_items.dart';
 import 'sheet_build.dart';
 import 'sheet_casting.dart';
 
@@ -16,6 +17,7 @@ CharacterNumbers sheetNumbers(Character c, CreationCatalog catalog) {
   final b = c.base.build, classes = sheetClasses(c.base, catalog);
   // Se una classe non è visibile i PF e la CA sarebbero sbagliati: meglio nessun numero.
   final all = classes.length == b.classes.length;
+  final gear = wornGear(c, (id) => catalog.byId[id]);
   return characterNumbers(NumberFacts(
     classes: [if (all) for (final k in classes) NumberClass(k.data, level: k.level, hp: k.pick.hp, grants: k.grants, bonuses: k.bonuses)],
     level: sheetLevel(c.base) ?? 1,
@@ -24,11 +26,9 @@ CharacterNumbers sheetNumbers(Character c, CreationCatalog catalog) {
     speciesOption: b.species?.option,
     scores: finalAbilities(c.base),
     feats: sheetFeats(c.base, catalog),
-    armor: [
-      for (final i in c.play.items.values)
-        if (i.containerId == null && i.personal == null)
-          if (catalog.byId[i.ref] case final e? when e.data['category'] == 'armor') e,
-    ],
+    armor: gear.entries,
+    armorChosen: gear.armorChosen,
+    shieldChosen: gear.shieldChosen,
   ));
 }
 

@@ -132,6 +132,7 @@
    "used": true,
    "usedNames": [
     "MartialAttack",
+    "bestMartialDie",
     "martialArtsActive",
     "martialArtsDie",
     "martialUnarmed",
@@ -155,8 +156,10 @@
   },
   "REG087": {
    "file": "combattimento/reg087_colpo_senz_armi",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "unarmedDamage"
+   ]
   },
   "REG088": {
    "file": "combattimento/reg088_afferrare",
@@ -265,8 +268,10 @@
   },
   "REG041": {
    "file": "equipaggiamento/reg041_arma_pesante",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "heavyWeaponDisadvantage"
+   ]
   },
   "REG042": {
    "file": "equipaggiamento/reg042_gittata",
@@ -311,13 +316,17 @@
   },
   "REG049": {
    "file": "equipaggiamento/reg049_addestramento_armature",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "untrainedArmor"
+   ]
   },
   "REG050": {
    "file": "equipaggiamento/reg050_indossare_armature",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "ArmorCategory"
+   ]
   },
   "REG141": {
    "file": "equipaggiamento/reg141_creare_oggetti",
@@ -344,6 +353,7 @@
    "used": true,
    "usedNames": [
     "finesseProperty",
+    "heavyProperty",
     "isWeaponProficient"
    ]
   },
