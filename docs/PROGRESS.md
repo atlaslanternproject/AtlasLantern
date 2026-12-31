@@ -2597,3 +2597,15 @@ Prove da fare:
 5. Bianco e nero e "Borsa completa".
 6. Il ritratto compare nella pagina 2.
 7. Controlla i numeri con quelli della scheda.
+
+**v0.134.0 pubblicata il 31/12/2026 (ok di Yato delle 00:41Z per le versioni del sito nella notte): solo il sito** (commit `8981f33`). Ricontrollati tutti i 1925 file online: identici alla copia locale. Si può tornare alla v0.133.0.
+
+**Compagni**: dati esistenti e scelte per Yato in `docs/decisioni/PROPOSTA-COMPAGNI.md`, nessun codice.
+
+**Fermo qui (31/12/2026)**, in attesa di Yato: 1. rilettura e ok delle regole Firestore (`docs/decisioni/CONFRONTO-REGOLE-2026-12-31.md`), poi stato di gioco acceso; 2. scelte sui Compagni; 3. multiclasse e sprite solo dopo.
+
+**v0.134.0 pubblicata il 31/12/2026 (ok di Yato delle 00:41Z per le versioni del sito nella notte): solo il sito** (commit `8981f33`). Ricontrollati tutti i 1925 file online: identici alla copia locale. Si può tornare alla v0.133.0.
+
+**Compagni**: dati esistenti e scelte per Yato in `docs/decisioni/PROPOSTA-COMPAGNI.md`, nessun codice.
+
+**Fermo qui (31/12/2026)**, in attesa di Yato: 1. rilettura e ok delle regole Firestore (`docs/decisioni/CONFRONTO-REGOLE-2026-12-31.md`), poi stato di gioco acceso; 2. scelte sui Compagni; 3. multiclasse e sprite solo dopo.
