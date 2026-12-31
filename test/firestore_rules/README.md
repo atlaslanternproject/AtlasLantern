@@ -22,6 +22,10 @@ npm test
 Risultato atteso: `N/N come atteso` per Firestore e per Storage e il comando finisce senza errori.
 Le righe `KO!` indicano una prova andata diversamente dal previsto.
 
+## Altri due comandi
+- `npm run misura`: quanto manca al limite di Firestore (1000 espressioni per richiesta) nei casi peggiori. Un margine sotto 20 è poco.
+- `npm run riserva`: prova `riserva.rules`, le regole di riserva da usare se quelle nuove dessero problemi (spiegazione in cima al file).
+
 ## Quando lanciarle
 - Ogni volta che si modifica `firestore.rules` o `storage.rules`, **prima** di pubblicarle.
 - Ogni volta che si cambiano le regole dell'username

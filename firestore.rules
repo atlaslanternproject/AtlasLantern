@@ -10,6 +10,9 @@
 // F5.2 (22/12/2026, DA PUBBLICARE solo con ok): personaggi in players/{uid}/characters.
 // Schema 2 del personaggio (26/12/2026, DA PUBBLICARE solo con ok, prima dell'app):
 // accettati schema 1 e schema 2, niente ritorno dal 2 all'1 (docs/decisioni/SCHEMA-PERSONAGGIO-2.md).
+// Stato di gioco, incantesimi per classe, fino a 4 classi, compagni (31/12/2026, DA PUBBLICARE solo
+// con ok, PRIMA del sito che li usa): docs/decisioni/PROPOSTA-UNICA-STATO-E-CLASSI.md. Se dopo la
+// pubblicazione qualcosa non va NON tornare alle regole di prima: usare test/firestore_rules/riserva.rules.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -36,7 +39,7 @@ service cloud.firestore {
     // Monete: solo numeri interi, anche sotto zero (due dispositivi senza connessione
     // possono spendere le stesse monete): l'app lo mostra come 0 e lo sistema da sola.
     function coinOk(purse, code) {
-      return !(code in purse) || purse[code] is int;
+      return purse.get(code, 0) is int;
     }
 
     // Schema 2 (26/12/2026). LIMITE DI FIRESTORE: al massimo 1000 espressioni valutate per
@@ -54,7 +57,7 @@ service cloud.firestore {
 
     function validCharacter(d) {
       return validTop(d)
-        && (d.schema == 1 ? validBase1(d.base) : validBase2(d.base, d.base.keys()))
+        && (d.schema == 1 ? validBase1(d.base) : validBase2(d.base, d.base.keys(), 1))
         && validPlay(d.play);
     }
 
@@ -67,8 +70,10 @@ service cloud.firestore {
         && d.schema >= old.schema
         && (!top.hasAny(['schema', 'base'])
             || (d.schema == 1 ? validBase1(d.base)
-                : validBase2(d.base, old.schema == 1 ? d.base.keys() : d.base.diff(old.base).affectedKeys())))
-        && (!('play' in top) || validPlay(d.play));
+                : (old.schema == 1 ? validBase2(d.base, d.base.keys(), 1)
+                  : validBase2(d.base, d.base.diff(old.base).affectedKeys().intersection(d.base.keys().toSet()), 4))))
+        && (!('play' in top)
+            || (old.schema == 1 ? validPlay(d.play) : validPlayChange(d.play, d.play.diff(old.play).affectedKeys().intersection(d.play.keys().toSet()))));
     }
 
     function nameAndSize(b) {
@@ -85,25 +90,26 @@ service cloud.firestore {
     }
 
     // Schema 2: nome, taglia, i 6 punteggi (obbligatori) e la costruzione (facoltativa).
-    // [ch] = campi di "base" da controllare (tutti, o solo quelli cambiati). Stessi limiti di
+    // [on] = campi di "base" da controllare: tutti, o solo quelli cambiati e ancora presenti. Stessi limiti di
     // character_limits.dart e character_build_check.dart. Le liste si controllano solo nella
     // lunghezza (le regole non sanno scorrerle): i codici dentro le liste li controlla l'app.
-    function validBase2(b, ch) {
+    // [most] = quante classi: 1 alla creazione e nel passaggio dallo schema 1, 4 dopo (31/12/2026).
+    function validBase2(b, on, most) {
       return b.keys().hasOnly(['name', 'size', 'abilities', 'abilityMethod', 'species', 'background',
                                'languages', 'classes', 'feats', 'spells', 'equipment', 'overrides', 'story'])
         && b.keys().hasAll(['name', 'size', 'abilities'])
-        && (!ch.hasAny(['name', 'size']) || nameAndSize(b))
-        && (!('abilities' in ch) || validAbilities(b.abilities))
-        && (!('abilityMethod' in ch) || !('abilityMethod' in b) || b.abilityMethod in ['standard', 'pointBuy', 'rolled', 'manual'])
-        && (!('species' in ch) || !('species' in b) || validSpecies(b.species))
-        && (!('background' in ch) || !('background' in b) || validBackground(b.background))
-        && (!('languages' in ch) || !('languages' in b) || b.languages.size() <= 10)
-        && (!('classes' in ch) || !('classes' in b) || validClasses(b.classes))
-        && (!('feats' in ch) || !('feats' in b) || b.feats.size() <= 30)
-        && (!('spells' in ch) || !('spells' in b) || validSpells(b.spells))
-        && (!('equipment' in ch) || !('equipment' in b) || validEquipment(b.equipment))
-        && (!('overrides' in ch) || !('overrides' in b) || b.overrides.size() <= 40)
-        && (!('story' in ch) || !('story' in b) || validStory(b.story));
+        && (!on.hasAny(['name', 'size']) || nameAndSize(b))
+        && (!('abilities' in on) || validAbilities(b.abilities))
+        && (!('abilityMethod' in on) || b.abilityMethod in ['standard', 'pointBuy', 'rolled', 'manual'])
+        && (!('species' in on) || validSpecies(b.species))
+        && (!('background' in on) || validBackground(b.background))
+        && (!('languages' in on) || b.languages.size() <= 10)
+        && (!('classes' in on) || validClasses(b.classes, most))
+        && (!('feats' in on) || b.feats.size() <= 30)
+        && (!('spells' in on) || validSpells(b.spells))
+        && (!('equipment' in on) || validEquipment(b.equipment))
+        && (!('overrides' in on) || b.overrides.size() <= 40)
+        && (!('story' in on) || validStory(b.story));
     }
 
     // Aspetto, carattere e storia (30/12/2026): solo testi scritti dal giocatore. Campi e limiti
@@ -151,23 +157,32 @@ service cloud.firestore {
         && (!('tool' in g) || code(g.tool));
     }
 
-    // Classi: una sola nella v1; livello 1-20, un numero di punti ferita per livello.
-    function validClasses(l) {
-      return l is list && l.size() <= 1 && (l.size() == 0 || validClass(l[0]));
+    // Classi: livello 1-20, un numero di punti ferita per livello. La multiclasse (31/12/2026) arriva
+    // solo salendo di livello; il totale di 20 lo controlla l'app.
+    function validClasses(l, most) {
+      return l is list && l.size() <= most
+        && (l.size() < 1 || validClass(l[0]))
+        && (l.size() < 2 || validClass(l[1]))
+        && (l.size() < 3 || validClass(l[2]))
+        && (l.size() < 4 || validClass(l[3]));
     }
 
+    // Codice, livello e sottoclasse in un controllo solo ("CLS012/20/SCL012"), per restare nelle 1000
+    // espressioni con quattro classi. Un livello scritto come testo è rifiutato dal confronto con hp.
     function validClass(c) {
       return c.keys().hasOnly(['id', 'level', 'subclass', 'skills', 'hp', 'choices'])
-        && code(c.id)
-        && c.level is int && c.level >= 1 && c.level <= 20
-        && (!('subclass' in c) || code(c.subclass))
-        && (!('skills' in c) || c.skills.size() <= 4)
+        && (c.id + '/' + string(c.level) + '/' + c.get('subclass', '')).matches('[^/]{1,10}/([1-9]|1[0-9]|20)/[^/]{0,10}')
+        && c.get('skills', []).size() <= 4
         && c.hp is list && c.hp.size() <= c.level
-        && (!('choices' in c) || (c.choices is map && c.choices.size() <= 40));
+        && c.get('choices', {}).keys().size() <= 40;
     }
 
+    // Prima classe: cantrips, prepared, book. [more] = quelli delle altre classi (codice della classe →
+    // stessi tre elenchi); [extra] = codici che non contano nel massimo (doni del DM). 31/12/2026.
     function validSpells(s) {
-      return s.keys().hasOnly(['cantrips', 'prepared', 'book'])
+      return s.keys().hasOnly(['cantrips', 'prepared', 'book', 'more', 'extra'])
+        && (!('more' in s) || (s.more is map && s.more.size() <= 3))
+        && (!('extra' in s) || (s.extra is list && s.extra.size() <= 40))
         && (!('cantrips' in s) || s.cantrips.size() <= 12)
         && (!('prepared' in s) || s.prepared.size() <= 40)
         && (!('book' in s) || s.book.size() <= 100);
@@ -179,11 +194,43 @@ service cloud.firestore {
         && (!('background' in e) || e.background in ['a', 'b']);
     }
 
-    // Stato di gioco (uguale negli schemi 1 e 2).
+    // Borsa: uguale negli schemi 1 e 2. Un personaggio nuovo ha solo questa.
     function validPlay(p) {
       return p.keys().hasOnly(['countCoinWeight', 'purse', 'items'])
         && p.size() == 3
-        && p.countCoinWeight is bool
+        && validBag(p);
+    }
+
+    // Modifica (31/12/2026): anche stato di gioco e compagni, facoltativi. [on] = campi cambiati e presenti.
+    function validPlayChange(p, on) {
+      return p.keys().hasOnly(['countCoinWeight', 'purse', 'items', 'state', 'companions'])
+        && p.keys().hasAll(['countCoinWeight', 'purse', 'items'])
+        && (!on.hasAny(['countCoinWeight', 'purse', 'items']) || validBag(p))
+        && (!('state' in on) || validState(p.state))
+        && (!('companions' in on) || (p.companions is map && p.companions.size() <= 10));
+    }
+
+    // Che cosa è successo al tavolo: si salva ciò che è SPESO. Gli 11 campi ci sono sempre tutti (11
+    // in tutto e questi 11 letti sotto = nessun campo sconosciuto). damage può andare sotto zero per un
+    // attimo: due dispositivi senza rete che curano insieme; l'app lo legge come 0. Codici e numeri
+    // dentro le mappe e gli elenchi li controlla l'app (character_limits.dart).
+    function validState(s) {
+      return s.size() == 11
+        && s.damage is int && s.damage >= -999 && s.damage <= 999
+        && s.temp is int && s.temp >= 0 && s.temp <= 999
+        && s.slots is map && s.slots.size() <= 10
+        && s.hitDice is map && s.hitDice.size() <= 4
+        && s.uses is map && s.uses.size() <= 60
+        && s.inspiration is bool
+        && s.conditions is list && s.conditions.size() <= 20
+        && s.exhaustion is int && s.exhaustion >= 0 && s.exhaustion <= 6
+        && s.concentration is string && s.concentration.size() <= 10
+        && s.deathOk in [0, 1, 2, 3]
+        && s.deathFail in [0, 1, 2, 3];
+    }
+
+    function validBag(p) {
+      return p.countCoinWeight is bool
         && p.purse.keys().hasOnly(['MON001', 'MON002', 'MON003', 'MON004', 'MON005'])
         && coinOk(p.purse, 'MON001') && coinOk(p.purse, 'MON002')
         && coinOk(p.purse, 'MON003') && coinOk(p.purse, 'MON004')

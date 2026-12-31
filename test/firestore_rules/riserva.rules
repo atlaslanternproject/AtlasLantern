@@ -1,0 +1,307 @@
+// REGOLE DI RISERVA (31/12/2026), NON pubblicate. Servono solo se le regole con lo stato di gioco
+// dessero problemi dopo la pubblicazione: sono quelle online il 31/12/2026 più il minimo per NON
+// rifiutare i personaggi che hanno già stato di gioco, compagni o più classi (dentro non controllano).
+// Unica altra differenza: coinOk è scritta più corta, per restare nel limite di 1000 espressioni.
+// Tornare alle regole vecchie così com'erano bloccherebbe i salvataggi di quei personaggi.
+// Prova: npm run riserva. Pubblicarle: solo con l'ok del proprietario, copiandole in firestore.rules.
+// Regole di sicurezza Firestore di AtlasLantern.
+// Si pubblicano con: firebase deploy --only firestore:rules (solo con l'ok del proprietario).
+// Se qualcosa non va: controllare qui chi puo' leggere/scrivere ogni collezione.
+// Le regole dell'username devono restare uguali a lib/features/profile/domain/username_rules.dart
+// (3-20 caratteri, solo lettere senza accenti, numeri e _; maiuscole = minuscole; uno per utente).
+// Nome e profilo si creano/cambiano/cancellano INSIEME in un'unica operazione (batch):
+// per questo si usano getAfter() / existsAfter() (stato DOPO l'operazione).
+// S13 (02/12/2026, pubblicate): cambio username ed eliminazione dell'account.
+// V2 (03/12/2026, pubblicate il 04/12/2026): bio, email allineata, impostazioni sull'account.
+// F5.2 (22/12/2026, DA PUBBLICARE solo con ok): personaggi in players/{uid}/characters.
+// Schema 2 del personaggio (26/12/2026, DA PUBBLICARE solo con ok, prima dell'app):
+// accettati schema 1 e schema 2, niente ritorno dal 2 all'1 (docs/decisioni/SCHEMA-PERSONAGGIO-2.md).
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function docPath(collection, id) {
+      return /databases/$(database)/documents/$(collection)/$(id);
+    }
+
+    function validUsername(data) {
+      return data.username is string
+        && data.username.matches('^[A-Za-z0-9_]{3,20}$')
+        && data.usernameLower == data.username.lower();
+    }
+
+    // F5.2 (22/12/2026, DA PUBBLICARE solo con ok) - forma di un personaggio.
+    // Stessi controlli di lib/features/characters/domain/character_validation.dart e
+    // stessi limiti di character_limits.dart: se ne cambi uno, cambia anche l'altro.
+    // Le righe dell'inventario NON si controllano una per una (le regole non sanno
+    // scorrere una lista): le controlla l'app; qui solo quante sono (massimo 300).
+    // Monete: solo numeri interi, anche sotto zero (due dispositivi senza connessione
+    // possono spendere le stesse monete): l'app lo mostra come 0 e lo sistema da sola.
+    function coinOk(purse, code) {
+      return purse.get(code, 0) is int;
+    }
+
+    // Schema 2 (26/12/2026). LIMITE DI FIRESTORE: al massimo 1000 espressioni valutate per
+    // richiesta (ogni nome, numero e confronto conta). Per restarci dentro:
+    // - alla CREAZIONE si controlla tutto (validCharacter);
+    // - in una MODIFICA si ricontrollano solo le parti cambiate (validCharacterChange): un
+    //   cambio d'inventario non ricontrolla specie e classi, già controllate quando sono state scritte.
+    // Prova: test/firestore_rules/rules.test.mjs ("S2", anche un personaggio al massimo di tutto).
+    function validTop(d) {
+      return d.keys().hasOnly(['schema', 'base', 'play', 'createdAt', 'updatedAt'])
+        && d.size() == 5
+        && d.updatedAt == request.time
+        && d.schema in [1, 2];
+    }
+
+    function validCharacter(d) {
+      return validTop(d)
+        && (d.schema == 1 ? validBase1(d.base) : validBase2(d.base, d.base.keys()))
+        && validPlay(d.play);
+    }
+
+    // Modifica: [d] dopo, [old] prima. Niente ritorno dallo schema 2 all'1. Se il personaggio
+    // passa ora dallo schema 1 al 2 si controlla tutto "base".
+    function validCharacterChange(d, old) {
+      let top = d.diff(old).affectedKeys();
+      return validTop(d)
+        && d.createdAt == old.createdAt
+        && d.schema >= old.schema
+        && (!top.hasAny(['schema', 'base'])
+            || (d.schema == 1 ? validBase1(d.base)
+                : validBase2(d.base, old.schema == 1 ? d.base.keys() : d.base.diff(old.base).affectedKeys())))
+        && (!('play' in top) || validPlay(d.play));
+    }
+
+    function nameAndSize(b) {
+      return b.name is string && b.name.size() <= 40
+        && b.size in ['tiny', 'small', 'medium', 'large', 'huge', 'gargantuan'];
+    }
+
+    // Schema 1 (fino al 26/12/2026): nome, Forza, taglia.
+    function validBase1(b) {
+      return b.keys().hasOnly(['name', 'strength', 'size'])
+        && b.size() == 3
+        && nameAndSize(b)
+        && b.strength is int && b.strength >= 1 && b.strength <= 30;
+    }
+
+    // Schema 2: nome, taglia, i 6 punteggi (obbligatori) e la costruzione (facoltativa).
+    // [ch] = campi di "base" da controllare (tutti, o solo quelli cambiati). Stessi limiti di
+    // character_limits.dart e character_build_check.dart. Le liste si controllano solo nella
+    // lunghezza (le regole non sanno scorrerle): i codici dentro le liste li controlla l'app.
+    function validBase2(b, ch) {
+      return b.keys().hasOnly(['name', 'size', 'abilities', 'abilityMethod', 'species', 'background',
+                               'languages', 'classes', 'feats', 'spells', 'equipment', 'overrides', 'story'])
+        && b.keys().hasAll(['name', 'size', 'abilities'])
+        && (!ch.hasAny(['name', 'size']) || nameAndSize(b))
+        && (!('abilities' in ch) || validAbilities(b.abilities))
+        && (!('abilityMethod' in ch) || !('abilityMethod' in b) || b.abilityMethod in ['standard', 'pointBuy', 'rolled', 'manual'])
+        && (!('species' in ch) || !('species' in b) || validSpecies(b.species))
+        && (!('background' in ch) || !('background' in b) || validBackground(b.background))
+        && (!('languages' in ch) || !('languages' in b) || b.languages.size() <= 10)
+        && (!('classes' in ch) || !('classes' in b) || validClasses(b.classes))
+        && (!('feats' in ch) || !('feats' in b) || b.feats.size() <= 30)
+        && (!('spells' in ch) || !('spells' in b) || validSpells(b.spells))
+        && (!('equipment' in ch) || !('equipment' in b) || validEquipment(b.equipment))
+        && (!('overrides' in ch) || !('overrides' in b) || b.overrides.size() <= 40)
+        && (!('story' in ch) || !('story' in b) || validStory(b.story));
+    }
+
+    // Aspetto, carattere e storia (30/12/2026): solo testi scritti dal giocatore. Campi e limiti
+    // in storyLimits (character_story.dart). Per restare nelle 1000 espressioni:
+    // - i 14 campi ci sono sempre tutti ('' = non scritto): 14 in tutto e questi 14 letti sotto
+    //   (se ne manca uno è un errore) = nessun campo sconosciuto;
+    // - la lunghezza è UNICA per tutti i testi insieme (somma dei limiti: 15240 caratteri);
+    //   il limite di ogni campo lo controlla l'app;
+    // - '' + ... : sommare un valore che non è un testo è un errore, quindi viene rifiutato.
+    function validStory(s) {
+      return s.size() == 14
+        && s.alignment.matches('([LNC][GE]|LN|CN|N)?')
+        && ('' + s.age + s.height + s.weight + s.eyes + s.skin + s.hair + s.appearance + s.personality
+            + s.ideals + s.bonds + s.flaws + s.backstory + s.allies).size() <= 15240;
+    }
+
+    // Codice del compendio: testo di 1-10 caratteri.
+    function code(v) {
+      return v is string && v.size() <= 10;
+    }
+
+    // I 6 punteggi, interi da 1 a 30 (un solo controllo sui valori).
+    function validAbilities(a) {
+      return a.keys().hasOnly(['AST001', 'AST002', 'AST003', 'AST004', 'AST005', 'AST006'])
+        && a.size() == 6
+        && a.values().hasOnly([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+                               16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]);
+    }
+
+    function validSpecies(s) {
+      return s.keys().hasOnly(['id', 'option', 'spellAbility', 'skill'])
+        && code(s.id)
+        && (!('option' in s) || (s.option is string && s.option.size() <= 30))
+        && (!('spellAbility' in s) || code(s.spellAbility))
+        && (!('skill' in s) || code(s.skill));
+    }
+
+    // Aumenti del background (REG054): 2 o 3 caratteristiche, +1 o +2 ciascuna.
+    function validBackground(g) {
+      return g.keys().hasOnly(['id', 'increase', 'tool'])
+        && code(g.id)
+        && g.increase.keys().hasOnly(['AST001', 'AST002', 'AST003', 'AST004', 'AST005', 'AST006'])
+        && g.increase.size() >= 2 && g.increase.size() <= 3
+        && g.increase.values().hasOnly([1, 2])
+        && (!('tool' in g) || code(g.tool));
+    }
+
+    // Classi: una sola nella v1; livello 1-20, un numero di punti ferita per livello.
+    function validClasses(l) {
+      return l is list && l.size() <= 4 && (l.size() == 0 || validClass(l[0]));
+    }
+
+    function validClass(c) {
+      return c.keys().hasOnly(['id', 'level', 'subclass', 'skills', 'hp', 'choices'])
+        && code(c.id)
+        && c.level is int && c.level >= 1 && c.level <= 20
+        && (!('subclass' in c) || code(c.subclass))
+        && (!('skills' in c) || c.skills.size() <= 4)
+        && c.hp is list && c.hp.size() <= c.level
+        && (!('choices' in c) || (c.choices is map && c.choices.size() <= 40));
+    }
+
+    function validSpells(s) {
+      return s.keys().hasOnly(['cantrips', 'prepared', 'book', 'more', 'extra'])
+        && (!('cantrips' in s) || s.cantrips.size() <= 12)
+        && (!('prepared' in s) || s.prepared.size() <= 40)
+        && (!('book' in s) || s.book.size() <= 100);
+    }
+
+    function validEquipment(e) {
+      return e.keys().hasOnly(['class', 'background'])
+        && (!('class' in e) || e['class'] in ['a', 'b', 'c'])
+        && (!('background' in e) || e.background in ['a', 'b']);
+    }
+
+    // Stato di gioco (uguale negli schemi 1 e 2).
+    function validPlay(p) {
+      return p.keys().hasOnly(['countCoinWeight', 'purse', 'items', 'state', 'companions'])
+        && p.size() <= 5
+        && p.countCoinWeight is bool
+        && p.purse.keys().hasOnly(['MON001', 'MON002', 'MON003', 'MON004', 'MON005'])
+        && coinOk(p.purse, 'MON001') && coinOk(p.purse, 'MON002')
+        && coinOk(p.purse, 'MON003') && coinOk(p.purse, 'MON004')
+        && coinOk(p.purse, 'MON005')
+        && p.items is map && p.items.size() <= 300;
+    }
+
+    // Profilo giocatore: lo legge solo il proprietario.
+    match /players/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['username', 'usernameLower', 'email', 'createdAt'])
+        && request.resource.data.keys().hasAll(['username', 'usernameLower', 'email', 'createdAt'])
+        && validUsername(request.resource.data)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time
+        // il nome deve essere prenotato da questo utente nella stessa operazione
+        && getAfter(docPath('usernames', request.resource.data.usernameLower)).data.uid == uid;
+
+      // S13 - cambio username: cambiano SOLO username/usernameLower; il nuovo nome
+      // e' di questo utente dopo l'operazione; se cambia la chiave minuscola, il
+      // vecchio nome viene liberato nella stessa operazione (uno per utente).
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['username', 'usernameLower'])
+        && validUsername(request.resource.data)
+        && getAfter(docPath('usernames', request.resource.data.usernameLower)).data.uid == uid
+        && (request.resource.data.usernameLower == resource.data.usernameLower
+            || !existsAfter(docPath('usernames', resource.data.usernameLower)));
+
+      // V2 (03/12/2026, DA PUBBLICARE solo con ok) - biografia del profilo:
+      // cambia SOLO "bio", testo di massimo 150 caratteri (come l'app).
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bio'])
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 150;
+
+      // V2 - email del profilo allineata dopo un cambio email (Account):
+      // cambia SOLO "email" e deve essere quella vera dell'accesso.
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['email'])
+        && request.resource.data.email == request.auth.token.email;
+
+      // V2 - impostazioni salvate sull'account (un solo documento "preferences"):
+      // le legge e scrive solo il proprietario; al massimo 40 voci.
+      match /settings/{docId} {
+        allow read, delete: if signedIn() && request.auth.uid == uid;
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && docId == 'preferences'
+          && request.resource.data.keys().size() <= 40;
+      }
+
+      // F5.2 (22/12/2026, DA PUBBLICARE solo con ok) - personaggi del giocatore.
+      // Solo il proprietario legge, crea, modifica e cancella i suoi personaggi.
+      // Il massimo di 20 personaggi lo controlla l'app (le regole non sanno contare).
+      match /characters/{charId} {
+        allow read, delete: if signedIn() && request.auth.uid == uid;
+        allow create: if signedIn() && request.auth.uid == uid
+          && charId.size() <= 40
+          && validCharacter(request.resource.data)
+          && request.resource.data.createdAt == request.time;
+        // Schema 2 (26/12/2026): niente ritorno allo schema 1 (protegge dalle app vecchie).
+        allow update: if signedIn() && request.auth.uid == uid
+          && validCharacterChange(request.resource.data, resource.data);
+      }
+
+      // S13 - eliminazione dell'account: solo il proprietario, e il suo nome viene
+      // liberato nella stessa operazione (niente nomi "orfani").
+      allow delete: if signedIn() && request.auth.uid == uid
+        && !existsAfter(docPath('usernames', resource.data.usernameLower));
+    }
+
+    // Indice username: chi ha fatto l'accesso puo' controllare se un nome e' libero.
+    match /usernames/{name} {
+      allow read: if signedIn();
+
+      // Si prenota un nome libero e valido, sempre insieme al profilo che lo usa:
+      // - registrazione: prima il profilo non esiste;
+      // - cambio username (S13): il profilo esiste e passa da un altro nome a questo.
+      allow create: if signedIn()
+        && name.matches('^[a-z0-9_]{3,20}$')
+        && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && getAfter(docPath('players', request.auth.uid)).data.usernameLower == name
+        && (!exists(docPath('players', request.auth.uid))
+            || get(docPath('players', request.auth.uid)).data.usernameLower != name);
+
+      // S13 - si libera solo il proprio nome, e solo se il profilo non lo usa piu'
+      // (cambio username) o viene cancellato (eliminazione dell'account).
+      allow delete: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && (!existsAfter(docPath('players', request.auth.uid))
+            || getAfter(docPath('players', request.auth.uid)).data.usernameLower != name);
+
+      allow update: if false;
+    }
+
+    // LISTA DEL GRUPPO (Questionario 9, 08/12/2026 — DA PUBBLICARE solo con ok):
+    // chi c'è può scaricare il pacchetto privato del compendio (storage.rules).
+    // Ognuno legge SOLO il proprio documento (per sapere se è nel gruppo);
+    // nessuno scrive dall'app: aggiunte e rimozioni solo dal server (funzioni
+    // groupAdd/groupRemove, solo per il proprietario).
+    match /groupMembers/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // Tutto il resto: chiuso
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

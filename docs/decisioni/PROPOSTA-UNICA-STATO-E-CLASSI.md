@@ -72,6 +72,26 @@ Se la modifica di tutto insieme non ci sta, nell'ordine: controlli più leggeri 
 
 **Prove sull'emulatore prima di proporre la pubblicazione**: le tre misure; `state` al massimo da solo, con 300 oggetti e con tutta la base; quattro classi al 20º livello totale; rifiuto di campi sconosciuti, numeri fuori limite e altri utenti; personaggi senza campi nuovi nei due formati; tutte le prove di oggi ancora verdi.
 
+## Esito sull'emulatore (31/12/2026): regole scritte e provate, NON pubblicate
+Prove: **243 su 243** (di cui 61 nuove) e, con le regole di riserva, 207 su 207. Si rilanciano con `npm test`, `npm run riserva`, `npm run misura` in `test/firestore_rules`.
+
+Margine misurato (espressioni ancora libere su 1000, a passi di 4):
+
+| Salvataggio al massimo di tutto | Online oggi | Regole nuove | Riserva |
+|---|---|---|---|
+| Creazione | 48 | **140** | 68 |
+| Formato vecchio → nuovo, con la borsa | 24 | **108** | 44 |
+| Modifica di tutta la base (una classe) e della borsa | 16 | **56** | 40 |
+| Solo stato di gioco | non ammesso | **688** | 796 |
+| Stato e 300 oggetti | non ammesso | **596** | 796 |
+| Salita con quattro classi, incantesimi, talenti, punteggi e stato | non ammesso | **80** | 384 |
+| Tutta la base con quattro classi in una scrittura sola | non ammesso | **non passa** | 148 |
+
+- L'ultima riga non capita: l'app scrive solo i campi cambiati e una classe nuova arriva salendo di livello. Se un giorno servisse, si divide in due scritture.
+- Il margine è cresciuto perché tre controlli sono scritti più corti: monete, "campo cambiato e presente", codice/livello/sottoclasse in un controllo solo. Unica differenza: il codice della classe non può più essere vuoto né contenere "/".
+- **Una prova di prima è cambiata apposta**: la 103 rifiutava due classi in una modifica, ora le accetta. Alla creazione restano rifiutate (158e).
+- **Tornare indietro**: `test/firestore_rules/riserva.rules` = regole online oggi più il minimo per accettare i campi nuovi senza guardarci dentro.
+
 ## Costi
 I tocchi vicini su − e + si raggruppano in un solo salvataggio, come nella linguetta Storia. Stima, da verificare: poche centinaia di scritture per personaggio a serata.
 

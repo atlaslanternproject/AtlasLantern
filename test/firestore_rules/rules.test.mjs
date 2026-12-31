@@ -12,11 +12,15 @@ import {
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const rulesPath = fileURLToPath(new URL('../../firestore.rules', import.meta.url));
+// RULES=riserva.rules (npm run riserva): prova le regole di riserva, che accettano i campi nuovi senza
+// guardarci dentro; i rifiuti sul loro contenuto (LOOSE) quindi non valgono e si saltano.
+const rulesPath = process.env.RULES ?? fileURLToPath(new URL('../../firestore.rules', import.meta.url));
+const LOOSE = /^(147|148[abc]|150|151|157[bcd]|158[de]|159[bcd])\./;
 const emulator = { host: '127.0.0.1', port: 8085 };
 
 const results = [];
 async function check(name, expectOk, fn) {
+  if (process.env.RULES && !expectOk && LOOSE.test(name)) return;
   try {
     await (expectOk ? assertSucceeds(fn()) : assertFails(fn()));
     results.push(['OK ', name]);
@@ -41,6 +45,7 @@ const env = await initializeTestEnvironment({
   projectId: 'demo-atlas',
   firestore: { ...emulator, rules: readFileSync(rulesPath, 'utf8') },
 });
+await env.clearFirestore(); // si riparte sempre da vuoto
 const user = (uid) => env.authenticatedContext(uid, { email: `${uid}@test.it` }).firestore();
 const anon = env.unauthenticatedContext().firestore();
 
@@ -315,7 +320,7 @@ await check('99. S2 settimo campo nei punteggi rifiutato', false, () => updateDo
 await check('100. S2 campo sconosciuto in "base" rifiutato', false, () => updateDoc(pg2r('u1', 's2a'), { 'base.level': 20, updatedAt: serverTimestamp() }));
 await check('101. S2 livello 0 rifiutato', false, () => updateDoc(pg2r('u1', 's2a'), { 'base.classes': [{ id: 'CLS001', level: 0, hp: [] }], updatedAt: serverTimestamp() }));
 await check('102. S2 livello 21 rifiutato', false, () => updateDoc(pg2r('u1', 's2a'), { 'base.classes': [{ id: 'CLS001', level: 21, hp: [12] }], updatedAt: serverTimestamp() }));
-await check('103. S2 due classi rifiutate (v1)', false, () => updateDoc(pg2r('u1', 's2a'), {
+await check('103. S2 due classi accettate salendo di livello (dal 31/12/2026)', true, () => updateDoc(pg2r('u1', 's2a'), {
   'base.classes': [{ id: 'CLS001', level: 1, hp: [12] }, { id: 'CLS002', level: 1, hp: [8] }], updatedAt: serverTimestamp() }));
 await check('104. S2 passaggio 1 -> 2 (schema e base insieme, piu\' le monete cambiate)', true, async () => {
   await setDoc(pg2r('u1', 'old1'), newPg({ base: { strength: 17, size: 'small' }, play: { items: { abcdefghij: row }, purse: { MON004: 25 } } }));
@@ -447,6 +452,71 @@ await check('138. LV 20º livello con dono epico e aumenti della classe (massimi
 await check('139. LV più punti ferita che livelli', false, put('up1', { 'base.classes': [{ id: 'CLS012', level: 5, hp: Array(6).fill(5) }] }));
 await check('140. LV un altro utente non fa salire il mio personaggio', false,
   () => updateDoc(pc('u2', 'u1', 'up1'), { 'base.classes': warlock(5), updatedAt: serverTimestamp() }));
+// --- Stato di gioco, incantesimi per classe, più classi, compagni (31/12/2026, un cambio solo:
+// docs/decisioni/PROPOSTA-UNICA-STATO-E-CLASSI.md). Stessi limiti di character_limits.dart.
+const state = (over = {}) => ({ damage: 0, temp: 0, slots: {}, hitDice: {}, uses: {}, inspiration: false, conditions: [], exhaustion: 0,
+  concentration: '', deathOk: 0, deathFail: 0, ...over });
+const many = (n, k, v) => Object.fromEntries(Array.from({ length: n }, (_, i) => [k + i, v]));
+const fullState = () => state({ damage: 999, temp: 999, slots: many(10, 's', 4), hitDice: many(4, 'CLS00', 5), uses: many(60, 'feature', 3), inspiration: true,
+  conditions: Array(20).fill('CND001'), exhaustion: 6, concentration: 'SPL0000001', deathOk: 3, deathFail: 3 });
+await setDoc(pg2r('u1', 'g1'), pg2());
+await check('141. SG prima volta: stato intero su un personaggio schema 2', true, put('g1', { 'play.state': state({ damage: 7, slots: { 1: 1, pact: 2 }, hitDice: { CLS012: 1 }, conditions: ['CND002'], concentration: 'SPL088' }) }));
+await check('142. SG un campo solo: danni come differenza', true, put('g1', { 'play.state.damage': increment(5) }));
+await check('143. SG due dispositivi: danni sotto zero accettati', true, put('g1', { 'play.state.damage': increment(-20) }));
+await check('144. SG slot speso, usi e Dadi Vita', true, put('g1', { 'play.state.slots.1': increment(1), 'play.state.uses.rage': 2, 'play.state.hitDice.CLS007': 1 }));
+await check('145. SG tutto al massimo', true, put('g1', { 'play.state': fullState() }));
+await check('146. SG riposo lungo: tolgo lo stato', true, put('g1', { 'play.state': deleteField() }));
+for (const [name, over] of Object.entries({ 'campo sconosciuto in più': { secret: 1 }, 'danni 1000': { damage: 1000 }, 'danni -1000': { damage: -1000 }, 'danni con la virgola': { damage: 1.5 },
+  'danni testo': { damage: '5' }, 'temporanei negativi': { temp: -1 }, 'temporanei 1000': { temp: 1000 }, '11 tipi di slot': { slots: many(11, 's', 1) }, 'slot elenco': { slots: [1] },
+  '5 classi di Dadi Vita': { hitDice: many(5, 'c', 1) }, '61 usi': { uses: many(61, 'u', 1) }, 'ispirazione numero': { inspiration: 1 }, '21 condizioni': { conditions: Array(21).fill('CND001') },
+  'condizioni testo': { conditions: 'CND001' }, 'indebolimento 7': { exhaustion: 7 }, 'indebolimento -1': { exhaustion: -1 }, 'concentrazione lunga': { concentration: 'x'.repeat(11) },
+  'concentrazione numero': { concentration: 1 }, '4 successi': { deathOk: 4 }, '4 fallimenti': { deathFail: 4 }, 'fallimenti -1': { deathFail: -1 } })) {
+  await check(`147. SG rifiutato: ${name}`, false, put('g1', { 'play.state': state(over) }));
+}
+await check('148a. SG manca un campo', false, () => { const { temp, ...less } = state(); return put('g1', { 'play.state': less })(); });
+await check('148b. SG campo sconosciuto al posto di uno vero', false, () => { const { temp, ...less } = state(); return put('g1', { 'play.state': { ...less, tmp: 0 } })(); });
+await check('148c. SG un campo solo senza lo stato', false, put('g1', { 'play.state.damage': 3 }));
+await check('149. SG campo sconosciuto in play', false, put('g1', { 'play.other': 1 }));
+await check('150. SG non si creano personaggi con lo stato', false, () => setDoc(pg2r('u1', 'g2'), { ...pg2(), play: { ...pg2().play, state: state() } }));
+await check('151. SG schema 1 non accetta lo stato', false, async () => { await setDoc(pg2r('u1', 'g3'), newPg()); return put('g3', { 'play.state': state() })(); });
+await check('152. SG un altro utente non scrive lo stato', false, () => updateDoc(pc('u2', 'u1', 'g1'), { 'play.state': state(), updatedAt: serverTimestamp() }));
+await check('153. SG un altro utente non legge lo stato', false, () => getDoc(pc('u2', 'u1', 'g1')));
+await check('154. SG app vecchia: cambia borsa e nome, lo stato resta', true, async () => {
+  await put('g1', { 'play.state': state({ damage: 9 }) })();
+  await put('g1', { 'base.name': 'Nuovo', 'play.items.abcdefghij': row, 'play.purse.MON003': increment(1) })();
+  const d = (await getDoc(pg2r('u1', 'g1'))).data();
+  if (d.play.state.damage !== 9) throw new Error('stato perso');
+});
+await check('155. SG borsa non valida rifiutata anche con lo stato', false, put('g1', { 'play.purse.MON003': 'x' }));
+await check('156. SG oggetto indossato', true, put('g1', { 'play.items.abcdefghij.worn': true }));
+await check('157a. CO dieci compagni', true, put('g1', { 'play.companions': many(10, 'c', { ref: 'CRE001' }) }));
+await check('157b. CO undici compagni', false, put('g1', { 'play.companions': many(11, 'c', { ref: 'CRE001' }) }));
+await check('157c. CO compagni come elenco', false, put('g1', { 'play.companions': ['CRE001'] }));
+await check('157d. CO compagni alla creazione', false, () => setDoc(pg2r('u1', 'g2'), { ...pg2(), play: { ...pg2().play, companions: {} } }));
+const cls = (n, level = 5) => Array.from({ length: n }, (_, i) => ({ id: 'CLS00' + (i + 1), level, hp: Array(level).fill(5) }));
+await check('158a. MC seconda classe salendo di livello', true, put('g1', { 'base.classes': cls(2) }));
+await check('158b. MC quattro classi', true, put('g1', { 'base.classes': cls(4) }));
+await check('158c. MC cinque classi', false, put('g1', { 'base.classes': cls(5) }));
+for (const i of [1, 2, 3]) await check(`158d. MC classe ${i + 1} non valida`, false, put('g1', { 'base.classes': cls(4).map((c, k) => (k === i ? { ...c, level: 21 } : c)) }));
+await check('158e. MC non si creano personaggi con due classi', false, () => setDoc(pg2r('u1', 'g2'), pg2({ base: { classes: cls(2) } })));
+await check('159a. MC incantesimi della seconda classe e doni', true, put('g1', { 'base.spells': { prepared: ['SPL001'], more: { CLS007: { cantrips: ['CAN001'], prepared: ['SPL002'], book: ['SPL002'] } }, extra: ['SPL003'] } }));
+await check('159b. MC quattro elenchi in più', false, put('g1', { 'base.spells': { more: many(4, 'CLS00', {}) } }));
+await check('159c. MC 41 doni', false, put('g1', { 'base.spells': { extra: Array(41).fill('SPL001') } }));
+await check('159d. MC doni come testo', false, put('g1', { 'base.spells': { extra: 'SPL001' } }));
+await check('159e. MC app vecchia: cambia i preparati, il resto resta', true, async () => {
+  await put('g1', { 'base.spells.prepared': ['SPL005'] })();
+  const d = (await getDoc(pg2r('u1', 'g1'))).data();
+  if (!d.base.spells.more.CLS007 || d.base.classes.length !== 4) throw new Error('perso');
+});
+// Limite di 1000 espressioni: tutto "base" (4 classi), borsa, stato e compagni nella stessa scrittura.
+const maxMulti = () => { const b = maxAll().base; const c = b.classes[0]; return { ...b, classes: [5, 5, 5, 5].map((level) => ({ ...c, level, hp: Array(level).fill(5) })),
+  spells: { ...b.spells, more: many(3, 'CLS00', { prepared: Array(25).fill('SPL001') }), extra: Array(40).fill('SPL001') } }; };
+await check('160. SG limite di Firestore: 300 oggetti, monete e stato insieme', true, () => updateDoc(pg2r('u1', 'max'), {
+  'play.items': rows(300), 'play.purse': { MON001: 2, MON002: 2, MON003: 3, MON004: 4, MON005: 5 }, 'play.state': fullState(), updatedAt: serverTimestamp() }));
+await check('161. MC limite di Firestore: salita con quattro classi, incantesimi, talenti, punteggi e stato', true, () => { const b = maxMulti(); return updateDoc(pg2r('u1', 's2a'), {
+  'base.classes': b.classes, 'base.spells': b.spells, 'base.feats': b.feats, 'base.abilities': b.abilities, 'play.state': fullState(), updatedAt: serverTimestamp() }); });
+// Cambiare in UNA scrittura ogni parte del personaggio, con quattro classi, supera il limite: l'app non
+// lo fa mai (scrive solo i campi cambiati). Se un giorno servisse, va diviso in due scritture.
 await env.cleanup();
 
 // --- Risultato ---
