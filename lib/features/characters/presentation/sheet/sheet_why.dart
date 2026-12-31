@@ -2,20 +2,29 @@
 // codici della creazione (ability, entry, base, proficiency, heavyArmor) più quelli della scheda.
 // Il pop-up è why_popup.dart. Se manca il nome di un passaggio: è qui e in sheetWhyStep.
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../rules/rules.dart';
 import '../../domain/character.dart';
 import '../../domain/character_scores.dart';
 import '../../domain/sheet/sheet_build.dart';
 import '../../../creation/domain/creation_catalog.dart';
+import '../../domain/state/state_effects.dart';
 import '../why/why_popup.dart';
+import 'overview/check_roll.dart';
 
 class SheetWhy {
-  SheetWhy.of(this.context, this.character, this.catalog);
+  SheetWhy.of(this.context, this.character, this.catalog, {this.ref, this.effects = const StateEffects.none()});
 
   final BuildContext context;
   final Character character;
   final CreationCatalog catalog;
+
+  /// Serve per "Tira"; null = solo spiegazione.
+  final WidgetRef? ref;
+
+  /// Condizioni e Indebolimento, contati nel tiro.
+  final StateEffects effects;
 
   String _entry(String id) => catalog.byId[id]?.displayName(Localizations.localeOf(context).languageCode) ?? id;
 
@@ -44,10 +53,12 @@ class SheetWhy {
     };
   }
 
+  /// [roll] = che prova è: compare "Tira", con [rollBonus] se il bonus non è il numero spiegato.
   /// [show] scrive un numero (di base con il segno, tranne il primo se [plainFirst]).
-  Future<void> open(String id, {required String name, required Explained<int> value, required String note, bool plainFirst = false, String Function(int)? show}) {
+  Future<void> open(String id, {required String name, required Explained<int> value, required String note, bool plainFirst = false, String Function(int)? show, (D20TestKind, Ast)? roll, int? rollBonus}) async {
     String text(int v, bool plain) => show?.call(v) ?? (plain ? '$v' : signed(v));
-    return showWhyPopup(
+    final r = ref;
+    final go = await showWhyPopup(
       context,
       key: Key('sheet-why-$id'),
       name: name,
@@ -55,6 +66,8 @@ class SheetWhy {
       formula: show == null && value.steps.length > 1 ? formula(value) : null,
       rows: [for (final (i, s) in value.steps.indexed) (label(s), text(s.value, plainFirst && i == 0))],
       note: note,
+      canRoll: roll != null && r != null,
     );
+    if (go && context.mounted) await rollCheck(context, r!, name: name, bonus: rollBonus ?? value.value, kind: roll!.$1, ability: roll.$2, effects: effects);
   }
 }

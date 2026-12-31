@@ -111,52 +111,54 @@ class ItemUseActions extends ConsumerWidget {
     );
   }
 
-  // Applica l'uso e mostra cosa è successo, con "Annulla".
-  Future<void> _used(BuildContext context, WidgetRef ref, Character Function(Character) use, String name) async {
-    final l10n = context.l10n;
-    // Contesto che resta anche se il pop-up della riga si chiude (riga sparita all'ultimo pezzo).
-    final root = Navigator.of(context, rootNavigator: true).context;
-    final actions = ref.read(characterActionsProvider); // letto ora: dopo il widget può non esserci più
-    final play = ref.read(gameStateProvider), row0 = character.play.items[itemId];
-    final potion = !play || row0 == null ? null : statsOf(row0, ref.read(catalogLookupProvider))?.healingDice;
-    var healed = 0;
-    if (potion != null) {
-      final d = AttackDamage.of(potion, 0, null);
-      final rolled = await rollTotal(context, ref, d.count, d.sides);
-      if (rolled == null || !root.mounted) return;
-      healed = d.total(rolled);
-    }
-    final before = ref.read(characterListProvider).value?.byId(character.id) ?? character;
-    final after = applyCharacterChange(ref, before, (c) => healed == 0 ? use(c) : heal(use(c), sheetState(c, ref.read(sheetCatalogProvider)), healed));
-    if (after == null) return;
-    final row = after.play.items[itemId];
-    final lookup = ref.read(catalogLookupProvider);
-    final max = row == null ? null : statsOf(row, lookup)?.maxCharges;
-    final used = before.play.items[itemId];
-    final dice = used == null ? null : statsOf(used, lookup)?.healingDice;
-    final lines = [
-      if (row == null) l10n.itemUsedLast
-      else if (max != null && row.quantity == before.play.items[itemId]!.quantity)
-        l10n.itemUsedCharge(chargesOf(row, lookup)!, max)
-      else
-        l10n.itemUsedConsume(row.quantity),
-      if (healed > 0) l10n.playPotion(before.base.name, healed) else if (dice != null) l10n.itemHealing(dice),
-    ];
-    final undo = await showAtlasPopup<bool>(
-      root,
-      (popupContext) => AtlasPopup(
-        icon: Icons.check_circle_outline,
-        title: l10n.itemUsedTitle(name),
-        message: lines.join('\n\n'),
-        actions: [
-          TextButton(
-              key: const Key('item-undo'), onPressed: () => Navigator.pop(popupContext, true), child: Text(l10n.itemUndo)),
-          AtlasPopupButton(text: l10n.commonUnderstood, onPressed: () => Navigator.pop(popupContext, false)),
-        ],
-      ),
-    );
-    if (undo != true) return;
-    final complete = actions.undo(before, after);
-    if (root.mounted) await showAtlasMessage(root, complete ? l10n.itemUndone : l10n.characterUndoPartial);
+  Future<void> _used(BuildContext context, WidgetRef ref, Character Function(Character) use, String name) => useItemNow(context, ref, character, itemId, use, name);
+}
+
+/// Applica l'uso e mostra cosa è successo, con "Annulla": dal pop-up della riga e da "Usa" sulla riga.
+Future<void> useItemNow(BuildContext context, WidgetRef ref, Character character, String itemId, Character Function(Character) use, String name) async {
+  final l10n = context.l10n;
+  // Contesto che resta anche se il pop-up della riga si chiude (riga sparita all'ultimo pezzo).
+  final root = Navigator.of(context, rootNavigator: true).context;
+  final actions = ref.read(characterActionsProvider); // letto ora: dopo il widget può non esserci più
+  final play = ref.read(gameStateProvider), row0 = character.play.items[itemId];
+  final potion = !play || row0 == null ? null : statsOf(row0, ref.read(catalogLookupProvider))?.healingDice;
+  var healed = 0;
+  if (potion != null) {
+    final d = AttackDamage.of(potion, 0, null);
+    final rolled = await rollTotal(context, ref, d.count, d.sides);
+    if (rolled == null || !root.mounted) return;
+    healed = d.total(rolled);
   }
+  final before = ref.read(characterListProvider).value?.byId(character.id) ?? character;
+  final after = applyCharacterChange(ref, before, (c) => healed == 0 ? use(c) : heal(use(c), sheetState(c, ref.read(sheetCatalogProvider)), healed));
+  if (after == null) return;
+  final row = after.play.items[itemId];
+  final lookup = ref.read(catalogLookupProvider);
+  final max = row == null ? null : statsOf(row, lookup)?.maxCharges;
+  final used = before.play.items[itemId];
+  final dice = used == null ? null : statsOf(used, lookup)?.healingDice;
+  final lines = [
+    if (row == null) l10n.itemUsedLast
+    else if (max != null && row.quantity == before.play.items[itemId]!.quantity)
+      l10n.itemUsedCharge(chargesOf(row, lookup)!, max)
+    else
+      l10n.itemUsedConsume(row.quantity),
+    if (healed > 0) l10n.playPotion(before.base.name, healed) else if (dice != null) l10n.itemHealing(dice),
+  ];
+  final undo = await showAtlasPopup<bool>(
+    root,
+    (popupContext) => AtlasPopup(
+      icon: Icons.check_circle_outline,
+      title: l10n.itemUsedTitle(name),
+      message: lines.join('\n\n'),
+      actions: [
+        TextButton(
+            key: const Key('item-undo'), onPressed: () => Navigator.pop(popupContext, true), child: Text(l10n.itemUndo)),
+        AtlasPopupButton(text: l10n.commonUnderstood, onPressed: () => Navigator.pop(popupContext, false)),
+      ],
+    ),
+  );
+  if (undo != true) return;
+  final complete = actions.undo(before, after);
+  if (root.mounted) await showAtlasMessage(root, complete ? l10n.itemUndone : l10n.characterUndoPartial);
 }

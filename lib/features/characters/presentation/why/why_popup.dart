@@ -11,7 +11,8 @@ import '../../../../core/widgets/feedback/atlas_popup.dart';
 import '../../../../core/widgets/tables/atlas_table.dart';
 
 /// [name] = "Classe Armatura", [shown] = "14"; [formula] null = non si mostra.
-Future<void> showWhyPopup(
+/// Vero = premuto "Tira" ([canRoll], solo per i numeri che si sommano a un d20).
+Future<bool> showWhyPopup(
   BuildContext context, {
   Key? key,
   required String name,
@@ -19,10 +20,11 @@ Future<void> showWhyPopup(
   String? formula,
   required List<(String, String)> rows,
   required String note,
-}) {
+  bool canRoll = false,
+}) async {
   final l10n = context.l10n;
   final p = context.atlas;
-  return showAtlasPopup<void>(
+  return await showAtlasPopup<bool>(
     context,
     (c) => AtlasPopup(
       key: key,
@@ -35,7 +37,13 @@ Future<void> showWhyPopup(
         const SizedBox(height: AtlasSpacing.sm),
         Text(note, style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
       ]),
-      actions: [AtlasPopupButton(text: l10n.commonUnderstood, onPressed: () => Navigator.pop(c))],
+      actions: [
+        if (canRoll) TextButton(key: const Key('why-close'), onPressed: () => Navigator.pop(c), child: Text(l10n.commonUnderstood)),
+        if (canRoll)
+          AtlasPopupButton(key: const Key('why-roll'), text: l10n.monsterRoll, onPressed: () => Navigator.pop(c, true))
+        else
+          AtlasPopupButton(text: l10n.commonUnderstood, onPressed: () => Navigator.pop(c)),
+      ],
     ),
-  );
+  ) ?? false;
 }

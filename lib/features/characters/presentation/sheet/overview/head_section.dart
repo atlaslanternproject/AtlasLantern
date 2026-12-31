@@ -15,6 +15,7 @@ import '../../../domain/character.dart';
 import '../../../providers/character_providers.dart';
 import '../../../providers/portrait_providers.dart';
 import '../../portrait/portrait_editor.dart';
+import '../sheet_frame.dart';
 import '../sheet_segments.dart';
 
 class HeadSection extends ConsumerWidget {
@@ -44,7 +45,7 @@ class HeadSection extends ConsumerWidget {
     if (!ref.watch(portraitsEnabledProvider)) return plain;
     final portrait = ref.watch(characterPortraitProvider(character.id));
     final cls = ref.watch(catalogLookupProvider)(character.base.build.classes.firstOrNull?.id ?? '');
-    final frame = AtlasZoomableImage(image: portrait, label: context.l10n.profilePhoto, child: CreationOrnateFrame(cls: cls, portrait: portrait));
+    final frame = AtlasZoomableImage(image: portrait, label: context.l10n.profilePhoto, child: CreationOrnateFrame(cls: cls, portrait: portrait, width: SheetFrame.isWide(context) ? AtlasLayout.sheetFrameLarge : AtlasLayout.creationFramePhone));
     return LayoutBuilder(builder: (context, c) {
       // Con il testo molto grande su un telefono stretto il ritratto sta sopra.
       final stacked = AtlasLayout.isCramped(c.maxWidth, MediaQuery.textScalerOf(context).scale(1)) && MediaQuery.textScalerOf(context).scale(1) > 1;

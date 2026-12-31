@@ -152,12 +152,16 @@ class AtlasLayout {
   // --- Scheda del personaggio (disegni 04_taverna, 30/12/2026) ---
 
   /// Colonna di sinistra, sempre in vista (solo computer), e riquadri a destra degli incantesimi.
-  static const double sheetSideWidth = 380;
+  static const double sheetSideWidth = 404;
   static const double sheetInnerSideWidth = 240;
 
-  /// Larghezza del contenuto della scheda: sul computer come la Biblioteca, altrimenti come gli elenchi.
+  /// Larghezza massima della scheda sul computer (disegni: 1176) e cornice del ritratto accanto ai numeri.
+  static const double sheetMaxWidth = 1176;
+  static const double sheetFrameLarge = 160;
+
+  /// Larghezza del contenuto della scheda: sul computer fino a [sheetMaxWidth], altrimenti come gli elenchi.
   static double sheetContentWidth(double available, {required double screenWidth}) =>
       formFactor(screenWidth) == AtlasFormFactor.computer
-          ? searchContentWidth(available, screenWidth: screenWidth)
+          ? math.max(0, math.min(available - 2 * pageMargin(screenWidth), sheetMaxWidth))
           : available - 2 * sideInset(available, listMaxWidth(screenWidth), screenWidth: screenWidth);
 }

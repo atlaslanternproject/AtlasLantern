@@ -1081,3 +1081,10 @@ Controllato prima che cosa c'era già: Biblioteca, classi, scheda della classe (
 3. **Non contati negli attacchi** (lo dice la pagina): suppliche come Deflagrazione agonizzante, altri talenti, padronanze, oggetti magici, vantaggio dato dal tavolo.
 4. **Trucchetti con tiro salvezza** nell'elenco degli attacchi: sì, con la CD. Gli incantesimi che costano uno slot arrivano con "Lancia".
 5. **Paladino e Ranger** cambiano un preparato alla volta (SRD). L'app lo deduce dal tipo di incantatore: per una classe privata dello stesso tipo la frase può non essere esatta.
+
+## 76. Stato di gioco, suppliche e talenti, Taverna (31/12/2026, v0.133.0) — DA CONFERMARE
+1. **Supplica per un solo trucchetto o una sola arma** (es. Deflagrazione agonizzante): la scegli in Battaglia; finché manca, l'app lo ricorda e non aggiunge niente. La scelta si salva nel personaggio, con le regole di oggi.
+2. **Tocco su un'abilità**: apre "Perché questo numero?" con "Tira" dentro. Il disegno prevede tocco = tira e tocco lungo = perché: un tocco solo è più facile da scoprire, soprattutto sul computer.
+3. **Taverna senza stato di gioco**: solo i PF massimi, senza barra. Con le regole nuove arrivano i PF attuali e la barra.
+4. **Tiri con lo stato di gioco** (spento sul sito): condizioni e Indebolimento cambiano da soli il tiro e la pagina dice perché. L'app non conosce le eccezioni del tavolo.
+5. **Sottoclassi private**: i privilegi con usi non hanno il contatore, perché il pacchetto non dice quanti sono.

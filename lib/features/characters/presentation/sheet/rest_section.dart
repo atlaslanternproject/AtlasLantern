@@ -76,7 +76,7 @@ class RestSection extends ConsumerWidget {
             : _rest(context, ref, event));
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       SheetTileRow(min: _buttonMin, children: [
-        button('short', Icons.hourglass_bottom, l10n.restShort, RechargeEvent.shortRest),
+        button('short', Icons.coffee_outlined, l10n.restShort, RechargeEvent.shortRest),
         button('long', Icons.bedtime_outlined, l10n.restLong, RechargeEvent.longRest),
       ]),
       const SizedBox(height: AtlasSpacing.sm),

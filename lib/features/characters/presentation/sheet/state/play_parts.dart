@@ -48,6 +48,7 @@ class PlayParts {
       label: wide ? l10n.playInspiration : l10n.playInspirationShort,
       spoken: l10n.playInspirationSpoken(on ? 'yes' : 'no'),
       gold: on,
+      inline: wide,
       onTap: editable ? () => playChange(ref, character.id, l10n.playInspiration, (c, _) => setInspiration(c, !c.play.state.inspiration)) : null,
     );
   }

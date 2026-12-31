@@ -5,6 +5,7 @@
 //   private mancano per un momento e si perderebbero le scelte.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../compendium/providers/compendium_providers.dart';
+import '../../../compendium/providers/spell_action_providers.dart';
 import '../../auth/providers/access_provider.dart';
 import '../domain/creation_catalog.dart';
 import '../domain/creation_draft.dart';
@@ -12,7 +13,12 @@ import '../domain/creation_prune.dart';
 import '../domain/creation_view.dart';
 import 'creation_draft_provider.dart';
 
-final creationCatalogProvider = Provider<CreationCatalog>((ref) => CreationCatalog(ref.watch(visibleCompendiumProvider).value ?? const []));
+/// Voci visibili più i dati di tiro degli incantesimi (31/12/2026): senza, non si saprebbe quali
+/// trucchetti fanno danni e le suppliche che ne chiedono uno non comparirebbero.
+final creationCatalogProvider = Provider<CreationCatalog>((ref) => CreationCatalog([
+      ...?ref.watch(visibleCompendiumProvider).value,
+      for (final a in ref.watch(spellActionsProvider).values) a.entry,
+    ]));
 
 final creationReadyProvider = Provider<bool>((ref) {
   final entries = ref.watch(visibleCompendiumProvider);

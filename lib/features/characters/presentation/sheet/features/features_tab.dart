@@ -79,15 +79,7 @@ class FeaturesTab extends ConsumerWidget {
     ];
     if (others.isNotEmpty) classes.add(_titled(context, l10n.playOtherUses, others));
     final origin = [if (rows.isNotEmpty) _titled(context, l10n.sheetSpeciesAndFeats, rows)];
-    if (!SheetFrame.isWide(context) || origin.isEmpty || classes.isEmpty) return _column([...notes, ...classes, ...origin], gap: AtlasSpacing.sm);
-    return _column([
-      ...notes,
-      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Expanded(child: _column(classes, gap: AtlasSpacing.md)),
-        const SizedBox(width: AtlasSpacing.md),
-        Expanded(child: _column(origin, gap: AtlasSpacing.md)),
-      ]),
-    ], gap: AtlasSpacing.md);
+    return _column([...notes, ...classes, ...origin], gap: SheetFrame.isWide(context) ? AtlasSpacing.md : AtlasSpacing.sm);
   }
 
   Widget _column(List<Widget> children, {double gap = AtlasSpacing.sm}) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

@@ -148,7 +148,7 @@ void main() {
     await pumpSheet(t, _hero('CLS005', scores: {Ast.str: 16}, items: {'great00000': 'weapon.greatsword'}), size: const Size(390, 3000));
     expect(_k('attacks'), findsNothing);
     await _tap(t, 'sheet-mode-battle');
-    expect(find.text('+5 per colpire'), findsWidgets);
+    expect(find.textContaining('+5'), findsWidgets);
     expect(t.getSize(_k('attack-roll-great00000')).height, greaterThanOrEqualTo(48));
     await _tap(t, 'attack-roll-great00000');
     for (final n in ['12', '7']) {

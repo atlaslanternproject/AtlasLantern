@@ -12,6 +12,7 @@ import '../../../../../core/dice/dice_mode.dart';
 import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_layout.dart';
 import '../../../../../core/theme/atlas_palette.dart';
+import '../../../../../core/theme/atlas_radius.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/theme/atlas_typography.dart';
 import '../../../../../core/widgets/feedback/atlas_error_box.dart';
@@ -25,15 +26,19 @@ import '../../../domain/state/state_effects.dart';
 import '../../../providers/game_state_provider.dart';
 import '../../../providers/sheet_providers.dart';
 import '../sheet_card.dart';
+import '../sheet_frame.dart';
 import 'attack_words.dart';
+import 'binding_rows.dart';
 
 const double _iconSize = 36;
+const double _iconBox = 64;
 
 class AttacksSection extends ConsumerWidget {
-  const AttacksSection({super.key, required this.character, required this.feet});
+  const AttacksSection({super.key, required this.character, required this.feet, required this.editable});
 
   final Character character;
   final String Function(int feet) feet;
+  final bool editable;
 
   Future<void> _roll(BuildContext context, WidgetRef ref, AttackWords words, SheetAttack a, StateEffects fx) async {
     final l10n = context.l10n;
@@ -59,7 +64,7 @@ class AttacksSection extends ConsumerWidget {
       times: a.times,
       // Vantaggio e svantaggio insieme si annullano (REG008).
       mode: a.hit == null || good == bad ? RollMode.normal : (good ? RollMode.advantage : RollMode.disadvantage),
-      notes: [if (a.dc != null) words.hit(a), for (final t in a.trouble) l10n.attackTrouble(t.name), if (a.hit != null) ..._state(l10n, fx)],
+      notes: [if (a.dc != null) words.hit(a), for (final t in a.trouble) l10n.attackTrouble(t.name), ...words.extraNotes(a), if (a.hit != null) ..._state(l10n, fx)],
     );
   }
 
@@ -85,11 +90,27 @@ class AttacksSection extends ConsumerWidget {
     final manual = ref.watch(settingsControllerProvider) == DiceMode.manual;
     final untrained = attacks.any((a) => a.trouble.contains(AttackTrouble.untrainedArmor));
 
+    final wide = SheetFrame.isWide(context);
+
+    Widget icon(SheetAttack a) => a.entry == null ? Icon(Icons.back_hand_outlined, size: _iconSize, color: p.primary) : EntryIcon(entry: a.entry!, size: _iconSize);
+    // Computer: icona nel suo riquadro scuro.
+    Widget framed(Widget child) => Container(
+          width: _iconBox,
+          height: _iconBox,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: p.backgroundSecondary, border: Border.all(color: p.border), borderRadius: BorderRadius.circular(AtlasRadius.md)),
+          child: child,
+        );
+
     Widget row(SheetAttack a) {
       final text = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(words.name(a), style: AtlasText.body.copyWith(color: p.textPrimary, fontWeight: FontWeight.bold, height: 1.2)),
-        Text(words.hit(a), style: AtlasText.body.copyWith(color: p.textPrimary, height: 1.2)),
-        Text(words.detail(a), style: muted),
+        if (wide) ...[
+          Text(words.hit(a), style: AtlasText.body.copyWith(color: p.textPrimary, height: 1.2)),
+          Text(words.detail(a), style: muted),
+        ] else
+          Text(words.short(a), style: muted),
+        if (words.extraNames(a) case final names when names.isNotEmpty) Text(names, style: muted.copyWith(color: p.gold)),
         if (a.wielded) Text(l10n.itemWorn('weapon'), style: muted.copyWith(color: p.gold)),
         for (final t in a.trouble) Text(l10n.attackTrouble(t.name), style: muted.copyWith(color: p.warning)),
       ]);
@@ -99,7 +120,7 @@ class AttacksSection extends ConsumerWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget),
           child: Row(children: [
-            a.entry == null ? Icon(Icons.back_hand_outlined, size: _iconSize, color: p.primary) : EntryIcon(entry: a.entry!, size: _iconSize),
+            wide ? framed(icon(a)) : icon(a),
             const SizedBox(width: AtlasSpacing.sm2),
             Expanded(child: text),
           ]),
@@ -117,8 +138,9 @@ class AttacksSection extends ConsumerWidget {
           label: Text(l10n.monsterRoll),
         ),
       );
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: AtlasSpacing.xs),
+      return Container(
+        padding: wide ? const EdgeInsets.all(AtlasSpacing.sm2) : const EdgeInsets.symmetric(vertical: AtlasSpacing.xs),
+        decoration: wide ? BoxDecoration(border: Border.all(color: p.border), borderRadius: BorderRadius.circular(AtlasRadius.md)) : null,
         child: LayoutBuilder(
           builder: (context, c) => AtlasLayout.isCramped(c.maxWidth, MediaQuery.textScalerOf(context).scale(1))
               ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [info, const SizedBox(height: AtlasSpacing.xs), roll])
@@ -129,14 +151,39 @@ class AttacksSection extends ConsumerWidget {
 
     return SheetCard(
       key: const Key('attacks'),
-      title: l10n.attackTitle,
+      title: wide ? l10n.attackTitle : null,
+      icon: const Icon(Icons.gavel),
+      trailing: wide ? _DiceChip(text: l10n.attackDiceChip(manual ? 'manual' : 'auto')) : null,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        for (final (i, a) in attacks.indexed) ...[if (i > 0) Divider(height: 1, color: p.border), row(a)],
+        for (final (i, a) in attacks.indexed) ...[if (i > 0) wide ? const SizedBox(height: AtlasSpacing.sm) : Divider(height: 1, color: p.border), row(a)],
         const SizedBox(height: AtlasSpacing.sm),
+        if (editable) BindingRows(character: character, catalog: catalog),
         for (final t in _state(l10n, fx)) Text(t, style: muted.copyWith(color: p.warning)),
         if (untrained) Text(l10n.attackNoSpells, key: const Key('attack-no-spells'), style: muted.copyWith(color: p.warning)),
-        Text(l10n.attackDiceMode(manual ? 'manual' : 'auto'), style: muted),
+        if (!wide) Text(l10n.attackDiceMode(manual ? 'manual' : 'auto'), style: muted),
         Text(l10n.attackNote, style: muted),
+      ]),
+    );
+  }
+}
+
+/// Chi tira i dadi (Torre > Gameplay), in alto a destra sul computer.
+class _DiceChip extends StatelessWidget {
+  const _DiceChip({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.atlas;
+    return Container(
+      key: const Key('attack-dice-mode'),
+      padding: const EdgeInsets.symmetric(horizontal: AtlasSpacing.sm2, vertical: AtlasSpacing.xs),
+      decoration: BoxDecoration(border: Border.all(color: p.border), borderRadius: BorderRadius.circular(AtlasRadius.lg)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(Icons.casino_outlined, size: 18, color: p.textPrimary),
+        const SizedBox(width: AtlasSpacing.xs),
+        Text(text, style: AtlasText.subtitle.copyWith(color: p.textPrimary, height: 1.2)),
       ]),
     );
   }

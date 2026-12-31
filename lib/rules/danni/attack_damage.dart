@@ -4,7 +4,7 @@
 import 'dmg.dart';
 
 class AttackDamage {
-  const AttackDamage({this.count = 0, this.sides = 0, this.modifier = 0, this.type});
+  const AttackDamage({this.count = 0, this.sides = 0, this.modifier = 0, this.type, this.dieMinimum = 1});
 
   /// Da "2d6", da "2d4+2" (il +2 si somma a [modifier]) oppure da un numero fisso ("1").
   factory AttackDamage.of(String dice, int modifier, Dmg? type) {
@@ -19,6 +19,11 @@ class AttackDamage {
 
   /// null = il tipo si sceglie quando si attacca.
   final Dmg? type;
+
+  /// Il valore più basso che un dado può contare (Combattere con armi possenti: 1 e 2 valgono 3).
+  final int dieMinimum;
+  AttackDamage atLeast(int minimum) => AttackDamage(count: count, sides: sides, modifier: modifier, type: type, dieMinimum: minimum);
+  int die(int roll) => roll < dieMinimum ? dieMinimum : roll;
 
   /// Dadi da tirare: il doppio con un colpo critico (REG017).
   int diceToRoll({bool critical = false}) => critical ? count * 2 : count;

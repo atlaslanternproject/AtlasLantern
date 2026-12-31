@@ -2553,3 +2553,26 @@ Prove da fare (dopo la pubblicazione, che aspetta l'ok):
 5. Magia > Cambia i preparati: superane il massimo, leggi l'avviso, poi annulla.
 6. Biblioteca > un mostro > Tira: funziona come prima.
 7. Carica di nuovo un ritratto: le linee sono più pulite.
+
+**v0.132.0 pubblicata il 31/12/2026 (ok di Yato delle 00:41Z per le versioni del sito nella notte): solo il sito** (commit `3039762`). Ricontrollati tutti i 1925 file online: identici alla copia locale.
+
+## Stato di gioco (spento), suppliche e talenti negli attacchi, scheda e Taverna come nei disegni (31/12/2026, ramo `tappa-sali-di-livello`, v0.133.0)
+Valutazione:
+- Esiste già? Regole di riposi, morte, condizioni, concentrazione e slot sì (`lib/rules/`) → **riusate**; "Perché questo numero?", tiri, "Annulla" → **riusati**. Mancavano i dati salvati e le pagine.
+- Nuovi: `domain/state/`, `presentation/sheet/state/`, `presentation/rest/`, `battle_traits.dart`, `binding_rows.dart`, `check_roll.dart`, `presentation/tavern/`.
+- Tocca: scheda, Borsa, Taverna, salita di livello. Test: `test/characters/state/`, `battle_traits_test.dart`, `check_roll_test.dart` e le prove vecchie della scheda.
+
+Fatto:
+- **Stato di gioco**: PF attuali e temporanei, slot, usi, Dadi Vita, condizioni, concentrazione, tiri contro la morte, riposi con Annulla. **Spento sul sito** (`FeatureFlags.gameStatePublished = false`): si accende solo dopo la pubblicazione delle regole Firestore, che aspetta l'ok di Yato.
+- **Suppliche e talenti SRD** negli attacchi, con la scelta del trucchetto o dell'arma.
+- **Correzione**: il catalogo della salita di livello non leggeva i dati di tiro dei trucchetti, quindi alcune suppliche non comparivano (già online dalla v0.130.0).
+- **Disegni**: confronto completo in `docs/DIFFERENZE-MOCKUP.md`.
+
+Prove da fare:
+1. Taverna: ritratto, classe e PF di ogni personaggio; "Nuovo" accanto al titolo.
+2. Scheda > tocca un tiro salvezza > "Tira".
+3. Scheda > Vedi tutte le abilità, da telefono e da computer.
+4. Battaglia con un Warlock: scegli il trucchetto della supplica e controlla i danni.
+5. Borsa: CA e danni a destra, "Usa" su una pozione, poi Annulla.
+6. Sali di livello con un Warlock: Deflagrazione agonizzante compare tra le suppliche.
+7. Apri e salva un personaggio che avevi già.

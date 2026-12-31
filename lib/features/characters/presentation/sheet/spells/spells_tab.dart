@@ -75,15 +75,26 @@ class _SpellsTabState extends ConsumerState<SpellsTab> {
     final filter = SpellOriginFilter(
         spells: spells, labels: labels, selected: only, onChanged: (o) => setState(() => _only = o), trailing: wide ? null : meaning);
     final prepare = widget.editable ? prepareView(base, catalog) : null;
-    final change = prepare == null
+    // "Cambia" sta a destra del titolo Preparati (disegno); senza quella riga resta un pulsante.
+    void openPrepare() => showPrepareSpells(context, ref, widget.character, prepare!);
+    final titled = prepare != null && spells.of(SpellState.prepared).isNotEmpty && (!spells.hasBook || _view == _View.prepared) && only == null;
+    final change = prepare == null || titled
         ? null
         : OutlinedButton.icon(
             key: const Key('prepare-open'),
             style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(AtlasLayout.minTouchTarget)),
-            onPressed: () => showPrepareSpells(context, ref, widget.character, prepare),
+            onPressed: openPrepare,
             icon: const Icon(Icons.checklist),
             label: Text(l10n.prepareOpen),
           );
+    final changeLink = titled
+        ? Semantics(
+            label: l10n.prepareOpen,
+            button: true,
+            excludeSemantics: true,
+            child: TextButton(key: const Key('prepare-open'), onPressed: openPrepare, child: Text(l10n.prepareChange)),
+          )
+        : null;
     final numbers = [
       if (ref.watch(gameStateProvider) && slots.isNotEmpty)
         PlaySlotsCard(characterId: widget.character.id, slots: sheetState(widget.character, catalog).slots, editable: widget.editable)
@@ -91,7 +102,7 @@ class _SpellsTabState extends ConsumerState<SpellsTab> {
         for (final s in slots) SpellSlotsCard(slots: s, labels: labels),
       if (castings.isNotEmpty) SpellCastingTiles(castings: castings, labels: labels, why: SheetWhy.of(context, widget.character, catalog)),
     ];
-    final list = _lists(labels, spells, only, wide);
+    final list = _lists(labels, spells, only, wide, changeLink);
     final segments = !spells.hasBook
         ? null
         : SheetSegments(
@@ -132,20 +143,23 @@ class _SpellsTabState extends ConsumerState<SpellsTab> {
         for (final (i, w) in children.indexed) ...[if (i > 0) const SizedBox(height: AtlasSpacing.sm), w],
       ]);
 
-  List<Widget> _lists(SpellLabels labels, SheetSpells spells, SpellOrigin? only, bool wide) {
+  List<Widget> _lists(SpellLabels labels, SheetSpells spells, SpellOrigin? only, bool wide, Widget? change) {
     final l10n = labels.l10n;
     List<SheetSpell> pick(Iterable<SheetSpell> l) => labels.sorted(l.where((s) => only == null || s.sources.any((x) => x.origin == only)));
     List<Widget> rows(List<SheetSpell> l) => [for (final s in l) SpellRow(spell: s, group: l, labels: labels, characterId: widget.character.id)];
-    Widget title(String text, int n) => Padding(
+    Widget title(String text, int n, [Widget? end]) => Padding(
           padding: const EdgeInsets.only(top: AtlasSpacing.sm),
-          child: Semantics(header: true, child: Text('$text ($n)', style: AtlasText.optionTitle.copyWith(color: labels.p.textPrimary))),
+          child: Row(children: [
+            Expanded(child: Semantics(header: true, child: Text('$text ($n)', style: AtlasText.optionTitle.copyWith(color: labels.p.textPrimary)))),
+            ?end,
+          ]),
         );
     // Un gruppo vuoto non si mostra; [fold] = riga chiusa sul telefono.
     List<Widget> group(SpellState s, {required bool fold}) {
       final l = pick(spells.of(s));
       if (l.isEmpty) return const [];
       final name = l10n.sheetSpellGroup(s.name);
-      if (wide || !fold) return [title(name, l.length), ...rows(l)];
+      if (wide || !fold) return [title(name, l.length, s == SpellState.prepared ? change : null), ...rows(l)];
       return [
         AtlasFoldRow(
           key: Key('spell-group-${s.name}'),

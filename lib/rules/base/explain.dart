@@ -36,6 +36,9 @@ class Explained<T> {
 String signed(int value) =>
     value == 0 ? '0' : value > 0 ? '+$value' : '−${value.abs()}';
 
+/// Come [signed], ma con "+0": per i modificatori scritti da soli (disegni della scheda).
+String signedPlus(int value) => value == 0 ? '+0' : signed(value);
+
 /// Formula leggibile, uguale in tutte le lingue: "14 + 5 − 2 = 17".
 /// Il primo passaggio è il dado; gli zeri non si mostrano.
 String formula(Explained<int> e) {

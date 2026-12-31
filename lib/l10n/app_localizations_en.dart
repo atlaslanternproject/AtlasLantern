@@ -2848,6 +2848,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get characterSaveDiscard => 'Let it go';
 
   @override
+  String get characterNewShort => 'New';
+
+  @override
   String get characterNew => 'New character';
 
   @override
@@ -2864,7 +2867,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get characterEmptyTitle => 'The Tavern is still empty';
 
   @override
-  String get characterEmptyBody => 'Create your first character: I\'ll take you step by step, or you can pick a ready one.';
+  String get characterEmptyBody => 'The fire is lit: only your first hero is missing.';
 
   @override
   String characterSummary(int strength, String size) {
@@ -7492,7 +7495,93 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attackNoSpells => 'You can\'t cast spells while wearing armor without training.';
 
   @override
-  String get attackNote => 'Level, abilities, proficiencies and the Archery feat are counted. Invocations, other feats, masteries and magic items aren\'t yet: add them yourself.';
+  String attackExtra(String code, String push, int n) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'agonizingBlast': '+$n to each damage roll, already counted',
+        'eldritchSpear': 'longer range, already counted',
+        'repellingBlast': 'if you hit a Large or smaller creature you can push it $push',
+        'pactOfTheBlade': 'you can deal Necrotic, Psychic or Radiant damage instead of the weapon\'s type',
+        'eldritchSmite': 'once per turn when you hit, you can expend a pact slot to deal ${n}d8 Force damage and knock a Huge or smaller target Prone',
+        'lifedrinker': 'once per turn when you hit, an extra 1d6 Necrotic, Psychic or Radiant damage, and you can expend a Hit Die to heal',
+        'damageDieMinimum': 'with two hands, a 1 or 2 on a damage die counts as 3. With real dice count it yourself',
+        'lightExtraAttackModifier': 'the extra attack with a Light weapon keeps the +$n to damage',
+        'lightNoModifier': 'On the extra attack with a Light weapon don\'t add the +$n to damage',
+        'rollWeaponDamageTwice': 'once per turn when you hit, roll the weapon\'s damage dice twice and use either result',
+        'punchAndGrab': 'once per turn when you hit with the Attack action, you can deal damage and grapple',
+        'overwhelmingStrike': 'you ignore Resistance to Bludgeoning, Piercing and Slashing damage. On a natural 20 you can deal $n extra damage',
+        'peerlessAim': 'when you miss you can hit instead, once until the start of your next turn',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attackPerAction(int n) {
+    return '$n attacks per action';
+  }
+
+  @override
+  String attackBinding(String name, String target) {
+    return '$name: $target';
+  }
+
+  @override
+  String get attackBindMissing => 'choose';
+
+  @override
+  String get attackBindNone => 'None of these';
+
+  @override
+  String attackBindAsk(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'weapon': 'Which weapon is bound to the pact? It uses Charisma when higher.',
+        'other': 'Which cantrip is it bound to?',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attackDcShort(int dc, String ability) {
+    return 'DC $dc $ability';
+  }
+
+  @override
+  String attackDiceChip(String mode) {
+    String _temp0 = intl.Intl.selectLogic(
+      mode,
+      {
+        'manual': 'Real dice',
+        'other': 'In-app dice',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetProficiencyWide => 'Proficiency';
+
+  @override
+  String get prepareChange => 'Change';
+
+  @override
+  String get checkAutoFail => 'With the active conditions this saving throw fails automatically.';
+
+  @override
+  String get checkDmDecides => 'The DM decides whether it is enough.';
+
+  @override
+  String inventoryHealing(String dice) {
+    return 'Restores $dice HP';
+  }
+
+  @override
+  String get attackNote => 'Level, abilities, proficiencies, and the Library\'s invocations and feats are counted. Masteries and magic items aren\'t yet: add them yourself.';
 
   @override
   String get attackNone => 'Attacks need a class that is in the Library.';
@@ -7639,13 +7728,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ91 => 'What is in Battle?';
 
   @override
-  String get faqA91 => 'In the Sheet tab tap \"Battle\": you\'ll find the weapons on you, damaging cantrips and the Unarmed Strike, with the bonus or DC already worked out. \"Roll\" uses the dice chosen in Tower > Gameplay, real or in-app, and doesn\'t remove anyone\'s Hit Points: you read the result at the table. Invocations, other feats, masteries and magic items aren\'t counted yet.';
+  String get faqA91 => 'In the Sheet tab tap \"Battle\": you\'ll find the weapons on you, damaging cantrips and the Unarmed Strike, with the bonus or DC already worked out. \"Roll\" uses the dice chosen in Tower > Gameplay, real or in-app, and doesn\'t remove anyone\'s Hit Points: you read the result at the table. Invocations and Library feats that change your attacks are counted; masteries and magic items aren\'t yet.';
+
+  @override
+  String get faqQ93 => 'How do I roll a skill or a saving throw?';
+
+  @override
+  String get faqA93 => 'In the Sheet tab tap its name: you see where the number comes from and, below, \"Roll\". It also works for abilities and Initiative. The app uses the dice chosen in Tower > Gameplay and shows the total: the DM decides whether it is enough.';
 
   @override
   String get faqQ92 => 'When can I change my prepared spells?';
 
   @override
-  String get faqA92 => 'Whenever you like, from Magic > \"Change prepared spells\". The app reminds you of your class rule (after a Long Rest or when you level up) and how many you can have, but never blocks you: the DM decides. After saving you can undo.';
+  String get faqA92 => 'Whenever you like, from Magic > \"Change\", next to \"Prepared\". The app reminds you of your class rule (after a Long Rest or when you level up) and how many you can have, but never blocks you: the DM decides. After saving you can undo.';
 
   @override
   String playUndo(String label) {
@@ -8001,16 +8096,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String playUseDetail(int left, int max, String short) {
-    String _temp0 = intl.Intl.selectLogic(
+  String playUseDetail(int max, String short) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max uses',
+      one: '1 use',
+    );
+    String _temp1 = intl.Intl.selectLogic(
       short,
       {
-        'all': 'They return on a Short or Long Rest.',
-        'one': 'One returns on a Short Rest, all on a Long Rest.',
-        'other': 'They return on a Long Rest.',
+        'all': 'back with a Short or Long Rest',
+        'one': 'one back with a Short Rest, all with a Long Rest',
+        'other': 'back with a Long Rest',
       },
     );
-    return '$left of $max uses. $_temp0';
+    return '$_temp0, $_temp1';
   }
 
   @override

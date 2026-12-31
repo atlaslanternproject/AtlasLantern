@@ -222,18 +222,24 @@
    "file": "condizioni/reg014_condizioni_tiri_d20",
    "used": true,
    "usedNames": [
+    "D20ConditionEffect",
     "d20Effect"
    ]
   },
   "REG015": {
    "file": "condizioni/reg015_velocita_condizioni",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "speedWithConditions"
+   ]
   },
   "REG016": {
    "file": "condizioni/reg016_indebolimento",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "exhaustionD20Penalty",
+    "exhaustionIsDeath"
+   ]
   },
   "REG017": {
    "file": "danni/reg017_dadi_danno",
@@ -244,8 +250,11 @@
   },
   "REG018": {
    "file": "danni/reg018_resistenze",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "DamageDefenses",
+    "applyDefenses"
+   ]
   },
   "REG038": {
    "file": "equipaggiamento/reg038_prova_strumento",
@@ -354,7 +363,9 @@
    "usedNames": [
     "finesseProperty",
     "heavyProperty",
-    "isWeaponProficient"
+    "isWeaponProficient",
+    "lightProperty",
+    "twoHandedProperty"
    ]
   },
   "REG056": {
@@ -373,8 +384,10 @@
   },
   "REG058": {
    "file": "incantesimi/reg058_concentrazione",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "concentrationDc"
+   ]
   },
   "REG059": {
    "file": "incantesimi/reg059_trucchetti",
@@ -609,13 +622,18 @@
   },
   "REG019": {
    "file": "punti_ferita/reg019_punti_ferita",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "HitPoints"
+   ]
   },
   "REG020": {
    "file": "punti_ferita/reg020_tiri_contro_morte",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "DeathSaves",
+    "DeathState"
+   ]
   },
   "REG065": {
    "file": "punti_ferita/reg065_punti_ferita_livello",
@@ -628,8 +646,10 @@
   },
   "REG021": {
    "file": "riposo/reg021_riposo_breve",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "hitDieHealing"
+   ]
   },
   "REG022": {
    "file": "riposo/reg022_riposo_lungo",
@@ -686,8 +706,11 @@
   },
   "REG062": {
    "file": "specie/reg062_usi_tratti",
-   "used": false,
-   "usedNames": []
+   "used": true,
+   "usedNames": [
+    "speciesMaxUses",
+    "speciesSpellAtWill"
+   ]
   },
   "REG063": {
    "file": "specie/reg063_soffio",

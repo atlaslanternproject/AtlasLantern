@@ -18,6 +18,7 @@ import '../../../domain/state/state_actions.dart';
 import '../../../providers/sheet_providers.dart';
 import '../overview/checks_section.dart' show sheetButton;
 import '../sheet_card.dart';
+import '../sheet_frame.dart';
 import 'concentration.dart';
 import 'condition_popup.dart';
 import 'count_popup.dart';
@@ -84,6 +85,20 @@ class ConditionsCard extends ConsumerWidget {
               child: Text(l10n.playEnd),
             )),
     ];
+    final add = !(editable && canAdd)
+        ? null
+        : sheetButton(context, key: const Key('play-condition-add'), text: l10n.playConditionAdd, icon: const Icon(Icons.add), onPressed: () async {
+            final pick = await showConditionPopup(context, catalog, active: s.conditions, exhausted: s.exhaustion > 0);
+            if (pick == null) return;
+            if (pick.code == Condition.exhaustion.code) return exhaustion();
+            playChange(ref, id, conditionName(catalog, pick.code, lang), (c, _) => addCondition(c, pick.code, duration: pick.duration));
+          });
+    // Sul telefono, come nel disegno: un riquadro per riga, senza titolo.
+    if (!SheetFrame.isWide(context)) {
+      return Column(key: const Key('play-conditions'), crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        for (final (i, w) in [for (final r in rows) SheetCard(child: r), ?add].indexed) ...[if (i > 0) const SizedBox(height: AtlasSpacing.sm), w],
+      ]);
+    }
     return SheetCard(
       key: const Key('play-conditions'),
       title: l10n.playConditionsTitle,
@@ -91,15 +106,7 @@ class ConditionsCard extends ConsumerWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         for (final (i, w) in rows.indexed) ...[if (i > 0) const SizedBox(height: AtlasSpacing.sm), w],
         if (rows.isEmpty) Text(l10n.playConditionsNone, style: AtlasText.subtitle.copyWith(color: p.textSecondary)),
-        if (editable && canAdd) ...[
-          const SizedBox(height: AtlasSpacing.sm),
-          sheetButton(context, key: const Key('play-condition-add'), text: l10n.playConditionAdd, icon: const Icon(Icons.add), onPressed: () async {
-            final pick = await showConditionPopup(context, catalog, active: s.conditions, exhausted: s.exhaustion > 0);
-            if (pick == null) return;
-            if (pick.code == Condition.exhaustion.code) return exhaustion();
-            playChange(ref, id, conditionName(catalog, pick.code, lang), (c, _) => addCondition(c, pick.code, duration: pick.duration));
-          }),
-        ],
+        if (add != null) ...[const SizedBox(height: AtlasSpacing.sm), add],
       ]),
     );
   }

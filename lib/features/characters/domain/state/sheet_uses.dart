@@ -63,7 +63,10 @@ List<SheetUse> sheetUses(Character c, CreationCatalog catalog) {
   ShortRestUses short(Recharge r) => r == Recharge.shortRest ? ShortRestUses.all : ShortRestUses.none;
   final pick = base.build.species, species = pick == null ? null : catalog.speciesData(pick.id);
   if (species != null) {
+    // Lignaggio elfico e Retaggio immondo: "una volta ciascuno" vale per i loro incantesimi, contati sotto.
+    final perSpell = species.options.any((o) => o.spells.isNotEmpty);
     for (final t in speciesTraitsAt(species, level)) {
+      if (perSpell && t.code == species.choiceTrait) continue;
       if (speciesMaxUses(t.uses, level) case final n?) add(t.code, UseSource.trait, pick!.id, n, short(t.uses.recharge));
     }
     final option = species.options.where((o) => o.code == pick!.option).firstOrNull;

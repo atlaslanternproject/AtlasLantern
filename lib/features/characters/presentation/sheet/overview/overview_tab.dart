@@ -51,7 +51,7 @@ class OverviewSide extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (!ref.watch(sheetReadyProvider)) return const Center(child: AtlasLoader());
-    final why = SheetWhy.of(context, character, ref.watch(sheetCatalogProvider));
+    final why = SheetWhy.of(context, character, ref.watch(sheetCatalogProvider), ref: ref, effects: _effects(ref, character));
     final play = ref.watch(gameStateProvider) ? PlayParts(context, ref, character, editable: editable, wide: true) : null;
     final n = NumbersSection(context, character, why, feet: _feet(ref), effects: play?.effects ?? const StateEffects.none(), inspiration: play?.inspiration);
     return _column([
@@ -62,6 +62,10 @@ class OverviewSide extends ConsumerWidget {
     ]);
   }
 }
+
+/// Condizioni e Indebolimento, solo con lo stato di gioco acceso.
+StateEffects _effects(WidgetRef ref, Character c) =>
+    ref.watch(gameStateProvider) ? StateEffects(c.play.state, ref.watch(sheetCatalogProvider)) : const StateEffects.none();
 
 class OverviewTab extends ConsumerWidget {
   const OverviewTab({super.key, required this.character, required this.editable, required this.battle, required this.onBattle, required this.allChecks, required this.onAllChecks});
@@ -82,7 +86,7 @@ class OverviewTab extends ConsumerWidget {
     final l10n = context.l10n;
     final wide = SheetFrame.isWide(context);
     final catalog = ref.watch(sheetCatalogProvider);
-    final why = SheetWhy.of(context, character, catalog);
+    final why = SheetWhy.of(context, character, catalog, ref: ref, effects: _effects(ref, character));
     final feet = _feet(ref);
     final skills = sheetSkills(character.base, catalog);
     final checks = ChecksSection(context, why, skills);
@@ -100,7 +104,7 @@ class OverviewTab extends ConsumerWidget {
     final senses = SensesSection(character: character, why: why, passive: skills.passivePerception, feet: feet, wide: wide);
     final play = ref.watch(gameStateProvider) ? PlayParts(context, ref, character, editable: editable, wide: wide) : null;
     final fight = [
-      AttacksSection(character: character, feet: feet),
+      AttacksSection(character: character, feet: feet, editable: editable),
       if (play != null)
         ...play.battle
       else

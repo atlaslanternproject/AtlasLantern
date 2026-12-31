@@ -26,6 +26,7 @@ class StateEffects {
 
   /// Condizioni sul tiro per colpire. Spaventato conta sempre: se la fonte non si vede, decide il DM.
   D20ConditionEffect get attack => d20Effect(fx, D20TestKind.attack);
+  D20ConditionEffect check(Ast a) => d20Effect(fx, D20TestKind.check, ability: a);
   D20ConditionEffect save(Ast a) => d20Effect(fx, D20TestKind.save, ability: a);
 
   /// Non può agire.

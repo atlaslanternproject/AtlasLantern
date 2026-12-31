@@ -42,7 +42,8 @@ Future<void> rollAttack(
       lines.add(l10n.monsterRollHit('${r.result.naturalRoll} ${bonus < 0 ? '−' : '+'} ${bonus.abs()}', r.result.total));
       if (crit) lines.add(l10n.monsterRollCritical);
     }
-    final dice = [for (final d in damage) if (d.count > 0) (d.diceToRoll(critical: crit), d.sides)];
+    final rolled = [for (final d in damage) if (d.count > 0) d];
+    final dice = [for (final d in rolled) (d.diceToRoll(critical: crit), d.sides)];
     var sums = const <int>[];
     if (dice.isNotEmpty) {
       if (rollsWithRealDice(ref)) {
@@ -52,7 +53,7 @@ Future<void> rollAttack(
       } else {
         final service = ref.read(diceServiceProvider);
         sums = [
-          for (final (n, s) in dice) [for (var i = 0; i < n; i++) service.roll(_type(s)).naturalRoll].fold<int>(0, (x, y) => x + y),
+          for (final d in rolled) [for (var i = 0; i < d.diceToRoll(critical: crit); i++) d.die(service.roll(_type(d.sides)).naturalRoll)].fold<int>(0, (x, y) => x + y),
         ];
       }
     }

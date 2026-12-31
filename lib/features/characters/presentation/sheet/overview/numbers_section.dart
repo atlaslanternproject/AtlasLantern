@@ -14,6 +14,7 @@ import '../../../domain/sheet/sheet_casting.dart';
 import '../../../domain/sheet/sheet_numbers.dart';
 import '../../../domain/state/state_effects.dart';
 import '../../../domain/worn_items.dart';
+import '../sheet_colors.dart';
 import '../sheet_tile.dart';
 import '../sheet_why.dart';
 
@@ -50,7 +51,7 @@ class NumbersSection {
     final l10n = context.l10n;
     final speed = id == 'speed', sign = id == 'initiative';
     final now = speed && value != null ? effects.speed(value.value) : null, changed = now != null && now != value!.value;
-    final shown = value == null ? '—' : (speed ? feet(now!) : (sign ? signed(value.value) : '${value.value}'));
+    final shown = value == null ? '—' : (speed ? feet(now!) : (sign ? signedPlus(value.value) : '${value.value}'));
     return SheetTile(
       key: Key('sheet-number-$id'),
       value: shown,
@@ -63,7 +64,7 @@ class NumbersSection {
       onTap: value == null
           ? null
           : () => why.open(id,
-              name: l10n.creationNumberName(id), value: value, note: changed ? l10n.playSpeedNow(shown, feet(value.value)) : (id == 'ac' && _chosen ? l10n.sheetAcChosen : l10n.sheetNumberNote(id)), plainFirst: !sign, show: speed ? feet : null),
+              name: l10n.creationNumberName(id), value: value, note: changed ? l10n.playSpeedNow(shown, feet(value.value)) : (id == 'ac' && _chosen ? l10n.sheetAcChosen : l10n.sheetNumberNote(id)), plainFirst: !sign, show: speed ? feet : null, roll: sign ? (D20TestKind.check, Ast.dex) : null),
     );
   }
 
@@ -88,9 +89,11 @@ class NumbersSection {
     final competence = SheetTile(
       key: const Key('sheet-number-pb'),
       value: shown,
-      label: wide ? l10n.sheetProficiency : l10n.sheetProficiencyShort,
+      label: wide ? (inspiration == null ? l10n.sheetProficiency : l10n.sheetProficiencyWide) : l10n.sheetProficiencyShort,
       spoken: '${l10n.sheetProficiency}: $shown',
       gold: true,
+      inline: wide,
+      icon: wide ? const Icon(Icons.emoji_events_outlined) : null,
       onTap: pb == null
           ? null
           : () => why.open('pb', name: l10n.sheetProficiency, value: Explained(pb, [ExplainStep('levelBonus', pb, detail: '$level')]), note: l10n.sheetNumberNote('pb')),
@@ -110,7 +113,8 @@ class NumbersSection {
       children: [
         for (final a in Ast.values)
           () {
-            final mod = signed(abilityModifier(scores[a]!)), name = l10n.ruleAbilityName(a.code);
+            // Come nei disegni il modificatore è azzurro.
+            final mod = signedPlus(abilityModifier(scores[a]!)), blue = sheetReadable(context.atlas, context.atlas.primary), name = l10n.ruleAbilityName(a.code);
             return SheetTile(
               key: Key('sheet-ability-${a.code}'),
               value: wide ? '${scores[a]}' : mod,
@@ -118,6 +122,8 @@ class NumbersSection {
               label: l10n.ruleAbilityAbbr(a.code),
               spoken: '$name: ${scores[a]}, $mod',
               labelFirst: true,
+              valueColor: wide || primary.contains(a) ? null : blue,
+              smallColor: wide ? blue : null,
               gold: primary.contains(a),
               onTap: () => why.open(
                 'ability',
@@ -125,6 +131,8 @@ class NumbersSection {
                 value: abilityExplained(character.base, a),
                 plainFirst: true,
                 note: l10n.sheetAbilityNote(scores[a]!, mod),
+                roll: (D20TestKind.check, a),
+                rollBonus: abilityModifier(scores[a]!),
               ),
             );
           }(),

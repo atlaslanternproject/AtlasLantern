@@ -136,6 +136,7 @@ class _LevelUpPageState extends ConsumerState<LevelUpPage> {
           compactOnPhone: true,
           title: c == null ? l10n.levelUpOpen : l10n.levelUpTitle(c.base.name, (c.base.build.level + 1).clamp(1, maxLevelOfCharacter)),
           onBack: _back,
+          trailing: (_, _) => const SizedBox.shrink(), // così il titolo sta su una riga
           body: SaveIssueWatcher(child: body),
         ),
       ),

@@ -2848,6 +2848,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get characterSaveDiscard => 'Lascia stare';
 
   @override
+  String get characterNewShort => 'Nuovo';
+
+  @override
   String get characterNew => 'Nuovo personaggio';
 
   @override
@@ -2864,7 +2867,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get characterEmptyTitle => 'La Taverna è ancora vuota';
 
   @override
-  String get characterEmptyBody => 'Crea il tuo primo personaggio: ti accompagno passo per passo, oppure ne scegli uno già pronto.';
+  String get characterEmptyBody => 'Il camino è acceso, manca solo il tuo primo eroe.';
 
   @override
   String characterSummary(int strength, String size) {
@@ -6764,7 +6767,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sheetChecksBack => 'Torna alla scheda';
 
   @override
-  String get sheetChecksHint => 'La spunta indica la competenza, due spunte la Maestria. Tocca una riga per sapere da dove viene il numero.';
+  String get sheetChecksHint => 'La spunta indica la competenza, due spunte la Maestria. Tocca una riga per sapere da dove viene il numero e per tirare.';
 
   @override
   String get sheetSkillNote => 'Si somma al d20 quando fai una prova con questa abilità.';
@@ -7502,7 +7505,93 @@ class AppLocalizationsIt extends AppLocalizations {
   String get attackNoSpells => 'Con un\'armatura senza addestramento non puoi lanciare incantesimi.';
 
   @override
-  String get attackNote => 'Contano livello, caratteristiche, competenze e il talento Tiro. Non contano ancora suppliche, altri talenti, padronanze e oggetti magici: aggiungili tu.';
+  String attackExtra(String code, String push, int n) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'agonizingBlast': '+$n a ogni tiro di danno, già contato',
+        'eldritchSpear': 'gittata più lunga, già contata',
+        'repellingBlast': 'se colpisci una creatura Grande o più piccola puoi spingerla di $push',
+        'pactOfTheBlade': 'puoi fare danni necrotici, psichici o radiosi al posto del tipo dell\'arma',
+        'eldritchSmite': 'una volta per turno, se colpisci, puoi spendere uno slot del patto per ${n}d8 danni da forza e buttare a terra un bersaglio Enorme o più piccolo',
+        'lifedrinker': 'una volta per turno, se colpisci, 1d6 danni necrotici, psichici o radiosi in più, e puoi spendere un Dado Vita per curarti',
+        'damageDieMinimum': 'a due mani 1 e 2 sul dado di danno valgono 3. Con i dadi veri contali tu',
+        'lightExtraAttackModifier': 'nell\'attacco extra con un\'arma leggera il +$n ai danni resta',
+        'lightNoModifier': 'Nell\'attacco extra con un\'arma leggera non sommare il +$n ai danni',
+        'rollWeaponDamageTwice': 'una volta per turno, se colpisci, tira due volte i dadi di danno dell\'arma e tieni il risultato che vuoi',
+        'punchAndGrab': 'una volta per turno, se colpisci con l\'azione Attacco, puoi fare danni e afferrare',
+        'overwhelmingStrike': 'ignori la resistenza ai danni contundenti, perforanti e taglienti. Con un 20 naturale puoi fare $n danni in più',
+        'peerlessAim': 'se manchi puoi colpire lo stesso, una volta fino all\'inizio del tuo prossimo turno',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attackPerAction(int n) {
+    return '$n attacchi per azione';
+  }
+
+  @override
+  String attackBinding(String name, String target) {
+    return '$name: $target';
+  }
+
+  @override
+  String get attackBindMissing => 'scegli';
+
+  @override
+  String get attackBindNone => 'Nessuno di questi';
+
+  @override
+  String attackBindAsk(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'weapon': 'Quale arma è legata al patto? Usa il Carisma se è più alto.',
+        'other': 'A quale trucchetto è legata?',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attackDcShort(int dc, String ability) {
+    return 'CD $dc $ability';
+  }
+
+  @override
+  String attackDiceChip(String mode) {
+    String _temp0 = intl.Intl.selectLogic(
+      mode,
+      {
+        'manual': 'Dadi veri',
+        'other': 'Dadi automatici',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetProficiencyWide => 'Competenza';
+
+  @override
+  String get prepareChange => 'Cambia';
+
+  @override
+  String get checkAutoFail => 'Con le condizioni attive questo tiro salvezza fallisce da solo.';
+
+  @override
+  String get checkDmDecides => 'Se basta lo decide il DM.';
+
+  @override
+  String inventoryHealing(String dice) {
+    return 'Recupera $dice PF';
+  }
+
+  @override
+  String get attackNote => 'Contano livello, caratteristiche, competenze, suppliche e talenti della Biblioteca. Non contano ancora padronanze e oggetti magici: aggiungili tu.';
 
   @override
   String get attackNone => 'Per vedere gli attacchi serve una classe che sia nella Biblioteca.';
@@ -7649,13 +7738,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqQ91 => 'Che cosa trovo in Battaglia?';
 
   @override
-  String get faqA91 => 'Nella linguetta Scheda tocca \"Battaglia\": ci sono le armi che hai addosso, i trucchetti che fanno danni e il colpo senz\'armi, con il bonus o la CD già calcolati. \"Tira\" usa i dadi scelti in Torre > Gameplay, veri o dell\'app, e non toglie punti ferita a nessuno: il risultato lo leggi al tavolo. Suppliche, altri talenti, padronanze e oggetti magici per ora non sono contati.';
+  String get faqA91 => 'Nella linguetta Scheda tocca \"Battaglia\": ci sono le armi che hai addosso, i trucchetti che fanno danni e il colpo senz\'armi, con il bonus o la CD già calcolati. \"Tira\" usa i dadi scelti in Torre > Gameplay, veri o dell\'app, e non toglie punti ferita a nessuno: il risultato lo leggi al tavolo. Sono contati anche le suppliche e i talenti della Biblioteca che cambiano gli attacchi; padronanze e oggetti magici per ora no.';
+
+  @override
+  String get faqQ93 => 'Come tiro un\'abilità o un tiro salvezza?';
+
+  @override
+  String get faqA93 => 'Nella linguetta Scheda tocca il nome: vedi da dove viene il numero e, sotto, \"Tira\". Funziona anche per le caratteristiche e l\'Iniziativa. L\'app usa i dadi scelti in Torre > Gameplay e mostra il totale: se basta lo decide il DM.';
 
   @override
   String get faqQ92 => 'Quando posso cambiare gli incantesimi preparati?';
 
   @override
-  String get faqA92 => 'Quando vuoi, da Magia > \"Cambia i preparati\". L\'app ti ricorda la regola della tua classe (dopo un riposo lungo o salendo di livello) e quanti ne puoi avere, ma non ti blocca: decide il DM. Dopo il salvataggio puoi annullare.';
+  String get faqA92 => 'Quando vuoi, da Magia > \"Cambia\", accanto a \"Preparati\". L\'app ti ricorda la regola della tua classe (dopo un riposo lungo o salendo di livello) e quanti ne puoi avere, ma non ti blocca: decide il DM. Dopo il salvataggio puoi annullare.';
 
   @override
   String playUndo(String label) {
@@ -8023,16 +8118,34 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String playUseDetail(int left, int max, String short) {
-    String _temp0 = intl.Intl.selectLogic(
+  String playUseDetail(int max, String short) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max usi',
+      one: '1 uso',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'tornano',
+      one: 'torna',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'tornano',
+      one: 'torna',
+    );
+    String _temp3 = intl.Intl.selectLogic(
       short,
       {
-        'all': 'Tornano con un riposo breve o lungo.',
-        'one': 'Uno torna con un riposo breve, tutti con uno lungo.',
-        'other': 'Tornano con un riposo lungo.',
+        'all': '$_temp1 con un riposo breve o lungo',
+        'one': 'uno torna con un riposo breve, tutti con uno lungo',
+        'other': '$_temp2 con un riposo lungo',
       },
     );
-    return '$left di $max usi. $_temp0';
+    return '$_temp0, $_temp3';
   }
 
   @override

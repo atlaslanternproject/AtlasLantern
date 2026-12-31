@@ -4949,6 +4949,12 @@ abstract class AppLocalizations {
   /// **'Let it go'**
   String get characterSaveDiscard;
 
+  /// No description provided for @characterNewShort.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get characterNewShort;
+
   /// No description provided for @characterNew.
   ///
   /// In en, this message translates to:
@@ -4976,7 +4982,7 @@ abstract class AppLocalizations {
   /// No description provided for @characterEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Create your first character: I\'ll take you step by step, or you can pick a ready one.'**
+  /// **'The fire is lit: only your first hero is missing.'**
   String get characterEmptyBody;
 
   /// No description provided for @characterSummary.
@@ -10691,10 +10697,88 @@ abstract class AppLocalizations {
   /// **'You can\'t cast spells while wearing armor without training.'**
   String get attackNoSpells;
 
+  /// No description provided for @attackExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, agonizingBlast{+{n} to each damage roll, already counted} eldritchSpear{longer range, already counted} repellingBlast{if you hit a Large or smaller creature you can push it {push}} pactOfTheBlade{you can deal Necrotic, Psychic or Radiant damage instead of the weapon\'s type} eldritchSmite{once per turn when you hit, you can expend a pact slot to deal {n}d8 Force damage and knock a Huge or smaller target Prone} lifedrinker{once per turn when you hit, an extra 1d6 Necrotic, Psychic or Radiant damage, and you can expend a Hit Die to heal} damageDieMinimum{with two hands, a 1 or 2 on a damage die counts as 3. With real dice count it yourself} lightExtraAttackModifier{the extra attack with a Light weapon keeps the +{n} to damage} lightNoModifier{On the extra attack with a Light weapon don\'t add the +{n} to damage} rollWeaponDamageTwice{once per turn when you hit, roll the weapon\'s damage dice twice and use either result} punchAndGrab{once per turn when you hit with the Attack action, you can deal damage and grapple} overwhelmingStrike{you ignore Resistance to Bludgeoning, Piercing and Slashing damage. On a natural 20 you can deal {n} extra damage} peerlessAim{when you miss you can hit instead, once until the start of your next turn} other{}}'**
+  String attackExtra(String code, String push, int n);
+
+  /// No description provided for @attackPerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} attacks per action'**
+  String attackPerAction(int n);
+
+  /// No description provided for @attackBinding.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {target}'**
+  String attackBinding(String name, String target);
+
+  /// No description provided for @attackBindMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'choose'**
+  String get attackBindMissing;
+
+  /// No description provided for @attackBindNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None of these'**
+  String get attackBindNone;
+
+  /// No description provided for @attackBindAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, weapon{Which weapon is bound to the pact? It uses Charisma when higher.} other{Which cantrip is it bound to?}}'**
+  String attackBindAsk(String kind);
+
+  /// No description provided for @attackDcShort.
+  ///
+  /// In en, this message translates to:
+  /// **'DC {dc} {ability}'**
+  String attackDcShort(int dc, String ability);
+
+  /// No description provided for @attackDiceChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{mode, select, manual{Real dice} other{In-app dice}}'**
+  String attackDiceChip(String mode);
+
+  /// No description provided for @sheetProficiencyWide.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficiency'**
+  String get sheetProficiencyWide;
+
+  /// No description provided for @prepareChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get prepareChange;
+
+  /// No description provided for @checkAutoFail.
+  ///
+  /// In en, this message translates to:
+  /// **'With the active conditions this saving throw fails automatically.'**
+  String get checkAutoFail;
+
+  /// No description provided for @checkDmDecides.
+  ///
+  /// In en, this message translates to:
+  /// **'The DM decides whether it is enough.'**
+  String get checkDmDecides;
+
+  /// No description provided for @inventoryHealing.
+  ///
+  /// In en, this message translates to:
+  /// **'Restores {dice} HP'**
+  String inventoryHealing(String dice);
+
   /// No description provided for @attackNote.
   ///
   /// In en, this message translates to:
-  /// **'Level, abilities, proficiencies and the Archery feat are counted. Invocations, other feats, masteries and magic items aren\'t yet: add them yourself.'**
+  /// **'Level, abilities, proficiencies, and the Library\'s invocations and feats are counted. Masteries and magic items aren\'t yet: add them yourself.'**
   String get attackNote;
 
   /// No description provided for @attackNone.
@@ -10838,8 +10922,20 @@ abstract class AppLocalizations {
   /// No description provided for @faqA91.
   ///
   /// In en, this message translates to:
-  /// **'In the Sheet tab tap \"Battle\": you\'ll find the weapons on you, damaging cantrips and the Unarmed Strike, with the bonus or DC already worked out. \"Roll\" uses the dice chosen in Tower > Gameplay, real or in-app, and doesn\'t remove anyone\'s Hit Points: you read the result at the table. Invocations, other feats, masteries and magic items aren\'t counted yet.'**
+  /// **'In the Sheet tab tap \"Battle\": you\'ll find the weapons on you, damaging cantrips and the Unarmed Strike, with the bonus or DC already worked out. \"Roll\" uses the dice chosen in Tower > Gameplay, real or in-app, and doesn\'t remove anyone\'s Hit Points: you read the result at the table. Invocations and Library feats that change your attacks are counted; masteries and magic items aren\'t yet.'**
   String get faqA91;
+
+  /// No description provided for @faqQ93.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I roll a skill or a saving throw?'**
+  String get faqQ93;
+
+  /// No description provided for @faqA93.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Sheet tab tap its name: you see where the number comes from and, below, \"Roll\". It also works for abilities and Initiative. The app uses the dice chosen in Tower > Gameplay and shows the total: the DM decides whether it is enough.'**
+  String get faqA93;
 
   /// No description provided for @faqQ92.
   ///
@@ -10850,7 +10946,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA92.
   ///
   /// In en, this message translates to:
-  /// **'Whenever you like, from Magic > \"Change prepared spells\". The app reminds you of your class rule (after a Long Rest or when you level up) and how many you can have, but never blocks you: the DM decides. After saving you can undo.'**
+  /// **'Whenever you like, from Magic > \"Change\", next to \"Prepared\". The app reminds you of your class rule (after a Long Rest or when you level up) and how many you can have, but never blocks you: the DM decides. After saving you can undo.'**
   String get faqA92;
 
   /// No description provided for @playUndo.
@@ -11294,8 +11390,8 @@ abstract class AppLocalizations {
   /// No description provided for @playUseDetail.
   ///
   /// In en, this message translates to:
-  /// **'{left} of {max} uses. {short, select, all{They return on a Short or Long Rest.} one{One returns on a Short Rest, all on a Long Rest.} other{They return on a Long Rest.}}'**
-  String playUseDetail(int left, int max, String short);
+  /// **'{max, plural, one{1 use} other{{max} uses}}, {short, select, all{back with a Short or Long Rest} one{one back with a Short Rest, all with a Long Rest} other{back with a Long Rest}}'**
+  String playUseDetail(int max, String short);
 
   /// No description provided for @playUsesAsk.
   ///

@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto (come AmaterasuTrip). A ogni sotto-passo completato si aggiunge la voce della nuova versione (it ed en): test/changelog_test.dart controlla che la versione di pubspec.yaml ci sia.",
   "versions": [
     {
+      "version": "0.133.0",
+      "date": "2026-12-31",
+      "it": ["La scheda è più vicina ai disegni, su telefono e computer: attacchi in riquadri, ritratto più grande, abilità e tiri salvezza in elenco.", "Tocca un'abilità, un tiro salvezza, una caratteristica o l'Iniziativa: vedi da dove viene il numero e puoi tirare.", "In Battaglia contano anche le suppliche occulte e i talenti che cambiano gli attacchi. Se una supplica vale per un solo trucchetto o una sola arma, scegli tu quale.", "La Taverna mostra ritratto, specie, classe e punti ferita di ogni personaggio.", "Nella Borsa vedi la Classe Armatura delle armature e i danni delle armi, e le pozioni hanno il pulsante \"Usa\".", "Corretto: salendo di livello alcune suppliche legate ai trucchetti, come Deflagrazione agonizzante, non comparivano."],
+      "en": ["The sheet is closer to the drawings, on phone and computer: attacks in boxes, a larger portrait, skills and saving throws in a list.", "Tap a skill, a saving throw, an ability or Initiative: see where the number comes from and roll.", "Battle now counts Eldritch Invocations and feats that change your attacks. If an invocation applies to a single cantrip or weapon, you choose which one.", "The Tavern shows each character's portrait, species, class and Hit Points.", "The Bag shows the Armor Class of armor and the damage of weapons, and potions have a \"Use\" button.", "Fixed: when leveling up, some invocations tied to cantrips, such as Agonizing Blast, were not offered."]
+    },
+    {
       "version": "0.132.0",
       "date": "2026-12-31",
       "it": ["Nella Scheda tocca \"Battaglia\": armi, trucchetti e colpo senz'armi con il bonus già calcolato e il pulsante \"Tira\", con i dadi veri o dell'app.", "Nella Borsa puoi indossare armature e scudi e impugnare le armi: la Classe Armatura segue ciò che hai segnato.", "In Magia puoi cambiare gli incantesimi preparati. L'app conta quanti sono e ricorda quando la tua classe lo permette, poi decidi tu.", "Le foto caricate da ora in poi sono più nitide. Per migliorare un ritratto già caricato, caricalo di nuovo."],

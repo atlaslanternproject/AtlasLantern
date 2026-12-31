@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/app_routes.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/atlas_layout.dart';
+import '../../../core/theme/atlas_spacing.dart';
 import '../../../core/widgets/brand/atlas_loader.dart';
 import '../../../core/widgets/feedback/atlas_error_box.dart';
 import '../../../core/widgets/icons/atlas_icon.dart';
@@ -33,6 +34,7 @@ import 'sheet/features/features_tab.dart';
 import 'sheet/overview/overview_tab.dart';
 import 'sheet/sheet_edit.dart';
 import 'sheet/sheet_frame.dart';
+import 'sheet/sheet_head_buttons.dart';
 import 'sheet/sheet_menu.dart';
 import 'sheet/sheet_tabs.dart';
 import 'sheet/state/play_change.dart';
@@ -143,19 +145,8 @@ class _CharacterSheetPageState extends ConsumerState<CharacterSheetPage> {
       trailing: c == null
           ? null
           : (context, width) => Row(mainAxisSize: MainAxisSize.min, children: [
-                if (levelUp)
-                  IconButton(
-                    key: const Key('character-level-up'),
-                    tooltip: l10n.levelUpOpen,
-                    icon: const AtlasIcon(AtlasIcons.setLevelUp),
-                    onPressed: () => context.push(AppRoutes.characterLevelUp(c.id)),
-                  ),
-                IconButton(
-                  key: const Key('character-menu'),
-                  tooltip: l10n.sheetMenu,
-                  icon: const AtlasIcon(AtlasIcons.navSettings),
-                  onPressed: () => _menu(c, editable),
-                ),
+                if (levelUp) ...[LevelUpHeadButton(onPressed: () => context.push(AppRoutes.characterLevelUp(c.id))), const SizedBox(width: AtlasSpacing.sm)],
+                SheetHeadButton(key: const Key('character-menu'), tooltip: l10n.sheetMenu, icon: const AtlasIcon(AtlasIcons.navSettings), onPressed: () => _menu(c, editable)),
               ]),
       body: SaveIssueWatcher(child: body),
     );

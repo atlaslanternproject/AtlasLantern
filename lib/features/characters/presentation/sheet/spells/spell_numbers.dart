@@ -7,6 +7,7 @@ import '../../../../../core/l10n/l10n_extension.dart';
 import '../../../../../core/theme/atlas_layout.dart';
 import '../../../../../core/theme/atlas_palette.dart';
 import '../../../../../core/theme/atlas_radius.dart';
+import '../../../../../core/theme/atlas_slot_colors.dart';
 import '../../../../../core/theme/atlas_spacing.dart';
 import '../../../../../core/theme/atlas_typography.dart';
 import '../../../../../rules/rules.dart';
@@ -40,7 +41,7 @@ class SpellSlotsCard extends StatelessWidget {
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   Text(l10n.sheetSpellLevelShort(i + 1), style: AtlasText.body.copyWith(color: p.textSecondary, height: 1.2)),
                   const SizedBox(width: AtlasSpacing.xs),
-                  for (var k = 0; k < n; k++) Icon(Icons.hexagon, size: 20, color: p.primary),
+                  for (var k = 0; k < n; k++) Icon(Icons.hexagon, size: 22, color: slots.pact ? pactSlotColor(light: Theme.of(context).brightness == Brightness.light) : p.primary),
                 ]),
               ),
         ]),

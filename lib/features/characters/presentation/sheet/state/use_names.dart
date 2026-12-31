@@ -30,5 +30,5 @@ String useName(BuildContext context, CreationCatalog catalog, SheetUse u) {
   }
 }
 
-/// "2 di 3 usi, uno torna con un riposo breve".
-String useDetail(BuildContext context, SheetUse u) => context.l10n.playUseDetail(u.left, u.max, u.short.name);
+/// "3 usi, uno torna con un riposo breve…": quanti ne restano lo dicono i comandi accanto.
+String useDetail(BuildContext context, SheetUse u) => context.l10n.playUseDetail(u.max, u.short.name);

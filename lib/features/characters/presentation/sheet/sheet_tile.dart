@@ -12,7 +12,7 @@ import '../../../../core/theme/atlas_typography.dart';
 import 'sheet_colors.dart';
 
 class SheetTile extends StatelessWidget {
-  const SheetTile({super.key, required this.value, required this.label, required this.spoken, this.small, this.icon, this.gold = false, this.labelFirst = false, this.large = false, this.valueColor, this.onTap});
+  const SheetTile({super.key, required this.value, required this.label, required this.spoken, this.small, this.icon, this.gold = false, this.labelFirst = false, this.large = false, this.valueColor, this.smallColor, this.inline = false, this.onTap});
 
   /// '' = niente numero, solo icona e nome (Ispirazione).
   final String value;
@@ -30,6 +30,10 @@ class SheetTile extends StatelessWidget {
 
   /// Colore del valore (null = quello normale del riquadro).
   final Color? valueColor;
+  final Color? smallColor;
+
+  /// Icona e nome a sinistra, valore a destra, su una riga (Competenza e Ispirazione sul computer).
+  final bool inline;
   final VoidCallback? onTap;
 
   @override
@@ -52,12 +56,20 @@ class SheetTile extends StatelessWidget {
             constraints: const BoxConstraints(minHeight: AtlasLayout.minTouchTarget),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: AtlasSpacing.sm, horizontal: AtlasSpacing.xs),
-              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              child: inline
+                  ? Row(children: [
+                      const SizedBox(width: AtlasSpacing.sm),
+                      if (icon != null) ...[IconTheme(data: IconThemeData(color: gold ? sheetGoldText(p) : p.primary, size: 22), child: icon!), const SizedBox(width: AtlasSpacing.sm)],
+                      Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: name)),
+                      if (value.isNotEmpty) number,
+                      const SizedBox(width: AtlasSpacing.sm),
+                    ])
+                  : Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                 if (icon != null) IconTheme(data: IconThemeData(color: p.primary, size: 22), child: icon!),
                 if (labelFirst) name,
                 if (value.isNotEmpty) number,
                 if (!labelFirst) name,
-                if (small != null) line(small!, AtlasText.subtitle.copyWith(color: p.textSecondary, height: 1.2)),
+                if (small != null) line(small!, AtlasText.subtitle.copyWith(color: smallColor ?? p.textSecondary, height: 1.2)),
               ]),
             ),
           ),
