@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "firebase emulators:exec --only firestore,storage --project demo-atlas \"node rules.test.mjs && node storage.test.mjs\"",
+    "app": "firebase emulators:exec --only firestore --project demo-atlas \"node app_writes.test.mjs\"",
     "misura": "firebase emulators:exec --only firestore --project demo-atlas \"node misura.mjs\"",
     "riserva": "firebase emulators:exec --only firestore --project demo-atlas \"node --env-file=riserva.env rules.test.mjs\""
   },

@@ -2576,3 +2576,7 @@ Prove da fare:
 5. Borsa: CA e danni a destra, "Usa" su una pozione, poi Annulla.
 6. Sali di livello con un Warlock: Deflagrazione agonizzante compare tra le suppliche.
 7. Apri e salva un personaggio che avevi già.
+
+**v0.133.0 pubblicata il 31/12/2026 (ok di Yato delle 00:41Z per le versioni del sito nella notte): solo il sito** (commit `e5fe065`). Ricontrollati tutti i 1925 file online: identici alla copia locale.
+
+**Regole Firestore nuove: pronte, NON pubblicate.** Confronto con quelle online, esito delle prove e modo di tornare indietro in `docs/decisioni/CONFRONTO-REGOLE-2026-12-31.md`. Prova delle scritture vere dell'app: `flutter test test/characters/state/app_writes_test.dart`, poi `npm run app` in `test/firestore_rules`.

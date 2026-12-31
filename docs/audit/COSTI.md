@@ -43,3 +43,6 @@ Stima oggi: poche letture per utente al giorno → **≈ 0 €**.
 - Nessuna chiamata esterna dentro cicli o per ogni elemento di una lista.
 - Il catalogo (compendio) è locale nell'app: zero letture online per consultarlo.
 - Ogni nuovo servizio va aggiunto a questa tabella con limiti e termini d'uso prima di essere usato.
+
+## Stato di gioco (31/12/2026, ancora spento)
+I tocchi vicini su − e + si raggruppano in un solo salvataggio. Stima, da verificare al tavolo: poche centinaia di scritture per personaggio a serata. Nessun servizio esterno in più.
