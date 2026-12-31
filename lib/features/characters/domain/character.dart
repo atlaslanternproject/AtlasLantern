@@ -10,9 +10,11 @@
 // Solo Dart puro.
 import '../../../rules/rules.dart';
 import 'character_build.dart';
+import 'game_state.dart';
 import 'inventory_item.dart';
 
 export 'character_build.dart';
+export 'game_state.dart';
 
 /// Versione della forma dei dati: sale quando cambia il modo di salvarli
 /// (character_codec.dart sa leggere le versioni vecchie). Schema 2 (26/12/2026): i 6
@@ -72,6 +74,7 @@ class PlayState {
     this.purse = const {},
     this.items = const {},
     this.countCoinWeight = false,
+    this.state = const GameState(),
   });
 
   /// Monete per tipo (mancante = 0).
@@ -85,17 +88,22 @@ class PlayState {
   /// deciderà il DM nella campagna.
   final bool countCoinWeight;
 
+  /// Punti ferita persi, slot spesi, condizioni… (game_state.dart).
+  final GameState state;
+
   int coins(Coin c) => purse[c] ?? 0;
 
   PlayState copyWith({
     Map<Coin, int>? purse,
     Map<String, InventoryItem>? items,
     bool? countCoinWeight,
+    GameState? state,
   }) =>
       PlayState(
         purse: purse ?? this.purse,
         items: items ?? this.items,
         countCoinWeight: countCoinWeight ?? this.countCoinWeight,
+        state: state ?? this.state,
       );
 }
 
@@ -117,4 +125,7 @@ class Character {
   /// Stesso personaggio con le righe dell'inventario sostituite.
   Character withItems(Map<String, InventoryItem> items) =>
       copyWith(play: play.copyWith(items: Map.unmodifiable(items)));
+
+  /// Stesso personaggio con un altro stato di gioco.
+  Character withState(GameState state) => copyWith(play: play.copyWith(state: state));
 }

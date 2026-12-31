@@ -10,6 +10,8 @@
 // - Schema 1 → 2 (26/12/2026, punto 9): se il personaggio è ancora salvato in schema 1
 //   ([Character.storedSchema]), la prima modifica scrive `schema: 2` e TUTTO `base` nella
 //   stessa scrittura (mai "a metà"); `play` resta solo con i campi cambiati.
+// - Stato di gioco (31/12/2026): sempre campo per campo, mai "state" intero, anche la prima volta:
+//   un altro dispositivo può averlo appena creato. Danni, slot, dadi e usi sono differenze.
 // In F5.2 il salvataggio traduce [FieldDelete] in FieldValue.delete() e [FieldIncrement]
 // in FieldValue.increment(). Solo Dart puro.
 import 'character.dart';
@@ -58,10 +60,12 @@ void _diff(String prefix, Map<String, Object?> b, Map<String, Object?> a, Map<St
     final path = prefix.isEmpty ? key : '$prefix.$key';
     final was = b[key];
     final now = a[key];
-    if (prefix == 'play.purse') {
-      // Monete: sempre come differenza, anche da/verso 0 (una moneta a 0 non si salva).
+    if (prefix == 'play.purse' || _isStateCount(path)) {
+      // Monete e conti di gioco: sempre come differenza, anche da/verso 0 (lo 0 non si salva).
       final delta = (now is int ? now : 0) - (was is int ? was : 0);
       if (delta != 0) out[path] = FieldIncrement(delta);
+    } else if (_isStateMap(path)) {
+      _diff(path, was is Map<String, Object?> ? was : const {}, now is Map<String, Object?> ? now : const {}, out);
     } else if (!a.containsKey(key)) {
       out[path] = fieldDelete;
     } else if (was is Map<String, Object?> && now is Map<String, Object?>) {
@@ -74,6 +78,13 @@ void _diff(String prefix, Map<String, Object?> b, Map<String, Object?> a, Map<St
 
 // Contatori salvati come differenza: le quantità delle righe (le monete sono sopra).
 bool _isCounter(String path) => path.startsWith('play.items.') && path.endsWith('.quantity');
+
+// Contenitori dello stato di gioco: non si scrivono né si cancellano mai interi.
+bool _isStateMap(String path) =>
+    const {'play.state', 'play.state.slots', 'play.state.hitDice', 'play.state.uses', 'play.state.conditions'}.contains(path);
+
+bool _isStateCount(String path) =>
+    path == 'play.state.damage' || path.startsWith('play.state.slots.') || path.startsWith('play.state.hitDice.') || path.startsWith('play.state.uses.');
 
 /// Stesso valore (anche mappe e liste, in qualsiasi ordine delle chiavi).
 bool sameValue(Object? x, Object? y) {

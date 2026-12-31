@@ -8,7 +8,8 @@
 //             items: { <id>: { ref, refVersion, quantity, containerId?, chargesLeft?,
 //                              lightMinutesLeft?, attuned?, identified?, hiddenByDm?,
 //                              overrides?: [ {path, value, base} ], note?,
-//                              personal?: { name, weightLb } } } } }   (F5.5b)
+//                              personal?: { name, weightLb } } },   (F5.5b)
+//             state?: { damage?, temp?, slots?… } } }   (game_state.dart, 31/12/2026)
 // Solo numeri, testi, sì/no, mappe e liste: va bene per Firestore e per un file JSON.
 // LETTURA TOLLERANTE: un campo rovinato prende il valore normale e una riga illeggibile si
 // salta, senza bloccare il resto (Q10). Le righe saltate non vengono mai cancellate dal
@@ -46,6 +47,7 @@ Json encodePlay(PlayState p) => {
       'countCoinWeight': p.countCoinWeight,
       'purse': {for (final e in p.purse.entries) e.key.code: e.value},
       'items': {for (final e in p.items.entries) e.key: encodeItem(e.value)},
+      'state': ?encodeState(p.state),
     };
 
 Json encodeItem(InventoryItem i) => {
@@ -108,6 +110,7 @@ Character decodeCharacter(String id, Json data) {
         for (final e in _map(play['items']).entries)
           if (isValidItemId(e.key) && decodeItem(_map(e.value)) != null) e.key: decodeItem(_map(e.value))!,
       }),
+      state: decodeState(play['state']),
     ),
   );
 }

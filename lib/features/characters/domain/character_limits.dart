@@ -36,6 +36,21 @@ const int maxOptionLength = 30;
 /// Lingue delle origini.
 const int maxLanguages = 10;
 
+// Stato di gioco (31/12/2026, game_state.dart): stessi numeri in firestore.rules (validState).
+
+/// Punti ferita persi e temporanei, e ogni conto di slot, dadi e usi.
+const int maxStatePoints = 999;
+
+/// Tipi di slot (1–9 e patto), classi con Dadi Vita, usi diversi, condizioni insieme.
+const int maxSlotKinds = 10;
+const int maxHitDiceKinds = 4;
+const int maxUseKinds = 60;
+const int maxConditions = 20;
+const int maxExhaustion = 6;
+
+/// Durata di una condizione, scritta a mano.
+const int maxDurationLength = 40;
+
 /// Classi (1 nella v1: il multiclasse arriva dopo).
 const int maxClasses = 1;
 

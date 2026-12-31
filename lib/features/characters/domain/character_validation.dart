@@ -31,6 +31,7 @@ List<String> validateCharacter(Character c) {
   problems.addAll(abilityProblems(c.base.abilities));
   problems.addAll(buildProblems(c.base.build));
   problems.addAll(storyProblems(c.base.story));
+  problems.addAll(stateProblems(c.play.state));
   if (c.play.items.length > maxInventoryItems) problems.add(problemTooManyItems);
   for (final v in c.play.purse.values) {
     if (v < 0 || v > maxCoinsPerType) problems.add(problemCoins);

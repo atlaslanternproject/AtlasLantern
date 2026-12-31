@@ -7,6 +7,8 @@
 //    l'avviso lo mostra save_issue_message.dart, l'uscita lo segnala.
 // 4. create (F5.3): un personaggio nuovo, con gli stessi controlli; se non riesce
 //    l'avviso ha isNew e "Riprova" lo crea di nuovo per intero.
+// 5. Stato di gioco di un personaggio ancora in schema 1 (31/12/2026): il server lo accetta solo
+//    dopo il passaggio, quindi partono DUE scritture, una dopo l'altra (in coda senza rete).
 // Le funzioni [write], [writeNew] e [report] si passano da fuori: così si prova senza Firebase.
 import 'package:firebase_core/firebase_core.dart';
 
@@ -42,6 +44,16 @@ class CharacterSaver {
   /// Manda [fields] già pronti (es. un "Annulla"); in caso di rifiuto registra il problema.
   Future<bool> send(Character before, Character after, Map<String, Object?> fields) async {
     if (fields.isEmpty) return true;
+    if (before.storedSchema < characterSchema) {
+      final state = {for (final e in fields.entries) if (e.key.startsWith('play.state.')) e.key: e.value};
+      if (state.isNotEmpty) {
+        final rest = {for (final e in fields.entries) if (!state.containsKey(e.key)) e.key: e.value};
+        // Partono insieme e nell'ordine giusto: senza rete la prima non finisce, ma la seconda è già in coda.
+        final first = _guard(before, after, () => write(after.id, rest));
+        final second = _guard(before, after, () => write(after.id, state));
+        return await first & await second;
+      }
+    }
     return _guard(before, after, () => write(after.id, fields));
   }
 
